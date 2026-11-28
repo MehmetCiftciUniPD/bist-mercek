@@ -2,6 +2,24 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-11-28 · Claude Code · Portföy Lab
+
+- New view "Portföy Lab" (`site/page.html`, functions prefixed `pl`): in-browser
+  portfolio optimisation on weekly returns. Methods: equal weight, minimum
+  variance, maximum Sharpe, risk parity (Ledoit-Wolf covariance, projected
+  gradient, weight cap). Efficient frontier, correlation grid, history against
+  BIST 100, plain-language summary. TL or USD basis.
+- `research/lab_data.py`, called from `site.py`, writes `site/dist/lab.json`:
+  156 weekly returns per company from `price-history.json`, aligned by calendar
+  week (series are weekly but on different weekdays), USD via USDTRY from
+  `benchmarks.json`. Risk-free rates from FRED at build time: DGS3MO (USD) and
+  IRSTCI01TRM156N (OECD Turkish interbank, monthly); empty if FRED is down, the
+  page then asks for a rate. Nothing is committed to `data/`.
+- Basket is stored in localStorage (`mercek.basket`); presets read the
+  watchlist and the compare list.
+- Pushed directly to main (43785b8) like the CI commits; published once by hand
+  because the scheduled run had not picked it up yet.
+
 ## 2026-11-26 · Claude Code · institutional custody (OCR) and weekly foreign flows
 
 - The owner asked about a Telegram "free depth" bot for takas data. Not used:
