@@ -89,13 +89,10 @@ jobs:
           if [ "${{ github.event.schedule }}" = '*/15 7-15 * * 1-5' ] && [ "$(date -u +%H)" != '09' ]; then exit 0; fi
           sudo apt-get install -y -qq poppler-utils tesseract-ocr >/dev/null || true
           pip install -q yfinance pillow || true
-          python research/broker-reports.py --notes
-          python research/broker-calls.py
-          python research/foreks-reports.py
-          python research/foreign-ratios.py
-          python research/foreign-flows.py
-          python research/takas.py
-          python research/broker-scorecard.py
+          # Each source on its own: one failing script must not stop the others.
+          for s in "broker-reports.py --notes" broker-calls.py foreks-reports.py foreign-ratios.py foreign-flows.py takas.py broker-scorecard.py; do
+            python research/$s || echo "::warning::research/$s başarısız oldu"
+          done
       - name: Geri alım bildirimlerini topla
         continue-on-error: true
         run: python research/buybacks.py --days ${{ github.event.schedule == '*/15 7-15 * * 1-5' && 7 || 35 }}

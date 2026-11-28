@@ -25,6 +25,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from itertools import product
 from pathlib import Path
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +41,8 @@ PERIODS = ['d', 'w5', 'w10', 'w20']
 
 
 def get(url, binary=False):
+    # Image links can contain Turkish letters; HTTP needs them percent-encoded.
+    url = quote(url, safe=":/?&=%#+,;@!$'()*[]~")
     with urlopen(Request(url, headers=UA), timeout=60) as r:
         body = r.read()
     return body if binary else body.decode('utf-8', 'replace')
