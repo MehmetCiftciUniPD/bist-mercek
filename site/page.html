@@ -81,6 +81,12 @@ table { border-collapse: collapse; width: 100%; }
 .risk b { font-weight: 700; }
 .risk > b:first-child { display: block; margin-bottom: 4px; color: var(--bad); }
 .risk.soft > b:first-child { color: var(--ink2); }
+.risk.fold > b:first-child { cursor: pointer; margin-bottom: 0; display: flex; justify-content: space-between; gap: 8px; }
+.risk.fold > b:first-child::after { content: '–'; color: var(--muted); font-weight: 400; }
+.risk.fold.closed > b:first-child::after { content: '+'; }
+.risk.fold:not(.closed) > b:first-child { margin-bottom: 4px; }
+.risk.fold.closed > :not(:first-child) { display: none; }
+.risk.fold.closed { padding-top: 8px; padding-bottom: 8px; }
 .risk ul { margin: 4px 0; padding-left: 18px; }
 .risk small { color: var(--ink2); display: block; margin-top: 6px; }
 .flag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); margin-left: 6px; vertical-align: 1px; }
@@ -1211,7 +1217,30 @@ function renderFile(r) {
   loadSmc(r);
   renderAlarmBox(r);
   if (ANALYSES[r.c] && $('aiOut')) renderMd($('aiOut'), ANALYSES[r.c].text);
+  foldBoxes(el);
   el.scrollTop = 0;
+}
+// Information boxes in the stock file fold to their title; red risk warnings stay open.
+// Which boxes the reader keeps open is remembered.
+let OPEN_BOXES = new Set(store.get('mercek.openBoxes', ['Quant profili', 'Aracı kurum görüşleri']));
+function foldBoxes(el) {
+  el.querySelectorAll('.risk.soft').forEach(box => {
+    const t = box.firstElementChild;
+    if (!t || t.tagName !== 'B' || box.dataset.fold) return;
+    const key = t.textContent.trim();
+    box.dataset.fold = 1;
+    box.classList.add('fold');
+    box.classList.toggle('closed', !OPEN_BOXES.has(key));
+    t.setAttribute('role', 'button'); t.tabIndex = 0; t.setAttribute('aria-expanded', OPEN_BOXES.has(key));
+    const toggle = () => {
+      const closed = box.classList.toggle('closed');
+      t.setAttribute('aria-expanded', !closed);
+      closed ? OPEN_BOXES.delete(key) : OPEN_BOXES.add(key);
+      store.set('mercek.openBoxes', [...OPEN_BOXES]);
+    };
+    t.addEventListener('click', toggle);
+    t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
 }
 
 // --- Delayed prices -----------------------------------------------------------
