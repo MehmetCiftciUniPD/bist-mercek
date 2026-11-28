@@ -2,6 +2,25 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-11-29 · Claude Code · UI/UX pass, accessibility, review agents
+
+- Name changed to "Mercek · BIST" (title, manifest, header text, meta
+  description and Open Graph tags).
+- Filters: six quick chips (`QUICK`) plus a collapsible "Tüm filtreler" with
+  groups (`FILTER_GROUPS`); open state in `mercek.filtersOpen`, selected count
+  in the summary. Add new screens to a group or they only appear if quick.
+- Tabs: one line, horizontally scrollable, sticky. Row tags are small pills.
+- Stock file: `.risk.soft` boxes fold to their title (`foldBoxes`), open set in
+  `mercek.openBoxes` (default: Quant profili, Aracı kurum görüşleri). Red
+  risk warnings stay open. Bold numbers inside boxes are inline again (only
+  the first `<b>` of a box is a block title).
+- Accessibility (axe-core 4.10, desktop light/dark and phone): 0 violations.
+  `<main>` landmark, darker `--muted`/`--neg`, `--violet` token, visually
+  hidden `.sr` header text, scrollable tables get `tabindex` and a label via a
+  MutationObserver.
+- Five read-only review agents added from VoltAgent and wshobson collections
+  (see docs/THIRD_PARTY_AGENTS.md).
+
 ## 2026-11-28 · Claude Code · quant: liquidity, sector-neutral, costs, ready lists
 
 - `research/daily-prices.py`: 5 years of Yahoo daily close and volume for every
