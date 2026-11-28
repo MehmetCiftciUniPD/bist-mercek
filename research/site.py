@@ -15,8 +15,10 @@ SNAP = ['assets', 'currentAssets', 'noncurrentAssets', 'currentLiabilities', 'no
 HEAD = ('<!doctype html><html lang="tr"><head><meta charset="utf-8">'
         '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b5c6e">'
         '<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">'
-        '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bilanço">'
+        '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mercek">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+        '<meta name="description" content="Borsa İstanbul şirketleri için bilançolar, KAP olayları, aracı kurum görüşleri, takas ve faktör analizi; her gün güncellenir.">'
+        '<meta property="og:title" content="Mercek · BIST"><meta property="og:description" content="Borsa İstanbul için bilanço, olay, kurum ve quant masası.">'
         '<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>')
 
 

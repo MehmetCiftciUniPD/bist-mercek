@@ -1,4 +1,4 @@
-<title>Bilanço Masası</title>
+<title>Mercek · BIST</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -72,13 +72,15 @@ table { border-collapse: collapse; width: 100%; }
 .register tbody tr[aria-selected=true] { background: var(--accent-soft); }
 .co b { font: 600 14px var(--display); letter-spacing: .02em; }
 .co span { display: block; color: var(--muted); font-size: 12px; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; }
+.co span.flag { display: inline-block; max-width: none; font-size: 10.5px; padding: 0 5px; margin: 0 0 0 5px; line-height: 16px; vertical-align: 1px; }
 .sec { color: var(--ink2); max-width: 18ch; overflow: hidden; text-overflow: ellipsis; }
 .dash { color: var(--muted); }
 .flag.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
 .risk { background: var(--bad-bg); color: var(--ink); border: 1px solid var(--bad); border-radius: 6px; padding: 10px 12px; margin-top: 14px; font-size: 13px; }
 .risk.soft { background: var(--sunk); border-color: var(--line); }
-.risk b { display: block; margin-bottom: 4px; color: var(--bad); }
-.risk.soft b { color: var(--ink2); }
+.risk b { font-weight: 700; }
+.risk > b:first-child { display: block; margin-bottom: 4px; color: var(--bad); }
+.risk.soft > b:first-child { color: var(--ink2); }
 .risk ul { margin: 4px 0; padding-left: 18px; }
 .risk small { color: var(--ink2); display: block; margin-top: 6px; }
 .flag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); margin-left: 6px; vertical-align: 1px; }
@@ -126,7 +128,18 @@ table { border-collapse: collapse; width: 100%; }
 .views button[aria-selected=true] { color: var(--accent); border-bottom-color: var(--accent); }
 .qbar { display: inline-block; width: 70px; height: 7px; background: var(--line); border-radius: 4px; margin-right: 6px; vertical-align: middle; overflow: hidden; } .qbar i { display: block; height: 100%; }
 ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.plain li { margin: 2px 0; }
-.views { overflow-x: auto; white-space: nowrap; }
+.views { overflow-x: auto; white-space: nowrap; flex-wrap: nowrap; position: sticky; top: 0; z-index: 5; background: var(--bg, var(--paper, #fff)); scrollbar-width: none; }
+.views::-webkit-scrollbar { display: none; }
+.views button { flex: 0 0 auto; }
+/* filter groups */
+.filters { margin-top: 10px; }
+.filters summary { cursor: pointer; font-size: 13px; color: var(--ink2); padding: 4px 0; list-style: none; }
+.filters summary::-webkit-details-marker { display: none; }
+.filters summary::before { content: '▸ '; }
+.filters[open] summary::before { content: '▾ '; }
+.fgroup { display: grid; grid-template-columns: 120px 1fr; gap: 6px 10px; align-items: start; margin: 8px 0; }
+.fgroup > span { font-size: 12px; color: var(--muted); padding-top: 7px; text-transform: uppercase; letter-spacing: .04em; }
+@media (max-width: 640px) { .fgroup { grid-template-columns: 1fr; } .fgroup > span { padding-top: 0; } }
 .view { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin-top: 16px; }
 .view h2 { font: 700 22px var(--display); margin: 0 0 6px; }
 .view h3 { font: 600 17px var(--display); margin: 22px 0 8px; }
@@ -224,8 +237,8 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <h1>Bilanço Masası</h1>
-      <p>Borsa İstanbul şirketlerinin 2020'den bugüne bilançoları, gelir tabloları ve nakit akışları tek masada. Bir şirkete dokunun, dosyası açılsın.</p>
+      <h1>Mercek · BIST</h1>
+      <p>Borsa İstanbul'un 600'ü aşkın şirketi için bilançolar, KAP olayları, aracı kurum görüşleri, takas ve faktör analizi tek yerde. Her gün kendiliğinden güncellenir. Bir şirkete dokunun, dosyası açılsın.</p>
     </div>
   </header>
   <div class="facts" id="facts"></div>
@@ -249,7 +262,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   <div class="controls">
     <input type="search" id="q" placeholder="Kod veya şirket adı ara" aria-label="Şirket ara">
     <select id="sector" aria-label="Sektör"></select>
-    <div class="chips" id="chips" role="group" aria-label="Tarama"></div>
+    <div id="chips" role="group" aria-label="Tarama" style="flex-basis:100%"></div>
     <span class="count" id="count"></span>
   </div>
 
@@ -924,6 +937,8 @@ function openCode(code) {
 }
 
 function syncChips() {
+  const md = $('moreFilters'); if (md && !md.dataset.bound) { md.dataset.bound = 1; md.addEventListener('toggle', () => store.set('mercek.filtersOpen', md.open)); }
+  const ac = $('activeCount'); if (ac) ac.textContent = state.screens.size ? `· ${state.screens.size} seçili` : '';
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === 'all' ? !state.screens.size : state.screens.has(c.dataset.k)));
   const box = $('savedBox'); if (box) box.querySelector('#saveScreen').disabled = !state.screens.size;
 }
@@ -965,6 +980,16 @@ function eventsHtml(r) {
 
 const WATCH = 'YAKIN İZLEME PAZARI';
 const isHigh = r => !!r.risk?.some(f => f.level !== 'tek') || !!r.seg?.includes(WATCH) || spkRecent(r) || !!r.ev_spk?.length;
+const QUICK = ['all', 'watch', 'bb', 'ins', 'qsn', 'risk'];
+const FILTER_GROUPS = [
+  ['Şirket olayları', ['bb', 'bbdd', 'fund', 'cand', 'ins', 'div', 'bonus', 'ipo', 'f3']],
+  ['Kurum ve takas', ['tk', 'fr']],
+  ['Temel', ['streak', 'netcash', 'equity', 'loss', 'fhigh', 'zsafe']],
+  ['Quant', ['qsn', 'qc', 'liq', 'qlb', 'beat']],
+  ['Teknik', ['smcUp', 'smcDisc']],
+  ['Risk', ['risk', 'spk', 'cb', 'warn']],
+  ['Diğer', ['watch', 'ai']],
+];
 const SCREENS = [
   ['all', 'Tümü', () => true],
   ['watch', '★ İzleme listem', watched],
@@ -1625,7 +1650,12 @@ Promise.all([fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status)
     .map(([n, t]) => `<div><b>${N0.format(n)}</b><span>${t}</span></div>`).join('');
   const sectors = [...new Set(rows.map(r => r.s).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
   $('sector').innerHTML = '<option value="">Tüm sektörler</option>' + sectors.map(s => `<option>${esc(s)}</option>`).join('');
-  $('chips').innerHTML = SCREENS.map(([k, label]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === 'all'}">${label}</button>`).join('');
+  const chip = ([k, label]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === 'all'}">${label}</button>`;
+  const byKey = Object.fromEntries(SCREENS.map(x => [x[0], x]));
+  const quick = QUICK.map(k => byKey[k]).filter(Boolean);
+  const open = store.get('mercek.filtersOpen', false);
+  const groupKeys = new Set(FILTER_GROUPS.flatMap(g => g[1]));
+  $('chips').innerHTML = `<div class="chips">${quick.map(chip).join('')}</div><details class="filters" id="moreFilters"${open ? ' open' : ''}><summary>Tüm filtreler (${groupKeys.size}) <span id="activeCount"></span></summary>${FILTER_GROUPS.map(([title, keys]) => `<div class="fgroup"><span>${title}</span><div class="chips">${keys.map(k => byKey[k]).filter(Boolean).map(chip).join('')}</div></div>`).join('')}</details>`;
   renderSaved();
   const m = data.meta;
   const H = m.health;

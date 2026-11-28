@@ -1,7 +1,7 @@
 {
-  "name": "Bilanço Masası",
-  "short_name": "Bilanço",
-  "description": "Borsa İstanbul şirketleri: mali tablolar, skor kartı, geri alımlar, fon ve patron işlemleri.",
+  "name": "Mercek · BIST",
+  "short_name": "Mercek",
+  "description": "Borsa İstanbul için bilançolar, KAP olayları, aracı kurum görüşleri, takas ve faktör analizi.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
