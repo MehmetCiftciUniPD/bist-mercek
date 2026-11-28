@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-27T12:49+03:00",
+ "generatedAt": "2026-11-29T02:04+03:00",
  "source": "Yahoo Finance günlük fiyatlar",
  "brokers": {
   "İş Yatırım": {
@@ -26,14 +26,14 @@
   },
   "Şeker Yatırım": {
    "n": 14,
-   "hedef": 2,
+   "hedef": 4,
    "stop": 4,
    "süre": 6,
-   "açık": 2,
+   "açık": 0,
    "belirsiz": 0,
-   "hit": 16.7,
-   "avg": -0.57,
-   "avgDays": 1.8
+   "hit": 28.6,
+   "avg": -0.12,
+   "avgDays": 1.6
   },
   "Anadolu Yatırım": {
    "n": 12,
@@ -81,14 +81,14 @@
   },
   "Phillip Capital": {
    "n": 2,
-   "hedef": 0,
+   "hedef": 1,
    "stop": 1,
    "süre": 0,
-   "açık": 1,
+   "açık": 0,
    "belirsiz": 0,
-   "hit": 0.0,
-   "avg": -1.73,
-   "avgDays": 1.0
+   "hit": 50.0,
+   "avg": 0.96,
+   "avgDays": 1.5
   }
  },
  "ideas": {
@@ -937,7 +937,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 3,
-   "result": -0.47
+   "result": 0.94
   },
   "İş Yatırım|THYAO|2026-11-25|321.0": {
    "broker": "İş Yatırım",
@@ -1097,9 +1097,10 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b07ce45a1097b6178f428ba/FRKS/tr/analiz-hisse-onerileri-ve-gunluk-bulten-phillipcapital-26-11-26/",
    "via": "Foreks",
-   "outcome": "açık",
+   "outcome": "hedef",
    "days": 2,
-   "result": 1.89
+   "result": 3.64,
+   "end": "2026-11-27"
   },
   "Yapı Kredi Yatırım|TUPRS|2026-11-26|318.0": {
    "broker": "Yapı Kredi Yatırım",
@@ -1144,9 +1145,10 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b091eff95131d72027e4ea9/FRKS/tr/analiz-teknik-bulten-seker-yatirim-27-11-26/",
    "via": "Foreks",
-   "outcome": "açık",
+   "outcome": "hedef",
    "days": 1,
-   "result": 1.31
+   "result": 2.52,
+   "end": "2026-11-27"
   },
   "Şeker Yatırım|ENKAI|2026-11-27|76.55": {
    "broker": "Şeker Yatırım",
@@ -1159,9 +1161,10 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b091eff95131d72027e4ea9/FRKS/tr/analiz-teknik-bulten-seker-yatirim-27-11-26/",
    "via": "Foreks",
-   "outcome": "açık",
+   "outcome": "hedef",
    "days": 1,
-   "result": 1.63
+   "result": 2.55,
+   "end": "2026-11-27"
   },
   "Yapı Kredi Yatırım|KRDMD|2026-11-27|35.3": {
    "broker": "Yapı Kredi Yatırım",
@@ -1176,7 +1179,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": 2.55
+   "result": 3.06
   },
   "Yapı Kredi Yatırım|AEFES|2026-11-27|15.04": {
    "broker": "Yapı Kredi Yatırım",
@@ -1191,7 +1194,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": 1.4
+   "result": 2.59
   },
   "Anadolu Yatırım|ALARK|2026-11-27|101.7": {
    "broker": "Anadolu Yatırım",
