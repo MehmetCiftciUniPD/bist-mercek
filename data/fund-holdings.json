@@ -1,8 +1,8 @@
 {
  "source": "https://fonoloji.com/spk-tasfiye",
- "sourceUpdated": "29 Kasım 2026 01:32",
+ "sourceUpdated": "29 Kasım 2026 01:43",
  "reports": "Ağu 2026 – 4 Eki 2026",
- "fetchedAt": "2026-11-29T02:01+03:00",
+ "fetchedAt": "2026-11-29T02:07+03:00",
  "note": "Fonların portföy raporlarına dayanan tahmini lotlar. 'capital' şirket sermayesindeki pay (%), 'floatRatio' fonların lotunun fiili dolaşımdaki paylara oranı (%, 100'ü geçebilir).",
  "companies": {
   "TEHOL": {

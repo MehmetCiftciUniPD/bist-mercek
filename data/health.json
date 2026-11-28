@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-29T02:06+03:00",
+ "checkedAt": "2026-11-29T02:09+03:00",
  "checks": [
   {
    "name": "prices",
@@ -20,7 +20,7 @@
    "maxAge": 9,
    "min": 400,
    "ok": true,
-   "latest": "2026-11-28T23:01:29+00:00",
+   "latest": "2026-11-28T23:07:14+00:00",
    "age": 1,
    "n": 591,
    "problem": null
@@ -92,7 +92,7 @@
    "maxAge": 4,
    "min": 10,
    "ok": true,
-   "latest": "2026-11-29T02:01+03:00",
+   "latest": "2026-11-29T02:07+03:00",
    "age": 0,
    "n": 40,
    "problem": null
@@ -128,7 +128,7 @@
    "maxAge": 3,
    "min": 40,
    "ok": true,
-   "latest": "2026-11-29T02:03+03:00",
+   "latest": "2026-11-29T02:09+03:00",
    "age": 0,
    "n": 56,
    "problem": null
@@ -140,7 +140,7 @@
    "maxAge": 3,
    "min": 100,
    "ok": true,
-   "latest": "2026-11-29T02:03+03:00",
+   "latest": "2026-11-29T02:09+03:00",
    "age": 0,
    "n": 401,
    "problem": null
@@ -212,7 +212,7 @@
    "maxAge": 3,
    "min": 1,
    "ok": true,
-   "latest": "2026-11-29T02:04+03:00",
+   "latest": "2026-11-29T02:09+03:00",
    "age": 0,
    "n": 72,
    "problem": null
@@ -224,7 +224,7 @@
    "maxAge": 3,
    "min": 1,
    "ok": true,
-   "latest": "2026-11-29T02:06+03:00",
+   "latest": "2026-11-29T02:09+03:00",
    "age": 0,
    "n": 1,
    "problem": null
