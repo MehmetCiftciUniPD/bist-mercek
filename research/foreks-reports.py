@@ -22,6 +22,7 @@ import re
 import shutil
 import subprocess
 import time
+from urllib.parse import quote
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -40,6 +41,8 @@ UA = {'User-Agent': 'Mozilla/5.0 (mercek research)'}
 
 
 def get(url, binary=False):
+    # Report links can contain Turkish letters (e.g. "ı"); HTTP needs them percent-encoded.
+    url = quote(url, safe=":/?&=%#+,;@!$'()*[]~")
     for attempt in range(3):
         try:
             with urlopen(Request(url, headers=UA), timeout=60) as r:
@@ -296,7 +299,7 @@ def main():
                 pdf.write_bytes(get(link, binary=True))
                 files += 1
             text = subprocess.run([pdftotext, '-layout', str(pdf), '-'], capture_output=True, text=True, timeout=60).stdout
-        except (OSError, subprocess.SubprocessError):
+        except (OSError, ValueError, subprocess.SubprocessError):
             continue
         found_ideas = (tracked_ideas(text, known) + dated_ideas(text, known) or table_ideas(text, known) or block_ideas(text, known)
                        or note_idea(text, title, known))
