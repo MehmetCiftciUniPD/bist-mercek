@@ -31,8 +31,9 @@ The Next.js app is deployed privately on Sites. Published snapshots are in
   `donem-guncelleyici`, `kaynak-uzlastirici`, `dogrulayici`,
   `arayuz-gelistirici`, `kod-temizleyici`, `temel-analiz-karti` and
   `ozetleyici` (cheap reader; use it before pulling large files into context).
-  Five generic analysis agents adapted from a third-party set are listed in
-  `docs/THIRD_PARTY_AGENTS.md`.
+  Adapted third-party agents (finance analysis, `quant-analyst`, `risk-manager`,
+  `accessibility-tester`, `ui-visual-validator`, `ux-microcopy-reviewer`) are
+  listed with their sources and licenses in `docs/THIRD_PARTY_AGENTS.md`.
 - Never commit an API key or other secret, in any file or encoding. The
   repository is public; keys belong in the host's server-side secret store.
 - This repo is worked on by more than one coding agent. `AGENTS.md` is the

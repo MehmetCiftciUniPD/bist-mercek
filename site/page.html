@@ -6,9 +6,9 @@
    right, the open company's file (figures, six-year charts, statement history, analysis). */
 :root {
   --bg: #f1f4f6; --surface: #ffffff; --sunk: #e8edf1;
-  --ink: #0f1f2a; --ink2: #44566a; --muted: #6d7d8b; --line: #d5dde4;
+  --ink: #0f1f2a; --ink2: #44566a; --muted: #56646f; --violet: #5b3fbf; --line: #d5dde4;
   --accent: #0b5c6e; --accent-ink: #ffffff; --accent-soft: #dcecef;
-  --pos: #2a78d6; --neg: #eb6834;
+  --pos: #2a6fc4; --neg: #c2410c;
   --warn-bg: #fff3d4; --warn-ink: #654500; --warn-line: #e6c56a;
   --good: #12703f; --good-bg: #dff3e7; --bad: #b3261e; --bad-bg: #fbe4e1;
   --display: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
@@ -18,9 +18,9 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0d1418; --surface: #151d23; --sunk: #1c262d;
-    --ink: #e7eef2; --ink2: #b4c1cb; --muted: #8696a2; --line: #2a3740;
+    --ink: #e7eef2; --ink2: #b4c1cb; --muted: #8696a2; --violet: #b09cf5; --line: #2a3740;
     --accent: #62c3d6; --accent-ink: #052028; --accent-soft: #173039;
-    --pos: #3987e5; --neg: #d95926;
+    --pos: #4b95ec; --neg: #f0763f;
     --warn-bg: #33270a; --warn-ink: #f2d68d; --warn-line: #6b5415;
     --good: #62d39a; --good-bg: #12301f; --bad: #f08a7d; --bad-bg: #3a1714;
     color-scheme: dark;
@@ -28,9 +28,9 @@
 }
 :root[data-theme="dark"] {
   --bg: #0d1418; --surface: #151d23; --sunk: #1c262d;
-  --ink: #e7eef2; --ink2: #b4c1cb; --muted: #8696a2; --line: #2a3740;
+  --ink: #e7eef2; --ink2: #b4c1cb; --muted: #8696a2; --violet: #b09cf5; --line: #2a3740;
   --accent: #62c3d6; --accent-ink: #052028; --accent-soft: #173039;
-  --pos: #3987e5; --neg: #d95926;
+  --pos: #4b95ec; --neg: #f0763f;
   --warn-bg: #33270a; --warn-ink: #f2d68d; --warn-line: #6b5415;
   --good: #62d39a; --good-bg: #12301f; --bad: #f08a7d; --bad-bg: #3a1714;
   color-scheme: dark;
@@ -79,6 +79,8 @@ table { border-collapse: collapse; width: 100%; }
 .risk { background: var(--bad-bg); color: var(--ink); border: 1px solid var(--bad); border-radius: 6px; padding: 10px 12px; margin-top: 14px; font-size: 13px; }
 .risk.soft { background: var(--sunk); border-color: var(--line); }
 .risk b { font-weight: 700; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .risk > b:first-child { display: block; margin-bottom: 4px; color: var(--bad); }
 .risk.soft > b:first-child { color: var(--ink2); }
 .risk.fold > b:first-child { cursor: pointer; margin-bottom: 0; display: flex; justify-content: space-between; gap: 8px; }
@@ -240,7 +242,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 @media (prefers-reduced-motion: no-preference) { .register tbody tr, .chip { transition: background .12s; } }
 </style>
 
-<div class="wrap">
+<main class="wrap" id="main">
   <header class="top">
     <div class="brand">
       <h1>Mercek · BIST</h1>
@@ -279,12 +281,15 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   </div>
   <p class="foot" id="liveStamp"></p>
   <p class="foot" id="foot"></p>
-</div>
+</main>
 
 <script>
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
+// Scrollable tables get keyboard focus so they can be scrolled without a mouse.
+new MutationObserver(() => document.querySelectorAll('.scroll:not([tabindex])').forEach(el => { el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', el.querySelector('th')?.textContent?.trim() ? 'Tablo: ' + el.querySelector('th').textContent.trim() : 'Tablo'); }))
+  .observe(document.documentElement, { childList: true, subtree: true });
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = d => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
 const N0 = nf(0), N1 = nf(1), N2 = nf(2);
@@ -450,7 +455,7 @@ function renderFeed() {
     for (const x of r.ins || []) if (x.date >= from) ev.push([x.date, r.c, pill((x.buy || 0) >= (x.sell || 0) ? 'good' : 'bad', (x.buy || 0) >= (x.sell || 0) ? 'Patron alışı' : 'Patron satışı'), `${esc(x.who || '')} ${N0.format(Math.max(x.buy || 0, x.sell || 0))} adet`, x.url]);
   }
   ev.sort((a, b) => b[0].localeCompare(a[0]) || a[1].localeCompare(b[1]));
-  html += `<h3>Son 7 günün bildirimleri <span class="dash" style="font-size:13px">(${ev.length})</span></h3><div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">Hisse</th><th class="l">Olay</th><th class="l">Ayrıntı</th><th></th></tr></thead><tbody>${ev.slice(0, 300).map(e => `<tr><td class="l num">${esc(new Date(e[0]).toLocaleDateString('tr-TR'))}</td><td class="l"><button class="cmp-add" type="button" data-open="${esc(e[1])}">${esc(e[1])}</button></td><td class="l">${e[2]}</td><td class="l wrap">${e[3]}</td><td><a href="${esc(e[4])}" target="_blank" rel="noreferrer">KAP ↗</a></td></tr>`).join('')}</tbody></table></div>`;
+  html += `<h3>Son 7 günün bildirimleri <span class="dash" style="font-size:13px">(${ev.length})</span></h3><div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">Hisse</th><th class="l">Olay</th><th class="l">Ayrıntı</th><th><span class="sr">Bağlantı</span></th></tr></thead><tbody>${ev.slice(0, 300).map(e => `<tr><td class="l num">${esc(new Date(e[0]).toLocaleDateString('tr-TR'))}</td><td class="l"><button class="cmp-add" type="button" data-open="${esc(e[1])}">${esc(e[1])}</button></td><td class="l">${e[2]}</td><td class="l wrap">${e[3]}</td><td><a href="${esc(e[4])}" target="_blank" rel="noreferrer">KAP ↗</a></td></tr>`).join('')}</tbody></table></div>`;
   // Performance after events
   const perf = [];
   for (const r of rows) {
@@ -567,7 +572,7 @@ function ideaRow(r, x, withCode) {
   const p = nowPx(r);
   return `<tr>${withCode ? `<td class="l"><button class="cmp-add" type="button" data-open="${esc(r.c)}">${esc(r.c)}</button></td>` : ''}<td class="l num">${x.d ? esc(new Date(x.d).toLocaleDateString('tr-TR')) : ''}</td><td class="l">${esc(x.b || '—')}${x.h ? ` <small>${esc(x.h)} vade</small>` : ''}<br><small class="dash">${esc(x.via || '')}</small></td><td class="num">${lv(x.e)}</td><td class="num">${(x.t || []).map(lv).join(' / ')}</td><td class="num">${has(x.s) ? lv(x.s) : (x.sp || []).length ? `<span class="dash">destek</span> ${x.sp.map(lv).join(' / ')}` : ''}</td><td class="num">${lv(p)}</td><td class="l">${ideaStatus(r, x)}</td><td><a href="${esc(x.u)}" target="_blank" rel="noreferrer">↗</a></td></tr>`;
 }
-const IDEA_HEAD = withCode => `<thead><tr>${withCode ? '<th class="l">Hisse</th>' : ''}<th class="l">Tarih</th><th class="l">Kurum</th><th>Referans</th><th>Hedef / direnç</th><th>Stop</th><th>Şimdi</th><th class="l">Durum</th><th></th></tr></thead>`;
+const IDEA_HEAD = withCode => `<thead><tr>${withCode ? '<th class="l">Hisse</th>' : ''}<th class="l">Tarih</th><th class="l">Kurum</th><th>Referans</th><th>Hedef / direnç</th><th>Stop</th><th>Şimdi</th><th class="l">Durum</th><th><span class="sr">Bağlantı</span></th></tr></thead>`;
 function callsHtml(r) {
   let out = '';
   const s = tgSummary(r);
@@ -606,7 +611,7 @@ function brokerHtml(r) {
   const extra = callsHtml(r);
   if (!parts.length && !extra) return '';
   const C = DATA.meta.calls || {};
-  return `<div class="risk soft" style="border-color:#7a5cd6"><b style="color:#7a5cd6">Aracı kurum görüşleri</b>${parts.length ? `<ul>${parts.join('')}</ul>` : ''}${extra}<small>Kaynaklar: İş Yatırım tavsiye listesi, Yahoo Finance konsensüsü, kurumların hedef fiyatları için CNBC-e'nin haftalık derlemesi${C.targetsDate ? ` (${esc(new Date(C.targetsDate).toLocaleDateString('tr-TR'))})` : ''}, teknik öneriler ve raporlar için kurum bültenlerini yayımlayan Foreks ile Paratic haberleri. "Durum" bugünkü fiyata göredir; gün içinde stop ya da hedefe değip dönmüş olabilir. Hedef ve stop seviyeleri kurumların görüşüdür; yatırım tavsiyesi değildir.</small></div>`;
+  return `<div class="risk soft" style="border-color:var(--violet)"><b style="color:var(--violet)">Aracı kurum görüşleri</b>${parts.length ? `<ul>${parts.join('')}</ul>` : ''}${extra}<small>Kaynaklar: İş Yatırım tavsiye listesi, Yahoo Finance konsensüsü, kurumların hedef fiyatları için CNBC-e'nin haftalık derlemesi${C.targetsDate ? ` (${esc(new Date(C.targetsDate).toLocaleDateString('tr-TR'))})` : ''}, teknik öneriler ve raporlar için kurum bültenlerini yayımlayan Foreks ile Paratic haberleri. "Durum" bugünkü fiyata göredir; gün içinde stop ya da hedefe değip dönmüş olabilir. Hedef ve stop seviyeleri kurumların görüşüdür; yatırım tavsiyesi değildir.</small></div>`;
 }
 let weeklySort = 'cons', reportBroker = '', reportStockOnly = false;
 function renderWeekly() {
@@ -670,7 +675,7 @@ function renderWeekly() {
   if (feed.length) {
     const kurumlar = [...new Set(feed.map(x => x.b).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
     html += `<h4 style="margin:18px 0 6px">Kurum raporları akışı <span class="dash">(son 7 gün, ${feed.length} rapor, ${kurumlar.length} kurum)</span></h4><form class="alarm"><label for="rpBroker">Kurum</label><select id="rpBroker"><option value="">Tümü</option>${kurumlar.map(k => `<option${k === reportBroker ? ' selected' : ''}>${esc(k)}</option>`).join('')}</select><label><input type="checkbox" id="rpStock"${reportStockOnly ? ' checked' : ''}> yalnızca hisse adı geçenler</label></form>
-    <div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">Kurum</th><th class="l">Rapor</th><th class="l">Hisse</th><th></th></tr></thead><tbody>${feed.filter(x => (!reportBroker || x.b === reportBroker) && (!reportStockOnly || x.c.length)).slice(0, 200).map(x => `<tr><td class="l num">${x.d ? esc(new Date(x.d.slice(0, 10)).toLocaleDateString('tr-TR')) + ' ' + esc(x.d.slice(11, 16)) : ''}</td><td class="l">${esc(x.b || '')}</td><td class="l wrap">${esc(x.t.replace(/^ANALİZ-\s*/, '').replace(/\s*\([^()]*\)\s*$/, ''))}</td><td class="l">${x.c.length ? codeBtns(x.c) : ''}</td><td><a href="${esc(x.u)}" target="_blank" rel="noreferrer">Foreks ↗</a></td></tr>`).join('')}</tbody></table></div>`;
+    <div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">Kurum</th><th class="l">Rapor</th><th class="l">Hisse</th><th><span class="sr">Bağlantı</span></th></tr></thead><tbody>${feed.filter(x => (!reportBroker || x.b === reportBroker) && (!reportStockOnly || x.c.length)).slice(0, 200).map(x => `<tr><td class="l num">${x.d ? esc(new Date(x.d.slice(0, 10)).toLocaleDateString('tr-TR')) + ' ' + esc(x.d.slice(11, 16)) : ''}</td><td class="l">${esc(x.b || '')}</td><td class="l wrap">${esc(x.t.replace(/^ANALİZ-\s*/, '').replace(/\s*\([^()]*\)\s*$/, ''))}</td><td class="l">${x.c.length ? codeBtns(x.c) : ''}</td><td><a href="${esc(x.u)}" target="_blank" rel="noreferrer">Foreks ↗</a></td></tr>`).join('')}</tbody></table></div>`;
   }
   const tgRows = rows.filter(r => tgSummary(r)).map(r => [r, tgSummary(r)]);
   const revs = tgRows.flatMap(([r, s]) => s.rev.map(x => [r, x]));

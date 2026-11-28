@@ -8,6 +8,21 @@ https://github.com/ademakdogan/claude-finance-subagent (commit 36b2820, MIT):
 Changes: tools limited to read-only, model set to `sonnet`, and a
 "Mercek kuralları" section appended.
 
+## Added 2026-11-29
+
+From https://github.com/VoltAgent/awesome-claude-code-subagents (commit
+ed74d11, MIT, Copyright (c) 2025 VoltAgent): `quant-analyst.md`,
+`risk-manager.md`, `accessibility-tester.md`, `ux-microcopy-reviewer.md`
+(the last one credits https://github.com/Clagoss/claude-code-para-disenadores,
+MIT).
+
+From https://github.com/wshobson/agents (commit c96b5f6, MIT, Copyright (c)
+2024 Seth Hobson): `ui-visual-validator.md`.
+
+Same changes as above: read-only tools (Read, Glob, Grep, Bash where a check
+needs to run), model `sonnet`, and a "Mercek kuralları" section. The MIT
+license text below applies to these files with their own copyright lines.
+
 ## License
 
 MIT License
