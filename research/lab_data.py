@@ -1,0 +1,69 @@
+"""Weekly return matrix for the BIST portfolio lab (site/dist/lab.json).
+
+From the committed weekly closes (price-history.json) the last three years of
+weekly simple returns are built for every company, in TL and in US dollars
+(USDTRY from benchmarks.json), plus BIST 100. Risk-free rates come from FRED:
+the US 3-month Treasury yield (DGS3MO) for the dollar view and the OECD
+Turkish immediate interbank rate (IRSTCI01TRM156N, monthly) for the TL view.
+If FRED cannot be reached the rates are left empty and the page asks the
+reader to enter one. The optimisation itself runs in the browser.
+"""
+import csv
+import io
+import json
+import urllib.request
+from datetime import date, timedelta
+
+WEEKS = 156
+EPOCH = date(1970, 1, 1)
+
+
+def fred(series):
+    try:
+        req = urllib.request.Request(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}', headers={'User-Agent': 'Mozilla/5.0 (research script)'})
+        rows = [r for r in csv.reader(io.StringIO(urllib.request.urlopen(req, timeout=30).read().decode())) if len(r) == 2]
+        for d, v in reversed(rows[1:]):
+            try:
+                return {'value': float(v), 'date': d, 'series': series}
+            except ValueError:
+                continue
+    except Exception:
+        return None
+
+
+def build(prices, bench):
+    # Series are weekly but not all on the same weekday: align by calendar week (Monday-based).
+    wk = lambda d: (d + 3) // 7
+    usd = bench.get('USDTRY') if bench else None
+    fx = {wk(d): c for d, c in zip(usd['d'], usd['c'])} if usd else {}
+    last = max(wk(s['d'][-1]) for s in prices.values() if s.get('d'))
+    weeks = list(range(last - WEEKS, last + 1))
+    days = weeks
+    out_tl, out_usd = {}, {}
+
+    def series(s):
+        m = {wk(d): c for d, c in zip(s['d'], s['c'])}
+        px = [m.get(w) for w in weeks]
+        tl = [None if (a is None or b is None or not a) else round(b / a - 1, 4) for a, b in zip(px, px[1:])]
+        us = []
+        for i, (a, b) in enumerate(zip(px, px[1:])):
+            fa, fb = fx.get(days[i]), fx.get(days[i + 1])
+            us.append(None if None in (a, b, fa, fb) or not a else round((b / fb) / (a / fa) - 1, 4))
+        return tl, us
+
+    for code, s in prices.items():
+        tl, us = series(s)
+        if sum(x is not None for x in tl) >= 100:
+            out_tl[code], out_usd[code] = tl, us
+    xu = bench.get('XU100') if bench else None
+    b_tl, b_usd = series(xu) if xu else (None, None)
+    # label each week by its Friday
+    return {'dates': [(EPOCH + timedelta(days=w * 7 + 1)).isoformat() for w in weeks[1:]], 'tl': out_tl, 'usd': out_usd,
+            'bench': {'tl': b_tl, 'usd': b_usd, 'label': 'BIST 100'},
+            'rf': {'usd': fred('DGS3MO'), 'tl': fred('IRSTCI01TRM156N')}}
+
+
+def write(out_dir, prices, bench):
+    lab = build(prices, bench)
+    (out_dir / 'lab.json').write_text(json.dumps(lab, separators=(',', ':')))
+    return len(lab['tl'])

@@ -334,9 +334,16 @@ def main():
         (OUT / path.name).write_bytes(path.read_bytes())
     if (DATA / 'benchmarks.json').exists():
         (OUT / 'benchmarks.json').write_text((DATA / 'benchmarks.json').read_text())
+    # Portfolio lab: weekly returns (TL and USD) and risk-free rates.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('lab_data', ROOT / 'research' / 'lab_data.py')
+    lab = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lab)
+    bench = load('benchmarks.json')['series'] if (DATA / 'benchmarks.json').exists() else {}
+    n_lab = lab.write(OUT, prices, bench)
     live = DATA / 'live.json'
     (OUT / 'live.json').write_text(live.read_text() if live.exists() else '{}')
-    print(f"{len(data['companies'])} şirket · {len(prices)} fiyat serisi · {len(list((OUT / 'smc').glob('*.json')))} SMC · site/dist yazıldı")
+    print(f"{len(data['companies'])} şirket · {len(prices)} fiyat serisi · {n_lab} portföy lab serisi · {len(list((OUT / 'smc').glob('*.json')))} SMC · site/dist yazıldı")
 
 
 if __name__ == '__main__':
