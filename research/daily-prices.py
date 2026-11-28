@@ -1,0 +1,95 @@
+"""Daily prices and traded value for every listed share, from Yahoo Finance.
+
+Downloads five years of daily closes and volumes per code. The full series are
+written to a cache outside the repository (default /tmp/mercek-daily.json.gz,
+used by quant.py in the same run); only a liquidity summary is committed:
+data/liquidity.json with, per code, average daily traded value over 20 and 60
+sessions (million TL, close x volume), the Amihud illiquidity measure (mean
+|daily return| per million TL traded, x1000), and how many of the last 60
+sessions had no trade. A series whose last close is more than 3% away from
+İş Yatırım's close for the same day is discarded.
+"""
+import argparse
+import gzip
+import json
+import statistics
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'data'
+OUT = DATA / 'liquidity.json'
+CACHE = Path('/tmp/mercek-daily.json.gz')
+CHART = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?range=5y&interval=1d'
+ISTANBUL = timezone(timedelta(hours=3))
+
+
+def fetch(code):
+    request = Request(CHART.format(code), headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'})
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=30) as r:
+                res = json.load(r)['chart']['result'][0]
+            q = res['indicators']['quote'][0]
+            days, close, volume = [], [], []
+            for t, c, v in zip(res['timestamp'], q['close'], q['volume']):
+                if c is None or v is None:
+                    continue
+                d = (datetime.fromtimestamp(t, ISTANBUL).date() - datetime(1970, 1, 1).date()).days
+                if days and d == days[-1]:
+                    close[-1], volume[-1] = round(c, 4), v
+                    continue
+                days.append(d)
+                close.append(round(c, 4))
+                volume.append(v)
+            return code, {'d': days, 'c': close, 'v': volume}
+        except (OSError, KeyError, IndexError, TypeError, ValueError):
+            time.sleep(1.5 * (attempt + 1))
+    return code, None
+
+
+def summary(s):
+    traded = [c * v / 1e6 for c, v in zip(s['c'], s['v'])]
+    last20, last60 = traded[-20:], traded[-60:]
+    rets = [abs(b / a - 1) for a, b in zip(s['c'][-61:], s['c'][-60:]) if a]
+    pairs = [(r, t) for r, t in zip(rets, last60[-len(rets):]) if t > 0]
+    return {'adv20': round(statistics.fmean(last20), 2) if last20 else None,
+            'adv60': round(statistics.fmean(last60), 2) if last60 else None,
+            'amihud': round(statistics.fmean(r / t for r, t in pairs) * 1000, 3) if pairs else None,
+            'zero60': sum(1 for v in s['v'][-60:] if v == 0)}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--workers', type=int, default=4)
+    args = parser.parse_args()
+    market = json.loads((DATA / 'market-latest.json').read_text())
+    quotes = {c['code']: c for c in market['companies']}
+    codes = sorted(quotes)
+    series, rejected = {}, []
+    ref_day = (datetime.fromisoformat(market['date']).date() - datetime(1970, 1, 1).date()).days
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        for code, s in pool.map(fetch, codes):
+            if not s or len(s['d']) < 30:
+                continue
+            price = quotes[code].get('price')
+            if price and ref_day in s['d']:
+                close = s['c'][s['d'].index(ref_day)]
+                if abs(close / price - 1) > 0.03:
+                    rejected.append(code)
+                    continue
+            series[code] = s
+    with gzip.open(CACHE, 'wt') as f:
+        json.dump(series, f, separators=(',', ':'))
+    out = {code: summary(s) for code, s in series.items()}
+    OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'source': 'Yahoo Finance günlük',
+                               'unit': 'milyon TL', 'rejected': rejected, 'companies': dict(sorted(out.items()))},
+                              ensure_ascii=False, separators=(',', ':')) + '\n')
+    print(f'{len(series)} günlük seri · {len(rejected)} tutarsız seri atıldı · önbellek {CACHE}')
+
+
+if __name__ == '__main__':
+    main()

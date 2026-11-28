@@ -159,6 +159,7 @@ def companies():
     tk_day = max(takas['days'], default=None)
     flows = load('foreign-flows.json') if (DATA / 'foreign-flows.json').exists() else {'weeks': {}}
     quant = load('quant.json') if (DATA / 'quant.json').exists() else {'risk': {}, 'scores': {}, 'backtest': None}
+    liquidity = load('liquidity.json')['companies'] if (DATA / 'liquidity.json').exists() else {}
     reports_by_code = {}
     for doc in foreks['items'].values():
         for c in doc.get('codes', []):
@@ -280,8 +281,9 @@ def companies():
             row['tk'] = {**tk, 'date': next(d for d in sorted(takas['days'], reverse=True) if any(c in takas['days'][d]['rows'] for c in codes))}
         qr = next((quant['risk'][c] for c in codes if c in quant['risk']), None)
         qs = next((quant['scores'][c] for c in codes if c in quant['scores']), None)
-        if qr or qs:
-            row['q'] = {**({'r': qr} if qr else {}), **({'s': qs} if qs else {})}
+        ql = next((liquidity[c] for c in codes if c in liquidity), None)
+        if qr or qs or ql:
+            row['q'] = {**({'r': qr} if qr else {}), **({'s': qs} if qs else {}), **({'l': ql} if ql else {})}
         rp = sorted((x for c in codes for x in reports_by_code.get(c, [])), key=lambda x: x['d'] or '', reverse=True)
         if rp:
             row['rp'] = rp[:8]

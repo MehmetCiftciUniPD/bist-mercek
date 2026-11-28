@@ -10,18 +10,23 @@ multi-year statements (data/history.json) and today's quotes
 2. Factor scores today, as percentiles across the investable universe:
    momentum (12-1 month return), value (book/price and earnings/price),
    quality (return on equity, accruals: cash flow vs earnings), low volatility,
-   size (smaller = higher) and a composite of momentum, value, quality and
-   low volatility.
+   size (smaller = higher), short-term reversal (last month's losers higher),
+   a composite of momentum, value, quality and low volatility, and the same
+   composite with value and quality ranked within each sector.
 3. Factor backtests: every 4 weeks the universe is sorted into quintiles on
    each factor, equal-weighted, held 4 weeks. Statements are used only after
    they would have been published (annual: from 1 April of the next year,
    9-month: from 15 November, 6-month: from 1 September). Market value in the
    past is the adjusted price times today's share count, which overstates it
    for companies that issued shares since; the universe is today's listed
-   companies, so delisted names are missing (survivorship bias). The smallest
-   30% by market value are left out at each date as a rough liquidity screen.
+   companies, so delisted names are missing (survivorship bias). The 30% with
+   the lowest average daily traded value over the previous 60 sessions are left
+   out at each date (from research/daily-prices.py's cache; market value is the
+   fallback when the cache is missing). Returns are shown gross and net of
+   trading costs (COST per side on the traded weight at each rebalance).
 Output: data/quant.json.
 """
+import gzip
 import json
 import math
 import statistics
@@ -36,7 +41,9 @@ EPOCH = date(1970, 1, 1)
 STEP = 4            # weeks between rebalances
 MIN_HISTORY = 56    # weeks of prices needed before a share can be ranked
 LIQUIDITY_CUT = 0.30
-FACTORS = ['momentum', 'value', 'quality', 'lowvol', 'size', 'composite']
+FACTORS = ['composite', 'compositeSN', 'momentum', 'value', 'quality', 'lowvol', 'size', 'reversal']
+COST = 0.002        # per side, commission + spread + slippage
+DAILY = Path('/tmp/mercek-daily.json.gz')
 AVAILABLE = {'12': (4, 1), '9': (11, 15), '6': (9, 1), '3': (5, 15)}   # period month -> (month, day) of next availability
 
 
@@ -128,7 +135,7 @@ def fundamentals_at(rows, when):
     return out
 
 
-def factor_values(i, codes, px, grid, rows_of, shares):
+def factor_values(i, codes, px, grid, rows_of, shares, adv=None):
     """Raw factor values for each code at grid index i."""
     when = day(grid[i])
     vals = {}
@@ -141,7 +148,9 @@ def factor_values(i, codes, px, grid, rows_of, shares):
         if not mcap:
             continue
         r = returns(window)
-        v = {'mcap': mcap, 'momentum': p[i - 4] / p[i - 52] - 1, 'vol': stdev(r)}
+        v = {'mcap': mcap, 'momentum': p[i - 4] / p[i - 52] - 1, 'vol': stdev(r), 'month': p[i] / p[i - 4] - 1}
+        if adv is not None:
+            v['adv'] = adv(code, grid[i])
         f = fundamentals_at(rows_of.get(code, []), when)
         if f:
             if f.get('equity') and f['equity'] > 0:
@@ -169,8 +178,31 @@ def percentile(values, higher_better=True):
     return out
 
 
-def scores(vals):
+def by_sector(values, sector, higher_better=True):
+    """Percentiles within each sector of at least 5 members; others ranked market-wide."""
+    groups = {}
+    for c, v in values.items():
+        groups.setdefault(sector.get(c) or '?', {})[c] = v
+    out = {}
+    rest = {}
+    for name, g in groups.items():
+        if name != '?' and sum(v is not None for v in g.values()) >= 5:
+            out.update(percentile(g, higher_better) if len([x for x in g.values() if x is not None]) >= 10 else small(g, higher_better))
+        else:
+            rest.update(g)
+    out.update(percentile(rest, higher_better))
+    return out
+
+
+def small(values, higher_better=True):
+    items = sorted((v, c) for c, v in values.items() if v is not None and math.isfinite(v))
+    n = len(items)
+    return {c: (r / (n - 1) * 100 if higher_better else 100 - r / (n - 1) * 100) for r, (v, c) in enumerate(items)} if n > 1 else {}
+
+
+def scores(vals, sector=None):
     """Factor percentiles from raw values (code -> {factor: 0..100})."""
+    sector = sector or {}
     mom = percentile({c: v['momentum'] for c, v in vals.items()})
     bp = percentile({c: v.get('bp') for c, v in vals.items()})
     ep = percentile({c: v.get('ep') for c, v in vals.items()})
@@ -178,6 +210,11 @@ def scores(vals):
     acc = percentile({c: v.get('accrual') for c, v in vals.items()})
     low = percentile({c: v['vol'] for c, v in vals.items()}, higher_better=False)
     size = percentile({c: v['mcap'] for c, v in vals.items()}, higher_better=False)
+    rev = percentile({c: v['month'] for c, v in vals.items()}, higher_better=False)
+    bp_s = by_sector({c: v.get('bp') for c, v in vals.items()}, sector)
+    ep_s = by_sector({c: v.get('ep') for c, v in vals.items()}, sector)
+    roe_s = by_sector({c: v.get('roe') for c, v in vals.items()}, sector)
+    acc_s = by_sector({c: v.get('accrual') for c, v in vals.items()}, sector)
     out = {}
     for c in vals:
         s = {}
@@ -188,24 +225,36 @@ def scores(vals):
         s['quality'] = sum(parts) / len(parts) if parts else None
         s['lowvol'] = low.get(c)
         s['size'] = size.get(c)
+        s['reversal'] = rev.get(c)
         core = [s[k] for k in ('momentum', 'value', 'quality', 'lowvol')]
         s['composite'] = sum(core) / 4 if None not in core else None
+        parts = [x for x in (bp_s.get(c), ep_s.get(c)) if x is not None]
+        vs = sum(parts) / len(parts) if parts else None
+        parts = [x for x in (roe_s.get(c), acc_s.get(c)) if x is not None]
+        qs = sum(parts) / len(parts) if parts else None
+        core = [s['momentum'], vs, qs, s['lowvol']]
+        s['compositeSN'] = sum(core) / 4 if None not in core else None
         out[c] = s
     return out
 
 
-def backtest(grid, px, codes, rows_of, shares, xu, usd):
+def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv):
     """Quintile portfolios per factor, rebalanced every STEP weeks."""
     curves = {f: {q: [1.0] for q in range(1, 6)} for f in FACTORS}
+    net = {f: {q: [1.0] for q in range(1, 6)} for f in FACTORS}
+    held = {f: {q: {} for q in range(1, 6)} for f in FACTORS}     # weights after last period's drift
+    turnover = {f: [] for f in FACTORS}
     universe_curve, bench_curve, dates, counts = [1.0], [1.0], [], []
     start = MIN_HISTORY
     for i in range(start, len(grid) - STEP, STEP):
-        vals = factor_values(i, codes, px, grid, rows_of, shares)
+        vals = factor_values(i, codes, px, grid, rows_of, shares, adv)
         if len(vals) < 50:
             continue
-        cut = sorted(v['mcap'] for v in vals.values())[int(len(vals) * LIQUIDITY_CUT)]
-        vals = {c: v for c, v in vals.items() if v['mcap'] >= cut}
-        sc = scores(vals)
+        key = 'adv' if adv is not None and sum(1 for v in vals.values() if v.get('adv')) > len(vals) * 0.8 else 'mcap'
+        vals = {c: v for c, v in vals.items() if v.get(key)}
+        cut = sorted(v[key] for v in vals.values())[int(len(vals) * LIQUIDITY_CUT)]
+        vals = {c: v for c, v in vals.items() if v[key] >= cut}
+        sc = scores(vals, sector)
         fwd = {}
         for c in vals:
             a, b = px[c][i], px[c][i + STEP]
@@ -224,6 +273,15 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd):
                 members = [c for _, c in ranked[(q - 1) * n // 5: q * n // 5]]
                 r = statistics.fmean(fwd[c] for c in members) if members else 0.0
                 curves[f][q].append(curves[f][q][-1] * (1 + r))
+                target = {c: 1 / len(members) for c in members} if members else {}
+                before = held[f][q]
+                traded = sum(abs(target.get(c, 0) - before.get(c, 0)) for c in set(target) | set(before))
+                if q == 5:
+                    turnover[f].append(traded / 2)
+                net[f][q].append(net[f][q][-1] * (1 - traded * COST) * (1 + r))
+                grown = {c: w * (1 + fwd[c]) for c, w in target.items()}
+                total = sum(grown.values()) or 1
+                held[f][q] = {c: w / total for c, w in grown.items()}
     years = (dates[-1] - dates[0]) / 365.25 if dates else 0
     fx = series_on(dates, {'d': [d for d, v in zip(grid, usd) if v], 'c': [v for v in usd if v]})
     usd_change = fx[-1] / fx[0] if fx and fx[0] and fx[-1] else None
@@ -238,7 +296,7 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd):
                 'maxDD': round(max_drawdown(curve), 4)}
 
     bench_rets = [b / a - 1 for a, b in zip(bench_curve, bench_curve[1:])]
-    result = {'dates': [day(d).isoformat() for d in dates], 'years': round(years, 2), 'avgStocks': round(statistics.fmean(counts)) if counts else 0,
+    result = {'cost': COST, 'liquidity': 'adv60' if adv is not None else 'mcap', 'dates': [day(d).isoformat() for d in dates], 'years': round(years, 2), 'avgStocks': round(statistics.fmean(counts)) if counts else 0,
               'universe': {'curve': [round(x, 4) for x in universe_curve], **stats(universe_curve)},
               'xu100': {'curve': [round(x, 4) for x in bench_curve], **stats(bench_curve)}, 'factors': {}}
     for f in FACTORS:
@@ -249,7 +307,9 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd):
         tstat = mean / (sd / math.sqrt(len(spread))) if sd else None
         beat = sum(1 for a5, b5, a, b in zip(q5, q5[1:], bench_curve, bench_curve[1:]) if b5 / a5 > b / a)
         result['factors'][f] = {
-            'quintiles': {q: {'curve': [round(x, 4) for x in curves[f][q]], **stats(curves[f][q])} for q in range(1, 6)},
+            'quintiles': {q: {'curve': [round(x, 4) for x in curves[f][q]], **stats(curves[f][q]),
+                              'net': {k: v for k, v in stats(net[f][q]).items() if k in ('cagr', 'cagrUsd', 'total')}} for q in range(1, 6)},
+            'turnover': round(statistics.fmean(turnover[f][1:]), 3) if len(turnover[f]) > 1 else None,
             'spread': {'meanPerPeriod': round(mean, 4), 'annual': round((1 + mean) ** (52 / STEP) - 1, 4), 'tstat': round(tstat, 2) if tstat else None,
                        'hitVsXu100': round(beat / len(spread), 3) if spread else None}}
     return result
@@ -267,6 +327,21 @@ def main():
     shares = {c: market[c]['marketCap'] / market[c]['price'] for c in px if c in market and market[c].get('price') and market[c].get('marketCap')}
     rows_of = statements(hist)
     codes = sorted(px)
+    sector = {c: m.get('sector') for c, m in market.items()}
+    adv = None
+    if DAILY.exists():
+        with gzip.open(DAILY, 'rt') as f:
+            daily = json.load(f)
+        traded = {c: (s['d'], [x * v / 1e6 for x, v in zip(s['c'], s['v'])]) for c, s in daily.items()}
+
+        def adv(code, when):
+            if code not in traded:
+                return None
+            days, tv = traded[code]
+            import bisect
+            j = bisect.bisect_right(days, when)
+            window = tv[max(0, j - 60):j]
+            return statistics.fmean(window) if len(window) >= 40 else None
 
     # 1. Risk metrics
     rm = returns(xu)
@@ -287,11 +362,11 @@ def main():
     # 2. Factor scores today (on the last grid date; momentum skips the latest 4 weeks)
     last = len(grid) - 1
     vals = factor_values(last, codes, px, grid, rows_of, shares)
-    sc = scores(vals)
+    sc = scores(vals, sector)
     today = {c: {k: round(v) for k, v in s.items() if v is not None} for c, s in sc.items()}
 
     # 3. Backtests
-    bt = backtest(grid, px, codes, rows_of, shares, xu, usd)
+    bt = backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv)
 
     OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'asOf': day(grid[last]).isoformat(),
                                'method': {'step': STEP, 'liquidityCut': LIQUIDITY_CUT, 'lags': AVAILABLE},
@@ -299,7 +374,7 @@ def main():
     print(f"risk {len(risk)} · skor {len(today)} · test {bt['years']} yıl, ortalama {bt['avgStocks']} hisse")
     for f, v in bt['factors'].items():
         q = v['quintiles']
-        print(f"{f:10s} Q5 yıllık {q[5]['cagr']:+.1%} ({q[5]['cagrUsd']:+.1%} $) · Q1 {q[1]['cagr']:+.1%} · fark yıllık {v['spread']['annual']:+.1%} t={v['spread']['tstat']} · XU100'ü geçme {v['spread']['hitVsXu100']:.0%}")
+        print(f"{f:11s} Q5 yıllık {q[5]['cagr']:+.1%} net {q[5]['net']['cagr']:+.1%} ({q[5]['cagrUsd']:+.1%} $) devir {v['turnover']} · Q1 {q[1]['cagr']:+.1%} · fark yıllık {v['spread']['annual']:+.1%} t={v['spread']['tstat']} · XU100'ü geçme {v['spread']['hitVsXu100']:.0%}")
     print(f"XU100 {bt['xu100']['cagr']:+.1%} ({bt['xu100']['cagrUsd']:+.1%} $) · eşit ağırlıklı evren {bt['universe']['cagr']:+.1%}")
 
 

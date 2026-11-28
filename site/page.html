@@ -482,7 +482,7 @@ function renderCompare() {
     ['Net borç / FAVÖK', r => r.sc?.lev?.ratio, x => N2.format(x) + '×'], ['Özkaynak kârlılığı', r => r.sc?.dupont?.roe ?? r.sc?.bank?.roe ?? r.sc?.fin?.roe, x => pct100(x)],
     ['SMC yapısı', r => r.smc?.trend || null, x => x === 1 ? '▲ Yükseliş' : '▼ Düşüş'], ['SMC bölgesi', r => r.smc?.zone || null, x => ({ premium: 'Premium', discount: 'İndirim', eq: 'Denge' })[x]],
     ['Geri alım / sermaye', r => recentBuyback(r) ? r.bbr ?? null : null, x => '%' + N2.format(x)], ['Fonlardaki pay', r => r.fh?.capital, x => '%' + N1.format(x)],
-    ['Faktör skoru', r => r.q?.s?.composite, x => x + '/100'], ['Beta (1 yıl)', r => r.q?.r?.beta1, x => N2.format(x)],
+    ['Faktör skoru', r => r.q?.s?.composite, x => x + '/100'], ['Sektör içi faktör skoru', r => r.q?.s?.compositeSN, x => x + '/100'], ['Günlük işlem (20 gün)', r => r.q?.l?.adv20, x => N1.format(x) + ' mn TL'], ['Beta (1 yıl)', r => r.q?.r?.beta1, x => N2.format(x)],
     ['Oynaklık (1 yıl)', r => r.q?.r?.vol1, x => '%' + N0.format(x * 100)], ['En büyük düşüş (3 yıl)', r => r.q?.r?.maxDD3, x => '%' + N0.format(x * 100)],
     ['Patron net (30 gün, adet)', r => r.ins ? insiderNet(r) : null, x => `<span class="${x >= 0 ? 'up' : 'down'}">${N0.format(x)}</span>`],
   ];
@@ -740,7 +740,8 @@ async function renderLabView() {
   PL_BASKET = PL_BASKET.filter(c => R[c]);
   const top = rows.filter(r => R[r.c] && has(r.mc)).sort((a, b) => b.mc - a.mc);
   const presets = [['En büyük 10', top.slice(0, 10).map(r => r.c)], ['İzleme listem', [...WATCHLIST].filter(c => R[c])], ['Karşılaştır listem', CMP.filter(c => R[c])],
-    ['Birleşik faktör skoru en yüksek 10', rows.filter(r => R[r.c] && has(r.q?.s?.composite)).sort((a, b) => b.q.s.composite - a.q.s.composite).slice(0, 10).map(r => r.c)],
+    ['Birleşik faktör skoru en yüksek 10', rows.filter(r => R[r.c] && has(r.q?.s?.composite) && liquid(r)).sort((a, b) => b.q.s.composite - a.q.s.composite).slice(0, 10).map(r => r.c)],
+    ['Sektör içi faktör skoru en yüksek 10', rows.filter(r => R[r.c] && has(r.q?.s?.compositeSN) && liquid(r)).sort((a, b) => b.q.s.compositeSN - a.q.s.compositeSN).slice(0, 10).map(r => r.c)],
     ['Her sektörden lider', Object.values(top.reduce((a, r) => { if (r.s && !a[r.s]) a[r.s] = r; return a; }, {})).slice(0, 15).map(r => r.c)]];
   const rfAuto = D.rf && D.rf[PL.basis] ? D.rf[PL.basis].value / 100 : null;
   const rf = PL.rfUser ?? rfAuto ?? 0;
@@ -831,24 +832,28 @@ function plBind(el, presets) {
 }
 
 // --- Factors (quant) -------------------------------------------------------------
-const FACTOR_LABEL = { composite: 'Birleşik skor', momentum: 'Momentum', value: 'Değer', quality: 'Kalite', lowvol: 'Düşük volatilite', size: 'Küçük şirket' };
+const FACTOR_LABEL = { composite: 'Birleşik skor', compositeSN: 'Sektör içi birleşik', momentum: 'Momentum', value: 'Değer', quality: 'Kalite', lowvol: 'Düşük volatilite', size: 'Küçük şirket', reversal: 'Kısa vadeli dönüş' };
+const PROFILE = ['compositeSN', 'composite', 'momentum', 'value', 'quality', 'lowvol', 'size'];
 const FACTOR_NOTE = {
   composite: 'Momentum, değer, kalite ve düşük volatilite puanlarının ortalaması.',
+  compositeSN: 'Birleşik skorun aynısı, ama değer ve kalite her hissenin kendi sektörü içinde sıralanır (en az 5 şirketli sektörlerde). Böylece bankalar, holdingler gibi yapısal olarak ucuz görünen sektörler skoru ele geçirmez.',
+  reversal: 'Geçen ayın getirisi; en çok düşen yüksek puan alır. Gelişmekte olan piyasalarda kısa vadeli geri dönüşü ölçer. Devir hızı çok yüksektir, maliyete duyarlıdır.',
   momentum: 'Son 12 ayın getirisi, son 1 ay hariç (kısa vadeli dönüşü dışarıda bırakmak için).',
   value: 'Defter değeri / piyasa değeri ve son yıllık net kâr / piyasa değeri; bilanço yayımlandıktan sonra kullanılır.',
   quality: 'Özkaynak kârlılığı ve faaliyet nakit akışının net kârı ne kadar karşıladığı.',
   lowvol: 'Son 52 haftanın haftalık getiri oynaklığı; düşük olan yüksek puan alır.',
   size: 'Piyasa değeri; küçük olan yüksek puan alır.' };
-let QUANT = null, quantFactor = 'composite';
+let QUANT = null, quantFactor = 'compositeSN';
 const qGet = () => QUANT || (QUANT = fetch('quant.json').then(x => x.ok ? x.json() : null).catch(() => null));
 const scoreBar = v => has(v) ? `<span class="qbar"><i style="width:${v}%;background:${v >= 70 ? 'var(--pos)' : v <= 30 ? 'var(--neg)' : 'var(--ink3, #999)'}"></i></span><span class="num">${v}</span>` : DASH;
 function quantHtml(r) {
   const q = r.q; if (!q) return '';
   const s = q.s || {}, k = q.r || {};
-  const facts = ['composite', 'momentum', 'value', 'quality', 'lowvol', 'size'].filter(f => has(s[f]));
+  const facts = PROFILE.filter(f => has(s[f]));
+  const l = q.l || {};
   const risk = [['Beta (1 yıl)', k.beta1, v => N2.format(v)], ['Beta (3 yıl)', k.beta3, v => N2.format(v)], ['Düşüş betası', k.downBeta, v => N2.format(v)],
-    ['Yıllık oynaklık (1 yıl)', k.vol1, v => '%' + N0.format(v * 100)], ['En büyük düşüş (3 yıl)', k.maxDD3, v => '%' + N0.format(v * 100)], ['XU100 ile korelasyon', k.corr1, v => N2.format(v)]].filter(x => has(x[1]));
-  return `<div class="risk soft"><b>Quant profili</b>${facts.length ? `<table class="ledger" style="margin-top:6px"><tbody>${facts.map(f => `<tr><td class="l">${FACTOR_LABEL[f]}</td><td class="l">${scoreBar(s[f])}</td></tr>`).join('')}</tbody></table>` : ''}${risk.length ? `<p style="margin:8px 0 2px">${risk.map(([l, v, fmt]) => `${l}: <b class="num" style="display:inline;color:inherit">${fmt(v)}</b>`).join(' · ')}</p>` : ''}<small>Puanlar 0–100, bugün işlem gören tüm hisseler arasındaki sıra (100 en iyi). Beta 1'in üstündeyse hisse endeksten daha sert hareket etmiş demektir. Haftalık kapanışlardan hesaplanır. Faktörlerin geçmişte nasıl çalıştığı "Faktörler" sekmesinde.</small></div>`;
+    ['Yıllık oynaklık (1 yıl)', k.vol1, v => '%' + N0.format(v * 100)], ['En büyük düşüş (3 yıl)', k.maxDD3, v => '%' + N0.format(v * 100)], ['XU100 ile korelasyon', k.corr1, v => N2.format(v)], ['Günlük ortalama işlem (20 gün)', l.adv20, v => N1.format(v) + ' mn TL'], ['Fiyat etkisi (Amihud)', l.amihud, v => v.toFixed(3).replace('.', ',')]].filter(x => has(x[1]));
+  return `<div class="risk soft"><b>Quant profili</b>${facts.length ? `<table class="ledger" style="margin-top:6px"><tbody>${facts.map(f => `<tr><td class="l">${FACTOR_LABEL[f]}</td><td class="l">${scoreBar(s[f])}</td></tr>`).join('')}</tbody></table>` : ''}${risk.length ? `<p style="margin:8px 0 2px">${risk.map(([l, v, fmt]) => `${l}: <b class="num" style="display:inline;color:inherit">${fmt(v)}</b>`).join(' · ')}</p>` : ''}<small>Puanlar 0–100, bugün işlem gören tüm hisseler arasındaki sıra (100 en iyi). Beta 1'in üstündeyse hisse endeksten daha sert hareket etmiş demektir. Fiyat etkisi: 1 milyon TL'lik işlemin fiyatı ortalama ne kadar oynattığı (binde); yüksekse hisse sığdır. Haftalık kapanışlardan ve Yahoo günlük işlem hacminden hesaplanır. Faktörlerin geçmişte nasıl çalıştığı "Faktörler" sekmesinde.</small></div>`;
 }
 function qChart(series, labels, colors) {
   const all = series.flat().filter(has), hi = Math.max(...all) * 1.05, lo = Math.min(...all) * 0.95;
@@ -859,6 +864,21 @@ function qChart(series, labels, colors) {
   labels.forEach((d, i) => { if (i > 0 && d.slice(0, 4) !== labels[i - 1].slice(0, 4)) g += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle">${d.slice(0, 4)}</text>`; });
   series.forEach((s, j) => { g += `<path d="M${s.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('L')}" fill="none" stroke="${colors[j]}" stroke-width="${j === 0 || j === 4 ? 2.2 : 1.2}"${j === 5 ? ' stroke-dasharray="4 3"' : ''}></path>`; });
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Faktör portföylerinin birikimli getirisi">${g}</svg>`;
+}
+// Liquid = average daily traded value above the 30th percentile, the backtest's screen.
+let LIQ_CUT = null;
+function liquid(r) {
+  if (LIQ_CUT === null) { const v = rows.map(x => x.q?.l?.adv20).filter(has).sort((a, b) => a - b); LIQ_CUT = v.length ? v[Math.floor(v.length * 0.3)] : 0; }
+  return has(r.q?.l?.adv20) && r.q.l.adv20 >= LIQ_CUT;
+}
+const READY = {};
+function readyLists() {
+  let out = '<h3>Faktörlere göre hazır listeler</h3><p class="note">Her faktörde bugün puanı en yüksek 10 likit hisse. İzleme listenize ekleyebilir ya da Portföy Lab\'da ağırlıklarını hesaplatabilirsiniz.</p><div class="cards">';
+  for (const f of ['compositeSN', 'composite', 'momentum', 'value', 'quality', 'lowvol']) {
+    READY[f] = rows.filter(r => has(r.q?.s?.[f]) && liquid(r)).sort((a, b) => b.q.s[f] - a.q.s[f]).slice(0, 10).map(r => r.c);
+    out += `<div class="card"><h4>${FACTOR_LABEL[f]}</h4>${codeBtns(READY[f])}<p style="margin:8px 0 0"><button type="button" class="chip" data-qwatch="${f}">İzleme listesine ekle</button> <button type="button" class="chip" data-qlab="${f}">Portföy Lab'da aç</button></p></div>`;
+  }
+  return out + '</div>';
 }
 async function renderFactors() {
   const el = $('viewFactors');
@@ -873,17 +893,21 @@ async function renderFactors() {
   <p style="margin:8px 0">${esc(FACTOR_NOTE[quantFactor])}</p>
   <div class="price">${qChart([1, 2, 3, 4, 5].map(i => q[i].curve).concat([B.xu100.curve]), B.dates, colors)}</div>
   <p class="note"><span class="legend-dot" style="background:var(--pos)"></span>En iyi dilim (Q5) · <span class="legend-dot" style="background:var(--neg)"></span>en kötü dilim (Q1) · ara dilimler soluk · kesikli çizgi BIST 100. Başlangıç = 100, logaritmik ölçek, TL, temettü hariç.</p>
-  <div class="scroll"><table class="ledger"><thead><tr><th class="l">Portföy</th><th>Toplam</th><th>Yıllık (TL)</th><th>Yıllık ($)</th><th>Oynaklık</th><th>En büyük düşüş</th></tr></thead><tbody>
-  ${[5, 4, 3, 2, 1].map(i => `<tr><td class="l">Q${i}${i === 5 ? ' (en iyi)' : i === 1 ? ' (en kötü)' : ''}</td><td>${pct(q[i].total)}</td><td>${pct(q[i].cagr)}</td><td>${pct(q[i].cagrUsd)}</td><td class="num">%${N0.format(q[i].vol * 100)}</td><td>${pct(q[i].maxDD)}</td></tr>`).join('')}
-  <tr><td class="l">Eşit ağırlıklı tüm hisseler</td><td>${pct(B.universe.total)}</td><td>${pct(B.universe.cagr)}</td><td>${pct(B.universe.cagrUsd)}</td><td class="num">%${N0.format(B.universe.vol * 100)}</td><td>${pct(B.universe.maxDD)}</td></tr>
-  <tr><td class="l">BIST 100</td><td>${pct(B.xu100.total)}</td><td>${pct(B.xu100.cagr)}</td><td>${pct(B.xu100.cagrUsd)}</td><td class="num">%${N0.format(B.xu100.vol * 100)}</td><td>${pct(B.xu100.maxDD)}</td></tr></tbody></table></div>
+  <div class="scroll"><table class="ledger"><thead><tr><th class="l">Portföy</th><th>Toplam</th><th>Yıllık (TL)</th><th>Maliyet sonrası</th><th>Yıllık ($)</th><th>Oynaklık</th><th>En büyük düşüş</th></tr></thead><tbody>
+  ${[5, 4, 3, 2, 1].map(i => `<tr><td class="l">Q${i}${i === 5 ? ' (en iyi)' : i === 1 ? ' (en kötü)' : ''}</td><td>${pct(q[i].total)}</td><td>${pct(q[i].cagr)}</td><td>${pct(q[i].net?.cagr)}</td><td>${pct(q[i].cagrUsd)}</td><td class="num">%${N0.format(q[i].vol * 100)}</td><td>${pct(q[i].maxDD)}</td></tr>`).join('')}
+  <tr><td class="l">Eşit ağırlıklı tüm hisseler</td><td>${pct(B.universe.total)}</td><td>${pct(B.universe.cagr)}</td><td></td><td>${pct(B.universe.cagrUsd)}</td><td class="num">%${N0.format(B.universe.vol * 100)}</td><td>${pct(B.universe.maxDD)}</td></tr>
+  <tr><td class="l">BIST 100</td><td>${pct(B.xu100.total)}</td><td>${pct(B.xu100.cagr)}</td><td></td><td>${pct(B.xu100.cagrUsd)}</td><td class="num">%${N0.format(B.xu100.vol * 100)}</td><td>${pct(B.xu100.maxDD)}</td></tr></tbody></table></div>
+  <p class="note">Maliyet sonrası: her dengelemede alınıp satılan ağırlık başına %${N1.format((B.cost || 0.002) * 100)} (komisyon, alış-satış farkı, fiyat kayması). Q5 her dengelemede portföyün ortalama %${N0.format((F.turnover || 0) * 100)}'ini değiştiriyor.</p>
   <p class="note">Q5–Q1 farkı yıllık ${pct(F.spread.annual)}; t-istatistiği ${has(F.spread.tstat) ? N2.format(F.spread.tstat) : '—'} ${has(F.spread.tstat) && Math.abs(F.spread.tstat) >= 2 ? '(istatistiksel olarak anlamlı)' : '(2’nin altında: fark şansla açıklanabilir; 4 yıl bu sınama için kısa)'}. Q5, 4 haftalık dönemlerin %${N0.format((F.spread.hitVsXu100 || 0) * 100)}'ünde BIST 100'ü geçti.</p>
-  <h3>Faktörlerin özeti</h3><div class="scroll"><table class="ledger"><thead><tr><th class="l">Faktör</th><th>Q5 yıllık (TL)</th><th>Q5 yıllık ($)</th><th>Q1 yıllık</th><th>Q5–Q1 yıllık</th><th>t</th></tr></thead><tbody>${Object.entries(B.factors).map(([f, v]) => `<tr><td class="l"><button class="cmp-add" type="button" data-qf="${f}">${FACTOR_LABEL[f]}</button></td><td>${pct(v.quintiles[5].cagr)}</td><td>${pct(v.quintiles[5].cagrUsd)}</td><td>${pct(v.quintiles[1].cagr)}</td><td>${pct(v.spread.annual)}</td><td class="num">${has(v.spread.tstat) ? N2.format(v.spread.tstat) : ''}</td></tr>`).join('')}</tbody></table></div>`;
-  const ranked = rows.filter(r => has(r.q?.s?.[quantFactor])).sort((a, b) => b.q.s[quantFactor] - a.q.s[quantFactor]);
-  html += `<h3>Bugün ${esc(FACTOR_LABEL[quantFactor])} puanı en yüksek 30 hisse</h3><div class="scroll"><table class="ledger"><thead><tr><th class="l">Hisse</th>${['composite', 'momentum', 'value', 'quality', 'lowvol', 'size'].map(f => `<th class="l">${FACTOR_LABEL[f]}</th>`).join('')}<th>Beta</th><th>Oynaklık</th></tr></thead><tbody>${ranked.slice(0, 30).map(r => `<tr><td class="l"><button class="cmp-add" type="button" data-open="${esc(r.c)}">${esc(r.c)}</button></td>${['composite', 'momentum', 'value', 'quality', 'lowvol', 'size'].map(f => `<td class="l">${scoreBar(r.q.s[f])}</td>`).join('')}<td class="num">${has(r.q.r?.beta1) ? N2.format(r.q.r.beta1) : ''}</td><td class="num">${has(r.q.r?.vol1) ? '%' + N0.format(r.q.r.vol1 * 100) : ''}</td></tr>`).join('')}</tbody></table></div>
-  <p class="note"><b>Sınırlar:</b> Geçmiş piyasa değeri bugünkü pay sayısıyla hesaplanır (sonradan sermaye artırımı yapan şirketlerde abartılı olur). Evren bugün işlem gören şirketlerdir; borsadan çıkanlar yoktur, bu da sonuçları olduğundan iyi gösterebilir. Her tarihte piyasa değeri en küçük %30 likidite için dışarıda bırakılır. İşlem maliyeti, vergi ve temettü dahil değildir. Bilançolar yayımlanmış sayılacakları tarihten sonra kullanılır (yıllık: 1 Nisan, 9 aylık: 15 Kasım, 6 aylık: 1 Eylül). Yüksek enflasyon döneminde TL getirileri yanıltıcı olabilir; dolar sütununa da bakın. Yatırım tavsiyesi değildir.</p>`;
+  <h3>Faktörlerin özeti</h3><div class="scroll"><table class="ledger"><thead><tr><th class="l">Faktör</th><th>Q5 yıllık (TL)</th><th>Maliyet sonrası</th><th>Q5 yıllık ($)</th><th>Q1 yıllık</th><th>Q5–Q1 yıllık</th><th>t</th><th>Devir</th></tr></thead><tbody>${Object.entries(B.factors).map(([f, v]) => `<tr><td class="l"><button class="cmp-add" type="button" data-qf="${f}">${FACTOR_LABEL[f]}</button></td><td>${pct(v.quintiles[5].cagr)}</td><td>${pct(v.quintiles[5].net?.cagr)}</td><td>${pct(v.quintiles[5].cagrUsd)}</td><td>${pct(v.quintiles[1].cagr)}</td><td>${pct(v.spread.annual)}</td><td class="num">${has(v.spread.tstat) ? `${Math.abs(v.spread.tstat) >= 2 ? '<b>' : ''}${N2.format(v.spread.tstat)}${Math.abs(v.spread.tstat) >= 2 ? '</b>' : ''}` : ''}</td><td class="num">${has(v.turnover) ? '%' + N0.format(v.turnover * 100) : ''}</td></tr>`).join('')}</tbody></table></div><p class="note">t ≥ 2 kalın. Sekiz faktör aynı veride denendiği için biri şans eseri de anlamlı çıkabilir; tek başına bir sonuca güvenmeyin.</p>`;
+  html += readyLists();
+  const ranked = rows.filter(r => has(r.q?.s?.[quantFactor]) && liquid(r)).sort((a, b) => b.q.s[quantFactor] - a.q.s[quantFactor]);
+  html += `<h3>Bugün ${esc(FACTOR_LABEL[quantFactor])} puanı en yüksek 30 hisse <span class="dash" style="font-size:13px">(likit olanlar)</span></h3><div class="scroll"><table class="ledger"><thead><tr><th class="l">Hisse</th>${PROFILE.map(f => `<th class="l">${FACTOR_LABEL[f]}</th>`).join('')}<th>Beta</th><th>Oynaklık</th><th>Günlük işlem</th></tr></thead><tbody>${ranked.slice(0, 30).map(r => `<tr><td class="l"><button class="cmp-add" type="button" data-open="${esc(r.c)}">${esc(r.c)}</button></td>${PROFILE.map(f => `<td class="l">${scoreBar(r.q.s[f])}</td>`).join('')}<td class="num">${has(r.q.r?.beta1) ? N2.format(r.q.r.beta1) : ''}</td><td class="num">${has(r.q.r?.vol1) ? '%' + N0.format(r.q.r.vol1 * 100) : ''}</td><td class="num">${has(r.q.l?.adv20) ? N0.format(r.q.l.adv20) + ' mn' : ''}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note"><b>Sınırlar:</b> Geçmiş piyasa değeri bugünkü pay sayısıyla hesaplanır (sonradan sermaye artırımı yapan şirketlerde abartılı olur). Evren bugün işlem gören şirketlerdir; borsadan çıkanlar yoktur, bu da sonuçları olduğundan iyi gösterebilir. Her tarihte son 60 günün ortalama işlem hacmi en düşük %30 dışarıda bırakılır (Yahoo günlük verisi). "Maliyet sonrası" sütunu dışında işlem maliyeti; hiçbir sütunda vergi ve temettü dahil değildir. Bilançolar yayımlanmış sayılacakları tarihten sonra kullanılır (yıllık: 1 Nisan, 9 aylık: 15 Kasım, 6 aylık: 1 Eylül). Yüksek enflasyon döneminde TL getirileri yanıltıcı olabilir; dolar sütununa da bakın. Yatırım tavsiyesi değildir.</p>`;
   el.innerHTML = html;
   el.querySelectorAll('[data-qf]').forEach(b => b.addEventListener('click', () => { quantFactor = b.dataset.qf; renderFactors(); }));
+  el.querySelectorAll('[data-qwatch]').forEach(b => b.addEventListener('click', () => { for (const c of READY[b.dataset.qwatch]) if (!WATCHLIST.has(c)) toggleWatch(c); b.textContent = 'İzleme listesine eklendi ✓'; }));
+  el.querySelectorAll('[data-qlab]').forEach(b => b.addEventListener('click', () => { PL_BASKET = READY[b.dataset.qlab].slice(0, 15); plSave(); showView('lab'); }));
 }
 function showView(v) {
   state.view = v;
@@ -955,6 +979,8 @@ const SCREENS = [
   ['f3', 'Kurumsal fon %3+', funds3],
   ['ipo', 'Son 1 yılın halka arzları', ipoRecent],
   ['qc', 'Faktör skoru 80+', r => (r.q?.s?.composite ?? 0) >= 80],
+  ['qsn', 'Sektör içi skor 80+ (likit)', r => (r.q?.s?.compositeSN ?? 0) >= 80 && liquid(r)],
+  ['liq', 'Likit (günlük işlem ≥ 50 mn TL)', r => (r.q?.l?.adv20 ?? 0) >= 50],
   ['qlb', 'Düşük beta (< 0,7)', r => has(r.q?.r?.beta1) && r.q.r.beta1 < 0.7],
   ['tk', 'Kurumsal takas girişi (gün)', r => (r.tk?.d?.t ?? 0) > 0],
   ['fr', 'Yabancı payı artıyor (hafta)', r => (r.fr?.w ?? 0) >= 0.5 || (r.fr?.streak ?? 0) >= 5],

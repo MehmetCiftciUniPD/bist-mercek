@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-29T02:21+03:00",
+ "checkedAt": "2026-11-29T02:28+03:00",
  "checks": [
   {
    "name": "prices",
@@ -206,13 +206,25 @@
    "problem": null
   },
   {
+   "name": "liquidity",
+   "label": "Günlük işlem hacmi (Yahoo)",
+   "file": "liquidity.json",
+   "maxAge": 3,
+   "min": 400,
+   "ok": true,
+   "latest": "2026-11-29T02:25+03:00",
+   "age": 0,
+   "n": 627,
+   "problem": null
+  },
+  {
    "name": "quant",
    "label": "Quant ölçüleri ve faktör testi",
    "file": "quant.json",
    "maxAge": 3,
    "min": 300,
    "ok": true,
-   "latest": "2026-11-29T02:19+03:00",
+   "latest": "2026-11-29T02:26+03:00",
    "age": 0,
    "n": 564,
    "problem": null

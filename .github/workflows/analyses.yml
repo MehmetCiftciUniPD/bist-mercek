@@ -59,7 +59,9 @@ jobs:
       - name: Quant ölçülerini ve faktör testini hesapla
         if: github.event.schedule != '*/15 7-15 * * 1-5'
         continue-on-error: true
-        run: python research/quant.py
+        run: |
+          python research/daily-prices.py
+          python research/quant.py
       - name: Tasfiyedeki fonların hisselerini al
         if: github.event.schedule != '*/15 7-15 * * 1-5'
         continue-on-error: true
@@ -119,7 +121,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ai-analyses.json data/market-latest.json data/scorecard.json data/price-history.json data/price-history-gaps.json data/smc-summary.json data/benchmarks.json data/buybacks.json data/fund-transfers.json data/fund-holdings.json data/insider-trades.json data/daily-summary.json data/market-events.json data/spk-actions.json data/broker-reports.json data/broker-calls.json data/foreks-reports.json data/foreign-ratios.json data/broker-scorecard.json data/health.json data/takas.json data/foreign-flows.json data/quant.json 2>/dev/null || true
+          git add data/ai-analyses.json data/market-latest.json data/scorecard.json data/price-history.json data/price-history-gaps.json data/smc-summary.json data/benchmarks.json data/buybacks.json data/fund-transfers.json data/fund-holdings.json data/insider-trades.json data/daily-summary.json data/market-events.json data/spk-actions.json data/broker-reports.json data/broker-calls.json data/foreks-reports.json data/foreign-ratios.json data/broker-scorecard.json data/health.json data/takas.json data/foreign-flows.json data/quant.json data/liquidity.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Update market data"
             git push origin HEAD:main

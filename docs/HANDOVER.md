@@ -2,6 +2,25 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-11-28 · Claude Code · quant: liquidity, sector-neutral, costs, ready lists
+
+- `research/daily-prices.py`: 5 years of Yahoo daily close and volume for every
+  code (4 threads, ~1 min). Full series go to `/tmp/mercek-daily.json.gz`
+  (not committed, rebuilt each run, read by quant.py in the same step); only
+  `data/liquidity.json` (ADV20/60 in mn TL, Amihud, zero-volume days) is
+  committed. Series off İş Yatırım's close by >3% are dropped.
+- `quant.py`: liquidity screen now uses 60-session ADV at each rebalance
+  (market value fallback without the cache); new factors `compositeSN`
+  (value and quality ranked within sectors of ≥5 names) and `reversal`;
+  returns net of 0.2% per side on traded weight, and Q5 turnover. Result
+  Dec 2022–Nov 2026: compositeSN Q5 +28.9%/yr net, spread t=2.61; reversal
+  spread t=-2.8 (last month's losers keep losing). Eight factors were tested
+  on the same data; the page says so.
+- Site: Factors view shows net returns and turnover, ready top-10 lists per
+  factor (liquid names) with "add to watchlist" and "open in Portföy Lab";
+  filters "Sektör içi skor 80+ (likit)" and "Likit"; quant box shows ADV and
+  Amihud; two Lab presets use liquid names.
+
 ## 2026-11-28 · Claude Code · quant: risk, factor scores, factor backtests
 
 - `research/quant.py` → `data/quant.json` (site copies the backtest to
