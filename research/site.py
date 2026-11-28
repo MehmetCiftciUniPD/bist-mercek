@@ -158,6 +158,7 @@ def companies():
     takas = load('takas.json') if (DATA / 'takas.json').exists() else {'days': {}}
     tk_day = max(takas['days'], default=None)
     flows = load('foreign-flows.json') if (DATA / 'foreign-flows.json').exists() else {'weeks': {}}
+    quant = load('quant.json') if (DATA / 'quant.json').exists() else {'risk': {}, 'scores': {}, 'backtest': None}
     reports_by_code = {}
     for doc in foreks['items'].values():
         for c in doc.get('codes', []):
@@ -277,6 +278,10 @@ def companies():
         tk = next((takas['days'][d]['rows'][c] for d in sorted(takas['days'], reverse=True)[:5] for c in codes if c in takas['days'][d]['rows']), None)
         if tk:
             row['tk'] = {**tk, 'date': next(d for d in sorted(takas['days'], reverse=True) if any(c in takas['days'][d]['rows'] for c in codes))}
+        qr = next((quant['risk'][c] for c in codes if c in quant['risk']), None)
+        qs = next((quant['scores'][c] for c in codes if c in quant['scores']), None)
+        if qr or qs:
+            row['q'] = {**({'r': qr} if qr else {}), **({'s': qs} if qs else {})}
         rp = sorted((x for c in codes for x in reports_by_code.get(c, [])), key=lambda x: x['d'] or '', reverse=True)
         if rp:
             row['rp'] = rp[:8]
@@ -332,6 +337,9 @@ def main():
             (OUT / 'smc' / path.name).write_text(path.read_text())
     for path in (ROOT / 'site' / 'static').glob('*'):
         (OUT / path.name).write_bytes(path.read_bytes())
+    if (DATA / 'quant.json').exists():
+        q = json.loads((DATA / 'quant.json').read_text())
+        (OUT / 'quant.json').write_text(json.dumps({k: q[k] for k in ('generatedAt', 'asOf', 'method', 'backtest')}, separators=(',', ':')))
     if (DATA / 'benchmarks.json').exists():
         (OUT / 'benchmarks.json').write_text((DATA / 'benchmarks.json').read_text())
     # Portfolio lab: weekly returns (TL and USD) and risk-free rates.

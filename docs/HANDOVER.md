@@ -2,6 +2,26 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-11-28 · Claude Code · quant: risk, factor scores, factor backtests
+
+- `research/quant.py` → `data/quant.json` (site copies the backtest to
+  `site/dist/quant.json`, fetched by the "Faktörler" view; per-share risk and
+  scores go into `data.json` as `q`). Runs in the workflow on non-live runs.
+- Risk: 1y/3y annualised volatility, beta and correlation to XU100, downside
+  beta, 3y max drawdown, from weekly closes aligned to the XU100 grid.
+- Factor scores (percentiles today): momentum 12-1, value (B/P, E/P), quality
+  (ROE, cash-flow accruals), low volatility, size, composite of the first four.
+- Backtest: quintiles every 4 weeks, equal weight, smallest 30% by market value
+  dropped; statements used only after availability dates (annual 1 Apr, 9M
+  15 Nov, 6M 1 Sep). Known biases are listed in the docstring and on the page
+  (today's share count for past market value, survivorship, no costs). Over
+  Dec 2022–Nov 2026 no factor spread is significant (t < 2); composite best.
+- Complements Portföy Lab (another session, `pl*` functions): only a preset
+  "Birleşik faktör skoru en yüksek 10" was added there.
+- Site: "Faktörler" view, "Quant profili" box in the stock file, filters
+  "Faktör skoru 80+" and "Düşük beta", compare rows for score, beta, volatility
+  and drawdown.
+
 ## 2026-11-28 · Claude Code · Portföy Lab
 
 - New view "Portföy Lab" (`site/page.html`, functions prefixed `pl`): in-browser

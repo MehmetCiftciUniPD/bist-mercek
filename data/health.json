@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-29T02:09+03:00",
+ "checkedAt": "2026-11-29T02:21+03:00",
  "checks": [
   {
    "name": "prices",
@@ -203,6 +203,18 @@
    "latest": "2026-11-20",
    "age": 9,
    "n": 1,
+   "problem": null
+  },
+  {
+   "name": "quant",
+   "label": "Quant ölçüleri ve faktör testi",
+   "file": "quant.json",
+   "maxAge": 3,
+   "min": 300,
+   "ok": true,
+   "latest": "2026-11-29T02:19+03:00",
+   "age": 0,
+   "n": 564,
    "problem": null
   },
   {
