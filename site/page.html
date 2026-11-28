@@ -268,7 +268,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 
   <div id="viewList">
   <div class="controls">
-    <input type="search" id="q" placeholder="Kod veya şirket adı ara" aria-label="Şirket ara">
+    <input type="search" id="q" placeholder="Kod veya şirket adı ara  ( / )" aria-label="Şirket ara" aria-keyshortcuts="/">
     <select id="sector" aria-label="Sektör"></select>
     <div id="chips" role="group" aria-label="Tarama" style="flex-basis:100%"></div>
     <span class="count" id="count"></span>
@@ -287,6 +287,8 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
+// Search ignores Turkish letters and case: "turk hava", "TÜRK HAVA" and "thy" all find THYAO.
+const fold = t => String(t || '').toLocaleLowerCase('tr-TR').replace(/[çğıöşüâîû]/g, c => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' })[c]).replace(/i̇/g, 'i');
 // Scrollable tables get keyboard focus so they can be scrolled without a mouse.
 new MutationObserver(() => document.querySelectorAll('.scroll:not([tabindex])').forEach(el => { el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', el.querySelector('th')?.textContent?.trim() ? 'Tablo: ' + el.querySelector('th').textContent.trim() : 'Tablo'); }))
   .observe(document.documentElement, { childList: true, subtree: true });
@@ -933,7 +935,10 @@ async function renderFactors() {
   el.querySelectorAll('[data-qwatch]').forEach(b => b.addEventListener('click', () => { for (const c of READY[b.dataset.qwatch]) if (!WATCHLIST.has(c)) toggleWatch(c); b.textContent = 'İzleme listesine eklendi ✓'; }));
   el.querySelectorAll('[data-qlab]').forEach(b => b.addEventListener('click', () => { PL_BASKET = READY[b.dataset.qlab].slice(0, 15); plSave(); showView('lab'); }));
 }
-function showView(v) {
+const VIEW_SLUG = { list: '', feed: 'akis', sectors: 'sektorler', compare: 'karsilastir', weekly: 'haftalik', lab: 'portfoy-lab', factors: 'faktorler' };
+function showView(v, fromLink) {
+  if (!fromLink && v !== 'list' && location.hash !== '#/' + VIEW_SLUG[v]) history.pushState(null, '', '#/' + VIEW_SLUG[v]);
+  if (!fromLink && v === 'list' && location.hash.startsWith('#/')) history.pushState(null, '', location.pathname + location.search);
   state.view = v;
   document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
   $('viewList').hidden = v !== 'list'; $('viewFeed').hidden = v !== 'feed'; $('viewSectors').hidden = v !== 'sectors'; $('viewCompare').hidden = v !== 'compare'; $('viewWeekly').hidden = v !== 'weekly'; $('viewLab').hidden = v !== 'lab'; $('viewFactors').hidden = v !== 'factors';
@@ -1089,7 +1094,7 @@ function spark(r) {
 }
 
 function visible() {
-  const q = state.q.trim().toLocaleLowerCase('tr-TR');
+  const q = fold(state.q.trim());
   const active = SCREENS.filter(s => state.screens.has(s[0])).map(s => s[2]);
   const screen = r => active.every(f => f(r));
   const get = COLS.find(c => c[0] === state.sort)[3];
@@ -1600,6 +1605,13 @@ function select(r, fromHash) {
 }
 function closeFile() { document.body.classList.remove('open'); }
 function fromHash() {
+  if (location.hash.startsWith('#/')) {
+    const v = Object.keys(VIEW_SLUG).find(k => VIEW_SLUG[k] === location.hash.slice(2));
+    if (v) showView(v, true);
+    return;
+  }
+  if (state.view !== 'list' && location.hash.length > 1) showView('list', true);
+  if (location.hash.length <= 1 && state.view !== 'list') { showView('list', true); return; }
   const r = rows.find(x => x.c === location.hash.slice(1).toUpperCase());
   if (r) select(r, true);
 }
@@ -1670,6 +1682,12 @@ $('chips').addEventListener('click', e => {
   renderRegister();
 });
 window.addEventListener('hashchange', fromHash);
+window.addEventListener('popstate', fromHash);
+// "/" jumps to the search box from anywhere except a text field.
+window.addEventListener('keydown', e => {
+  if (e.key !== '/' || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return;
+  e.preventDefault(); if (state.view !== 'list') showView('list'); $('q').focus(); $('q').select();
+});
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 window.addEventListener('keydown', e => { if (e.key === 'Escape') closeFile(); });
 
@@ -1678,7 +1696,7 @@ Promise.all([fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status)
   ANALYSES = analyses || {};
   DATA = data;
   rows = data.companies;
-  for (const r of rows) { r.d = derive(r); r.key = `${r.c} ${r.alt?.join(' ') || ''} ${r.n} ${r.sn || ''}`.toLocaleLowerCase('tr-TR'); }
+  for (const r of rows) { r.d = derive(r); r.key = fold(`${r.c} ${r.alt?.join(' ') || ''} ${r.n} ${r.sn || ''}`); }
   const withHist = rows.filter(r => r.h).length, five = rows.filter(r => r.h && r.h.p.filter(p => p.endsWith('/12')).length >= 5).length, snap = rows.filter(r => r.snap).length;
   $('facts').innerHTML = [[rows.length, 'ihraççı'], [withHist, 'şirkette geçmiş tablo'], [five, 'şirkette 5+ yıl sonu'], [snap, 'şirkette 2026/9 özeti'], [rows.filter(r => r.h?.w).length, 'veri uyarısı'], [Object.keys(ANALYSES).length, 'hazır analiz']]
     .map(([n, t]) => `<div><b>${N0.format(n)}</b><span>${t}</span></div>`).join('');
