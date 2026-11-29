@@ -5,6 +5,14 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
+- [ ] Data correctness audit (owner found the IPO list wrong): for every
+      left-column screen and every stock-file box, check 5 sample companies
+      against an independent public source (KAP notice page, İş Yatırım,
+      Yahoo) and the definition in the code. Suspects: "Devre kesici 5+ (30
+      gün)" = 221 companies (count notices, not days?), "İndirim bölgesinde"
+      = 521 of 601, "1 yılda BIST 100'ü geçen" (perf after the weekly dedupe),
+      dividend amounts, buyback ratios, insider net (company vs insider
+      filings). Fix the code, not the numbers; log what was checked.
 - [x] (2026-11-29) Design review 1, quick fixes:
       phone pulse strip shows a cut half item: show 3 items on phones or fade
       the edge; drop the repeated "kapanış" under every list price (show the
