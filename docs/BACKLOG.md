@@ -5,7 +5,7 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
-- [ ] Data correctness audit 2 (owner found the IPO list wrong): for every
+- [~] (2026-11-29 15:20) Data correctness audit 2 (owner found the IPO list wrong): for every
       other left-column screen and every stock-file box, check 5 sample
       companies against an independent public source (KAP notice page, İş
       Yatırım, Yahoo) and the definition in the code: dividend amounts,
