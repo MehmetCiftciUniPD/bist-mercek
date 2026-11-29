@@ -1,0 +1,372 @@
+"""Indicator lab: which technical indicators' buy signals worked on BIST?
+
+Runs the 130 indicators vendored from the QuantDinger library
+(research/vendor/quantdinger, Apache-2.0, unchanged) on five years of daily
+OHLCV for every share (cache from daily-prices.py) and reads each indicator's
+visible buy and sell marks (all series of a kind, hidden series skipped). The
+indicator runs with its default parameters; only if that gives no buy mark on
+the reference share are its on/off display switches (signals, labels…) on.
+
+1. Look-ahead test. Many chart indicators place a mark on a bar only after
+   later bars confirmed it (pivots, zig-zag, order blocks), or draw it one bar
+   early. For 6 liquid shares and 16 bars each (half of them mark bars) the
+   indicator is re-run on data that ends at that bar, then at 1, 2… 5 bars
+   later. `delay` is the number of extra bars after which 90% of marks have
+   appeared; `causal` is the share of tested bars that agree within that
+   delay. With causal >= 0.9 and delay <= 3 the indicator is tradeable and is
+   measured from the bar where its mark could first be seen; otherwise it is
+   reported as looking ahead and kept out of rankings and "today" lists.
+2. Event study. For every buy mark on a liquid share (60-day traded value above
+   the 30th percentile that day), the return over the next 10 and 21 trading
+   days minus the equal-weighted return of all liquid shares over the same
+   days, clipped to +-50 points (the same clip applied to every liquid share
+   that day sets the zero point, so clipping a right-skewed distribution does
+   not bias the result); averaged per calendar month, then a
+   t-statistic across months (marks on the same day are correlated, so months
+   are the unit of evidence). The same for sell marks.
+3. Today's buy marks (seen within the last 3 sessions) on liquid shares.
+
+`--mode full` (weekly) does everything; `--mode today` (daily) refreshes only
+the "today" lists of the tradeable indicators of the last full run; `--mode study` redoes only the event study
+from the marks cached by the last full run. Output: data/signal-lab.json. Costs are not
+deducted; today's listed companies only. Not investment advice.
+"""
+import argparse
+import gzip
+import pickle
+import json
+import math
+import re
+from concurrent.futures import ProcessPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'data'
+LIB = ROOT / 'research' / 'vendor' / 'quantdinger' / 'indicators'
+OUT = DATA / 'signal-lab.json'
+DAILY = Path('/tmp/mercek-daily.json.gz')
+MARKS = Path('/tmp/mercek-signal-marks.pkl')
+ISTANBUL = timezone(timedelta(hours=3))
+EPOCH = date(1970, 1, 1)
+HORIZONS = (10, 21)
+LIQ_CUT = 0.30
+WARMUP = 120
+RECENT = 3
+CLIP = 0.5
+CAUSAL_STOCKS = 6
+CAUSAL_BARS = 16
+CAUSAL_MIN = 0.9
+MAX_DELAY = 3
+SEARCH_DELAY = 5
+SOURCES = {}
+
+
+def load_sources():
+    out = {}
+    for path in sorted(LIB.glob('*.py')):
+        src = path.read_text()
+        switches = {}
+        for m in re.finditer(r'#\s*@param\s+(\w+)\s+bool\s+(\w+)', src):
+            if re.search(r'signal|show|label|alert|arrow|buy|sell', m[1], re.I):
+                switches[m[1]] = True
+        name = re.search(r'my_indicator_name\s*=\s*"([^"]+)"', src)
+        desc = re.search(r'my_indicator_description\s*=\s*\(?\s*"([^"]+)"', src)
+        key = path.stem.split('_')[0]
+        out[key] = {'code': compile(src, str(path), 'exec'), 'switches': switches, 'file': path.name,
+                    'name': re.sub(r'^QuantDinger\s+', '', name[1]) if name else path.stem,
+                    'desc': desc[1] if desc else ''}
+    return out
+
+
+def _init():
+    global SOURCES
+    SOURCES = load_sources()
+
+
+def frame(s, end=None):
+    return pd.DataFrame({k: s[c][:end] for k, c in (('open', 'o'), ('high', 'h'), ('low', 'l'), ('close', 'c'), ('volume', 'v'))},
+                        dtype=float)
+
+
+def marks(key, df, switches):
+    """Bar indices of visible buy and sell marks."""
+    ind = SOURCES[key]
+    g = {'df': df.copy(), 'params': dict(ind['switches']) if switches else {}, 'pd': pd, 'np': np, 'math': math}
+    exec(ind['code'], g)
+    out = {'buy': set(), 'sell': set()}
+    for sg in (g.get('output') or {}).get('signals') or []:
+        kind = sg.get('type')
+        if kind in out and sg.get('renderMode') != 'hidden':
+            out[kind].update(i for i, v in enumerate(sg.get('data') or [])
+                             if v is not None and not (isinstance(v, float) and math.isnan(v)))
+    return sorted(out['buy']), sorted(out['sell'])
+
+
+def run_stock(job):
+    code, s, plan = job
+    df = frame(s)
+    out = {}
+    for key, switches in plan.items():
+        try:
+            out[key] = marks(key, df, switches)
+        except Exception:
+            continue
+    return code, s['d'], out
+
+
+def causal_stock(job):
+    """Per indicator: delays at which sampled mark bars first appear, and whether non-mark bars stay clean."""
+    code, s, plan, seed = job
+    rng = np.random.default_rng(seed)
+    full_df = frame(s)
+    out = {}
+    for key, switches in plan.items():
+        try:
+            buys, sells = marks(key, full_df, switches)
+        except Exception:
+            continue
+        full = set(buys) | set(sells)
+        last = len(s['d']) - SEARCH_DELAY - 1
+        cand = [i for i in sorted(full) if WARMUP <= i <= last]
+        pick = [int(i) for i in rng.choice(cand, min(len(cand), CAUSAL_BARS // 2), replace=False)] if cand else []
+        others = [i for i in range(WARMUP, last) if i not in full]
+        clean = [int(i) for i in rng.choice(others, CAUSAL_BARS - len(pick), replace=False)]
+        delays, spurious = [], 0
+        for i in pick:
+            found = None
+            for d in range(SEARCH_DELAY + 1):
+                try:
+                    b, sl = marks(key, frame(s, i + d + 1), switches)
+                except Exception:
+                    break
+                if i in b or i in sl:
+                    found = d
+                    break
+            delays.append(found)
+        for i in clean:
+            try:
+                b, sl = marks(key, frame(s, i + 1), switches)
+            except Exception:
+                continue
+            spurious += (i in b) or (i in sl)
+        out[key] = (delays, spurious, len(clean))
+    return out
+
+
+def causality(daily, plan, workers, liquid_codes):
+    jobs = [(c, {k: v[-700:] for k, v in daily[c].items()}, plan, n) for n, c in enumerate(liquid_codes[:CAUSAL_STOCKS])]
+    acc = {k: ([], 0, 0) for k in plan}
+    with ProcessPoolExecutor(max_workers=workers, initializer=_init) as pool:
+        for out in pool.map(causal_stock, jobs):
+            for k, (d, sp, nc) in out.items():
+                acc[k] = (acc[k][0] + d, acc[k][1] + sp, acc[k][2] + nc)
+    res = {}
+    for k, (delays, spurious, n_clean) in acc.items():
+        if not delays and not n_clean:
+            res[k] = (None, None)
+            continue
+        seen = sorted(d for d in delays if d is not None)
+        need = math.ceil(0.9 * len(delays)) if delays else 0
+        delay = seen[need - 1] if need and len(seen) >= need else (0 if not delays else None)
+        if delay is None:
+            delay = SEARCH_DELAY + 1
+        within = sum(1 for d in delays if d is not None and d <= delay)
+        res[k] = (round((within + n_clean - spurious) / (len(delays) + n_clean), 2), delay)
+    return res
+
+
+def rank(items):
+    """Tradeable indicators first, by t over 21 days; look-ahead ones after."""
+    for x in items:
+        x['ok'] = x.get('causal') is not None and x['causal'] >= CAUSAL_MIN and (x.get('delay') or 0) <= MAX_DELAY
+    return sorted(items, key=lambda x: (not x['ok'], -(x.get('t21') if x.get('t21') is not None else -99)))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--mode', choices=('full', 'today', 'study'), default='full')
+    parser.add_argument('--workers', type=int, default=4)
+    args = parser.parse_args()
+    if not DAILY.exists():
+        raise SystemExit('Önce research/daily-prices.py çalıştırılmalı.')
+    with gzip.open(DAILY, 'rt') as f:
+        daily = {c: s for c, s in json.load(f).items() if 'h' in s and len(s['d']) > WARMUP + 30}
+    _init()
+    sources = SOURCES
+    old = json.loads(OUT.read_text()) if OUT.exists() else None
+    by_value = sorted(daily, key=lambda c: -float(np.mean(np.array(daily[c]['c'][-250:]) * np.array(daily[c]['v'][-250:]))))
+    if args.mode == 'today':
+        if not old or 'maxDelay' not in old:
+            raise SystemExit('Önce --mode full çalıştırılmalı.')
+        # Full history: many indicators carry a trend state, so a shorter window gives other marks.
+        ranked = [x for x in old['indicators'] if x.get('ok')]
+        plan = {x['id']: x.get('switches', False) for x in ranked}
+        delay = {x['id']: x.get('delay') or 0 for x in ranked}
+    elif args.mode == 'study':
+        with MARKS.open('rb') as f:
+            plan, causal, signals = pickle.load(f)
+        delay = {k: v[1] or 0 for k, v in causal.items()}
+    else:
+        # Defaults first; display switches on only if the defaults give no buy mark on the reference share.
+        ref = frame(daily[by_value[0]])
+        plan = {}
+        for key in sorted(sources):
+            try:
+                plan[key] = False if marks(key, ref, False)[0] else bool(sources[key]['switches'])
+            except Exception:
+                plan[key] = bool(sources[key]['switches'])
+        causal = causality(daily, plan, args.workers, by_value)
+        delay = {k: v[1] or 0 for k, v in causal.items()}
+
+    # Calendar and liquidity per day
+    cal = np.array(sorted({d for s in daily.values() for d in s['d']}))
+    pos = {int(d): i for i, d in enumerate(cal)}
+    codes = sorted(daily)
+    n, T = len(codes), len(cal)
+    close = np.full((n, T), np.nan)
+    tv = np.full((n, T), np.nan)
+    for r, c in enumerate(codes):
+        s = daily[c]
+        idx = [pos[d] for d in s['d']]
+        close[r, idx] = s['c']
+        tv[r, idx] = np.array(s['c']) * np.array(s['v']) / 1e6
+    tv60 = pd.DataFrame(tv.T).rolling(60, min_periods=40).mean().to_numpy().T
+    cut = np.nanpercentile(np.where(np.isfinite(tv60), tv60, np.nan), LIQ_CUT * 100, axis=0)
+    liquid = (tv60 >= cut) & np.isfinite(tv60)
+    fwd, bench, null = {}, {}, {}
+    for h in HORIZONS:
+        ahead = np.full_like(close, np.nan)
+        ahead[:, :-h] = close[:, h:]
+        fwd[h] = ahead / close - 1
+        masked = np.where(liquid & np.isfinite(fwd[h]) & (np.abs(fwd[h]) < 3), fwd[h], np.nan)
+        bench[h] = np.nanmean(masked, axis=0)
+        null[h] = np.nanmean(np.clip(masked - bench[h], -CLIP, CLIP), axis=0)
+
+    if args.mode != 'study':
+        jobs = [(c, daily[c], plan) for c in codes]
+        signals = {}
+        with ProcessPoolExecutor(max_workers=args.workers, initializer=_init) as pool:
+            for code, days, out in pool.map(run_stock, jobs, chunksize=4):
+                signals[code] = (days, out)
+    if args.mode == 'full':
+        with MARKS.open('wb') as f:
+            pickle.dump((plan, causal, signals), f)
+
+    def month(t):
+        d = EPOCH + timedelta(days=int(cal[t]))
+        return d.year * 12 + d.month
+
+    def excess(h, r, t):
+        x = fwd[h][r, t]
+        if not (np.isfinite(x) and np.isfinite(bench[h][t]) and abs(x) < 3):
+            return None
+        return float(np.clip(x - bench[h][t], -CLIP, CLIP) - null[h][t])
+
+    results = []
+    last_t = T - 1
+    for key in plan:
+        lag = delay.get(key, 0)
+        per_month = {h: {} for h in HORIZONS}
+        sell_month = {}
+        n_buy = n_sell = 0
+        hits, today = [], []
+        for r, c in enumerate(codes):
+            days, out = signals.get(c, ([], {}))
+            if key not in out:
+                continue
+            buys, sells = out[key]
+            for i in buys:
+                j = i + lag  # the bar on which the mark could first be seen
+                if i < WARMUP or j >= len(days):
+                    continue
+                t = pos[days[j]]
+                if not liquid[r, t]:
+                    continue
+                if t >= last_t - (RECENT - 1):
+                    today.append(c)
+                if args.mode == 'today':
+                    continue
+                ok = False
+                for h in HORIZONS:
+                    x = excess(h, r, t)
+                    if x is not None:
+                        per_month[h].setdefault(month(t), []).append(x)
+                        ok = True
+                        if h == 21:
+                            hits.append(x > 0)
+                n_buy += ok
+            if args.mode == 'today':
+                continue
+            for i in sells:
+                j = i + lag
+                if i < WARMUP or j >= len(days):
+                    continue
+                t = pos[days[j]]
+                x = excess(21, r, t) if liquid[r, t] else None
+                if x is not None:
+                    sell_month.setdefault(month(t), []).append(x)
+                    n_sell += 1
+        item = {'id': key, 'name': sources[key]['name'], 'desc': sources[key]['desc'][:220], 'file': sources[key]['file'],
+                'today': sorted(set(today))}
+        if args.mode != 'today':
+            item['causal'], item['delay'], item['switches'] = causal[key][0], causal[key][1], plan[key]
+            for h in HORIZONS:
+                months = [np.mean(v) for v in per_month[h].values()]
+                if len(months) >= 12:
+                    m, sd = float(np.mean(months)), float(np.std(months, ddof=1))
+                    item[f'ex{h}'] = round(m * 100, 2)
+                    item[f't{h}'] = round(m / (sd / math.sqrt(len(months))), 2) if sd > 0 else None
+                    item[f'months{h}'] = len(months)
+            item['n'] = n_buy
+            item['hit21'] = round(100 * sum(hits) / len(hits)) if hits else None
+            sm = [np.mean(v) for v in sell_month.values()]
+            if len(sm) >= 12:
+                item['sellEx21'] = round(float(np.mean(sm)) * 100, 2)
+                item['sellN'] = n_sell
+        results.append(item)
+
+    now = datetime.now(ISTANBUL).isoformat(timespec='minutes')
+    as_of = (EPOCH + timedelta(days=int(cal[-1]))).isoformat()
+    if args.mode == 'today':
+        fresh = {x['id']: x['today'] for x in results}
+        for x in old['indicators']:
+            x['today'] = fresh.get(x['id'], []) if x.get('ok') else []
+        old['todayAt'], old['asOf'] = now, as_of
+        OUT.write_text(json.dumps(old, ensure_ascii=False, separators=(',', ':')) + '\n')
+        print(f'bugünkü işaretler güncellendi: {len(plan)} indikatör, {sum(len(v) for v in fresh.values())} işaret')
+        return
+
+    results = rank(results)
+    for x in results:
+        if not x['ok']:
+            x['today'] = []
+    # Some files of the library carry the same indicator under another number or name
+    # (identical marks give identical results): keep one.
+    seen, unique = set(), []
+    for x in results:
+        sig = (x.get('n'), x.get('ex10'), x.get('ex21'), x.get('sellEx21'), x['ok']) if x.get('n') else (x['name'],)
+        if sig not in seen:
+            seen.add(sig)
+            unique.append(x)
+    first = next((t for t in range(T) if liquid[:, t].sum() > 50), 0)
+    OUT.write_text(json.dumps({
+        'generatedAt': now, 'todayAt': now, 'asOf': as_of,
+        'from': (EPOCH + timedelta(days=int(cal[min(first + WARMUP, T - 1)]))).isoformat(),
+        'horizons': list(HORIZONS), 'liquidityCut': LIQ_CUT, 'clip': CLIP, 'stocks': len(codes),
+        'causalMin': CAUSAL_MIN, 'maxDelay': MAX_DELAY,
+        'source': 'QuantDinger indicator library (Apache-2.0), via github.com/MrRakun35/NovaTrade',
+        'indicators': unique}, ensure_ascii=False, separators=(',', ':')) + '\n')
+    good = [x for x in unique if x['ok'] and (x.get('t21') or 0) >= 2]
+    print(f"{len(unique)} indikatör · {len(codes)} hisse · geleceği gören {sum(not x['ok'] for x in unique)} · "
+          f"işlem yapılabilir ve t21≥2: {len(good)}")
+    for x in unique[:15]:
+        print(f"{x['name'][:36]:36s} n={x.get('n')} ex10={x.get('ex10')} ex21={x.get('ex21')} t21={x.get('t21')} "
+              f"hit={x.get('hit21')} sell={x.get('sellEx21')} nedensel={x['causal']} gecikme={x['delay']} bugün={len(x['today'])}")
+
+
+if __name__ == '__main__':
+    main()

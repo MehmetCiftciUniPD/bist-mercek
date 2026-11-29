@@ -1,6 +1,6 @@
 """Daily prices and traded value for every listed share, from Yahoo Finance.
 
-Downloads five years of daily closes and volumes per code. The full series are
+Downloads five years of daily open, high, low, close and volume per code. The full series are
 written to a cache outside the repository (default /tmp/mercek-daily.json.gz,
 used by quant.py in the same run); only a liquidity summary is committed:
 data/liquidity.json with, per code, average daily traded value over 20 and 60
@@ -34,18 +34,22 @@ def fetch(code):
             with urlopen(request, timeout=30) as r:
                 res = json.load(r)['chart']['result'][0]
             q = res['indicators']['quote'][0]
-            days, close, volume = [], [], []
-            for t, c, v in zip(res['timestamp'], q['close'], q['volume']):
+            days, close, volume, opens, highs, lows = [], [], [], [], [], []
+            for t, o, h, l, c, v in zip(res['timestamp'], q['open'], q['high'], q['low'], q['close'], q['volume']):
                 if c is None or v is None:
                     continue
+                o, h, l = (o if o is not None else c), (h if h is not None else c), (l if l is not None else c)
                 d = (datetime.fromtimestamp(t, ISTANBUL).date() - datetime(1970, 1, 1).date()).days
                 if days and d == days[-1]:
-                    close[-1], volume[-1] = round(c, 4), v
+                    close[-1], volume[-1], highs[-1], lows[-1] = round(c, 4), v, round(max(h, highs[-1]), 4), round(min(l, lows[-1]), 4)
                     continue
                 days.append(d)
                 close.append(round(c, 4))
                 volume.append(v)
-            return code, {'d': days, 'c': close, 'v': volume}
+                opens.append(round(o, 4))
+                highs.append(round(h, 4))
+                lows.append(round(l, 4))
+            return code, {'d': days, 'c': close, 'v': volume, 'o': opens, 'h': highs, 'l': lows}
         except (OSError, KeyError, IndexError, TypeError, ValueError):
             time.sleep(1.5 * (attempt + 1))
     return code, None

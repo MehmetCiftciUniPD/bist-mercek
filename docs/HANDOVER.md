@@ -2,6 +2,41 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-11-29 · Claude Code · indicator lab (NovaTrade / QuantDinger library)
+
+- Owner asked to use https://github.com/MrRakun35/NovaTrade (a public copy of
+  QuantDinger, Apache-2.0). Its 445 indicator scripts run on a pandas OHLCV
+  frame and return buy/sell marks. 130 that emit buy marks, run on BIST data
+  and use no file/network/process access are copied unchanged to
+  `research/vendor/quantdinger/indicators/` with `LICENSE` and `NOTICE.md`
+  (attribution; the QuantDinger name only as credit).
+- `research/daily-prices.py` now also caches open/high/low (same Yahoo call).
+- `research/signal-lab.py` → `data/signal-lab.json` (copied to
+  `site/dist/signal-lab.json`; strong indicators with today's marks also in
+  `meta.sig` → left-column filters `sig_<id>`). View "İndikatör lab"
+  (`#/indikator-lab`), sortable table, today's marks, look-ahead list.
+- Method: default parameters (display switches on only when the defaults give
+  no buy mark); all visible buy series of an indicator, hidden series skipped.
+  **Look-ahead test**: each indicator re-run on data cut at sampled mark bars
+  and at 1–5 bars later; 15 indicators (zig-zag, order blocks, pivots…) only
+  show their mark 5+ bars later or not at all, and are reported separately.
+  Range Breakout draws its mark one bar early; it is measured from the bar
+  after. Event study: 10/21-day return minus the liquid equal-weighted
+  average, each mark clipped to ±50 points with the same clip applied to all
+  liquid shares that day as the zero point (without that, 59 indicators
+  looked significantly negative; with it, 26), monthly t-statistics.
+- Result (Jul 2022–Nov 2026, 606 shares, 109 tradeable indicators): 2 with
+  t ≥ 2 (two divergence counters, +0.35%/21 days, below the 3.4 multiple-test
+  threshold); 26 significantly negative, among them AlphaTrend, Supertrend
+  variants, Half Trend, Turtle, PMax: trend followers fire after a rise and
+  BIST shows short-term reversal (same as the reversal factor).
+- CI: full run weekly on the Saturday cron (~15 min on 4 cores), `--mode
+  today` (full history, tradeable indicators only) on the other non-live
+  runs; `--mode study` redoes the event study from `/tmp/mercek-signal-marks.pkl`.
+  Health check `signals` added.
+- Checked: Playwright at 1440/1024/390 (no sideways scroll, sort, "Listede
+  göster" count = card count), axe 0 violations dark and light, no JS errors.
+
 ## 2026-11-29 · Claude Code · literature screens with BIST tests
 
 - Owner pointed at alphakademi.com (45+ technical scan cards, no sources, no

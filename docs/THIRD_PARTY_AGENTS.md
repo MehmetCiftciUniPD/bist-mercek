@@ -54,3 +54,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Third-party code (not agents)
+
+- `research/vendor/quantdinger/indicators/`: 130 indicator scripts copied
+  unchanged from https://github.com/MrRakun35/NovaTrade (a copy of
+  QuantDinger, Apache License 2.0). License text, attribution and selection
+  criteria in `research/vendor/quantdinger/LICENSE` and `NOTICE.md`. Used only
+  by `research/signal-lab.py`. Before adding files from there, check them for
+  file, network and process access (they are executed in CI).

@@ -81,7 +81,7 @@ a { color: var(--accent); }
 .facts div, .facts .pulse { display: flex; gap: 8px; align-items: baseline; }
 .facts .pulse { background: none; border: 0; padding: 2px 0; cursor: pointer; color: inherit; font: inherit; text-align: left; }
 .facts .pulse:hover span { color: var(--accent); text-decoration: underline; }
-@media (max-width: 640px) { .facts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 18px; -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 40px; } .facts::-webkit-scrollbar { display: none; } .facts .pulse { flex: 0 0 auto; } .facts .pulse span { white-space: nowrap; } }
+@media (max-width: 640px) { .facts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 18px; -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 40px; } .facts::-webkit-scrollbar { display: none; } .facts .pulse { flex: 0 0 auto; } .facts .pulse span { white-space: nowrap; } .facts.still { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; padding-right: 0; gap: 6px 18px; } }
 .facts b { font: 500 15px var(--mono); }
 .facts span { color: var(--ink2); font-size: 13px; }
 
@@ -113,6 +113,10 @@ table { border-collapse: collapse; width: 100%; }
 .risk { background: var(--bad-bg); color: var(--ink); border: 1px solid var(--bad); border-radius: 6px; padding: 10px 12px; margin-top: 14px; font-size: 13px; }
 .risk.soft { background: var(--sunk); border-color: var(--line); }
 .risk b { font-weight: 700; }
+.sortbtn { all: unset; cursor: pointer; font: inherit; color: inherit; white-space: nowrap; }
+.sortbtn:focus-visible { outline: 2px solid var(--accent, #e8a33d); outline-offset: 2px; }
+.sortbtn[aria-pressed="true"] { color: var(--ink); }
+.lead { max-width: 78ch; font-size: 15px; line-height: 1.5; margin: 12px 0; color: var(--ink, inherit); }
 .litgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
 .lit { background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: 4px; padding: 12px 14px; scroll-margin-top: 12px; }
 .lit h4 { margin: 0 0 6px; font: 600 15px var(--display); display: flex; justify-content: space-between; gap: 8px; }
@@ -306,6 +310,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
     <h2 id="navAnalysis">Analiz</h2>
     <div role="tablist" aria-orientation="vertical" aria-labelledby="navAnalysis">
       <button type="button" role="tab" data-view="lit" aria-selected="false">Literatür taramaları</button>
+      <button type="button" role="tab" data-view="signals" aria-selected="false">İndikatör lab</button>
       <button type="button" role="tab" data-view="factors" aria-selected="false">Faktörler</button>
       <button type="button" role="tab" data-view="lab" aria-selected="false">Portföy Lab</button>
       <button type="button" role="tab" data-view="compare" aria-selected="false">Karşılaştır <span class="num" id="cmpCount"></span></button>
@@ -322,6 +327,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   <section id="viewLab" class="view" hidden></section>
   <section id="viewFactors" class="view" hidden></section>
   <section id="viewLit" class="view" hidden></section>
+  <section id="viewSignals" class="view" hidden></section>
 
   <div id="viewList">
   <div class="controls" id="controls">
@@ -998,7 +1004,7 @@ async function renderFactors() {
   el.querySelectorAll('[data-qwatch]').forEach(b => b.addEventListener('click', () => { for (const c of READY[b.dataset.qwatch]) if (!WATCHLIST.has(c)) toggleWatch(c); b.textContent = 'İzleme listesine eklendi ✓'; }));
   el.querySelectorAll('[data-qlab]').forEach(b => b.addEventListener('click', () => { PL_BASKET = READY[b.dataset.qlab].slice(0, 15); plSave(); showView('lab'); }));
 }
-const VIEW_SLUG = { list: '', feed: 'akis', sectors: 'sektorler', compare: 'karsilastir', weekly: 'haftalik', lab: 'portfoy-lab', factors: 'faktorler', lit: 'literatur' };
+const VIEW_SLUG = { list: '', feed: 'akis', sectors: 'sektorler', compare: 'karsilastir', weekly: 'haftalik', lab: 'portfoy-lab', factors: 'faktorler', lit: 'literatur', signals: 'indikator-lab' };
 // --- Literature screens -----------------------------------------------------------
 let LIT = null;
 const litGet = () => LIT || (LIT = fetch('screens.json').then(x => x.ok ? x.json() : null).catch(() => null));
@@ -1034,15 +1040,80 @@ async function renderLit() {
   el.querySelectorAll('[data-litgo]').forEach(b => b.addEventListener('click', () => { showView('list'); state.screens = new Set(['lit_' + b.dataset.litgo]); syncChips(); renderRegister(); }));
   el.querySelectorAll('a[href^="#lit-"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth' }); }));
 }
+// --- Indicator lab (QuantDinger library, Apache-2.0) ------------------------------
+let SIG = null, sigSort = 't21', sigAll = false;
+const sigGet = () => SIG || (SIG = fetch('signal-lab.json').then(x => x.ok ? x.json() : null).catch(() => null));
+// Other share classes (KRDMA, KRDMB) map to the company's row code.
+const rowCodes = list => { const alt = new Map(); for (const r of rows) for (const a of r.alt || []) alt.set(a, r.c); return [...new Set(list.map(c => alt.get(c) || c))].filter(c => rows.some(r => r.c === c)); };
+const SIG_T = 3.4; // Bonferroni: 130 indicators at 5% two-sided
+async function renderSignals() {
+  const el = $('viewSignals');
+  el.innerHTML = '<h2>İndikatör lab</h2><p class="note">Yükleniyor…</p>';
+  const L = await sigGet();
+  if (!L?.indicators) { el.innerHTML = '<h2>İndikatör lab</h2><p class="note">Sınama verisi yok.</p>'; return; }
+  if (!L.mapped) { for (const x of L.indicators) x.today = rowCodes(x.today); L.mapped = true; }
+  const tested = L.indicators.filter(x => x.ok && has(x.t21));
+  const ahead = L.indicators.filter(x => !x.ok);
+  const key = { t21: x => x.t21 ?? -99, ex21: x => x.ex21 ?? -99, ex10: x => x.ex10 ?? -99, hit21: x => x.hit21 ?? -1, n: x => x.n ?? 0, today: x => x.today.length, sell: x => -(x.sellEx21 ?? 99) }[sigSort];
+  const list = [...tested].sort((a, b) => key(b) - key(a));
+  const shown = sigAll ? list : list.slice(0, 30);
+  const strong = tested.filter(x => x.t21 >= SIG_T).length, pos = tested.filter(x => x.t21 >= 2).length, neg = tested.filter(x => x.t21 <= -2).length;
+  const th = (k, label, cls = '') => `<th class="${cls}"><button type="button" class="sortbtn" data-sigsort="${k}" aria-pressed="${sigSort === k}">${label}${sigSort === k ? ' ▾' : ''}</button></th>`;
+  const fmtT = t => !has(t) ? DASH : t >= SIG_T ? `<b class="up">${N2.format(t)}</b>` : t >= 2 ? `<b>${N2.format(t)}</b>` : t <= -2 ? `<span class="down">${N2.format(t)}</span>` : N2.format(t);
+  const ex = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPct(v, 2)}</span>` : DASH;
+  let html = `<h2>İndikatör lab</h2>
+  <p class="lead">${pos ? `${pos} indikatörün al işareti sonraki 21 günde likit ortalamayı tutarlı biçimde geçmiş${strong ? '' : `, ama hiçbiri ${tested.length} indikatör birlikte denendiğinde beklenen şans sonucundan ayrışmıyor (t ≥ ${N2.format(SIG_T)} eşiği)`}.` : 'Hiçbir indikatörün al işareti sonraki 21 günde likit ortalamayı tutarlı biçimde geçmemiş.'} ${neg ? `${neg} indikatörün al işaretinden sonra hisse ortalamanın gerisinde kalmış: çoğu trend takipçisi, yükselişten sonra işaret veriyor ve BIST'te kısa vadeli geri dönüş etkisi güçlü (Faktörler'deki "kısa vadeli dönüş" ile aynı bulgu).` : ''}</p>
+  <div class="facts still">
+    <div class="fact"><span>İşlem yapılabilir</span><b class="num">${tested.length}</b></div>
+    <div class="fact"><span>Geleceği gören</span><b class="num">${ahead.length}</b></div>
+    <div class="fact"><span>t ≥ 2</span><b class="num">${pos}</b></div>
+    <div class="fact"><span>Çoklu test eşiği (t ≥ ${N2.format(SIG_T)})</span><b class="num">${strong}</b></div>
+    <div class="fact"><span>Ters çalışan (t ≤ −2)</span><b class="num">${neg}</b></div>
+  </div>
+  <details class="foot" style="margin-bottom:12px"><summary>Nasıl sınandı?</summary>
+  <p>${N0.format(L.indicators.length)} teknik indikatörün al ve sat işaretleri ${esc(new Date(L.from).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' }))} – ${esc(new Date(L.asOf).toLocaleDateString('tr-TR'))} arası ${N0.format(L.stocks)} hissenin günlük verisinde sınandı. Her al işaretinden sonraki 10 ve 21 işlem gününün getirisi, aynı günlerde tüm likit hisselerin eşit ağırlıklı getirisiyle karşılaştırılır; aynı gün gelen işaretler birbirine bağlı olduğu için t değeri aylık ortalamalardan hesaplanır. Yalnız o gün likit olan hisseler (60 günlük işlem hacmi en düşük %${Math.round(L.liquidityCut * 100)} dışında) sayılır; tek bir işaretin farkı ±${Math.round(L.clip * 100)} puanda kırpılır.</p>
+  <p><b>Geleceği gören indikatörler ayıklandı.</b> Grafik indikatörlerinin bir kısmı işareti, sonraki mumlar onayladıktan sonra geçmişe koyar (tepe-dip, zig-zag, order block) ya da bir mum erken çizer. Grafikte kusursuz görünürler ama o gün kimse o işareti göremezdi. Her indikatör, veri yalnız işaret gününe kadar kesilerek yeniden çalıştırıldı. İşaret ${L.maxDelay} gün içinde ve sabit gecikmeyle beliriyorsa getiri işaretin görülebildiği günden ölçülür; daha geç ya da düzensiz beliriyorsa indikatör aşağıdaki listeye ayrılır.</p>
+  <p><b>Okurken:</b> ${tested.length} indikatör aynı veride denendiği için yalnız şansla 6–7 tanesinin t ≥ 2 çıkması beklenir. ${N2.format(SIG_T)} eşiği bunu düzeltir (Bonferroni). Birçok indikatör aynı şeyi (trend, momentum) ölçtüğü için sonuçlar birbirinden bağımsız değildir. İşlem maliyeti düşülmez; 21 günde bir alım satım yaklaşık %0,4 maliyet demektir.</p>
+  </details>
+  <div class="scroll" tabindex="0" role="region" aria-label="Tablo: işlem yapılabilir indikatörler"><table class="ledger"><thead><tr><th class="l">İndikatör</th><th>Gecikme</th>${th('n', 'Al işareti')}${th('ex10', '10 gün fark')}${th('ex21', '21 gün fark')}${th('hit21', 'İsabet')}${th('t21', 't (21 gün)')}${th('sell', 'Sat sonrası')}${th('today', 'Son 3 gün')}</tr></thead><tbody>${shown.map(x => `<tr><td class="l"><a href="#sig-${x.id}">${esc(x.name)}</a></td><td class="num">${x.delay ? x.delay + ' gün' : ''}</td><td class="num">${N0.format(x.n)}</td><td>${ex(x.ex10)}</td><td>${ex(x.ex21)}</td><td class="num">${has(x.hit21) ? '%' + x.hit21 : DASH}</td><td class="num">${fmtT(x.t21)}</td><td>${ex(x.sellEx21)}</td><td class="num">${x.today.length || ''}</td></tr>`).join('')}</tbody></table></div>
+  ${list.length > 30 ? `<p><button type="button" class="chip" id="sigAll">${sigAll ? 'İlk 30' : `Tümünü göster (${list.length})`}</button></p>` : ''}
+  <p class="note">"Fark": al işaretinden sonraki getirinin likit ortalamadan farkı (ortalama). "İsabet": 21 günde ortalamayı geçen işaretlerin oranı. "Sat sonrası": sat işaretinden sonraki 21 günlük fark; çalışan bir sat işaretinde eksidir.</p>`;
+  // Strong ones first; if none, the widely followed ones, with their BIST result in plain words.
+  const strongToday = list.filter(x => x.t21 >= 2 && x.today.length);
+  const FAMOUS = /alpha ?trend|supertrend|pmax|profit maximizer|tillson|qqe|half ?trend|ut bot|ott|parabolic sar|ssl|hull|cdc|turtle|squeeze/i;
+  const top = (strongToday.length ? strongToday : list.filter(x => FAMOUS.test(x.name) && x.today.length)).slice(0, 12);
+  const verdict = x => x.t21 >= 2 ? '<span class="pill good">ortalamayı geçmiş</span>' : x.t21 <= -2 ? '<span class="pill bad">ortalamanın gerisinde kalmış</span>' : '<span class="dash">(ortalamadan farkı anlamlı değil)</span>';
+  html += `<h3>Bugün işaret verenler</h3><p class="note">${strongToday.length ? 't ≥ 2 olan indikatörlerden' : 'Anlamlı biçimde ortalamayı geçen indikatör yok; aşağıda en çok izlenen indikatörlerden'} son 3 işlem gününde al işareti verenler ve bu işaretlerin BIST'teki geçmişi. Sinyaller ${esc(new Date(L.todayAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }))} itibarıyla.</p>`;
+  html += top.length ? '<div class="litgrid">' + top.map(x => `<article class="lit" id="sig-${x.id}"><h4>${esc(x.name)} <span class="n">${x.today.length} hisse</span></h4>
+    ${x.desc ? `<p class="rule">${esc(x.desc)}</p>` : ''}
+    <p class="bt"><b>BIST'te:</b> ${N0.format(x.n)} işaret, ${x.months21} ay · 21 günde ortalamaya göre ${ex(x.ex21)} · isabet %${x.hit21} · t ${fmtT(x.t21)} ${verdict(x)}</p>
+    ${codeBtns(x.today.slice(0, 18))}${x.today.length > 18 ? `<span class="note"> +${x.today.length - 18}</span>` : ''}
+    <p style="margin:8px 0 0"><button type="button" class="chip" data-siggo="${x.id}">Listede göster</button></p></article>`).join('') + '</div>' : '<p class="note">Son 3 günde işaret yok.</p>';
+  if (ahead.length) html += `<h3>Geleceği gören indikatörler (${ahead.length})</h3><p class="note">Bu indikatörlerin işaretleri, yalnız o güne kadarki veriyle hesaplandığında aynı günde çıkmıyor. Aşağıdaki "fark" sütunu bu yüzden gerçekçi değildir ve sıralamaya alınmadı.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Tablo: geleceği gören indikatörler"><table class="ledger"><thead><tr><th class="l">İndikatör</th><th>Tutarlılık</th><th>Gecikme</th><th>21 gün fark (gerçekçi değil)</th></tr></thead><tbody>${ahead.map(x => `<tr><td class="l">${esc(x.name)}</td><td class="num">${has(x.causal) ? '%' + Math.round(x.causal * 100) : DASH}</td><td class="num">${has(x.delay) ? (x.delay > 5 ? '5+ gün' : x.delay + ' gün') : DASH}</td><td><span class="dash">${has(x.ex21) ? sPct(x.ex21, 2) : '—'}</span></td></tr>`).join('')}</tbody></table></div>`;
+  const rest = list.filter(x => !top.includes(x));
+  html += `<details class="foot"><summary>Diğer indikatörlerin açıklamaları (${rest.length})</summary><ul class="plain">${rest.map(x => `<li id="sig-${x.id}"><b>${esc(x.name)}</b>${x.desc ? ' · ' + esc(x.desc) : ''}${x.today.length ? ` · bugün: ${x.today.slice(0, 8).map(esc).join(', ')}${x.today.length > 8 ? '…' : ''}` : ''}</li>`).join('')}</ul></details>
+  <p class="note">İndikatör kodları <a href="https://github.com/MrRakun35/NovaTrade" rel="noopener">NovaTrade</a> deposundaki QuantDinger kütüphanesinden (Apache 2.0) değiştirilmeden alındı; sınama bu sitenindir. Yatırım tavsiyesi değildir.</p>`;
+  el.innerHTML = html;
+  el.querySelectorAll('[data-sigsort]').forEach(b => b.addEventListener('click', () => { sigSort = b.dataset.sigsort; renderSignals(); }));
+  $('sigAll')?.addEventListener('click', () => { sigAll = !sigAll; renderSignals(); });
+  el.querySelectorAll('[data-siggo]').forEach(b => b.addEventListener('click', () => {
+    const x = L.indicators.find(y => y.id === b.dataset.siggo); const id = 'sig_' + x.id;
+    if (!SCREENS.some(s => s[0] === id)) { const set = new Set(x.today); SCREENS.push([id, x.name, r => set.has(r.c)]); }
+    showView('list'); state.screens = new Set([id]); syncChips(); renderRegister();
+  }));
+  el.querySelectorAll('a[href^="#sig-"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = $(a.getAttribute('href').slice(1)); if (t?.closest('details')) t.closest('details').open = true; t?.scrollIntoView({ behavior: 'smooth' }); }));
+}
 function showView(v, fromLink) {
   if (!fromLink && v !== 'list' && location.hash !== '#/' + VIEW_SLUG[v]) history.pushState(null, '', '#/' + VIEW_SLUG[v]);
   if (!fromLink && v === 'list' && location.hash.startsWith('#/')) history.pushState(null, '', location.pathname + location.search);
   state.view = v;
   document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
-  $('viewList').hidden = v !== 'list'; $('viewFeed').hidden = v !== 'feed'; $('viewSectors').hidden = v !== 'sectors'; $('viewCompare').hidden = v !== 'compare'; $('viewWeekly').hidden = v !== 'weekly'; $('viewLab').hidden = v !== 'lab'; $('viewFactors').hidden = v !== 'factors'; $('viewLit').hidden = v !== 'lit';
+  $('viewList').hidden = v !== 'list'; $('viewFeed').hidden = v !== 'feed'; $('viewSectors').hidden = v !== 'sectors'; $('viewCompare').hidden = v !== 'compare'; $('viewWeekly').hidden = v !== 'weekly'; $('viewLab').hidden = v !== 'lab'; $('viewFactors').hidden = v !== 'factors'; $('viewLit').hidden = v !== 'lit'; $('viewSignals').hidden = v !== 'signals';
   if (v === 'lab') renderLabView();
   if (v === 'factors') renderFactors();
   if (v === 'lit') renderLit();
+  if (v === 'signals') renderSignals();
   if (v === 'weekly') renderWeekly();
   if (v === 'feed') renderFeed(); if (v === 'sectors') renderSectors(); if (v === 'compare') renderCompare();
 }
@@ -1878,6 +1949,10 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
   if (data.meta.lit?.length) {
     for (const x of data.meta.lit) { const set = new Set(x.m); SCREENS.push(['lit_' + x.id, x.name, r => set.has(r.c)]); }
     FILTER_GROUPS.splice(0, 0, ['Literatür', data.meta.lit.map(x => 'lit_' + x.id)]);
+  }
+  if (data.meta.sig?.length) {
+    for (const x of data.meta.sig) { const set = new Set(rowCodes(x.m)); SCREENS.push(['sig_' + x.id, x.name, r => set.has(r.c)]); }
+    FILTER_GROUPS.splice(1, 0, ['İndikatör işaretleri', data.meta.sig.map(x => 'sig_' + x.id)]);
   }
   renderScreens();
   renderSaved();

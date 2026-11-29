@@ -5,6 +5,11 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
+- [ ] Indicator lab, next: per-indicator chart of monthly excess; show the
+      look-ahead verdict and today's marks in the stock file ("Bugün işaret
+      veren indikatörler"); test the contrarian reading of the 26 negative
+      indicators out of sample (2025–2026 only) before showing it as a rule;
+      costs (0.4% round trip) on the 21-day figure.
 - [ ] Literature screens, next: more rules with daily OHLC (store high/low in
       the daily cache): ADX trend, Darvas box, NR7/inside day, gap-and-go;
       Mohanram G-score; dividend yield (Dogs). For each screen show a small
@@ -71,6 +76,7 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Bitti
 
+- [x] İndikatör lab: 130 QuantDinger indicators (NovaTrade), look-ahead test, BIST event study, today's marks (2026-11-29)
 - [x] Literature screens (20 rules, sources, BIST monthly tests) as a view and left-column filters (2026-11-29)
 - [x] IPO list: company listing notices, 400-day backfill, first-day close; short price series kept (2026-11-29)
 - [x] Terminal redesign, weekly series dedupe, after-close change (2026-11-29)
