@@ -1,7 +1,9 @@
 # Implementation status
 
-Branch `feature/mercek-research-upgrade` in both repositories. Nothing merged
-or published from it. Current milestone: **1 (financial data integrity)**,
+Branch `feature/mercek-research-upgrade` in both repositories.
+**2026-11-29: merged to `main` (fast-forward) and published with the owner's
+approval; deployed and verified live** (BIST: `signal-lab.json` coverage 109
+evaluated, `data.json` statement fields; ABD: health statuses in `data.json`). Current milestone: **1 (financial data integrity)**,
 with the point-in-time part of Milestone 2 done early because it reused the
 same registry.
 
@@ -26,7 +28,6 @@ Initial load: 16 requests, 6.64 MB uncompressed (`data.json` 4.18 MB,
 
 ## Blocked / needs the owner
 - ABD SEC Form 4 / 13F: set repository variable `SEC_USER_AGENT`.
-- Merge and publish approval for both branches.
 - Scheduled improvement task paused (it pushed to main).
 
 ## Next actions (in order)
