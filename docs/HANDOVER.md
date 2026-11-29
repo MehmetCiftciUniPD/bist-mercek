@@ -2,6 +2,37 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-11-29 · Claude Code · data audit 2 (dividends, buybacks, insiders)
+
+Checked against the KAP notice pages and their PDF attachments.
+- **Dividends (`market-events.py`)**: only 7 of 46 cash dividend decisions
+  had an amount. KAP's table puts the payment label between ISIN and amount
+  ("TREASTR00013 Peşin 2,1911471 219,11471", "1. Taksit", "TOPLAM"); the
+  regex did not allow it. It also took the largest amount of any share group;
+  now the traded group (not "İşlem Görmüyor") and, for instalments, the TOTAL
+  row. `--reparse`: 46 of 46 now have an amount; 5 checked by hand (AKFGY
+  0.0137, TGSAS 0.30, TBORG 9.52, ASTOR 2.19, PLTUR 1.2176 TL gross).
+- **Buyback ratios: correct.** 5 notices (MCARD, ATATP, BORSK, GENTS,
+  KOCMT): the stored ratio is the cumulative share of capital the company
+  states.
+- **Insider trades (`insider-trades.py`)**: buy/sell amounts were right (411
+  of 411 notices equal the totals in their own text; none changed on
+  reparse), but the share-after column was wrong in 197 of 748 PDF notices:
+  pdftotext wraps the long nominal holdings onto the lines around the date
+  line, which shifted the columns (EKSUN showed 15% after a buy at 74%). Rows
+  are now read by position (first two numbers buy/sell, last four capital and
+  vote shares before/after); dot-decimal percentages ("36.680") are handled.
+  `--reparse` re-reads stored PDF notices.
+- **Insider de-duplication (`site.py`)**: members of a group acting together
+  each file the same trade (KLRHO: three filings, identical amounts and
+  shares before/after) and companies refile their insiders' trades; one is
+  kept. The page got only the newest 10 trades, so the 30-day net was cut for
+  8 busy companies (TKFEN 50 trades); now every trade of the last 45 days is
+  sent (the box still lists 8).
+- Also: chart note "değişim %-38" → "-%38"; tiny dividends show 4 decimals.
+- Tests: views (all screen counts), lab, stock files TBORG/AKFGY/EKSUN/KLRHO,
+  axe 0.
+
 ## 2026-11-29 · Claude Code · CI data commit fixed
 
 - The 29 Nov nightly run (started 8 h late by GitHub at 10:41 UTC) collected

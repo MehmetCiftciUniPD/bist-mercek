@@ -4,7 +4,7 @@ site/page.html is the page body; this script wraps it in a document and writes
 data.json and analyses.json next to it. Nothing here needs a key or a server.
 """
 import json
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,7 +77,7 @@ def companies():
     ins_by_code = {}
     for index, item in trades.items():
         for row in item['rows']:
-            entry = {'date': row['date'], 'buy': row['buy'], 'sell': row['sell'], 'endPct': row.get('endPct'),
+            entry = {'date': row['date'], 'buy': row['buy'], 'sell': row['sell'], 'startPct': row.get('startPct'), 'endPct': row.get('endPct'),
                      'who': item.get('who') or '', 'role': item.get('role') or '', 'price': item.get('price'),
                      'url': item['url'], 'off': item.get('offExchange', False), 'text': (item.get('text') or '')[:300]}
             for code in item.get('targets') or item['codes'][:1]:
@@ -171,6 +171,7 @@ def companies():
                           for d in foreks['items'].values() if d['title'].upper().startswith('ANAL') and (d.get('date') or '') >= week_ago),
                          key=lambda x: x['d'] or '', reverse=True)
     rows = []
+    ins_from = (datetime.now(timezone.utc) + timedelta(hours=3) - timedelta(days=45)).strftime('%Y-%m-%d')
     for issuer in uni['companies']:
         codes = issuer['codes']
         code = max(codes, key=lambda c: quotes.get(c, {}).get('marketCap') or -1)
@@ -230,13 +231,23 @@ def companies():
         ft = sorted((x for c in codes for x in ft_by_code.get(c, [])), key=lambda x: x['date'], reverse=True)
         if ft:
             row['ft'] = ft[:8]
-        # The same trade is often filed by the insider and by the company; keep one.
-        unique = {}
+        # The same trade is often filed more than once: by the insider and by the
+        # company (whose "share after" may differ slightly), and by each member of
+        # a group acting together (same amounts, same shares before and after).
+        # Keep one: insider filings by day, amounts and shares before/after; a
+        # company filing is dropped when an insider filed the same day and amounts.
+        unique, seen = {}, set()
         for x in sorted((x for c in codes for x in ins_by_code.get(c, [])), key=lambda x: not x['who']):
-            unique.setdefault((x['date'], x['buy'], x['sell'], x.get('endPct')), x)
+            if x['who']:
+                unique.setdefault((x['date'], x['buy'], x['sell'], x.get('startPct'), x.get('endPct')), x)
+                seen.add((x['date'], x['buy'], x['sell']))
+            elif (x['date'], x['buy'], x['sell']) not in seen:
+                unique.setdefault((x['date'], x['buy'], x['sell'], None, x.get('endPct')), x)
         trades_here = sorted(unique.values(), key=lambda x: x['date'], reverse=True)
         if trades_here:
-            row['ins'] = trades_here[:10]
+            # Every trade of the last 45 days (the 30-day net needs all of them), at least 10.
+            recent = [x for x in trades_here if x['date'] >= ins_from]
+            row['ins'] = recent if len(recent) > 10 else trades_here[:10]
             row['insN'] = len(trades_here)
         held = next((holdings['companies'][c] for c in codes if c in holdings['companies']), None)
         if held:

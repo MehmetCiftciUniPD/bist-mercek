@@ -5,12 +5,6 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
-- [~] (2026-11-29 15:20) Data correctness audit 2 (owner found the IPO list wrong): for every
-      other left-column screen and every stock-file box, check 5 sample
-      companies against an independent public source (KAP notice page, İş
-      Yatırım, Yahoo) and the definition in the code: dividend amounts,
-      buyback ratios, insider net (company vs insider filings). Fix the code,
-      not the numbers; log what was checked.
 - [ ] Indicator lab, next: per-indicator chart of monthly excess; show the
       look-ahead verdict and today's marks in the stock file ("Bugün işaret
       veren indikatörler"); test the contrarian reading of the 26 negative
@@ -74,6 +68,7 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Bitti
 
+- [x] Data audit 2: dividend amounts (7 → 46 of 46), insider share-after columns (197 fixed), group and company duplicate filings, 30-day insider net no longer cut at 10 trades; buyback ratios verified (2026-11-29)
 - [x] CI data commit: skip missing files (notify-state.json made every `git add` fail), rebase before push (2026-11-29)
 - [x] Data audit 1: circuit breakers and discount zone verified; weekly bars no longer read a later close, bonus double adjustment (KLRHO) removed, stale SMC charts on hand publishes, negative percent format (2026-11-29)
 - [x] İndikatör lab: 130 QuantDinger indicators (NovaTrade), look-ahead test, BIST event study, today's marks (2026-11-29)

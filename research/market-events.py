@@ -84,9 +84,12 @@ def dividend(text):
     start = text.find('Net(%)')
     if start >= 0:
         table = text[start:text.find('Pay Olarak Kar Payı', start) if text.find('Pay Olarak Kar Payı', start) > 0 else start + 800]
-        rows = [(ins.number(g), ins.number(p)) for g, p in re.findall(rf'TR[A-Z0-9]{{10}}\s+({NUM})\s+({NUM})', table)]
+        # Rows: "[B Grubu,] CODE|İşlem Görmüyor, ISIN <Peşin|1. Taksit|TOPLAM> gross TL, gross % ...".
+        found = re.findall(rf'(İşlem\s+Görmüyor,\s*)?TR[A-Z0-9]{{10}}\s+(?:Peşin|TOPLAM|\d+\.\s*Taksit)?\s*({NUM})\s+({NUM})', table)
+        traded = [(ins.number(g), ins.number(p)) for off, g, p in found if not off]
+        rows = traded or [(ins.number(g), ins.number(p)) for _, g, p in found]
         if rows:
-            # The traded group's cash dividend; other groups may get none.
+            # The traded group's cash dividend (an instalment plan's TOTAL row is the largest).
             out['grossPerShare'], out['grossPct'] = max(rows)
     if m := re.search(rf'(?:pay\s+başına|1\s*TL\s*nominal[^.]{{0,40}}için)[^.]{{0,40}}?brüt\s*({NUM})\s*TL|brüt\s*({NUM})\s*TL[^.]{{0,40}}pay\s+başına', text, re.I):
         out['grossPerShare'] = ins.number(m.group(1) or m.group(2))

@@ -255,8 +255,8 @@
      "sell": 0.0,
      "start": 135718329.0,
      "end": 135818329.0,
-     "startPct": 36680.0,
-     "endPct": 36707.0
+     "startPct": 36.68,
+     "endPct": 36.707
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -522,8 +522,8 @@
      "sell": 0.0,
      "start": 135818329.0,
      "end": 136418329.0,
-     "startPct": 36707.0,
-     "endPct": 36870.0
+     "startPct": 36.707,
+     "endPct": 36.87
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -619,8 +619,8 @@
      "sell": 0.0,
      "start": 136418329.0,
      "end": 136718329.0,
-     "startPct": 36870.0,
-     "endPct": 36951.0
+     "startPct": 36.87,
+     "endPct": 36.951
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -882,8 +882,8 @@
      "sell": 0.0,
      "start": 136718329.0,
      "end": 136919329.0,
-     "startPct": 36951.0,
-     "endPct": 37005.0
+     "startPct": 36.951,
+     "endPct": 37.005
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -1141,8 +1141,8 @@
      "sell": 0.0,
      "start": 136919329.0,
      "end": 137069329.0,
-     "startPct": 37005.0,
-     "endPct": 37046.0
+     "startPct": 37.005,
+     "endPct": 37.046
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -1342,8 +1342,8 @@
      "sell": 0.0,
      "start": 137069329.0,
      "end": 137219329.0,
-     "startPct": 37046.0,
-     "endPct": 37086.0
+     "startPct": 37.046,
+     "endPct": 37.086
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -1364,10 +1364,10 @@
      "date": "2026-09-15",
      "buy": 665000.0,
      "sell": 0.0,
-     "start": 55.15,
-     "end": 55.15,
-     "startPct": 55.22,
-     "endPct": 64.0
+     "start": null,
+     "end": null,
+     "startPct": 55.15,
+     "endPct": 55.22
     }
    ],
    "who": "ORHUN KARTAL",
@@ -1388,10 +1388,10 @@
      "date": "2026-09-15",
      "buy": 0.0,
      "sell": 2000000.0,
-     "start": 32.89,
-     "end": 60.28,
-     "startPct": 32.69,
-     "endPct": 39.0
+     "start": null,
+     "end": null,
+     "startPct": 32.89,
+     "endPct": 32.69
     }
    ],
    "who": "ORHUN KARTAL",
@@ -1643,10 +1643,10 @@
      "date": "2026-09-16",
      "buy": 2271500.0,
      "sell": 0.0,
-     "start": 51.66,
-     "end": 51.66,
-     "startPct": 51.81,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 51.66,
+     "endPct": 51.81
     }
    ],
    "who": "AHMET AKBALIK",
@@ -1811,10 +1811,10 @@
      "date": "2026-09-16",
      "buy": 5800000.0,
      "sell": 0.0,
-     "start": 26.33,
-     "end": 30.15,
-     "startPct": 26.69,
-     "endPct": 0.0
+     "start": null,
+     "end": null,
+     "startPct": 26.33,
+     "endPct": 26.69
     }
    ],
    "who": "ÜMİT KİLER",
@@ -1835,10 +1835,10 @@
      "date": "2026-09-16",
      "buy": 5800000.0,
      "sell": 0.0,
-     "start": 26.33,
-     "end": 30.15,
-     "startPct": 26.69,
-     "endPct": 50.0
+     "start": null,
+     "end": null,
+     "startPct": 26.33,
+     "endPct": 26.69
     }
    ],
    "who": "VAHİT KİLER",
@@ -1859,10 +1859,10 @@
      "date": "2026-09-16",
      "buy": 5800000.0,
      "sell": 0.0,
-     "start": 26.33,
-     "end": 30.15,
-     "startPct": 26.69,
-     "endPct": 50.0
+     "start": null,
+     "end": null,
+     "startPct": 26.33,
+     "endPct": 26.69
     }
    ],
    "who": "NAHİT KİLER",
@@ -1909,8 +1909,8 @@
      "sell": 0.0,
      "start": 137219329.0,
      "end": 137269329.0,
-     "startPct": 37086.0,
-     "endPct": 37100.0
+     "startPct": 37.086,
+     "endPct": 37.1
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -1955,10 +1955,10 @@
      "date": "2026-09-17",
      "buy": 9270172.0,
      "sell": 0.0,
-     "start": 55.22,
-     "end": 55.22,
-     "startPct": 56.15,
-     "endPct": 64.0
+     "start": null,
+     "end": null,
+     "startPct": 55.22,
+     "endPct": 56.15
     }
    ],
    "who": "ORHUN KARTAL",
@@ -1979,10 +1979,10 @@
      "date": "2026-09-17",
      "buy": 0.0,
      "sell": 28000001.0,
-     "start": 32.69,
-     "end": 60.16,
-     "startPct": 29.89,
-     "endPct": 39.0
+     "start": null,
+     "end": null,
+     "startPct": 32.69,
+     "endPct": 29.89
     }
    ],
    "who": "ORHUN KARTAL",
@@ -2267,10 +2267,10 @@
      "date": "2026-09-17",
      "buy": 10870874.0,
      "sell": 0.0,
-     "start": 33.31,
-     "end": 38.59,
-     "startPct": 35.02,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 33.31,
+     "endPct": 35.02
     }
    ],
    "who": "METİN GÜNEŞ",
@@ -2584,8 +2584,8 @@
      "sell": 0.0,
      "start": 137269329.0,
      "end": 137349329.0,
-     "startPct": 37100.0,
-     "endPct": 37122.0
+     "startPct": 37.1,
+     "endPct": 37.122
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -2630,10 +2630,10 @@
      "date": "2026-09-18",
      "buy": 3079387.0,
      "sell": 0.0,
-     "start": 35.02,
-     "end": 39.6,
-     "startPct": 35.51,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 35.02,
+     "endPct": 35.51
     }
    ],
    "who": "METİN GÜNEŞ",
@@ -3062,10 +3062,10 @@
      "date": "2026-09-21",
      "buy": 1744662.0,
      "sell": 0.0,
-     "start": 35.51,
-     "end": 39.89,
-     "startPct": 35.78,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 35.51,
+     "endPct": 35.78
     }
    ],
    "who": "METİN GÜNEŞ",
@@ -3371,19 +3371,19 @@
      "date": "2026-09-21",
      "buy": 444105.0,
      "sell": 0.0,
-     "start": 27.9,
-     "end": 28.97,
-     "startPct": 27.96,
-     "endPct": 62.0
+     "start": null,
+     "end": null,
+     "startPct": 27.9,
+     "endPct": 27.96
     },
     {
      "date": "2026-09-22",
      "buy": 272201.0,
      "sell": 0.0,
-     "start": 27.96,
-     "end": 29.01,
-     "startPct": 28.01,
-     "endPct": 62.0
+     "start": null,
+     "end": null,
+     "startPct": 27.96,
+     "endPct": 28.01
     }
    ],
    "who": "HAMZA KAYA",
@@ -3404,10 +3404,10 @@
      "date": "2026-09-22",
      "buy": 228000.0,
      "sell": 0.0,
-     "start": 51.81,
-     "end": 51.82,
-     "startPct": 51.83,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 51.81,
+     "endPct": 51.83
     }
    ],
    "who": "AHMET AKBALIK",
@@ -3428,10 +3428,10 @@
      "date": "2026-09-22",
      "buy": 30000.0,
      "sell": 0.0,
-     "start": 35.78,
-     "end": 40.06,
+     "start": null,
+     "end": null,
      "startPct": 35.78,
-     "endPct": 17.0
+     "endPct": 35.78
     }
    ],
    "who": "METİN GÜNEŞ",
@@ -3715,19 +3715,19 @@
      "date": "2026-09-21",
      "buy": 492000.0,
      "sell": 0.0,
-     "start": 36.86,
-     "end": 38.47,
-     "startPct": 36.93,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 36.86,
+     "endPct": 36.93
     },
     {
      "date": "2026-09-22",
      "buy": 138000.0,
      "sell": 0.0,
-     "start": 36.93,
-     "end": 38.5,
-     "startPct": 36.95,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 36.93,
+     "endPct": 36.95
     }
    ],
    "who": "NURULLAH DÖNMEZ",
@@ -3822,8 +3822,8 @@
      "sell": 0.0,
      "start": 137349329.0,
      "end": 137411329.0,
-     "startPct": 37122.0,
-     "endPct": 37138.0
+     "startPct": 37.122,
+     "endPct": 37.138
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -4003,10 +4003,10 @@
      "date": "2026-09-23",
      "buy": 314081.0,
      "sell": 0.0,
-     "start": 51.83,
-     "end": 51.83,
-     "startPct": 51.85,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 51.83,
+     "endPct": 51.85
     }
    ],
    "who": "AHMET AKBALIK",
@@ -4051,10 +4051,10 @@
      "date": "2026-09-23",
      "buy": 337888.0,
      "sell": 0.0,
-     "start": 81.27,
-     "end": 81.27,
-     "startPct": 81.3,
-     "endPct": 54.0
+     "start": null,
+     "end": null,
+     "startPct": 81.27,
+     "endPct": 81.3
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -4075,10 +4075,10 @@
      "date": "2026-09-23",
      "buy": 290000.0,
      "sell": 0.0,
-     "start": 35.78,
-     "end": 40.06,
-     "startPct": 35.83,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 35.78,
+     "endPct": 35.83
     }
    ],
    "who": "METİN GÜNEŞ",
@@ -4171,19 +4171,19 @@
      "date": "2026-09-21",
      "buy": 444105.0,
      "sell": 0.0,
-     "start": 27.9,
-     "end": 28.97,
-     "startPct": 27.96,
-     "endPct": 62.0
+     "start": null,
+     "end": null,
+     "startPct": 27.9,
+     "endPct": 27.96
     },
     {
      "date": "2026-09-22",
      "buy": 276107.0,
      "sell": 0.0,
-     "start": 27.96,
-     "end": 29.01,
-     "startPct": 28.01,
-     "endPct": 62.0
+     "start": null,
+     "end": null,
+     "startPct": 27.96,
+     "endPct": 28.01
     }
    ],
    "who": "HAMZA KAYA",
@@ -4203,10 +4203,10 @@
      "date": "2026-09-23",
      "buy": 199231.0,
      "sell": 0.0,
-     "start": 78.07,
-     "end": 86.71,
-     "startPct": 78.19,
-     "endPct": 0.0
+     "start": null,
+     "end": null,
+     "startPct": 78.07,
+     "endPct": 78.19
     }
    ],
    "who": "MEHMET ÖMERBEYOĞLU",
@@ -4275,10 +4275,10 @@
      "date": "2026-09-24",
      "buy": 507053.0,
      "sell": 0.0,
-     "start": 51.85,
-     "end": 51.85,
-     "startPct": 51.88,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 51.85,
+     "endPct": 51.88
     }
    ],
    "who": "AHMET AKBALIK",
@@ -4391,10 +4391,10 @@
      "date": "2026-09-24",
      "buy": 650000.0,
      "sell": 0.0,
-     "start": 78.19,
-     "end": 86.78,
-     "startPct": 78.6,
-     "endPct": 0.0
+     "start": null,
+     "end": null,
+     "startPct": 78.19,
+     "endPct": 78.6
     }
    ],
    "who": "MEHMET ÖMERBEYOĞLU",
@@ -4463,10 +4463,10 @@
      "date": "2026-09-24",
      "buy": 657195.0,
      "sell": 0.0,
-     "start": 81.3,
-     "end": 81.3,
-     "startPct": 81.37,
-     "endPct": 54.0
+     "start": null,
+     "end": null,
+     "startPct": 81.3,
+     "endPct": 81.37
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -4487,10 +4487,10 @@
      "date": "2026-09-24",
      "buy": 1714621.0,
      "sell": 0.0,
-     "start": 35.83,
-     "end": 40.09,
-     "startPct": 36.1,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 35.83,
+     "endPct": 36.1
     }
    ],
    "who": "METİN GÜNEŞ",
@@ -4805,10 +4805,10 @@
      "date": "2026-09-25",
      "buy": 149450.0,
      "sell": 0.0,
-     "start": 37.62,
-     "end": 37.62,
-     "startPct": 37.65,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 37.62,
+     "endPct": 37.65
     }
    ],
    "who": "BESİM TİBUK",
@@ -4829,10 +4829,10 @@
      "date": "2026-09-25",
      "buy": 30000.0,
      "sell": 0.0,
-     "start": 81.37,
-     "end": 81.37,
+     "start": null,
+     "end": null,
      "startPct": 81.37,
-     "endPct": 54.0
+     "endPct": 81.37
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -4879,8 +4879,8 @@
      "sell": 0.0,
      "start": 137411329.0,
      "end": 137491329.0,
-     "startPct": 37138.0,
-     "endPct": 37160.0
+     "startPct": 37.138,
+     "endPct": 37.16
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -4925,10 +4925,10 @@
      "date": "2026-09-25",
      "buy": 220348.0,
      "sell": 0.0,
-     "start": 78.6,
-     "end": 87.03,
-     "startPct": 78.74,
-     "endPct": 0.0
+     "start": null,
+     "end": null,
+     "startPct": 78.6,
+     "endPct": 78.74
     }
    ],
    "who": "MEHMET ÖMERBEYOĞLU",
@@ -5077,10 +5077,10 @@
      "date": "2026-09-28",
      "buy": 543000.0,
      "sell": 0.0,
-     "start": 51.88,
-     "end": 51.88,
-     "startPct": 51.9,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 51.88,
+     "endPct": 51.9
     }
    ],
    "who": "AHMET AKBALIK",
@@ -5101,10 +5101,10 @@
      "date": "2026-09-28",
      "buy": 750000.0,
      "sell": 0.0,
-     "start": 37.65,
-     "end": 37.65,
-     "startPct": 37.8,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 37.65,
+     "endPct": 37.8
     }
    ],
    "who": "BESİM TİBUK",
@@ -5275,10 +5275,10 @@
      "date": "2026-09-28",
      "buy": 1753867.0,
      "sell": 0.0,
-     "start": 45.51,
-     "end": 45.51,
-     "startPct": 45.86,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 45.51,
+     "endPct": 45.86
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -5299,10 +5299,10 @@
      "date": "2026-09-28",
      "buy": 450000.0,
      "sell": 0.0,
-     "start": 81.37,
-     "end": 81.37,
-     "startPct": 81.41,
-     "endPct": 54.0
+     "start": null,
+     "end": null,
+     "startPct": 81.37,
+     "endPct": 81.41
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -5323,10 +5323,10 @@
      "date": "2026-09-28",
      "buy": 1149706.0,
      "sell": 0.0,
-     "start": 36.1,
-     "end": 40.25,
-     "startPct": 36.28,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 36.1,
+     "endPct": 36.28
     }
    ],
    "who": "METİN GÜNEŞ",
@@ -5394,10 +5394,10 @@
      "date": "2026-09-28",
      "buy": 543000.0,
      "sell": 0.0,
-     "start": 51.88,
-     "end": 51.88,
-     "startPct": 51.92,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 51.88,
+     "endPct": 51.92
     }
    ],
    "who": "AHMET AKBALIK",
@@ -5465,10 +5465,10 @@
      "date": "2026-09-28",
      "buy": 150000.0,
      "sell": 0.0,
-     "start": 78.74,
-     "end": 87.11,
-     "startPct": 78.83,
-     "endPct": 0.0
+     "start": null,
+     "end": null,
+     "startPct": 78.74,
+     "endPct": 78.83
     }
    ],
    "who": "MEHMET ÖMERBEYOĞLU",
@@ -5516,28 +5516,28 @@
      "date": "2026-09-21",
      "buy": 492000.0,
      "sell": 0.0,
-     "start": 36.86,
-     "end": 38.47,
-     "startPct": 36.93,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 36.86,
+     "endPct": 36.93
     },
     {
      "date": "2026-09-22",
      "buy": 138000.0,
      "sell": 0.0,
-     "start": 36.93,
-     "end": 38.5,
-     "startPct": 36.95,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 36.93,
+     "endPct": 36.95
     },
     {
      "date": "2026-09-28",
      "buy": 223899.0,
      "sell": 0.0,
-     "start": 36.95,
-     "end": 38.51,
-     "startPct": 36.98,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 36.95,
+     "endPct": 36.98
     }
    ],
    "who": "NURULLAH DÖNMEZ",
@@ -5699,10 +5699,10 @@
      "date": "2026-09-29",
      "buy": 88500.0,
      "sell": 0.0,
-     "start": 51.92,
-     "end": 51.92,
-     "startPct": 51.93,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 51.92,
+     "endPct": 51.93
     }
    ],
    "who": "AHMET AKBALIK",
@@ -5723,10 +5723,10 @@
      "date": "2026-09-29",
      "buy": 500000.0,
      "sell": 0.0,
-     "start": 37.8,
-     "end": 37.8,
-     "startPct": 37.9,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 37.8,
+     "endPct": 37.9
     }
    ],
    "who": "BESİM TİBUK",
@@ -5771,10 +5771,10 @@
      "date": "2026-09-29",
      "buy": 698291.0,
      "sell": 0.0,
-     "start": 45.86,
-     "end": 45.86,
-     "startPct": 46.0,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 45.86,
+     "endPct": 46.0
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -5797,8 +5797,8 @@
      "sell": 0.0,
      "start": 137491329.0,
      "end": 137991329.0,
-     "startPct": 37160.0,
-     "endPct": 37295.0
+     "startPct": 37.16,
+     "endPct": 37.295
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -5819,28 +5819,28 @@
      "date": "2026-09-21",
      "buy": 444105.0,
      "sell": 0.0,
-     "start": 27.9,
-     "end": 28.97,
-     "startPct": 27.96,
-     "endPct": 62.0
+     "start": null,
+     "end": null,
+     "startPct": 27.9,
+     "endPct": 27.96
     },
     {
      "date": "2026-09-22",
      "buy": 276107.0,
      "sell": 0.0,
-     "start": 27.96,
-     "end": 29.01,
-     "startPct": 28.01,
-     "endPct": 62.0
+     "start": null,
+     "end": null,
+     "startPct": 27.96,
+     "endPct": 28.01
     },
     {
      "date": "2026-09-29",
      "buy": 69133.0,
      "sell": 0.0,
-     "start": 28.01,
-     "end": 29.03,
-     "startPct": 28.02,
-     "endPct": 62.0
+     "start": null,
+     "end": null,
+     "startPct": 28.01,
+     "endPct": 28.02
     }
    ],
    "who": "HAMZA KAYA",
@@ -5909,10 +5909,10 @@
      "date": "2026-09-29",
      "buy": 40000.0,
      "sell": 0.0,
-     "start": 81.41,
-     "end": 81.41,
-     "startPct": 81.42,
-     "endPct": 54.0
+     "start": null,
+     "end": null,
+     "startPct": 81.41,
+     "endPct": 81.42
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -6005,10 +6005,10 @@
      "date": "2026-09-29",
      "buy": 340000.0,
      "sell": 0.0,
-     "start": 78.83,
-     "end": 87.17,
-     "startPct": 79.04,
-     "endPct": 0.0
+     "start": null,
+     "end": null,
+     "startPct": 78.83,
+     "endPct": 79.04
     }
    ],
    "who": "MEHMET ÖMERBEYOĞLU",
@@ -6029,10 +6029,10 @@
      "date": "2026-09-28",
      "buy": 29898749.0,
      "sell": 0.0,
-     "start": 60.01,
-     "end": 79.15,
-     "startPct": 63.0,
-     "endPct": 40.0
+     "start": null,
+     "end": null,
+     "startPct": 60.01,
+     "endPct": 63.0
     }
    ],
    "who": "HAKAN ALTINAY",
@@ -6226,10 +6226,10 @@
      "date": "2026-09-30",
      "buy": 319500.0,
      "sell": 0.0,
-     "start": 51.93,
-     "end": 51.93,
-     "startPct": 51.95,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 51.93,
+     "endPct": 51.95
     }
    ],
    "who": "AHMET AKBALIK",
@@ -6442,37 +6442,37 @@
      "date": "2026-09-21",
      "buy": 444105.0,
      "sell": 0.0,
-     "start": 27.9,
-     "end": 28.97,
-     "startPct": 27.96,
-     "endPct": 62.0
+     "start": null,
+     "end": null,
+     "startPct": 27.9,
+     "endPct": 27.96
     },
     {
      "date": "2026-09-22",
      "buy": 276107.0,
      "sell": 0.0,
-     "start": 27.96,
-     "end": 29.01,
-     "startPct": 28.01,
-     "endPct": 62.0
+     "start": null,
+     "end": null,
+     "startPct": 27.96,
+     "endPct": 28.01
     },
     {
      "date": "2026-09-29",
      "buy": 69133.0,
      "sell": 0.0,
-     "start": 28.01,
-     "end": 29.03,
-     "startPct": 28.02,
-     "endPct": 62.0
+     "start": null,
+     "end": null,
+     "startPct": 28.01,
+     "endPct": 28.02
     },
     {
      "date": "2026-09-30",
      "buy": 109000.0,
      "sell": 0.0,
-     "start": 28.02,
-     "end": 29.03,
-     "startPct": 28.03,
-     "endPct": 62.0
+     "start": null,
+     "end": null,
+     "startPct": 28.02,
+     "endPct": 28.03
     }
    ],
    "who": "HAMZA KAYA",
@@ -6516,10 +6516,10 @@
      "date": "2026-09-30",
      "buy": 2475164.0,
      "sell": 0.0,
-     "start": 467400636.0,
-     "end": 42.03,
-     "startPct": 66.29,
-     "endPct": 66.42
+     "start": null,
+     "end": null,
+     "startPct": 42.03,
+     "endPct": 42.26
     }
    ],
    "who": "BG HOLDİNG A.Ş.",
@@ -6540,10 +6540,10 @@
      "date": "2026-09-30",
      "buy": 300000.0,
      "sell": 0.0,
-     "start": 37.9,
-     "end": 37.9,
-     "startPct": 37.96,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 37.9,
+     "endPct": 37.96
     }
    ],
    "who": "BESİM TİBUK",
@@ -6566,8 +6566,8 @@
      "sell": 0.0,
      "start": 137991329.0,
      "end": 138371329.0,
-     "startPct": 37295.0,
-     "endPct": 37397.0
+     "startPct": 37.295,
+     "endPct": 37.397
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -6590,8 +6590,8 @@
      "sell": 0.0,
      "start": 137991329.0,
      "end": 138371329.0,
-     "startPct": 37295.0,
-     "endPct": 37397.0
+     "startPct": 37.295,
+     "endPct": 37.397
     }
    ],
    "who": "CDC TAAHHÜT İNŞAAT SANAYİ VE TİCARET ANONİM ŞİRKETİ",
@@ -6612,10 +6612,10 @@
      "date": "2026-09-30",
      "buy": 100000.0,
      "sell": 0.0,
-     "start": 79.04,
-     "end": 87.3,
-     "startPct": 79.11,
-     "endPct": 0.0
+     "start": null,
+     "end": null,
+     "startPct": 79.04,
+     "endPct": 79.11
     }
    ],
    "who": "MEHMET ÖMERBEYOĞLU",
@@ -6659,10 +6659,10 @@
      "date": "2026-09-30",
      "buy": 3700000.0,
      "sell": 0.0,
-     "start": 63.0,
-     "end": 80.71,
-     "startPct": 63.37,
-     "endPct": 40.0
+     "start": null,
+     "end": null,
+     "startPct": 63.0,
+     "endPct": 63.37
     }
    ],
    "who": "HAKAN ALTINAY",
@@ -6704,91 +6704,91 @@
      "date": "2026-09-21",
      "buy": 0.0,
      "sell": 1721749.0,
-     "start": 24.98,
-     "end": 43.94,
-     "startPct": 24.8,
-     "endPct": 16.0
+     "start": null,
+     "end": null,
+     "startPct": 24.98,
+     "endPct": 24.8
     },
     {
      "date": "2026-09-22",
      "buy": 0.0,
      "sell": 1648603.0,
-     "start": 24.8,
-     "end": 43.84,
-     "startPct": 24.62,
-     "endPct": 16.0
+     "start": null,
+     "end": null,
+     "startPct": 24.8,
+     "endPct": 24.62
     },
     {
      "date": "2026-09-23",
      "buy": 1.0,
      "sell": 1000001.0,
-     "start": 24.62,
-     "end": 43.73,
-     "startPct": 24.52,
-     "endPct": 16.0
+     "start": null,
+     "end": null,
+     "startPct": 24.62,
+     "endPct": 24.52
     },
     {
      "date": "2026-09-24",
      "buy": 469498.0,
      "sell": 800000.0,
-     "start": 24.52,
-     "end": 43.67,
-     "startPct": 24.48,
-     "endPct": 16.0
+     "start": null,
+     "end": null,
+     "startPct": 24.52,
+     "endPct": 24.48
     },
     {
      "date": "2026-09-25",
      "buy": 0.0,
      "sell": 2350000.0,
-     "start": 24.48,
-     "end": 43.65,
-     "startPct": 24.24,
-     "endPct": 16.0
+     "start": null,
+     "end": null,
+     "startPct": 24.48,
+     "endPct": 24.24
     },
     {
      "date": "2026-09-28",
      "buy": 560000.0,
      "sell": 1823816.0,
-     "start": 24.24,
-     "end": 43.5,
-     "startPct": 24.1,
-     "endPct": 16.0
+     "start": null,
+     "end": null,
+     "startPct": 24.24,
+     "endPct": 24.1
     },
     {
      "date": "2026-09-29",
      "buy": 0.0,
      "sell": 2297746.0,
-     "start": 24.1,
-     "end": 43.42,
-     "startPct": 23.86,
-     "endPct": 16.0
+     "start": null,
+     "end": null,
+     "startPct": 24.1,
+     "endPct": 23.86
     },
     {
      "date": "2026-09-30",
      "buy": 1500000.0,
      "sell": 4241911.0,
-     "start": 23.86,
-     "end": 43.27,
-     "startPct": 23.57,
-     "endPct": 16.0
+     "start": null,
+     "end": null,
+     "startPct": 23.86,
+     "endPct": 23.57
     },
     {
      "date": "2026-09-30",
      "buy": 18399000.0,
      "sell": 0.0,
-     "start": 23.57,
-     "end": 43.1,
-     "startPct": 25.51,
-     "endPct": 16.0
+     "start": null,
+     "end": null,
+     "startPct": 23.57,
+     "endPct": 25.51
     },
     {
      "date": "2026-10-01",
      "buy": 0.0,
      "sell": 10914549.0,
-     "start": 25.51,
-     "end": 48.94,
-     "startPct": 24.36,
-     "endPct": 16.0
+     "start": null,
+     "end": null,
+     "startPct": 25.51,
+     "endPct": 24.36
     }
    ],
    "who": "UYGAR SARAL",
@@ -6856,10 +6856,10 @@
      "date": "2026-09-30",
      "buy": 1210000.0,
      "sell": 0.0,
-     "start": 46.0,
-     "end": 46.0,
-     "startPct": 46.25,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 46.0,
+     "endPct": 46.25
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -6928,10 +6928,10 @@
      "date": "2026-10-01",
      "buy": 1703438.0,
      "sell": 0.0,
-     "start": 469875800.0,
-     "end": 42.26,
-     "startPct": 66.42,
-     "endPct": 66.51
+     "start": null,
+     "end": null,
+     "startPct": 42.26,
+     "endPct": 42.41
     }
    ],
    "who": "BG HOLDİNG A.Ş.",
@@ -6952,10 +6952,10 @@
      "date": "2026-10-01",
      "buy": 30000.0,
      "sell": 0.0,
-     "start": 42.81,
-     "end": 42.81,
-     "startPct": 42.82,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.81,
+     "endPct": 42.82
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -7025,8 +7025,8 @@
      "sell": 0.0,
      "start": 138371329.0,
      "end": 138496329.0,
-     "startPct": 37397.0,
-     "endPct": 37430.0
+     "startPct": 37.397,
+     "endPct": 37.43
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -7095,10 +7095,10 @@
      "date": "2026-10-02",
      "buy": 150000.0,
      "sell": 0.0,
-     "start": 37.96,
-     "end": 37.96,
-     "startPct": 37.99,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 37.96,
+     "endPct": 37.99
     }
    ],
    "who": "BESİM TİBUK",
@@ -7167,10 +7167,10 @@
      "date": "2026-10-02",
      "buy": 50000.0,
      "sell": 0.0,
-     "start": 42.82,
-     "end": 42.82,
-     "startPct": 42.83,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.82,
+     "endPct": 42.83
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -7241,8 +7241,8 @@
      "sell": 0.0,
      "start": 138496329.0,
      "end": 138601329.0,
-     "startPct": 37430.0,
-     "endPct": 37460.0
+     "startPct": 37.43,
+     "endPct": 37.46
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -7370,10 +7370,10 @@
      "date": "2026-10-05",
      "buy": 50000.0,
      "sell": 0.0,
-     "start": 37.99,
-     "end": 37.99,
-     "startPct": 38.0,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 37.99,
+     "endPct": 38.0
     }
    ],
    "who": "BESİM TİBUK",
@@ -7444,8 +7444,8 @@
      "sell": 0.0,
      "start": 138601329.0,
      "end": 138701329.0,
-     "startPct": 37460.0,
-     "endPct": 37487.0
+     "startPct": 37.46,
+     "endPct": 37.487
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -7610,10 +7610,10 @@
      "date": "2026-10-06",
      "buy": 1835882.0,
      "sell": 0.0,
-     "start": 475087858.0,
-     "end": 42.72,
-     "startPct": 66.69,
-     "endPct": 66.78
+     "start": null,
+     "end": null,
+     "startPct": 42.72,
+     "endPct": 42.89
     }
    ],
    "who": "BG HOLDİNG A.Ş.",
@@ -7810,10 +7810,10 @@
      "date": "2026-10-07",
      "buy": 40000.0,
      "sell": 0.0,
-     "start": 42.83,
-     "end": 42.83,
-     "startPct": 42.84,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.83,
+     "endPct": 42.84
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -7834,10 +7834,10 @@
      "date": "2026-10-07",
      "buy": 3639538.0,
      "sell": 0.0,
-     "start": 476923740.0,
-     "end": 42.89,
-     "startPct": 66.78,
-     "endPct": 66.98
+     "start": null,
+     "end": null,
+     "startPct": 42.89,
+     "endPct": 43.22
     }
    ],
    "who": "BG HOLDİNG A.Ş.",
@@ -7906,10 +7906,10 @@
      "date": "2026-10-07",
      "buy": 854134.0,
      "sell": 0.0,
-     "start": 46.25,
-     "end": 46.25,
-     "startPct": 46.42,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 46.25,
+     "endPct": 46.42
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -7930,10 +7930,10 @@
      "date": "2026-10-07",
      "buy": 140000.0,
      "sell": 0.0,
-     "start": 81.42,
-     "end": 81.42,
-     "startPct": 81.43,
-     "endPct": 54.0
+     "start": null,
+     "end": null,
+     "startPct": 81.42,
+     "endPct": 81.43
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -7978,10 +7978,10 @@
      "date": "2026-10-07",
      "buy": 300000.0,
      "sell": 0.0,
-     "start": 38.0,
-     "end": 38.0,
-     "startPct": 38.06,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 38.0,
+     "endPct": 38.06
     }
    ],
    "who": "BESİM TİBUK",
@@ -8203,10 +8203,10 @@
      "date": "2026-10-08",
      "buy": 255947.0,
      "sell": 0.0,
-     "start": 51.95,
-     "end": 51.95,
-     "startPct": 51.97,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 51.95,
+     "endPct": 51.97
     }
    ],
    "who": "AHMET AKBALIK",
@@ -8227,10 +8227,10 @@
      "date": "2026-10-08",
      "buy": 40000.0,
      "sell": 0.0,
-     "start": 42.84,
-     "end": 42.84,
-     "startPct": 42.85,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.84,
+     "endPct": 42.85
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -8251,10 +8251,10 @@
      "date": "2026-10-08",
      "buy": 14630577.0,
      "sell": 0.0,
-     "start": 26.69,
-     "end": 30.31,
-     "startPct": 27.19,
-     "endPct": 0.0
+     "start": null,
+     "end": null,
+     "startPct": 26.69,
+     "endPct": 27.19
     }
    ],
    "who": "ÜMİT KİLER",
@@ -8275,10 +8275,10 @@
      "date": "2026-10-08",
      "buy": 50000.0,
      "sell": 0.0,
-     "start": 81.43,
-     "end": 81.43,
-     "startPct": 81.44,
-     "endPct": 54.0
+     "start": null,
+     "end": null,
+     "startPct": 81.43,
+     "endPct": 81.44
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -8299,10 +8299,10 @@
      "date": "2026-10-08",
      "buy": 29261155.0,
      "sell": 0.0,
-     "start": 26.69,
-     "end": 30.31,
-     "startPct": 27.69,
-     "endPct": 50.0
+     "start": null,
+     "end": null,
+     "startPct": 26.69,
+     "endPct": 27.69
     }
    ],
    "who": "NAHİT KİLER",
@@ -8597,10 +8597,10 @@
      "date": "2026-10-09",
      "buy": 180000.0,
      "sell": 0.0,
-     "start": 38.06,
-     "end": 38.06,
-     "startPct": 38.1,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 38.06,
+     "endPct": 38.1
     }
    ],
    "who": "BESİM TİBUK",
@@ -8678,10 +8678,10 @@
      "date": "2026-10-09",
      "buy": 27680448.0,
      "sell": 0.0,
-     "start": 26.69,
-     "end": 30.31,
-     "startPct": 27.64,
-     "endPct": 50.0
+     "start": null,
+     "end": null,
+     "startPct": 26.69,
+     "endPct": 27.64
     }
    ],
    "who": "VAHİT KİLER",
@@ -8702,10 +8702,10 @@
      "date": "2026-10-09",
      "buy": 2662929.0,
      "sell": 0.0,
-     "start": 27.69,
-     "end": 30.77,
-     "startPct": 27.78,
-     "endPct": 50.0
+     "start": null,
+     "end": null,
+     "startPct": 27.69,
+     "endPct": 27.78
     }
    ],
    "who": "NAHİT KİLER",
@@ -8750,10 +8750,10 @@
      "date": "2026-10-09",
      "buy": 15066573.0,
      "sell": 0.0,
-     "start": 27.19,
-     "end": 30.54,
-     "startPct": 27.71,
-     "endPct": 0.0
+     "start": null,
+     "end": null,
+     "startPct": 27.19,
+     "endPct": 27.71
     }
    ],
    "who": "ÜMİT KİLER",
@@ -8774,10 +8774,10 @@
      "date": "2026-10-09",
      "buy": 4304410.0,
      "sell": 0.0,
-     "start": 51.97,
-     "end": 51.97,
-     "startPct": 52.26,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 51.97,
+     "endPct": 52.26
     }
    ],
    "who": "AHMET AKBALIK",
@@ -8917,10 +8917,10 @@
      "date": "2026-10-12",
      "buy": 150000.0,
      "sell": 0.0,
-     "start": 38.1,
-     "end": 38.1,
-     "startPct": 38.13,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 38.1,
+     "endPct": 38.13
     }
    ],
    "who": "BESİM TİBUK",
@@ -9069,10 +9069,10 @@
      "date": "2026-10-12",
      "buy": 3583640.0,
      "sell": 0.0,
-     "start": 52.26,
-     "end": 52.26,
-     "startPct": 52.51,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 52.26,
+     "endPct": 52.51
     }
    ],
    "who": "AHMET AKBALIK",
@@ -9275,10 +9275,10 @@
      "date": "2026-10-13",
      "buy": 500000.0,
      "sell": 0.0,
-     "start": 38.13,
-     "end": 38.13,
-     "startPct": 38.23,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 38.13,
+     "endPct": 38.23
     }
    ],
    "who": "BESİM TİBUK",
@@ -9356,10 +9356,10 @@
      "date": "2026-10-13",
      "buy": 595000.0,
      "sell": 0.0,
-     "start": 81.44,
-     "end": 81.44,
-     "startPct": 81.5,
-     "endPct": 54.0
+     "start": null,
+     "end": null,
+     "startPct": 81.44,
+     "endPct": 81.5
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -9428,10 +9428,10 @@
      "date": "2026-10-13",
      "buy": 2449480.0,
      "sell": 0.0,
-     "start": 485059505.0,
-     "end": 43.62,
-     "startPct": 67.21,
-     "endPct": 67.34
+     "start": null,
+     "end": null,
+     "startPct": 43.62,
+     "endPct": 43.84
     }
    ],
    "who": "BG HOLDİNG A.Ş.",
@@ -9452,10 +9452,10 @@
      "date": "2026-10-13",
      "buy": 6151264.0,
      "sell": 0.0,
-     "start": 52.51,
-     "end": 52.51,
-     "startPct": 52.93,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 52.51,
+     "endPct": 52.93
     }
    ],
    "who": "AHMET AKBALIK",
@@ -9500,10 +9500,10 @@
      "date": "2026-10-13",
      "buy": 1010000.0,
      "sell": 0.0,
-     "start": 46.45,
-     "end": 46.45,
-     "startPct": 46.65,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 46.45,
+     "endPct": 46.65
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -9580,10 +9580,10 @@
      "date": "2026-10-14",
      "buy": 50000.0,
      "sell": 0.0,
-     "start": 38.23,
-     "end": 38.23,
-     "startPct": 38.24,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 38.23,
+     "endPct": 38.24
     }
    ],
    "who": "BESİM TİBUK",
@@ -9831,10 +9831,10 @@
      "date": "2026-10-14",
      "buy": 2764976.0,
      "sell": 0.0,
-     "start": 27.71,
-     "end": 30.78,
-     "startPct": 27.8,
-     "endPct": 0.0
+     "start": null,
+     "end": null,
+     "startPct": 27.71,
+     "endPct": 27.8
     }
    ],
    "who": "ÜMİT KİLER",
@@ -9936,10 +9936,10 @@
      "date": "2026-10-14",
      "buy": 4608295.0,
      "sell": 0.0,
-     "start": 27.64,
-     "end": 30.74,
-     "startPct": 27.79,
-     "endPct": 50.0
+     "start": null,
+     "end": null,
+     "startPct": 27.64,
+     "endPct": 27.79
     }
    ],
    "who": "VAHİT KİLER",
@@ -10096,10 +10096,10 @@
      "date": "2026-10-15",
      "buy": 320000.0,
      "sell": 0.0,
-     "start": 38.24,
-     "end": 38.24,
-     "startPct": 38.3,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 38.24,
+     "endPct": 38.3
     }
    ],
    "who": "BESİM TİBUK",
@@ -10183,10 +10183,10 @@
      "date": "2026-10-15",
      "buy": 20000.0,
      "sell": 0.0,
-     "start": 81.5,
-     "end": 81.5,
+     "start": null,
+     "end": null,
      "startPct": 81.5,
-     "endPct": 54.0
+     "endPct": 81.5
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -10207,10 +10207,10 @@
      "date": "2026-10-15",
      "buy": 3200000.0,
      "sell": 0.0,
-     "start": 52.93,
-     "end": 52.93,
-     "startPct": 53.15,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 52.93,
+     "endPct": 53.15
     }
    ],
    "who": "AHMET AKBALIK",
@@ -10279,10 +10279,10 @@
      "date": "2026-10-15",
      "buy": 200000.0,
      "sell": 0.0,
-     "start": 43.05,
-     "end": 43.05,
-     "startPct": 43.06,
-     "endPct": 45.0
+     "start": null,
+     "end": null,
+     "startPct": 43.05,
+     "endPct": 43.06
     }
    ],
    "who": "FARSAN İNŞAAT_TEKSTİSANAYİ VE TİCAREA.Ş.",
@@ -10644,10 +10644,10 @@
      "date": "2026-10-16",
      "buy": 38791892.0,
      "sell": 0.0,
-     "start": 27.79,
-     "end": 30.82,
-     "startPct": 29.12,
-     "endPct": 50.0
+     "start": null,
+     "end": null,
+     "startPct": 27.79,
+     "endPct": 29.12
     }
    ],
    "who": "VAHİT KİLER",
@@ -10692,10 +10692,10 @@
      "date": "2026-10-16",
      "buy": 39015300.0,
      "sell": 0.0,
-     "start": 27.8,
-     "end": 30.82,
-     "startPct": 29.13,
-     "endPct": 0.0
+     "start": null,
+     "end": null,
+     "startPct": 27.8,
+     "endPct": 29.13
     }
    ],
    "who": "ÜMİT KİLER",
@@ -10716,10 +10716,10 @@
      "date": "2026-10-16",
      "buy": 38791892.0,
      "sell": 0.0,
-     "start": 27.78,
-     "end": 30.81,
-     "startPct": 29.11,
-     "endPct": 50.0
+     "start": null,
+     "end": null,
+     "startPct": 27.78,
+     "endPct": 29.11
     }
    ],
    "who": "NAHİT KİLER",
@@ -10740,10 +10740,10 @@
      "date": "2026-10-16",
      "buy": 1040000.0,
      "sell": 0.0,
-     "start": 43.06,
-     "end": 43.06,
-     "startPct": 43.12,
-     "endPct": 45.0
+     "start": null,
+     "end": null,
+     "startPct": 43.06,
+     "endPct": 43.12
     }
    ],
    "who": "FARSAN İNŞAAT_TEKSTİSANAYİ VE TİCAREA.Ş.",
@@ -10788,10 +10788,10 @@
      "date": "2026-10-16",
      "buy": 50000.0,
      "sell": 0.0,
-     "start": 81.5,
-     "end": 81.5,
+     "start": null,
+     "end": null,
      "startPct": 81.5,
-     "endPct": 54.0
+     "endPct": 81.5
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -11343,10 +11343,10 @@
      "date": "2026-10-19",
      "buy": 4302756.0,
      "sell": 0.0,
-     "start": 53.15,
-     "end": 53.15,
-     "startPct": 53.45,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 53.15,
+     "endPct": 53.45
     }
    ],
    "who": "AHMET AKBALIK",
@@ -11367,10 +11367,10 @@
      "date": "2026-10-19",
      "buy": 50000.0,
      "sell": 0.0,
-     "start": 42.85,
-     "end": 42.85,
-     "startPct": 42.86,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.85,
+     "endPct": 42.86
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -11487,10 +11487,10 @@
      "date": "2026-10-19",
      "buy": 629981.0,
      "sell": 0.0,
-     "start": 46.65,
-     "end": 46.65,
-     "startPct": 46.78,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 46.65,
+     "endPct": 46.78
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -11511,10 +11511,10 @@
      "date": "2026-10-19",
      "buy": 6064058.0,
      "sell": 0.0,
-     "start": 36.28,
-     "end": 40.35,
-     "startPct": 37.24,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 36.28,
+     "endPct": 37.24
     }
    ],
    "who": "METİN GÜNEŞ",
@@ -11689,10 +11689,10 @@
      "date": "2026-10-20",
      "buy": 65086927.61,
      "sell": 0.0,
-     "start": 223099337.0,
-     "end": 7.56,
-     "startPct": 3.83,
-     "endPct": 4.94
+     "start": null,
+     "end": null,
+     "startPct": 7.56,
+     "endPct": 9.77
     }
    ],
    "who": "YUSUF ŞENEL",
@@ -11839,10 +11839,10 @@
      "date": "2026-10-20",
      "buy": 621443.0,
      "sell": 0.0,
-     "start": 46.78,
-     "end": 46.78,
-     "startPct": 46.9,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 46.78,
+     "endPct": 46.9
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -11967,10 +11967,10 @@
      "date": "2026-10-21",
      "buy": 40000.0,
      "sell": 0.0,
-     "start": 42.86,
-     "end": 42.86,
-     "startPct": 42.88,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.86,
+     "endPct": 42.88
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -12014,10 +12014,10 @@
      "date": "2026-10-21",
      "buy": 100000.0,
      "sell": 0.0,
-     "start": 43.12,
-     "end": 43.12,
-     "startPct": 43.13,
-     "endPct": 45.0
+     "start": null,
+     "end": null,
+     "startPct": 43.12,
+     "endPct": 43.13
     }
    ],
    "who": "FARSAN İNŞAAT_TEKSTİSANAYİ VE TİCAREA.Ş.",
@@ -12182,10 +12182,10 @@
      "date": "2026-10-21",
      "buy": 265798.0,
      "sell": 0.0,
-     "start": 27.87,
-     "end": 28.96,
-     "startPct": 27.91,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.87,
+     "endPct": 27.91
     }
    ],
    "who": "RAMAZAN KAYA",
@@ -12277,10 +12277,10 @@
      "date": "2026-10-21",
      "buy": 2872456.0,
      "sell": 0.0,
-     "start": 46.9,
-     "end": 46.9,
-     "startPct": 47.48,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 46.9,
+     "endPct": 47.48
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -12406,10 +12406,10 @@
      "date": "2026-10-22",
      "buy": 500000.0,
      "sell": 0.0,
-     "start": 43.13,
-     "end": 43.13,
-     "startPct": 43.16,
-     "endPct": 45.0
+     "start": null,
+     "end": null,
+     "startPct": 43.13,
+     "endPct": 43.16
     }
    ],
    "who": "FARSAN İNŞAAT_TEKSTİSANAYİ VE TİCAREA.Ş.",
@@ -12478,10 +12478,10 @@
      "date": "2026-10-22",
      "buy": 205810.0,
      "sell": 0.0,
-     "start": 81.5,
-     "end": 81.5,
-     "startPct": 81.52,
-     "endPct": 54.0
+     "start": null,
+     "end": null,
+     "startPct": 81.5,
+     "endPct": 81.52
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -12550,10 +12550,10 @@
      "date": "2026-10-22",
      "buy": 270000.0,
      "sell": 0.0,
-     "start": 50.17,
-     "end": 50.17,
-     "startPct": 50.24,
-     "endPct": 66.0
+     "start": null,
+     "end": null,
+     "startPct": 50.17,
+     "endPct": 50.24
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -12576,8 +12576,8 @@
      "sell": 0.0,
      "start": 138701329.0,
      "end": 138846899.0,
-     "startPct": 37487.0,
-     "endPct": 37526.0
+     "startPct": 37.487,
+     "endPct": 37.526
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -12622,10 +12622,10 @@
      "date": "2026-10-22",
      "buy": 1350000.0,
      "sell": 0.0,
-     "start": 47.48,
-     "end": 47.48,
-     "startPct": 47.75,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 47.48,
+     "endPct": 47.75
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -12646,19 +12646,19 @@
      "date": "2026-10-21",
      "buy": 265798.0,
      "sell": 0.0,
-     "start": 27.87,
-     "end": 28.96,
-     "startPct": 27.91,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.87,
+     "endPct": 27.91
     },
     {
      "date": "2026-10-22",
      "buy": 290000.0,
      "sell": 0.0,
-     "start": 27.91,
-     "end": 28.98,
-     "startPct": 27.95,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.91,
+     "endPct": 27.95
     }
    ],
    "who": "RAMAZAN KAYA",
@@ -12802,10 +12802,10 @@
      "date": "2026-10-23",
      "buy": 535000.0,
      "sell": 0.0,
-     "start": 43.16,
-     "end": 43.16,
-     "startPct": 43.19,
-     "endPct": 45.0
+     "start": null,
+     "end": null,
+     "startPct": 43.16,
+     "endPct": 43.19
     }
    ],
    "who": "FARSAN İNŞAAT_TEKSTİSANAYİ VE TİCAREA.Ş.",
@@ -12850,10 +12850,10 @@
      "date": "2026-10-23",
      "buy": 90000.0,
      "sell": 0.0,
-     "start": 42.88,
-     "end": 42.88,
-     "startPct": 42.9,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.88,
+     "endPct": 42.9
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -13160,10 +13160,10 @@
      "date": "2026-10-23",
      "buy": 2919289.0,
      "sell": 0.0,
-     "start": 47.75,
-     "end": 47.75,
-     "startPct": 48.33,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 47.75,
+     "endPct": 48.33
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -13184,10 +13184,10 @@
      "date": "2026-10-23",
      "buy": 1620000.0,
      "sell": 0.0,
-     "start": 81.52,
-     "end": 81.52,
-     "startPct": 81.69,
-     "endPct": 54.0
+     "start": null,
+     "end": null,
+     "startPct": 81.52,
+     "endPct": 81.69
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -13232,28 +13232,28 @@
      "date": "2026-10-21",
      "buy": 265798.0,
      "sell": 0.0,
-     "start": 27.87,
-     "end": 28.96,
-     "startPct": 27.91,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.87,
+     "endPct": 27.91
     },
     {
      "date": "2026-10-22",
      "buy": 290000.0,
      "sell": 0.0,
-     "start": 27.91,
-     "end": 28.98,
-     "startPct": 27.95,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.91,
+     "endPct": 27.95
     },
     {
      "date": "2026-10-23",
      "buy": 85369.0,
      "sell": 0.0,
-     "start": 27.95,
-     "end": 29.0,
-     "startPct": 27.97,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.95,
+     "endPct": 27.97
     }
    ],
    "who": "RAMAZAN KAYA",
@@ -13351,10 +13351,10 @@
      "date": "2026-10-23",
      "buy": 474791.0,
      "sell": 0.0,
-     "start": 53.45,
-     "end": 53.45,
-     "startPct": 53.48,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 53.45,
+     "endPct": 53.48
     }
    ],
    "who": "AHMET AKBALIK",
@@ -13541,8 +13541,8 @@
      "sell": 0.0,
      "start": 138846899.0,
      "end": 138946899.0,
-     "startPct": 37526.0,
-     "endPct": 37553.0
+     "startPct": 37.526,
+     "endPct": 37.553
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -13563,10 +13563,10 @@
      "date": "2026-10-23",
      "buy": 12593020.9,
      "sell": 0.0,
-     "start": 10.18,
-     "end": 10.18,
-     "startPct": 10.51,
-     "endPct": 61.0
+     "start": null,
+     "end": null,
+     "startPct": 10.18,
+     "endPct": 10.51
     }
    ],
    "who": "HAMDİ AKIN",
@@ -13657,10 +13657,10 @@
      "date": "2026-10-23",
      "buy": 264046.0,
      "sell": 0.0,
-     "start": 50.24,
-     "end": 50.24,
-     "startPct": 50.31,
-     "endPct": 66.0
+     "start": null,
+     "end": null,
+     "startPct": 50.24,
+     "endPct": 50.31
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -13705,37 +13705,37 @@
      "date": "2026-10-21",
      "buy": 265798.0,
      "sell": 0.0,
-     "start": 27.87,
-     "end": 28.96,
-     "startPct": 27.91,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.87,
+     "endPct": 27.91
     },
     {
      "date": "2026-10-22",
      "buy": 290000.0,
      "sell": 0.0,
-     "start": 27.91,
-     "end": 28.98,
-     "startPct": 27.95,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.91,
+     "endPct": 27.95
     },
     {
      "date": "2026-10-23",
      "buy": 85369.0,
      "sell": 0.0,
-     "start": 27.95,
-     "end": 29.0,
-     "startPct": 27.97,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.95,
+     "endPct": 27.97
     },
     {
      "date": "2026-10-26",
      "buy": 42513.0,
      "sell": 0.0,
-     "start": 27.97,
-     "end": 29.01,
+     "start": null,
+     "end": null,
      "startPct": 27.97,
-     "endPct": 19.0
+     "endPct": 27.97
     }
    ],
    "who": "RAMAZAN KAYA",
@@ -13852,10 +13852,10 @@
      "date": "2026-10-26",
      "buy": 30000.0,
      "sell": 0.0,
-     "start": 42.9,
-     "end": 42.9,
-     "startPct": 42.91,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.9,
+     "endPct": 42.91
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -13878,8 +13878,8 @@
      "sell": 0.0,
      "start": 138946899.0,
      "end": 139019506.0,
-     "startPct": 37553.0,
-     "endPct": 37573.0
+     "startPct": 37.553,
+     "endPct": 37.573
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -13972,10 +13972,10 @@
      "date": "2026-10-26",
      "buy": 356000.0,
      "sell": 0.0,
-     "start": 48.72,
-     "end": 48.72,
-     "startPct": 48.85,
-     "endPct": 95.0
+     "start": null,
+     "end": null,
+     "startPct": 48.72,
+     "endPct": 48.85
     }
    ],
    "who": "AKÇA HOLDİNG AŞ",
@@ -14220,10 +14220,10 @@
      "date": "2026-10-27",
      "buy": 35000.0,
      "sell": 0.0,
-     "start": 42.91,
-     "end": 42.91,
-     "startPct": 42.92,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.91,
+     "endPct": 42.92
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -14325,46 +14325,46 @@
      "date": "2026-10-21",
      "buy": 265798.0,
      "sell": 0.0,
-     "start": 27.87,
-     "end": 28.96,
-     "startPct": 27.91,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.87,
+     "endPct": 27.91
     },
     {
      "date": "2026-10-22",
      "buy": 290000.0,
      "sell": 0.0,
-     "start": 27.91,
-     "end": 28.98,
-     "startPct": 27.95,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.91,
+     "endPct": 27.95
     },
     {
      "date": "2026-10-23",
      "buy": 85369.0,
      "sell": 0.0,
-     "start": 27.95,
-     "end": 29.0,
-     "startPct": 27.97,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.95,
+     "endPct": 27.97
     },
     {
      "date": "2026-10-26",
      "buy": 42513.0,
      "sell": 0.0,
-     "start": 27.97,
-     "end": 29.01,
+     "start": null,
+     "end": null,
      "startPct": 27.97,
-     "endPct": 19.0
+     "endPct": 27.97
     },
     {
      "date": "2026-10-27",
      "buy": 228120.0,
      "sell": 0.0,
-     "start": 27.97,
-     "end": 29.01,
-     "startPct": 28.01,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.97,
+     "endPct": 28.01
     }
    ],
    "who": "RAMAZAN KAYA",
@@ -14387,8 +14387,8 @@
      "sell": 0.0,
      "start": 139019506.0,
      "end": 139219506.0,
-     "startPct": 37573.0,
-     "endPct": 37627.0
+     "startPct": 37.573,
+     "endPct": 37.627
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -14433,10 +14433,10 @@
      "date": "2026-10-27",
      "buy": 212003.0,
      "sell": 0.0,
-     "start": 50.31,
-     "end": 50.31,
-     "startPct": 50.36,
-     "endPct": 66.0
+     "start": null,
+     "end": null,
+     "startPct": 50.31,
+     "endPct": 50.36
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -14457,10 +14457,10 @@
      "date": "2026-10-27",
      "buy": 2535770.0,
      "sell": 0.0,
-     "start": 48.33,
-     "end": 48.33,
-     "startPct": 48.84,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 48.33,
+     "endPct": 48.84
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -14481,10 +14481,10 @@
      "date": "2026-10-27",
      "buy": 330143.0,
      "sell": 0.0,
-     "start": 48.85,
-     "end": 48.85,
-     "startPct": 48.97,
-     "endPct": 95.0
+     "start": null,
+     "end": null,
+     "startPct": 48.85,
+     "endPct": 48.97
     }
    ],
    "who": "AKÇA HOLDİNG AŞ",
@@ -14674,8 +14674,8 @@
      "sell": 0.0,
      "start": 139219506.0,
      "end": 139359506.0,
-     "startPct": 37627.0,
-     "endPct": 37665.0
+     "startPct": 37.627,
+     "endPct": 37.665
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -14696,10 +14696,10 @@
      "date": "2026-10-28",
      "buy": 200000.0,
      "sell": 0.0,
-     "start": 50.36,
-     "end": 50.36,
-     "startPct": 50.41,
-     "endPct": 66.0
+     "start": null,
+     "end": null,
+     "startPct": 50.36,
+     "endPct": 50.41
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -14790,10 +14790,10 @@
      "date": "2026-10-28",
      "buy": 321000.0,
      "sell": 0.0,
-     "start": 48.97,
-     "end": 48.97,
-     "startPct": 49.09,
-     "endPct": 95.0
+     "start": null,
+     "end": null,
+     "startPct": 48.97,
+     "endPct": 49.09
     }
    ],
    "who": "AKÇA HOLDİNG AŞ",
@@ -14911,8 +14911,8 @@
      "sell": 0.0,
      "start": 139359506.0,
      "end": 139659506.0,
-     "startPct": 37665.0,
-     "endPct": 37746.0
+     "startPct": 37.665,
+     "endPct": 37.746
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -14933,10 +14933,10 @@
      "date": "2026-10-30",
      "buy": 7700.0,
      "sell": 0.0,
-     "start": 42.92,
-     "end": 42.92,
+     "start": null,
+     "end": null,
      "startPct": 42.92,
-     "endPct": 24.0
+     "endPct": 42.92
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -14981,10 +14981,10 @@
      "date": "2026-10-30",
      "buy": 20906.0,
      "sell": 0.0,
-     "start": 81.69,
-     "end": 81.69,
+     "start": null,
+     "end": null,
      "startPct": 81.69,
-     "endPct": 54.0
+     "endPct": 81.69
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -15196,10 +15196,10 @@
      "date": "2026-10-30",
      "buy": 820000.0,
      "sell": 0.0,
-     "start": 48.84,
-     "end": 48.84,
-     "startPct": 49.0,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 48.84,
+     "endPct": 49.0
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -15252,10 +15252,10 @@
      "date": "2026-10-30",
      "buy": 317000.0,
      "sell": 0.0,
-     "start": 49.09,
-     "end": 49.09,
-     "startPct": 49.2,
-     "endPct": 95.0
+     "start": null,
+     "end": null,
+     "startPct": 49.09,
+     "endPct": 49.2
     }
    ],
    "who": "AKÇA HOLDİNG AŞ",
@@ -15491,10 +15491,10 @@
      "date": "2026-11-02",
      "buy": 545640.0,
      "sell": 0.0,
-     "start": 49.0,
-     "end": 49.0,
-     "startPct": 49.11,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 49.0,
+     "endPct": 49.11
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -15515,10 +15515,10 @@
      "date": "2026-11-02",
      "buy": 750000.0,
      "sell": 0.0,
-     "start": 81.69,
-     "end": 81.69,
-     "startPct": 81.76,
-     "endPct": 54.0
+     "start": null,
+     "end": null,
+     "startPct": 81.69,
+     "endPct": 81.76
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -15539,10 +15539,10 @@
      "date": "2026-11-02",
      "buy": 108773.0,
      "sell": 0.0,
-     "start": 42.92,
-     "end": 42.92,
-     "startPct": 42.95,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.92,
+     "endPct": 42.95
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -15587,10 +15587,10 @@
      "date": "2026-11-02",
      "buy": 457500.0,
      "sell": 0.0,
-     "start": 53.48,
-     "end": 53.48,
-     "startPct": 53.51,
-     "endPct": 94.0
+     "start": null,
+     "end": null,
+     "startPct": 53.48,
+     "endPct": 53.51
     }
    ],
    "who": "AHMET AKBALIK",
@@ -15731,10 +15731,10 @@
      "date": "2026-11-02",
      "buy": 150000.0,
      "sell": 0.0,
-     "start": 50.41,
-     "end": 50.41,
-     "startPct": 50.45,
-     "endPct": 66.0
+     "start": null,
+     "end": null,
+     "startPct": 50.41,
+     "endPct": 50.45
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -15757,8 +15757,8 @@
      "sell": 0.0,
      "start": 139659506.0,
      "end": 139759506.0,
-     "startPct": 37746.0,
-     "endPct": 37773.0
+     "startPct": 37.746,
+     "endPct": 37.773
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -15803,55 +15803,55 @@
      "date": "2026-10-21",
      "buy": 265798.0,
      "sell": 0.0,
-     "start": 27.87,
-     "end": 28.96,
-     "startPct": 27.91,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.87,
+     "endPct": 27.91
     },
     {
      "date": "2026-10-22",
      "buy": 290000.0,
      "sell": 0.0,
-     "start": 27.91,
-     "end": 28.98,
-     "startPct": 27.95,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.91,
+     "endPct": 27.95
     },
     {
      "date": "2026-10-23",
      "buy": 85369.0,
      "sell": 0.0,
-     "start": 27.95,
-     "end": 29.0,
-     "startPct": 27.97,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.95,
+     "endPct": 27.97
     },
     {
      "date": "2026-10-26",
      "buy": 42513.0,
      "sell": 0.0,
-     "start": 27.97,
-     "end": 29.01,
+     "start": null,
+     "end": null,
      "startPct": 27.97,
-     "endPct": 19.0
+     "endPct": 27.97
     },
     {
      "date": "2026-10-27",
      "buy": 228120.0,
      "sell": 0.0,
-     "start": 27.97,
-     "end": 29.01,
-     "startPct": 28.01,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 27.97,
+     "endPct": 28.01
     },
     {
      "date": "2026-11-02",
      "buy": 70000.0,
      "sell": 0.0,
-     "start": 28.01,
-     "end": 29.03,
-     "startPct": 28.02,
-     "endPct": 19.0
+     "start": null,
+     "end": null,
+     "startPct": 28.01,
+     "endPct": 28.02
     }
    ],
    "who": "RAMAZAN KAYA",
@@ -15872,10 +15872,10 @@
      "date": "2026-11-02",
      "buy": 310000.0,
      "sell": 0.0,
-     "start": 49.2,
-     "end": 49.2,
-     "startPct": 49.31,
-     "endPct": 95.0
+     "start": null,
+     "end": null,
+     "startPct": 49.2,
+     "endPct": 49.31
     }
    ],
    "who": "AKÇA HOLDİNG AŞ",
@@ -15919,10 +15919,10 @@
      "date": "2026-11-03",
      "buy": 35000.0,
      "sell": 0.0,
-     "start": 42.95,
-     "end": 42.95,
-     "startPct": 42.96,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.95,
+     "endPct": 42.96
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -16062,10 +16062,10 @@
      "date": "2026-11-03",
      "buy": 15000.0,
      "sell": 0.0,
-     "start": 81.76,
-     "end": 81.76,
+     "start": null,
+     "end": null,
      "startPct": 81.76,
-     "endPct": 54.0
+     "endPct": 81.76
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -16134,10 +16134,10 @@
      "date": "2026-11-03",
      "buy": 2790000.0,
      "sell": 0.0,
-     "start": 56.15,
-     "end": 56.15,
-     "startPct": 56.43,
-     "endPct": 64.0
+     "start": null,
+     "end": null,
+     "startPct": 56.15,
+     "endPct": 56.43
     }
    ],
    "who": "ORHUN KARTAL",
@@ -16182,10 +16182,10 @@
      "date": "2026-11-03",
      "buy": 2592927.0,
      "sell": 0.0,
-     "start": 49.11,
-     "end": 49.11,
-     "startPct": 49.63,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 49.11,
+     "endPct": 49.63
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -16206,10 +16206,10 @@
      "date": "2026-11-03",
      "buy": 185000.0,
      "sell": 0.0,
-     "start": 49.31,
-     "end": 49.31,
-     "startPct": 49.38,
-     "endPct": 95.0
+     "start": null,
+     "end": null,
+     "startPct": 49.31,
+     "endPct": 49.38
     }
    ],
    "who": "AKÇA HOLDİNG AŞ",
@@ -16287,10 +16287,10 @@
      "date": "2026-11-04",
      "buy": 157711.0,
      "sell": 0.0,
-     "start": 38.3,
-     "end": 38.3,
-     "startPct": 38.33,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 38.3,
+     "endPct": 38.33
     }
    ],
    "who": "BESİM TİBUK",
@@ -16311,10 +16311,10 @@
      "date": "2026-11-04",
      "buy": 2155000.0,
      "sell": 0.0,
-     "start": 43.24,
-     "end": 43.24,
-     "startPct": 43.36,
-     "endPct": 45.0
+     "start": null,
+     "end": null,
+     "startPct": 43.24,
+     "endPct": 43.36
     }
    ],
    "who": "FARSAN İNŞAAT_TEKSTİSANAYİ VE TİCAREA.Ş.",
@@ -16383,10 +16383,10 @@
      "date": "2026-11-04",
      "buy": 5443000.0,
      "sell": 0.0,
-     "start": 73.15,
-     "end": 84.34,
-     "startPct": 74.06,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 73.15,
+     "endPct": 74.06
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -16454,10 +16454,10 @@
      "date": "2026-11-04",
      "buy": 167698.0,
      "sell": 0.0,
-     "start": 49.63,
-     "end": 49.63,
-     "startPct": 49.67,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 49.63,
+     "endPct": 49.67
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -16478,10 +16478,10 @@
      "date": "2026-11-04",
      "buy": 207500.0,
      "sell": 0.0,
-     "start": 49.38,
-     "end": 49.38,
-     "startPct": 49.45,
-     "endPct": 95.0
+     "start": null,
+     "end": null,
+     "startPct": 49.38,
+     "endPct": 49.45
     }
    ],
    "who": "AKÇA HOLDİNG AŞ",
@@ -16571,10 +16571,10 @@
      "date": "2026-11-05",
      "buy": 720035.0,
      "sell": 0.0,
-     "start": 74.06,
-     "end": 84.87,
-     "startPct": 74.18,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.06,
+     "endPct": 74.18
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -16763,10 +16763,10 @@
      "date": "2026-11-06",
      "buy": 30000.0,
      "sell": 0.0,
-     "start": 81.76,
-     "end": 81.76,
-     "startPct": 81.77,
-     "endPct": 54.0
+     "start": null,
+     "end": null,
+     "startPct": 81.76,
+     "endPct": 81.77
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -16859,10 +16859,10 @@
      "date": "2026-11-06",
      "buy": 290916.0,
      "sell": 0.0,
-     "start": 74.18,
-     "end": 84.94,
-     "startPct": 74.22,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.18,
+     "endPct": 74.22
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -16907,10 +16907,10 @@
      "date": "2026-11-06",
      "buy": 682069.0,
      "sell": 0.0,
-     "start": 49.67,
-     "end": 49.67,
-     "startPct": 49.8,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 49.67,
+     "endPct": 49.8
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -17003,10 +17003,10 @@
      "date": "2026-11-09",
      "buy": 361000.0,
      "sell": 0.0,
-     "start": 49.8,
-     "end": 49.8,
-     "startPct": 49.87,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 49.8,
+     "endPct": 49.87
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -17075,10 +17075,10 @@
      "date": "2026-11-09",
      "buy": 381078.0,
      "sell": 0.0,
-     "start": 74.22,
-     "end": 84.96,
-     "startPct": 74.29,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.22,
+     "endPct": 74.29
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -17147,8 +17147,8 @@
      "date": "2026-11-04",
      "buy": 32113879.45,
      "sell": 0.0,
-     "start": 86570449.9,
-     "end": 23.4,
+     "start": null,
+     "end": null,
      "startPct": 23.4,
      "endPct": 32.08
     }
@@ -17315,10 +17315,10 @@
      "date": "2026-11-10",
      "buy": 2118793.0,
      "sell": 0.0,
-     "start": 43.36,
-     "end": 43.36,
-     "startPct": 43.48,
-     "endPct": 45.0
+     "start": null,
+     "end": null,
+     "startPct": 43.36,
+     "endPct": 43.48
     }
    ],
    "who": "FARSAN İNŞAAT_TEKSTİSANAYİ VE TİCAREA.Ş.",
@@ -17389,8 +17389,8 @@
      "sell": 0.0,
      "start": 139759506.0,
      "end": 139894506.0,
-     "startPct": 37773.0,
-     "endPct": 37809.0
+     "startPct": 37.773,
+     "endPct": 37.809
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -17411,8 +17411,8 @@
      "date": "2026-11-10",
      "buy": 106851501.0,
      "sell": 0.0,
-     "start": 29284559.99,
-     "end": 1.95,
+     "start": null,
+     "end": null,
      "startPct": 1.95,
      "endPct": 9.08
     }
@@ -17459,10 +17459,10 @@
      "date": "2026-11-10",
      "buy": 154168.0,
      "sell": 0.0,
-     "start": 81.77,
-     "end": 81.77,
-     "startPct": 81.78,
-     "endPct": 54.0
+     "start": null,
+     "end": null,
+     "startPct": 81.77,
+     "endPct": 81.78
     }
    ],
    "who": "ERHAN TOPAÇ",
@@ -17483,10 +17483,10 @@
      "date": "2026-11-10",
      "buy": 530282.0,
      "sell": 0.0,
-     "start": 74.29,
-     "end": 85.0,
-     "startPct": 74.38,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.29,
+     "endPct": 74.38
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -17531,10 +17531,10 @@
      "date": "2026-11-10",
      "buy": 576937.0,
      "sell": 0.0,
-     "start": 49.87,
-     "end": 49.87,
-     "startPct": 49.99,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 49.87,
+     "endPct": 49.99
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -17555,10 +17555,10 @@
      "date": "2026-11-10",
      "buy": 60642618.0,
      "sell": 0.0,
-     "start": 54693134.49,
-     "end": 0.76,
-     "startPct": 0.45,
-     "endPct": 0.96
+     "start": null,
+     "end": null,
+     "startPct": 0.76,
+     "endPct": 1.61
     }
    ],
    "who": "HAMDİ AKIN",
@@ -17602,10 +17602,10 @@
      "date": "2026-11-10",
      "buy": 320500.0,
      "sell": 0.0,
-     "start": 49.45,
-     "end": 49.45,
-     "startPct": 49.57,
-     "endPct": 95.0
+     "start": null,
+     "end": null,
+     "startPct": 49.45,
+     "endPct": 49.57
     }
    ],
    "who": "AKÇA HOLDİNG AŞ",
@@ -17769,10 +17769,10 @@
      "date": "2026-11-11",
      "buy": 800000.0,
      "sell": 0.0,
-     "start": 43.48,
-     "end": 43.48,
-     "startPct": 43.53,
-     "endPct": 45.0
+     "start": null,
+     "end": null,
+     "startPct": 43.48,
+     "endPct": 43.53
     }
    ],
    "who": "FARSAN İNŞAAT_TEKSTİSANAYİ VE TİCAREA.Ş.",
@@ -17858,10 +17858,10 @@
      "date": "2026-11-11",
      "buy": 387760.0,
      "sell": 0.0,
-     "start": 74.38,
-     "end": 85.05,
-     "startPct": 74.44,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.38,
+     "endPct": 74.44
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -17906,10 +17906,10 @@
      "date": "2026-11-11",
      "buy": 708108.0,
      "sell": 0.0,
-     "start": 49.99,
-     "end": 49.99,
-     "startPct": 50.13,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 49.99,
+     "endPct": 50.13
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -17930,10 +17930,10 @@
      "date": "2026-11-10",
      "buy": 1225000.0,
      "sell": 0.0,
-     "start": 9.04,
-     "end": 9.04,
-     "startPct": 9.1,
-     "endPct": 1.0
+     "start": null,
+     "end": null,
+     "startPct": 9.04,
+     "endPct": 9.1
     }
    ],
    "who": "ALİZE DİNÇKÖK",
@@ -17978,10 +17978,10 @@
      "date": "2026-11-12",
      "buy": 42984391.0,
      "sell": 0.0,
-     "start": 34.16,
-     "end": 62.26,
-     "startPct": 35.78,
-     "endPct": 2.0
+     "start": null,
+     "end": null,
+     "startPct": 34.16,
+     "endPct": 35.78
     }
    ],
    "who": "ZİYA YILMAZ",
@@ -18002,8 +18002,8 @@
      "date": "2026-11-12",
      "buy": 0.0,
      "sell": 25489591.88,
-     "start": 13940842.93,
-     "end": 15.43,
+     "start": null,
+     "end": null,
      "startPct": 15.43,
      "endPct": 5.45
     }
@@ -18223,10 +18223,10 @@
      "date": "2026-11-12",
      "buy": 1193146.0,
      "sell": 0.0,
-     "start": 43.53,
-     "end": 43.53,
-     "startPct": 43.59,
-     "endPct": 45.0
+     "start": null,
+     "end": null,
+     "startPct": 43.53,
+     "endPct": 43.59
     }
    ],
    "who": "FARSAN İNŞAAT_TEKSTİSANAYİ VE TİCAREA.Ş.",
@@ -18247,10 +18247,10 @@
      "date": "2026-11-12",
      "buy": 171000.0,
      "sell": 0.0,
-     "start": 74.45,
-     "end": 85.1,
-     "startPct": 74.48,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.45,
+     "endPct": 74.48
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -18271,10 +18271,10 @@
      "date": "2026-11-12",
      "buy": 170000.0,
      "sell": 0.0,
-     "start": 50.13,
-     "end": 50.13,
-     "startPct": 50.17,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 50.13,
+     "endPct": 50.17
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -18378,10 +18378,10 @@
      "date": "2026-11-13",
      "buy": 80000.0,
      "sell": 0.0,
-     "start": 42.96,
-     "end": 42.96,
-     "startPct": 42.98,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.96,
+     "endPct": 42.98
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -18450,10 +18450,10 @@
      "date": "2026-11-13",
      "buy": 630932.0,
      "sell": 0.0,
-     "start": 50.17,
-     "end": 50.17,
-     "startPct": 50.29,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 50.17,
+     "endPct": 50.29
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -18474,10 +18474,10 @@
      "date": "2026-11-13",
      "buy": 46737.0,
      "sell": 0.0,
-     "start": 50.45,
-     "end": 50.45,
-     "startPct": 50.46,
-     "endPct": 66.0
+     "start": null,
+     "end": null,
+     "startPct": 50.45,
+     "endPct": 50.46
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -18498,10 +18498,10 @@
      "date": "2026-11-13",
      "buy": 616400.0,
      "sell": 0.0,
-     "start": 74.48,
-     "end": 85.11,
-     "startPct": 74.58,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.48,
+     "endPct": 74.58
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -18651,10 +18651,10 @@
      "date": "2026-11-16",
      "buy": 500214.0,
      "sell": 0.0,
-     "start": 50.29,
-     "end": 50.29,
-     "startPct": 50.39,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 50.29,
+     "endPct": 50.39
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -18675,10 +18675,10 @@
      "date": "2026-11-16",
      "buy": 270119.0,
      "sell": 0.0,
-     "start": 50.46,
-     "end": 50.46,
-     "startPct": 50.53,
-     "endPct": 66.0
+     "start": null,
+     "end": null,
+     "startPct": 50.46,
+     "endPct": 50.53
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -18701,8 +18701,8 @@
      "sell": 0.0,
      "start": 139894506.0,
      "end": 139934971.0,
-     "startPct": 37809.0,
-     "endPct": 37820.0
+     "startPct": 37.809,
+     "endPct": 37.82
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -18723,10 +18723,10 @@
      "date": "2026-11-16",
      "buy": 386100.0,
      "sell": 0.0,
-     "start": 74.58,
-     "end": 85.17,
-     "startPct": 74.65,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.58,
+     "endPct": 74.65
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -18899,10 +18899,10 @@
      "date": "2026-11-17",
      "buy": 27098.0,
      "sell": 0.0,
-     "start": 42.98,
-     "end": 42.98,
-     "startPct": 42.99,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.98,
+     "endPct": 42.99
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -18947,10 +18947,10 @@
      "date": "2026-11-17",
      "buy": 4241.0,
      "sell": 0.0,
-     "start": 50.53,
-     "end": 50.53,
+     "start": null,
+     "end": null,
      "startPct": 50.53,
-     "endPct": 66.0
+     "endPct": 50.53
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -18995,10 +18995,10 @@
      "date": "2026-11-17",
      "buy": 287851.0,
      "sell": 0.0,
-     "start": 74.65,
-     "end": 85.21,
-     "startPct": 74.7,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.65,
+     "endPct": 74.7
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -19195,10 +19195,10 @@
      "date": "2026-11-18",
      "buy": 376725.0,
      "sell": 0.0,
-     "start": 50.53,
-     "end": 50.53,
-     "startPct": 50.62,
-     "endPct": 66.0
+     "start": null,
+     "end": null,
+     "startPct": 50.53,
+     "endPct": 50.62
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -19354,10 +19354,10 @@
      "date": "2026-11-18",
      "buy": 436954.0,
      "sell": 0.0,
-     "start": 74.7,
-     "end": 85.24,
-     "startPct": 74.77,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.7,
+     "endPct": 74.77
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -19739,10 +19739,10 @@
      "date": "2026-11-19",
      "buy": 320000.0,
      "sell": 0.0,
-     "start": 74.77,
-     "end": 85.28,
-     "startPct": 74.82,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.77,
+     "endPct": 74.82
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -19787,10 +19787,10 @@
      "date": "2026-11-20",
      "buy": 40000.0,
      "sell": 0.0,
-     "start": 42.99,
-     "end": 42.99,
-     "startPct": 43.0,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 42.99,
+     "endPct": 43.0
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -19995,10 +19995,10 @@
      "date": "2026-11-20",
      "buy": 165889.0,
      "sell": 0.0,
-     "start": 50.62,
-     "end": 50.62,
-     "startPct": 50.66,
-     "endPct": 66.0
+     "start": null,
+     "end": null,
+     "startPct": 50.62,
+     "endPct": 50.66
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -20021,8 +20021,8 @@
      "sell": 0.0,
      "start": 139934971.0,
      "end": 140033472.0,
-     "startPct": 37820.0,
-     "endPct": 37847.0
+     "startPct": 37.82,
+     "endPct": 37.847
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -20115,10 +20115,10 @@
      "date": "2026-11-20",
      "buy": 220000.0,
      "sell": 0.0,
-     "start": 50.39,
-     "end": 50.39,
-     "startPct": 50.44,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 50.39,
+     "endPct": 50.44
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -20139,10 +20139,10 @@
      "date": "2026-11-20",
      "buy": 185000.0,
      "sell": 0.0,
-     "start": 74.82,
-     "end": 85.31,
-     "startPct": 74.85,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.82,
+     "endPct": 74.85
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -20210,10 +20210,10 @@
      "date": "2026-11-23",
      "buy": 0.0,
      "sell": 14339896.0,
-     "start": 9.77,
-     "end": 4.94,
-     "startPct": 9.28,
-     "endPct": 61.0
+     "start": null,
+     "end": null,
+     "startPct": 9.77,
+     "endPct": 9.28
     }
    ],
    "who": "YUSUF ŞENEL",
@@ -20267,10 +20267,10 @@
      "date": "2026-11-23",
      "buy": 715000.0,
      "sell": 0.0,
-     "start": 50.44,
-     "end": 50.44,
-     "startPct": 50.58,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 50.44,
+     "endPct": 50.58
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -20315,10 +20315,10 @@
      "date": "2026-11-23",
      "buy": 48794.0,
      "sell": 0.0,
-     "start": 43.0,
-     "end": 43.0,
-     "startPct": 43.01,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 43.0,
+     "endPct": 43.01
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -20411,10 +20411,10 @@
      "date": "2026-11-23",
      "buy": 191350.0,
      "sell": 0.0,
-     "start": 50.66,
-     "end": 50.66,
-     "startPct": 50.71,
-     "endPct": 66.0
+     "start": null,
+     "end": null,
+     "startPct": 50.66,
+     "endPct": 50.71
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -20461,8 +20461,8 @@
      "sell": 0.0,
      "start": 140033472.0,
      "end": 140083472.0,
-     "startPct": 37847.0,
-     "endPct": 37860.0
+     "startPct": 37.847,
+     "endPct": 37.86
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -20667,10 +20667,10 @@
      "date": "2026-11-24",
      "buy": 70000.0,
      "sell": 0.0,
-     "start": 43.01,
-     "end": 43.01,
-     "startPct": 43.03,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 43.01,
+     "endPct": 43.03
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -20715,10 +20715,10 @@
      "date": "2026-11-24",
      "buy": 50300.0,
      "sell": 0.0,
-     "start": 50.71,
-     "end": 50.71,
-     "startPct": 50.72,
-     "endPct": 66.0
+     "start": null,
+     "end": null,
+     "startPct": 50.71,
+     "endPct": 50.72
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -20763,10 +20763,10 @@
      "date": "2026-11-24",
      "buy": 934254.0,
      "sell": 0.0,
-     "start": 50.58,
-     "end": 50.58,
-     "startPct": 50.77,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 50.58,
+     "endPct": 50.77
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -20787,10 +20787,10 @@
      "date": "2026-11-24",
      "buy": 328402.0,
      "sell": 0.0,
-     "start": 74.85,
-     "end": 85.33,
-     "startPct": 74.91,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.85,
+     "endPct": 74.91
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -20813,8 +20813,8 @@
      "sell": 0.0,
      "start": 140083472.0,
      "end": 140193472.0,
-     "startPct": 37860.0,
-     "endPct": 37890.0
+     "startPct": 37.86,
+     "endPct": 37.89
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -21003,10 +21003,10 @@
      "date": "2026-11-25",
      "buy": 70000.0,
      "sell": 0.0,
-     "start": 43.03,
-     "end": 43.03,
-     "startPct": 43.05,
-     "endPct": 24.0
+     "start": null,
+     "end": null,
+     "startPct": 43.03,
+     "endPct": 43.05
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -21027,10 +21027,10 @@
      "date": "2026-11-25",
      "buy": 192314.0,
      "sell": 0.0,
-     "start": 50.77,
-     "end": 50.77,
-     "startPct": 50.8,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 50.77,
+     "endPct": 50.8
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
@@ -21099,10 +21099,10 @@
      "date": "2026-11-25",
      "buy": 274925.0,
      "sell": 0.0,
-     "start": 74.91,
-     "end": 85.36,
-     "startPct": 74.95,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.91,
+     "endPct": 74.95
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -21125,8 +21125,8 @@
      "sell": 0.0,
      "start": 140193472.0,
      "end": 140312821.0,
-     "startPct": 37890.0,
-     "endPct": 37922.0
+     "startPct": 37.89,
+     "endPct": 37.922
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -21243,10 +21243,10 @@
      "date": "2026-11-25",
      "buy": 120879.0,
      "sell": 0.0,
-     "start": 50.72,
-     "end": 50.72,
-     "startPct": 50.76,
-     "endPct": 66.0
+     "start": null,
+     "end": null,
+     "startPct": 50.72,
+     "endPct": 50.76
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -21424,10 +21424,10 @@
      "date": "2026-11-26",
      "buy": 5000.0,
      "sell": 0.0,
-     "start": 43.05,
-     "end": 43.05,
+     "start": null,
+     "end": null,
      "startPct": 43.05,
-     "endPct": 24.0
+     "endPct": 43.05
     }
    ],
    "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
@@ -21472,10 +21472,10 @@
      "date": "2026-11-26",
      "buy": 92200.0,
      "sell": 0.0,
-     "start": 50.76,
-     "end": 50.76,
-     "startPct": 50.78,
-     "endPct": 66.0
+     "start": null,
+     "end": null,
+     "startPct": 50.76,
+     "endPct": 50.78
     }
    ],
    "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
@@ -21544,10 +21544,10 @@
      "date": "2026-11-26",
      "buy": 384400.0,
      "sell": 0.0,
-     "start": 74.95,
-     "end": 85.39,
-     "startPct": 75.02,
-     "endPct": 15.0
+     "start": null,
+     "end": null,
+     "startPct": 74.95,
+     "endPct": 75.02
     }
    ],
    "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
@@ -21594,8 +21594,8 @@
      "sell": 0.0,
      "start": 140312821.0,
      "end": 140462821.0,
-     "startPct": 37922.0,
-     "endPct": 37963.0
+     "startPct": 37.922,
+     "endPct": 37.963
     }
    ],
    "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
@@ -21640,10 +21640,10 @@
      "date": "2026-11-26",
      "buy": 630000.0,
      "sell": 0.0,
-     "start": 50.8,
-     "end": 50.8,
-     "startPct": 50.93,
-     "endPct": 17.0
+     "start": null,
+     "end": null,
+     "startPct": 50.8,
+     "endPct": 50.93
     }
    ],
    "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",

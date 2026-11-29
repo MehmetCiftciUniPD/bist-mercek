@@ -53,6 +53,36 @@ DOWNLOAD = 'https://www.kap.org.tr/tr/api/file/download/{}'
 PDF_ROW = re.compile(rf'(\d{{2}}/\d{{2}}/\d{{4}})\s+({NUM})\s+({NUM})\s+({NUM})\s+({NUM})\s+({NUM})\s+({NUM})\s+({NUM})\s+({NUM})\s+({NUM})')
 
 
+def pdf_rows(text):
+    """Rows of the MKK table: date, buy, sell, net, [start, end nominal], 4 percentages.
+
+    pdftotext often wraps the long start/end nominal amounts onto the lines
+    above and below the date line ("438.888.758," / "15"), so the columns are
+    read by position on the date line: the first two numbers are buy and sell,
+    the last four are: share of capital at the start of the day, share of
+    votes at the start, share of capital at the end, share of votes at the end. Start/end nominals are kept only when they are on the line.
+    """
+    rows = []
+    for line in text.splitlines():
+        m = re.match(r'\s*(\d{2}/\d{2}/\d{4})\s+(.*)', line)
+        if not m:
+            continue
+        nums = re.findall(rf'-?{NUM}', m[2])
+        if len(nums) < 7:
+            continue
+        # Some filers write percentages with a decimal point ("36.680" = 36.68%).
+        pcts = [float(x) if re.fullmatch(r'\d{1,3}\.\d{1,3}', x) and ins.number(x) > 100 else ins.number(x) for x in nums[-4:]]
+        if not all(0 <= x <= 100 for x in pcts):
+            continue
+        d, mth, y = m[1].split('/')
+        row = {'date': f'{y}-{mth}-{d}', 'buy': ins.number(nums[0]), 'sell': ins.number(nums[1]),
+               'start': None, 'end': None, 'startPct': pcts[0], 'endPct': pcts[2]}
+        if len(nums) >= 9:
+            row['start'], row['end'] = ins.number(nums[3]), ins.number(nums[4])
+        rows.append(row)
+    return rows
+
+
 def pdf_notice(index):
     """Name, role, explanation and rows from an insider's own (MKK) notice."""
     if not shutil.which('pdftotext'):
@@ -83,12 +113,7 @@ def pdf_notice(index):
     except (OSError, subprocess.SubprocessError):
         return None
     field = lambda label: (re.search(label + r'\s*:\s*(.*)', text) or [None, ''])[1].strip()
-    rows = []
-    for m in PDF_ROW.finditer(text):
-        d, mth, y = m[1].split('/')
-        rows.append({'date': f'{y}-{mth}-{d}', 'buy': ins.number(m[2]), 'sell': ins.number(m[3]),
-                     'start': ins.number(m[5]), 'end': ins.number(m[6]),
-                     'startPct': ins.number(m[7]), 'endPct': ins.number(m[9])})
+    rows = pdf_rows(text)
     explanation = re.search(r'Açıklama\s*:\s*([\s\S]*?)\n\s*Ad Soyad', text)
     note = ' '.join(explanation[1].split()) if explanation else ''
     out = {'rows': rows, 'who': field('Ad Soyad / Ticaret Ünvanı'), 'role': field('Görevi'), 'text': note[:600]}
@@ -129,6 +154,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--days', type=int, default=35)
     parser.add_argument('--cache', type=Path)
+    parser.add_argument('--reparse', action='store_true', help="Re-read the stored insiders' own (PDF) notices")
     args = parser.parse_args()
     if args.cache:
         args.cache.mkdir(parents=True, exist_ok=True)
@@ -148,6 +174,8 @@ def main():
                                'filer': 'insider' if own else 'company'}
     for issuer in json.loads((DATA / 'kap-universe.json').read_text())['companies']:
         ins.NAMES[re.sub(r'AS$', '', ins.fold(issuer['name']))] = issuer['codes']
+    if args.reparse:
+        todo = {k: {f: v[f] for f in ('codes', 'published', 'url', 'filer')} for k, v in items.items() if v.get('filer') == 'insider'}
     indexes = list(todo)
 
     def read(index):
