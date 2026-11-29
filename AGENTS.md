@@ -36,6 +36,11 @@ The Next.js app is deployed privately on Sites. Published snapshots are in
   listed with their sources and licenses in `docs/THIRD_PARTY_AGENTS.md`.
   For any visual change run `tasarim-elestirmeni`; it applies the
   `frontend-design` skill in `.claude/skills/` to screenshots of the built site.
+- Master plan and state: `docs/AUDIT.md`, `docs/ARCHITECTURE.md`,
+  `docs/IMPLEMENTATION_PLAN.md`, `docs/IMPLEMENTATION_STATUS.md`. Development
+  happens on `feature/mercek-research-upgrade`; merging to `main` and
+  publishing need the owner's approval. Run `python3 -m pytest -q tests`
+  before every commit that touches `research/`.
 - Never commit an API key or other secret, in any file or encoding. The
   repository is public; keys belong in the host's server-side secret store.
 - This repo is worked on by more than one coding agent. `AGENTS.md` is the

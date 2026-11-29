@@ -1091,6 +1091,14 @@ async function renderSignals() {
     <p style="margin:8px 0 0"><button type="button" class="chip" data-siggo="${x.id}">Listede göster</button></p></article>`).join('') + '</div>' : '<p class="note">Son 3 günde işaret yok.</p>';
   if (ahead.length) html += `<h3>Geleceği gören indikatörler (${ahead.length})</h3><p class="note">Bu indikatörlerin işaretleri, yalnız o güne kadarki veriyle hesaplandığında aynı günde çıkmıyor. Aşağıdaki "fark" sütunu bu yüzden gerçekçi değildir ve sıralamaya alınmadı.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Tablo: geleceği gören indikatörler"><table class="ledger"><thead><tr><th class="l">İndikatör</th><th>Tutarlılık</th><th>Gecikme</th><th>21 gün fark (gerçekçi değil)</th></tr></thead><tbody>${ahead.map(x => `<tr><td class="l">${esc(x.name)}</td><td class="num">${has(x.causal) ? '%' + Math.round(x.causal * 100) : DASH}</td><td class="num">${has(x.delay) ? (x.delay > 5 ? '5+ gün' : x.delay + ' gün') : DASH}</td><td><span class="dash">${has(x.ex21) ? sPct(x.ex21, 2) : '—'}</span></td></tr>`).join('')}</tbody></table></div>`;
+  if (L.coverage) {
+    const C = L.coverage, TR = { evaluated: 'Değerlendirildi', insufficient_history: 'Geçmiş yetersiz', failed: 'Çalışma hatası', invalid_output: 'Geçersiz çıktı', no_signals: 'İşaret yok', look_ahead: 'Geleceği görüyor', duplicate: 'Kopya' };
+    const other = C.items.filter(i => i.status !== 'evaluated');
+    html += `<details class="foot" style="margin-bottom:12px"><summary>Kapsam: ${C.files} indikatör dosyası, ${C.byStatus.evaluated || 0} tanesi değerlendirildi</summary>
+    <p>${Object.entries(C.byStatus).filter(([, n]) => n).map(([k, n]) => `${TR[k] || k}: <b class="num">${n}</b>`).join(' · ')}</p>
+    ${other.length ? `<ul class="plain">${other.map(i => `<li>${esc(TR[i.status] || i.status)} · <b>${esc(i.name)}</b>${i.reason ? ' · ' + esc(i.reason) : ''}</li>`).join('')}</ul>` : ''}
+    <p class="note">Hiçbir dosya sessizce çıkarılmaz: değerlendirilemeyenler nedenleriyle burada listelenir.</p></details>`;
+  }
   const rest = list.filter(x => !top.includes(x));
   html += `<details class="foot"><summary>Diğer indikatörlerin açıklamaları (${rest.length})</summary><ul class="plain">${rest.map(x => `<li id="sig-${x.id}"><b>${esc(x.name)}</b>${x.desc ? ' · ' + esc(x.desc) : ''}${x.today.length ? ` · bugün: ${x.today.slice(0, 8).map(esc).join(', ')}${x.today.length > 8 ? '…' : ''}` : ''}</li>`).join('')}</ul></details>
   <p class="note">İndikatör kodları <a href="https://github.com/MrRakun35/NovaTrade" rel="noopener">NovaTrade</a> deposundaki QuantDinger kütüphanesinden (Apache 2.0) değiştirilmeden alındı; sınama bu sitenindir. Yatırım tavsiyesi değildir.</p>`;

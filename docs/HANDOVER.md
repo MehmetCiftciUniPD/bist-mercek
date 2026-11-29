@@ -2,6 +2,17 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-11-29 · Claude Code · master plan, Milestone 1 start (feature branch)
+
+Owner's master plan received: work on `feature/mercek-research-upgrade` in both
+repos, no merge or publish without approval; the scheduled improvement task is
+paused. Audit, architecture, plan and status are in `docs/AUDIT.md`,
+`docs/ARCHITECTURE.md`, `docs/IMPLEMENTATION_PLAN.md`,
+`docs/IMPLEMENTATION_STATUS.md`. Highlights: tests + CI, statement registry
+from KAP, actual publication dates in backtests (estimate was too early for
+473 company-periods), missing lines no longer zero, indicator coverage for all
+130 files, `time` column and alert-only series in the indicator lab.
+
 ## 2026-11-29 · Claude Code · data audit 2 (dividends, buybacks, insiders)
 
 Checked against the KAP notice pages and their PDF attachments.

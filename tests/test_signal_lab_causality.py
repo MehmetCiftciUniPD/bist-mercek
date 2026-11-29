@@ -17,6 +17,18 @@ output = {{'signals': [{{'type': 'buy', 'data': buy}}]}}
 '''
 
 
+HIDDEN_ONLY = '''
+n = len(df); buy = [1.0 if i % 50 == 0 else None for i in range(n)]
+output = {'signals': [{'type': 'buy', 'data': buy, 'renderMode': 'hidden'}]}
+'''
+VISIBLE_AND_HIDDEN = '''
+n = len(df)
+main = [1.0 if i % 50 == 0 else None for i in range(n)]
+retest = [1.0 if i % 7 == 0 else None for i in range(n)]
+output = {'signals': [{'type': 'buy', 'data': main, 'renderMode': 'events'}, {'type': 'buy', 'data': retest, 'renderMode': 'hidden'}]}
+'''
+
+
 @pytest.fixture(scope='module')
 def lab(research):
     module = research('signal-lab')
@@ -24,6 +36,8 @@ def lab(research):
         'causal': {'code': compile(CAUSAL, 'causal', 'exec'), 'switches': {}},
         'pivot2': {'code': compile(PIVOT.format(right=2), 'pivot2', 'exec'), 'switches': {}},
         'pivot10': {'code': compile(PIVOT.format(right=10), 'pivot10', 'exec'), 'switches': {}},
+        'hidden': {'code': compile(HIDDEN_ONLY, 'hidden', 'exec'), 'switches': {}},
+        'both': {'code': compile(VISIBLE_AND_HIDDEN, 'both', 'exec'), 'switches': {}},
     }
     return module
 
@@ -53,3 +67,18 @@ def test_pivot_with_two_bar_confirmation_has_delay_two(lab, share):
 def test_pivot_confirmed_after_ten_bars_is_never_seen_in_time(lab, share):
     delays, _, _ = run(lab, share, 'pivot10')
     assert delays and all(d is None for d in delays)
+
+
+def test_alert_only_indicator_uses_its_hidden_series(lab, share):
+    buys, _ = lab.marks('hidden', lab.frame(share), False)
+    assert buys == list(range(0, 400, 50))
+
+
+def test_hidden_secondary_series_is_ignored_when_a_visible_one_exists(lab, share):
+    buys, _ = lab.marks('both', lab.frame(share), False)
+    assert buys == list(range(0, 400, 50))
+
+
+def test_frame_carries_session_time_in_seconds(lab, share):
+    df = lab.frame(share, 3)
+    assert list(df.columns)[:2] == ['time', 'open'] and df['time'].tolist() == [0.0, 86400.0, 172800.0]

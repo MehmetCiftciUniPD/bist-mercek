@@ -10,6 +10,13 @@ finished, tested and published. Leave the site better or unchanged, never broken
 
 ## 0. Ground rules
 
+**Since 2026-11-29 (owner's master plan, docs/IMPLEMENTATION_PLAN.md):** work on
+`feature/mercek-research-upgrade`, never push `main`, never run
+`publish-site.sh`, never merge — the owner approves merges and deploys. Steps 1
+and 5 below that pull/push `main` or publish are replaced by: commit on the
+feature branch, push that branch, record the round in
+`docs/IMPLEMENTATION_STATUS.md`. Financial correctness comes before UI items.
+
 - Read `AGENTS.md` and the top three entries of `docs/HANDOVER.md` first.
   Another agent (Codex, other Claude sessions) may have pushed: `git pull`
   before starting and do not rewrite their work without reading their note.

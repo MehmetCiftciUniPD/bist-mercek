@@ -3,7 +3,8 @@
 Runs the 130 indicators vendored from the QuantDinger library
 (research/vendor/quantdinger, Apache-2.0, unchanged) on five years of daily
 OHLCV for every share (cache from daily-prices.py) and reads each indicator's
-visible buy and sell marks (all series of a kind, hidden series skipped). The
+buy and sell marks (all visible series of a kind; hidden series only when a
+kind has no visible one, as for alert-only indicators). The
 indicator runs with its default parameters; only if that gives no buy mark on
 the reference share are its on/off display switches (signals, labels…) on.
 
@@ -26,9 +27,14 @@ the reference share are its on/off display switches (signals, labels…) on.
    are the unit of evidence). The same for sell marks.
 3. Today's buy marks (seen within the last 3 sessions) on liquid shares.
 
+4. Coverage: every vendored file gets a status (evaluated, insufficient
+   history, failed execution, invalid output, no signals, look-ahead,
+   duplicate of another file) with the reason, so none disappears silently.
+
 `--mode full` (weekly) does everything; `--mode today` (daily) refreshes only
 the "today" lists of the tradeable indicators of the last full run; `--mode study` redoes only the event study
-from the marks cached by the last full run. Output: data/signal-lab.json. Costs are not
+from the marks cached by the last full run; `--mode coverage` only re-derives
+the coverage statuses. Output: data/signal-lab.json. Costs are not
 deducted; today's listed companies only. Not investment advice.
 """
 import argparse
@@ -88,22 +94,89 @@ def _init():
 
 
 def frame(s, end=None):
-    return pd.DataFrame({k: s[c][:end] for k, c in (('open', 'o'), ('high', 'h'), ('low', 'l'), ('close', 'c'), ('volume', 'v'))},
-                        dtype=float)
+    """OHLCV frame as the QuantDinger runtime passes it, with `time` in seconds (session day, UTC midnight).
+
+    Without `time` six indicators fail and some (CDC ActionZone) invent an
+    hourly clock, which changes their higher-timeframe logic.
+    """
+    df = pd.DataFrame({k: s[c][:end] for k, c in (('open', 'o'), ('high', 'h'), ('low', 'l'), ('close', 'c'), ('volume', 'v'))},
+                      dtype=float)
+    df.insert(0, 'time', np.asarray(s['d'][:end], dtype=float) * 86400.0)
+    return df
 
 
 def marks(key, df, switches):
-    """Bar indices of visible buy and sell marks."""
+    """Bar indices of buy and sell marks.
+
+    Visible series are the indicator's marks; hidden ones are secondary
+    (retests, fakeouts) unless a kind has no visible series at all, in which
+    case the hidden series are its alert conditions (Hull Suite) and count.
+    """
     ind = SOURCES[key]
     g = {'df': df.copy(), 'params': dict(ind['switches']) if switches else {}, 'pd': pd, 'np': np, 'math': math}
     exec(ind['code'], g)
-    out = {'buy': set(), 'sell': set()}
+    series = {'buy': {False: [], True: []}, 'sell': {False: [], True: []}}
     for sg in (g.get('output') or {}).get('signals') or []:
         kind = sg.get('type')
-        if kind in out and sg.get('renderMode') != 'hidden':
-            out[kind].update(i for i, v in enumerate(sg.get('data') or [])
-                             if v is not None and not (isinstance(v, float) and math.isnan(v)))
-    return sorted(out['buy']), sorted(out['sell'])
+        if kind in series:
+            series[kind][sg.get('renderMode') == 'hidden'].append(sg.get('data') or [])
+    out = {}
+    for kind, by in series.items():
+        use = by[False] or by[True]
+        out[kind] = sorted({i for data in use for i, v in enumerate(data)
+                            if v is not None and not (isinstance(v, float) and math.isnan(v))})
+    return out['buy'], out['sell']
+
+
+def probe(key, df, switches):
+    """(status, reason) of one indicator run on the reference share."""
+    ind = SOURCES[key]
+    g = {'df': df.copy(), 'params': dict(ind['switches']) if switches else {}, 'pd': pd, 'np': np, 'math': math}
+    try:
+        exec(ind['code'], g)
+    except Exception as error:   # third-party code: any failure is recorded, not raised
+        return 'failed', f'{type(error).__name__}: {str(error)[:120]}'
+    sigs = (g.get('output') or {}).get('signals') if isinstance(g.get('output'), dict) else None
+    if not isinstance(sigs, list):
+        return 'invalid_output', 'output["signals"] yok'
+    buys, _ = marks(key, df, switches)
+    return ('ok', None) if buys else ('no_signals', 'referans hissede görünür al işareti yok')
+
+
+STATUS_TR = {'evaluated': 'Değerlendirildi', 'insufficient_history': 'Geçmiş yetersiz (12 aydan az işaretli ay)',
+             'failed': 'Çalışma hatası', 'invalid_output': 'Geçersiz çıktı', 'no_signals': 'İşaret yok',
+             'look_ahead': 'Geleceği görüyor', 'duplicate': 'Başka dosyanın kopyası'}
+
+
+def coverage(records, sources, plan, ref_df):
+    """Status of every vendored file; records are the published indicator rows."""
+    by_id = {x['id']: x for x in records}
+    items = []
+    for key in sorted(sources):
+        x = by_id.get(key)
+        reason = None
+        if x is None:
+            twin = next((y['id'] for y in records if y['name'] == sources[key]['name']), None)
+            status, reason = 'duplicate', f'aynı sonuçlar: {twin}' if twin else 'aynı sonuçları veren başka dosya'
+        elif x.get('causal') is None:
+            # No marks anywhere in the look-ahead sample: diagnose on the reference share.
+            status, reason = probe(key, ref_df, plan.get(key, False))
+            if status == 'ok':
+                status, reason = 'no_signals', 'örneklemde işaret yok'
+        elif not x.get('ok'):
+            status = 'look_ahead'
+            reason = f"tutarlılık %{round(x['causal'] * 100)}, gecikme {x.get('delay')} gün"
+        elif not x.get('n'):
+            status, reason = 'no_signals', 'likit hisselerde hiç al işareti yok'
+        elif x.get('t21') is None:
+            status, reason = 'insufficient_history', f"{x.get('n') or 0} işaret, 21 günlük ölçüde 12 aydan az"
+        else:
+            status = 'evaluated'
+        items.append({'id': key, 'file': sources[key]['file'], 'name': sources[key]['name'], 'status': status, 'reason': reason})
+        if x is not None:
+            x['status'] = status
+    counts = {k: sum(1 for i in items if i['status'] == k) for k in STATUS_TR}
+    return {'files': len(items), 'records': len(records), 'byStatus': counts, 'items': items}
 
 
 def run_stock(job):
@@ -188,7 +261,7 @@ def rank(items):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--mode', choices=('full', 'today', 'study'), default='full')
+    parser.add_argument('--mode', choices=('full', 'today', 'study', 'coverage'), default='full')
     parser.add_argument('--workers', type=int, default=4)
     args = parser.parse_args()
     if not DAILY.exists():
@@ -199,6 +272,16 @@ def main():
     sources = SOURCES
     old = json.loads(OUT.read_text()) if OUT.exists() else None
     by_value = sorted(daily, key=lambda c: -float(np.mean(np.array(daily[c]['c'][-250:]) * np.array(daily[c]['v'][-250:]))))
+    if args.mode == 'coverage':
+        ref = frame(daily[by_value[0]])
+        plan = {}
+        for key in sorted(sources):
+            prev = next((x for x in old['indicators'] if x['id'] == key), None)
+            plan[key] = prev.get('switches', False) if prev else bool(sources[key]['switches'])
+        old['coverage'] = coverage(old['indicators'], sources, plan, ref)
+        OUT.write_text(json.dumps(old, ensure_ascii=False, separators=(',', ':')) + '\n')
+        print(old['coverage']['byStatus'])
+        return
     if args.mode == 'today':
         if not old or 'maxDelay' not in old:
             raise SystemExit('Önce --mode full çalıştırılmalı.')
@@ -353,13 +436,14 @@ def main():
             seen.add(sig)
             unique.append(x)
     first = next((t for t in range(T) if liquid[:, t].sum() > 50), 0)
+    cover = coverage(unique, sources, plan, frame(daily[by_value[0]]))
     OUT.write_text(json.dumps({
         'generatedAt': now, 'todayAt': now, 'asOf': as_of,
         'from': (EPOCH + timedelta(days=int(cal[min(first + WARMUP, T - 1)]))).isoformat(),
         'horizons': list(HORIZONS), 'liquidityCut': LIQ_CUT, 'clip': CLIP, 'stocks': len(codes),
         'causalMin': CAUSAL_MIN, 'maxDelay': MAX_DELAY,
         'source': 'QuantDinger indicator library (Apache-2.0), via github.com/MrRakun35/NovaTrade',
-        'indicators': unique}, ensure_ascii=False, separators=(',', ':')) + '\n')
+        'indicators': unique, 'coverage': cover}, ensure_ascii=False, separators=(',', ':')) + '\n')
     good = [x for x in unique if x['ok'] and (x.get('t21') or 0) >= 2]
     print(f"{len(unique)} indikatör · {len(codes)} hisse · geleceği gören {sum(not x['ok'] for x in unique)} · "
           f"işlem yapılabilir ve t21≥2: {len(good)}")
