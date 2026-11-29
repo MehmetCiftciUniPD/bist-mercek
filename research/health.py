@@ -47,6 +47,7 @@ CHECKS = [
     ('takas', 'Kurumsal takas değişimi (QNB, OCR)', 'takas.json', lambda d: (max(d['days'], default=None), len(d['days'][max(d['days'])]['rows']) if d['days'] else 0), 4, 5),
     ('flows', 'Haftalık yabancı akımları (TCMB, Şeker/Bizim)', 'foreign-flows.json', lambda d: (max(d['weeks'], default=None), len(d['weeks'])), 14, 1),
     ('liquidity', 'Günlük işlem hacmi (Yahoo)', 'liquidity.json', lambda d: (d.get('generatedAt'), len(d.get('companies', {}))), 3, 400),
+    ('screens', 'Literatür taramaları', 'screens.json', lambda d: (d.get('generatedAt'), len(d.get('screens', []))), 3, 15),
     ('quant', 'Quant ölçüleri ve faktör testi', 'quant.json', lambda d: (d.get('generatedAt'), len(d.get('scores', {}))), 3, 300),
     ('karne', 'Kurum karnesi', 'broker-scorecard.json', lambda d: (d.get('generatedAt'), len(d['ideas'])), 3, 1),
     ('summary', 'Günlük özet', 'daily-summary.json', lambda d: (d.get('generatedAt'), 1 if d.get('facts') else 0), 3, 1),

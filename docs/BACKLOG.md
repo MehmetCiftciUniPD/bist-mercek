@@ -5,6 +5,11 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
+- [ ] Literature screens, next: more rules with daily OHLC (store high/low in
+      the daily cache): ADX trend, Darvas box, NR7/inside day, gap-and-go;
+      Mohanram G-score; dividend yield (Dogs). For each screen show a small
+      chart of cumulative excess return by month on its card, and a "net of
+      0.2% costs" figure.
 - [ ] Data correctness audit (owner found the IPO list wrong): for every
       left-column screen and every stock-file box, check 5 sample companies
       against an independent public source (KAP notice page, İş Yatırım,
@@ -66,6 +71,7 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Bitti
 
+- [x] Literature screens (20 rules, sources, BIST monthly tests) as a view and left-column filters (2026-11-29)
 - [x] IPO list: company listing notices, 400-day backfill, first-day close; short price series kept (2026-11-29)
 - [x] Terminal redesign, weekly series dedupe, after-close change (2026-11-29)
 - [x] Phone views no longer scroll sideways (absolute `.sr` helpers were positioned against the page) (2026-11-29)

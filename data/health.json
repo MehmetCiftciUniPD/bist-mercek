@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-29T03:38+03:00",
+ "checkedAt": "2026-11-29T03:47+03:00",
  "checks": [
   {
    "name": "prices",
@@ -215,6 +215,18 @@
    "latest": "2026-11-29T03:37+03:00",
    "age": 0,
    "n": 627,
+   "problem": null
+  },
+  {
+   "name": "screens",
+   "label": "Literatür taramaları",
+   "file": "screens.json",
+   "maxAge": 3,
+   "min": 15,
+   "ok": true,
+   "latest": "2026-11-29T03:47+03:00",
+   "age": 0,
+   "n": 20,
    "problem": null
   },
   {

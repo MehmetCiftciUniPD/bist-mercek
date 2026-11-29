@@ -2,6 +2,30 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-11-29 · Claude Code · literature screens with BIST tests
+
+- Owner pointed at alphakademi.com (45+ technical scan cards, no sources, no
+  tests) and asked for literature-based screens. `research/screens.py` →
+  `data/screens.json` (copied to `site/dist/screens.json`; memberships also in
+  `meta.lit` for the left-column filters `lit_<id>`).
+- 20 rules, each with author, year, title and the original finding:
+  technical (George & Hwang 52-week high, Jegadeesh & Titman 12-1, Minervini,
+  Brock-Lakonishok-LeBaron golden cross, Faber 200-day, Connors RSI(2),
+  Donchian 20-day, Morales & Kacher pocket pivot, Gervais et al. high volume,
+  Bollinger squeeze, Ang et al. low volatility), fundamental (Piotroski F,
+  Greenblatt, Altman Z'', Beneish M with sales growth relative to the BIST
+  median because of inflation, Novy-Marx gross profitability, Sloan accruals,
+  Graham) and events (Ikenberry buyback + value, Lakonishok & Lee insiders;
+  no test, one year of event data).
+- BIST test: first trading day of each month from Jan 2023, liquid stocks
+  (60-day traded value above the 30th percentile), hold 21 trading days,
+  equal weight, vs the liquid universe and XU100; statements only after their
+  publication dates. Uses the daily cache from `daily-prices.py` (same CI
+  step; numpy installed there). Results Jan 2023–Oct 2026: 52-week high
+  +3.2%/month t=3.3, Minervini +1.6% t=2.7, 200-day +0.7% t=2.7; RSI(2),
+  pocket pivot and high-volume screens negative; value/quality screens flat.
+  The page warns about multiple testing, survivorship and no costs.
+
 ## 2026-11-29 · Claude Code · IPO list fixed
 
 - "Son 1 yılın halka arzları" showed 2 companies. Causes: (1) KAP events were

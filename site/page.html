@@ -113,6 +113,13 @@ table { border-collapse: collapse; width: 100%; }
 .risk { background: var(--bad-bg); color: var(--ink); border: 1px solid var(--bad); border-radius: 6px; padding: 10px 12px; margin-top: 14px; font-size: 13px; }
 .risk.soft { background: var(--sunk); border-color: var(--line); }
 .risk b { font-weight: 700; }
+.litgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+.lit { background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: 4px; padding: 12px 14px; scroll-margin-top: 12px; }
+.lit h4 { margin: 0 0 6px; font: 600 15px var(--display); display: flex; justify-content: space-between; gap: 8px; }
+.lit h4 .n { font: 12px var(--mono); color: var(--muted); }
+.lit .rule { margin: 0 0 6px; font-size: 13.5px; }
+.lit .src { margin: 0 0 6px; font-size: 12.5px; color: var(--ink2); }
+.lit .bt { margin: 0 0 8px; font-size: 12.5px; }
 .sr { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .risk > b:first-child { display: block; margin-bottom: 4px; color: var(--bad); }
@@ -298,6 +305,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
     </div>
     <h2 id="navAnalysis">Analiz</h2>
     <div role="tablist" aria-orientation="vertical" aria-labelledby="navAnalysis">
+      <button type="button" role="tab" data-view="lit" aria-selected="false">Literatür taramaları</button>
       <button type="button" role="tab" data-view="factors" aria-selected="false">Faktörler</button>
       <button type="button" role="tab" data-view="lab" aria-selected="false">Portföy Lab</button>
       <button type="button" role="tab" data-view="compare" aria-selected="false">Karşılaştır <span class="num" id="cmpCount"></span></button>
@@ -313,6 +321,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   <section id="viewWeekly" class="view" hidden></section>
   <section id="viewLab" class="view" hidden></section>
   <section id="viewFactors" class="view" hidden></section>
+  <section id="viewLit" class="view" hidden></section>
 
   <div id="viewList">
   <div class="controls" id="controls">
@@ -989,15 +998,51 @@ async function renderFactors() {
   el.querySelectorAll('[data-qwatch]').forEach(b => b.addEventListener('click', () => { for (const c of READY[b.dataset.qwatch]) if (!WATCHLIST.has(c)) toggleWatch(c); b.textContent = 'İzleme listesine eklendi ✓'; }));
   el.querySelectorAll('[data-qlab]').forEach(b => b.addEventListener('click', () => { PL_BASKET = READY[b.dataset.qlab].slice(0, 15); plSave(); showView('lab'); }));
 }
-const VIEW_SLUG = { list: '', feed: 'akis', sectors: 'sektorler', compare: 'karsilastir', weekly: 'haftalik', lab: 'portfoy-lab', factors: 'faktorler' };
+const VIEW_SLUG = { list: '', feed: 'akis', sectors: 'sektorler', compare: 'karsilastir', weekly: 'haftalik', lab: 'portfoy-lab', factors: 'faktorler', lit: 'literatur' };
+// --- Literature screens -----------------------------------------------------------
+let LIT = null;
+const litGet = () => LIT || (LIT = fetch('screens.json').then(x => x.ok ? x.json() : null).catch(() => null));
+function litTest(bt) {
+  if (!bt) return '<span class="dash">BIST testi yok: olay verisi bir yıllık.</span>';
+  const sig = has(bt.t) && Math.abs(bt.t) >= 2;
+  return `${bt.months} ay, ayda ortalama ${N0.format(bt.avgCount)} hisse · likit ortalamaya göre aylık <b class="${bt.excess >= 0 ? 'up' : 'down'}">${sPct(bt.excess, 2)}</b> · ayların %${bt.hit}'inde önde · t ${has(bt.t) ? N2.format(bt.t) : '—'} ${sig ? (bt.excess > 0 ? '<span class="pill good">anlamlı</span>' : '<span class="pill bad">anlamlı, ters</span>') : '<span class="dash">(anlamlı değil)</span>'}${has(bt.excessXu) ? ` · BIST 100'e göre aylık ${sPct(bt.excessXu, 2)}` : ''}`;
+}
+async function renderLit() {
+  const el = $('viewLit');
+  el.innerHTML = '<h2>Literatür taramaları</h2><p class="note">Yükleniyor…</p>';
+  const L = await litGet();
+  if (!L?.screens) { el.innerHTML = '<h2>Literatür taramaları</h2><p class="note">Tarama verisi yok.</p>'; return; }
+  const byT = [...L.screens].sort((a, b) => (b.bt?.t ?? -99) - (a.bt?.t ?? -99));
+  let html = `<h2>Literatür taramaları</h2>
+  <p class="note">Her tarama bir makale ya da kitaptaki kurala dayanır ve BIST'te sınanmıştır: ${L.screens.find(s => s.bt)?.bt.from ? esc(new Date(L.screens.find(s => s.bt).bt.from).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' })) : ''} ayından beri her ayın ilk işlem günü kurala uyan likit hisseler alınır, ${L.hold} işlem günü tutulur, eşit ağırlıklı likit ortalamayla karşılaştırılır. Maliyet düşülmez; bugün işlem gören şirketlerle yapılır. Veri ${esc(new Date(L.asOf).toLocaleDateString('tr-TR'))}, ${L.universe} likit hisse.</p>
+  <div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarama</th><th class="l">Kaynak</th><th>Bugün</th><th>Aylık fark</th><th>Önde olduğu aylar</th><th>t</th></tr></thead><tbody>${byT.map(s => `<tr><td class="l"><a href="#lit-${s.id}">${esc(s.name)}</a></td><td class="l">${esc(s.source.authors)} (${s.source.year})</td><td class="num">${s.members.length}</td><td>${s.bt ? `<span class="num ${s.bt.excess >= 0 ? 'up' : 'down'}">${sPct(s.bt.excess, 2)}</span>` : DASH}</td><td class="num">${s.bt ? '%' + s.bt.hit : ''}</td><td class="num">${s.bt && has(s.bt.t) ? (Math.abs(s.bt.t) >= 2 ? `<b>${N2.format(s.bt.t)}</b>` : N2.format(s.bt.t)) : ''}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">t değeri 2'nin üstündeyse fark şansla açıklanamayacak kadar tutarlıdır. Yirmi kural aynı veride denendiği için birinin tesadüfen anlamlı çıkması beklenir; tek bir sonuca dayanarak karar vermeyin.</p>`;
+  for (const g of ['Teknik', 'Temel', 'Olay']) {
+    html += `<h3>${g}</h3><div class="litgrid">`;
+    for (const s of L.screens.filter(x => x.group === g)) {
+      html += `<article class="lit" id="lit-${s.id}"><h4>${esc(s.name)} <span class="n">${s.members.length} hisse</span></h4>
+        <p class="rule">${esc(s.rule)}</p>
+        <p class="src">${esc(s.source.authors)} (${s.source.year}). <i>${esc(s.source.title)}</i>. ${esc(s.source.finding)}</p>
+        <p class="bt"><b>BIST'te:</b> ${litTest(s.bt)}</p>
+        ${s.members.length ? codeBtns(s.members.slice(0, 18).map(x => x.c)) + (s.members.length > 18 ? `<span class="note"> +${s.members.length - 18}</span>` : '') : '<p class="note">Bugün kurala uyan likit hisse yok.</p>'}
+        <p style="margin:8px 0 0"><button type="button" class="chip" data-litgo="${s.id}">Listede göster</button></p></article>`;
+    }
+    html += '</div>';
+  }
+  html += `<p class="note">Kaynaklardaki bulgular kendi örneklemlerine aittir; BIST sonucu ayrıca hesaplanmıştır. Yatırım tavsiyesi değildir.</p>`;
+  el.innerHTML = html;
+  el.querySelectorAll('[data-litgo]').forEach(b => b.addEventListener('click', () => { showView('list'); state.screens = new Set(['lit_' + b.dataset.litgo]); syncChips(); renderRegister(); }));
+  el.querySelectorAll('a[href^="#lit-"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth' }); }));
+}
 function showView(v, fromLink) {
   if (!fromLink && v !== 'list' && location.hash !== '#/' + VIEW_SLUG[v]) history.pushState(null, '', '#/' + VIEW_SLUG[v]);
   if (!fromLink && v === 'list' && location.hash.startsWith('#/')) history.pushState(null, '', location.pathname + location.search);
   state.view = v;
   document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
-  $('viewList').hidden = v !== 'list'; $('viewFeed').hidden = v !== 'feed'; $('viewSectors').hidden = v !== 'sectors'; $('viewCompare').hidden = v !== 'compare'; $('viewWeekly').hidden = v !== 'weekly'; $('viewLab').hidden = v !== 'lab'; $('viewFactors').hidden = v !== 'factors';
+  $('viewList').hidden = v !== 'list'; $('viewFeed').hidden = v !== 'feed'; $('viewSectors').hidden = v !== 'sectors'; $('viewCompare').hidden = v !== 'compare'; $('viewWeekly').hidden = v !== 'weekly'; $('viewLab').hidden = v !== 'lab'; $('viewFactors').hidden = v !== 'factors'; $('viewLit').hidden = v !== 'lit';
   if (v === 'lab') renderLabView();
   if (v === 'factors') renderFactors();
+  if (v === 'lit') renderLit();
   if (v === 'weekly') renderWeekly();
   if (v === 'feed') renderFeed(); if (v === 'sectors') renderSectors(); if (v === 'compare') renderCompare();
 }
@@ -1829,6 +1874,11 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
   renderTape();
   const sectors = [...new Set(rows.map(r => r.s).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
   $('sector').innerHTML = '<option value="">Tüm sektörler</option>' + sectors.map(s => `<option>${esc(s)}</option>`).join('');
+  // Literature screens join the left column as filters (membership from data).
+  if (data.meta.lit?.length) {
+    for (const x of data.meta.lit) { const set = new Set(x.m); SCREENS.push(['lit_' + x.id, x.name, r => set.has(r.c)]); }
+    FILTER_GROUPS.splice(0, 0, ['Literatür', data.meta.lit.map(x => 'lit_' + x.id)]);
+  }
   renderScreens();
   renderSaved();
   const m = data.meta;

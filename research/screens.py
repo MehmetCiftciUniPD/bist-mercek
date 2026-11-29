@@ -1,0 +1,437 @@
+"""Literature-based screens for BIST, each tested on BIST itself.
+
+Every screen is a rule taken from a paper or a practitioner book (source in
+SCREENS below). For each one this computes:
+- today's members (liquid companies only, see LIQ_CUT), with the value the
+  rule ranks on;
+- a BIST test: at the first trading day of every month since the data allow,
+  the members as known on that day (prices up to that day; statements only
+  after their publication dates, as in quant.py), then their equal-weighted
+  return over the next 21 trading days against the equal-weighted liquid
+  universe and against XU100. Reported: months, average members, average
+  monthly excess return over the universe, the share of months it beat the
+  universe, and a t-statistic. Costs are not deducted.
+Inputs: the daily cache written by daily-prices.py (/tmp/mercek-daily.json.gz,
+run it first), data/history.json, data/market-latest.json, data/buybacks.json,
+data/insider-trades.json. Output: data/screens.json.
+Limits: today's listed companies only (survivorship), past market value from
+today's share count, TMS 29 restatement mixes purchasing power across years
+(rules use ratios to limit this). Not investment advice.
+"""
+import gzip
+import json
+import math
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'data'
+OUT = DATA / 'screens.json'
+DAILY = Path('/tmp/mercek-daily.json.gz')
+ISTANBUL = timezone(timedelta(hours=3))
+EPOCH = date(1970, 1, 1)
+HOLD = 21
+LIQ_CUT = 0.30
+AVAILABLE = {'12': (4, 1), '9': (11, 15), '6': (9, 1), '3': (5, 15)}
+
+S = lambda authors, year, title, finding: {'authors': authors, 'year': year, 'title': title, 'finding': finding}
+SCREENS = [
+    # id, group, name, rule, source
+    ('hi52', 'Teknik', '52 hafta zirvesine yakın', 'Kapanış son 252 günün en yüksek kapanışının %95\'i ya da üstünde.',
+     S('George, Hwang', 2004, 'The 52-Week High and Momentum Investing (Journal of Finance)', 'Zirveye yakın hisseler sonraki 6–12 ayda uzak olanlardan belirgin daha çok getirdi; momentumun büyük kısmını bu açıklıyor.')),
+    ('mom', 'Teknik', 'Momentum 12-1', 'Son 12 ayın getirisi (son ay hariç) en yüksek %20.',
+     S('Jegadeesh, Titman', 1993, 'Returns to Buying Winners and Selling Losers (Journal of Finance)', 'Geçmiş 3–12 ayın kazananları sonraki 3–12 ayda kaybedenlerden yılda ~%12 fazla getirdi.')),
+    ('minervini', 'Teknik', 'Minervini trend şablonu', 'Fiyat > 50 > 150 > 200 günlük ortalama, 200 günlük 1 aydır yükseliyor, fiyat 52 hafta dibinin %30 üstünde ve zirvesine %25\'ten yakın, 12 aylık getiri sıralaması ilk %30.',
+     S('Minervini', 2013, 'Trade Like a Stock Market Wizard (McGraw-Hill)', 'Büyük yükselişlerin neredeyse hepsi bu "2. evre" yapısında başladı (uygulayıcı kitabı, akademik test değil).')),
+    ('golden', 'Teknik', 'Altın kesişim', '50 günlük ortalama son 10 işlem gününde 200 günlüğü yukarı kesti.',
+     S('Brock, Lakonishok, LeBaron', 1992, 'Simple Technical Trading Rules and the Stochastic Properties of Stock Returns (Journal of Finance)', 'Dow Jones\'ta 1897–1986 arasında ortalama kesişim kurallarının al sinyalleri sonrası getiriler sat sinyallerinden anlamlı yüksekti.')),
+    ('sma200', 'Teknik', '200 günlük ortalama üstü', 'Kapanış 200 günlük basit ortalamanın üstünde.',
+     S('Faber', 2007, 'A Quantitative Approach to Tactical Asset Allocation (Journal of Wealth Management)', '10 aylık ortalama üstünde kalma kuralı benzer getiriyle düşüşleri ve oynaklığı belirgin azalttı.')),
+    ('rsi2', 'Teknik', 'RSI(2) geri çekilme', 'Fiyat 200 günlük ortalamanın üstündeyken 2 günlük RSI 10\'un altına indi.',
+     S('Connors, Alvarez', 2008, 'Short Term Trading Strategies That Work (TradingMarkets)', 'Yükseliş trendindeki hisselerde kısa süreli aşırı satımlar sonraki günlerde ortalamanın üstünde getiri verdi (uygulayıcı testi).')),
+    ('donchian', 'Teknik', '20 gün kırılımı', 'Kapanış son 20 günün en yüksek kapanışı.',
+     S('Donchian; Faith', 2007, 'Way of the Turtle (McGraw-Hill)', 'Kanal kırılımı, "kaplumbağa" trend takipçilerinin temel giriş kuralıydı.')),
+    ('pocket', 'Teknik', 'Pocket pivot', 'Yükseliş gününde hacim önceki 10 günün en büyük düşüş günü hacminden fazla ve fiyat 10 günlük ortalamanın üstünde.',
+     S('Morales, Kacher', 2010, 'Trade Like an O\'Neil Disciple (Wiley)', 'Kurumsal alımın erken izi olarak, kırılımdan önce giriş noktası verdiği öne sürülür (uygulayıcı kitabı).')),
+    ('hivol', 'Teknik', 'Yüksek hacim primi', 'Son 5 günün hacmi 50 günlük ortalamanın 2 katından fazla ve 5 günlük getiri pozitif.',
+     S('Gervais, Kaniel, Mingelgrin', 2001, 'The High-Volume Return Premium (Journal of Finance)', 'Olağandışı yüksek hacim gören hisseler sonraki ay piyasadan fazla getirdi (dikkat çekme etkisi).')),
+    ('squeeze', 'Teknik', 'Bollinger sıkışması', '20 günlük Bollinger bant genişliği son 120 günün en dar %10\'unda.',
+     S('Bollinger', 2001, 'Bollinger on Bollinger Bands (McGraw-Hill)', 'Düşük oynaklık dönemlerini genellikle sert bir hareket izler; yönü söylemez.')),
+    ('lowvol', 'Teknik', 'Düşük oynaklık', 'Son 252 günün günlük getiri oynaklığı en düşük %20.',
+     S('Ang, Hodrick, Xing, Zhang', 2006, 'The Cross-Section of Volatility and Expected Returns (Journal of Finance)', 'Yüksek oynaklıklı hisseler beklenenin tersine düşük getirdi; düşük oynaklık riske göre daha iyi.')),
+    ('piotroski', 'Temel', 'Piotroski F-skoru 8+', 'Son iki yıllık bilançodan 9 sağlık testinin en az 8\'i geçiyor (kârlılık, nakit, borçluluk, likidite, marj, devir).',
+     S('Piotroski', 2000, 'Value Investing: The Use of Historical Financial Statement Information (Journal of Accounting Research)', 'Ucuz hisseler içinde F-skoru yüksekler düşüklerden yılda ~%23 fazla getirdi.')),
+    ('magic', 'Temel', 'Sihirli formül', 'Faaliyet kârı / şirket değeri ve sermaye getirisi sıralamalarının toplamı ilk %20 (finans şirketleri hariç).',
+     S('Greenblatt', 2005, 'The Little Book That Beats the Market (Wiley)', 'Hem ucuz hem kârlı şirketleri birlikte seçmek 1988–2004\'te piyasayı belirgin geçti.')),
+    ('altman', 'Temel', 'Altman Z\'\' güvenli', 'Gelişen piyasa Z\'\' = 6,56·İS/TA + 3,26·DK/TA + 6,72·FK/TA + 1,05·ÖK/TB, 2,6\'nın üstünde.',
+     S('Altman', 1995, 'Predicting Financial Distress of Companies (Altman Z\'\' for emerging markets)', 'Z\'\' 1,1 altı iflas riski, 2,6 üstü güvenli bölge olarak sınıflandı.')),
+    ('beneish', 'Temel', 'Beneish M-skoru uyarısı', 'Sekiz değişkenli M-skoru -1,78\'in üstünde: kâr makyajı riski (bu bir kaçınma listesidir).',
+     S('Beneish', 1999, 'The Detection of Earnings Manipulation (Financial Analysts Journal); satış büyümesi BIST medyanına göre alınır (enflasyon)', 'Eşik üstündeki şirketlerin muhasebe hilesi yapma olasılığı belirgin yüksekti; bu hisseler sonradan zayıf getirdi.')),
+    ('gp', 'Temel', 'Brüt kârlılık', 'Brüt kâr / toplam varlık en yüksek %20.',
+     S('Novy-Marx', 2013, 'The Other Side of Value: The Gross Profitability Premium (Journal of Financial Economics)', 'Brüt kârlı şirketler, değer faktörü kadar güçlü bir getiri primi verdi.')),
+    ('accrual', 'Temel', 'Düşük tahakkuk', '(Net kâr − faaliyet nakit akışı) / toplam varlık en düşük %20.',
+     S('Sloan', 1996, 'Do Stock Prices Fully Reflect Information in Accruals and Cash Flows About Future Earnings? (The Accounting Review)', 'Kârı nakde dayanan şirketler, tahakkuku yüksek olanlardan yılda ~%10 fazla getirdi.')),
+    ('graham', 'Temel', 'Graham değeri', 'F/K < 15, PD/DD < 1,5, F/K × PD/DD < 22,5 ve cari oran > 1,5.',
+     S('Graham', 1949, 'The Intelligent Investor (Harper)', 'Savunmacı yatırımcı için ölçülü fiyat ve sağlam bilanço kriterleri.')),
+    ('buyback', 'Olay', 'Geri alım ve ucuzluk', 'Son 1 ayda pay geri alımı ve PD/DD piyasanın en ucuz %40\'ında.',
+     S('Ikenberry, Lakonishok, Vermaelen', 1995, 'Market Underreaction to Open Market Share Repurchases (Journal of Financial Economics)', 'Geri alım açıklayan, özellikle ucuz şirketler sonraki 4 yılda piyasayı belirgin geçti.')),
+    ('insider', 'Olay', 'İçeriden net alım', 'Son 30 günde yönetici ve hakim ortakların net alımı pozitif.',
+     S('Lakonishok, Lee', 2001, 'Are Insider Trades Informative? (Review of Financial Studies)', 'İçeriden alımlar, özellikle küçük şirketlerde, sonraki getirileri öngördü; satışlar daha az bilgi taşıdı.')),
+]
+
+
+def load(name, default=None):
+    path = DATA / name
+    return json.loads(path.read_text()) if path.exists() else default
+
+
+def xu100_daily():
+    req = Request('https://query1.finance.yahoo.com/v8/finance/chart/XU100.IS?range=5y&interval=1d', headers={'User-Agent': 'Mozilla/5.0'})
+    with urlopen(req, timeout=30) as r:
+        res = json.load(r)['chart']['result'][0]
+    out = {}
+    for t, c in zip(res['timestamp'], res['indicators']['quote'][0]['close']):
+        if c:
+            out[(datetime.fromtimestamp(t, ISTANBUL).date() - EPOCH).days] = c
+    return out
+
+
+def sma(x, n):
+    out = np.full(len(x), np.nan)
+    if len(x) >= n:
+        c = np.cumsum(np.insert(x, 0, 0.0))
+        out[n - 1:] = (c[n:] - c[:-n]) / n
+    return out
+
+
+def rolling(x, n, fn):
+    from numpy.lib.stride_tricks import sliding_window_view
+    out = np.full(len(x), np.nan)
+    if len(x) >= n:
+        out[n - 1:] = fn(sliding_window_view(x, n), axis=1)
+    return out
+
+
+def rsi(x, n):
+    d = np.diff(x, prepend=x[0])
+    up, dn = np.clip(d, 0, None), np.clip(-d, 0, None)
+    au, ad = np.zeros(len(x)), np.zeros(len(x))
+    if len(x) <= n:
+        return np.full(len(x), np.nan)
+    au[n], ad[n] = up[1:n + 1].mean(), dn[1:n + 1].mean()
+    for i in range(n + 1, len(x)):
+        au[i] = (au[i - 1] * (n - 1) + up[i]) / n
+        ad[i] = (ad[i - 1] * (n - 1) + dn[i]) / n
+    rs = np.where(ad > 0, au / np.where(ad > 0, ad, 1), np.inf)
+    out = 100 - 100 / (1 + rs)
+    out[:n] = np.nan
+    return out
+
+
+def indicators(s):
+    c = np.array(s['c'], float)
+    v = np.array(s['v'], float)
+    r = np.diff(c, prepend=c[0]) / np.where(np.roll(c, 1) > 0, np.roll(c, 1), np.nan)
+    r[0] = 0
+    sd20 = rolling(c, 20, np.std)
+    bw = np.where(sma(c, 20) > 0, 4 * sd20 / sma(c, 20), np.nan)
+    return {'d': np.array(s['d']), 'c': c, 'v': v, 'tv': c * v / 1e6, 'r': r,
+            'sma10': sma(c, 10), 'sma50': sma(c, 50), 'sma150': sma(c, 150), 'sma200': sma(c, 200),
+            'max252': rolling(c, 252, np.max), 'min252': rolling(c, 252, np.min), 'max20': rolling(c, 20, np.max),
+            'vol252': rolling(r, 252, np.std), 'rsi2': rsi(c, 2), 'bw': bw,
+            'bwq': rolling(bw, 120, lambda w, axis: np.nanpercentile(w, 10, axis=axis)),
+            'v50': sma(v, 50), 'v5': sma(v, 5), 'tv60': sma(c * v / 1e6, 60)}
+
+
+def statements(hist):
+    out = {}
+    for code, h in hist.items():
+        rows = []
+        for i, period in enumerate(h['periods']):
+            year, month = period.split('/')
+            m, d = AVAILABLE.get(month, (12, 31))
+            avail = date(int(year) + (1 if month == '12' else 0), m, d)
+            rows.append((avail, period, {k: (v[i] if i < len(v) else None) for k, v in h['values'].items()}))
+        out[code] = sorted(rows)
+    return out
+
+
+def g(x, k):
+    v = x.get(k)
+    return v if isinstance(v, (int, float)) and math.isfinite(v) else None
+
+
+def fundamentals(rows, when, mcap):
+    """Ratios from the statements known at `when` (annual pairs for change tests)."""
+    known = [r for r in rows if r[0] <= when]
+    annual = [r[2] for r in known if r[1].endswith('/12')]
+    if not annual:
+        return {}
+    a = annual[-1]
+    b = annual[-2] if len(annual) > 1 else None
+    latest = known[-1][2]
+    out = {}
+    ta, ni, cfo = g(a, 'assets'), g(a, 'netIncome'), g(a, 'ocf')
+    if not ta or ta <= 0:
+        return out
+    eq = g(latest, 'equity')
+    debt = (g(latest, 'longDebt') or 0) + (g(latest, 'shortDebt') or 0)
+    cash = g(latest, 'cash') or 0
+    ebit = g(a, 'operating')
+    # Piotroski (ratios, so TMS 29 restatement matters less)
+    if b and g(b, 'assets'):
+        tb = b['assets']
+        roa, roa0 = (ni or 0) / ta, (g(b, 'netIncome') or 0) / tb
+        lev, lev0 = (g(a, 'longDebt') or 0) / ta, (g(b, 'longDebt') or 0) / tb
+        cr = (g(a, 'currentAssets') or 0) / g(a, 'currentLiabilities') if g(a, 'currentLiabilities') else None
+        cr0 = (g(b, 'currentAssets') or 0) / g(b, 'currentLiabilities') if g(b, 'currentLiabilities') else None
+        gm = g(a, 'grossProfit') / g(a, 'revenue') if g(a, 'grossProfit') is not None and g(a, 'revenue') else None
+        gm0 = g(b, 'grossProfit') / g(b, 'revenue') if g(b, 'grossProfit') is not None and g(b, 'revenue') else None
+        at, at0 = (g(a, 'revenue') or 0) / ta, (g(b, 'revenue') or 0) / tb
+        tests = [roa > 0, (cfo or 0) > 0, roa > roa0, (cfo or 0) > (ni or 0), lev < lev0,
+                 cr is not None and cr0 is not None and cr > cr0, (g(a, 'capitalIncrease') or 0) <= 0,
+                 gm is not None and gm0 is not None and gm > gm0, at > at0]
+        if g(a, 'revenue') and g(b, 'revenue'):
+            out['f'] = sum(tests)
+        # Beneish M-score (8 variables)
+        try:
+            rec, rec0 = g(a, 'receivables'), g(b, 'receivables')
+            s1, s0 = a['revenue'], b['revenue']
+            dsri = (rec / s1) / (rec0 / s0)
+            gmi = gm0 / gm
+            aqi = (1 - (a['currentAssets'] + a['ppe']) / ta) / (1 - (b['currentAssets'] + b['ppe']) / tb)
+            sgi = s1 / s0
+            dep1, dep0 = abs(a['depreciation']), abs(b['depreciation'])
+            depi = (dep0 / (dep0 + b['ppe'])) / (dep1 / (dep1 + a['ppe']))
+            sga1 = abs(a.get('adminExpense') or 0) + abs(a.get('marketingExpense') or 0)
+            sga0 = abs(b.get('adminExpense') or 0) + abs(b.get('marketingExpense') or 0)
+            sgai = (sga1 / s1) / (sga0 / s0)
+            lvgi = ((a['currentLiabilities'] + a['noncurrentLiabilities']) / ta) / ((b['currentLiabilities'] + b['noncurrentLiabilities']) / tb)
+            tata = ((ni or 0) - (cfo or 0)) / ta
+            # SGI enters later relative to the market median: in high inflation
+            # nominal sales growth alone would push a third of BIST over the line.
+            rest = -4.84 + 0.92 * dsri + 0.528 * gmi + 0.404 * aqi + 0.115 * depi - 0.172 * sgai + 4.679 * tata - 0.327 * lvgi
+            if math.isfinite(rest) and math.isfinite(sgi) and sgi > 0:
+                out['m_rest'], out['sgi'] = rest, sgi
+        except (TypeError, ZeroDivisionError, KeyError):
+            pass
+    # Altman Z'' (emerging markets)
+    try:
+        wc = a['currentAssets'] - a['currentLiabilities']
+        re_ = (a.get('priorYearsEarnings') or 0) + (a.get('restrictedReserves') or 0) + (a.get('periodEarnings') or 0)
+        tl = a['currentLiabilities'] + a['noncurrentLiabilities']
+        out['z'] = 6.56 * wc / ta + 3.26 * re_ / ta + 6.72 * (ebit or 0) / ta + 1.05 * a['equity'] / tl
+    except (TypeError, ZeroDivisionError, KeyError):
+        pass
+    if g(a, 'grossProfit') is not None:
+        out['gp'] = a['grossProfit'] / ta
+    if ni is not None and cfo is not None:
+        out['acc'] = (ni - cfo) / ta
+    if mcap and ebit is not None and g(a, 'currentAssets') is not None and g(a, 'ppe') is not None:
+        ev = mcap + debt - cash
+        capital = (a['currentAssets'] - a['currentLiabilities'] - (g(a, 'cash') or 0)) + a['ppe']
+        if ev > 0 and capital > 0:
+            out['ey'], out['roc'] = ebit / ev, ebit / capital
+    if mcap and eq and eq > 0:
+        out['pb'] = mcap / eq
+    if mcap and ni and ni > 0:
+        out['pe'] = mcap / ni
+    if g(a, 'currentLiabilities'):
+        out['cr'] = (g(a, 'currentAssets') or 0) / a['currentLiabilities']
+    return out
+
+
+def pct_rank(values):
+    items = sorted((v, k) for k, v in values.items() if v is not None and math.isfinite(v))
+    n = len(items)
+    return {k: i / (n - 1) for i, (v, k) in enumerate(items)} if n > 1 else {}
+
+
+def members_at(day, ind, rows_of, shares, fin, buy_days=None, insider_days=None):
+    """screen id -> {code: ranking value} using only data known at `day`."""
+    at = {}
+    for code, x in ind.items():
+        j = np.searchsorted(x['d'], day, side='right') - 1
+        if j < 260 or x['d'][j] < day - 7:
+            continue
+        at[code] = j
+    if len(at) < 50:
+        return None, None
+    tv = {c: ind[c]['tv60'][j] for c, j in at.items() if np.isfinite(ind[c]['tv60'][j])}
+    cut = np.percentile(list(tv.values()), LIQ_CUT * 100) if tv else 0
+    liquid = [c for c in at if tv.get(c, 0) >= cut and tv.get(c, 0) > 0]
+    m = {s[0]: {} for s in SCREENS}
+    mom = {}
+    funds = {}
+    when = EPOCH + timedelta(days=int(day))
+    for c in liquid:
+        x, j = ind[c], at[c]
+        p = x['c'][j]
+        if j >= 252 and x['c'][j - 252] > 0 and x['c'][j - 21] > 0:
+            mom[c] = x['c'][j - 21] / x['c'][j - 252] - 1
+        mcap = p * shares[c] if shares.get(c) else None
+        funds[c] = fundamentals(rows_of.get(c, []), when, mcap) if c not in fin else {}
+    mrank = pct_rank(mom)
+    for c in liquid:
+        x, j = ind[c], at[c]
+        p = x['c'][j]
+        s50, s150, s200 = x['sma50'][j], x['sma150'][j], x['sma200'][j]
+        if np.isfinite(x['max252'][j]) and p >= 0.95 * x['max252'][j]:
+            m['hi52'][c] = p / x['max252'][j]
+        if c in mrank and mrank[c] >= 0.8:
+            m['mom'][c] = mom[c]
+        if all(np.isfinite([s50, s150, s200, x['sma200'][j - 21]])) and p > s50 > s150 > s200 and s200 > x['sma200'][j - 21] \
+                and p >= 1.3 * x['min252'][j] and p >= 0.75 * x['max252'][j] and mrank.get(c, 0) >= 0.7:
+            m['minervini'][c] = mom.get(c, 0)
+        cross = [k for k in range(j - 9, j + 1) if k > 0 and np.isfinite(x['sma200'][k - 1])
+                 and x['sma50'][k - 1] <= x['sma200'][k - 1] and x['sma50'][k] > x['sma200'][k]]
+        if cross:
+            m['golden'][c] = p / s200 - 1
+        if np.isfinite(s200) and p > s200:
+            m['sma200'][c] = p / s200 - 1
+        if np.isfinite(s200) and p > s200 and x['rsi2'][j] < 10:
+            m['rsi2'][c] = x['rsi2'][j]
+        if np.isfinite(x['max20'][j]) and p >= x['max20'][j] and j > 20:
+            m['donchian'][c] = x['r'][j]
+        if j > 11 and x['r'][j] > 0 and np.isfinite(x['sma10'][j]) and p > x['sma10'][j]:
+            downs = [x['v'][k] for k in range(j - 10, j) if x['r'][k] < 0]
+            if downs and x['v'][j] > max(downs):
+                m['pocket'][c] = x['v'][j] / max(downs)
+        if np.isfinite(x['v50'][j]) and x['v50'][j] > 0 and x['v5'][j] > 2 * x['v50'][j] and x['c'][j] > x['c'][j - 5]:
+            m['hivol'][c] = x['v5'][j] / x['v50'][j]
+        if np.isfinite(x['bwq'][j]) and x['bw'][j] <= x['bwq'][j]:
+            m['squeeze'][c] = x['bw'][j]
+        f = funds.get(c, {})
+        if f.get('f', -1) >= 8:
+            m['piotroski'][c] = f['f']
+        if f.get('z') is not None and f['z'] > 2.6:
+            m['altman'][c] = f['z']
+        pe, pb, cr = f.get('pe'), f.get('pb'), f.get('cr')
+        if pe and pb and cr and pe < 15 and pb < 1.5 and pe * pb < 22.5 and cr > 1.5:
+            m['graham'][c] = pe * pb
+    sgis = [funds[c]['sgi'] for c in liquid if funds.get(c, {}).get('sgi')]
+    med = float(np.median(sgis)) if sgis else 1.0
+    for c in liquid:
+        f = funds.get(c, {})
+        if f.get('m_rest') is not None:
+            score = f['m_rest'] + 0.892 * (f['sgi'] / med)
+            if score > -1.78:
+                m['beneish'][c] = score
+    vol = {c: ind[c]['vol252'][at[c]] for c in liquid if np.isfinite(ind[c]['vol252'][at[c]])}
+    for c, q in pct_rank(vol).items():
+        if q <= 0.2:
+            m['lowvol'][c] = vol[c]
+    for key, src, top in (('gp', 'gp', True), ('accrual', 'acc', False)):
+        vals = {c: funds[c].get(src) for c in liquid if funds.get(c, {}).get(src) is not None}
+        for c, q in pct_rank(vals).items():
+            if (q >= 0.8) if top else (q <= 0.2):
+                m[key][c] = vals[c]
+    ey = pct_rank({c: funds[c].get('ey') for c in liquid if funds.get(c, {}).get('ey') is not None})
+    roc = pct_rank({c: funds[c].get('roc') for c in liquid if funds.get(c, {}).get('roc') is not None})
+    both = {c: ey[c] + roc[c] for c in ey if c in roc}
+    for c, q in pct_rank(both).items():
+        if q >= 0.8:
+            m['magic'][c] = both[c]
+    pbr = pct_rank({c: funds[c].get('pb') for c in liquid if funds.get(c, {}).get('pb')})
+    if buy_days is not None:
+        for c in liquid:
+            if any(day - 31 < d <= day for d in buy_days.get(c, ())) and pbr.get(c, 1) <= 0.4:
+                m['buyback'][c] = funds[c].get('pb')
+    if insider_days is not None:
+        for c in liquid:
+            net = sum(n for d, n in insider_days.get(c, ()) if day - 30 < d <= day)
+            if net > 0:
+                m['insider'][c] = net
+    return m, liquid
+
+
+def main():
+    if not DAILY.exists():
+        raise SystemExit('Önce research/daily-prices.py çalıştırılmalı (günlük önbellek yok).')
+    with gzip.open(DAILY, 'rt') as f:
+        daily = json.load(f)
+    market = {c['code']: c for c in load('market-latest.json')['companies']}
+    shares = {c: m['marketCap'] / m['price'] for c, m in market.items() if m.get('price') and m.get('marketCap')}
+    hist = load('history.json')['companies']
+    rows_of = statements(hist)
+    fin = {c for c, h in hist.items() if 'deposits' in h['values'] or 'loans' in h['values'] or (market.get(c, {}).get('sector') or '') in
+           ('Bankacılık', 'Sigorta', 'Faktoring', 'Finansal Kiralama', 'Aracı Kurumlar', 'Menkul Kıymet Yatırım Ortaklıkları')}
+    ind = {c: indicators(s) for c, s in daily.items() if len(s['d']) > 260}
+    day_of = lambda s: (datetime.fromisoformat(s[:10]).date() - EPOCH).days
+    buy_days = {}
+    for x in load('buybacks.json', {'items': {}})['items'].values():
+        for c in x['codes']:
+            buy_days.setdefault(c, []).append(day_of(x['date']))
+    insider_days = {}
+    for x in load('insider-trades.json', {'items': {}})['items'].values():
+        for c in (x.get('targets') or x['codes']):
+            for r in x['rows']:
+                insider_days.setdefault(c, []).append((day_of(r['date']), (r.get('buy') or 0) - (r.get('sell') or 0)))
+
+    # Today
+    last_day = max(int(x['d'][-1]) for x in ind.values())
+    today, liquid = members_at(last_day, ind, rows_of, shares, fin, buy_days, insider_days)
+
+    # BIST test: first trading day of each month, hold 21 trading days
+    try:
+        xu = xu100_daily()
+    except OSError:
+        xu = {}
+    cal = np.array(sorted({int(d) for x in ind.values() for d in x['d']}))
+    starts = [d for i, d in enumerate(cal) if i > 0 and (EPOCH + timedelta(days=int(d))).month != (EPOCH + timedelta(days=int(cal[i - 1]))).month]
+    results = {s[0]: [] for s in SCREENS}
+    no_backtest = {'buyback', 'insider'}   # event data cover one year only
+    for d in starts:
+        i = np.searchsorted(cal, d)
+        if i + HOLD >= len(cal):
+            break
+        end = cal[i + HOLD]
+        m, uni = members_at(int(d), ind, rows_of, shares, fin)
+        if not m:
+            continue
+
+        def fwd(c):
+            x = ind[c]
+            a = np.searchsorted(x['d'], d, side='right') - 1
+            b = np.searchsorted(x['d'], end, side='right') - 1
+            return x['c'][b] / x['c'][a] - 1 if b > a and x['c'][a] > 0 else None
+        rets = {c: fwd(c) for c in uni}
+        rets = {c: r for c, r in rets.items() if r is not None and abs(r) < 3}
+        base = float(np.mean(list(rets.values())))
+        xr = (xu[int(end)] / xu[int(d)] - 1) if int(d) in xu and int(end) in xu else None
+        for sid, mem in m.items():
+            if sid in no_backtest:
+                continue
+            rs = [rets[c] for c in mem if c in rets]
+            if len(rs) >= 3:
+                results[sid].append((float(np.mean(rs)) - base, len(rs), None if xr is None else float(np.mean(rs)) - xr, int(d)))
+    out = []
+    for sid, group, name, rule, src in SCREENS:
+        mem = today.get(sid, {}) if today else {}
+        r = results[sid]
+        bt = None
+        if len(r) >= 12:
+            ex = np.array([x[0] for x in r])
+            vs_xu = [x[2] for x in r if x[2] is not None]
+            bt = {'months': len(r), 'avgCount': round(float(np.mean([x[1] for x in r])), 1),
+                  'excess': round(float(ex.mean()) * 100, 2), 'hit': round(float((ex > 0).mean()) * 100),
+                  't': round(float(ex.mean() / (ex.std(ddof=1) / math.sqrt(len(ex)))), 2) if ex.std() > 0 else None,
+                  'excessXu': round(float(np.mean(vs_xu)) * 100, 2) if vs_xu else None,
+                  'from': (EPOCH + timedelta(days=r[0][3])).isoformat(), 'to': (EPOCH + timedelta(days=r[-1][3])).isoformat()}
+        ranked = sorted(mem.items(), key=lambda kv: kv[1], reverse=sid not in ('lowvol', 'accrual', 'squeeze', 'rsi2', 'graham'))
+        out.append({'id': sid, 'group': group, 'name': name, 'rule': rule, 'source': src,
+                    'members': [{'c': c, 'v': round(float(v), 4) if v is not None else None} for c, v in ranked],
+                    'bt': bt})
+    OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
+                               'asOf': (EPOCH + timedelta(days=last_day)).isoformat(), 'universe': len(liquid or []),
+                               'hold': HOLD, 'liquidityCut': LIQ_CUT, 'screens': out}, ensure_ascii=False, separators=(',', ':')) + '\n')
+    for x in out:
+        bt = x['bt']
+        print(f"{x['name'][:28]:28s} bugün {len(x['members']):3d}" + (f" · {bt['months']} ay, ort. {bt['avgCount']} hisse, aylık fazla {bt['excess']:+.2f}%, isabet %{bt['hit']}, t={bt['t']}, XU100'e göre {bt['excessXu']}" if bt else ' · test yok'))
+
+
+if __name__ == '__main__':
+    main()

@@ -313,6 +313,8 @@ def companies():
             'takas': {'date': tk_day, 'url': takas['days'][tk_day]['url'] if tk_day else None,
                       'rows': takas['days'][tk_day]['rows'] if tk_day else {}},
             'flows': [{'week': w, **v['values']} for w, v in sorted(flows['weeks'].items())[-12:]],
+            'lit': [{'id': x['id'], 'name': x['name'], 'group': x['group'], 'm': [y['c'] for y in x['members']]}
+                    for x in (load('screens.json') or {'screens': []})['screens']] if (DATA / 'screens.json').exists() else [],
             'health': load('health.json') if (DATA / 'health.json').exists() else None,
             'calls': {'targetsDate': tg_day, 'targetsUrl': calls['targets'][tg_day]['url'] if tg_day else None, 'fetchedAt': calls.get('fetchedAt')},
             'holdings': {k: holdings.get(k) for k in ('source', 'sourceUpdated', 'reports', 'note')}, 'universeDate': uni['date'], 'universeSource': uni['source']}
@@ -346,6 +348,8 @@ def main():
             (OUT / 'smc' / path.name).write_text(path.read_text())
     for path in (ROOT / 'site' / 'static').glob('*'):
         (OUT / path.name).write_bytes(path.read_bytes())
+    if (DATA / 'screens.json').exists():
+        (OUT / 'screens.json').write_text((DATA / 'screens.json').read_text())
     if (DATA / 'quant.json').exists():
         q = json.loads((DATA / 'quant.json').read_text())
         (OUT / 'quant.json').write_text(json.dumps({k: q[k] for k in ('generatedAt', 'asOf', 'method', 'backtest')}, separators=(',', ':')))
