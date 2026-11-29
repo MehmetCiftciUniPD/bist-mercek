@@ -58,5 +58,6 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Bitti
 
+- [x] IPO list: company listing notices, 400-day backfill, first-day close; short price series kept (2026-11-29)
 - [x] Terminal redesign, weekly series dedupe, after-close change (2026-11-29)
 - [x] Phone views no longer scroll sideways (absolute `.sr` helpers were positioned against the page) (2026-11-29)

@@ -258,10 +258,15 @@ def companies():
             if reports:
                 row['rep'] = {'date': reports[0]['date'][:10], 'year': reports[0].get('year'), 'period': reports[0].get('period'),
                               'rule': reports[0].get('rule'), 'url': reports[0]['url'], 'recent': [x['date'][:10] for x in reports[:3]]}
-            ipo = [x for x in evs if x['kind'] == 'ipoResult']
-            if ipo:
-                first = min((x['date'][:10] for x in evs if x['kind'] == 'ipo'), default=ipo[0]['date'][:10])
-                row['ipo'] = {'date': first, 'price': ipo[0].get('price'), 'url': ipo[0]['url']}
+            # "Payların İşlem Görmeye Başlaması" is filed by the listed company itself.
+            # ("Halka Arz Sonuçları" is filed by the underwriting broker under the
+            # broker's own code, so it cannot tell which company listed.)
+            listed = sorted((x for x in evs if x['kind'] == 'ipo'), key=lambda x: x['date'])
+            if listed:
+                row['ipo'] = {'date': listed[0]['date'][:10], 'url': listed[0]['url']}
+                liq = next((liquidity[c] for c in codes if c in liquidity), None)
+                if liq and liq.get('firstDay') and 0 <= (datetime.fromisoformat(liq['firstDay']) - datetime.fromisoformat(row['ipo']['date'])).days <= 10:
+                    row['ipo'].update(firstDay=liq['firstDay'], firstClose=liq['firstClose'])
         if spk_by_code.get(code) or any(spk_by_code.get(c) for c in codes):
             row['spk'] = sorted((x for c in codes for x in spk_by_code.get(c, [])), key=lambda x: x['date'] or '', reverse=True)[:8]
         br = {k: v for k, v in (('isy', next((brokers.get('isy', {})[c] for c in codes if c in brokers.get('isy', {})), None)),

@@ -2,6 +2,21 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-11-29 · Claude Code · IPO list fixed
+
+- "Son 1 yılın halka arzları" showed 2 companies. Causes: (1) KAP events were
+  collected for 120 days only; (2) "Halka Arz Sonuçları" notices are filed by
+  the underwriting broker under its own code (TERA, INFO, A1CAP, TSKB, GEDIK),
+  and the site used them as the IPO record, so brokers looked like IPOs and
+  real IPOs were missing.
+- Now: `market-events.py --kinds ipo,ipoResult --days 400` backfilled; the IPO
+  record is the company's own "Payların İşlem Görmeye Başlaması" notice (40 in
+  400 days; each matches the start of its price history within 5 days).
+  First close after listing comes from `daily-prices.py` (`firstDay`,
+  `firstClose` in liquidity.json), used only if within 10 days of the notice.
+- `price-history.py` keeps series from 8 weeks (was 20): 13 recent IPOs had no
+  price chart (604 series now).
+
 ## 2026-11-29 · Claude Code · design quick fixes (round 1)
 
 - One signed percent format in Turkish order via `sPct(v, digits)`: "+%5,4",

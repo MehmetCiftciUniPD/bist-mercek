@@ -59,7 +59,9 @@ def summary(s):
     return {'adv20': round(statistics.fmean(last20), 2) if last20 else None,
             'adv60': round(statistics.fmean(last60), 2) if last60 else None,
             'amihud': round(statistics.fmean(r / t for r, t in pairs) * 1000, 3) if pairs else None,
-            'zero60': sum(1 for v in s['v'][-60:] if v == 0)}
+            'zero60': sum(1 for v in s['v'][-60:] if v == 0),
+            # First session in the five-year window: for recent IPOs, the first close after listing.
+            'firstDay': (datetime(1970, 1, 1) + timedelta(days=s['d'][0])).strftime('%Y-%m-%d'), 'firstClose': s['c'][0]}
 
 
 def main():

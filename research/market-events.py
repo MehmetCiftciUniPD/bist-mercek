@@ -104,6 +104,7 @@ def main():
     parser.add_argument('--days', type=int, default=120)
     parser.add_argument('--cache', type=Path)
     parser.add_argument('--reparse', action='store_true', help='Re-read capital and dividend notices already stored')
+    parser.add_argument('--kinds', help='Only these subjects, comma separated (e.g. ipo,ipoResult for a long backfill)')
     args = parser.parse_args()
     if args.cache:
         args.cache.mkdir(parents=True, exist_ok=True)
@@ -119,7 +120,10 @@ def main():
                 event.update(capital(text) if event['kind'] == 'capital' else dividend(text))
         OUT.write_text(json.dumps({'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
         return
+    only = set(args.kinds.split(',')) if args.kinds else None
     for kind, oid in SUBJECTS.items():
+        if only and kind not in only:
+            continue
         rows = search_all(oid, args.days)
         todo = []
         for row in rows:
@@ -148,7 +152,7 @@ def main():
                 events[index]['text'] = ' '.join(text.split())[:400]
         print(f'{kind}: {len(rows)} bildirim, {len(todo)} açıldı', flush=True)
     # Funds crossing 3% (fund managers' insider notices).
-    for start, end in ins.windows(args.days):
+    for start, end in ([] if only else ins.windows(args.days)):
         for row in ins.search([ins.INSIDER], start, end):
             title = str(row.get('kapTitle') or '')
             index = str(row.get('disclosureIndex') or '')
@@ -161,6 +165,7 @@ def main():
                                                 'holder': title, 'pct': ins.number(m[2]), 'url': ins.NOTICE.format(index)}
             events.setdefault(index, {'kind': 'checked', 'codes': [], 'date': ins.stamp(row.get('publishDate'))})
     cutoff = (datetime.now(ISTANBUL) - timedelta(days=400)).strftime('%Y-%m-%d')
+    # IPO records are kept for 400 days; the rest of the file holds 400 days too.
     events = {k: v for k, v in events.items() if (v.get('date') or '') >= cutoff}
     OUT.write_text(json.dumps({'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
     counts = {}

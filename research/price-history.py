@@ -103,7 +103,7 @@ def series(code, reference, reference_day, bonuses=()):
             cut = points[i][0]
             points = points[i:]
             break
-    if len(points) < 20:
+    if len(points) < 8:   # recent IPOs have only a few months of weeks
         return None, 'Yeterli fiyat noktası yok' + (' (düzeltilmemiş bölünme sonrası kısa seri)' if cut else '')
     if not reference:
         return None, 'Karşılaştırılacak İş Yatırım fiyatı yok'
