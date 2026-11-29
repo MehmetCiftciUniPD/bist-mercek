@@ -2,6 +2,20 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-11-29 · Claude Code · Telegram notifications
+
+- `research/notify.py`, step "Telegram bildirimleri" before the health check.
+  Secrets `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`; variables
+  `TELEGRAM_WATCHLIST` (codes) and optional `TELEGRAM_MARKET=1`. Owner's setup
+  steps in `docs/TELEGRAM.md`. Without secrets the step is a no-op.
+- Sent event ids are stored in `data/notify-state.json` as hashes salted with
+  a value derived from the token, so the public repo does not reveal the
+  watchlist; the first run only marks current events and sends a confirmation.
+  Errors never print the API URL (it carries the token).
+- İş Yatırım target-only moves under 5% with the same rating are not sent (the
+  page flipped FROTO 149.43 → 146.36 → 149.43 within a day on 27 Nov).
+- Site: "★ İzleme listesini kopyala" copies the watchlist as a comma list.
+
 ## 2026-11-29 · Claude Code · UI/UX pass, accessibility, review agents
 
 - Name changed to "Mercek · BIST" (title, manifest, header text, meta

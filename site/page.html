@@ -330,6 +330,7 @@ function toggleWatch(code) {
   store.set('mercek.watch', [...WATCHLIST]);
   document.querySelectorAll(`.star[data-w="${code}"]`).forEach(b => b.setAttribute('aria-pressed', WATCHLIST.has(code)));
   if (state.screens.has('watch')) renderRegister();
+  if (typeof renderSaved === 'function') renderSaved();
 }
 const starBtn = code => `<button class="star" type="button" data-w="${esc(code)}" aria-pressed="${WATCHLIST.has(code)}" aria-label="İzleme listesine ekle veya çıkar" title="İzleme listesi">★</button>`;
 function drawdown(r) {
@@ -965,9 +966,14 @@ let SAVED = store.get('mercek.screens', []);
 function renderSaved() {
   let box = $('savedBox');
   if (!box) { box = document.createElement('div'); box.id = 'savedBox'; box.className = 'controls'; box.style.marginTop = '-4px'; $('chips').parentElement.after(box); }
-  box.innerHTML = `<span class="note" style="margin:0">Filtreler birleştirilebilir (hepsine uyanlar gösterilir).</span><button class="chip" type="button" id="saveScreen" ${state.screens.size ? '' : 'disabled'}>Bu taramayı kaydet</button>${SAVED.map((x, i) => `<button class="chip" type="button" data-saved="${i}" title="${esc(x.keys.map(k => (SCREENS.find(s => s[0] === k) || [, k])[1]).join(' + '))}">★ ${esc(x.name)}</button><button class="chip" type="button" data-unsave="${i}" aria-label="${esc(x.name)} taramasını sil">×</button>`).join('')}`;
+  box.innerHTML = `<span class="note" style="margin:0">Filtreler birleştirilebilir (hepsine uyanlar gösterilir).</span><button class="chip" type="button" id="saveScreen" ${state.screens.size ? '' : 'disabled'}>Bu taramayı kaydet</button>${WATCHLIST.size ? `<button class="chip" type="button" id="copyWatch" title="Telegram bildirimleri için GitHub'daki TELEGRAM_WATCHLIST değişkenine yapıştırın">★ İzleme listesini kopyala (${WATCHLIST.size})</button>` : ''}${SAVED.map((x, i) => `<button class="chip" type="button" data-saved="${i}" title="${esc(x.keys.map(k => (SCREENS.find(s => s[0] === k) || [, k])[1]).join(' + '))}">★ ${esc(x.name)}</button><button class="chip" type="button" data-unsave="${i}" aria-label="${esc(x.name)} taramasını sil">×</button>`).join('')}`;
 }
 document.addEventListener('click', e => {
+  if (e.target.id === 'copyWatch') {
+    const text = [...WATCHLIST].sort().join(',');
+    (navigator.clipboard?.writeText(text) || Promise.reject()).then(() => { e.target.textContent = 'Kopyalandı ✓'; }).catch(() => prompt('İzleme listesi:', text));
+    return;
+  }
   if (e.target.id === 'saveScreen' && state.screens.size) {
     const keys = [...state.screens];
     const name = keys.map(k => (SCREENS.find(s => s[0] === k) || [, k])[1]).join(' + ').slice(0, 60);
