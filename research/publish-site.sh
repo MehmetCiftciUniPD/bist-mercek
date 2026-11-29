@@ -5,11 +5,34 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 python3 "$root/research/site.py"
 work="$(mktemp -d)"
 cp -a "$root/site/dist/." "$work/"
-# Smart Money files are rebuilt once a day; between rebuilds reuse the published ones.
-if [ ! -d "$root/data/smc" ]; then
-  if git -C "$root" fetch -q --depth 1 origin gh-pages 2>/dev/null; then
-    git -C "$root" archive FETCH_HEAD smc 2>/dev/null | tar -x -C "$work" || true
+# Smart Money files (data/smc) are rebuilt once a day by CI and not committed.
+# Between rebuilds, and when a hand publish runs from a checkout with an older
+# copy, keep the published file wherever its last bar is newer.
+if git -C "$root" fetch -q --depth 1 origin gh-pages 2>/dev/null; then
+  pub="$(mktemp -d)"
+  git -C "$root" archive FETCH_HEAD smc 2>/dev/null | tar -x -C "$pub" || true
+  if [ -d "$pub/smc" ]; then
+    mkdir -p "$work/smc"
+    python3 - "$work/smc" "$pub/smc" <<'PY'
+import json, shutil, sys
+from pathlib import Path
+mine, published = Path(sys.argv[1]), Path(sys.argv[2])
+def last_bar(p):
+    try:
+        return json.loads(p.read_text())['bars']['d'][-1]
+    except (OSError, ValueError, KeyError, IndexError):
+        return -1
+kept = 0
+for path in published.glob('*.json'):
+    target = mine / path.name
+    if last_bar(path) > last_bar(target):
+        shutil.copy(path, target)
+        kept += 1
+if kept:
+    print(f'smc: {kept} dosyada yayındaki daha yeni sürüm korundu')
+PY
   fi
+  rm -rf "$pub"
 fi
 # Delayed prices (live.json) are not committed: a hand publish from a checkout
 # with an old copy must not replace the newer one CI already published.

@@ -8,6 +8,13 @@ is touched. Safeguards against bad series:
 - bars after the market snapshot's date are dropped, and the last close must
   agree with the İş Yatırım price in that snapshot (within 3%), which catches
   wrong tickers and unadjusted splits;
+- Yahoo stamps a weekly bar with the first day of its week (Istanbul
+  midnight) but its close is the week's last close; each point is dated with
+  the last weekday of its week (at most the reference day), so a
+  lookup "close on or before day X" never reads a later close;
+- a bonus issue announced on KAP is applied only where Yahoo's daily closes
+  show the unadjusted cliff (a one-day drop beyond BIST's 10% limit that
+  matches the ratio); Yahoo has usually adjusted it already;
 - a weekly move above x2.5 or below x0.4 usually means a split or bonus issue
   Yahoo did not adjust for; the series is cut so that it starts after the last
   such move, and the cut date is stored. Nothing is rescaled or estimated;
@@ -33,7 +40,33 @@ API = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?range=5y&interval
 RAW = 'https://query1.finance.yahoo.com/v8/finance/chart/{}?range=5y&interval=1wk'
 BENCHMARKS = {'XU100': ('XU100.IS', 'TRY', 'BIST 100 endeksi'), 'USDTRY': ('USDTRY=X', 'TRY', 'Dolar/TL'), 'GOLD': ('GC=F', 'USD', 'Altın (ons, dolar)')}
 OUT, GAPS = DATA / 'price-history.json', DATA / 'price-history-gaps.json'
+DAILY = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?period1={}&period2={}&interval=1d'
 TOLERANCE = 0.03
+IST = 3 * 3600
+
+
+def week_end(stamp, reference_day):
+    """Day number of the last weekday (Mon-Fri) of the week a Yahoo weekly bar starts in."""
+    day = (stamp + IST) // 86400 + 6
+    while (day + 3) % 7 > 4:   # day 0 (1970-01-01) was a Thursday; 5, 6 = Saturday, Sunday
+        day -= 1
+    return min(day, int(reference_day))
+
+
+def cliff(code, event_day, factor):
+    """Day of an unadjusted bonus cliff in Yahoo's daily closes near the KAP date, or None."""
+    try:
+        payload = fetch(code, DAILY.format(code, (event_day - 15) * 86400, (event_day + 70) * 86400))
+    except (OSError, ValueError, HTTPException):
+        return None
+    result = (((payload or {}).get('chart') or {}).get('result') or [None])[0]
+    if not result:
+        return None
+    rows = [((t + IST) // 86400, c) for t, c in zip(result.get('timestamp') or [], result['indicators']['quote'][0].get('close') or []) if c]
+    for (_, a), (day, b) in zip(rows, rows[1:]):
+        if b / a < 0.88 and abs(b / a / factor - 1) < 0.12:
+            return day
+    return None
 
 
 def fetch(code, url=API):
@@ -72,30 +105,31 @@ def series(code, reference, reference_day, bonuses=()):
     for stamp, close in zip(stamps, closes):
         if close is None:
             continue
-        day = stamp // 86400
-        if day > reference_day:
+        start = (stamp + IST) // 86400
+        if start > reference_day:
             # A bar after the reference close holds a session still in progress.
             break
-        if close <= 0 or (last_day is not None and day <= last_day):
+        if close <= 0 or (last_day is not None and start <= last_day):
             return None, 'Seri bozuk (tarih sırası veya sıfır/negatif fiyat)'
-        if points and day - points[-1][0] < 6:
+        day = week_end(stamp, reference_day)
+        if points and start - last_day < 6:
             # Yahoo adds the latest session as an extra point inside the current
             # week's bar; keep one point per week (the later one).
             points.pop()
         points.append((day, round(close, 2 if close >= 10 else 4)))
-        last_day = day
-    # Bonus issues announced on KAP: when the price drop in the weeks around the
-    # issue matches the announced ratio, earlier prices are divided accordingly.
+        last_day = start
+    # Bonus issues announced on KAP: only where Yahoo's daily closes still show
+    # the cliff are earlier prices divided by the ratio.
     adjusted = []
     for event_day, pct, url in bonuses:
         factor = 1 / (1 + pct / 100)
-        near = [i for i in range(1, len(points)) if -21 <= points[i][0] - event_day <= 56]
-        if not near:
+        if factor > 0.88:
+            continue   # within the daily price limit: cannot be told apart from trading
+        day = cliff(code, event_day, factor)
+        if day is None:
             continue
-        best = min(near, key=lambda i: abs(points[i][1] / points[i - 1][1] / factor - 1))
-        if abs(points[best][1] / points[best - 1][1] / factor - 1) < 0.12:
-            points = [(d, round(c * factor, 4)) for d, c in points[:best]] + points[best:]
-            adjusted.append({'day': points[best][0], 'factor': round(factor, 6), 'url': url})
+        points = [(d, round(c * factor, 4)) if d < day else (d, c) for d, c in points]
+        adjusted.append({'day': day, 'factor': round(factor, 6), 'url': url})
     cut = None
     for i in range(len(points) - 1, 0, -1):
         move = points[i][1] / points[i - 1][1]
@@ -125,15 +159,16 @@ def benchmark(symbol, currency, reference_day):
         return None
     points, last = [], None
     for stamp, close in zip(result.get('timestamp') or [], (result['indicators']['quote'][0].get('close') or [])):
-        day = stamp // 86400
-        if close is None or day > reference_day or (last is not None and day <= last):
+        start = (stamp + IST) // 86400
+        if close is None or start > reference_day or (last is not None and start <= last):
             continue
+        day = week_end(stamp, reference_day)
         if close <= 0 or (points and not 0.5 < close / points[-1][1] < 2):
             return None
-        if points and day - points[-1][0] < 6:
+        if points and start - last < 6:
             points.pop()   # one point per week, as in series()
         points.append((day, round(close, 4)))
-        last = day
+        last = start
     return {'d': [d for d, _ in points], 'c': [c for _, c in points]} if len(points) >= 100 else None
 
 

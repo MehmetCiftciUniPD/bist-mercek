@@ -370,7 +370,7 @@ const money = v => {
 };
 const cell = (v, f = money) => has(v) ? `<span class="num${v < 0 ? ' neg' : ''}">${f(v)}</span>` : DASH;
 const ratio = v => has(v) ? `<span class="num">${N1.format(v)}</span>` : DASH;
-const pct = v => '%' + N1.format(v);
+const pct = v => (v < 0 ? '-%' : '%') + N1.format(Math.abs(v));
 // Signed percent, Turkish order: "+%5,4", "-%23".
 const sPct = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '-' : ''}%${nf(d).format(Math.abs(v))}`;
 const YEARS = ['2020/12', '2021/12', '2022/12', '2023/12', '2024/12', '2025/12'];
@@ -578,7 +578,7 @@ function renderCompare() {
     ['SMC yapısı', r => r.smc?.trend || null, x => x === 1 ? '▲ Yükseliş' : '▼ Düşüş'], ['SMC bölgesi', r => r.smc?.zone || null, x => ({ premium: 'Premium', discount: 'İndirim', eq: 'Denge' })[x]],
     ['Geri alım / sermaye', r => recentBuyback(r) ? r.bbr ?? null : null, x => '%' + N2.format(x)], ['Fonlardaki pay', r => r.fh?.capital, x => '%' + N1.format(x)],
     ['Faktör skoru', r => r.q?.s?.composite, x => x + '/100'], ['Sektör içi faktör skoru', r => r.q?.s?.compositeSN, x => x + '/100'], ['Günlük işlem (20 gün)', r => r.q?.l?.adv20, x => N1.format(x) + ' mn TL'], ['Beta (1 yıl)', r => r.q?.r?.beta1, x => N2.format(x)],
-    ['Oynaklık (1 yıl)', r => r.q?.r?.vol1, x => '%' + N0.format(x * 100)], ['En büyük düşüş (3 yıl)', r => r.q?.r?.maxDD3, x => '%' + N0.format(x * 100)],
+    ['Oynaklık (1 yıl)', r => r.q?.r?.vol1, x => '%' + N0.format(x * 100)], ['En büyük düşüş (3 yıl)', r => r.q?.r?.maxDD3, x => sPct(x * 100, 0)],
     ['Patron net (30 gün, adet)', r => r.ins ? insiderNet(r) : null, x => `<span class="${x >= 0 ? 'up' : 'down'}">${N0.format(x)}</span>`],
   ];
   html += `<div class="scroll" style="margin-top:12px"><table class="ledger"><thead><tr><th class="l">Ölçü</th>${list.map((r, i) => `<th><span class="legend-dot" style="background:${CMP_COLORS[i]}"></span>${esc(r.c)} <button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="true" title="Çıkar">×</button></th>`).join('')}</tr></thead><tbody>${metrics.map(([label, get, fmt]) => `<tr><td class="l">${label}</td>${list.map(r => { const x = get(r); return `<td>${x !== null && x !== undefined && x !== '' && !(typeof x === 'number' && !isFinite(x)) ? `<span class="num">${fmt(x)}</span>` : DASH}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><h3>Fiyat, son 5 yıl (başlangıç = 100)</h3><div id="cmpChart" class="price"><p class="note">Yükleniyor…</p></div>`;
@@ -1690,7 +1690,7 @@ const F_ITEMS = {
   margin: ['Brüt marj arttı', 'Brüt kâr / hasılat yükseldi', pct100],
   turnover: ['Varlık devir hızı arttı', 'Hasılat / toplam varlık yükseldi', x2],
 };
-function pct100(v) { return '%' + N1.format(v * 100); }
+function pct100(v) { return (v < 0 ? '-%' : '%') + N1.format(Math.abs(v * 100)); }
 function x2(v) { return N2.format(v); }
 const show = (v, f) => has(v) ? `<span class="num${v < 0 ? ' neg' : ''}">${f(v)}</span>` : DASH;
 const pill = (cls, text) => `<span class="pill ${cls}">${text}</span>`;

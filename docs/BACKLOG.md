@@ -5,10 +5,6 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
-- [~] (2026-11-29 09:20) Data correctness audit 1: the three named suspect
-      screens: "Devre kesici 5+ (30 gün)" = 221 companies, "İndirim
-      bölgesinde" = 521 of 601, "1 yılda BIST 100'ü geçen". Check each against
-      its source and definition with 5 sample companies; fix the code.
 - [ ] Data correctness audit 2 (owner found the IPO list wrong): for every
       other left-column screen and every stock-file box, check 5 sample
       companies against an independent public source (KAP notice page, İş
@@ -78,6 +74,7 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Bitti
 
+- [x] Data audit 1: circuit breakers and discount zone verified; weekly bars no longer read a later close, bonus double adjustment (KLRHO) removed, stale SMC charts on hand publishes, negative percent format (2026-11-29)
 - [x] İndikatör lab: 130 QuantDinger indicators (NovaTrade), look-ahead test, BIST event study, today's marks (2026-11-29)
 - [x] Literature screens (20 rules, sources, BIST monthly tests) as a view and left-column filters (2026-11-29)
 - [x] IPO list: company listing notices, 400-day backfill, first-day close; short price series kept (2026-11-29)

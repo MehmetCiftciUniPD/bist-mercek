@@ -2,6 +2,35 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-11-29 · Claude Code · data audit 1 (three suspect screens)
+
+Checked against KAP notice pages, borsapy (via the surucu MCP, split-adjusted)
+and Yahoo daily closes.
+- **Devre kesici 5+ (30 gün) = 221: correct.** Each KAP "Pay Bazında Devre
+  Kesici" notice is one trigger on one share; no duplicates; 3 random notices
+  match KAP. The market fell hard (XU100 −22% since 30 Aug, median share −35%
+  in 60 sessions): 506 shares had at least one trigger in 30 days.
+- **İndirim bölgesinde = 521 of 603: correct**, same fall: 562 shares sit in
+  the lower half of their 60-day range. Ranges for HEKTS, REEDR, ALKIM match
+  borsapy. Found instead: `data/smc/` is not committed, and a hand publish
+  from a checkout with an old copy replaced the charts CI had published
+  (bars ended 20 Nov). `publish-site.sh` now keeps, file by file, the
+  published SMC file whose last bar is newer (as for live.json); SMC rebuilt.
+- **1 yılda BIST 100'ü geçen: two bugs in `price-history.py`.**
+  (1) Yahoo stamps a weekly bar with the first day of its week but the close
+  is the week's last close; points are now dated with the last weekday of
+  their week (Istanbul time), so "close on or before day X" never reads a
+  later close (ARMGD's weeks run Wed–Tue: its 1-year start read a close 3 days
+  later). (2) The KAP bonus-issue adjustment divided KLRHO's history by 1.8
+  although Yahoo had already adjusted it (1-year −79% shown, −88% real). It is
+  now applied only where Yahoo's daily closes show a one-day drop beyond the
+  10% limit that matches the ratio (no series needs it today). After the fix
+  563 of 564 one-year returns equal the daily-series figure exactly.
+- Year-to-date figures come from İş Yatırım; KLRHO −94% checked against
+  borsapy (170.14 → 10.09). `pct`/`pct100` and the compare table's drawdown
+  printed "%-94"; now "-%94".
+- Tests: views (all screen counts), lab, literature, stock file, axe 0.
+
 ## 2026-11-29 · Claude Code · indicator lab (NovaTrade / QuantDinger library)
 
 - Owner asked to use https://github.com/MrRakun35/NovaTrade (a public copy of

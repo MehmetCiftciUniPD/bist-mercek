@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-29T03:47+03:00",
+ "checkedAt": "2026-11-29T12:18+03:00",
  "checks": [
   {
    "name": "prices",
@@ -212,7 +212,7 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-11-29T03:37+03:00",
+   "latest": "2026-11-29T09:21+03:00",
    "age": 0,
    "n": 627,
    "problem": null
@@ -227,6 +227,18 @@
    "latest": "2026-11-29T03:47+03:00",
    "age": 0,
    "n": 20,
+   "problem": null
+  },
+  {
+   "name": "signals",
+   "label": "İndikatör laboratuvarı",
+   "file": "signal-lab.json",
+   "maxAge": 4,
+   "min": 50,
+   "ok": true,
+   "latest": "2026-11-29T10:20+03:00",
+   "age": 0,
+   "n": 109,
    "problem": null
   },
   {
