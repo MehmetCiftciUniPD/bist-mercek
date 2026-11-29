@@ -23,6 +23,14 @@ Same changes as above: read-only tools (Read, Glob, Grep, Bash where a check
 needs to run), model `sonnet`, and a "Mercek kuralları" section. The MIT
 license text below applies to these files with their own copyright lines.
 
+
+## Skill: frontend-design
+
+`.claude/skills/frontend-design/` is copied unchanged from
+https://github.com/anthropics/skills (commit e4bb5d9, `skills/frontend-design`),
+Apache License 2.0; the license text is in `LICENSE.txt` next to it. The
+`tasarim-elestirmeni` agent (written for this repo) reviews the site against it.
+
 ## License
 
 MIT License

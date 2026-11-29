@@ -177,7 +177,7 @@ def companies():
         q = quotes.get(code, {})
         row = {'c': code, 'n': issuer['name'], 'sn': q.get('name'), 's': q.get('sector'), 'seg': issuer['segments'],
                'kap': issuer['kapProfile'], 'px': q.get('price'), 'mc': q.get('marketCap'), 'pe': q.get('pe'),
-               'pb': q.get('pb'), 'ytd': q.get('ytdReturn'), 'wk': q.get('weekReturn'), 'mo': q.get('monthReturn')}
+               'pb': q.get('pb'), 'ytd': q.get('ytdReturn'), 'wk': q.get('weekReturn'), 'mo': q.get('monthReturn'), 'rt': q.get('return')}
         if len(codes) > 1:
             row['alt'] = [c for c in codes if c != code]
         for label, src in sources:

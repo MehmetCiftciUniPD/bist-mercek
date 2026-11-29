@@ -78,6 +78,10 @@ def series(code, reference, reference_day, bonuses=()):
             break
         if close <= 0 or (last_day is not None and day <= last_day):
             return None, 'Seri bozuk (tarih sırası veya sıfır/negatif fiyat)'
+        if points and day - points[-1][0] < 6:
+            # Yahoo adds the latest session as an extra point inside the current
+            # week's bar; keep one point per week (the later one).
+            points.pop()
         points.append((day, round(close, 2 if close >= 10 else 4)))
         last_day = day
     # Bonus issues announced on KAP: when the price drop in the weeks around the
@@ -126,6 +130,8 @@ def benchmark(symbol, currency, reference_day):
             continue
         if close <= 0 or (points and not 0.5 < close / points[-1][1] < 2):
             return None
+        if points and day - points[-1][0] < 6:
+            points.pop()   # one point per week, as in series()
         points.append((day, round(close, 4)))
         last = day
     return {'d': [d for d, _ in points], 'c': [c for _, c in points]} if len(points) >= 100 else None

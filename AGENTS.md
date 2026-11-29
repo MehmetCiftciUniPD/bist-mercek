@@ -34,6 +34,8 @@ The Next.js app is deployed privately on Sites. Published snapshots are in
   Adapted third-party agents (finance analysis, `quant-analyst`, `risk-manager`,
   `accessibility-tester`, `ui-visual-validator`, `ux-microcopy-reviewer`) are
   listed with their sources and licenses in `docs/THIRD_PARTY_AGENTS.md`.
+  For any visual change run `tasarim-elestirmeni`; it applies the
+  `frontend-design` skill in `.claude/skills/` to screenshots of the built site.
 - Never commit an API key or other secret, in any file or encoding. The
   repository is public; keys belong in the host's server-side secret store.
 - This repo is worked on by more than one coding agent. `AGENTS.md` is the

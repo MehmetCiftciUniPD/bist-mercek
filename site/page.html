@@ -5,57 +5,87 @@
 /* Layout: a ledger desk. Left, the full BIST register as one dense sortable table;
    right, the open company's file (figures, six-year charts, statement history, analysis). */
 :root {
-  --bg: #f1f4f6; --surface: #ffffff; --sunk: #e8edf1;
-  --ink: #0f1f2a; --ink2: #44566a; --muted: #56646f; --violet: #5b3fbf; --line: #d5dde4;
-  --accent: #0b5c6e; --accent-ink: #ffffff; --accent-soft: #dcecef;
-  --pos: #2a6fc4; --neg: #c2410c;
+  --bg: #eef2f5; --surface: #ffffff; --sunk: #e6ecf1; --raised: #f7f9fb;
+  --ink: #142230; --ink2: #3f5163; --muted: #566573; --violet: #5b3fbf; --line: #d3dbe3;
+  --accent: #8a5200; --accent-ink: #ffffff; --accent-soft: #f7ead6;
+  --pos: #1f7a55; --neg: #b4232c; --info: #1f6f99;
   --warn-bg: #fff3d4; --warn-ink: #654500; --warn-line: #e6c56a;
   --good: #12703f; --good-bg: #dff3e7; --bad: #b3261e; --bad-bg: #fbe4e1;
   --display: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d1418; --surface: #151d23; --sunk: #1c262d;
-    --ink: #e7eef2; --ink2: #b4c1cb; --muted: #8696a2; --violet: #b09cf5; --line: #2a3740;
-    --accent: #62c3d6; --accent-ink: #052028; --accent-soft: #173039;
-    --pos: #4b95ec; --neg: #f0763f;
-    --warn-bg: #33270a; --warn-ink: #f2d68d; --warn-line: #6b5415;
-    --good: #62d39a; --good-bg: #12301f; --bad: #f08a7d; --bad-bg: #3a1714;
-    color-scheme: dark;
-  }
+  --bar-h: 46px; --tape-h: 30px; --side-w: 244px;
 }
 :root[data-theme="dark"] {
-  --bg: #0d1418; --surface: #151d23; --sunk: #1c262d;
-  --ink: #e7eef2; --ink2: #b4c1cb; --muted: #8696a2; --violet: #b09cf5; --line: #2a3740;
-  --accent: #62c3d6; --accent-ink: #052028; --accent-soft: #173039;
-  --pos: #4b95ec; --neg: #f0763f;
-  --warn-bg: #33270a; --warn-ink: #f2d68d; --warn-line: #6b5415;
-  --good: #62d39a; --good-bg: #12301f; --bad: #f08a7d; --bad-bg: #3a1714;
+  --bg: #0f1620; --surface: #151e2a; --sunk: #1b2633; --raised: #202d3c;
+  --ink: #dbe4ec; --ink2: #a9b8c6; --muted: #8fa1b3; --violet: #b4a2f7; --line: #263445;
+  --accent: #e8a33d; --accent-ink: #1a1102; --accent-soft: #2e2516;
+  --pos: #3fb68b; --neg: #ef5d68; --info: #63b3d9;
+  --warn-bg: #2f2610; --warn-ink: #f1d28a; --warn-line: #6b5415;
+  --good: #4cc495; --good-bg: #10291f; --bad: #f07f86; --bad-bg: #331518;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--body); }
-.wrap { max-width: 1560px; margin: 0 auto; padding-block: 20px 40px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--body); margin: 0; }
+/* Shell: top bar with market and search, menu and screens on the left, content, ticker tape at the bottom. */
+.app { display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); grid-template-rows: var(--bar-h) minmax(0, 1fr) var(--tape-h);
+  grid-template-areas: "bar bar" "side main" "tape tape"; height: 100vh; height: 100dvh; }
+.bar { grid-area: bar; display: flex; align-items: center; gap: 14px; padding: 0 12px; background: var(--surface); border-bottom: 1px solid var(--line); min-width: 0; }
+.logo { font: 700 18px var(--display); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.logo i { font-style: normal; color: var(--accent); }
+.idx { display: flex; gap: 16px; overflow: hidden; white-space: nowrap; font: 12.5px var(--mono); color: var(--ink2); flex: 1 1 auto; min-width: 0; }
+.idx b { color: var(--ink); font-weight: 500; }
+.bar input[type=search] { background: var(--sunk); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; width: 260px; flex: 0 1 260px; min-width: 0; }
+.iconbtn { background: none; border: 1px solid var(--line); border-radius: 4px; padding: 5px 9px; cursor: pointer; color: var(--ink2); white-space: nowrap; }
+.iconbtn:hover { color: var(--ink); border-color: var(--muted); }
+#menuBtn { display: none; }
+.side { grid-area: side; background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto; padding: 10px 0 24px; scrollbar-width: thin; }
+.side h2 { font: 600 11.5px var(--body); color: var(--muted); margin: 14px 14px 4px; letter-spacing: .02em; }
+.side .views { display: block; border: 0; margin: 0; position: static; background: none; overflow: visible; }
+.side .views button { display: flex; width: 100%; justify-content: space-between; align-items: baseline; text-align: left; padding: 6px 14px; border: 0; border-left: 2px solid transparent; font: 500 14px var(--body); color: var(--ink2); background: none; cursor: pointer; }
+.side .views button:hover { background: var(--sunk); color: var(--ink); }
+.side .views button[aria-selected=true] { border-left-color: var(--accent); color: var(--ink); background: var(--sunk); }
+.side .chip { display: flex; width: 100%; justify-content: space-between; gap: 8px; align-items: baseline; text-align: left; background: none; border: 0; border-left: 2px solid transparent; border-radius: 0; padding: 4px 14px; font-size: 13px; color: var(--ink2); }
+.side .chip:hover { background: var(--sunk); color: var(--ink); }
+.side .chip[aria-pressed=true] { background: var(--accent-soft); color: var(--ink); border-left-color: var(--accent); }
+.side .chip .n { font: 11.5px var(--mono); color: var(--muted); }
+.side .clear { margin: 6px 14px 0; }
+.wrap { grid-area: main; overflow-y: auto; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 40px 16px; min-width: 0; }
+.tape { grid-area: tape; display: flex; align-items: center; overflow: hidden; background: var(--surface); border-top: 1px solid var(--line); font: 12px var(--mono); white-space: nowrap; }
+.tape .lane { display: inline-flex; gap: 22px; padding-left: 16px; }
+.tape .t { color: var(--ink2); text-decoration: none; cursor: pointer; }
+.tape .t b { color: var(--ink); font-weight: 500; }
+.tape .k { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .tape .lane { animation: tape var(--tape-s, 120s) linear infinite; }
+  .tape:hover .lane { animation-play-state: paused; }
+}
+@keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .tape { overflow-x: auto; } }
+.up { color: var(--pos); } .down { color: var(--neg); }
+@media (max-width: 899px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "main" "tape"; }
+  #menuBtn { display: inline-block; }
+  .idx { display: none; }
+  .bar input[type=search] { flex: 1 1 auto; width: auto; }
+  .side { position: fixed; z-index: 30; top: var(--bar-h); bottom: 0; left: 0; width: min(86vw, 320px); transform: translateX(-102%); transition: transform .18s ease; box-shadow: none; border-right: 1px solid var(--line); }
+  body.menu .side { transform: none; }
+  body.menu::after { content: ''; position: fixed; inset: var(--bar-h) 0 0 0; background: rgba(0,0,0,.45); z-index: 25; }
+}
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 a { color: var(--accent); }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
-.top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
-.brand h1 { font: 700 30px/1 var(--display); letter-spacing: -0.01em; margin: 0; }
-.brand p { margin: 6px 0 0; color: var(--ink2); max-width: 62ch; }
-.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 16px 0 0; padding: 12px 0; border-block: 1px solid var(--line); }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 4px; padding: 0 0 10px; border-bottom: 1px solid var(--line); }
 .facts div, .facts .pulse { display: flex; gap: 8px; align-items: baseline; }
 .facts .pulse { background: none; border: 0; padding: 2px 0; cursor: pointer; color: inherit; font: inherit; text-align: left; }
 .facts .pulse:hover span { color: var(--accent); text-decoration: underline; }
 @media (max-width: 640px) { .facts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 18px; } .facts::-webkit-scrollbar { display: none; } .facts .pulse { flex: 0 0 auto; } .facts .pulse span { white-space: nowrap; } }
-.facts b { font: 500 17px var(--mono); }
+.facts b { font: 500 15px var(--mono); }
 .facts span { color: var(--ink2); font-size: 13px; }
 
-.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 12px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 10px 0 8px; }
 .controls input[type=search], .controls select { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0; }
 .controls input[type=search] { flex: 1 1 220px; max-width: 340px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -64,9 +94,9 @@ a { color: var(--accent); }
 .count { color: var(--muted); font-size: 13px; margin-left: auto; }
 
 .desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
-.register { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; min-width: 0; overflow-x: auto; }
+.register { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; min-width: 0; overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; }
-.register th { position: sticky; top: 0; background: var(--sunk); text-align: right; font: 600 11.5px var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--ink2); padding: 9px 10px; white-space: nowrap; cursor: pointer; user-select: none; }
+.register th { position: sticky; top: 0; background: var(--sunk); text-align: right; font: 600 12px var(--body); color: var(--ink2); padding: 9px 10px; white-space: nowrap; cursor: pointer; user-select: none; }
 .register th:first-child, .register td:first-child, .register th.l, .register td.l { text-align: left; }
 .register th[aria-sort] { color: var(--accent); }
 .register td { padding: 6px 9px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
@@ -98,7 +128,7 @@ table { border-collapse: collapse; width: 100%; }
 .spark { display: block; margin-left: auto; }
 .empty { padding: 28px 16px; color: var(--ink2); text-align: center; }
 
-.file { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; min-width: 0; }
+.file { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 18px; min-width: 0; }
 .file-head { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
 .file-head h2 { font: 700 34px/1 var(--display); margin: 0; }
 .file-head p { margin: 6px 0 0; color: var(--ink2); }
@@ -229,8 +259,8 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 
 @media (min-width: 1180px) {
   .desk { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); }
-  .file { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
-  .register { max-height: calc(100vh - 24px); overflow-y: auto; }
+  .file { position: sticky; top: 0; max-height: calc(100dvh - var(--bar-h) - var(--tape-h) - 28px); overflow-y: auto; }
+  .register { max-height: calc(100dvh - var(--bar-h) - var(--tape-h) - 28px); overflow-y: auto; }
 }
 @media (max-width: 1179px) {
   .file { display: none; }
@@ -241,27 +271,41 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   .back { display: block; }
 }
 @media (min-width: 1180px) and (max-width: 1699px) { .hide-m { display: none; } }
-@media (max-width: 760px) { .hide-s { display: none; } .brand h1 { font-size: 26px; } .file-head h2 { font-size: 28px; } }
+@media (max-width: 760px) { .hide-s { display: none; } .file-head h2 { font-size: 28px; } .co span { max-width: 15ch; } .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 4px 0 0; } }
 @media (prefers-reduced-motion: no-preference) { .register tbody tr, .chip { transition: background .12s; } }
 </style>
 
-<main class="wrap" id="main">
-  <header class="top">
-    <div class="brand">
-      <h1>Mercek · BIST</h1>
-      <p>Borsa İstanbul'un 600'ü aşkın şirketi için bilançolar, KAP olayları, aracı kurum görüşleri, takas ve faktör analizi tek yerde. Her gün kendiliğinden güncellenir. Bir şirkete dokunun, dosyası açılsın.</p>
+<div class="app">
+<header class="bar">
+  <button type="button" class="iconbtn" id="menuBtn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="side">☰</button>
+  <h1 style="margin:0;font-size:inherit"><a class="logo" href="#" id="home">Mercek <i>BIST</i></a></h1>
+  <div class="idx" id="idx" aria-label="Endeks, dolar ve altın, haftalık"></div>
+  <input type="search" id="q" placeholder="Hisse ara  /" aria-label="Şirket ara" aria-keyshortcuts="/">
+  <button type="button" class="iconbtn" id="themeBtn" aria-label="Açık ya da koyu tema" title="Tema"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+</header>
+<aside class="side" id="side" aria-label="Menü ve taramalar">
+  <nav class="views" aria-label="Bölümler">
+    <h2 id="navMarket">Piyasa</h2>
+    <div role="tablist" aria-orientation="vertical" aria-labelledby="navMarket">
+      <button type="button" role="tab" data-view="list" aria-selected="true">Hisseler</button>
+      <button type="button" role="tab" data-view="feed" aria-selected="false">Akış</button>
+      <button type="button" role="tab" data-view="sectors" aria-selected="false">Sektörler</button>
     </div>
-  </header>
-  <div class="facts" id="facts"></div>
-  <nav class="views" role="tablist" aria-label="Bölümler">
-    <button type="button" role="tab" data-view="list" aria-selected="true">Hisseler</button>
-    <button type="button" role="tab" data-view="feed" aria-selected="false">Akış</button>
-    <button type="button" role="tab" data-view="sectors" aria-selected="false">Sektörler</button>
-    <button type="button" role="tab" data-view="compare" aria-selected="false">Karşılaştır <span class="num" id="cmpCount"></span></button>
-    <button type="button" role="tab" data-view="weekly" aria-selected="false">Haftalık · Kurum raporları</button>
-    <button type="button" role="tab" data-view="lab" aria-selected="false">Portföy Lab</button>
-    <button type="button" role="tab" data-view="factors" aria-selected="false">Faktörler</button>
+    <h2 id="navBrokers">Kurumlar ve takas</h2>
+    <div role="tablist" aria-orientation="vertical" aria-labelledby="navBrokers">
+      <button type="button" role="tab" data-view="weekly" aria-selected="false">Haftalık ve kurum raporları</button>
+    </div>
+    <h2 id="navAnalysis">Analiz</h2>
+    <div role="tablist" aria-orientation="vertical" aria-labelledby="navAnalysis">
+      <button type="button" role="tab" data-view="factors" aria-selected="false">Faktörler</button>
+      <button type="button" role="tab" data-view="lab" aria-selected="false">Portföy Lab</button>
+      <button type="button" role="tab" data-view="compare" aria-selected="false">Karşılaştır <span class="num" id="cmpCount"></span></button>
+    </div>
   </nav>
+  <div id="chips" role="group" aria-label="Taramalar"></div>
+</aside>
+<main class="wrap" id="main">
+  <div class="facts" id="facts"></div>
   <section id="viewFeed" class="view" hidden></section>
   <section id="viewSectors" class="view" hidden></section>
   <section id="viewCompare" class="view" hidden></section>
@@ -270,10 +314,8 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   <section id="viewFactors" class="view" hidden></section>
 
   <div id="viewList">
-  <div class="controls">
-    <input type="search" id="q" placeholder="Kod veya şirket adı ara  ( / )" aria-label="Şirket ara" aria-keyshortcuts="/">
+  <div class="controls" id="controls">
     <select id="sector" aria-label="Sektör"></select>
-    <div id="chips" role="group" aria-label="Tarama" style="flex-basis:100%"></div>
     <span class="count" id="count"></span>
   </div>
 
@@ -285,6 +327,8 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   <p class="foot" id="liveStamp"></p>
   <p class="foot" id="foot"></p>
 </main>
+<footer class="tape" id="tape" aria-label="Fiyat ve KAP şeridi"></footer>
+</div>
 
 <script>
 (() => {
@@ -322,6 +366,8 @@ const store = {
   get(k, fallback) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
+// Dark terminal look by default; the reader's choice is remembered.
+document.documentElement.dataset.theme = store.get('mercek.theme', 'dark');
 let WATCHLIST = new Set(store.get('mercek.watch', []));
 let ALARMS = store.get('mercek.alarms', []);
 const watched = r => WATCHLIST.has(r.c);
@@ -331,6 +377,7 @@ function toggleWatch(code) {
   document.querySelectorAll(`.star[data-w="${code}"]`).forEach(b => b.setAttribute('aria-pressed', WATCHLIST.has(code)));
   if (state.screens.has('watch')) renderRegister();
   if (typeof renderSaved === 'function') renderSaved();
+  renderTape();
 }
 const starBtn = code => `<button class="star" type="button" data-w="${esc(code)}" aria-pressed="${WATCHLIST.has(code)}" aria-label="İzleme listesine ekle veya çıkar" title="İzleme listesi">★</button>`;
 function drawdown(r) {
@@ -958,15 +1005,15 @@ function openCode(code) {
 
 function syncChips() {
   const md = $('moreFilters'); if (md && !md.dataset.bound) { md.dataset.bound = 1; md.addEventListener('toggle', () => store.set('mercek.filtersOpen', md.open)); }
-  const ac = $('activeCount'); if (ac) ac.textContent = state.screens.size ? `· ${state.screens.size} seçili` : '';
+  const ac = $('activeCount'); if (ac) ac.textContent = state.screens.size ? `(${state.screens.size} seçili)` : '';
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === 'all' ? !state.screens.size : state.screens.has(c.dataset.k)));
   const box = $('savedBox'); if (box) box.querySelector('#saveScreen').disabled = !state.screens.size;
 }
 let SAVED = store.get('mercek.screens', []);
 function renderSaved() {
   let box = $('savedBox');
-  if (!box) { box = document.createElement('div'); box.id = 'savedBox'; box.className = 'controls'; box.style.marginTop = '-4px'; $('chips').parentElement.after(box); }
-  box.innerHTML = `<span class="note" style="margin:0">Filtreler birleştirilebilir (hepsine uyanlar gösterilir).</span><button class="chip" type="button" id="saveScreen" ${state.screens.size ? '' : 'disabled'}>Bu taramayı kaydet</button>${WATCHLIST.size ? `<button class="chip" type="button" id="copyWatch" title="Telegram bildirimleri için GitHub'daki TELEGRAM_WATCHLIST değişkenine yapıştırın">★ İzleme listesini kopyala (${WATCHLIST.size})</button>` : ''}${SAVED.map((x, i) => `<button class="chip" type="button" data-saved="${i}" title="${esc(x.keys.map(k => (SCREENS.find(s => s[0] === k) || [, k])[1]).join(' + '))}">★ ${esc(x.name)}</button><button class="chip" type="button" data-unsave="${i}" aria-label="${esc(x.name)} taramasını sil">×</button>`).join('')}`;
+  if (!box) { box = document.createElement('div'); box.id = 'savedBox'; box.style.display = 'contents'; $('count').before(box); }
+  box.innerHTML = `<span class="note" style="margin:0">Soldaki taramalar birleştirilebilir.</span><button class="chip" type="button" id="saveScreen" ${state.screens.size ? '' : 'disabled'}>Bu taramayı kaydet</button>${WATCHLIST.size ? `<button class="chip" type="button" id="copyWatch" title="Telegram bildirimleri için GitHub'daki TELEGRAM_WATCHLIST değişkenine yapıştırın">★ İzleme listesini kopyala (${WATCHLIST.size})</button>` : ''}${SAVED.map((x, i) => `<button class="chip" type="button" data-saved="${i}" title="${esc(x.keys.map(k => (SCREENS.find(s => s[0] === k) || [, k])[1]).join(' + '))}">★ ${esc(x.name)}</button><button class="chip" type="button" data-unsave="${i}" aria-label="${esc(x.name)} taramasını sil">×</button>`).join('')}`;
 }
 document.addEventListener('click', e => {
   if (e.target.id === 'copyWatch') {
@@ -1005,6 +1052,13 @@ function eventsHtml(r) {
 
 const WATCH = 'YAKIN İZLEME PAZARI';
 const isHigh = r => !!r.risk?.some(f => f.level !== 'tek') || !!r.seg?.includes(WATCH) || spkRecent(r) || !!r.ev_spk?.length;
+// Screens live in the left column with the number of companies each one finds.
+function renderScreens() {
+  const byKey = Object.fromEntries(SCREENS.map(x => [x[0], x]));
+  const count = k => k === 'all' ? rows.length : rows.filter(byKey[k][2]).length;
+  const chip = k => byKey[k] ? `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === 'all' ? !state.screens.size : state.screens.has(k)}"><span>${byKey[k][1]}</span><span class="n">${N0.format(count(k))}</span></button>` : '';
+  $('chips').innerHTML = `<h2>Taramalar <span id="activeCount"></span></h2>${chip('all')}${chip('watch')}${FILTER_GROUPS.map(([title, keys]) => `<h2>${title}</h2>${keys.filter(k => k !== 'watch').map(chip).join('')}`).join('')}`;
+}
 const QUICK = ['all', 'watch', 'bb', 'ins', 'qsn', 'risk'];
 const FILTER_GROUPS = [
   ['Şirket olayları', ['bb', 'bbdd', 'fund', 'cand', 'ins', 'div', 'bonus', 'ipo', 'f3']],
@@ -1052,18 +1106,18 @@ const COLS = [
   ['c', 'Şirket', 'l', r => r.c],
   ['s', 'Sektör', 'l hide-s hide-m', r => r.s || ''],
   ['px', 'Fiyat', '', r => livePrice(r)?.p ?? r.px],
-  ['chg', 'Günlük', 'hide-s', r => livePrice(r)?.chg ?? null],
+  ['chg', 'Günlük', '', r => livePrice(r)?.chg ?? null],
   ['mc', 'Piyasa değeri', 'hide-s hide-m', r => r.mc],
-  ['bbr', 'Geri alım / sermaye', 'hide-s', r => recentBuyback(r) ? r.bbr ?? null : null],
+  ['bbr', 'Geri alım / sermaye', 'hide-s hide-m', r => recentBuyback(r) ? r.bbr ?? null : null],
   ['fhc', 'Fonlardaki pay', 'hide-s hide-m', r => r.fh ? r.fh.capital : null],
   ['dd', 'Zirveden', 'hide-s', r => drawdown(r)],
   ['usd', '1 yıl ($)', 'hide-s hide-m', r => r.perf?.usd ?? null],
   ['smcT', 'Yapı', 'hide-s', r => r.smc ? r.smc.trend : null],
   ['pe', 'F/K', 'hide-s hide-m', r => r.pe],
   ['pb', 'PD/DD', 'hide-s hide-m', r => r.pb],
-  ['f', 'F-Skor', 'hide-s', r => r.sc?.f?.n === 9 ? r.sc.f.score : null],
+  ['f', 'F-Skor', 'hide-s hide-m', r => r.sc?.f?.n === 9 ? r.sc.f.score : null],
   ['rev', '2026/9 hasılat', 'hide-s hide-m', r => r.d.rev],
-  ['ni', '2026/9 net kâr', '', r => r.d.ni],
+  ['ni', '2026/9 net kâr', 'hide-s', r => r.d.ni],
   ['spark', 'Net kâr 2020–25', 'hide-s hide-m', null],
   ['last', 'Son dönem', 'hide-s hide-m', r => r.d.last || ''],
 ];
@@ -1126,8 +1180,8 @@ function renderRegister() {
   const body = list.map(r => `<tr data-c="${esc(r.c)}" tabindex="0" aria-selected="${selected === r}">
     <td class="co">${starBtn(r.c)}<b>${esc(r.c)}</b>${recentBuyback(r) ? '<span class="flag bb" title="Son bir ayda pay geri alımı">geri alım</span>' : ''}${fundBuy(r) ? '<span class="flag bb" title="Fon tasfiyesinden borsa dışı alım">fondan alım</span>' : ''}${fundCandidate(r) ? '<span class="flag" title="Tasfiyedeki fonlarda payı var, alım bildirimi yok">aday</span>' : ''}${insiderBuy(r) ? '<span class="flag bb" title="Son 30 günde yönetici/hakim ortak net alımı">patron alımı</span>' : ''}${isHigh(r) ? '<span class="flag bad" title="Yüksek risk işareti">risk</span>' : ''}${r.h?.w ? '<span class="flag" title="Veri uyarısı">uyarı</span>' : ''}<span>${esc(r.sn || r.n)}</span></td>
     <td class="l sec hide-s hide-m">${esc(r.s || '')}</td>
-    <td class="live">${priceCell(r)}</td><td class="hide-s">${chgCell(r)}</td><td class="hide-s hide-m">${cell(r.mc)}</td><td class="hide-s">${recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH}</td><td class="hide-s hide-m">${has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH}</td><td class="hide-s">${has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">%${N0.format(drawdown(r))}</span>` : DASH}</td><td class="hide-s hide-m">${has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">%${N0.format(r.perf.usd * 100)}</span>` : DASH}</td><td class="hide-s">${trendPill(r.smc)}</td><td class="hide-s hide-m">${ratio(r.pe)}</td><td class="hide-s hide-m">${ratio(r.pb)}</td><td class="hide-s">${r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH}</td>
-    <td class="hide-s hide-m">${cell(r.d.rev)}</td><td>${cell(r.d.ni)}</td>
+    <td class="live">${priceCell(r)}</td><td>${chgCell(r)}</td><td class="hide-s hide-m">${cell(r.mc)}</td><td class="hide-s hide-m">${recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH}</td><td class="hide-s hide-m">${has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH}</td><td class="hide-s">${has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">%${N0.format(drawdown(r))}</span>` : DASH}</td><td class="hide-s hide-m">${has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">%${N0.format(r.perf.usd * 100)}</span>` : DASH}</td><td class="hide-s">${trendPill(r.smc)}</td><td class="hide-s hide-m">${ratio(r.pe)}</td><td class="hide-s hide-m">${ratio(r.pb)}</td><td class="hide-s hide-m">${r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH}</td>
+    <td class="hide-s hide-m">${cell(r.d.rev)}</td><td class="hide-s">${cell(r.d.ni)}</td>
     <td class="hide-s hide-m">${spark(r)}</td><td class="num hide-s hide-m">${r.d.last ? esc(r.d.last) : DASH}</td></tr>`).join('');
   $('register').innerHTML = list.length
     ? `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`
@@ -1266,6 +1320,10 @@ function foldBoxes(el) {
 function livePrice(r) {
   const x = LIVE_PX?.prices?.[r.c];
   if (!x || !has(r.px)) return null;
+  // After the close (and over weekends) the delayed price equals the last close; show that session's change instead of 0%.
+  const tradeDay = new Date(x.t * 1000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+  if (tradeDay <= (DATA?.meta?.priceDate || '') && has(r.rt) && Math.abs(x.p / r.px - 1) < 0.0005)
+    return { p: x.p, chg: r.rt, time: 'kapanış', closed: true };
   return { p: x.p, chg: (x.p / r.px - 1) * 100, time: new Date(x.t * 1000).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }) };
 }
 function priceCell(r) {
@@ -1287,8 +1345,32 @@ function loadLive() {
     const changed = !LIVE_PX || LIVE_PX.fetchedAt !== d.fetchedAt;
     LIVE_PX = d;
     checkAlarms();
-    if (changed && rows.length) { renderRegister(); renderLiveStamp(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); } }
+    if (changed && rows.length) { renderRegister(); renderLiveStamp(); renderTape(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); } }
   }).catch(() => {});
+}
+// Top bar: XU100, USD/TRY and gold, last weekly close and weekly change.
+function renderBar() {
+  benchGet().then(S => {
+    if (!S) return;
+    const item = (label, s, d) => { if (!s || s.c.length < 2) return ''; const a = s.c[s.c.length - 2], b = s.c[s.c.length - 1], ch = (b / a - 1) * 100; return `<span>${label} <b>${nf(d).format(b)}</b> <span class="${ch >= 0 ? 'up' : 'down'}">${ch >= 0 ? '▲' : '▼'}${N1.format(Math.abs(ch))}%</span></span>`; };
+    $('idx').innerHTML = item('XU100', S.XU100, 0) + item('USD/TRY', S.USDTRY, 2) + item('Altın $', S.GOLD, 0) + '<span>haftalık</span>';
+  });
+}
+// Bottom tape: watchlist (or the largest companies) with delayed prices, then the latest KAP events.
+function renderTape() {
+  const el = $('tape'); if (!el || !rows.length) return;
+  const list = (WATCHLIST.size ? rows.filter(r => WATCHLIST.has(r.c)) : [...rows].filter(r => has(r.mc)).sort((a, b) => b.mc - a.mc).slice(0, 25));
+  const px = list.map(r => { const lp = livePrice(r), p = lp?.p ?? r.px, ch = lp?.chg; return has(p) ? `<a class="t" href="#${esc(r.c)}"><b>${esc(r.c)}</b> ${N2.format(p)} ${has(ch) ? `<span class="${ch >= 0 ? 'up' : 'down'}">${ch >= 0 ? '+' : ''}${N1.format(ch)}%</span>` : ''}</a>` : ''; });
+  const since = daysAgo(3), ev = [];
+  for (const r of rows) {
+    for (const x of r.bb || []) if (x.d.slice(0, 10) >= since) ev.push([x.d, r.c, 'geri alım']);
+    for (const x of r.ins || []) if (x.date >= since) ev.push([x.date, r.c, (x.buy || 0) >= (x.sell || 0) ? 'patron alışı' : 'patron satışı']);
+    for (const x of r.ft || []) if (x.kind === 'purchase' && x.date.slice(0, 10) >= since) ev.push([x.date, r.c, 'fondan alım']);
+  }
+  ev.sort((a, b) => b[0].localeCompare(a[0]));
+  const kap = ev.slice(0, 30).map(([, c, t]) => `<a class="t" href="#${esc(c)}"><span class="k">KAP</span> <b>${esc(c)}</b> ${t}</a>`);
+  const lane = [...px, ...kap].join('');
+  el.innerHTML = `<div class="lane" style="--tape-s:${Math.max(60, (px.length + kap.length) * 4)}s">${lane}${lane}</div>`;
 }
 // Header strip: the day at a glance; each item opens the matching filter or view.
 function renderPulse() {
@@ -1694,11 +1776,17 @@ $('file').addEventListener('pointermove', e => {
   }
 });
 $('file').addEventListener('pointerleave', () => { if (tip) { tip.remove(); tip = null; } });
-$('q').addEventListener('input', e => { state.q = e.target.value; renderRegister(); });
+$('q').addEventListener('input', e => { state.q = e.target.value; if (state.view !== 'list') showView('list'); renderRegister(); });
+$('menuBtn').addEventListener('click', () => { const on = document.body.classList.toggle('menu'); $('menuBtn').setAttribute('aria-expanded', on); });
+$('side').addEventListener('click', e => { if (e.target.closest('.views button')) document.body.classList.remove('menu'); });
+$('themeBtn').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('mercek.theme', t); });
+$('home').addEventListener('click', e => { e.preventDefault(); showView('list'); });
 $('sector').addEventListener('change', e => { state.sector = e.target.value; renderRegister(); });
 $('chips').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   const k = b.dataset.k;
+  if (state.view !== 'list') showView('list');
+  document.body.classList.remove('menu');
   // "Tümü" clears; any other filter is added to or removed from the combination.
   if (k === 'all') state.screens.clear(); else state.screens.has(k) ? state.screens.delete(k) : state.screens.add(k);
   if (state.screens.has(k) && ['bb', 'bbdd'].includes(k)) { state.sort = 'bbr'; state.dir = -1; }
@@ -1723,21 +1811,21 @@ window.addEventListener('keydown', e => {
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 window.addEventListener('keydown', e => { if (e.key === 'Escape') closeFile(); });
 
-const getAnalyses = fetch('analyses.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
-Promise.all([fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), getAnalyses]).then(([data, analyses]) => {
-  ANALYSES = analyses || {};
+fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  // Pre-written analyses (~0.5 MB) arrive after the first render.
+  fetch('analyses.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(a => {
+    ANALYSES = a || {}; renderScreens(); syncChips();
+    if (selected && ANALYSES[selected.c]) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); }
+  });
   DATA = data;
   rows = data.companies;
   for (const r of rows) { r.d = derive(r); r.key = fold(`${r.c} ${r.alt?.join(' ') || ''} ${r.n} ${r.sn || ''}`); }
   renderPulse();
+  renderBar();
+  renderTape();
   const sectors = [...new Set(rows.map(r => r.s).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
   $('sector').innerHTML = '<option value="">Tüm sektörler</option>' + sectors.map(s => `<option>${esc(s)}</option>`).join('');
-  const chip = ([k, label]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === 'all'}">${label}</button>`;
-  const byKey = Object.fromEntries(SCREENS.map(x => [x[0], x]));
-  const quick = QUICK.map(k => byKey[k]).filter(Boolean);
-  const open = store.get('mercek.filtersOpen', false);
-  const groupKeys = new Set(FILTER_GROUPS.flatMap(g => g[1]));
-  $('chips').innerHTML = `<div class="chips">${quick.map(chip).join('')}</div><details class="filters" id="moreFilters"${open ? ' open' : ''}><summary>Tüm filtreler (${groupKeys.size}) <span id="activeCount"></span></summary>${FILTER_GROUPS.map(([title, keys]) => `<div class="fgroup"><span>${title}</span><div class="chips">${keys.map(k => byKey[k]).filter(Boolean).map(chip).join('')}</div></div>`).join('')}</details>`;
+  renderScreens();
   renderSaved();
   const m = data.meta;
   const H = m.health;

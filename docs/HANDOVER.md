@@ -2,6 +2,38 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-11-29 · Claude Code · terminal redesign
+
+Owner asked for a tidier, terminal-like site (reference: a BIST terminal with
+a left menu, index bar and ticker tape) that does not look AI-generated, with
+data on the left.
+
+Design plan (keep to it; `tasarim-elestirmeni` checks against it):
+- Colour: dark default (`data-theme`, stored in `mercek.theme`), base #0f1620,
+  panels #151e2a/#1b2633, lines #263445, text #dbe4ec, accent amber #e8a33d,
+  up #3fb68b, down #ef5d68. Light theme keeps the same roles with a dark
+  amber #8a5200 accent. Avoided on purpose: neutral #111 black, acid green,
+  terracotta, gradients, shadows.
+- Type: IBM Plex Sans for text, Plex Sans Condensed for headings, Plex Mono
+  for figures only.
+- Layout: grid shell `.app` = top bar (logo, weekly XU100/USD/gold, search,
+  theme) / left column (menu groups, then every screen with its live count)
+  / main / bottom tape (watchlist or 25 largest with prices, then 3 days of
+  KAP events). Under 900 px the left column is a drawer (☰); the only motion
+  is the tape, paused on hover and off with reduced motion.
+- Copy: short, plain; no sales tone.
+
+Technical fixes in the same pass:
+- Yahoo's weekly charts add the last session as an extra point inside the
+  current week; all 591 company series and the three benchmarks had a
+  duplicate last week (weekly change showed 0%, quant windows shifted).
+  `price-history.py` now keeps one point per week; existing files cleaned.
+- After the close the delayed price equals the close, so the list showed 0%
+  for every share; `livePrice` now falls back to the session's change (`rt`).
+- `analyses.json` (~0.5 MB gzip) no longer blocks the first render.
+- Register columns rebalanced for the narrower main area; phone list fits.
+- Menu tab groups are separate labelled tablists; page has an h1. axe: 0.
+
 ## 2026-11-29 · Claude Code · Telegram notifications
 
 - `research/notify.py`, step "Telegram bildirimleri" before the health check.
