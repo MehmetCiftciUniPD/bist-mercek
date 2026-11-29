@@ -2,6 +2,16 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-11-29 · Claude Code · design quick fixes (round 1)
+
+- One signed percent format in Turkish order via `sPct(v, digits)`: "+%5,4",
+  "-%23" (Turkish puts % before the number; the critic's "-23%" was not used).
+- List: no "kapanış" under every price (time only while the session is live),
+  "Yapı" → "Eğilim" with plain coloured ▲/▼, selected row marked by a 2px amber
+  line instead of a fill, phone pulse strip fades at the right edge.
+- Tested: every screen count vs table, all view links, axe 0 (dark, light,
+  phone), no sideways scroll at 1440/1024/390.
+
 ## 2026-11-29 · Claude Code · terminal redesign
 
 Owner asked for a tidier, terminal-like site (reference: a BIST terminal with

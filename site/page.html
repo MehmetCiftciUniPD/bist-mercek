@@ -81,7 +81,7 @@ a { color: var(--accent); }
 .facts div, .facts .pulse { display: flex; gap: 8px; align-items: baseline; }
 .facts .pulse { background: none; border: 0; padding: 2px 0; cursor: pointer; color: inherit; font: inherit; text-align: left; }
 .facts .pulse:hover span { color: var(--accent); text-decoration: underline; }
-@media (max-width: 640px) { .facts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 18px; } .facts::-webkit-scrollbar { display: none; } .facts .pulse { flex: 0 0 auto; } .facts .pulse span { white-space: nowrap; } }
+@media (max-width: 640px) { .facts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 18px; -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 40px; } .facts::-webkit-scrollbar { display: none; } .facts .pulse { flex: 0 0 auto; } .facts .pulse span { white-space: nowrap; } }
 .facts b { font: 500 15px var(--mono); }
 .facts span { color: var(--ink2); font-size: 13px; }
 
@@ -102,7 +102,8 @@ table { border-collapse: collapse; width: 100%; }
 .register td { padding: 6px 9px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
 .register tbody tr { cursor: pointer; }
 .register tbody tr:hover { background: var(--sunk); }
-.register tbody tr[aria-selected=true] { background: var(--accent-soft); }
+.register tbody tr[aria-selected=true] { background: var(--sunk); box-shadow: inset 2px 0 0 var(--accent); }
+.trend { font-size: 12.5px; white-space: nowrap; }
 .co b { font: 600 14px var(--display); letter-spacing: .02em; }
 .co span { display: block; color: var(--muted); font-size: 12px; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; }
 .co span.flag { display: inline-block; max-width: none; font-size: 10.5px; padding: 0 5px; margin: 0 0 0 5px; line-height: 16px; vertical-align: 1px; }
@@ -355,6 +356,8 @@ const money = v => {
 const cell = (v, f = money) => has(v) ? `<span class="num${v < 0 ? ' neg' : ''}">${f(v)}</span>` : DASH;
 const ratio = v => has(v) ? `<span class="num">${N1.format(v)}</span>` : DASH;
 const pct = v => '%' + N1.format(v);
+// Signed percent, Turkish order: "+%5,4", "-%23".
+const sPct = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '-' : ''}%${nf(d).format(Math.abs(v))}`;
 const YEARS = ['2020/12', '2021/12', '2022/12', '2023/12', '2024/12', '2025/12'];
 const periodLabel = p => p.endsWith('/12') ? p.slice(0, 4) : `${p} · ${p.split('/')[1]}A`;
 
@@ -476,7 +479,7 @@ function toggleCompare(code) {
 }
 const codeBtnsAll = list => list.length ? `<div class="codes">${list.map(c => `<button type="button" data-open="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : '<span class="dash">yok</span>';
 const codeBtns = codeBtnsAll;
-const pctCell = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${N1.format(v)}%</span>` : DASH;
+const pctCell = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPct(v, 1)}</span>` : DASH;
 
 function renderFeed() {
   const S = DATA.meta.summary, f = S?.facts;
@@ -929,7 +932,7 @@ function quantHtml(r) {
   const facts = PROFILE.filter(f => has(s[f]));
   const l = q.l || {};
   const risk = [['Beta (1 yıl)', k.beta1, v => N2.format(v)], ['Beta (3 yıl)', k.beta3, v => N2.format(v)], ['Düşüş betası', k.downBeta, v => N2.format(v)],
-    ['Yıllık oynaklık (1 yıl)', k.vol1, v => '%' + N0.format(v * 100)], ['En büyük düşüş (3 yıl)', k.maxDD3, v => '%' + N0.format(v * 100)], ['XU100 ile korelasyon', k.corr1, v => N2.format(v)], ['Günlük ortalama işlem (20 gün)', l.adv20, v => N1.format(v) + ' mn TL'], ['Fiyat etkisi (Amihud)', l.amihud, v => v.toFixed(3).replace('.', ',')]].filter(x => has(x[1]));
+    ['Yıllık oynaklık (1 yıl)', k.vol1, v => '%' + N0.format(v * 100)], ['En büyük düşüş (3 yıl)', k.maxDD3, v => sPct(v * 100, 0)], ['XU100 ile korelasyon', k.corr1, v => N2.format(v)], ['Günlük ortalama işlem (20 gün)', l.adv20, v => N1.format(v) + ' mn TL'], ['Fiyat etkisi (Amihud)', l.amihud, v => v.toFixed(3).replace('.', ',')]].filter(x => has(x[1]));
   return `<div class="risk soft"><b>Quant profili</b>${facts.length ? `<table class="ledger" style="margin-top:6px"><tbody>${facts.map(f => `<tr><td class="l">${FACTOR_LABEL[f]}</td><td class="l">${scoreBar(s[f])}</td></tr>`).join('')}</tbody></table>` : ''}${risk.length ? `<p style="margin:8px 0 2px">${risk.map(([l, v, fmt]) => `${l}: <b class="num" style="display:inline;color:inherit">${fmt(v)}</b>`).join(' · ')}</p>` : ''}<small>Puanlar 0–100, bugün işlem gören tüm hisseler arasındaki sıra (100 en iyi). Beta 1'in üstündeyse hisse endeksten daha sert hareket etmiş demektir. Fiyat etkisi: 1 milyon TL'lik işlemin fiyatı ortalama ne kadar oynattığı (binde); yüksekse hisse sığdır. Haftalık kapanışlardan ve Yahoo günlük işlem hacminden hesaplanır. Faktörlerin geçmişte nasıl çalıştığı "Faktörler" sekmesinde.</small></div>`;
 }
 function qChart(series, labels, colors) {
@@ -964,7 +967,7 @@ async function renderFactors() {
   if (!Q?.backtest) { el.innerHTML = '<h2>Faktörler</h2><p class="note">Faktör verisi yok.</p>'; return; }
   const B = Q.backtest, F = B.factors[quantFactor], q = F.quintiles;
   const colors = ['var(--neg)', '#d99a6c', '#b9b9b9', '#7fb3a0', 'var(--pos)', 'var(--ink2)'];
-  const pct = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${N1.format(v * 100)}%</span>` : DASH;
+  const pct = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPct(v * 100, 1)}</span>` : DASH;
   let html = `<h2>Faktörler</h2><p class="note">ABD'de yaygın faktör yaklaşımı BIST'e uygulandı: her 4 haftada bir hisseler bir faktöre göre beş dilime ayrılır, eşit ağırlıklı tutulur. ${esc(B.dates[0].split('-').reverse().join('.'))}–${esc(B.dates[B.dates.length - 1].split('-').reverse().join('.'))} (${N1.format(B.years)} yıl), her tarihte ortalama ${B.avgStocks} hisse.</p>
   <div class="chips">${Object.keys(FACTOR_LABEL).map(f => `<button type="button" class="chip" data-qf="${f}" aria-pressed="${f === quantFactor}">${FACTOR_LABEL[f]}</button>`).join('')}</div>
   <p style="margin:8px 0">${esc(FACTOR_NOTE[quantFactor])}</p>
@@ -1112,7 +1115,7 @@ const COLS = [
   ['fhc', 'Fonlardaki pay', 'hide-s hide-m', r => r.fh ? r.fh.capital : null],
   ['dd', 'Zirveden', 'hide-s', r => drawdown(r)],
   ['usd', '1 yıl ($)', 'hide-s hide-m', r => r.perf?.usd ?? null],
-  ['smcT', 'Yapı', 'hide-s', r => r.smc ? r.smc.trend : null],
+  ['smcT', 'Eğilim', 'hide-s', r => r.smc ? r.smc.trend : null],
   ['pe', 'F/K', 'hide-s hide-m', r => r.pe],
   ['pb', 'PD/DD', 'hide-s hide-m', r => r.pb],
   ['f', 'F-Skor', 'hide-s hide-m', r => r.sc?.f?.n === 9 ? r.sc.f.score : null],
@@ -1180,7 +1183,7 @@ function renderRegister() {
   const body = list.map(r => `<tr data-c="${esc(r.c)}" tabindex="0" aria-selected="${selected === r}">
     <td class="co">${starBtn(r.c)}<b>${esc(r.c)}</b>${recentBuyback(r) ? '<span class="flag bb" title="Son bir ayda pay geri alımı">geri alım</span>' : ''}${fundBuy(r) ? '<span class="flag bb" title="Fon tasfiyesinden borsa dışı alım">fondan alım</span>' : ''}${fundCandidate(r) ? '<span class="flag" title="Tasfiyedeki fonlarda payı var, alım bildirimi yok">aday</span>' : ''}${insiderBuy(r) ? '<span class="flag bb" title="Son 30 günde yönetici/hakim ortak net alımı">patron alımı</span>' : ''}${isHigh(r) ? '<span class="flag bad" title="Yüksek risk işareti">risk</span>' : ''}${r.h?.w ? '<span class="flag" title="Veri uyarısı">uyarı</span>' : ''}<span>${esc(r.sn || r.n)}</span></td>
     <td class="l sec hide-s hide-m">${esc(r.s || '')}</td>
-    <td class="live">${priceCell(r)}</td><td>${chgCell(r)}</td><td class="hide-s hide-m">${cell(r.mc)}</td><td class="hide-s hide-m">${recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH}</td><td class="hide-s hide-m">${has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH}</td><td class="hide-s">${has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">%${N0.format(drawdown(r))}</span>` : DASH}</td><td class="hide-s hide-m">${has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">%${N0.format(r.perf.usd * 100)}</span>` : DASH}</td><td class="hide-s">${trendPill(r.smc)}</td><td class="hide-s hide-m">${ratio(r.pe)}</td><td class="hide-s hide-m">${ratio(r.pb)}</td><td class="hide-s hide-m">${r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH}</td>
+    <td class="live">${priceCell(r)}</td><td>${chgCell(r)}</td><td class="hide-s hide-m">${cell(r.mc)}</td><td class="hide-s hide-m">${recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH}</td><td class="hide-s hide-m">${has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH}</td><td class="hide-s">${has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">${sPct(drawdown(r), 0).replace('+', '')}</span>` : DASH}</td><td class="hide-s hide-m">${has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">${sPct(r.perf.usd * 100, 0)}</span>` : DASH}</td><td class="hide-s">${trendPill(r.smc)}</td><td class="hide-s hide-m">${ratio(r.pe)}</td><td class="hide-s hide-m">${ratio(r.pb)}</td><td class="hide-s hide-m">${r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH}</td>
     <td class="hide-s hide-m">${cell(r.d.rev)}</td><td class="hide-s">${cell(r.d.ni)}</td>
     <td class="hide-s hide-m">${spark(r)}</td><td class="num hide-s hide-m">${r.d.last ? esc(r.d.last) : DASH}</td></tr>`).join('');
   $('register').innerHTML = list.length
@@ -1328,16 +1331,16 @@ function livePrice(r) {
 }
 function priceCell(r) {
   const lp = livePrice(r);
-  if (lp) return `<span class="num">${N2.format(lp.p)}</span><small>${esc(lp.time)}</small>`;
-  return has(r.px) ? `<span class="num">${N2.format(r.px)}</span><small>kapanış</small>` : DASH;
+  if (lp) return `<span class="num">${N2.format(lp.p)}</span>${lp.closed ? '' : `<small>${esc(lp.time)}</small>`}`;
+  return has(r.px) ? `<span class="num">${N2.format(r.px)}</span>` : DASH;
 }
 function chgCell(r) {
   const lp = livePrice(r);
-  return lp ? `<span class="num ${lp.chg >= 0 ? 'up' : 'down'}">${lp.chg >= 0 ? '+' : ''}${N2.format(lp.chg)}%</span>` : DASH;
+  return lp ? `<span class="num ${lp.chg >= 0 ? 'up' : 'down'}">${sPct(lp.chg, 2)}</span>` : DASH;
 }
 function trendPill(x) {
   if (!x || !x.trend) return DASH;
-  return x.trend === 1 ? pill('good', '▲ Yükseliş') : pill('bad', '▼ Düşüş');
+  return x.trend === 1 ? '<span class="trend up">▲ Yükseliş</span>' : '<span class="trend down">▼ Düşüş</span>';
 }
 function loadLive() {
   fetch('live.json', { cache: 'no-store' }).then(x => x.ok ? x.json() : null).then(d => {
@@ -1360,7 +1363,7 @@ function renderBar() {
 function renderTape() {
   const el = $('tape'); if (!el || !rows.length) return;
   const list = (WATCHLIST.size ? rows.filter(r => WATCHLIST.has(r.c)) : [...rows].filter(r => has(r.mc)).sort((a, b) => b.mc - a.mc).slice(0, 25));
-  const px = list.map(r => { const lp = livePrice(r), p = lp?.p ?? r.px, ch = lp?.chg; return has(p) ? `<a class="t" href="#${esc(r.c)}"><b>${esc(r.c)}</b> ${N2.format(p)} ${has(ch) ? `<span class="${ch >= 0 ? 'up' : 'down'}">${ch >= 0 ? '+' : ''}${N1.format(ch)}%</span>` : ''}</a>` : ''; });
+  const px = list.map(r => { const lp = livePrice(r), p = lp?.p ?? r.px, ch = lp?.chg; return has(p) ? `<a class="t" href="#${esc(r.c)}"><b>${esc(r.c)}</b> ${N2.format(p)} ${has(ch) ? `<span class="${ch >= 0 ? 'up' : 'down'}">${sPct(ch, 1)}</span>` : ''}</a>` : ''; });
   const since = daysAgo(3), ev = [];
   for (const r of rows) {
     for (const x of r.bb || []) if (x.d.slice(0, 10) >= since) ev.push([x.d, r.c, 'geri alım']);
@@ -1491,7 +1494,7 @@ function perfTable(p, b) {
     const day = end - days;
     if (p.d[0] > day + 7) return `<tr><td>${label}</td><td colspan="4" class="l"><span class="dash">fiyat geçmişi yetmiyor</span></td></tr>`;
     const p0 = lookup(p, day), u0 = at(b.USDTRY, day), u1 = at(b.USDTRY, end), x0 = at(b.XU100, day), x1 = at(b.XU100, end), g0 = gold(day), g1 = gold(end);
-    const f = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${N0.format(v * 100)}%</span>` : DASH;
+    const f = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPct(v * 100, 0)}</span>` : DASH;
     const tl = p0 ? last / p0 - 1 : null;
     return `<tr><td>${label}</td><td>${f(tl)}</td><td>${f(p0 && u0 && u1 ? (last / u1) / (p0 / u0) - 1 : null)}</td><td>${f(p0 && x0 && x1 ? (last / p0) / (x1 / x0) - 1 : null)}</td><td>${f(p0 && g0 && g1 ? (last / p0) / (g1 / g0) - 1 : null)}</td></tr>`;
   }).join('');
