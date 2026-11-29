@@ -74,6 +74,7 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Bitti
 
+- [x] CI data commit: skip missing files (notify-state.json made every `git add` fail), rebase before push (2026-11-29)
 - [x] Data audit 1: circuit breakers and discount zone verified; weekly bars no longer read a later close, bonus double adjustment (KLRHO) removed, stale SMC charts on hand publishes, negative percent format (2026-11-29)
 - [x] İndikatör lab: 130 QuantDinger indicators (NovaTrade), look-ahead test, BIST event study, today's marks (2026-11-29)
 - [x] Literature screens (20 rules, sources, BIST monthly tests) as a view and left-column filters (2026-11-29)
