@@ -50,7 +50,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--body); mar
 .side .chip[aria-pressed=true] { background: var(--accent-soft); color: var(--ink); border-left-color: var(--accent); }
 .side .chip .n { font: 11.5px var(--mono); color: var(--muted); }
 .side .clear { margin: 6px 14px 0; }
-.wrap { grid-area: main; overflow-y: auto; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 40px 16px; min-width: 0; }
+.wrap { grid-area: main; position: relative; overflow-y: auto; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 40px 16px; min-width: 0; }
 .tape { grid-area: tape; display: flex; align-items: center; overflow: hidden; background: var(--surface); border-top: 1px solid var(--line); font: 12px var(--mono); white-space: nowrap; }
 .tape .lane { display: inline-flex; gap: 22px; padding-left: 16px; }
 .tape .t { color: var(--ink2); text-decoration: none; cursor: pointer; }
@@ -112,7 +112,7 @@ table { border-collapse: collapse; width: 100%; }
 .risk { background: var(--bad-bg); color: var(--ink); border: 1px solid var(--bad); border-radius: 6px; padding: 10px 12px; margin-top: 14px; font-size: 13px; }
 .risk.soft { background: var(--sunk); border-color: var(--line); }
 .risk b { font-weight: 700; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .risk > b:first-child { display: block; margin-bottom: 4px; color: var(--bad); }
 .risk.soft > b:first-child { color: var(--ink2); }

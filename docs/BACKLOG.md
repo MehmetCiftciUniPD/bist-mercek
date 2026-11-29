@@ -5,8 +5,30 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
-- [ ] Apply the open findings of the first `tasarim-elestirmeni` review of the
-      terminal redesign (see the newest HANDOVER entry).
+- [ ] Design review 1 (2026-11-29), quick fixes, one round:
+      phone pulse strip shows a cut half item: show 3 items on phones or fade
+      the edge; drop the repeated "kapanış" under every list price (show the
+      time only for live prices, header "Fiyat"); one percent format everywhere
+      ("-23%", not "%-23"); selected list row = 2px amber left line, not an
+      amber fill (it competes with the menu); "Yapı" column → "Eğilim" with
+      plain ▲/▼ coloured text instead of filled pills.
+- [ ] Design review 1, naming and copy: one name per concept (Eğilim, Geri
+      alım, Portföy Lab); move "Haftalık rapor" into the Analiz group (a
+      one-item group wastes space); top bar: "Haftalık" label before the
+      figures and a space after ▲/▼; shorten long screen labels so counts stay
+      aligned; notes max 70ch, one shared "yatırım tavsiyesi değildir" footer
+      instead of three; AI summary headings in sentence case, model id only in
+      a title attribute; stock file price note to one line.
+- [ ] Design review 1, views: factors chart y axis at round values
+      (50/100/200/400) and spacing under the description; Portföy Lab empty
+      state in one sentence, Turkish decimal comma in inputs, aligned labels;
+      weekly report: keep units with numbers (&nbsp;), equal card heights,
+      "127 yükselen, 471 düşen"; sectors: hide empty "Günlük" and "Günün en
+      iyileri" columns, sector names as plain links; stock file: quant risk
+      figures as a label/value grid, sentence-case labels instead of ALL CAPS,
+      "Karşılaştır" and "← Listeye dön" on one line on phones; tablet 1024:
+      hide one more list column so nothing is cut; dark theme: lighter
+      --bad text on pills and lighter menu counts (≥4.5:1).
 - [ ] Stock file as tabs that fit the terminal: Özet (price, key figures,
       quant profile), Olaylar (KAP boxes), Kurumlar (broker views, ideas,
       takas), Mali tablolar, Skor kartı, Smart money. Today the boxes stack.
@@ -37,3 +59,4 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 ## Bitti
 
 - [x] Terminal redesign, weekly series dedupe, after-close change (2026-11-29)
+- [x] Phone views no longer scroll sideways (absolute `.sr` helpers were positioned against the page) (2026-11-29)
