@@ -11,6 +11,23 @@ if [ ! -d "$root/data/smc" ]; then
     git -C "$root" archive FETCH_HEAD smc 2>/dev/null | tar -x -C "$work" || true
   fi
 fi
+# Delayed prices (live.json) are not committed: a hand publish from a checkout
+# with an old copy must not replace the newer one CI already published.
+if git -C "$root" fetch -q --depth 1 origin gh-pages 2>/dev/null && git -C "$root" show FETCH_HEAD:live.json > "$work/.published-live.json" 2>/dev/null; then
+  python3 - "$work/live.json" "$work/.published-live.json" <<'PY'
+import json, shutil, sys
+mine, published = sys.argv[1], sys.argv[2]
+def stamp(p):
+    try:
+        return json.load(open(p)).get('fetchedAt') or ''
+    except (OSError, ValueError):
+        return ''
+if stamp(published) > stamp(mine):
+    shutil.copy(published, mine)
+    print('live.json: yayındaki daha yeni sürüm korundu')
+PY
+fi
+rm -f "$work/.published-live.json"
 cd "$work"
 git init -q -b gh-pages
 git add -A

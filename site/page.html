@@ -48,7 +48,10 @@ a { color: var(--accent); }
 .brand h1 { font: 700 30px/1 var(--display); letter-spacing: -0.01em; margin: 0; }
 .brand p { margin: 6px 0 0; color: var(--ink2); max-width: 62ch; }
 .facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 16px 0 0; padding: 12px 0; border-block: 1px solid var(--line); }
-.facts div { display: flex; gap: 8px; align-items: baseline; }
+.facts div, .facts .pulse { display: flex; gap: 8px; align-items: baseline; }
+.facts .pulse { background: none; border: 0; padding: 2px 0; cursor: pointer; color: inherit; font: inherit; text-align: left; }
+.facts .pulse:hover span { color: var(--accent); text-decoration: underline; }
+@media (max-width: 640px) { .facts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 18px; } .facts::-webkit-scrollbar { display: none; } .facts .pulse { flex: 0 0 auto; } .facts .pulse span { white-space: nowrap; } }
 .facts b { font: 500 17px var(--mono); }
 .facts span { color: var(--ink2); font-size: 13px; }
 
@@ -1281,6 +1284,22 @@ function loadLive() {
     if (changed && rows.length) { renderRegister(); renderLiveStamp(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); } }
   }).catch(() => {});
 }
+// Header strip: the day at a glance; each item opens the matching filter or view.
+function renderPulse() {
+  const f = DATA.meta.summary?.facts, wk = daysAgo(7);
+  const items = [];
+  if (f?.breadth) items.push([`${f.breadth.up} / ${f.breadth.down}`, `yükselen / düşen (${esc(new Date(f.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }))})`, 'feed']);
+  items.push([rows.filter(recentBuyback).length, 'şirkette geri alım (1 ay)', 'f:bb']);
+  items.push([rows.filter(insiderBuy).length, 'şirkette patron alımı (30 gün)', 'f:ins']);
+  const ideas = rows.reduce((a, r) => a + (r.ti || []).filter(x => (x.d || '') >= wk && has(x.s)).length, 0);
+  if (ideas) items.push([ideas, 'stoplu kurum önerisi (7 gün)', 'weekly']);
+  const tk = Object.keys(DATA.meta.takas?.rows || {}).length;
+  if (tk) items.push([tk, 'hissede takas değişimi', 'weekly']);
+  items.push([rows.filter(r => (r.q?.s?.compositeSN ?? 0) >= 80 && liquid(r)).length, 'likit hisse faktör skoru 80+', 'factors']);
+  const H = DATA.meta.health;
+  if (H) { const bad = H.checks.filter(c => !c.ok).length; items.push([bad ? `${bad} ⚠` : '✓', bad ? 'kaynak gecikmede' : `${H.checks.length} veri kaynağı güncel`, 'health']); }
+  $('facts').innerHTML = items.map(([n, t, go]) => `<button type="button" class="pulse" data-go="${go}"><b>${typeof n === 'number' ? N0.format(n) : n}</b><span>${t}</span></button>`).join('');
+}
 function renderLiveStamp() {
   const el = $('liveStamp');
   if (!el || !LIVE_PX?.prices) return;
@@ -1683,6 +1702,13 @@ $('chips').addEventListener('click', e => {
 });
 window.addEventListener('hashchange', fromHash);
 window.addEventListener('popstate', fromHash);
+$('facts').addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  const go = b.dataset.go;
+  if (go.startsWith('f:')) { showView('list'); state.screens = new Set([go.slice(2)]); syncChips(); renderRegister(); $('register').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else if (go === 'health') { const h = $('health'); if (h) { h.open = true; h.scrollIntoView({ behavior: 'smooth' }); } }
+  else showView(go);
+});
 // "/" jumps to the search box from anywhere except a text field.
 window.addEventListener('keydown', e => {
   if (e.key !== '/' || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return;
@@ -1697,9 +1723,7 @@ Promise.all([fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status)
   DATA = data;
   rows = data.companies;
   for (const r of rows) { r.d = derive(r); r.key = fold(`${r.c} ${r.alt?.join(' ') || ''} ${r.n} ${r.sn || ''}`); }
-  const withHist = rows.filter(r => r.h).length, five = rows.filter(r => r.h && r.h.p.filter(p => p.endsWith('/12')).length >= 5).length, snap = rows.filter(r => r.snap).length;
-  $('facts').innerHTML = [[rows.length, 'ihraççı'], [withHist, 'şirkette geçmiş tablo'], [five, 'şirkette 5+ yıl sonu'], [snap, 'şirkette 2026/9 özeti'], [rows.filter(r => r.h?.w).length, 'veri uyarısı'], [Object.keys(ANALYSES).length, 'hazır analiz']]
-    .map(([n, t]) => `<div><b>${N0.format(n)}</b><span>${t}</span></div>`).join('');
+  renderPulse();
   const sectors = [...new Set(rows.map(r => r.s).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
   $('sector').innerHTML = '<option value="">Tüm sektörler</option>' + sectors.map(s => `<option>${esc(s)}</option>`).join('');
   const chip = ([k, label]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === 'all'}">${label}</button>`;

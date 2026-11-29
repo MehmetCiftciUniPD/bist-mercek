@@ -18,6 +18,12 @@ Newest entry first. Each agent adds an entry when it finishes a piece of work.
   `<main>` landmark, darker `--muted`/`--neg`, `--violet` token, visually
   hidden `.sr` header text, scrollable tables get `tabindex` and a label via a
   MutationObserver.
+- Search folds Turkish letters (`fold`), views have links (`#/faktorler`,
+  `#/haftalik`, ...; `VIEW_SLUG`) with back-button support, "/" focuses search.
+- Header strip is a clickable market pulse (`renderPulse`): breadth, buybacks,
+  insider buys, stop-loss ideas, takas, factor names, data health.
+- `publish-site.sh` keeps the published `live.json` when it is newer than the
+  local one (a hand publish on 28 Nov had replaced CI's prices with a 23 Nov copy).
 - Five read-only review agents added from VoltAgent and wshobson collections
   (see docs/THIRD_PARTY_AGENTS.md).
 
