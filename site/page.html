@@ -1117,6 +1117,15 @@ function showView(v, fromLink) {
   if (v === 'weekly') renderWeekly();
   if (v === 'feed') renderFeed(); if (v === 'sectors') renderSectors(); if (v === 'compare') renderCompare();
 }
+// Statement period of the figures shown, from KAP's own publication record (statement-registry.py).
+function statementNote(r) {
+  const f = r.fs; if (!f?.p) return '';
+  const d = x => x ? esc(new Date(x).toLocaleDateString('tr-TR')) : '';
+  const label = p => p ? `${p.split('/')[0]}/${p.split('/')[1]}${f.off ? ' (mali yıl takvim yılı değil)' : ''}` : '';
+  const link = f.url ? ` <a href="${esc(f.url)}" target="_blank" rel="noreferrer">KAP bildirimi ↗</a>` : '';
+  if (f.st === 'pending') return `<p class="note" style="color:var(--accent)"><b>Mali tablolar:</b> sitedeki rakamlar ${label(f.p)} döneminden. KAP'ta daha yeni dönem var: ${label(f.kap)}, ${d(f.kapPub)} tarihinde yayımlandı; henüz işlenmedi.${link}</p>`;
+  return `<p class="note"><b>Mali tablolar:</b> ${label(f.p)} dönemi${f.pub ? `, KAP'ta ${d(f.pub)} tarihinde yayımlandı` : ''}.${link}</p>`;
+}
 function openCode(code) {
   const r = rows.find(x => x.c === code); if (!r) return;
   showView('list'); select(r);
@@ -1365,7 +1374,7 @@ function renderFile(r) {
   const quote = [[lp ? 'Fiyat · 15 dk gecikmeli' : 'Fiyat · son kapanış', lp ? `${N2.format(lp.p)} TL <small class="${lp.chg >= 0 ? 'up' : 'down'}">${lp.chg >= 0 ? '▲' : '▼'} %${N2.format(Math.abs(lp.chg))} · ${esc(lp.time)}</small>` : has(r.px) ? N2.format(r.px) + ' TL' : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? pct(r.ytd) : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2>${starBtn(r.c)}${esc(r.c)}</h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
-    <div class="quote">${quote}</div><p class="note">${lp ? `Gecikmeli fiyat Yahoo Finance'ten alınır ve son resmî kapanışa (${N2.format(r.px)} TL) göre değişimi gösterir. ` : ''}Piyasa değeri ve çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışı${m.priceFetchedAt ? ` (${new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })} itibarıyla alındı; her iş günü kapanıştan sonra yenilenir)` : ''}. <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a></p>`;
+    <div class="quote">${quote}</div><p class="note">${lp ? `Gecikmeli fiyat Yahoo Finance'ten alınır ve son resmî kapanışa (${N2.format(r.px)} TL) göre değişimi gösterir. ` : ''}Piyasa değeri ve çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışı${m.priceFetchedAt ? ` (${new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })} itibarıyla alındı; her iş günü kapanıştan sonra yenilenir)` : ''}. <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a></p>${statementNote(r)}`;
   if (h?.w) html += `<div class="warn"><b>Veri uyarısı</b>${h.w.map(esc).join('<br>')}</div>`;
   html += riskHtml(r) + spkHtml(r) + fundHtml(r) + holdingHtml(r) + insiderHtml(r) + buybackHtml(r) + quantHtml(r) + foreignHtml(r) + brokerHtml(r) + eventsHtml(r);
   const head = html + `<div class="tabs" role="tablist"><button class="tab" type="button" role="tab" data-tab="file">Mali tablolar</button><button class="tab" type="button" role="tab" data-tab="score">Temel analiz skor kartı</button><button class="tab" type="button" role="tab" data-tab="smc">Smart money</button></div>`;

@@ -140,6 +140,7 @@ def companies():
             seen[((x['b'] or '').lower(), x['d'], x['e'], x['s'])] = x
         idea_by_code[code] = list(seen.values())
     karne = load('broker-scorecard.json') if (DATA / 'broker-scorecard.json').exists() else {'ideas': {}, 'brokers': {}}
+    registry = load('statement-registry.json') if (DATA / 'statement-registry.json').exists() else {'companies': {}}
     judged = {(x['broker'], x['code'], x['date'], x['entry']): x for x in karne['ideas'].values()}
     for code, lst in idea_by_code.items():
         for x in lst:
@@ -193,6 +194,7 @@ def companies():
     ins_from = (datetime.now(timezone.utc) + timedelta(hours=3) - timedelta(days=45)).strftime('%Y-%m-%d')
     for issuer in uni['companies']:
         codes = issuer['codes']
+        statement = registry['companies'].get(codes[0])
         code = max(codes, key=lambda c: quotes.get(c, {}).get('marketCap') or -1)
         q = quotes.get(code, {})
         row = {'c': code, 'n': issuer['name'], 'sn': q.get('name'), 's': q.get('sector'), 'seg': issuer['segments'],
@@ -217,6 +219,13 @@ def companies():
             row['sc'] = card
         if code in smc:
             row['smc'] = smc[code]
+        if statement:
+            # Statement period of the data shown vs the latest on KAP, with first publication times.
+            per = statement['periods']
+            row['fs'] = {'p': statement['normalized'], 'kap': statement['kapLatest'], 'st': statement['status'],
+                         'off': statement.get('offCalendar') or None,
+                         'pub': (per.get(statement['normalized']) or [None])[0], 'kapPub': (per.get(statement['kapLatest']) or [None])[0],
+                         'url': registry['notice'].format(per[statement['kapLatest']][1]) if statement['kapLatest'] else None}
         series = weekly.get(code)
         if series:
             last = series['d'][-1]

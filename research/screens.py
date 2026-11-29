@@ -35,7 +35,8 @@ ISTANBUL = timezone(timedelta(hours=3))
 EPOCH = date(1970, 1, 1)
 HOLD = 21
 LIQ_CUT = 0.30
-AVAILABLE = {'12': (4, 1), '9': (11, 15), '6': (9, 1), '3': (5, 15)}
+import point_in_time  # noqa: E402
+AVAILABILITY = point_in_time.Availability()
 
 S = lambda authors, year, title, finding: {'authors': authors, 'year': year, 'title': title, 'finding': finding}
 SCREENS = [
@@ -151,9 +152,7 @@ def statements(hist):
     for code, h in hist.items():
         rows = []
         for i, period in enumerate(h['periods']):
-            year, month = period.split('/')
-            m, d = AVAILABLE.get(month, (12, 31))
-            avail = date(int(year) + (1 if month == '12' else 0), m, d)
+            avail = AVAILABILITY(code, period)   # first KAP publication + 1 day; estimate before Sep 2021
             rows.append((avail, period, {k: (v[i] if i < len(v) else None) for k, v in h['values'].items()}))
         out[code] = sorted(rows)
     return out
@@ -457,7 +456,7 @@ def main():
                     'bt': bt})
     OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
                                'asOf': (EPOCH + timedelta(days=last_day)).isoformat(), 'universe': len(liquid or []),
-                               'hold': HOLD, 'liquidityCut': LIQ_CUT, 'screens': out}, ensure_ascii=False, separators=(',', ':')) + '\n')
+                               'hold': HOLD, 'liquidityCut': LIQ_CUT, 'availability': AVAILABILITY.summary(), 'screens': out}, ensure_ascii=False, separators=(',', ':')) + '\n')
     for x in out:
         bt = x['bt']
         print(f"{x['name'][:28]:28s} bugün {len(x['members']):3d}" + (f" · {bt['months']} ay, ort. {bt['avgCount']} hisse, aylık fazla {bt['excess']:+.2f}%, isabet %{bt['hit']}, t={bt['t']}, XU100'e göre {bt['excessXu']}" if bt else ' · test yok'))

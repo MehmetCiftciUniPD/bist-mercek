@@ -44,7 +44,8 @@ LIQUIDITY_CUT = 0.30
 FACTORS = ['composite', 'compositeSN', 'momentum', 'value', 'quality', 'lowvol', 'size', 'reversal']
 COST = 0.002        # per side, commission + spread + slippage
 DAILY = Path('/tmp/mercek-daily.json.gz')
-AVAILABLE = {'12': (4, 1), '9': (11, 15), '6': (9, 1), '3': (5, 15)}   # period month -> (month, day) of next availability
+import point_in_time  # noqa: E402
+AVAILABILITY = point_in_time.Availability()
 
 
 def load(name):
@@ -113,9 +114,7 @@ def statements(hist):
     for code, h in hist.items():
         rows = []
         for i, period in enumerate(h['periods']):
-            year, month = period.split('/')
-            m, d = AVAILABLE.get(month, (12, 31))
-            avail = date(int(year) + (1 if month == '12' else 0), m, d)
+            avail = AVAILABILITY(code, period)   # first KAP publication + 1 day; estimate before Sep 2021
             rows.append((avail, period, {k: v[i] for k, v in h['values'].items() if i < len(v)}))
         out[code] = sorted(rows)
     return out
@@ -369,7 +368,7 @@ def main():
     bt = backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv)
 
     OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'asOf': day(grid[last]).isoformat(),
-                               'method': {'step': STEP, 'liquidityCut': LIQUIDITY_CUT, 'lags': AVAILABLE},
+                               'method': {'step': STEP, 'liquidityCut': LIQUIDITY_CUT, 'availability': AVAILABILITY.summary()},
                                'risk': risk, 'scores': today, 'backtest': bt}, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f"risk {len(risk)} · skor {len(today)} · test {bt['years']} yıl, ortalama {bt['avgStocks']} hisse")
     for f, v in bt['factors'].items():
