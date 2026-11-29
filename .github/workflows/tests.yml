@@ -1,0 +1,22 @@
+name: tests
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q numpy pandas pytest
+      - name: Syntax of every research script
+        run: python -m py_compile research/*.py
+      - name: Financial and parser regression tests (offline fixtures)
+        run: python -m pytest -q tests

@@ -49,6 +49,25 @@ def performance(series, marks):
     return {'tl': round(p1 / p0 - 1, 4), 'usd': round((p1 / u1) / (p0 / u0) - 1, 4), 'rel': round((p1 / p0) / (x1 / x0) - 1, 4)}
 
 
+def dedupe_insider_trades(trades):
+    """One row per trade.
+
+    The same trade is often filed more than once: by the insider and by the
+    company (whose "share after" may differ slightly), and by each member of a
+    group acting together (same amounts, same shares before and after). Insider
+    filings are keyed by day, amounts and shares before/after; a company filing
+    is dropped when an insider filed the same day and amounts.
+    """
+    unique, seen = {}, set()
+    for x in sorted(trades, key=lambda x: not x['who']):
+        if x['who']:
+            unique.setdefault((x['date'], x['buy'], x['sell'], x.get('startPct'), x.get('endPct')), x)
+            seen.add((x['date'], x['buy'], x['sell']))
+        elif (x['date'], x['buy'], x['sell']) not in seen:
+            unique.setdefault((x['date'], x['buy'], x['sell'], None, x.get('endPct')), x)
+    return list(unique.values())
+
+
 def companies():
     # The dated snapshot belongs to the Mercek app; the public site prefers the refreshed one.
     latest = 'market-latest.json' if (DATA / 'market-latest.json').exists() else 'market-2026-11-09.json'
@@ -231,19 +250,8 @@ def companies():
         ft = sorted((x for c in codes for x in ft_by_code.get(c, [])), key=lambda x: x['date'], reverse=True)
         if ft:
             row['ft'] = ft[:8]
-        # The same trade is often filed more than once: by the insider and by the
-        # company (whose "share after" may differ slightly), and by each member of
-        # a group acting together (same amounts, same shares before and after).
-        # Keep one: insider filings by day, amounts and shares before/after; a
-        # company filing is dropped when an insider filed the same day and amounts.
-        unique, seen = {}, set()
-        for x in sorted((x for c in codes for x in ins_by_code.get(c, [])), key=lambda x: not x['who']):
-            if x['who']:
-                unique.setdefault((x['date'], x['buy'], x['sell'], x.get('startPct'), x.get('endPct')), x)
-                seen.add((x['date'], x['buy'], x['sell']))
-            elif (x['date'], x['buy'], x['sell']) not in seen:
-                unique.setdefault((x['date'], x['buy'], x['sell'], None, x.get('endPct')), x)
-        trades_here = sorted(unique.values(), key=lambda x: x['date'], reverse=True)
+        unique = dedupe_insider_trades(x for c in codes for x in ins_by_code.get(c, []))
+        trades_here = sorted(unique, key=lambda x: x['date'], reverse=True)
         if trades_here:
             # Every trade of the last 45 days (the 30-day net needs all of them), at least 10.
             recent = [x for x in trades_here if x['date'] >= ins_from]

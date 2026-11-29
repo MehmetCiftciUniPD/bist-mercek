@@ -154,5 +154,12 @@ jobs:
             git pull -q --rebase -X theirs origin main || git rebase --abort
             git push origin HEAD:main
           fi
+      - name: Testler (yayın öncesi)
+        id: tests
+        run: |
+          pip install -q pytest || true
+          python -m py_compile research/*.py
+          python -m pytest -q tests
       - name: Siteyi yayınla
+        if: steps.tests.outcome == 'success'
         run: bash research/publish-site.sh

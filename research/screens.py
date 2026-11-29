@@ -164,6 +164,36 @@ def g(x, k):
     return v if isinstance(v, (int, float)) and math.isfinite(v) else None
 
 
+def sga(x):
+    """Selling, general and administrative expense; None when neither line is reported."""
+    parts = [abs(v) for v in (g(x, 'adminExpense'), g(x, 'marketingExpense')) if v is not None]
+    return sum(parts) if parts else None
+
+
+def piotroski(a, b):
+    """Piotroski F-score (0-9) from two consecutive annual statements; None if any input is unknown.
+
+    A reported zero counts as zero; a missing line makes the score unknown
+    instead of silently passing or failing a test.
+    """
+    need = {k: (g(a, k), g(b, k)) for k in ('assets', 'netIncome', 'longDebt', 'currentAssets',
+                                              'currentLiabilities', 'grossProfit', 'revenue')}
+    cfo, issued = g(a, 'ocf'), g(a, 'capitalIncrease')
+    if cfo is None or issued is None or any(x is None for pair in need.values() for x in pair):
+        return None
+    (ta, tb), (ni, ni0) = need['assets'], need['netIncome']
+    if ta <= 0 or tb <= 0 or not need['currentLiabilities'][0] or not need['currentLiabilities'][1] \
+            or not need['revenue'][0] or not need['revenue'][1]:
+        return None
+    roa, roa0 = ni / ta, ni0 / tb
+    lev, lev0 = need['longDebt'][0] / ta, need['longDebt'][1] / tb
+    cr, cr0 = (need['currentAssets'][0] / need['currentLiabilities'][0], need['currentAssets'][1] / need['currentLiabilities'][1])
+    gm, gm0 = need['grossProfit'][0] / need['revenue'][0], need['grossProfit'][1] / need['revenue'][1]
+    at, at0 = need['revenue'][0] / ta, need['revenue'][1] / tb
+    tests = [roa > 0, cfo > 0, roa > roa0, cfo > ni, lev < lev0, cr > cr0, issued <= 0, gm > gm0, at > at0]
+    return sum(tests)
+
+
 def fundamentals(rows, when, mcap):
     """Ratios from the statements known at `when` (annual pairs for change tests)."""
     known = [r for r in rows if r[0] <= when]
@@ -178,39 +208,34 @@ def fundamentals(rows, when, mcap):
     if not ta or ta <= 0:
         return out
     eq = g(latest, 'equity')
-    debt = (g(latest, 'longDebt') or 0) + (g(latest, 'shortDebt') or 0)
-    cash = g(latest, 'cash') or 0
+    # A missing line is unknown, not zero (KAP tables report a real zero as 0;
+    # null comes with whole statements in another template, mostly banks).
+    debt = None if g(latest, 'longDebt') is None and g(latest, 'shortDebt') is None \
+        else (g(latest, 'longDebt') or 0) + (g(latest, 'shortDebt') or 0)
+    cash = g(latest, 'cash')
     ebit = g(a, 'operating')
     # Piotroski (ratios, so TMS 29 restatement matters less)
     if b and g(b, 'assets'):
         tb = b['assets']
-        roa, roa0 = (ni or 0) / ta, (g(b, 'netIncome') or 0) / tb
-        lev, lev0 = (g(a, 'longDebt') or 0) / ta, (g(b, 'longDebt') or 0) / tb
-        cr = (g(a, 'currentAssets') or 0) / g(a, 'currentLiabilities') if g(a, 'currentLiabilities') else None
-        cr0 = (g(b, 'currentAssets') or 0) / g(b, 'currentLiabilities') if g(b, 'currentLiabilities') else None
-        gm = g(a, 'grossProfit') / g(a, 'revenue') if g(a, 'grossProfit') is not None and g(a, 'revenue') else None
-        gm0 = g(b, 'grossProfit') / g(b, 'revenue') if g(b, 'grossProfit') is not None and g(b, 'revenue') else None
-        at, at0 = (g(a, 'revenue') or 0) / ta, (g(b, 'revenue') or 0) / tb
-        tests = [roa > 0, (cfo or 0) > 0, roa > roa0, (cfo or 0) > (ni or 0), lev < lev0,
-                 cr is not None and cr0 is not None and cr > cr0, (g(a, 'capitalIncrease') or 0) <= 0,
-                 gm is not None and gm0 is not None and gm > gm0, at > at0]
-        if g(a, 'revenue') and g(b, 'revenue'):
-            out['f'] = sum(tests)
+        f = piotroski(a, b)
+        if f is not None:
+            out['f'] = f
         # Beneish M-score (8 variables)
         try:
             rec, rec0 = g(a, 'receivables'), g(b, 'receivables')
             s1, s0 = a['revenue'], b['revenue']
             dsri = (rec / s1) / (rec0 / s0)
+            gm, gm0 = a['grossProfit'] / s1, b['grossProfit'] / s0
             gmi = gm0 / gm
             aqi = (1 - (a['currentAssets'] + a['ppe']) / ta) / (1 - (b['currentAssets'] + b['ppe']) / tb)
             sgi = s1 / s0
             dep1, dep0 = abs(a['depreciation']), abs(b['depreciation'])
             depi = (dep0 / (dep0 + b['ppe'])) / (dep1 / (dep1 + a['ppe']))
-            sga1 = abs(a.get('adminExpense') or 0) + abs(a.get('marketingExpense') or 0)
-            sga0 = abs(b.get('adminExpense') or 0) + abs(b.get('marketingExpense') or 0)
+            sga1 = sga(a)
+            sga0 = sga(b)
             sgai = (sga1 / s1) / (sga0 / s0)
             lvgi = ((a['currentLiabilities'] + a['noncurrentLiabilities']) / ta) / ((b['currentLiabilities'] + b['noncurrentLiabilities']) / tb)
-            tata = ((ni or 0) - (cfo or 0)) / ta
+            tata = (ni - cfo) / ta   # TypeError (skipped) when either is unknown
             # SGI enters later relative to the market median: in high inflation
             # nominal sales growth alone would push a third of BIST over the line.
             rest = -4.84 + 0.92 * dsri + 0.528 * gmi + 0.404 * aqi + 0.115 * depi - 0.172 * sgai + 4.679 * tata - 0.327 * lvgi
@@ -221,26 +246,31 @@ def fundamentals(rows, when, mcap):
     # Altman Z'' (emerging markets)
     try:
         wc = a['currentAssets'] - a['currentLiabilities']
-        re_ = (a.get('priorYearsEarnings') or 0) + (a.get('restrictedReserves') or 0) + (a.get('periodEarnings') or 0)
+        # Retained earnings: the three equity lines that hold them; a statement
+        # without the prior-years line is skipped rather than read as zero.
+        if g(a, 'priorYearsEarnings') is None or ebit is None:
+            raise TypeError
+        re_ = a['priorYearsEarnings'] + (g(a, 'restrictedReserves') or 0) + (g(a, 'periodEarnings') or 0)
         tl = a['currentLiabilities'] + a['noncurrentLiabilities']
-        out['z'] = 6.56 * wc / ta + 3.26 * re_ / ta + 6.72 * (ebit or 0) / ta + 1.05 * a['equity'] / tl
+        out['z'] = 6.56 * wc / ta + 3.26 * re_ / ta + 6.72 * ebit / ta + 1.05 * a['equity'] / tl
     except (TypeError, ZeroDivisionError, KeyError):
         pass
     if g(a, 'grossProfit') is not None:
         out['gp'] = a['grossProfit'] / ta
     if ni is not None and cfo is not None:
         out['acc'] = (ni - cfo) / ta
-    if mcap and ebit is not None and g(a, 'currentAssets') is not None and g(a, 'ppe') is not None:
+    if mcap and ebit is not None and debt is not None and cash is not None and g(a, 'currentAssets') is not None \
+            and g(a, 'currentLiabilities') is not None and g(a, 'cash') is not None and g(a, 'ppe') is not None:
         ev = mcap + debt - cash
-        capital = (a['currentAssets'] - a['currentLiabilities'] - (g(a, 'cash') or 0)) + a['ppe']
+        capital = (a['currentAssets'] - a['currentLiabilities'] - a['cash']) + a['ppe']
         if ev > 0 and capital > 0:
             out['ey'], out['roc'] = ebit / ev, ebit / capital
     if mcap and eq and eq > 0:
         out['pb'] = mcap / eq
     if mcap and ni and ni > 0:
         out['pe'] = mcap / ni
-    if g(a, 'currentLiabilities'):
-        out['cr'] = (g(a, 'currentAssets') or 0) / a['currentLiabilities']
+    if g(a, 'currentLiabilities') and g(a, 'currentAssets') is not None:
+        out['cr'] = a['currentAssets'] / a['currentLiabilities']
     return out
 
 
