@@ -5,6 +5,16 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
+- [~] (2026-11-29 09:20) Data correctness audit 1: the three named suspect
+      screens: "Devre kesici 5+ (30 gün)" = 221 companies, "İndirim
+      bölgesinde" = 521 of 601, "1 yılda BIST 100'ü geçen". Check each against
+      its source and definition with 5 sample companies; fix the code.
+- [ ] Data correctness audit 2 (owner found the IPO list wrong): for every
+      other left-column screen and every stock-file box, check 5 sample
+      companies against an independent public source (KAP notice page, İş
+      Yatırım, Yahoo) and the definition in the code: dividend amounts,
+      buyback ratios, insider net (company vs insider filings). Fix the code,
+      not the numbers; log what was checked.
 - [ ] Indicator lab, next: per-indicator chart of monthly excess; show the
       look-ahead verdict and today's marks in the stock file ("Bugün işaret
       veren indikatörler"); test the contrarian reading of the 26 negative
@@ -15,14 +25,6 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       Mohanram G-score; dividend yield (Dogs). For each screen show a small
       chart of cumulative excess return by month on its card, and a "net of
       0.2% costs" figure.
-- [ ] Data correctness audit (owner found the IPO list wrong): for every
-      left-column screen and every stock-file box, check 5 sample companies
-      against an independent public source (KAP notice page, İş Yatırım,
-      Yahoo) and the definition in the code. Suspects: "Devre kesici 5+ (30
-      gün)" = 221 companies (count notices, not days?), "İndirim bölgesinde"
-      = 521 of 601, "1 yılda BIST 100'ü geçen" (perf after the weekly dedupe),
-      dividend amounts, buyback ratios, insider net (company vs insider
-      filings). Fix the code, not the numbers; log what was checked.
 - [x] (2026-11-29) Design review 1, quick fixes:
       phone pulse strip shows a cut half item: show 3 items on phones or fade
       the edge; drop the repeated "kapanış" under every list price (show the
