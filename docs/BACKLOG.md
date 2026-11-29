@@ -5,7 +5,7 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
-- [ ] Design review 1 (2026-11-29), quick fixes, one round:
+- [~] Design review 1 (2026-11-29), quick fixes, one round:
       phone pulse strip shows a cut half item: show 3 items on phones or fade
       the edge; drop the repeated "kapanış" under every list price (show the
       time only for live prices, header "Fiyat"); one percent format everywhere
