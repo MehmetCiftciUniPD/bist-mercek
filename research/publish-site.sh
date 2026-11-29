@@ -22,10 +22,12 @@ def last_bar(p):
         return json.loads(p.read_text())['bars']['d'][-1]
     except (OSError, ValueError, KeyError, IndexError):
         return -1
+# With a local build, a missing file is a share SMC rejected on purpose: do not bring it back.
+local = any(mine.glob('*.json'))
 kept = 0
 for path in published.glob('*.json'):
     target = mine / path.name
-    if last_bar(path) > last_bar(target):
+    if (target.exists() or not local) and last_bar(path) > last_bar(target):
         shutil.copy(path, target)
         kept += 1
 if kept:
