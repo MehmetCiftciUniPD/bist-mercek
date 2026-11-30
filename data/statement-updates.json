@@ -1,0 +1,188 @@
+{
+"entries": [
+{
+"code": "ARENA",
+"period": "2026/6",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-11-18T18:44",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=ARENA&exchange=TRY&financialGroup=XI_29&year1=2026&period1=6&year2=2025&period2=6&year3=2025&period3=12&year4=2026&period4=6",
+"documentHash": "f9de6ee52f2196d6df715eab2e3dbd9b2ead740deb16af3534d5012f3440cdde",
+"restated": 4
+},
+{
+"code": "ATSYH",
+"period": "2026/9",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-11-24T18:44",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=ATSYH&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=9&year3=2026&period3=6&year4=2026&period4=9",
+"documentHash": "5e3efb1d62d931cfa912cfaf115157fc449592f104ca4bec7a366133667ce052",
+"restated": 2
+},
+{
+"code": "BALSU",
+"period": "2026/3",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-11-10T06:59",
+"result": "skipped",
+"reason": "mali yıl takvim yılı değil; elle kontrol"
+},
+{
+"code": "BFREN",
+"period": "2026/9",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-11-16T18:25",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=BFREN&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=9&year3=2026&period3=6&year4=2026&period4=9",
+"documentHash": "1b2d580f4e6e09aad58080590ef4c3d71b0cb8b17619c1f78ea6e620fc13b0b6",
+"restated": 2
+},
+{
+"code": "BJKAS",
+"period": "2026/3",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-10-12T23:10",
+"result": "skipped",
+"reason": "mali yıl takvim yılı değil; elle kontrol"
+},
+{
+"code": "BURVA",
+"period": "2026/9",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-11-16T18:17",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=BURVA&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=9&year3=2026&period3=6&year4=2026&period4=9",
+"documentHash": "f264233d7c6ccd7c00d836c5ae58cb128d335e6e43e31554dc98dcec18766928",
+"restated": 2
+},
+{
+"code": "DOGUB",
+"period": "2026/9",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-11-13T18:28",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=DOGUB&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=9&year3=2026&period3=6&year4=2026&period4=9",
+"documentHash": "030535ca22d952f87fa97704305a0333e87c3ceac0594cc4e26085171df0fdf1",
+"restated": 2
+},
+{
+"code": "FENER",
+"period": "2026/3",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-10-12T18:27",
+"result": "skipped",
+"reason": "mali yıl takvim yılı değil; elle kontrol"
+},
+{
+"code": "GSRAY",
+"period": "2026/3",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-10-12T23:44",
+"result": "skipped",
+"reason": "mali yıl takvim yılı değil; elle kontrol"
+},
+{
+"code": "HUBVC",
+"period": "2026/9",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-11-10T18:16",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=HUBVC&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=9&year3=2026&period3=6&year4=2026&period4=9",
+"documentHash": "1025465b283bb09783b592914d3e87f50f4bae851104f1cd8020de4b60b86db7",
+"restated": 2
+},
+{
+"code": "KAYSE",
+"period": "2026/3",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-09-09T18:10",
+"result": "skipped",
+"reason": "mali yıl takvim yılı değil; elle kontrol"
+},
+{
+"code": "LKMNH",
+"period": "2026/9",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-11-16T08:00",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=LKMNH&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=9&year3=2026&period3=6&year4=2026&period4=9",
+"documentHash": "174065bc4493846a03ad4a48b72824592077dc71f7bbe75768e4c26c42d9dc9a",
+"restated": 2
+},
+{
+"code": "MARTI",
+"period": "2026/6",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-11-19T23:01",
+"result": "skipped",
+"reason": "mali yıl takvim yılı değil; elle kontrol"
+},
+{
+"code": "MEGAP",
+"period": "2026/3",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-06-05T23:24",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=MEGAP&exchange=TRY&financialGroup=XI_29&year1=2026&period1=3&year2=2025&period2=3&year3=2025&period3=12&year4=2026&period4=3",
+"documentHash": "458a6ef2cc19e5849321540876f4dc08481b0888e0fc6c82b59c25420237cfaa",
+"restated": 0
+},
+{
+"code": "MERKO",
+"period": "2026/3",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-10-30T18:12",
+"result": "skipped",
+"reason": "mali yıl takvim yılı değil; elle kontrol"
+},
+{
+"code": "RALYH",
+"period": "2026/9",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-11-25T18:21",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=RALYH&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=9&year3=2026&period3=6&year4=2026&period4=9",
+"documentHash": "5cfe45dac1cb6a9d504b5fceb04e3964444bca126a3d2286d77df91932d8b5c7",
+"restated": 2
+},
+{
+"code": "SAMAT",
+"period": "2026/9",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-11-19T18:17",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=SAMAT&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=9&year3=2026&period3=6&year4=2026&period4=9",
+"documentHash": "92a7962e141bc590e6de6d33a1ea2e3bf0730b496f3e07901e24982452e748fb",
+"restated": 2
+},
+{
+"code": "TMSN",
+"period": "2026/9",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-11-17T18:32",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=TMSN&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=9&year3=2026&period3=6&year4=2026&period4=9",
+"documentHash": "ff67ffe04f36bd0c9db5648b7ec2a40c4454825d25a596b5f0f35a570a138570",
+"restated": 2
+},
+{
+"code": "TSPOR",
+"period": "2026/3",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-10-12T20:00",
+"result": "skipped",
+"reason": "mali yıl takvim yılı değil; elle kontrol"
+},
+{
+"code": "USHOL",
+"period": "2026/9",
+"at": "2026-11-30T17:06+03:00",
+"kapPublished": "2026-11-19T22:53",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=USHOL&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=9&year3=2026&period3=6&year4=2026&period4=9",
+"documentHash": "d2fc43a63d93bef8e81865a20fad4f67a7fb7921757d8ab0ba8dc0d70b67588a",
+"restated": 2
+}
+]
+}

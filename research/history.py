@@ -6,6 +6,11 @@ differences are stored as warnings on the issuer.
 
 Values are stored as reported in each period's own filing, in million TL.
 Years are therefore not restated to a common purchasing power (TMS 29).
+
+A rerun keeps what is already stored (statement_store.merge_record): periods
+added by statement-update.py stay, stored values are not overwritten, and a
+value the source now reports differently becomes a version entry. Use
+`--replace` only to rebuild from scratch on purpose.
 """
 import argparse
 import hashlib
@@ -18,6 +23,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+
+import statement_store
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -209,6 +216,7 @@ def main():
     parser.add_argument('--workers', type=int, default=6)
     parser.add_argument('--offline', action='store_true')
     parser.add_argument('--limit', type=int)
+    parser.add_argument('--replace', action='store_true', help='Discard stored values and versions (rebuild from scratch)')
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     universe = json.loads((DATA / 'kap-universe.json').read_text())['companies']
@@ -245,8 +253,20 @@ def main():
                     companies[code]['warnings'] = warnings
             if count % 50 == 0 or count == len(jobs):
                 print(f'{count}/{len(jobs)} · geçmiş: {len(companies)} · açık: {len(gaps)}', flush=True)
+    old = json.loads((DATA / 'history.json').read_text()) if (DATA / 'history.json').exists() and not args.replace else {}
+    stored = old.get('companies', {})
+    versions = 0
+    for code, fresh in companies.items():
+        if code in stored:
+            versions += statement_store.merge_record(stored[code], fresh, at, fresh['source'])
+            companies[code] = stored[code]
+    for code, record in stored.items():
+        companies.setdefault(code, record)   # an issuer missing from this run keeps its stored record
+    if versions:
+        print(f'{versions} saklı değer kaynakta farklı: sürüm olarak kaydedildi')
     history = {
-        'source': CARD, 'collectedAt': at, 'unit': 'Milyon TL', 'periodOrder': PERIODS,
+        'source': CARD, 'collectedAt': at, 'unit': 'Milyon TL',
+        'periodOrder': sorted({p for c in companies.values() for p in c['periods']}, key=statement_store.sort_key),
         'note': 'Değerler her dönemin kendi raporunda yayımlandığı tutardır; yıllar ortak satın alma gücüne (TMS 29) getirilmemiştir. Ara dönem gelir ve nakit akışı kalemleri kümülatiftir.',
         'companies': dict(sorted(companies.items())),
     }

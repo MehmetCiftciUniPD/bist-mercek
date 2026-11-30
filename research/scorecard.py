@@ -7,8 +7,9 @@ Method notes are in reports/Temel analiz skor kartı yöntemleri.md. Rules:
 - Issuers are scored by template. Piotroski, Altman, Greenblatt and
   net debt / EBITDA are computed for industrial issuers only. Banks, other
   financial firms, holdings and REITs get the measures that fit them.
-- The basis is 2026/9 against 2025/9 where both exist, otherwise 2025 against
-  2024. Nine-month flows are multiplied by 12/9 wherever they are set against
+- The basis is the latest period that has the same period a year earlier
+  (2026/9 against 2025/9 today; 2026/12 against 2025/12 once annual reports
+  arrive), otherwise the latest year-end alone. Nine-month flows are multiplied by 12/9 wherever they are set against
   a balance or a market value (Altman's EBIT term, net debt / EBITDA,
   Greenblatt, cash-flow yield, return on equity and assets). Piotroski compares
   the two nine-month periods directly.
@@ -23,9 +24,31 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
-# Preferred basis first: nine months of 2026 against the same nine months of 2025,
-# otherwise the last two year-ends.
+# Reported in the output for reference; the basis is chosen per issuer by basis_for().
 BASES = [('2026/9', '2025/9', 9), ('2025/12', '2024/12', 12)]
+
+
+def period_key(period):
+    y, m = period.split('/')
+    return int(y), int(m)
+
+
+def months_between(a, b):
+    (ya, ma), (yb, mb) = period_key(a), period_key(b)
+    return (yb - ya) * 12 + (mb - ma)
+
+
+def basis_for(periods, newest):
+    """(period, same period a year earlier or None, months) — the latest comparable pair, else the latest
+    year-end; never a period more than 12 months older than the newest period in the data."""
+    have = set(periods)
+    fresh = [p for p in periods if months_between(p, newest) <= 12]
+    for period in sorted(fresh, key=period_key, reverse=True):
+        y, m = period.split('/')
+        if f'{int(y) - 1}/{m}' in have:
+            return period, f'{int(y) - 1}/{m}', int(m)
+    year_ends = sorted((p for p in fresh if p.endswith('/12')), key=period_key)
+    return (year_ends[-1], None, 12) if year_ends else None
 HOLDING_SECTORS = {'Holdingler', 'GYO', 'Yatırım Ortaklıkları'}
 BANK_SECTORS = {'Bankacılık'}
 FINANCIAL_SECTORS = {'Aracı Kurumlar', 'Fin.Kiralama ve Faktoring', 'Sigorta', 'Varlık Yönetim'}
@@ -133,17 +156,16 @@ def main():
     market = json.loads((latest if latest.exists() else DATA / 'market-2026-11-09.json').read_text())
     quotes = {q['code']: q for q in market['companies']}
     cards = {}
+    newest = max((p for record in history.values() for p in record['periods']), key=period_key)
     for code, record in history.items():
         quote = quotes.get(code, {})
         sector = quote.get('sector')
         template = classify(record, sector)
-        basis = next(((y, p, m) for y, p, m in BASES if y in record['periods'] and p in record['periods']), None)
-        if basis is None and BASES[-1][0] in record['periods']:
-            basis = (BASES[-1][0], None, 12)
-        latest = Year(record, record['periods'][-1])
+        basis = basis_for(record['periods'], newest)
+        latest = Year(record, max(record['periods'], key=period_key))
         card = {'t': template, 'sector': sector}
         if basis is None:
-            card['reason'] = '2026/9 veya 2025 yıl sonu tablosu yok'
+            card['reason'] = 'karşılaştırılabilir dönem ya da yıl sonu tablosu yok'
             cards[code] = card
             continue
         year, previous, months = basis
@@ -214,7 +236,7 @@ def main():
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
     scored = [c for c in cards.values() if c.get('f')]
     print(f"{len(cards)} şirket · şablon: " + ', '.join(f"{t} {sum(c['t'] == t for c in cards.values())}" for t in ('industrial', 'holding', 'bank', 'financial'))
-          + ' · esas: ' + ', '.join(f"{y} {sum(c.get('year') == y for c in cards.values())}" for y, _, _ in BASES)
+          + ' · esas: ' + ', '.join(f"{y} {n}" for y, n in sorted(__import__('collections').Counter(c.get('year') for c in cards.values() if c.get('year')).items()))
           + f" · F-Skor hesaplanan {len(scored)} · Altman {sum(bool(c.get('z')) for c in cards.values())} · Greenblatt {len(pool)}")
 
 
