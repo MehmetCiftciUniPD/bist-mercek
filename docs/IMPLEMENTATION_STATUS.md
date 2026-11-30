@@ -45,7 +45,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 | Valuation tab: real DCF, reverse DCF, sensitivity, justified P/B for banks; NAV note for holdings; engine unit-tested | Deployed; live smoke test passed | 20261130-153219 |
 | ABD: browser smoke test (every tab, company file, failed request) in CI, daily workflow and release; `#SYMBOL` links open on an open page | Deployed; live smoke test passed | ABD 20261130-153924 |
 | Strategy builder: JSON rules from a fixed vocabulary (no user code), next-close fills, cost scenarios, XU100 and USD comparison, 70/30 split, all-stocks test; THYAO matches an independent pandas run | Deployed; live smoke test passed | 20261130-154830 |
-| Event study (KAP statement announcements, insider buys): EW market-adjusted CAR, monthly/weekly cohort NW t, BH q, causal EAR quintiles, before/from 2025 | See the release row below | — |
+| Event study (KAP statement announcements, insider buys): EW market-adjusted CAR, monthly/weekly cohort NW t, BH q, causal EAR quintiles, before/from 2025 | Deployed; live smoke test passed | 20261130-203620 |
 
 ## Blocked / needs the owner
 - ABD SEC Form 4 / 13F: set repository variable `SEC_USER_AGENT`.
