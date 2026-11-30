@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T15:13+03:00",
+ "generatedAt": "2026-12-01T01:10+03:00",
  "source": "Yahoo Finance günlük fiyatlar",
  "brokers": {
   "Şeker Yatırım": {
@@ -936,8 +936,8 @@
    "url": "https://www.foreks.com/haber/detay/6b0681c14b18523914468c41/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-ulker-al-yapi-kredi-yatirim-25-11-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 4,
-   "result": -1.09
+   "days": 3,
+   "result": 0.94
   },
   "İş Yatırım|THYAO|2026-11-25|321.0": {
    "broker": "İş Yatırım",
@@ -1261,7 +1261,7 @@
    "url": "https://www.foreks.com/haber/detay/6b0d12e9c9bcba20caa3b9a1/FRKS/tr/analiz-hisse-onerileri-ve-gunluk-bulten-phillipcapital-30-11-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": 0.17
   },
   "Phillip Capital|TOASO|2026-11-30|255.25": {
@@ -1276,7 +1276,7 @@
    "url": "https://www.foreks.com/haber/detay/6b0d12e9c9bcba20caa3b9a1/FRKS/tr/analiz-hisse-onerileri-ve-gunluk-bulten-phillipcapital-30-11-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": 0.0
   },
   "Şeker Yatırım|ALARK|2026-11-30|105.2": {
@@ -1291,7 +1291,7 @@
    "url": "https://www.foreks.com/haber/detay/6b0d1694c9bcba20caa3b9c5/FRKS/tr/analiz-teknik-bulten-seker-yatirim-30-11-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": -0.95
   },
   "Şeker Yatırım|KCAER|2026-11-30|10.41": {
@@ -1306,7 +1306,7 @@
    "url": "https://www.foreks.com/haber/detay/6b0d1694c9bcba20caa3b9c5/FRKS/tr/analiz-teknik-bulten-seker-yatirim-30-11-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": -0.86
   },
   "Şeker Yatırım|TKNSA|2026-11-30|10.53": {
@@ -1369,7 +1369,7 @@
    "url": "https://www.foreks.com/haber/detay/6b0d1804c9bcba20caa3b9ce/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-30-11-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": 0.32
   },
   "Anadolu Yatırım|EREGL|2026-11-30|30.42": {
@@ -1384,7 +1384,7 @@
    "url": "https://www.foreks.com/haber/detay/6b0d1804c9bcba20caa3b9ce/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-30-11-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": 0.72
   }
  }
