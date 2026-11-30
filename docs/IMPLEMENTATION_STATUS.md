@@ -26,14 +26,27 @@ Initial load: 16 requests, 6.64 MB uncompressed (`data.json` 4.18 MB,
 ## Indicator lab (after the fixes)
 109 evaluated: 3 with t ≥ 2 (none above the 3.4 multiple-test threshold), 25 with t ≤ −2.
 
+## 2026-11-30 (owner: continue without approval, keep everything reversible)
+Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBACK.md`).
+| Task | State | Rollback stamp |
+|---|---|---|
+| Reversible release/rollback scripts (both repos), simulated on a local remote | Verified | — |
+| Automatic statement updates: 12 new periods (BFREN, ATSYH, USHOL…), stored values kept, TMS 29 versions (factor 1.2973), comparatives; history.py merges | Deployed and verified | 20261130-141337 |
+| Scorecard basis per issuer (2026/12 vs 2025/12 next year, never stale) | Deployed and verified | 20261130-141337 |
+| KAP vs İş Yatırım validation (531 agree, 12 differ) + data-confidence score on the stock file | Deployed and verified | 20261130-141337 |
+| Inference: Newey-West t, BH q, raw and net (lab, screens, factors) | Deployed and verified | 20261130-142329 |
+| ABD pairs: FDR + out-of-sample (0 of 717 pass; 28 exploratory); missing returns not 0% | Deployed and verified (data branch backed up) | ABD 20261130-142716 |
+| Lazy loading: initial 6.64 MB -> 3.16 MB; data.json gzip 1.17 MB -> 0.62 MB | Deployed and verified | 20261130-143443 |
+
 ## Blocked / needs the owner
 - ABD SEC Form 4 / 13F: set repository variable `SEC_USER_AGENT`.
-- Scheduled improvement task paused (it pushed to main).
+- Scheduled improvement task re-enabled on 2026-11-30 with the reversible release rule.
 
 ## Next actions (in order)
-1. BIST: parametrize `history.py` / `kap-summary.py` periods from the registry so a
-   "pending" period is normalized automatically (with versions); scorecard follows.
-2. Cross-source validation report (KAP vs İş Yatırım values) and data-confidence fields.
-3. ABD: missing-return handling in `backtest.py`; pairs FDR + out-of-sample.
-4. Execution/cost model and BH-FDR for screens and the indicator lab.
-5. Milestone 3: lazy `analyses.json`, split `data.json`.
+1. Off-calendar fiscal years (8 pending: clubs, KAYSE, MERKO…): map KAP terms to İş Yatırım labels and normalize.
+2. Walk-forward / chronological holdout for screens and the indicator lab (incl. the contrarian reading of the 3 FDR-negative indicators, selected on data before 2025 and tested after).
+3. Execution model module (cost scenarios low/base/high, ADV participation, next-session fills) shared by screens, lab and quant.
+4. Historical share counts from KAP capital-change notices (backfill) for point-in-time market value.
+5. ABD: SEC Form 4 / 13F once `SEC_USER_AGENT` is set; SEC Company Facts vs Yahoo validation.
+6. Milestone 3 rest: stock-file tabs, shared design tokens across both sites, frontend smoke tests in CI.
+7. Milestones 4–5: DCF / reverse DCF, strategy builder, unified portfolio, behavioral lab, macro scenarios.

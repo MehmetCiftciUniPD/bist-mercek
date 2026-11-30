@@ -10,12 +10,14 @@ finished, tested and published. Leave the site better or unchanged, never broken
 
 ## 0. Ground rules
 
-**Since 2026-11-29 (owner's master plan, docs/IMPLEMENTATION_PLAN.md):** work on
-`feature/mercek-research-upgrade`, never push `main`, never run
-`publish-site.sh`, never merge — the owner approves merges and deploys. Steps 1
-and 5 below that pull/push `main` or publish are replaced by: commit on the
-feature branch, push that branch, record the round in
-`docs/IMPLEMENTATION_STATUS.md`. Financial correctness comes before UI items.
+**Since 2026-11-30 (owner: "onay almana gerek yok, sadece geri dönülebilir yap"):**
+work on `feature/mercek-research-upgrade`; take the next item from
+`docs/IMPLEMENTATION_STATUS.md` → "Next actions" (financial correctness before UI);
+test (`pytest`, browser checks below); then release only with
+`bash research/release.sh` (pushes `rollback/main-*` and `rollback/pages-*`
+branches first, never force-pushes main). Never run `publish-site.sh` by hand
+and never push main directly. Record the round and its rollback stamp in
+`docs/IMPLEMENTATION_STATUS.md`. Steps 1 and 5 below are replaced by this.
 
 - Read `AGENTS.md` and the top three entries of `docs/HANDOVER.md` first.
   Another agent (Codex, other Claude sessions) may have pushed: `git pull`
