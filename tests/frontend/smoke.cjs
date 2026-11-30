@@ -1,0 +1,60 @@
+// Frontend smoke test for the built site (site/dist served at BASE_URL).
+// Exits 1 on any failure; run by .github/workflows/tests.yml after `python research/site.py`.
+const { chromium } = require('playwright');
+const BASE = process.env.BASE_URL || 'http://127.0.0.1:8799';
+const failures = [];
+const fail = msg => { failures.push(msg); console.log('FAIL', msg); };
+
+(async () => {
+  const b = await chromium.launch();
+  for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
+    const p = await b.newPage({ viewport: vp });
+    p.on('pageerror', e => fail(`${name}: page error ${e.message}`));
+    await p.goto(BASE + '/');
+    await p.waitForSelector('#register tbody tr', { timeout: 20000 });
+    const rows = await p.locator('#register tbody tr').count();
+    if (rows < 50) fail(`${name}: only ${rows} list rows`);
+    const sw = await p.evaluate(() => document.documentElement.scrollWidth);
+    if (sw > vp.width) fail(`${name}: page scrolls sideways (${sw}px)`);
+    if (name === 'desktop') {
+      // Every left-column screen: the badge equals the list count after clicking it.
+      const keys = await p.locator('.side .chip').evaluateAll(els => els.map(e => e.dataset.k));
+      for (const k of keys) {
+        if (k === 'all' || k === 'watch') continue;
+        const chip = p.locator(`.side .chip[data-k="${k}"]`);
+        await chip.click();
+        const n = (await p.locator('#count').innerText()).split(' ')[0];
+        const badge = (await chip.locator('.n').innerText()).replace(/\./g, '');
+        if (n.replace(/\./g, '') !== badge) fail(`screen ${k}: badge ${badge} but list ${n}`);
+        await chip.click();
+      }
+      console.log(`screens checked: ${keys.length}`);
+    }
+    for (const hash of ['#/akis', '#/sektorler', '#/haftalik', '#/faktorler', '#/literatur', '#/indikator-lab', '#/portfoy-lab', '#/karsilastir']) {
+      await p.goto(BASE + '/' + hash);
+      await p.waitForTimeout(1200);
+      const w = await p.evaluate(() => document.documentElement.scrollWidth);
+      if (w > vp.width) fail(`${name} ${hash}: page scrolls sideways (${w}px)`);
+      const text = await p.locator('main').innerText();
+      if (text.trim().length < 50) fail(`${name} ${hash}: view is empty`);
+    }
+    // Stock file: header, statement history from co/<CODE>.json, AI text from ai/<CODE>.json.
+    await p.goto(BASE + '/#THYAO');
+    await p.waitForTimeout(2500);
+    const file = await p.locator('#file').innerText();
+    if (!file.includes('THYAO')) fail(`${name}: THYAO file did not open`);
+    if (!/Milyon TL/.test(file)) fail(`${name}: statement history did not load`);
+    if (/yüklenemedi/i.test(file)) fail(`${name}: a detail file failed to load`);
+    await p.close();
+  }
+  // A failed detail request must show a message, not break the page.
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  p.on('pageerror', e => fail(`offline detail: page error ${e.message}`));
+  await p.route('**/co/*.json', r => r.abort());
+  await p.goto(BASE + '/#ASELS');
+  await p.waitForTimeout(2500);
+  if (!/yüklenemedi/.test(await p.locator('#file').innerText())) fail('failed detail request shows no message');
+  await b.close();
+  console.log(failures.length ? `${failures.length} failure(s)` : 'smoke test passed');
+  process.exit(failures.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });
