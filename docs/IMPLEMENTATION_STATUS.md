@@ -55,8 +55,24 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - ABD SEC Form 4 / 13F: set repository variable `SEC_USER_AGENT`.
 - Scheduled improvement task re-enabled on 2026-11-30 with the reversible release rule.
 
-## Next actions (in order)
-1. BIST: shares delisted from Borsa İstanbul are still missing from the backtests (no free delisted price source found yet); stated on every lab page.
-2. Docs: `docs/DATA_SCHEMA.md`, `docs/METHODOLOGY.md`, `docs/DATA_SOURCES.md` from the scripts' docstrings.
-3. Shared design tokens across both sites.
-4. ABD: SEC Form 4 / 13F once `SEC_USER_AGENT` is set (blocked on the owner).
+## Next actions (in order; reconciled with the master prompt on 2026-11-30)
+Financial and statistical correctness first (master prompt §27); states use §29's terms.
+
+1. **§25 Deployment reliability** — In progress. Audit both workflows: an older dataset must never overwrite a newer one; keep a last-known-good snapshot; tell partial, failed and successful collection apart; deduplicated issue alerts.
+2. **§16 Legacy vs active BIST architecture** — Not started. The dependency map, plus `AGENTS.md` / `CLAUDE.md` describing the active static site. The current `AGENTS.md` still describes the private Next.js app as the main one.
+3. **§24 Shared data contract** — Not started. Every generated dataset gets `schemaVersion`, `generatedAt`, `asOf`, `sources`, `coverage`, `validationStatus`, `methodologyVersion` and `limitations`, plus a stable company id (KAP member id / SEC CIK) next to the ticker.
+4. **Milestone 2 corporate-action validation** — Not started. Flag price jumps that no recorded split, bonus issue or dividend explains, and keep them out of backtests.
+5. **ABD data confidence per company (§8)** — Not started. Completeness, freshness and internal consistency, without SEC.
+6. **§21 Unified portfolio** — Partly done. Done: one basket with BIST and S&P 500 names, TL/USD views, optimizers and a scenario card.
+   - Missing: positions with lots, dates and cost basis; cash and dividends; transaction costs; realized and unrealized gains; EUR reporting; time- and money-weighted returns; inflation-adjusted returns; historical VaR and expected shortfall; risk contribution; sector, country and currency concentration.
+   - Also missing: out-of-sample evaluation of the optimizers, JSON/CSV import/export, and a versioned, namespaced `localStorage` schema.
+7. **§22 Behavioral lab** — Partly done. Done: the event study for statement announcements and insider buys.
+   - Missing: a market-model option with an estimation window, buyback and analyst-revision events, and CAAR confidence bands.
+   - Missing indicators: 52-week-high anchoring, MAX (lottery), abnormal volume and attention proxies.
+   - Missing: panel regressions with firm/time fixed effects and clustered standard errors, and an academic CSV/JSON export with variable definitions and provenance.
+8. **§23 Macro scenarios** — Partly done. Done: weekly OLS on BIST 100 and USD/TRY for a portfolio.
+   - Missing: the policy rate (TCMB, Fed), inflation, Brent and VIX from FRED/EVDS, using rolling or distributed-lag estimates with stationarity checks.
+   - Missing: sector sensitivities and uncertainty bands, keeping association and forecast clearly apart.
+9. **§15 Shared design system** — Not started. Shared specifications (typography, colors, number formats, tables, charts, risk and confidence indicators) while the two sites stay separate.
+10. BIST shares delisted from Borsa İstanbul are still missing from the backtests (no free source of delisted prices yet); every lab page states this.
+11. **ABD SEC Form 4 / 13F and the SEC Company Facts vs Yahoo validation** — Blocked: the owner must set `SEC_USER_AGENT` (SEC requires contact details in the User-Agent).
