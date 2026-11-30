@@ -62,3 +62,68 @@ class Availability:
     def summary(self):
         return {'actual': self.actual, 'estimated': self.estimated, 'actualAfterEstimate': self.later_than_estimate,
                 'rule': 'KAP ilk yayın gününden sonraki gün; kayıt yoksa takvim tahmini (1 Nis, 15 May, 1 Eyl, 15 Kas)'}
+
+
+def period_end_day(period):
+    """Day number (since 1970-01-01) of a period's calendar end."""
+    y, m = map(int, period.split('/'))
+    end = date(y + (m == 12), 1 if m == 12 else m + 1, 1) - timedelta(days=1)
+    return (end - date(1970, 1, 1)).days
+
+
+class Shares:
+    """Point-in-time share count in today's split-adjusted units.
+
+    value(code, day) = paid-in capital of the latest statement usable at `day`
+    (1 TL nominal per share) x every split/bonus ratio after that period's end.
+    Multiplied by a split-adjusted price it gives the market value of the
+    time: bonus issues are carried by the ratios, rights and dedicated issues
+    by the next statement's paid-in capital. Returns None when unknown; the
+    caller decides the fallback and counts it.
+    """
+
+    def __init__(self, availability=None, path=DATA / 'share-history.json', splits=DATA / 'splits.json', current=None, unit=1.0):
+        self.unit = unit   # e.g. 1e6 when callers count shares in millions
+        self.avail = availability or Availability()
+        hist = json.loads(path.read_text())['companies'] if path.exists() else {}
+        self.splits = json.loads(splits.read_text())['companies'] if splits.exists() else {}
+        self.rows = {c: sorted(((p, n) for p, n in v.items()), key=lambda x: tuple(map(int, x[0].split('/'))))
+                     for c, v in hist.items()}
+        self.used = self.missing = 0
+        # Calibration: a company is used only when its latest stored count, carried to today by the
+        # split ratios, matches today's share count (market value / price) within 2%. Otherwise the
+        # series is suspect (unit, missing corporate action) and the caller falls back.
+        self.rejected = []
+        if current:
+            for code in list(self.rows):
+                now = current.get(code)
+                if not now or not self.rows[code]:
+                    continue
+                period, n = self.rows[code][-1]
+                est = n / self.unit
+                for d, ratio in self.splits.get(code, []):
+                    if d > period_end_day(period):
+                        est *= ratio
+                if abs(est / now - 1) > 0.02:
+                    self.rejected.append(code)
+                    del self.rows[code]
+
+    def value(self, code, day):
+        """day: datetime.date or day number."""
+        when = day if isinstance(day, date) else date(1970, 1, 1) + timedelta(days=int(day))
+        known = [(p, n) for p, n in self.rows.get(code, []) if self.avail(code, p) <= when]
+        if not known:
+            self.missing += 1
+            return None
+        period, shares = known[-1]
+        end = period_end_day(period)
+        factor = 1.0
+        for d, ratio in self.splits.get(code, []):
+            if d > end:
+                factor *= ratio
+        self.used += 1
+        return shares * factor / self.unit
+
+    def summary(self):
+        return {'pointInTime': self.used, 'fallbackCurrent': self.missing, 'rejected': sorted(self.rejected),
+                'rule': 'son bilinen bilançonun ödenmiş sermayesi x dönem sonundan sonraki bölünme/bedelsiz oranları; yoksa bugünkü pay sayısı'}

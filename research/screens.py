@@ -41,6 +41,8 @@ import point_in_time  # noqa: E402
 import stats  # noqa: E402
 import execution  # noqa: E402
 AVAILABILITY = point_in_time.Availability()
+SHARES = None   # point_in_time.Shares, set in main() once today's share counts are known
+AVAILABILITY_SHARES = point_in_time.Availability()   # separate counter: share lookups must not inflate statement counts
 
 S = lambda authors, year, title, finding: {'authors': authors, 'year': year, 'title': title, 'finding': finding}
 SCREENS = [
@@ -316,7 +318,8 @@ def members_at(day, ind, rows_of, shares, fin, buy_days=None, insider_days=None)
         p = x['c'][j]
         if j >= 252 and x['c'][j - 252] > 0 and x['c'][j - 21] > 0:
             mom[c] = x['c'][j - 21] / x['c'][j - 252] - 1
-        mcap = p * shares[c] if shares.get(c) else None
+        pit_shares = SHARES.value(c, when) if SHARES else None
+        mcap = p * (pit_shares or shares.get(c) or 0) or None
         funds[c] = fundamentals(rows_of.get(c, []), when, mcap) if c not in fin else {}
     mrank = pct_rank(mom)
     for c in liquid:
@@ -399,6 +402,8 @@ def main():
         daily = json.load(f)
     market = {c['code']: c for c in load('market-latest.json')['companies']}
     shares = {c: m['marketCap'] / m['price'] for c, m in market.items() if m.get('price') and m.get('marketCap')}
+    global SHARES
+    SHARES = point_in_time.Shares(AVAILABILITY_SHARES, current=shares, unit=1e6)   # shares in millions, as above
     hist = load('history.json')['companies']
     rows_of = statements(hist)
     fin = {c for c, h in hist.items() if 'deposits' in h['values'] or 'loans' in h['values'] or (market.get(c, {}).get('sector') or '') in
@@ -504,7 +509,7 @@ def main():
                                                                        'participation': execution.PARTICIPATION},
                                'hypotheses': len(tested),
                                'asOf': (EPOCH + timedelta(days=last_day)).isoformat(), 'universe': len(liquid or []),
-                               'hold': HOLD, 'liquidityCut': LIQ_CUT, 'availability': AVAILABILITY.summary(), 'screens': out}, ensure_ascii=False, separators=(',', ':')) + '\n')
+                               'hold': HOLD, 'liquidityCut': LIQ_CUT, 'availability': AVAILABILITY.summary(), 'shares': SHARES.summary() if SHARES else None, 'screens': out}, ensure_ascii=False, separators=(',', ':')) + '\n')
     for x in out:
         bt = x['bt']
         print(f"{x['name'][:28]:28s} bugün {len(x['members']):3d}" + (f" · {bt['months']} ay, ort. {bt['avgCount']} hisse, aylık fazla {bt['excess']:+.2f}%, isabet %{bt['hit']}, t={bt['t']}, XU100'e göre {bt['excessXu']}" if bt else ' · test yok'))

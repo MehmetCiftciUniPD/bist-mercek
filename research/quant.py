@@ -48,6 +48,8 @@ import point_in_time  # noqa: E402
 import stats as inference  # noqa: E402  (quant.py has its own stats())
 import execution  # noqa: E402
 AVAILABILITY = point_in_time.Availability()
+SHARES = None   # point_in_time.Shares, set in main() once today's share counts are known
+AVAILABILITY_SHARES = point_in_time.Availability()   # separate counter: share lookups must not inflate statement counts
 
 
 def load(name):
@@ -145,7 +147,8 @@ def factor_values(i, codes, px, grid, rows_of, shares, adv=None):
         window = p[max(0, i - 52):i + 1]
         if p[i] is None or sum(x is not None for x in window) < 45 or p[i - 52] is None or p[i - 4] is None:
             continue
-        mcap = p[i] * shares[code] if shares.get(code) else None
+        pit_shares = SHARES.value(code, when) if SHARES else None
+        mcap = p[i] * (pit_shares or shares.get(code) or 0) or None
         if not mcap:
             continue
         r = returns(window)
@@ -339,6 +342,8 @@ def main():
     usd = series_on(grid, bench['USDTRY'])
     px = {c: series_on(grid, s) for c, s in prices.items()}
     shares = {c: market[c]['marketCap'] / market[c]['price'] for c in px if c in market and market[c].get('price') and market[c].get('marketCap')}
+    global SHARES
+    SHARES = point_in_time.Shares(AVAILABILITY_SHARES, current=shares, unit=1e6)   # shares in millions, as above
     rows_of = statements(hist)
     codes = sorted(px)
     sector = {c: m.get('sector') for c, m in market.items()}
@@ -395,7 +400,7 @@ def main():
     bt['entry'] = 'ertesi seans kapanışı (günlük veri)' if fill else 'haftalık kapanış (günlük veri yok)'
 
     OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'asOf': day(grid[last]).isoformat(),
-                               'method': {'step': STEP, 'liquidityCut': LIQUIDITY_CUT, 'availability': AVAILABILITY.summary()},
+                               'method': {'step': STEP, 'liquidityCut': LIQUIDITY_CUT, 'availability': AVAILABILITY.summary(), 'shares': SHARES.summary() if SHARES else None},
                                'risk': risk, 'scores': today, 'backtest': bt}, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f"risk {len(risk)} · skor {len(today)} · test {bt['years']} yıl, ortalama {bt['avgStocks']} hisse")
     for f, v in bt['factors'].items():

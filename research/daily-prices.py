@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'liquidity.json'
 CACHE = Path('/tmp/mercek-daily.json.gz')
-CHART = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?range=5y&interval=1d'
+CHART = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?range=5y&interval=1d&events=split'
+SPLITS = DATA / 'splits.json'
 ISTANBUL = timezone(timedelta(hours=3))
 
 
@@ -49,7 +50,17 @@ def fetch(code):
                 opens.append(round(o, 4))
                 highs.append(round(h, 4))
                 lows.append(round(l, 4))
-            return code, {'d': days, 'c': close, 'v': volume, 'o': opens, 'h': highs, 'l': lows}
+            # Splits and bonus issues (Yahoo reports a 100% bonus as 200:100); closes are adjusted for them.
+            splits = []
+            for ev in ((res.get('events') or {}).get('splits') or {}).values():
+                num, _, den = str(ev.get('splitRatio') or '').partition(':')
+                try:
+                    ratio = float(num) / float(den)
+                except ValueError:
+                    continue
+                d = (datetime.fromtimestamp(ev['date'], ISTANBUL).date() - datetime(1970, 1, 1).date()).days
+                splits.append([d, round(ratio, 6)])
+            return code, {'d': days, 'c': close, 'v': volume, 'o': opens, 'h': highs, 'l': lows, 'splits': sorted(splits)}
         except (OSError, KeyError, IndexError, TypeError, ValueError):
             time.sleep(1.5 * (attempt + 1))
     return code, None
@@ -90,6 +101,10 @@ def main():
             series[code] = s
     with gzip.open(CACHE, 'wt') as f:
         json.dump(series, f, separators=(',', ':'))
+    SPLITS.write_text(json.dumps({'source': 'Yahoo Finance (events=split)', 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
+                                  'note': 'gün numarası (1970-01-01 sonrası), oran = sonrası/öncesi pay',
+                                  'companies': {c: s['splits'] for c, s in sorted(series.items()) if s.get('splits')}},
+                                 ensure_ascii=False, separators=(',', ':')) + chr(10))
     out = {code: summary(s) for code, s in series.items()}
     OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'source': 'Yahoo Finance günlük',
                                'unit': 'milyon TL', 'rejected': rejected, 'companies': dict(sorted(out.items()))},

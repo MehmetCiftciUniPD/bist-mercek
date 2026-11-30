@@ -41,3 +41,17 @@ def test_publications_share_dates_across_share_classes(tmp_path):
     uni.write_text(json.dumps({'companies': [{'codes': ['KRDMA', 'KRDMB', 'KRDMD']}]}))
     pubs = pit.publications(reg, uni)
     assert pubs['KRDMA']['2026/9'] == datetime(2026, 11, 10, 18, 0)   # first publication, any share class
+
+
+def test_shares_point_in_time_with_bonus_after_period_end(tmp_path):
+    import json
+    sh = tmp_path / 's.json'; sp = tmp_path / 'p.json'
+    sh.write_text(json.dumps({'companies': {'AAA': {'2026/6': 100.0, '2026/9': 250.0}}}))
+    # 100% bonus on 2026-08-15 (day 20680), i.e. between the June period end and the September report
+    sp.write_text(json.dumps({'companies': {'AAA': [[20680, 2.0]]}}))
+    av = pit.Availability(pubs={'AAA': {'2026/6': datetime(2026, 8, 5, 18), '2026/9': datetime(2026, 11, 4, 8)}})
+    s = pit.Shares(av, sh, sp)
+    assert s.value('AAA', date(2026, 9, 1)) == 200.0     # June count x bonus after June: 100 x 2
+    assert s.value('AAA', date(2026, 11, 10)) == 250.0   # September report includes the bonus and a rights issue (+50)
+    assert s.value('AAA', date(2026, 7, 1)) is None      # nothing usable yet
+    assert s.summary()['fallbackCurrent'] == 1
