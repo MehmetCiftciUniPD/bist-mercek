@@ -46,13 +46,14 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 | ABD: browser smoke test (every tab, company file, failed request) in CI, daily workflow and release; `#SYMBOL` links open on an open page | Deployed; live smoke test passed | ABD 20261130-153924 |
 | Strategy builder: JSON rules from a fixed vocabulary (no user code), next-close fills, cost scenarios, XU100 and USD comparison, 70/30 split, all-stocks test; THYAO matches an independent pandas run | Deployed; live smoke test passed | 20261130-154830 |
 | Event study (KAP statement announcements, insider buys): EW market-adjusted CAR, monthly/weekly cohort NW t, BH q, causal EAR quintiles, before/from 2025 | Deployed; live smoke test passed | 20261130-203620 |
+| ABD: backtest on each date's S&P 500 members (Wikipedia dated changes, renames handled, 96% price coverage, SIVB/FRC listed as missing); momentum 30.1% -> 14.0%/yr once later additions are excluded | Deployed; live smoke test passed | ABD 20261130-210759 |
 
 ## Blocked / needs the owner
 - ABD SEC Form 4 / 13F: set repository variable `SEC_USER_AGENT`.
 - Scheduled improvement task re-enabled on 2026-11-30 with the reversible release rule.
 
 ## Next actions (in order)
-1. Point-in-time index membership (BIST 100 / S&P 500 changes) so backtests can include names that left the index; survivorship bias is stated on every lab page until then.
+1. BIST: shares delisted from Borsa İstanbul are still missing from the backtests (no free delisted price source found yet); stated on every lab page.
 2. Docs: `docs/DATA_SCHEMA.md`, `docs/METHODOLOGY.md`, `docs/DATA_SOURCES.md` from the scripts' docstrings.
 3. Unified portfolio (BIST + ABD positions in the browser, `localStorage` only) with currency-aware returns.
 4. Macro scenarios (rate / FX / inflation shocks) on the valuation inputs.
