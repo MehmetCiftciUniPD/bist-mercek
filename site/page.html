@@ -374,6 +374,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 
 <script src="valuation.js"></script>
 <script src="strategy.js"></script>
+<script src="scenario.js"></script>
 <script>
 (() => {
 'use strict';
@@ -806,6 +807,43 @@ function renderWeekly() {
   });
 }
 /* ---------- Portföy Lab: in-browser portfolio optimisation on weekly returns ---------- */
+// Scenario card: how the chosen mix moved with BIST 100 and USD/TRY in the past (weekly OLS, scenario.js).
+const PL_SHOCKS = [['BIST 100 −%10', -0.10, 0], ['Dolar/TL +%10', 0, 0.10], ['Kur şoku: dolar +%15, BIST 100 −%10', -0.10, 0.15], ['BIST 100 +%10', 0.10, 0]];
+let PL_SHOCK = store.get('mercek.plShock', [-0.10, 0]);
+function plScenario(box, D, idx, X0, w, methodName) {
+  if (!box) return;
+  const mkt = D.bench?.[PL.basis], fx = D.fx;
+  if (!mkt || !fx || typeof Scenario === 'undefined') { box.innerHTML = '<h3>Senaryo</h3><p class="note">Endeks ya da kur serisi yok; senaryo hesaplanamadı.</p>'; return; }
+  const Xf = idx.map(t => [mkt[t], fx[t]]);
+  const port = X0.map(r => plDot(w, r));
+  const fit = Scenario.ols(port, Xf);
+  const each = PL_BASKET.map((c, i) => [c, Scenario.ols(X0.map(r => r[i]), Xf)]);
+  const ccy = PL.basis === 'usd' ? 'dolar' : 'TL';
+  const pp = v => has(v) ? `${v > 0 ? '+' : v < 0 ? '−' : ''}%${N1.format(Math.abs(v * 100))}` : '—';
+  const draw = () => {
+    const sc = Scenario.scenario(fit, PL_SHOCK);
+    const lo = sc && sc.move - 1.96 * sc.se, hi = sc && sc.move + 1.96 * sc.se;
+    box.innerHTML = `<h3>Senaryo: piyasa ve kur şokları</h3>
+      <p class="note" style="margin-top:0">"${esc(methodName)}" karışımının ${ccy} bazında haftalık getirileri, aynı haftalardaki BIST 100 (${ccy}) ve dolar/TL değişimine göre bağlanır (${N0.format(fit?.n || 0)} hafta, en küçük kareler). Şok, bir haftalık hareket olarak uygulanır.</p>
+      <div class="chips" style="margin-bottom:8px">${PL_SHOCKS.map(([t, a, b], i) => `<button type="button" class="chip" data-pls="${i}" aria-pressed="${a === PL_SHOCK[0] && b === PL_SHOCK[1]}">${esc(t)}</button>`).join('')}</div>
+      <form class="vform" id="plShockForm" onsubmit="return false">
+        <label class="vf"><span>BIST 100 değişimi (%, ${ccy})</span><input type="number" step="1" min="-60" max="60" id="plS1" value="${Math.round(PL_SHOCK[0] * 100)}"></label>
+        <label class="vf"><span>Dolar/TL değişimi (%)</span><input type="number" step="1" min="-60" max="100" id="plS2" value="${Math.round(PL_SHOCK[1] * 100)}"></label>
+      </form>
+      ${sc ? `<p style="font-size:15px">Geçmiş ilişkiye göre bu karışımın tahmini hareketi <b class="num">${pp(sc.move)}</b> <span class="dash">(ortalama tepki için %95 güven aralığı ${pp(lo)} ile ${pp(hi)})</span>. Açıklanan pay R² = ${N2.format(fit.r2)}; kalan haftalık oynaklık ±%${N1.format(fit.residSd * 100)}, yani gerçek hareket bu tahminden kolayca sapabilir.</p>` : '<p class="note">Bu sepet için regresyon kurulamadı (ortak geçmiş çok kısa ya da seriler birebir aynı).</p>'}
+      <div class="scroll" tabindex="0" role="region" aria-label="Tablo: hisse duyarlılıkları"><table class="ledger"><thead><tr><th class="l">Hisse</th><th>BIST 100 duyarlılığı</th><th>Dolar/TL duyarlılığı</th><th>R²</th><th>Bu senaryoda</th></tr></thead><tbody>
+      ${each.map(([c, f]) => { const s1 = Scenario.scenario(f, PL_SHOCK); return `<tr><td class="l">${esc(plLab(c))}</td><td class="num">${f ? N2.format(f.beta[1]) : '—'}</td><td class="num">${f ? N2.format(f.beta[2]) : '—'}</td><td class="num">${f && has(f.r2) ? N2.format(f.r2) : '—'}</td><td>${s1 ? pctCell(s1.move * 100) : DASH}</td></tr>`; }).join('')}
+      </tbody></table></div>
+      <p class="note">Duyarlılık 1,0: BIST 100 (ya da dolar) %1 değişince hisse ortalamada %1 değişmiş. Doğrusal ve geçmişe dayalıdır: büyük şoklarda ilişkiler bozulabilir, yeni bir bilgi ya da politika değişikliği bu tahmini geçersiz kılar. Tahmin değil, geçmişteki birlikte hareketin özetidir.</p>`;
+    box.querySelectorAll('[data-pls]').forEach(b => b.addEventListener('click', () => { const x = PL_SHOCKS[+b.dataset.pls]; PL_SHOCK = [x[1], x[2]]; store.set('mercek.plShock', PL_SHOCK); draw(); }));
+    box.querySelectorAll('#plS1, #plS2').forEach(inp => inp.addEventListener('change', () => {
+      const a = parseFloat($('plS1').value), b = parseFloat($('plS2').value);
+      if (Number.isFinite(a) && Number.isFinite(b) && Math.abs(a) <= 60 && b >= -60 && b <= 100) { PL_SHOCK = [a / 100, b / 100]; store.set('mercek.plShock', PL_SHOCK); draw(); }
+    }));
+  };
+  draw();
+}
+
 let PLAB = null, plabP = null;
 let PL_BASKET = store.get('mercek.basket', []);
 const PL = { basis: store.get('mercek.plBasis', 'usd'), cap: 0.35, method: 'maxsharpe', rfUser: null };
@@ -931,10 +969,12 @@ async function renderLabView() {
    <div class="pl-card"><h3>Etkin sınır</h3><div id="plFront"></div><p class="note">Her nokta bir portföy. Turuncu eğri her risk seviyesinde ulaşılabilecek en iyi getiri; eğrinin altındakiler verimsiz. Gri bulut rastgele portföyler.</p></div>
    <div class="pl-card"><h3>${esc(sel[1])}: geçmiş (başlangıç = 100, ${ccy})</h3><div id="plHist"></div><p class="note">Ağırlıklar aynı dönemle hesaplandığı için iyimser bir tablodur (örneklem içi).</p></div>
    <div class="pl-card"><h3>Korelasyon</h3><div id="plCorr"></div><p class="note">Haftalık getirilerin birlikte hareketi. Koyu mavi: birlikte; kırmızı: ters yönde.</p></div>
+   <div class="pl-card" style="grid-column:1/-1" id="plScen"></div>
   </div>
   <p class="note">${N0.format(T)} haftalık getiri, ${esc(D.dates[idx[0]])} – ${esc(D.dates[idx[T - 1]])}. Kovaryans Ledoit-Wolf ile %${N0.format(shrink * 100)} daraltıldı. *Beklenen getiri, tarihsel ortalamanın yarısı ile sepet ortalamasının yarısıdır; tahmin değildir. Risksiz faiz %${N2.format(rf * 100)}.</p>`;
   el.innerHTML = html;
   plBind(el, presets);
+  plScenario($('plScen'), D, idx, X0, opt.methods[PL.method], sel[1]);
   // frontier
   { const W = 520, H = 280, m = { l: 44, r: 12, t: 10, b: 30 };
     const rnd = []; for (let k = 0; k < 1200; k++) { let w = PL_BASKET.map(() => -Math.log(Math.random())); const s = w.reduce((a, b) => a + b, 0); rnd.push(opt.st(w.map(x => x / s))); }

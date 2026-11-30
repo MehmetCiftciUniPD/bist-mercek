@@ -38,7 +38,7 @@ jobs:
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i -q playwright@1.63.0
           npx playwright install --with-deps chromium
       - name: Valuation and strategy engine unit tests
-        run: node tests/frontend/valuation.test.cjs && node tests/frontend/strategy.test.cjs
+        run: node tests/frontend/valuation.test.cjs && node tests/frontend/strategy.test.cjs && node tests/frontend/scenario.test.cjs
       - name: Smoke test (desktop, phone, every screen and view, stock file, failed detail request)
         run: |
           python -m http.server 8799 -d site/dist >/dev/null 2>&1 &

@@ -116,7 +116,16 @@ signal; nothing is estimated silently; results that use estimates say how many.
   subsidiaries' debt gives no meaningful equity value. The page explains why instead.
 - No target price is shown when a required input is missing.
 
-## 7. What is not modelled
+## 7. Scenarios (portfolio lab)
+
+`site/static/scenario.js`: the chosen mix's weekly returns (TL or USD) are regressed on the same
+weeks' BIST 100 return and USD/TRY change (OLS with an intercept). A scenario's estimated move is
+the slopes times the shocks, applied as a one-week move; the intercept (drift) is left out. The
+95% band is for the mean response; the residual volatility shows how far a single week can
+deviate. It is a description of past co-movement, not a forecast; there is no inflation or
+interest-rate shock, because the site has no exposure data that would support one.
+
+## 8. What is not modelled
 
 - Taxes and dividends: the BIST price series are split-adjusted but not dividend-adjusted.
 - Interest on cash: in the strategy builder, time out of the market earns nothing.
