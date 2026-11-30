@@ -58,7 +58,9 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
-1. **§25 Deployment reliability** — In progress. Audit both workflows: an older dataset must never overwrite a newer one; keep a last-known-good snapshot; tell partial, failed and successful collection apart; deduplicated issue alerts.
+1. **§25 Deployment reliability** — Partly done:
+   - Done: a publish guard keeps the live site (last known good) when the build loses more than 10% of companies or 20% of the files in a directory; CI fast-forwards to the latest main before publishing; a hand data push uses a lease; the SMC and live.json safeguards are kept.
+   - Remaining: a per-run summary of collection, validation and publication status, and deduplicated issue alerts for BIST.
 2. **§16 Legacy vs active BIST architecture** — Not started. The dependency map, plus `AGENTS.md` / `CLAUDE.md` describing the active static site. The current `AGENTS.md` still describes the private Next.js app as the main one.
 3. **§24 Shared data contract** — Not started. Every generated dataset gets `schemaVersion`, `generatedAt`, `asOf`, `sources`, `coverage`, `validationStatus`, `methodologyVersion` and `limitations`, plus a stable company id (KAP member id / SEC CIK) next to the ticker.
 4. **Milestone 2 corporate-action validation** — Not started. Flag price jumps that no recorded split, bonus issue or dividend explains, and keep them out of backtests.
