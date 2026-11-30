@@ -2,7 +2,7 @@
 
 From the committed weekly closes (price-history.json) the last three years of
 weekly simple returns are built for every company, in TL and in US dollars
-(USDTRY from benchmarks.json), plus BIST 100. Risk-free rates come from FRED:
+(USDTRY from benchmarks.json), plus BIST 100 and the weekly USD/TRY change (`fx`). Risk-free rates come from FRED:
 the US 3-month Treasury yield (DGS3MO) for the dollar view and the OECD
 Turkish immediate interbank rate (IRSTCI01TRM156N, monthly) for the TL view.
 If FRED cannot be reached the rates are left empty and the page asks the
@@ -57,8 +57,11 @@ def build(prices, bench):
             out_tl[code], out_usd[code] = tl, us
     xu = bench.get('XU100') if bench else None
     b_tl, b_usd = series(xu) if xu else (None, None)
+    # Weekly USD/TRY change (TL per dollar), so dollar returns of other markets can be put in TL:
+    # tl = (1 + usd) * (1 + fx) - 1. None where a week's rate is missing.
+    fxr = [None if fx.get(a) is None or fx.get(b) is None else round(fx[b] / fx[a] - 1, 6) for a, b in zip(weeks, weeks[1:])]
     # label each week by its Friday
-    return {'dates': [(EPOCH + timedelta(days=w * 7 + 1)).isoformat() for w in weeks[1:]], 'tl': out_tl, 'usd': out_usd,
+    return {'dates': [(EPOCH + timedelta(days=w * 7 + 1)).isoformat() for w in weeks[1:]], 'tl': out_tl, 'usd': out_usd, 'fx': fxr,
             'bench': {'tl': b_tl, 'usd': b_usd, 'label': 'BIST 100'},
             'rf': {'usd': fred('DGS3MO'), 'tl': fred('IRSTCI01TRM156N')}}
 

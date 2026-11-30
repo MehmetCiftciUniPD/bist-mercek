@@ -809,8 +809,28 @@ function renderWeekly() {
 let PLAB = null, plabP = null;
 let PL_BASKET = store.get('mercek.basket', []);
 const PL = { basis: store.get('mercek.plBasis', 'usd'), cap: 0.35, method: 'maxsharpe', rfUser: null };
-const plSave = () => store.set('mercek.basket', PL_BASKET);
-const plGet = () => plabP || (plabP = fetch('lab.json').then(r => r.json()).then(d => (PLAB = d)).catch(() => null));
+let PL_HIDDEN = [];   // US holdings kept in the saved basket while the ABD returns could not be loaded
+const plSave = () => store.set('mercek.basket', [...PL_BASKET, ...PL_HIDDEN.filter(c => !PL_BASKET.includes(c))]);
+// S&P 500 members from the ABD site (same origin) join the basket as "US:<ticker>": their dollar returns are used
+// as published, and in TL as (1 + dollar return) x (1 + weekly USD/TRY change). Weeks are aligned by their Friday.
+const plLab = c => c.startsWith('US:') ? c.slice(3) + ' ABD' : c;
+const plOpen = c => c.startsWith('US:') ? `<a href="../abd-mercek/#${encodeURIComponent(c.slice(3))}" target="_blank" rel="noopener">${esc(plLab(c))} ↗</a>` : `<button class="cmp-add" type="button" data-open="${esc(c)}">${esc(c)}</button>`;
+async function plAddUS(d) {
+  if (!d.fx) return;
+  const a = await fetch('../abd-mercek/lab/returns.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!a?.r || !a.dates) return;
+  const pos = Object.fromEntries(a.dates.map((x, i) => [x, i]));
+  let n = 0;
+  for (const [sym, r] of Object.entries(a.r)) {
+    const us = d.dates.map(x => (pos[x] == null ? null : r[pos[x]] ?? null));
+    if (us.filter(v => v != null).length < 100) continue;
+    d.usd['US:' + sym] = us;
+    d.tl['US:' + sym] = us.map((v, t) => (v == null || d.fx[t] == null ? null : Math.round(((1 + v) * (1 + d.fx[t]) - 1) * 1e4) / 1e4));
+    n++;
+  }
+  d.us = { n, generated: a.generated };
+}
+const plGet = () => plabP || (plabP = fetch('lab.json').then(r => r.json()).then(async d => { await plAddUS(d); return (PLAB = d); }).catch(() => null));
 const plPct = (v, d = 1) => has(v) ? `${v < 0 ? '−' : ''}%${(d === 0 ? N0 : d === 2 ? N2 : N1).format(Math.abs(v * 100))}` : '—';
 const PL_METHODS = [['equal', 'Eşit ağırlık', 'Her hisseye aynı pay. Tahmin hatası yok; şaşırtıcı derecede güçlü.', '#2a78d6'],
   ['minvar', 'En düşük dalgalanma', 'Toplam dalgalanmayı en aza indirir; sakin ve birbirine az benzeyen hisseleri seçer, getiriye bakmaz.', '#eb6834'],
@@ -865,6 +885,7 @@ async function renderLabView() {
   const D = await plGet();
   if (!D) { el.innerHTML = '<h2>Portföy Lab</h2><p class="note">Getiri verisi yüklenemedi.</p>'; return; }
   const R = D[PL.basis];
+  PL_HIDDEN = D.us ? [] : [...new Set([...PL_HIDDEN, ...PL_BASKET.filter(c => c.startsWith('US:'))])];
   PL_BASKET = PL_BASKET.filter(c => R[c]);
   const top = rows.filter(r => R[r.c] && has(r.mc)).sort((a, b) => b.mc - a.mc);
   const presets = [['En büyük 10', top.slice(0, 10).map(r => r.c)], ['İzleme listem', [...WATCHLIST].filter(c => R[c])], ['Karşılaştır listem', CMP.filter(c => R[c])],
@@ -874,14 +895,14 @@ async function renderLabView() {
   const rfAuto = D.rf && D.rf[PL.basis] ? D.rf[PL.basis].value / 100 : null;
   const rf = PL.rfUser ?? rfAuto ?? 0;
   let html = `<h2>Portföy Lab</h2>
-  <p class="note" style="margin-top:0">Seçtiğiniz hisselerden dört yöntemle portföy kurar. Hesap tarayıcınızda, son 3 yılın haftalık kapanışlarıyla yapılır. Yatırım tavsiyesi değildir.</p>
-  <form class="alarm" id="plForm"><label for="plInput">Hisse ekle</label><input id="plInput" list="plCodes" placeholder="Kod" autocomplete="off"><datalist id="plCodes">${top.map(r => `<option value="${esc(r.c)}">`).join('')}</datalist><button class="primary" type="submit">Ekle</button>
+  <p class="note" style="margin-top:0">Seçtiğiniz hisselerden dört yöntemle portföy kurar. Hesap tarayıcınızda, son 3 yılın haftalık kapanışlarıyla yapılır. ${D.us?.n ? `BIST hisselerinin yanına ${N0.format(D.us.n)} S&amp;P 500 hissesini kodlarıyla ekleyebilirsiniz (ör. AAPL); dolar getirileri ABD Mercek'ten, TL'ye haftalık dolar kuru değişimiyle çevrilir. ` : ''}Sepetiniz yalnızca bu tarayıcıda saklanır. Yatırım tavsiyesi değildir.</p>
+  <form class="alarm" id="plForm"><label for="plInput">Hisse ekle</label><input id="plInput" list="plCodes" placeholder="Kod" autocomplete="off"><datalist id="plCodes">${top.map(r => `<option value="${esc(r.c)}">`).join('')}${Object.keys(R).filter(c => c.startsWith('US:')).map(c => `<option value="${esc(c.slice(3))} ABD">`).join('')}</datalist><button class="primary" type="submit">Ekle</button>
    <label>Para birimi <select id="plBasis"><option value="usd"${PL.basis === 'usd' ? ' selected' : ''}>Dolar</option><option value="tl"${PL.basis === 'tl' ? ' selected' : ''}>TL</option></select></label>
    <label>En fazla ağırlık <select id="plCap">${[[0.2, '%20'], [0.35, '%35'], [0.5, '%50'], [1, 'sınırsız']].map(([v, t]) => `<option value="${v}"${v === PL.cap ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
    <label>Risksiz faiz % <input id="plRf" type="number" step="0.25" style="width:80px" value="${N2.format(rf * 100).replace(',', '.')}"></label></form>
   <p class="note" style="margin:4px 0 8px">${rfAuto !== null ? `Varsayılan risksiz faiz: ${PL.basis === 'usd' ? 'ABD 3 aylık hazine' : 'Türkiye gecelik bankalararası faiz (OECD)'} %${N2.format(rfAuto * 100)}, ${esc(D.rf[PL.basis].date)} (FRED ${esc(D.rf[PL.basis].series)}).` : 'Risksiz faiz alınamadı; kendiniz girin.'}</p>
   <div class="chips" style="margin-bottom:8px">${presets.filter(p => p[1].length >= 2).map(([t], i) => `<button type="button" class="chip" data-plp="${i}">${esc(t)}</button>`).join('')}</div>
-  <div class="chips">${PL_BASKET.map(c => `<button type="button" class="chip" aria-pressed="true" data-plx="${esc(c)}" title="Çıkar">${esc(c)} ×</button>`).join('') || '<span class="note">Sepet boş.</span>'}</div>`;
+  <div class="chips">${PL_BASKET.map(c => `<button type="button" class="chip" aria-pressed="true" data-plx="${esc(c)}" title="Çıkar">${esc(plLab(c))} ×</button>`).join('') || '<span class="note">Sepet boş.</span>'}</div>${PL_HIDDEN.length ? `<p class="note">ABD getirileri yüklenemedi: ${PL_HIDDEN.map(c => esc(plLab(c))).join(', ')} sepette saklı ama hesaba katılmadı.</p>` : ''}`;
   if (PL_BASKET.length < 2) { el.innerHTML = html + '<p class="note">En az iki hisse seçin.</p>'; plBind(el, presets); return; }
   const idx = D.dates.map((_, t) => t).filter(t => PL_BASKET.every(c => R[c][t] != null));
   if (idx.length < 26) { el.innerHTML = html + '<p class="note">Seçilen hisselerin ortak geçmişi 6 aydan kısa; başka hisse deneyin.</p>'; plBind(el, presets); return; }
@@ -898,13 +919,13 @@ async function renderLabView() {
   const pairs = []; for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) pairs.push([PL_BASKET[i], PL_BASKET[j], corr[i][j]]); pairs.sort((a, b) => b[2] - a[2]);
   const ccy = PL.basis === 'usd' ? 'dolar' : 'TL';
   html += `<div class="pl-plain"><b>Kısaca</b><ul class="plain">
-    <li>"${esc(sel[1])}" yöntemi en çok ${ord.slice(0, 3).filter(x => x[1] > 0.005).map(x => `${esc(x[0])} (${plPct(x[1], 0)})`).join(', ')} ağırlık veriyor${ord.some(x => x[1] < 0.005) ? `; ${ord.filter(x => x[1] < 0.005).map(x => esc(x[0])).join(', ')} hisselerine pay vermiyor` : ''}.</li>
+    <li>"${esc(sel[1])}" yöntemi en çok ${ord.slice(0, 3).filter(x => x[1] > 0.005).map(x => `${esc(plLab(x[0]))} (${plPct(x[1], 0)})`).join(', ')} ağırlık veriyor${ord.some(x => x[1] < 0.005) ? `; ${ord.filter(x => x[1] < 0.005).map(x => esc(plLab(x[0]))).join(', ')} hisselerine pay vermiyor` : ''}.</li>
     <li>Bu karışım son ${N0.format(T)} haftada ${ccy} bazında yıllık ~${plPct(MS[PL.method].vol, 0)} dalgalandı, en kötü anında ${plPct(-MS[PL.method].mdd, 0)} değer kaybetti${PL.method !== 'equal' ? ` (eşit ağırlıkta ${plPct(MS.equal.vol, 0)} ve ${plPct(-MS.equal.mdd, 0)})` : ''}.</li>
-    ${pairs.length ? `<li>En çok birlikte hareket eden ikili ${esc(pairs[0][0])}–${esc(pairs[0][1])} (korelasyon ${N2.format(pairs[0][2])})${pairs[0][2] > 0.7 ? '; birbirinin riskini pek azaltmıyorlar' : ''}. En bağımsız ikili ${esc(pairs[pairs.length - 1][0])}–${esc(pairs[pairs.length - 1][1])} (${N2.format(pairs[pairs.length - 1][2])}).</li>` : ''}
+    ${pairs.length ? `<li>En çok birlikte hareket eden ikili ${esc(plLab(pairs[0][0]))}–${esc(plLab(pairs[0][1]))} (korelasyon ${N2.format(pairs[0][2])})${pairs[0][2] > 0.7 ? '; birbirinin riskini pek azaltmıyorlar' : ''}. En bağımsız ikili ${esc(plLab(pairs[pairs.length - 1][0]))}–${esc(plLab(pairs[pairs.length - 1][1]))} (${N2.format(pairs[pairs.length - 1][2])}).</li>` : ''}
     <li>${PL.basis === 'tl' ? 'TL bazında yüksek getiriler büyük ölçüde enflasyonu yansıtır; karşılaştırma için dolar bazı daha anlamlıdır.' : 'Dolar bazı, TL\'nin değer kaybını çıkarır; yabancı bir yatırımcının gözünden bakar.'}</li></ul></div>
   <div class="pl-grid">
-   <div class="pl-card" style="grid-column:1/-1"><h3>Ağırlıklar</h3><p class="note" style="margin-top:0">Sütun başlığına tıklayarak yöntemi seçin.</p><div class="scroll"><table class="ledger"><thead><tr><th class="l">Hisse</th>${PL_METHODS.map(([k, t, d, c]) => `<th><button type="button" class="pl-m" data-plm="${k}" title="${esc(d)}" aria-pressed="${k === PL.method}"><span class="legend-dot" style="background:${c}"></span>${esc(t)}</button></th>`).join('')}</tr></thead><tbody>
-     ${PL_BASKET.map((c, i) => `<tr><td class="l"><button class="cmp-add" type="button" data-open="${esc(c)}">${esc(c)}</button></td>${PL_METHODS.map(([k]) => `<td class="num"${k === PL.method ? ' style="font-weight:600"' : ''}>${plPct(opt.methods[k][i])}</td>`).join('')}</tr>`).join('')}
+   <div class="pl-card" style="grid-column:1/-1"><h3>Ağırlıklar</h3><p class="note" style="margin-top:0">Sütun başlığına tıklayarak yöntemi seçin.</p><div class="scroll"><table class="ledger"><thead><tr><th class="l">Hisse</th>${PL_METHODS.map(([k, t, d, c]) => `<th><button type="button" class="pl-m" data-plm="${k}" title="${esc(plLab(d))}" aria-pressed="${k === PL.method}"><span class="legend-dot" style="background:${c}"></span>${esc(t)}</button></th>`).join('')}</tr></thead><tbody>
+     ${PL_BASKET.map((c, i) => `<tr><td class="l">${plOpen(c)}</td>${PL_METHODS.map(([k]) => `<td class="num"${k === PL.method ? ' style="font-weight:600"' : ''}>${plPct(opt.methods[k][i])}</td>`).join('')}</tr>`).join('')}
      ${[['Beklenen yıllık getiri*', k => plPct(MS[k].r)], ['Yıllık dalgalanma', k => plPct(MS[k].vol)], ['Sharpe', k => N2.format(MS[k].sharpe)], ['En büyük düşüş', k => plPct(MS[k].mdd)]].map(([t, f]) => `<tr><td class="l"><b>${t}</b></td>${PL_METHODS.map(([k]) => `<td class="num">${f(k)}</td>`).join('')}</tr>`).join('')}
    </tbody></table></div><p class="note">${PL_METHODS.map(m => `<b>${esc(m[1])}:</b> ${esc(m[2])}`).join(' ')}</p></div>
    <div class="pl-card"><h3>Etkin sınır</h3><div id="plFront"></div><p class="note">Her nokta bir portföy. Turuncu eğri her risk seviyesinde ulaşılabilecek en iyi getiri; eğrinin altındakiler verimsiz. Gri bulut rastgele portföyler.</p></div>
@@ -927,7 +948,7 @@ async function renderLabView() {
     for (let v = Math.ceil(y0 / ys) * ys; v <= y1; v += ys) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 4}" y="${Y(v) + 4}" text-anchor="end" class="ax">%${N0.format(v * 100)}</text>`;
     g += rnd.map(p => `<circle cx="${X(p.vol).toFixed(1)}" cy="${Y(p.r).toFixed(1)}" r="1.6" fill="var(--muted)" fill-opacity=".35"/>`).join('');
     g += `<path d="${opt.frontier.map((p, i) => (i ? 'L' : 'M') + X(p.vol).toFixed(1) + ' ' + Y(p.r).toFixed(1)).join('')}" fill="none" stroke="#eb6834" stroke-width="2"/>`;
-    g += assets.map(a => `<circle cx="${X(a.vol)}" cy="${Y(a.r)}" r="3" fill="var(--ink2)"><title>${esc(a.c)}</title></circle><text x="${X(a.vol) + 5}" y="${Y(a.r) + 4}" class="ax">${esc(a.c)}</text>`).join('');
+    g += assets.map(a => `<circle cx="${X(a.vol)}" cy="${Y(a.r)}" r="3" fill="var(--ink2)"><title>${esc(plLab(a.c))}</title></circle><text x="${X(a.vol) + 5}" y="${Y(a.r) + 4}" class="ax">${esc(plLab(a.c))}</text>`).join('');
     g += PL_METHODS.map(([k, t, d, c]) => `<circle cx="${X(MS[k].vol)}" cy="${Y(MS[k].r)}" r="${k === PL.method ? 7 : 5}" fill="${c}" stroke="var(--surface)" stroke-width="2"><title>${esc(t)}: getiri ${plPct(MS[k].r)}, dalgalanma ${plPct(MS[k].vol)}</title></circle>`).join('');
     g += `<text x="${W - m.r}" y="${H - 1}" text-anchor="end" class="ax">Yıllık dalgalanma →</text>`;
     $('plFront').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Etkin sınır" style="width:100%">${g}</svg><div class="legend">${PL_METHODS.map(([k, t, d, c]) => `<span><span class="legend-dot" style="background:${c}"></span>${esc(t)}</span>`).join('')}</div>`; }
@@ -947,10 +968,10 @@ async function renderLabView() {
   // correlation grid
   { const cell = Math.max(18, Math.min(40, Math.floor(440 / N)));
     const col = v => v >= 0 ? `color-mix(in srgb, var(--pos) ${Math.round(15 + v * 85)}%, var(--sunk))` : `color-mix(in srgb, var(--neg) ${Math.round(15 - v * 85)}%, var(--sunk))`;
-    $('plCorr').innerHTML = `<div class="scroll"><div style="display:grid;grid-template-columns:56px repeat(${N}, ${cell}px);gap:2px;font:500 10.5px var(--mono)"><span></span>${PL_BASKET.map(c => `<span style="writing-mode:vertical-rl;transform:rotate(180deg);height:48px;color:var(--muted)">${esc(c)}</span>`).join('')}${PL_BASKET.map((c, i) => `<span style="color:var(--muted);align-self:center">${esc(c)}</span>${PL_BASKET.map((d, j) => `<span title="${esc(c)} – ${esc(d)}: ${N2.format(corr[i][j])}" style="height:${cell}px;border-radius:3px;display:grid;place-items:center;background:${col(corr[i][j])};color:${Math.abs(corr[i][j]) > 0.55 ? '#fff' : 'var(--ink)'}">${cell >= 30 ? N1.format(corr[i][j]) : ''}</span>`).join('')}`).join('')}</div></div>`; }
+    $('plCorr').innerHTML = `<div class="scroll"><div style="display:grid;grid-template-columns:56px repeat(${N}, ${cell}px);gap:2px;font:500 10.5px var(--mono)"><span></span>${PL_BASKET.map(c => `<span style="writing-mode:vertical-rl;transform:rotate(180deg);height:48px;color:var(--muted)">${esc(c.replace('US:', ''))}</span>`).join('')}${PL_BASKET.map((c, i) => `<span style="color:var(--muted);align-self:center">${esc(c.replace('US:', ''))}</span>${PL_BASKET.map((d, j) => `<span title="${esc(plLab(c))} – ${esc(plLab(d))}: ${N2.format(corr[i][j])}" style="height:${cell}px;border-radius:3px;display:grid;place-items:center;background:${col(corr[i][j])}">${cell >= 30 ? `<b style="background:var(--surface);color:var(--ink);font-weight:500;padding:0 3px;border-radius:3px">${N1.format(corr[i][j])}</b>` : ''}</span>`).join('')}`).join('')}</div></div>`; }
 }
 function plBind(el, presets) {
-  el.querySelector('#plForm').addEventListener('submit', e => { e.preventDefault(); const v = el.querySelector('#plInput').value.trim().toUpperCase(); if (v && !PL_BASKET.includes(v)) { PL_BASKET = [...PL_BASKET, v].slice(0, 25); plSave(); } renderLabView(); });
+  el.querySelector('#plForm').addEventListener('submit', e => { e.preventDefault(); const raw = el.querySelector('#plInput').value.trim().toUpperCase().replace(/\s+ABD$/, ''); const R = PLAB?.[PL.basis] || {}; const v = R[raw] ? raw : R['US:' + raw] ? 'US:' + raw : raw; if (v && !PL_BASKET.includes(v)) { PL_BASKET = [...PL_BASKET, v].slice(0, 25); plSave(); } renderLabView(); });
   el.querySelector('#plBasis').addEventListener('change', e => { PL.basis = e.target.value; PL.rfUser = null; store.set('mercek.plBasis', PL.basis); renderLabView(); });
   el.querySelector('#plCap').addEventListener('change', e => { PL.cap = +e.target.value; renderLabView(); });
   el.querySelector('#plRf').addEventListener('change', e => { const v = parseFloat(String(e.target.value).replace(',', '.')); PL.rfUser = Number.isFinite(v) ? v / 100 : null; renderLabView(); });
