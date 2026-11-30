@@ -253,7 +253,9 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .ai-out p { margin: 6px 0; }
 .ai-out ul { margin: 6px 0; padding-left: 20px; }
 .ai-foot { color: var(--muted); font-size: 12px; margin-top: 10px; }
-.tabs { display: flex; gap: 4px; margin-top: 16px; border-bottom: 1px solid var(--line); }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 2px; margin-top: 16px; border-bottom: 1px solid var(--line); }
+.tab { white-space: nowrap; flex: 0 0 auto; padding: 8px 10px; }
+.tab .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--bad); vertical-align: middle; margin-left: 2px; }
 .tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; cursor: pointer; color: var(--ink2); font-weight: 500; }
 .tab[aria-selected=true] { color: var(--accent); border-bottom-color: var(--accent); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 16px; }
@@ -383,7 +385,7 @@ const aiText = code => AI_TEXT[code] || (AI_TEXT[code] = fetch(`ai/${encodeURICo
   .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => a.text || null)
   .catch(() => { delete AI_TEXT[code]; return null; }));
 const LIVE = typeof window.claude?.use === 'function';
-const state = { q: '', sector: '', screens: new Set(), sort: 'mc', dir: -1, tab: 'file', view: 'list' };
+const state = { q: '', sector: '', screens: new Set(), sort: 'mc', dir: -1, tab: 'ozet', view: 'list' };
 
 const store = {
   get(k, fallback) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
@@ -458,7 +460,7 @@ function checkAlarms() {
   store.set('mercek.alarms', ALARMS);
   toast('Fiyat alarmı · ' + fired.join(' · '));
   try { if ('Notification' in window && Notification.permission === 'granted') new Notification('Fiyat alarmı', { body: fired.join('\n') }); } catch {}
-  if (selected && state.tab === 'file') renderAlarmBox(selected);
+  if (selected && state.tab === 'ozet') renderAlarmBox(selected);
 }
 function renderAlarmBox(r) {
   const box = $('alarmBox'); if (!box) return;
@@ -1428,22 +1430,27 @@ function renderFile(r) {
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2>${starBtn(r.c)}${esc(r.c)}</h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
     <div class="quote">${quote}</div><p class="note">${lp ? `Gecikmeli fiyat Yahoo Finance'ten alınır ve son resmî kapanışa (${N2.format(r.px)} TL) göre değişimi gösterir. ` : ''}Piyasa değeri ve çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışı${m.priceFetchedAt ? ` (${new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })} itibarıyla alındı; her iş günü kapanıştan sonra yenilenir)` : ''}. <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a></p>${statementNote(r)}`;
-  if (h?.w) html += `<div class="warn"><b>Veri uyarısı</b>${h.w.map(esc).join('<br>')}</div>`;
-  html += riskHtml(r) + spkHtml(r) + fundHtml(r) + holdingHtml(r) + insiderHtml(r) + buybackHtml(r) + quantHtml(r) + foreignHtml(r) + brokerHtml(r) + eventsHtml(r);
-  const head = html + `<div class="tabs" role="tablist"><button class="tab" type="button" role="tab" data-tab="file">Mali tablolar</button><button class="tab" type="button" role="tab" data-tab="score">Temel analiz skor kartı</button><button class="tab" type="button" role="tab" data-tab="smc">Smart money</button></div>`;
+  // Grouped panels (tabs) instead of one long column of boxes.
+  const riskPanel = (h?.w ? `<div class="warn"><b>Veri uyarısı</b>${h.w.map(esc).join('<br>')}</div>` : '') + riskHtml(r) + spkHtml(r);
+  const kapPanel = eventsHtml(r) + insiderHtml(r) + buybackHtml(r);
+  const instPanel = brokerHtml(r) + foreignHtml(r) + fundHtml(r) + holdingHtml(r);
+  const quantPanel = quantHtml(r);
+  const TABS = [['ozet', 'Özet'], ['file', 'Mali tablolar'], ['score', 'Skor kartı'], ['quant', 'Quant', quantPanel], ['kap', 'KAP olayları', kapPanel],
+    ['inst', 'Kurumlar', instPanel], ['smc', 'Smart money'], ['risk', 'Risk', riskPanel]].filter(t => t.length < 3 || t[2]);
+  if (!TABS.some(t => t[0] === state.tab)) state.tab = 'ozet';
+  const head = html + `<div class="tabs" role="tablist" aria-label="Şirket dosyası">${TABS.map(([k, label]) => `<button class="tab" type="button" role="tab" id="tabBtn-${k}" aria-controls="tab-${k}" data-tab="${k}">${label}${k === 'risk' && riskPanel.includes('class="risk') ? ' <span class="dot" aria-hidden="true"></span>' : ''}</button>`).join('')}</div>`;
   html = '';
-
-  html += `<div id="priceBox"></div><div id="perfBox"></div><div id="alarmBox"></div>`;
+  let ozet = `<div id="priceBox"></div><div id="perfBox"></div><div id="alarmBox"></div>`;
   if (h) {
     const fin = h.g !== 'XI_29';
     const yearsHere = YEARS.filter(y => h.p.includes(y));
     const labs = yearsHere.map(y => y.slice(0, 4));
     const series = f => yearsHere.map(y => at(r, f, y));
-    html += `<h3>Altı yılın görünümü</h3><div class="charts">${barChart(fin ? 'Toplam varlıklar' : 'Hasılat', labs, series(fin ? 'assets' : 'revenue'))}${barChart('Net kâr (ana ortaklık)', labs, series('netIncome'))}${barChart('Özkaynaklar', labs, series('equity'))}</div>
+    ozet += `<h3>Altı yılın görünümü</h3><div class="charts">${barChart(fin ? 'Toplam varlıklar' : 'Hasılat', labs, series(fin ? 'assets' : 'revenue'))}${barChart('Net kâr (ana ortaklık)', labs, series('netIncome'))}${barChart('Özkaynaklar', labs, series('equity'))}</div>
       <p class="note">Yıl sonu tutarları, TL. Her grafiğin ekseni ayrıdır. Tutarlar yayımlandığı yılın parasıyladır; 2023'ten itibaren enflasyon muhasebesi (TMS 29) uygulandığı için yıllar arası artışın bir kısmı fiyat etkisidir.</p>`;
 
     const stored = ANALYSES[r.c];
-    html += `<h3>Yapay zekâ analizi</h3><div class="ai">${LIVE ? `<div class="ai-bar"><button class="primary" id="aiBtn" type="button">${stored ? 'Claude ile yeniden analiz et' : 'Bu şirketi analiz et'}</button><span class="note" style="margin:0">Yalnızca bu dosyadaki rakamlar kullanılır.</span></div>` : ''}<div class="ai-out" id="aiOut"${stored ? '' : ' hidden'}></div>${stored || LIVE ? '' : '<p class="note" style="margin:0">Bu şirket için hazır analiz henüz yok. Analizler piyasa değeri sırasıyla ekleniyor.</p>'}<div class="ai-foot">${stored ? `Hazır analiz · ${esc(stored.model.replace(':free', ''))} · ${new Date(stored.generatedAt).toLocaleDateString('tr-TR')} · ` : ''}Yapay zekâ üretimidir, hata içerebilir. Rakamları aşağıdaki tabloyla karşılaştırın. Yatırım tavsiyesi değildir.</div></div>`;
+    ozet += `<h3>Yapay zekâ analizi</h3><div class="ai">${LIVE ? `<div class="ai-bar"><button class="primary" id="aiBtn" type="button">${stored ? 'Claude ile yeniden analiz et' : 'Bu şirketi analiz et'}</button><span class="note" style="margin:0">Yalnızca bu dosyadaki rakamlar kullanılır.</span></div>` : ''}<div class="ai-out" id="aiOut"${stored ? '' : ' hidden'}></div>${stored || LIVE ? '' : '<p class="note" style="margin:0">Bu şirket için hazır analiz henüz yok. Analizler piyasa değeri sırasıyla ekleniyor.</p>'}<div class="ai-foot">${stored ? `Hazır analiz · ${esc(stored.model.replace(':free', ''))} · ${new Date(stored.generatedAt).toLocaleDateString('tr-TR')} · ` : ''}Yapay zekâ üretimidir, hata içerebilir. Rakamları aşağıdaki tabloyla karşılaştırın. Yatırım tavsiyesi değildir.</div></div>`;
 
     const headCols = h.p.map(p => `<th>${esc(periodLabel(p))}</th>`).join('');
     let seenIncome = false;
@@ -1466,7 +1473,8 @@ function renderFile(r) {
   } else {
     html += `<h3>2026/9 resmî özet</h3><p class="note">${waiting ? (r.detailFailed ? 'Yüklenemedi.' : 'Yükleniyor…') : 'Bu şirketin 2026 dokuz aylık tablosu KAP özetinde henüz yok.'}</p>`;
   }
-  el.innerHTML = `${head}<div id="tabFile">${html}</div><div id="tabScore">${scoreHtml(r)}</div><div id="tabSmc"><p class="note">Yükleniyor…</p></div>`;
+  const panel = (k, body) => TABS.some(t => t[0] === k) ? `<div id="tab-${k}" role="tabpanel" aria-labelledby="tabBtn-${k}" tabindex="0">${body}</div>` : '';
+  el.innerHTML = `${head}${panel('ozet', ozet)}${panel('file', `<div id="tabFile">${html}</div>`)}${panel('score', `<div id="tabScore">${scoreHtml(r)}</div>`)}${panel('quant', quantPanel)}${panel('kap', kapPanel)}${panel('inst', instPanel)}${panel('smc', '<div id="tabSmc"><p class="note">Yükleniyor…</p></div>')}${panel('risk', riskPanel)}`;
   showTab();
   loadPrice(r);
   loadSmc(r);
@@ -1486,6 +1494,7 @@ function foldBoxes(el) {
   el.querySelectorAll('.risk.soft').forEach(box => {
     const t = box.firstElementChild;
     if (!t || t.tagName !== 'B' || box.dataset.fold) return;
+    if (box.closest('[role=tabpanel]:not(#tab-ozet)')) return;   // inside its own tab a box stays open
     const key = t.textContent.trim();
     box.dataset.fold = 1;
     box.classList.add('fold');
@@ -1821,11 +1830,12 @@ function scoreHtml(r) {
   return html + foot;
 }
 function showTab() {
-  const score = state.tab === 'score';
-  const a = $('tabFile'), b = $('tabScore'), c = $('tabSmc');
-  if (!a || !b || !c) return;
-  a.hidden = state.tab !== 'file'; b.hidden = !score; c.hidden = state.tab !== 'smc';
-  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === state.tab));
+  const panels = document.querySelectorAll('#file [role=tabpanel]');
+  if (!panels.length) return;
+  if (!document.getElementById('tab-' + state.tab)) state.tab = 'ozet';
+  panels.forEach(p => { p.hidden = p.id !== 'tab-' + state.tab; });
+  document.querySelectorAll('#file .tab').forEach(t => { const on = t.dataset.tab === state.tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+  if (state.tab === 'ozet' && selected) renderAlarmBox(selected);
 }
 
 // --- Claude analysis -------------------------------------------------------
@@ -1948,6 +1958,13 @@ $('file').addEventListener('click', e => {
   if (e.target.id === 'aiBtn' && selected) analyze(selected);
   const tab = e.target.closest('.tab');
   if (tab) { state.tab = tab.dataset.tab; showTab(); }
+});
+// Arrow keys move between tabs (WAI-ARIA tabs pattern).
+$('file').addEventListener('keydown', e => {
+  const tab = e.target.closest?.('.tab'); if (!tab || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  const all = [...document.querySelectorAll('#file .tab')], i = all.indexOf(tab);
+  const next = e.key === 'Home' ? all[0] : e.key === 'End' ? all[all.length - 1] : all[(i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length];
+  e.preventDefault(); state.tab = next.dataset.tab; showTab(); next.focus();
 });
 let tip = null;
 $('file').addEventListener('pointermove', e => {
