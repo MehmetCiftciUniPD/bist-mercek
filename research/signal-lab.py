@@ -25,7 +25,12 @@ the reference share are its on/off display switches (signals, labels…) on.
    not bias the result); averaged per calendar month, then a
    t-statistic across months (marks on the same day are correlated, so months
    are the unit of evidence). The same for sell marks.
-3. Today's buy marks (seen within the last 3 sessions) on liquid shares.
+3. Inference: the monthly series is ordered in time; t is shown plain and
+   with Newey-West errors (1 lag: a 21-day hold overlaps the next month),
+   p two-sided, q = Benjamini-Hochberg across all tested indicators. The raw
+   (unclipped) 21-day excess is reported next to the clipped one, and a net
+   figure after a 0.4% round trip (0.2% a side, base cost scenario).
+3b. Today's buy marks (seen within the last 3 sessions) on liquid shares.
 
 4. Coverage: every vendored file gets a status (evaluated, insufficient
    history, failed execution, invalid output, no signals, look-ahead,
@@ -50,6 +55,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import stats
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 LIB = ROOT / 'research' / 'vendor' / 'quantdinger' / 'indicators'
@@ -63,6 +70,7 @@ LIQ_CUT = 0.30
 WARMUP = 120
 RECENT = 3
 CLIP = 0.5
+ROUND_TRIP = 0.004   # base cost scenario: 0.2% per side
 CAUSAL_STOCKS = 6
 CAUSAL_BARS = 16
 CAUSAL_MIN = 0.9
@@ -354,6 +362,7 @@ def main():
     for key in plan:
         lag = delay.get(key, 0)
         per_month = {h: {} for h in HORIZONS}
+        raw_month = {}
         sell_month = {}
         n_buy = n_sell = 0
         hits, today = [], []
@@ -381,6 +390,8 @@ def main():
                         ok = True
                         if h == 21:
                             hits.append(x > 0)
+                            y = fwd[21][r, t] - bench[21][t]
+                            raw_month.setdefault(month(t), []).append(float(y))
                 n_buy += ok
             if args.mode == 'today':
                 continue
@@ -398,12 +409,19 @@ def main():
         if args.mode != 'today':
             item['causal'], item['delay'], item['switches'] = causal[key][0], causal[key][1], plan[key]
             for h in HORIZONS:
-                months = [np.mean(v) for v in per_month[h].values()]
+                months = [float(np.mean(per_month[h][k])) for k in sorted(per_month[h])]   # chronological
                 if len(months) >= 12:
                     m, sd = float(np.mean(months)), float(np.std(months, ddof=1))
                     item[f'ex{h}'] = round(m * 100, 2)
                     item[f't{h}'] = round(m / (sd / math.sqrt(len(months))), 2) if sd > 0 else None
                     item[f'months{h}'] = len(months)
+                    if h == 21:
+                        nw = stats.newey_west_t(months, lags=1)
+                        item['tNW21'] = round(nw, 2) if nw is not None else None
+                        item['p21'] = stats.p_two_sided(nw)
+                        item['ex21Net'] = round((m - ROUND_TRIP) * 100, 2)
+                        raw = [float(np.mean(raw_month[k])) for k in sorted(raw_month)]
+                        item['ex21Raw'] = round(float(np.mean(raw)) * 100, 2) if raw else None
             item['n'] = n_buy
             item['hit21'] = round(100 * sum(hits) / len(hits)) if hits else None
             sm = [np.mean(v) for v in sell_month.values()]
@@ -435,13 +453,19 @@ def main():
         if sig not in seen:
             seen.add(sig)
             unique.append(x)
+    # FDR over the distinct tested indicators (duplicates removed above, so each test counts once).
+    tested = [x for x in unique if x['ok'] and x.get('p21') is not None]
+    for x, q in zip(tested, stats.benjamini_hochberg([x['p21'] for x in tested])):
+        x['q21'] = round(q, 4)
+        x['p21'] = round(x['p21'], 4)
     first = next((t for t in range(T) if liquid[:, t].sum() > 50), 0)
     cover = coverage(unique, sources, plan, frame(daily[by_value[0]]))
     OUT.write_text(json.dumps({
         'generatedAt': now, 'todayAt': now, 'asOf': as_of,
         'from': (EPOCH + timedelta(days=int(cal[min(first + WARMUP, T - 1)]))).isoformat(),
         'horizons': list(HORIZONS), 'liquidityCut': LIQ_CUT, 'clip': CLIP, 'stocks': len(codes),
-        'causalMin': CAUSAL_MIN, 'maxDelay': MAX_DELAY,
+        'causalMin': CAUSAL_MIN, 'maxDelay': MAX_DELAY, 'roundTrip': ROUND_TRIP,
+        'inference': {'hypotheses': len(tested), 'method': 'Newey-West t (1 gecikme), iki yönlü p, Benjamini-Hochberg q'},
         'source': 'QuantDinger indicator library (Apache-2.0), via github.com/MrRakun35/NovaTrade',
         'indicators': unique, 'coverage': cover}, ensure_ascii=False, separators=(',', ':')) + '\n')
     good = [x for x in unique if x['ok'] and (x.get('t21') or 0) >= 2]

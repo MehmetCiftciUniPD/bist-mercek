@@ -45,6 +45,7 @@ FACTORS = ['composite', 'compositeSN', 'momentum', 'value', 'quality', 'lowvol',
 COST = 0.002        # per side, commission + spread + slippage
 DAILY = Path('/tmp/mercek-daily.json.gz')
 import point_in_time  # noqa: E402
+import stats as inference  # noqa: E402  (quant.py has its own stats())
 AVAILABILITY = point_in_time.Availability()
 
 
@@ -304,13 +305,19 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv):
         mean = statistics.fmean(spread) if spread else 0
         sd = statistics.pstdev(spread) if len(spread) > 2 else None
         tstat = mean / (sd / math.sqrt(len(spread))) if sd else None
+        nw = inference.newey_west_t(spread, lags=1)
         beat = sum(1 for a5, b5, a, b in zip(q5, q5[1:], bench_curve, bench_curve[1:]) if b5 / a5 > b / a)
         result['factors'][f] = {
             'quintiles': {q: {'curve': [round(x, 4) for x in curves[f][q]], **stats(curves[f][q]),
                               'net': {k: v for k, v in stats(net[f][q]).items() if k in ('cagr', 'cagrUsd', 'total')}} for q in range(1, 6)},
             'turnover': round(statistics.fmean(turnover[f][1:]), 3) if len(turnover[f]) > 1 else None,
             'spread': {'meanPerPeriod': round(mean, 4), 'annual': round((1 + mean) ** (52 / STEP) - 1, 4), 'tstat': round(tstat, 2) if tstat else None,
+                       'tNW': round(nw, 2) if nw is not None else None, 'p': inference.p_two_sided(nw),
                        'hitVsXu100': round(beat / len(spread), 3) if spread else None}}
+    tested = [v['spread'] for v in result['factors'].values() if v['spread'].get('p') is not None]
+    for sp, q in zip(tested, inference.benjamini_hochberg([sp['p'] for sp in tested])):
+        sp['q'], sp['p'] = round(q, 4), round(sp['p'], 4)
+    result['hypotheses'] = len(tested)
     return result
 
 

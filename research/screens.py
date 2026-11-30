@@ -33,9 +33,11 @@ OUT = DATA / 'screens.json'
 DAILY = Path('/tmp/mercek-daily.json.gz')
 ISTANBUL = timezone(timedelta(hours=3))
 EPOCH = date(1970, 1, 1)
+COST_SIDE = 0.002   # base cost scenario per side (commission + spread); see docs/IMPLEMENTATION_PLAN.md
 HOLD = 21
 LIQ_CUT = 0.30
 import point_in_time  # noqa: E402
+import stats  # noqa: E402
 AVAILABILITY = point_in_time.Availability()
 
 S = lambda authors, year, title, finding: {'authors': authors, 'year': year, 'title': title, 'finding': finding}
@@ -412,6 +414,7 @@ def main():
     cal = np.array(sorted({int(d) for x in ind.values() for d in x['d']}))
     starts = [d for i, d in enumerate(cal) if i > 0 and (EPOCH + timedelta(days=int(d))).month != (EPOCH + timedelta(days=int(cal[i - 1]))).month]
     results = {s[0]: [] for s in SCREENS}
+    previous = {}
     no_backtest = {'buyback', 'insider'}   # event data cover one year only
     for d in starts:
         i = np.searchsorted(cal, d)
@@ -436,7 +439,13 @@ def main():
                 continue
             rs = [rets[c] for c in mem if c in rets]
             if len(rs) >= 3:
-                results[sid].append((float(np.mean(rs)) - base, len(rs), None if xr is None else float(np.mean(rs)) - xr, int(d)))
+                held = {c for c in mem if c in rets}
+                before = previous.get(sid)
+                # One-way turnover: share of this month's names that were not held last month.
+                turnover = 1.0 if not before else len(held - before) / len(held)
+                previous[sid] = held
+                results[sid].append((float(np.mean(rs)) - base, len(rs), None if xr is None else float(np.mean(rs)) - xr, int(d),
+                                     2 * COST_SIDE * turnover))
     out = []
     for sid, group, name, rule, src in SCREENS:
         mem = today.get(sid, {}) if today else {}
@@ -444,17 +453,26 @@ def main():
         bt = None
         if len(r) >= 12:
             ex = np.array([x[0] for x in r])
+            cost = np.array([x[4] for x in r])
+            nw = stats.newey_west_t(list(ex), lags=1)
             vs_xu = [x[2] for x in r if x[2] is not None]
             bt = {'months': len(r), 'avgCount': round(float(np.mean([x[1] for x in r])), 1),
                   'excess': round(float(ex.mean()) * 100, 2), 'hit': round(float((ex > 0).mean()) * 100),
                   't': round(float(ex.mean() / (ex.std(ddof=1) / math.sqrt(len(ex)))), 2) if ex.std() > 0 else None,
                   'excessXu': round(float(np.mean(vs_xu)) * 100, 2) if vs_xu else None,
+                  'tNW': round(nw, 2) if nw is not None else None, 'p': stats.p_two_sided(nw),
+                  'turnover': round(float(cost.mean() / (2 * COST_SIDE)), 2),
+                  'excessNet': round(float((ex - cost).mean()) * 100, 2),
                   'from': (EPOCH + timedelta(days=r[0][3])).isoformat(), 'to': (EPOCH + timedelta(days=r[-1][3])).isoformat()}
         ranked = sorted(mem.items(), key=lambda kv: kv[1], reverse=sid not in ('lowvol', 'accrual', 'squeeze', 'rsi2', 'graham'))
         out.append({'id': sid, 'group': group, 'name': name, 'rule': rule, 'source': src,
                     'members': [{'c': c, 'v': round(float(v), 4) if v is not None else None} for c, v in ranked],
                     'bt': bt})
+    tested = [x['bt'] for x in out if x['bt'] and x['bt'].get('p') is not None]
+    for bt, q in zip(tested, stats.benjamini_hochberg([bt['p'] for bt in tested])):
+        bt['q'], bt['p'] = round(q, 4), round(bt['p'], 4)
     OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
+                               'costPerSide': COST_SIDE, 'hypotheses': len(tested),
                                'asOf': (EPOCH + timedelta(days=last_day)).isoformat(), 'universe': len(liquid or []),
                                'hold': HOLD, 'liquidityCut': LIQ_CUT, 'availability': AVAILABILITY.summary(), 'screens': out}, ensure_ascii=False, separators=(',', ':')) + '\n')
     for x in out:
