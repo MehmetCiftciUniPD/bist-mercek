@@ -24,6 +24,7 @@ import math
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
+import contract
 
 import numpy as np
 
@@ -504,7 +505,14 @@ def main():
     tested = [x['bt'] for x in out if x['bt'] and x['bt'].get('p') is not None]
     for bt, q in zip(tested, stats.benjamini_hochberg([bt['p'] for bt in tested])):
         bt['q'], bt['p'] = round(q, 4), round(bt['p'], 4)
-    OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
+    meta = contract.envelope('BIST', as_of=(EPOCH + timedelta(days=last_day)), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
+                             coverage={'screens': len(out), 'tested': len(tested), 'universe': len(liquid or [])},
+                             validation='passed' if len(tested) == sum(1 for x in out if x['bt']) and tested else 'partial',
+                             methodology='screens@2',
+                             limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
+                                          'Mali tablolar KAP ilk yayımından bir gün sonra kullanılır; 2021 öncesi tarih tahminidir.',
+                                          'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).'])
+    OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
                                'costPerSide': COST_SIDE, 'execution': {'entryLag': execution.ENTRY_LAG, 'scenarios': execution.SCENARIOS,
                                                                        'participation': execution.PARTICIPATION},
                                'hypotheses': len(tested),

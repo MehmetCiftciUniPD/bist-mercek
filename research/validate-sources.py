@@ -29,6 +29,8 @@ import math
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 ISTANBUL = timezone(timedelta(hours=3))
@@ -157,9 +159,15 @@ def main():
         counts['accounting_' + acc[0]] = counts.get('accounting_' + acc[0], 0) + 1
         conf[code] = confidence(company, reg.get(code), cross, acc)
     now = datetime.now(ISTANBUL).isoformat(timespec='minutes')
-    meta = {'schemaVersion': SCHEMA, 'market': 'BIST', 'generatedAt': now, 'period': PERIOD,
-            'sources': {'primary': 'KAP özet finansal tablolar (data/kap-summary-2026-09.json)',
-                        'secondary': 'İş Yatırım mali tablolar (data/history.json)'},
+    compared = sum(v for k, v in counts.items() if not k.startswith('accounting_'))
+    meta = {**contract.envelope('BIST', as_of=now[:10], sources=['KAP özet finansal tablolar', 'İş Yatırım mali tablolar'],
+                                coverage={'companies': len(report), 'agree': counts.get('agree', 0)},
+                                validation='passed' if compared and counts.get('agree', 0) / compared >= 0.9 else 'partial',
+                                methodology='validate-sources@1', schema_version=SCHEMA,
+                                limitations=['Karşılaştırma 2026/9 özet tablolarıyla sınırlı.']),
+            'generatedAt': now, 'period': PERIOD,
+            'sourceDetail': {'primary': 'KAP özet finansal tablolar (data/kap-summary-2026-09.json)',
+                             'secondary': 'İş Yatırım mali tablolar (data/history.json)'},
             'tolerance': {'relative': 0.005, 'absoluteMillionTL': 1.0}}
     (DATA / 'validation-report.json').write_text(json.dumps({**meta, 'counts': counts, 'companies': report},
                                                             ensure_ascii=False, separators=(',', ':')) + '\n')

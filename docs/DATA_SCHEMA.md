@@ -4,7 +4,11 @@
 
 Structure of every committed data file, read from the files themselves. Amounts follow each file's `unit` / `note` fields; missing values are `null`, never 0. Day numbers are days since 1970-01-01.
 
+Shared contract (`research/contract.py`, same file in abd-mercek): research outputs carry `schemaVersion`, `market`, `generatedAt`, `asOf`, `sources`, `coverage`, `validationStatus`, `methodologyVersion` and `limitations`. Each section says whether its file already does.
+
 ## `ai-analyses.json` (1,978 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `<key>` × 593 (e.g. `A1CAP`): object
   - `text`: string
@@ -13,6 +17,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
   - `periods`: array<string>
 
 ## `benchmarks.json` (11 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `source`: string
 - `interval`: string
@@ -35,6 +41,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `broker-calls.json` (55 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `fetchedAt`: string
 - `sources`: object
   - `targets`: string
@@ -49,6 +57,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
     - `rows`: array<object>
 
 ## `broker-reports.json` (37 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `fetchedAt`: string
 - `sources`: object
@@ -89,6 +99,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `broker-scorecard.json` (37 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `generatedAt`: string
 - `source`: string
 - `brokers`: object
@@ -112,6 +124,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
     - `by`: string
 
 ## `broker-summary-2026-09.json` (33 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `<key>` × 21 (e.g. `BMSTL:2026/9`): object
   - `code`: string
@@ -142,6 +156,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `buybacks.json` (291 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `source`: string
 - `since`: string
 - `items`: object
@@ -154,6 +170,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
     - `ratio`: number
 
 ## `daily-summary.json` (2 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `generatedAt`: string
 - `facts`: object
@@ -183,13 +201,23 @@ Structure of every committed data file, read from the files themselves. Amounts 
 - `text`: string
 - `model`: string
 
-## `data-confidence.json` (70 KB)
+## `data-confidence.json` (71 KB)
+
+Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-01
 
 - `schemaVersion`: number
 - `market`: string
 - `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `companies`: number
+  - `agree`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
 - `period`: string
-- `sources`: object
+- `sourceDetail`: object
   - `primary`: string
   - `secondary`: string
 - `tolerance`: object
@@ -212,9 +240,22 @@ Structure of every committed data file, read from the files themselves. Amounts 
     - `parts`: object
     - `reasons`: array<empty>
 
-## `event-study.json` (8 KB)
+## `event-study.json` (9 KB)
 
+Contract: valid · `event-study@1` · validation `passed` · as of 2026-11-30
+
+- `schemaVersion`: number
+- `market`: string
 - `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `statements`: number
+  - `insiderBuys`: number
+  - `stocks`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
 - `method`: object
   - `model`: string
   - `dayZero`: string
@@ -265,6 +306,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `foreign-flows.json` (1 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `source`: string
 - `weeks`: object
   - `2026-11-20`: object
@@ -274,6 +317,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 - `read`: array<string>
 
 ## `foreign-ratios.json` (26 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `source`: string
 - `date`: string
@@ -302,6 +347,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `foreks-reports.json` (174 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `fetchedAt`: string
 - `source`: string
 - `items`: object
@@ -322,6 +369,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `fund-holdings.json` (7 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `source`: string
 - `sourceUpdated`: string
 - `reports`: string
@@ -337,6 +386,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
     - `value`: number
 
 ## `fund-transfers.json` (207 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `source`: string
 - `since`: string
@@ -357,9 +408,22 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `health.json` (6 KB)
 
+Contract: valid · `health@1` · validation `passed` · as of 2026-12-01
+
+- `schemaVersion`: number
+- `market`: string
+- `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `checks`: number
+  - `ok`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
 - `checkedAt`: string
 - `checks`: array<object>
-  - item (25 items):
+  - item (26 items):
     - `name`: string
     - `label`: string
     - `file`: string
@@ -373,9 +437,13 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `history-gaps.json` (1 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `<key>` × 14 (e.g. `BRKVY`): string
 
 ## `history.json` (1,642 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `source`: string
 - `collectedAt`: string
@@ -395,6 +463,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `insider-trades.json` (909 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `source`: string
 - `items`: object
   - `<key>` × 875 (e.g. `1659839`): object
@@ -410,6 +480,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
     - `offExchange`: bool
 
 ## `kap-summary-2026-09.json` (926 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `<key>` × 555 (e.g. `A1CAP:2026/9`): object
   - `code`: string
@@ -440,9 +512,13 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `kap-summary-gaps.json` (3 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `<key>` × 35 (e.g. `ALVES`): string
 
 ## `kap-universe.json` (162 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `date`: string
 - `source`: string
@@ -454,6 +530,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
     - `segments`: array<string>
 
 ## `liquidity.json` (66 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `generatedAt`: string
 - `source`: string
@@ -470,6 +548,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `live.json` (21 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `source`: string
 - `fetchedAt`: string
 - `base`: string
@@ -480,6 +560,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
     - `t`: number
 
 ## `market-2026-11-09.json` (225 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `date`: string
 - `source`: string
@@ -502,6 +584,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `market-events.json` (2,559 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `source`: string
 - `events`: object
   - `<key>` × 11757 (e.g. `1509107`): object
@@ -512,6 +596,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
     - `url`: string
 
 ## `market-latest.json` (196 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `date`: string
 - `fetchedAt`: string
@@ -535,11 +621,15 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `price-history-gaps.json` (0 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `DUNYH`: string
 - `PKART`: string
 - `TERA`: string
 
 ## `price-history.json` (1,524 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `source`: string
 - `fetchedAt`: string
@@ -553,8 +643,20 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `quant.json` (148 KB)
 
+Contract: valid · `quant@2` · validation `passed` · as of 2026-11-27
+
+- `schemaVersion`: number
+- `market`: string
 - `generatedAt`: string
 - `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `risk`: number
+  - `scores`: number
+  - `backtestYears`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
 - `method`: object
   - `step`: number
   - `liquidityCut`: number
@@ -600,6 +702,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
   - `entry`: string
 
 ## `research-2026-09.json` (416 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `<key>` × 23 (e.g. `KCHOL:2026/9`): object
   - `source`: string
@@ -720,6 +824,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `risk-flags.json` (15 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `asOf`: string
 - `topic`: string
 - `note`: string
@@ -742,6 +848,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `scorecard.json` (522 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `bases`: array<array>
 - `priceDate`: string
 - `report`: string
@@ -756,9 +864,22 @@ Structure of every committed data file, read from the files themselves. Amounts 
     - `val`: object
     - `fin`: object
 
-## `screens.json` (39 KB)
+## `screens.json` (40 KB)
 
+Contract: valid · `screens@2` · validation `passed` · as of 2026-11-30
+
+- `schemaVersion`: number
+- `market`: string
 - `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `screens`: number
+  - `tested`: number
+  - `universe`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
 - `costPerSide`: number
 - `execution`: object
   - `entryLag`: number
@@ -768,7 +889,6 @@ Structure of every committed data file, read from the files themselves. Amounts 
     - `high`: number
   - `participation`: number
 - `hypotheses`: number
-- `asOf`: string
 - `universe`: number
 - `hold`: number
 - `liquidityCut`: number
@@ -794,6 +914,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `share-history.json` (113 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `generatedAt`: string
 - `source`: string
 - `unit`: string
@@ -802,7 +924,9 @@ Structure of every committed data file, read from the files themselves. Amounts 
   - `<key>` × 593 (e.g. `A1CAP`): object
     - `<key>` × 9 (e.g. `2020/12`): number
 
-## `signal-lab.json` (116 KB)
+## `signal-lab.json` (120 KB)
+
+Contract: valid · `signal-lab@3` · validation `passed` · as of 2026-11-30
 
 - `generatedAt`: string
 - `todayAt`: string
@@ -871,8 +995,19 @@ Structure of every committed data file, read from the files themselves. Amounts 
       - `name`: string
       - `status`: string
       - `reason`: null
+  - `indicators`: number
+  - `tested`: number
+  - `stocks`: number
+- `schemaVersion`: number
+- `market`: string
+- `sources`: array<string>
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
 
 ## `smc-summary.json` (45 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `date`: string
 - `swing`: number
@@ -888,6 +1023,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
   - `TERA`: string
 
 ## `spk-actions.json` (80 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `source`: string
 - `bulletins`: object
@@ -905,6 +1042,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `splits.json` (8 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `source`: string
 - `generatedAt`: string
 - `note`: string
@@ -912,6 +1051,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
   - `<key>` × 273 (e.g. `A1CAP`): array<array>
 
 ## `statement-registry.json` (1,680 KB)
+
+Contract: not yet (see `research/contract.py`)
 
 - `schemaVersion`: number
 - `market`: string
@@ -944,6 +1085,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `statement-updates.json` (11 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `entries`: array<object>
   - item (28 items):
     - `code`: string
@@ -957,6 +1100,8 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 ## `takas.json` (17 KB)
 
+Contract: not yet (see `research/contract.py`)
+
 - `source`: string
 - `days`: object
   - `2026-11-25`: object
@@ -969,13 +1114,23 @@ Structure of every committed data file, read from the files themselves. Amounts 
     - `url`: string
     - `rows`: object
 
-## `validation-report.json` (486 KB)
+## `validation-report.json` (487 KB)
+
+Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-01
 
 - `schemaVersion`: number
 - `market`: string
 - `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `companies`: number
+  - `agree`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
 - `period`: string
-- `sources`: object
+- `sourceDetail`: object
   - `primary`: string
   - `secondary`: string
 - `tolerance`: object

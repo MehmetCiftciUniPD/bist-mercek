@@ -32,6 +32,7 @@ import math
 import statistics
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+import contract
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -399,7 +400,13 @@ def main():
     bt = backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill)
     bt['entry'] = 'ertesi seans kapanışı (günlük veri)' if fill else 'haftalık kapanış (günlük veri yok)'
 
-    OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'asOf': day(grid[last]).isoformat(),
+    meta = contract.envelope('BIST', as_of=day(grid[last]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
+                             coverage={'risk': len(risk), 'scores': len(today), 'backtestYears': bt.get('years')},
+                             validation='passed' if len(risk) >= 400 and (bt.get('years') or 0) >= 3 else 'partial',
+                             methodology='quant@2',
+                             limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
+                                          'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.'])
+    OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'asOf': day(grid[last]).isoformat(),
                                'method': {'step': STEP, 'liquidityCut': LIQUIDITY_CUT, 'availability': AVAILABILITY.summary(), 'shares': SHARES.summary() if SHARES else None},
                                'risk': risk, 'scores': today, 'backtest': bt}, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f"risk {len(risk)} · skor {len(today)} · test {bt['years']} yıl, ortalama {bt['avgStocks']} hisse")

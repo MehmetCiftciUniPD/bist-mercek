@@ -63,6 +63,7 @@ import pandas as pd
 
 import execution
 import stats
+import contract
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -275,6 +276,17 @@ def rank(items):
     return sorted(items, key=lambda x: (not x['ok'], -(x.get('t21') if x.get('t21') is not None else -99)))
 
 
+def lab_meta(cover, as_of, indicators, tested, stocks):
+    """Data-contract keys (contract.py); every write path refreshes them."""
+    failed = (cover or {}).get('byStatus', {}).get('failed', 0)
+    return contract.envelope('BIST', as_of=as_of, sources=['QuantDinger indikatör kütüphanesi (Apache-2.0)', 'Yahoo Finance günlük kapanış'],
+                             # the file-status coverage the site reads (files, byStatus, items) plus the contract counts
+                             coverage={**(cover or {}), 'indicators': indicators, 'tested': tested, 'stocks': stocks},
+                             validation='partial' if failed else 'passed', methodology='signal-lab@3',
+                             limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
+                                          'Geleceği gören indikatörler sıralamaya girmez; ileriye bakma testi örneklemdir (6 hisse x 16 çubuk).'])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--mode', choices=('full', 'today', 'study', 'coverage'), default='full')
@@ -295,6 +307,8 @@ def main():
             prev = next((x for x in old['indicators'] if x['id'] == key), None)
             plan[key] = prev.get('switches', False) if prev else bool(sources[key]['switches'])
         old['coverage'] = coverage(old['indicators'], sources, plan, ref)
+        old.update(lab_meta(old['coverage'], old.get('asOf') or datetime.now(ISTANBUL).date(), len(old['indicators']),
+                            (old.get('inference') or {}).get('hypotheses') or 0, old.get('stocks') or 0))
         OUT.write_text(json.dumps(old, ensure_ascii=False, separators=(',', ':')) + '\n')
         print(old['coverage']['byStatus'])
         return
@@ -458,6 +472,8 @@ def main():
         for x in old['indicators']:
             x['today'] = fresh.get(x['id'], []) if x.get('ok') else []
         old['todayAt'], old['asOf'] = now, as_of
+        old.update(lab_meta(old.get('coverage'), as_of, len(old['indicators']), (old.get('inference') or {}).get('hypotheses') or 0,
+                            old.get('stocks') or 0))
         OUT.write_text(json.dumps(old, ensure_ascii=False, separators=(',', ':')) + '\n')
         print(f'bugünkü işaretler güncellendi: {len(plan)} indikatör, {sum(len(v) for v in fresh.values())} işaret')
         return
@@ -501,14 +517,15 @@ def main():
         x['p21'] = round(x['p21'], 4)
     first = next((t for t in range(T) if liquid[:, t].sum() > 50), 0)
     cover = coverage(unique, sources, plan, frame(daily[by_value[0]]))
+    meta = lab_meta(cover, as_of, len(unique), len(tested), len(codes))
     OUT.write_text(json.dumps({
-        'generatedAt': now, 'todayAt': now, 'asOf': as_of,
+        **meta, 'generatedAt': now, 'todayAt': now, 'asOf': as_of,
         'from': (EPOCH + timedelta(days=int(cal[min(first + WARMUP, T - 1)]))).isoformat(),
         'horizons': list(HORIZONS), 'liquidityCut': LIQ_CUT, 'clip': CLIP, 'stocks': len(codes),
         'causalMin': CAUSAL_MIN, 'maxDelay': MAX_DELAY, 'roundTrip': ROUND_TRIP,
         'inference': {'hypotheses': len(tested), 'method': 'Newey-West t (1 gecikme), iki yönlü p, Benjamini-Hochberg q'},
         'source': 'QuantDinger indicator library (Apache-2.0), via github.com/MrRakun35/NovaTrade',
-        'holdout': holdout, 'indicators': unique, 'coverage': cover}, ensure_ascii=False, separators=(',', ':')) + '\n')
+        'holdout': holdout, 'indicators': unique}, ensure_ascii=False, separators=(',', ':')) + '\n')
     good = [x for x in unique if x['ok'] and (x.get('t21') or 0) >= 2]
     print(f"{len(unique)} indikatör · {len(codes)} hisse · geleceği gören {sum(not x['ok'] for x in unique)} · "
           f"işlem yapılabilir ve t21≥2: {len(good)}")

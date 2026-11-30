@@ -14,6 +14,8 @@ import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'health.json'
@@ -110,7 +112,12 @@ def main():
     parser.add_argument('--issue', action='store_true', help='Open/update/close the GitHub issue')
     args = parser.parse_args()
     results = run()
-    OUT.write_text(json.dumps({'checkedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'checks': results},
+    bad_n = sum(1 for r in results if not r['ok'])
+    meta = contract.envelope('BIST', as_of=datetime.now(ISTANBUL).date(), sources=['data/*.json (depodaki kesitler)'],
+                             coverage={'checks': len(results), 'ok': len(results) - bad_n},
+                             validation='passed' if not bad_n else 'failed' if bad_n > len(results) / 4 else 'partial',
+                             methodology='health@1', limitations=['Tazelik ve boyut denetimidir; değerlerin doğruluğunu ölçmez.'])
+    OUT.write_text(json.dumps({**meta, 'checkedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'checks': results},
                               ensure_ascii=False, indent=1) + '\n')
     bad = [r for r in results if not r['ok']]
     for r in results:

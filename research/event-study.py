@@ -39,6 +39,7 @@ from pathlib import Path
 import numpy as np
 
 import stats
+import contract
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -309,7 +310,15 @@ def main():
         'insider': path(buys, ar, rows, days),
     }
     first = datetime(1970, 1, 1) + timedelta(days=days[min(e['i0'] for e in stmts)])
+    ok = len(stmts) >= 5000 and all(curves[k] for k in ('all', 'q5', 'q1'))
     out = {
+        **contract.envelope('BIST', as_of=(datetime(1970, 1, 1) + timedelta(days=days[-1])).date(),
+                            sources=['KAP Finansal Rapor bildirimleri', 'KAP pay alım-satım bildirimleri', 'Yahoo Finance günlük kapanış'],
+                            coverage={'statements': len(stmts), 'insiderBuys': len(buys), 'stocks': len(codes)},
+                            validation='passed' if ok else 'partial', methodology='event-study@1',
+                            limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
+                                         'Getiriler brüt; işlem maliyeti, vergi ve temettü yok.',
+                                         'İçeriden alım verisi Eylül 2026\'da başladı; kısa örneklem, keşif amaçlı.']),
         'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
         'method': {
             'model': 'Piyasaya göre düzeltilmiş getiri: hisse günlük getirisi eksi tüm hisselerin eşit ağırlıklı ortalaması',
