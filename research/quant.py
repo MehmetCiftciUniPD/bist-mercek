@@ -33,6 +33,7 @@ import statistics
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import contract
+import price_checks
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -334,7 +335,8 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None):
 
 
 def main():
-    prices = load('price-history.json')['companies']
+    flags = price_checks.load_flags()   # weekly and daily series start after a flagged jump (price_checks.py)
+    prices = price_checks.trim(load('price-history.json')['companies'], flags)
     bench = load('benchmarks.json')['series']
     hist = load('history.json')['companies']
     market = {c['code']: c for c in load('market-latest.json')['companies']}
@@ -351,7 +353,7 @@ def main():
     adv = None
     if DAILY.exists():
         with gzip.open(DAILY, 'rt') as f:
-            daily = json.load(f)
+            daily = price_checks.trim(json.load(f), flags)
         traded = {c: (s['d'], [x * v / 1e6 for x, v in zip(s['c'], s['v'])]) for c, s in daily.items()}
 
         def adv(code, when):

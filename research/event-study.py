@@ -40,6 +40,7 @@ import numpy as np
 
 import stats
 import contract
+import price_checks
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -274,7 +275,7 @@ LABELS = {
 def main():
     registry = json.loads((DATA / 'statement-registry.json').read_text())
     insiders = json.loads((DATA / 'insider-trades.json').read_text())
-    series = load_prices()
+    series = price_checks.trim(load_prices(), price_checks.load_flags())   # no window across a flagged jump
     days, codes, ret = returns_matrix(series)
     ar, _ = abnormal(ret)
     stmts, buys, skipped, rows = build_events(registry, insiders, days, codes, ar)

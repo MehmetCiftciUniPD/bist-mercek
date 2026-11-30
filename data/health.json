@@ -1,21 +1,21 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-01T01:20+03:00",
+ "generatedAt": "2026-12-01T01:35+03:00",
  "asOf": "2026-12-01",
  "sources": [
   "data/*.json (depodaki kesitler)"
  ],
  "coverage": {
-  "checks": 26,
-  "ok": 26
+  "checks": 27,
+  "ok": 27
  },
  "validationStatus": "passed",
  "methodologyVersion": "health@1",
  "limitations": [
   "Tazelik ve boyut denetimidir; değerlerin doğruluğunu ölçmez."
  ],
- "checkedAt": "2026-12-01T01:20+03:00",
+ "checkedAt": "2026-12-01T01:35+03:00",
  "checks": [
   {
    "name": "prices",
@@ -264,7 +264,7 @@
    "maxAge": 3,
    "min": 15,
    "ok": true,
-   "latest": "2026-12-01T00:40+03:00",
+   "latest": "2026-12-01T01:34+03:00",
    "age": 0,
    "n": 20,
    "problem": null
@@ -282,15 +282,27 @@
    "problem": null
   },
   {
+   "name": "anomalies",
+   "label": "Fiyat serisi denetimi (±%10 sınır dışı hareketler)",
+   "file": "price-anomalies.json",
+   "maxAge": 3,
+   "min": 400,
+   "ok": true,
+   "latest": "2026-12-01T01:33+03:00",
+   "age": 0,
+   "n": 627,
+   "problem": null
+  },
+  {
    "name": "events",
    "label": "Olay çalışması (mali tablo açıklamaları)",
    "file": "event-study.json",
    "maxAge": 3,
    "min": 5000,
    "ok": true,
-   "latest": "2026-12-01T01:07+03:00",
+   "latest": "2026-12-01T01:34+03:00",
    "age": 0,
-   "n": 10559,
+   "n": 10539,
    "problem": null
   },
   {
@@ -300,9 +312,9 @@
    "maxAge": 3,
    "min": 300,
    "ok": true,
-   "latest": "2026-12-01T00:40+03:00",
+   "latest": "2026-12-01T01:34+03:00",
    "age": 0,
-   "n": 564,
+   "n": 552,
    "problem": null
   },
   {

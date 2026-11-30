@@ -64,6 +64,7 @@ import pandas as pd
 import execution
 import stats
 import contract
+import price_checks
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -295,7 +296,8 @@ def main():
     if not DAILY.exists():
         raise SystemExit('Önce research/daily-prices.py çalıştırılmalı.')
     with gzip.open(DAILY, 'rt') as f:
-        daily = {c: s for c, s in json.load(f).items() if 'h' in s and len(s['d']) > WARMUP + 30}
+        daily = {c: s for c, s in price_checks.trim(json.load(f), price_checks.load_flags()).items()   # no window across a flagged jump
+                 if 'h' in s and len(s['d']) > WARMUP + 30}
     _init()
     sources = SOURCES
     old = json.loads(OUT.read_text()) if OUT.exists() else None

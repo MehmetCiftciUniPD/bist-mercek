@@ -1,0 +1,36 @@
+"""Price checks: moves beyond the daily limit are classified; flagged series start after the jump."""
+import price_checks as pc
+
+
+def market(n_other=100, days=range(1, 11)):
+    """Enough other shares trading every day for each day to count as a market day."""
+    return {f'X{i}': {'d': list(days), 'c': [10.0] * len(days)} for i in range(n_other)}
+
+
+def test_classification():
+    s = market()
+    s['GAP'] = {'d': [1, 2, 5, 6], 'c': [10, 10, 13, 13]}            # skipped market days 3-4: multi-day move
+    s['SPL'] = {'d': list(range(1, 11)), 'c': [10] * 5 + [6] * 5, 'splits': [[6, 2.0]]}
+    s['CAP'] = {'d': list(range(1, 11)), 'c': [10] * 5 + [5] * 5}
+    s['BIG'] = {'d': list(range(1, 11)), 'c': [10] * 5 + [3] * 5}     # -70%, no explanation
+    s['STL'] = {'d': list(range(1, 11)), 'c': [10] * 5 + [11.8] * 5}  # +18%: fits two limit days
+    events = {'1': {'kind': 'capital', 'codes': ['CAP'], 'date': '1970-01-02T10:00'}}   # day 1
+    out = pc.classify(s, events)
+    kinds = {c: [x['kind'] for x in v] for c, v in out.items()}
+    assert kinds == {'GAP': ['gap'], 'SPL': ['split_day'], 'CAP': ['capital_event'], 'BIG': ['unexplained'], 'STL': ['stale']}
+    assert pc.flagged(out) == {'SPL': 6, 'CAP': 6, 'BIG': 6}
+
+
+def test_moves_within_the_limit_are_ignored():
+    s = market()
+    s['OK'] = {'d': list(range(1, 11)), 'c': [10, 11, 12.1, 10.9, 10, 10, 10, 10, 10, 10]}
+    assert 'OK' not in pc.classify(s, {})
+
+
+def test_trim_starts_after_the_last_flag_and_keeps_others():
+    s = {'A': {'d': [1, 2, 3, 4], 'c': [10, 10, 3, 3], 'v': [5, 5, 5, 5], 'splits': []},
+         'B': {'d': [1, 2], 'c': [1, 2]}}
+    t = pc.trim(s, {'A': 3})
+    assert t['A']['d'] == [3, 4] and t['A']['c'] == [3, 3] and t['A']['v'] == [5, 5]
+    assert t['A']['splits'] == [] and t['B'] is s['B']
+    assert pc.trim(s, {'A': 99})['A']['d'] == []        # flagged after the end: nothing usable

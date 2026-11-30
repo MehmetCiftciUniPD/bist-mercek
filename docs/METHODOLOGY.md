@@ -39,6 +39,13 @@ signal; nothing is estimated silently; results that use estimates say how many.
   Ticker renames are not departures. Backtests use the members of each month end. Departed
   names are included where Yahoo still has prices; the ones without prices are listed,
   including failed companies.
+- **Price series checks** (`price_checks.py`). A daily move beyond the ±10% limit is a
+  multi-day move after a trading gap (kept), a likely stale close below ±25% (kept, recorded), or
+  a recorded split day, capital event or unexplained jump of ±25% or more (flagged). Flagged shares'
+  series start at their last flagged day in every backtest (screens, factors, indicator lab, event
+  study, portfolio lab), so no return window spans an unadjusted corporate action. On 2026-11-30
+  this flagged 70 shares and kept 8.3% of daily observations out; the golden-cross screen fell from
+  +1.53% to +0.68% a month, and the sector-neutral composite factor's t from 2.10 to 1.87.
 - **Universe (BIST).** All shares listed today. Shares delisted earlier are missing
   (survivorship bias), and every lab page says so.
 

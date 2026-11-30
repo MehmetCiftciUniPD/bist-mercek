@@ -12,6 +12,7 @@ import csv
 import io
 import json
 import urllib.request
+from pathlib import Path
 from datetime import date, timedelta
 
 WEEKS = 156
@@ -67,6 +68,9 @@ def build(prices, bench):
 
 
 def write(out_dir, prices, bench):
-    lab = build(prices, bench)
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import price_checks
+    lab = build(price_checks.trim(prices, price_checks.load_flags()), bench)   # no week across a flagged jump
     (out_dir / 'lab.json').write_text(json.dumps(lab, separators=(',', ':')))
     return len(lab['tl'])

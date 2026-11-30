@@ -25,6 +25,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 import contract
+import price_checks
 
 import numpy as np
 
@@ -400,7 +401,7 @@ def main():
     if not DAILY.exists():
         raise SystemExit('Önce research/daily-prices.py çalıştırılmalı (günlük önbellek yok).')
     with gzip.open(DAILY, 'rt') as f:
-        daily = json.load(f)
+        daily = price_checks.trim(json.load(f), price_checks.load_flags())   # no window across a flagged jump
     market = {c['code']: c for c in load('market-latest.json')['companies']}
     shares = {c: m['marketCap'] / m['price'] for c, m in market.items() if m.get('price') and m.get('marketCap')}
     global SHARES

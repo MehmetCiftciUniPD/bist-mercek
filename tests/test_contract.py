@@ -8,7 +8,7 @@ import contract
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
 # Outputs whose producers write the contract keys.
-FILES = {'bist': ['event-study', 'screens', 'quant', 'signal-lab', 'validation-report', 'data-confidence', 'health'],
+FILES = {'bist': ['event-study', 'screens', 'quant', 'signal-lab', 'validation-report', 'data-confidence', 'health', 'price-anomalies'],
          'abd': ['backtest', 'pairs', 'membership', 'health']}
 
 
@@ -42,7 +42,7 @@ def test_kap_id():
 
 
 RESEARCH = Path(__file__).resolve().parents[1] / 'research'
-PRODUCERS = {'bist': ['event-study', 'screens', 'quant', 'signal-lab', 'validate-sources', 'health'],
+PRODUCERS = {'bist': ['event-study', 'screens', 'quant', 'signal-lab', 'validate-sources', 'health', 'price_checks'],
              'abd': ['backtest', 'pairs', 'membership', 'health']}
 REPO = 'bist' if (RESEARCH / 'statement-registry.py').exists() else 'abd'
 

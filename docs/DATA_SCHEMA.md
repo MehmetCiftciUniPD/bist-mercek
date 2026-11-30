@@ -395,7 +395,7 @@ Contract: not yet (see `research/contract.py`)
     - `url`: string
 - `checked`: array<string>
 
-## `health.json` (6 KB)
+## `health.json` (7 KB)
 
 Contract: valid · `health@1` · validation `passed` · as of 2026-12-01
 
@@ -412,7 +412,7 @@ Contract: valid · `health@1` · validation `passed` · as of 2026-12-01
 - `limitations`: array<string>
 - `checkedAt`: string
 - `checks`: array<object>
-  - item (26 items):
+  - item (27 items):
     - `name`: string
     - `label`: string
     - `file`: string
@@ -607,6 +607,27 @@ Contract: not yet (see `research/contract.py`)
     - `weekReturn`: number
     - `monthReturn`: number
     - `ytdReturn`: number
+
+## `price-anomalies.json` (38 KB)
+
+Contract: valid · `price-checks@1` · validation `passed` · as of 2026-11-30
+
+- `schemaVersion`: number
+- `market`: string
+- `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `<key>` × 8 (e.g. `shares`): number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
+- `limit`: number
+- `rule`: string
+- `companies`: object
+  - `<key>` × 428 (e.g. `ACSEL`): object
+    - `since`: null
+    - `moves`: array<object>
 
 ## `price-history-gaps.json` (0 KB)
 
