@@ -48,7 +48,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 | Event study (KAP statement announcements, insider buys): EW market-adjusted CAR, monthly/weekly cohort NW t, BH q, causal EAR quintiles, before/from 2025 | Deployed; live smoke test passed | 20261130-203620 |
 | ABD: backtest on each date's S&P 500 members (Wikipedia dated changes, renames handled, 96% price coverage, SIVB/FRC listed as missing); momentum 30.1% -> 14.0%/yr once later additions are excluded | Deployed; live smoke test passed | ABD 20261130-210759 |
 | Docs: `DATA_SOURCES.md` and `DATA_SCHEMA.md` generated from code and data (`research/docs-index.py`); `METHODOLOGY.md` | Committed | — |
-| Portfolio lab mixes BIST and S&P 500 (ABD weekly USD returns; TL via the weekly USD/TRY change published in `lab.json`); basket stays in the browser; US holdings kept if the ABD file fails | Verified in browser (desktop/phone, axe 0) | see the release row |
+| Portfolio lab mixes BIST and S&P 500 (ABD weekly USD returns; TL via the weekly USD/TRY change published in `lab.json`); basket stays in the browser; US holdings kept if the ABD file fails | Deployed; verified live (desktop/phone, axe 0) | 20261130-211650 |
 
 ## Blocked / needs the owner
 - ABD SEC Form 4 / 13F: set repository variable `SEC_USER_AGENT`.
