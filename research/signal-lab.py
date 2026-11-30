@@ -30,7 +30,11 @@ the reference share are its on/off display switches (signals, labels…) on.
    p two-sided, q = Benjamini-Hochberg across all tested indicators. The raw
    (unclipped) 21-day excess is reported next to the clipped one, and a net
    figure after a 0.4% round trip (0.2% a side, base cost scenario).
-3b. Today's buy marks (seen within the last 3 sessions) on liquid shares.
+3b. Chronological holdout for the contrarian reading: indicators are selected
+   on months before SPLIT only (21-day excess significantly negative, BH q
+   <= 0.05 within that period), then their buy marks are evaluated on the
+   untouched months from SPLIT on. Nothing from the holdout is used to choose.
+3c. Today's buy marks (seen within the last 3 sessions) on liquid shares.
 
 4. Coverage: every vendored file gets a status (evaluated, insufficient
    history, failed execution, invalid output, no signals, look-ahead,
@@ -71,6 +75,7 @@ WARMUP = 120
 RECENT = 3
 CLIP = 0.5
 ROUND_TRIP = 0.004   # base cost scenario: 0.2% per side
+SPLIT = (2025, 1)    # holdout starts January 2025
 CAUSAL_STOCKS = 6
 CAUSAL_BARS = 16
 CAUSAL_MIN = 0.9
@@ -416,6 +421,15 @@ def main():
                     item[f't{h}'] = round(m / (sd / math.sqrt(len(months))), 2) if sd > 0 else None
                     item[f'months{h}'] = len(months)
                     if h == 21:
+                        split = SPLIT[0] * 12 + SPLIT[1]
+                        train = [float(np.mean(per_month[h][k])) for k in sorted(per_month[h]) if k < split]
+                        test = [float(np.mean(per_month[h][k])) for k in sorted(per_month[h]) if k >= split]
+                        tt = stats.newey_west_t(train, lags=1) if len(train) >= 12 else None
+                        item['train21'] = {'months': len(train), 'ex': round(float(np.mean(train)) * 100, 2) if train else None,
+                                           't': round(tt, 2) if tt is not None else None, 'p': stats.p_two_sided(tt)}
+                        te = stats.newey_west_t(test, lags=1) if len(test) >= 6 else None
+                        item['test21'] = {'months': len(test), 'ex': round(float(np.mean(test)) * 100, 2) if test else None,
+                                          't': round(te, 2) if te is not None else None, '_series': test}
                         nw = stats.newey_west_t(months, lags=1)
                         item['tNW21'] = round(nw, 2) if nw is not None else None
                         item['p21'] = stats.p_two_sided(nw)
@@ -453,6 +467,26 @@ def main():
         if sig not in seen:
             seen.add(sig)
             unique.append(x)
+    # Contrarian holdout: choose on training months only, evaluate on the holdout.
+    train_set = [x for x in unique if x['ok'] and (x.get('train21') or {}).get('p') is not None]
+    for x, q in zip(train_set, stats.benjamini_hochberg([x['train21']['p'] for x in train_set])):
+        x['train21']['q'] = round(q, 4)
+        x['train21']['p'] = round(x['train21']['p'], 4)
+    chosen = [x for x in train_set if x['train21']['q'] <= 0.05 and x['train21']['ex'] < 0]
+    pooled = {}
+    for x in chosen:
+        for i, v in enumerate(x['test21']['_series']):
+            pooled.setdefault(i, []).append(v)
+    series = [float(np.mean(pooled[i])) for i in sorted(pooled)]
+    t_hold = stats.newey_west_t(series, lags=1) if len(series) >= 6 else None
+    holdout = {'split': f'{SPLIT[0]}-{SPLIT[1]:02d}', 'selectedOn': 'aylar < split, BH q <= 0,05 ve negatif fark',
+               'selected': [x['id'] for x in chosen], 'trainTested': len(train_set),
+               'months': len(series), 'ex21': round(float(np.mean(series)) * 100, 2) if series else None,
+               't': round(t_hold, 2) if t_hold is not None else None, 'p': round(stats.p_two_sided(t_hold), 4) if t_hold is not None else None,
+               'persists': bool(series and t_hold is not None and np.mean(series) < 0 and t_hold <= -2)}
+    for x in unique:
+        if x.get('test21'):
+            x['test21'].pop('_series', None)
     # FDR over the distinct tested indicators (duplicates removed above, so each test counts once).
     tested = [x for x in unique if x['ok'] and x.get('p21') is not None]
     for x, q in zip(tested, stats.benjamini_hochberg([x['p21'] for x in tested])):
@@ -467,7 +501,7 @@ def main():
         'causalMin': CAUSAL_MIN, 'maxDelay': MAX_DELAY, 'roundTrip': ROUND_TRIP,
         'inference': {'hypotheses': len(tested), 'method': 'Newey-West t (1 gecikme), iki yönlü p, Benjamini-Hochberg q'},
         'source': 'QuantDinger indicator library (Apache-2.0), via github.com/MrRakun35/NovaTrade',
-        'indicators': unique, 'coverage': cover}, ensure_ascii=False, separators=(',', ':')) + '\n')
+        'holdout': holdout, 'indicators': unique, 'coverage': cover}, ensure_ascii=False, separators=(',', ':')) + '\n')
     good = [x for x in unique if x['ok'] and (x.get('t21') or 0) >= 2]
     print(f"{len(unique)} indikatör · {len(codes)} hisse · geleceği gören {sum(not x['ok'] for x in unique)} · "
           f"işlem yapılabilir ve t21≥2: {len(good)}")

@@ -183,6 +183,94 @@
 "source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=USHOL&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=9&year3=2026&period3=6&year4=2026&period4=9",
 "documentHash": "d2fc43a63d93bef8e81865a20fad4f67a7fb7921757d8ab0ba8dc0d70b67588a",
 "restated": 2
+},
+{
+"code": "BALSU",
+"period": "2026/3",
+"at": "2026-11-30T17:39+03:00",
+"kapPublished": "2026-11-10T06:59",
+"offCalendar": true,
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=BALSU&exchange=TRY&financialGroup=XI_29&year1=2026&period1=3&year2=2025&period2=3&year3=2025&period3=12&year4=2026&period4=3",
+"documentHash": "3b9d107dae9c5bb26530c9007abd95ff818608e1da3acf00da78e8d7615cb747",
+"restated": 0
+},
+{
+"code": "BJKAS",
+"period": "2026/3",
+"at": "2026-11-30T17:39+03:00",
+"kapPublished": "2026-10-12T23:10",
+"offCalendar": true,
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=BJKAS&exchange=TRY&financialGroup=XI_29&year1=2026&period1=3&year2=2025&period2=3&year3=2025&period3=12&year4=2026&period4=3",
+"documentHash": "80935cc61dbbe6425d16ca840a82bac15a307b401c711009d52b29eb9d877ccc",
+"restated": 0
+},
+{
+"code": "FENER",
+"period": "2026/3",
+"at": "2026-11-30T17:39+03:00",
+"kapPublished": "2026-10-12T18:27",
+"offCalendar": true,
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=FENER&exchange=TRY&financialGroup=XI_29&year1=2026&period1=3&year2=2025&period2=3&year3=2025&period3=12&year4=2026&period4=3",
+"documentHash": "3b67d61b15c21e147ded4abe12055d1aa554f16f92334e38870bf9627f7d9556",
+"restated": 0
+},
+{
+"code": "GSRAY",
+"period": "2026/3",
+"at": "2026-11-30T17:39+03:00",
+"kapPublished": "2026-10-12T23:44",
+"offCalendar": true,
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=GSRAY&exchange=TRY&financialGroup=XI_29&year1=2026&period1=3&year2=2025&period2=3&year3=2025&period3=12&year4=2026&period4=3",
+"documentHash": "1e914f905f3f566fd863fa58097b4bd71ee5fdb4581af666a107cdfe2d09dfde",
+"restated": 0
+},
+{
+"code": "KAYSE",
+"period": "2026/3",
+"at": "2026-11-30T17:39+03:00",
+"kapPublished": "2026-09-09T18:10",
+"offCalendar": true,
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=KAYSE&exchange=TRY&financialGroup=XI_29&year1=2026&period1=3&year2=2025&period2=3&year3=2025&period3=12&year4=2026&period4=3",
+"documentHash": "194d3a36c6211e0daff4e1042a8b02f7c51ae626f2c79ce7fa5a864f8a325905",
+"restated": 0
+},
+{
+"code": "MARTI",
+"period": "2026/6",
+"at": "2026-11-30T17:39+03:00",
+"kapPublished": "2026-11-19T23:01",
+"offCalendar": true,
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=MARTI&exchange=TRY&financialGroup=XI_29&year1=2026&period1=6&year2=2025&period2=6&year3=2025&period3=12&year4=2026&period4=6",
+"documentHash": "98de83f676def1bb3fdb9ca1f1e9efbb3ec3d003e1cf9b6606ecff451ff436d2",
+"restated": 4
+},
+{
+"code": "MERKO",
+"period": "2026/3",
+"at": "2026-11-30T17:39+03:00",
+"kapPublished": "2026-10-30T18:12",
+"offCalendar": true,
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=MERKO&exchange=TRY&financialGroup=XI_29&year1=2026&period1=3&year2=2025&period2=3&year3=2025&period3=12&year4=2026&period4=3",
+"documentHash": "b2b501cfda9df3618b6679c60738796a84f9b95e81984c25cf10a004d926e4fd",
+"restated": 0
+},
+{
+"code": "TSPOR",
+"period": "2026/3",
+"at": "2026-11-30T17:39+03:00",
+"kapPublished": "2026-10-12T20:00",
+"offCalendar": true,
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=TSPOR&exchange=TRY&financialGroup=XI_29&year1=2026&period1=3&year2=2025&period2=3&year3=2025&period3=12&year4=2026&period4=3",
+"documentHash": "97e40d72b9420fcad631858fe003d3e16ea40734ccfef4f4187de4b3caf6eb09",
+"restated": 0
 }
 ]
 }

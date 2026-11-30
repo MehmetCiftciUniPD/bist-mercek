@@ -41,6 +41,7 @@ def test_pending_period_is_appended_without_touching_old_values(su):
     assert a['values']['assets'] == [100.0, 120.0, 130.0, 160.0]
     assert a['values']['revenue'] == [None, None, None, 300.0]      # new field: older periods stay unknown
     assert {e['code']: e['result'] for e in entries} == {'AAA': 'added', 'CLUB': 'skipped', 'GAP': 'skipped'}
+    assert next(e for e in entries if e['code'] == 'CLUB')['offCalendar'] is True   # tried, flagged; source lacks 2026/3
     assert h['companies']['CLUB']['periods'] == ['2025/12']
 
 

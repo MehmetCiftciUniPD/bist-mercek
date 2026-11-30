@@ -19,9 +19,12 @@ column in the new report's purchasing power is stored as
 `comparatives[<new period>]`, so year-on-year growth can be computed in one
 purchasing power instead of mixing two.
 
-Not handled automatically, and left `pending` with a reason: fiscal years
-that do not end in December (KAP numbers their terms differently), periods
-İş Yatırım does not have yet, and columns whose balance sheet does not close.
+Fiscal years that do not end in December (football clubs June-May, KAYSE,
+MERKO, BALSU…): KAP and İş Yatırım label their terms the same way ("2026/3"
+= first quarter of fiscal 2026 for both, checked on GSRAY, KAYSE, MERKO,
+MARTI, BALSU), so the period is added under that label and the log entry
+says `offCalendar`. Left `pending` with a reason: periods İş Yatırım does not
+have yet and columns whose balance sheet does not close.
 Every run appends to data/statement-updates.json (what was added or skipped,
 when, from which source).
 """
@@ -80,8 +83,7 @@ def update(hist, registry, fetch, now):
             entries.append({**entry, 'result': 'skipped', 'reason': 'history.json kaydı yok'})
             continue
         if reg.get('offCalendar'):
-            entries.append({**entry, 'result': 'skipped', 'reason': 'mali yıl takvim yılı değil; elle kontrol'})
-            continue
+            entry['offCalendar'] = True
         try:
             columns, digest, url = fetch(code, company['group'], [target, year_before(target), company['periods'][-1]])
         except (OSError, ValueError) as error:

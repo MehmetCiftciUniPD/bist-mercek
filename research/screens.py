@@ -33,6 +33,7 @@ OUT = DATA / 'screens.json'
 DAILY = Path('/tmp/mercek-daily.json.gz')
 ISTANBUL = timezone(timedelta(hours=3))
 EPOCH = date(1970, 1, 1)
+SPLIT_DAY = (date(2025, 1, 1) - date(1970, 1, 1)).days   # sub-period check: 2023-2024 vs 2025 on
 COST_SIDE = 0.002   # base cost scenario per side (commission + spread); see docs/IMPLEMENTATION_PLAN.md
 HOLD = 21
 LIQ_CUT = 0.30
@@ -275,6 +276,17 @@ def fundamentals(rows, when, mcap):
     return out
 
 
+def half(rows):
+    """Monthly excess, net excess and Newey-West t of one sub-period."""
+    if len(rows) < 6:
+        return {'months': len(rows)}
+    ex = np.array([x[0] for x in rows])
+    net = ex - np.array([x[4] for x in rows])
+    t = stats.newey_west_t(list(ex), lags=1)
+    return {'months': len(rows), 'excess': round(float(ex.mean()) * 100, 2), 'excessNet': round(float(net.mean()) * 100, 2),
+            't': round(t, 2) if t is not None else None}
+
+
 def pct_rank(values):
     items = sorted((v, k) for k, v in values.items() if v is not None and math.isfinite(v))
     n = len(items)
@@ -463,6 +475,10 @@ def main():
                   'tNW': round(nw, 2) if nw is not None else None, 'p': stats.p_two_sided(nw),
                   'turnover': round(float(cost.mean() / (2 * COST_SIDE)), 2),
                   'excessNet': round(float((ex - cost).mean()) * 100, 2),
+                  # Rules come from the literature, not fitted here; the split shows whether the
+                  # result holds in both halves rather than in one regime only.
+                  'halves': {name: half(part) for name, part in (('before2025', [x for x in r if x[3] < SPLIT_DAY]),
+                                                                 ('from2025', [x for x in r if x[3] >= SPLIT_DAY]))},
                   'from': (EPOCH + timedelta(days=r[0][3])).isoformat(), 'to': (EPOCH + timedelta(days=r[-1][3])).isoformat()}
         ranked = sorted(mem.items(), key=lambda kv: kv[1], reverse=sid not in ('lowvol', 'accrual', 'squeeze', 'rsi2', 'graham'))
         out.append({'id': sid, 'group': group, 'name': name, 'rule': rule, 'source': src,
