@@ -34,3 +34,5 @@ Next.js + Cloudflare Worker + D1: `app/`, `worker/`, `db/`, `drizzle/`, `lib/`,
 ## Generated / do not edit by hand
 `site/dist/`, `dist/`, `data/*.json` (regenerate with the producing script),
 `research/vendor/quantdinger/` (third-party, unchanged; see NOTICE.md).
+`docs/DATA_SOURCES.md` and `docs/DATA_SCHEMA.md` (`python research/docs-index.py`, offline; rerun after
+adding a script, a data file or a workflow step). `docs/METHODOLOGY.md` is written by hand.

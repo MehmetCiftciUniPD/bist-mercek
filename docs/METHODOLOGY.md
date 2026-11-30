@@ -1,0 +1,126 @@
+# Methodology
+
+How the numbers on Mercek BIST (and, where noted, ABD Mercek) are made. Each section names
+the script that implements it; the script's docstring is the detailed reference. Data files
+and sources are listed in `DATA_SOURCES.md` and `DATA_SCHEMA.md` (generated).
+
+Ground rules everywhere: a missing input stays `null` and produces no ratio, score or
+signal; nothing is estimated silently; results that use estimates say how many.
+
+## 1. Financial statements
+
+- **Source order.** KAP outranks İş Yatırım wherever both exist (`kap-summary.py`, `history.py`).
+- **Publication time.** `statement-registry.py` records the first KAP "Finansal Rapor" notice
+  of every company and period (since September 2021). A statement is usable from the **day
+  after** its first publication (`point_in_time.py`), whatever the hour, because a signal
+  computed from closing prices cannot trade on news released during or after that close.
+  Before the registry starts, a calendar estimate is used and counted.
+- **New periods and restatements.** `statement-update.py` appends newly published periods and
+  never overwrites a stored value: a TMS 29 restatement or comparative is kept as a separate
+  version (`statement_store.py`).
+- **Inflation (TMS 29).** Statements from 2023/12 are in the purchasing power of the period
+  end. The 12-month inflation factor shown with the valuation is the median of the companies'
+  own restatement factors (`site.py`, `meta.cpi12`).
+- **Validation.** `validate-sources.py` compares KAP and İş Yatırım line by line and gives each
+  company a data-confidence score of 0–100: completeness 25, freshness 25, agreement between
+  sources 30, accounting checks 20. A score is capped at 60 when KAP contradicts the stored figure.
+- **Scorecard basis.** `scorecard.py` uses the newest annual or trailing basis per company and
+  never a basis more than 12 months older than the newest period.
+
+## 2. Point in time
+
+- **Shares outstanding.** `share-history.py` reads paid-in capital (1 TL nominal per share) per
+  period; `point_in_time.Shares` scales it by Yahoo split and bonus-issue ratios after the
+  period end and checks it against today's share count (within 2%). Market value at a past
+  date = that date's close × that date's shares.
+- **Index membership (ABD).** `abd-mercek/research/membership.py` reconstructs the S&P 500 of
+  every date. It uses today's members with their addition dates and Wikipedia's dated changes
+  table (CC BY-SA, last revision that has it), plus the names removed after that revision.
+  Ticker renames are not departures. Backtests use the members of each month end. Departed
+  names are included where Yahoo still has prices; the ones without prices are listed,
+  including failed companies.
+- **Universe (BIST).** All shares listed today. Shares delisted earlier are missing
+  (survivorship bias), and every lab page says so.
+
+## 3. Execution and costs
+
+`execution.py`, shared by screens, the indicator lab and factor tests:
+
+- A signal from a session's close is filled at the **next** session's close (`ENTRY_LAG = 1`).
+- Cost per side: low 0.10%, base 0.20%, high 0.40%. A round trip costs twice that. A monthly
+  rebalance costs 2 × side × turnover.
+- Capacity: the equal-weight portfolio size at which the least liquid holding would trade 10% of
+  its 60-day average daily value at the decision date.
+- The browser strategy builder (`site/static/strategy.js`) uses weekly closes with the same
+  rule: a signal at a week's close fills at the next week's close.
+
+## 4. Statistical inference
+
+`stats.py`:
+
+- **Newey-West t** (Bartlett kernel) for means of overlapping or autocorrelated returns. The lag
+  covers the overlap, for example a 21-day holding period sampled monthly.
+- **Benjamini–Hochberg q-values** across every test in a family, counted after duplicates are
+  removed. A result is called significant at q ≤ 0.05.
+- **Chronological holdout.** Results are shown before 2025 and from 2025. A rule chosen by
+  looking at the first part is tested only by the second.
+- **Raw and clipped.** Extreme returns are clipped against a null baseline, so clipping cannot
+  create an effect. Raw, net-of-cost and clipped figures are shown side by side.
+
+## 5. Studies
+
+- **Indicator lab** (`signal-lab.py`).
+  - Look-ahead test: on 6 liquid shares × 16 bars, each indicator is re-run on data ending at
+    that bar and 1–5 bars later. An indicator whose marks appear late or change (causal < 0.9
+    or delay > 3 bars) is reported as looking ahead and kept out of rankings.
+  - Tradeable indicators are measured from the bar where the mark could first be seen. The 10-
+    and 21-day excess return over the equal-weighted return of liquid shares is shown with
+    NW t, BH q, net of costs and per holdout half.
+- **Literature screens** (`screens.py`). 20 screens, among them the 52-week high, 12-1
+  momentum, Minervini trend template, 200-day average, RSI(2), Donchian breakout, low
+  volatility, Piotroski F, Greenblatt's magic formula, Altman Z, Beneish M, gross
+  profitability, accruals, Graham, buybacks and insider buys. Each is re-tested on BIST with point-in-time statements and share
+  counts, next-session fills, three cost scenarios, capacity, both halves and BH q.
+- **Factors** (`quant.py`). Risk metrics and factor scores. Quintile portfolios use the
+  statements available at each date and next-session fills; periods without fills are skipped,
+  never filled with zero.
+- **Event study** (`event-study.py`). Market-adjusted abnormal return = the stock's return minus
+  the equal-weighted market return. Day 0 is the announcement's session if it was published
+  before 18:00, otherwise the next session.
+  - Windows: [−20, −1], [0, +1], [+2, +21] and [+2, +61]. A window with a missing day is
+    dropped, never zero-filled.
+  - Inference uses calendar cohorts (weeks for short windows, months otherwise) with NW t and
+    BH q.
+  - Reaction quintiles use the **previous** period's breakpoints, so the group is known at day +1.
+- **ABD backtests** (`abd-mercek/research/backtest.py`). Monthly price-only rules on each date's
+  S&P 500 members. The same rules on today's members are kept as a comparison, showing how much
+  survivorship and look-ahead flatter them.
+- **ABD pairs** (`abd-mercek/research/pairs.py`).
+  - Engle–Granger cointegration with MacKinnon p-values on a formation window.
+  - BH q over all pairs tested.
+  - Re-tested out of sample; pairs that fail are labelled exploratory.
+
+## 6. Valuation (stock file)
+
+`site/static/valuation.js`, every input editable:
+
+- **DCF in real terms.** Real free cash flow (reported × inflation factor), a real discount rate
+  and real growth, so a nominal rate is never mixed with real cash flows. The terminal value's
+  share of the total is shown.
+- **Reverse DCF.** The explicit-period growth that makes the value equal to today's price
+  (bisection, other inputs fixed).
+- **Sensitivity** table across discount rates and terminal growth rates.
+- **Banks:** justified P/B = (ROE − g) / (r − g) with nominal inputs. There is no value when
+  ROE ≤ g (growth that destroys value).
+- **Holdings, REITs (GYO) and investment trusts:** no DCF, because consolidated cash flow with
+  subsidiaries' debt gives no meaningful equity value. The page explains why instead.
+- No target price is shown when a required input is missing.
+
+## 7. What is not modelled
+
+- Taxes and dividends: the BIST price series are split-adjusted but not dividend-adjusted.
+- Interest on cash: in the strategy builder, time out of the market earns nothing.
+- Intraday prices and borrow costs for short positions.
+- Survivorship bias for shares delisted from BIST.
+
+These limits are stated on the pages they affect.
