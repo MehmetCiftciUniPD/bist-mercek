@@ -171,7 +171,7 @@ jobs:
       - name: Testler (yayın öncesi)
         id: tests
         run: |
-          pip install -q pytest || true
+          pip install -q pytest numpy pandas
           python -m py_compile research/*.py
           python -m pytest -q tests
           node tests/frontend/valuation.test.cjs
