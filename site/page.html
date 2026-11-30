@@ -1934,7 +1934,8 @@ function loadLive() {
     const changed = !LIVE_PX || LIVE_PX.fetchedAt !== d.fetchedAt;
     LIVE_PX = d;
     checkAlarms();
-    if (changed && rows.length) { renderRegister(); renderLiveStamp(); renderTape(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); } }
+    // Screens that use the price (e.g. distance from the 52-week high) recount with the live price, like the list.
+    if (changed && rows.length) { renderScreens(); syncChips(); renderRegister(); renderLiveStamp(); renderTape(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); } }
   }).catch(() => {});
 }
 // Top bar: XU100, USD/TRY and gold, last weekly close and weekly change.
