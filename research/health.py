@@ -49,6 +49,8 @@ CHECKS = [
     ('liquidity', 'Günlük işlem hacmi (Yahoo)', 'liquidity.json', lambda d: (d.get('generatedAt'), len(d.get('companies', {}))), 3, 400),
     ('statements', 'Mali tablo dönemleri (KAP kayıtlarıyla güncel şirketler)', 'statement-registry.json',
      lambda d: (d.get('generatedAt'), d.get('counts', {}).get('current', 0)), 3, 500),
+    ('validation', 'KAP ile İş Yatırım uyumu (2026/9 özet tablolar)', 'validation-report.json',
+     lambda d: (d.get('generatedAt'), d.get('counts', {}).get('agree', 0)), 3, 450),
     ('screens', 'Literatür taramaları', 'screens.json', lambda d: (d.get('generatedAt'), len(d.get('screens', []))), 3, 15),
     ('signals', 'İndikatör laboratuvarı', 'signal-lab.json', lambda d: (d.get('todayAt'), sum(1 for x in d.get('indicators', []) if x.get('ok'))), 4, 50),
     ('quant', 'Quant ölçüleri ve faktör testi', 'quant.json', lambda d: (d.get('generatedAt'), len(d.get('scores', {}))), 3, 300),

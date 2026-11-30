@@ -141,6 +141,7 @@ def companies():
         idea_by_code[code] = list(seen.values())
     karne = load('broker-scorecard.json') if (DATA / 'broker-scorecard.json').exists() else {'ideas': {}, 'brokers': {}}
     registry = load('statement-registry.json') if (DATA / 'statement-registry.json').exists() else {'companies': {}}
+    confidence = load('data-confidence.json')['companies'] if (DATA / 'data-confidence.json').exists() else {}
     judged = {(x['broker'], x['code'], x['date'], x['entry']): x for x in karne['ideas'].values()}
     for code, lst in idea_by_code.items():
         for x in lst:
@@ -226,6 +227,9 @@ def companies():
                          'off': statement.get('offCalendar') or None,
                          'pub': (per.get(statement['normalized']) or [None])[0], 'kapPub': (per.get(statement['kapLatest']) or [None])[0],
                          'url': registry['notice'].format(per[statement['kapLatest']][1]) if statement['kapLatest'] else None}
+        trust = next((confidence[c] for c in codes if c in confidence), None)
+        if trust:
+            row['dc'] = {'s': trust['score'], 'r': trust['reasons'][:3]}
         series = weekly.get(code)
         if series:
             last = series['d'][-1]

@@ -1131,8 +1131,14 @@ function statementNote(r) {
   const d = x => x ? esc(new Date(x).toLocaleDateString('tr-TR')) : '';
   const label = p => p ? `${p.split('/')[0]}/${p.split('/')[1]}${f.off ? ' (mali yıl takvim yılı değil)' : ''}` : '';
   const link = f.url ? ` <a href="${esc(f.url)}" target="_blank" rel="noreferrer">KAP bildirimi ↗</a>` : '';
-  if (f.st === 'pending') return `<p class="note" style="color:var(--accent)"><b>Mali tablolar:</b> sitedeki rakamlar ${label(f.p)} döneminden. KAP'ta daha yeni dönem var: ${label(f.kap)}, ${d(f.kapPub)} tarihinde yayımlandı; henüz işlenmedi.${link}</p>`;
-  return `<p class="note"><b>Mali tablolar:</b> ${label(f.p)} dönemi${f.pub ? `, KAP'ta ${d(f.pub)} tarihinde yayımlandı` : ''}.${link}</p>`;
+  if (f.st === 'pending') return `<p class="note" style="color:var(--accent)"><b>Mali tablolar:</b> sitedeki rakamlar ${label(f.p)} döneminden. KAP'ta daha yeni dönem var: ${label(f.kap)}, ${d(f.kapPub)} tarihinde yayımlandı; henüz işlenmedi.${link}${trustNote(r)}</p>`;
+  return `<p class="note"><b>Mali tablolar:</b> ${label(f.p)} dönemi${f.pub ? `, KAP'ta ${d(f.pub)} tarihinde yayımlandı` : ''}.${link}${trustNote(r)}</p>`;
+}
+// Data confidence (validate-sources.py): about the figures, not about the investment.
+function trustNote(r) {
+  if (!r.dc) return '';
+  const why = r.dc.r?.length ? ` (${r.dc.r.map(esc).join('; ')})` : '';
+  return ` <span title="Veri güveni: kaynakların uyumu, dönem tazeliği, kalem eksiksizliği ve bilanço tutarlılığından hesaplanır; yatırım çekiciliği değildir.">Veri güveni <b class="num">${r.dc.s}/100</b>${why}.</span>`;
 }
 function openCode(code) {
   const r = rows.find(x => x.c === code); if (!r) return;
