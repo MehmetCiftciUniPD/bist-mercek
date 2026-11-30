@@ -161,7 +161,7 @@ Contract: not yet (see `research/contract.py`)
 - `source`: string
 - `since`: string
 - `items`: object
-  - `<key>` × 1241 (e.g. `1683391`): object
+  - `<key>` × 1244 (e.g. `1683391`): object
     - `codes`: array<string>
     - `kind`: string
     - `date`: string
@@ -240,22 +240,11 @@ Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12
     - `parts`: object
     - `reasons`: array<empty>
 
-## `event-study.json` (9 KB)
+## `event-study.json` (8 KB)
 
-Contract: valid · `event-study@1` · validation `passed` · as of 2026-11-30
+Contract: not yet (see `research/contract.py`)
 
-- `schemaVersion`: number
-- `market`: string
 - `generatedAt`: string
-- `asOf`: string
-- `sources`: array<string>
-- `coverage`: object
-  - `statements`: number
-  - `insiderBuys`: number
-  - `stocks`: number
-- `validationStatus`: string
-- `methodologyVersion`: string
-- `limitations`: array<string>
 - `method`: object
   - `model`: string
   - `dayZero`: string
@@ -345,14 +334,14 @@ Contract: not yet (see `research/contract.py`)
     - `<key>` × 253 (e.g. `A1CAP`): number
 - `read`: array<string>
 
-## `foreks-reports.json` (174 KB)
+## `foreks-reports.json` (187 KB)
 
 Contract: not yet (see `research/contract.py`)
 
 - `fetchedAt`: string
 - `source`: string
 - `items`: object
-  - `<key>` × 338 (e.g. `6aeacdbb492b8d3e52b5fcd6`): object
+  - `<key>` × 365 (e.g. `6aeacdbb492b8d3e52b5fcd6`): object
     - `title`: string
     - `broker`: string
     - `date`: string
@@ -461,13 +450,13 @@ Contract: not yet (see `research/contract.py`)
     - `values`: object
 - `updatedAt`: string
 
-## `insider-trades.json` (909 KB)
+## `insider-trades.json` (915 KB)
 
 Contract: not yet (see `research/contract.py`)
 
 - `source`: string
 - `items`: object
-  - `<key>` × 875 (e.g. `1659839`): object
+  - `<key>` × 881 (e.g. `1659839`): object
     - `codes`: array<string>
     - `published`: string
     - `url`: string
@@ -536,9 +525,9 @@ Contract: not yet (see `research/contract.py`)
 - `generatedAt`: string
 - `source`: string
 - `unit`: string
-- `rejected`: array<string>
+- `rejected`: array<empty>
 - `companies`: object
-  - `<key>` × 627 (e.g. `A1CAP`): object
+  - `<key>` × 628 (e.g. `A1CAP`): object
     - `adv20`: number
     - `adv60`: number
     - `amihud`: number
@@ -582,20 +571,20 @@ Contract: not yet (see `research/contract.py`)
     - `monthReturn`: number
     - `ytdReturn`: number
 
-## `market-events.json` (2,559 KB)
+## `market-events.json` (2,571 KB)
 
 Contract: not yet (see `research/contract.py`)
 
 - `source`: string
 - `events`: object
-  - `<key>` × 11757 (e.g. `1509107`): object
+  - `<key>` × 11811 (e.g. `1509107`): object
     - `kind`: string
     - `codes`: array<string>
     - `date`: string
     - `summary`: string
     - `url`: string
 
-## `market-latest.json` (196 KB)
+## `market-latest.json` (197 KB)
 
 Contract: not yet (see `research/contract.py`)
 
@@ -641,22 +630,12 @@ Contract: not yet (see `research/contract.py`)
     - `d`: array<number>
     - `c`: array<number>
 
-## `quant.json` (148 KB)
+## `quant.json` (147 KB)
 
-Contract: valid · `quant@2` · validation `passed` · as of 2026-11-27
+Contract: not yet (see `research/contract.py`)
 
-- `schemaVersion`: number
-- `market`: string
 - `generatedAt`: string
 - `asOf`: string
-- `sources`: array<string>
-- `coverage`: object
-  - `risk`: number
-  - `scores`: number
-  - `backtestYears`: number
-- `validationStatus`: string
-- `methodologyVersion`: string
-- `limitations`: array<string>
 - `method`: object
   - `step`: number
   - `liquidityCut`: number
@@ -866,20 +845,9 @@ Contract: not yet (see `research/contract.py`)
 
 ## `screens.json` (40 KB)
 
-Contract: valid · `screens@2` · validation `passed` · as of 2026-11-30
+Contract: not yet (see `research/contract.py`)
 
-- `schemaVersion`: number
-- `market`: string
 - `generatedAt`: string
-- `asOf`: string
-- `sources`: array<string>
-- `coverage`: object
-  - `screens`: number
-  - `tested`: number
-  - `universe`: number
-- `validationStatus`: string
-- `methodologyVersion`: string
-- `limitations`: array<string>
 - `costPerSide`: number
 - `execution`: object
   - `entryLag`: number
@@ -889,6 +857,7 @@ Contract: valid · `screens@2` · validation `passed` · as of 2026-11-30
     - `high`: number
   - `participation`: number
 - `hypotheses`: number
+- `asOf`: string
 - `universe`: number
 - `hold`: number
 - `liquidityCut`: number
@@ -924,9 +893,9 @@ Contract: not yet (see `research/contract.py`)
   - `<key>` × 593 (e.g. `A1CAP`): object
     - `<key>` × 9 (e.g. `2020/12`): number
 
-## `signal-lab.json` (120 KB)
+## `signal-lab.json` (112 KB)
 
-Contract: valid · `signal-lab@3` · validation `passed` · as of 2026-11-30
+Contract: not yet (see `research/contract.py`)
 
 - `generatedAt`: string
 - `todayAt`: string
@@ -959,7 +928,7 @@ Contract: valid · `signal-lab@3` · validation `passed` · as of 2026-11-30
     - `name`: string
     - `desc`: string
     - `file`: string
-    - `today`: array<string>
+    - `today`: array<empty>
     - `causal`: number
     - `delay`: number
     - `switches`: bool
@@ -995,15 +964,6 @@ Contract: valid · `signal-lab@3` · validation `passed` · as of 2026-11-30
       - `name`: string
       - `status`: string
       - `reason`: null
-  - `indicators`: number
-  - `tested`: number
-  - `stocks`: number
-- `schemaVersion`: number
-- `market`: string
-- `sources`: array<string>
-- `validationStatus`: string
-- `methodologyVersion`: string
-- `limitations`: array<string>
 
 ## `smc-summary.json` (45 KB)
 
@@ -1069,6 +1029,7 @@ Contract: not yet (see `research/contract.py`)
 - `counts`: object
   - `current`: number
   - `not_normalized`: number
+  - `pending`: number
 - `companies`: object
   - `<key>` × 607 (e.g. `A1CAP`): object
     - `normalized`: string
@@ -1077,7 +1038,7 @@ Contract: not yet (see `research/contract.py`)
     - `offCalendar`: bool
     - `periods`: object
 - `notices`: object
-  - `<key>` × 12267 (e.g. `1000000`): object
+  - `<key>` × 12268 (e.g. `1000000`): object
     - `codes`: array<string>
     - `published`: string
     - `period`: string
@@ -1088,7 +1049,7 @@ Contract: not yet (see `research/contract.py`)
 Contract: not yet (see `research/contract.py`)
 
 - `entries`: array<object>
-  - item (28 items):
+  - item (29 items):
     - `code`: string
     - `period`: string
     - `at`: string

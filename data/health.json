@@ -1,5 +1,21 @@
 {
- "checkedAt": "2026-12-01T01:10+03:00",
+ "schemaVersion": 1,
+ "market": "BIST",
+ "generatedAt": "2026-12-01T01:20+03:00",
+ "asOf": "2026-12-01",
+ "sources": [
+  "data/*.json (depodaki kesitler)"
+ ],
+ "coverage": {
+  "checks": 26,
+  "ok": 26
+ },
+ "validationStatus": "passed",
+ "methodologyVersion": "health@1",
+ "limitations": [
+  "Tazelik ve boyut denetimidir; değerlerin doğruluğunu ölçmez."
+ ],
+ "checkedAt": "2026-12-01T01:20+03:00",
  "checks": [
   {
    "name": "prices",
@@ -236,7 +252,7 @@
    "maxAge": 3,
    "min": 450,
    "ok": true,
-   "latest": "2026-12-01T00:39+03:00",
+   "latest": "2026-12-01T01:20+03:00",
    "age": 0,
    "n": 531,
    "problem": null
