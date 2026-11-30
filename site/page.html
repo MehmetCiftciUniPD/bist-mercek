@@ -377,6 +377,11 @@ const YEARS = ['2020/12', '2021/12', '2022/12', '2023/12', '2024/12', '2025/12']
 const periodLabel = p => p.endsWith('/12') ? p.slice(0, 4) : `${p} · ${p.split('/')[1]}A`;
 
 let DATA = null, ANALYSES = {}, LIVE_PX = null, rows = [], selected = null, aiAbort = null;
+// One request per company, shared by concurrent callers; a failed request is retried on the next call.
+const AI_TEXT = {};
+const aiText = code => AI_TEXT[code] || (AI_TEXT[code] = fetch(`ai/${encodeURIComponent(code)}.json`)
+  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => a.text || null)
+  .catch(() => { delete AI_TEXT[code]; return null; }));
 const LIVE = typeof window.claude?.use === 'function';
 const state = { q: '', sector: '', screens: new Set(), sort: 'mc', dir: -1, tab: 'file', view: 'list' };
 
@@ -1384,10 +1389,27 @@ function barChart(title, labels, values, unitNote) {
   return `<div class="chart"><h4>${esc(title)}${unitNote ? ' · ' + esc(unitNote) : ''}</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)} yıllık sütun grafiği">${grid}${bars}</svg></div>`;
 }
 
+// Full statement history and the KAP summary of one company (co/<CODE>.json), loaded once.
+const DETAIL = {};
+function loadDetail(r) {
+  if (!r.co) return Promise.resolve(true);
+  return DETAIL[r.c] || (DETAIL[r.c] = fetch(`co/${encodeURIComponent(r.c)}.json`)
+    .then(x => x.ok ? x.json() : Promise.reject(x.status))
+    .then(d => { if (d.h) r.h = { ...d.h, w: d.h.w || r.h?.w }; if (d.snap) r.snap = d.snap; r.full = true; return true; })
+    .catch(() => { delete DETAIL[r.c]; return false; }));
+}
 function renderFile(r) {
   const el = $('file');
   if (aiAbort) { aiAbort.abort(); aiAbort = null; }
-  const h = r.h, m = DATA.meta;
+  if (r.co && !r.full && !r.detailFailed) {
+    loadDetail(r).then(ok => {
+      if (!ok) r.detailFailed = true;
+      if (selected === r) { const t = state.tab; renderFile(r); state.tab = t; showTab(); }
+      r.detailFailed = false;
+    });
+  }
+  const waiting = r.co && !r.full;
+  const h = waiting ? null : r.h, m = DATA.meta;
   const lp = livePrice(r);
   const quote = [[lp ? 'Fiyat · 15 dk gecikmeli' : 'Fiyat · son kapanış', lp ? `${N2.format(lp.p)} TL <small class="${lp.chg >= 0 ? 'up' : 'down'}">${lp.chg >= 0 ? '▲' : '▼'} %${N2.format(Math.abs(lp.chg))} · ${esc(lp.time)}</small>` : has(r.px) ? N2.format(r.px) + ' TL' : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? pct(r.ytd) : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
@@ -1421,22 +1443,26 @@ function renderFile(r) {
     html += `<h3>Mali tablo geçmişi</h3><div class="scroll"><table class="ledger"><thead><tr><th>Milyon TL</th>${headCols}</tr></thead><tbody>${body}${derived}</tbody></table></div>
       <p class="note">${esc(h.basis)}. Ara dönem (6A, 9A) gelir ve nakit akışı kalemleri yılbaşından itibaren kümülatiftir. Eğik satırlar bu sayfada hesaplanmıştır. Kaynak: <a href="${esc(h.src)}" target="_blank" rel="noreferrer">İş Yatırım şirket kartı ↗</a></p>`;
   } else {
-    html += `<h3>Mali tablo geçmişi</h3><p class="note">Bu şirket için geçmiş mali tablo bulunamadı. Kaynakta tablo yok ya da bilanço toplamı tutmuyor.</p>`;
+    html += `<h3>Mali tablo geçmişi</h3><p class="note">${waiting ? (r.detailFailed ? 'Mali tablo geçmişi yüklenemedi; bağlantıyı kontrol edip şirketi yeniden açın.' : 'Mali tablo geçmişi yükleniyor…') : `Bu şirket için geçmiş mali tablo bulunamadı. Kaynakta tablo yok ya da bilanço toplamı tutmuyor.`}</p>`;
   }
 
-  if (r.snap) {
+  if (r.snap && !waiting) {
     const names = Object.fromEntries(FIELDS);
     const items = Object.entries(r.snap.v).map(([k, v]) => `<div><span>${names[k] || k}</span><b class="${v < 0 ? 'neg' : ''}">${money(v)}</b>${has(r.snap.prev[k]) ? `<br><small>2025 sonu: ${money(r.snap.prev[k])}</small>` : ''}</div>`).join('');
     html += `<h3>2026/9 resmî özet</h3><div class="snap">${items}</div><p class="note">${esc(r.snap.prov)}${r.snap.basis ? ' · ' + esc(r.snap.basis) : ''} · TL. ${r.snap.src ? `<a href="${esc(r.snap.src)}" target="_blank" rel="noreferrer">Kaynağı aç ↗</a>` : ''}</p>`;
   } else {
-    html += `<h3>2026/9 resmî özet</h3><p class="note">Bu şirketin 2026 dokuz aylık tablosu KAP özetinde henüz yok.</p>`;
+    html += `<h3>2026/9 resmî özet</h3><p class="note">${waiting ? (r.detailFailed ? 'Yüklenemedi.' : 'Yükleniyor…') : 'Bu şirketin 2026 dokuz aylık tablosu KAP özetinde henüz yok.'}</p>`;
   }
   el.innerHTML = `${head}<div id="tabFile">${html}</div><div id="tabScore">${scoreHtml(r)}</div><div id="tabSmc"><p class="note">Yükleniyor…</p></div>`;
   showTab();
   loadPrice(r);
   loadSmc(r);
   renderAlarmBox(r);
-  if (ANALYSES[r.c] && $('aiOut')) renderMd($('aiOut'), ANALYSES[r.c].text);
+  if (ANALYSES[r.c] && $('aiOut')) {
+    const code = r.c;
+    $('aiOut').textContent = 'Analiz yükleniyor…';
+    aiText(code).then(t => { if (selected?.c === code && $('aiOut')) { if (t) renderMd($('aiOut'), t); else $('aiOut').textContent = 'Analiz yüklenemedi; bağlantıyı kontrol edip sayfayı yenileyin.'; } });
+  }
   foldBoxes(el);
   el.scrollTop = 0;
 }
@@ -1959,8 +1985,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 window.addEventListener('keydown', e => { if (e.key === 'Escape') closeFile(); });
 
 fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
-  // Pre-written analyses (~0.5 MB) arrive after the first render.
-  fetch('analyses.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(a => {
+  // Index of pre-written analyses (code -> model, date); each text is fetched when its company opens.
+  fetch('ai/index.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(a => {
     ANALYSES = a || {}; renderScreens(); syncChips();
     if (selected && ANALYSES[selected.c]) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); }
   });

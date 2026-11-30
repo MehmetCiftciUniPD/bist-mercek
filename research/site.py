@@ -1,7 +1,7 @@
 """Build the static public site (site/dist) from the committed data snapshots.
 
 site/page.html is the page body; this script wraps it in a document and writes
-data.json and analyses.json next to it. Nothing here needs a key or a server.
+data.json, ai/index.json and per-company ai/<CODE>.json next to it. Nothing here needs a key or a server.
 """
 import json
 from datetime import datetime, timedelta, timezone
@@ -47,6 +47,9 @@ def performance(series, marks):
     if not all((p0, u0, u1, x0, x1)):
         return None
     return {'tl': round(p1 / p0 - 1, 4), 'usd': round((p1 / u1) / (p0 / u0) - 1, 4), 'rel': round((p1 / p0) / (x1 / x0) - 1, 4)}
+
+
+LIST_FIELDS = ('revenue', 'netIncome', 'assets', 'equity', 'cash', 'shortDebt', 'longDebt')
 
 
 def dedupe_insider_trades(trades):
@@ -212,7 +215,16 @@ def companies():
                 break
         h = next((hist['companies'][c] for c in codes if c in hist['companies']), None)
         if h:
-            row['h'] = {'g': h['group'], 'basis': h['basis'], 'src': h['source'], 'p': h['periods'], 'v': h['values']}
+            full = {'g': h['group'], 'basis': h['basis'], 'src': h['source'], 'p': h['periods'], 'v': h['values']}
+            if h.get('warnings'):
+                full['w'] = h['warnings']
+            row['_detail'] = {'h': full}
+            # The list needs only these fields and periods (page.html derive/spark/compare);
+            # the stock file loads the full history from co/<CODE>.json.
+            keep = [i for i, per in enumerate(h['periods']) if per.endswith('/12') or per == '2026/9' or i == len(h['periods']) - 1]
+            row['h'] = {'g': h['group'], 'p': [h['periods'][i] for i in keep],
+                        'v': {f: [h['values'][f][i] if i < len(h['values'][f]) else None for i in keep]
+                              for f in LIST_FIELDS if f in h['values']}}
             if h.get('warnings'):
                 row['h']['w'] = h['warnings']
         card = next((scorecard['companies'][c] for c in codes if c in scorecard['companies']), None)
@@ -361,9 +373,31 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     compact = dict(ensure_ascii=False, separators=(',', ':'))
     data = companies()
+    # Per-company detail (full statement history, KAP 2026/9 summary) loads when a stock file opens.
+    co_dir = OUT / 'co'
+    co_dir.mkdir(exist_ok=True)
+    for old in co_dir.glob('*.json'):
+        old.unlink()
+    for row in data['companies']:
+        detail = row.pop('_detail', {})
+        if 'snap' in row:
+            detail['snap'] = row.pop('snap')
+        if detail:
+            (co_dir / f"{row['c']}.json").write_text(json.dumps(detail, **compact))
+            row['co'] = 1
+    data['meta']['version'] = data['meta'].get('collectedAt')
     (OUT / 'data.json').write_text(json.dumps(data, **compact))
-    analyses = DATA / 'ai-analyses.json'
-    (OUT / 'analyses.json').write_text(analyses.read_text() if analyses.exists() else '{}')
+    # AI analyses: a small index for the first load, the text of each company on demand.
+    analyses = json.loads((DATA / 'ai-analyses.json').read_text()) if (DATA / 'ai-analyses.json').exists() else {}
+    (OUT / 'analyses.json').unlink(missing_ok=True)
+    ai_dir = OUT / 'ai'
+    ai_dir.mkdir(exist_ok=True)
+    for old in ai_dir.glob('*.json'):
+        old.unlink()
+    for code, a in analyses.items():
+        (ai_dir / f'{code}.json').write_text(json.dumps(a, ensure_ascii=False, separators=(',', ':')))
+    (ai_dir / 'index.json').write_text(json.dumps({c: {'model': a.get('model'), 'generatedAt': a.get('generatedAt')} for c, a in analyses.items()},
+                                                  ensure_ascii=False, separators=(',', ':')))
     (OUT / 'index.html').write_text(HEAD + (ROOT / 'site' / 'page.html').read_text() + '</body></html>')
     (OUT / '.nojekyll').write_text('')
     # One small file per issuer, fetched only when its file is opened.
