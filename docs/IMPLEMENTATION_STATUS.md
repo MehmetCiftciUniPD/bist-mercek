@@ -61,7 +61,7 @@ Financial and statistical correctness first (master prompt §27); states use §2
 1. **§25 Deployment reliability** — Partly done:
    - Done: a publish guard keeps the live site (last known good) when the build loses more than 10% of companies or 20% of the files in a directory; CI fast-forwards to the latest main before publishing; a hand data push uses a lease; the SMC and live.json safeguards are kept.
    - Remaining: a per-run summary of collection, validation and publication status, and deduplicated issue alerts for BIST.
-2. **§16 Legacy vs active BIST architecture** — Not started. The dependency map, plus `AGENTS.md` / `CLAUDE.md` describing the active static site. The current `AGENTS.md` still describes the private Next.js app as the main one.
+2. **§16 Legacy vs active BIST architecture** — Done: `AGENTS.md` (BIST) rewritten around the active static site, with the private app kept as a protected section; ABD `AGENTS.md` updated (release, rollback, smoke test, publish guard, membership); dependency map in `docs/ARCHITECTURE.md`; handover note recorded.
 3. **§24 Shared data contract** — Not started. Every generated dataset gets `schemaVersion`, `generatedAt`, `asOf`, `sources`, `coverage`, `validationStatus`, `methodologyVersion` and `limitations`, plus a stable company id (KAP member id / SEC CIK) next to the ticker.
 4. **Milestone 2 corporate-action validation** — Not started. Flag price jumps that no recorded split, bonus issue or dividend explains, and keep them out of backtests.
 5. **ABD data confidence per company (§8)** — Not started. Completeness, freshness and internal consistency, without SEC.

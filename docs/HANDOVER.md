@@ -641,3 +641,13 @@ Not merged to `main` and not published to Sites.
 1. Merge `claude/history-ai-analysis` into `main` after the checks above.
 2. Set `AI_API_KEY` as a server secret on Sites.
 3. Publish, then open a company, the Geçmiş tab and the analysis button.
+
+## 2026-11-30 — AGENTS.md rewritten for the active architecture (master prompt §16)
+
+- `AGENTS.md` now leads with the public static site (what to edit, build, tests, `release.sh` /
+  `rollback.sh`, publish safeguards, generated files). The private Next.js app is kept as section 2
+  with the same rules as before (do not move or delete; keys only from the server environment).
+- Removed: the stale "Next milestone" list, now in `docs/IMPLEMENTATION_STATUS.md`; the claim that
+  publishing needs approval (the owner allowed reversible releases on 2026-11-30); the `kap-summary`
+  / `history.py` how-to, which is now in `docs/DATA_SOURCES.md`.
+- The previous text is in git history (`git show HEAD~1:AGENTS.md`).

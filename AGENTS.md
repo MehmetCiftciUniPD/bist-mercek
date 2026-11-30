@@ -1,51 +1,61 @@
 # Mercek | BIST Araştırma
 
-The Next.js app is deployed privately on Sites. Published snapshots are in
-`data/`; personal notes and the audit log are stored separately in D1.
+Two things live in this repository. Edit the right one.
 
-- Use Node 22+ and `npm ci`. Check TypeScript with `npx tsc --noEmit`.
-- `python research/validate.py` verifies the existing sourced financial set.
-- `python research/kap-universe.py --date YYYY-MM-DD` refreshes the issuer registry
-  from the KAP market directory. It requires Python and lxml.
-- `research/README.md` describes the source collection and normalization.
-  Preserve dated source URLs, source values, reporting units and periods.
-- Keep issuer membership, dated market quotes, and imported financial records
-  distinct. Missing values stay null. Do not generate scores from missing inputs.
-- `python research/kap-summary.py` refreshes the 2026/09 KAP summaries and
-  `python research/history.py` the multi-year history (`data/history.json`).
-  Both hit the network; use `--offline` to reprocess a cache. KAP outranks
-  İş Yatırım wherever both exist.
-- `data/history.json` is server-only (about 1 MB). Read it through
-  `lib/history.ts` and `/api/history`; never import it from a client component.
-- `/api/analysis` calls an OpenAI-compatible provider. The key comes only from
-  the server environment: `AI_API_KEY` (or `OPENROUTER_API_KEY`), optional
-  `AI_BASE_URL` and `AI_MODEL`. Locally use an ignored `.dev.vars`. The prompt
-  is built from server-side data only.
-- `app/page.tsx` and `app/Research.tsx` are dense; keep edits there minimal and
-  put new code in separate files.
-- Next milestone: resolve the 12 issuers whose history carries `warnings`
-  (İş Yatırım differs from KAP, mostly GYO), fill the 35 issuers without a
-  2026/9 column once they report, and separate consolidated, standalone,
-  banking and industrial templates before scoring.
-- Claude Code agent definitions live in `.claude/agents/`: `veri-toplayici`,
-  `donem-guncelleyici`, `kaynak-uzlastirici`, `dogrulayici`,
-  `arayuz-gelistirici`, `kod-temizleyici`, `temel-analiz-karti` and
-  `ozetleyici` (cheap reader; use it before pulling large files into context).
-  Adapted third-party agents (finance analysis, `quant-analyst`, `risk-manager`,
-  `accessibility-tester`, `ui-visual-validator`, `ux-microcopy-reviewer`) are
-  listed with their sources and licenses in `docs/THIRD_PARTY_AGENTS.md`.
-  For any visual change run `tasarim-elestirmeni`; it applies the
-  `frontend-design` skill in `.claude/skills/` to screenshots of the built site.
-- Master plan and state: `docs/AUDIT.md`, `docs/ARCHITECTURE.md`,
-  `docs/IMPLEMENTATION_PLAN.md`, `docs/IMPLEMENTATION_STATUS.md`. Development
-  happens on `feature/mercek-research-upgrade`; merging to `main` and
-  publishing need the owner's approval. Run `python3 -m pytest -q tests`
-  before every commit that touches `research/`.
-- Never commit an API key or other secret, in any file or encoding. The
-  repository is public; keys belong in the host's server-side secret store.
-- This repo is worked on by more than one coding agent. `AGENTS.md` is the
-  shared source of truth (`CLAUDE.md` only points here). Record durable
-  decisions and handovers in `docs/HANDOVER.md`, work on a branch, and do not
-  rewrite another agent's files without reading that note first.
-- Never commit local environment files, credentials, D1 records or personal notes.
-  Review source snapshots in a branch before releasing to Sites.
+## 1. Public static site (active production)
+`https://mehmetciftciunipd.github.io/bist-mercek/`, built from `data/*.json` by Python.
+- Edit: `research/*.py` (collectors and studies), `site/page.html` (one file: style + script),
+  `site/static/` (`valuation.js`, `strategy.js`, `scenario.js`, `sw.js`, icons).
+  Put new browser logic in a `site/static/*.js` file with a Node test, not in `page.html`.
+- Build: `python3 research/site.py` → `site/dist/`. Data flow and producers: `docs/ARCHITECTURE.md`;
+  every script, source and data file: `docs/DATA_SOURCES.md`, `docs/DATA_SCHEMA.md`
+  (generated: `python3 research/docs-index.py`); methods: `docs/METHODOLOGY.md`.
+- Tests (all must pass before a release):
+  - `python3 -m py_compile research/*.py`
+  - `python3 -m pytest -q tests` (offline fixtures)
+  - `node tests/frontend/valuation.test.cjs`, `strategy.test.cjs` and `scenario.test.cjs`
+  - `node tests/frontend/smoke.cjs` with `BASE_URL` set to a served `site/dist` (Playwright)
+- Release: `bash research/release.sh` only. It pushes `rollback/main-<stamp>` and
+  `rollback/pages-<stamp>` branches, merges, runs the tests, fast-forwards `main` (never a force
+  push) and publishes. Undo: `bash research/rollback.sh <stamp>` (`docs/ROLLBACK.md`).
+- Automation: `.github/workflows/analyses.yml` (scheduled collection; data is committed to
+  `main`, then tests, then publish) and `tests.yml` (push/PR). Do not trigger
+  `workflow_dispatch` without the owner.
+- Publish safeguards (`research/publish-site.sh`, `research/publish_guard.py`):
+  - newer published `live.json` and SMC files are kept;
+  - SMC files rejected by a local build are not restored;
+  - a build that loses more than 10% of companies or 20% of the files in a directory is refused
+    (the live site stays);
+  - CI fast-forwards to the latest `main` before building.
+- Generated, never edit by hand: `site/dist/`, `data/*.json`, `data/smc/`, `docs/DATA_*.md`;
+  third-party: `research/vendor/quantdinger/` (see its NOTICE).
+
+## 2. Private app (preserved, not the public site)
+Next.js + Cloudflare Worker + D1: `app/`, `worker/`, `db/`, `drizzle/`, `lib/`, `components/`,
+`hooks/`, `scripts/`, `public/`, `examples/d1/`, `package.json`. Deployed privately on Sites; reads
+`data/history.json` and `data/kap-summary-2026-09.json`. Do not move or delete; touch only for that
+app (`npx tsc --noEmit`, Node 22+). `/api/analysis` reads `AI_API_KEY` / `OPENROUTER_API_KEY`
+from the server environment only. `app/page.tsx` and `app/Research.tsx` are dense: keep edits
+small and put new code in new files.
+
+## Data rules (both)
+- Missing values stay `null`; no ratio, score or signal from missing inputs.
+- KAP outranks İş Yatırım. Statements are usable from the day after their first KAP publication
+  (`point_in_time.py`). Stored statement versions are never overwritten (`statement_store.py`).
+- Preserve dated source URLs, source values, units and periods. Keep issuer membership, dated
+  quotes and financial records distinct.
+- Backtests: next-session fills, cost scenarios (`execution.py`), NW t and BH q (`stats.py`),
+  results before / from 2025. Survivorship and other limits stay stated on the pages.
+
+## Working here
+- Never commit a key, token or other secret, in any file or encoding (the repository is
+  public); never commit personal portfolio data (the portfolio lab keeps it in the browser).
+- More than one coding agent works here. This file is the shared source of truth (`CLAUDE.md`
+  points here). Record durable decisions in `docs/HANDOVER.md`; read it before rewriting
+  another agent's files. Work on `feature/mercek-research-upgrade`.
+- Plan and state: `docs/IMPLEMENTATION_STATUS.md` (next actions in order), `docs/AUDIT.md`.
+- Agents in `.claude/agents/`: `veri-toplayici`, `donem-guncelleyici`, `kaynak-uzlastirici`,
+  `dogrulayici`, `arayuz-gelistirici`, `kod-temizleyici`, `temel-analiz-karti`, `ozetleyici`
+  (cheap reader for large files). Adapted third-party agents are listed in
+  `docs/THIRD_PARTY_AGENTS.md`. For visual changes run `tasarim-elestirmeni` with the
+  `frontend-design` skill.
