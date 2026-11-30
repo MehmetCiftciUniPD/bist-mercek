@@ -12165,6 +12165,46 @@
    "summary": "27.11.2026 Tarihinde Gerçekleştirilen Pay Geri Alım İşlemleri Hakkında.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1703469",
    "ratio": 0.04811
+  },
+  "1703484": {
+   "codes": [
+    "METEN"
+   ],
+   "kind": "islem",
+   "date": "2026-11-29T21:50",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1703484",
+   "ratio": null
+  },
+  "1703486": {
+   "codes": [
+    "MEYSU"
+   ],
+   "kind": "islem",
+   "date": "2026-11-30T08:46",
+   "summary": "27.11.2026 Tarihli Pay Alım İşlemleri hk",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1703486",
+   "ratio": 0.58
+  },
+  "1703496": {
+   "codes": [
+    "BLUME"
+   ],
+   "kind": "islem",
+   "date": "2026-11-30T09:08",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1703496",
+   "ratio": 1.82
+  },
+  "1703501": {
+   "codes": [
+    "EUREN"
+   ],
+   "kind": "islem",
+   "date": "2026-11-30T09:17",
+   "summary": "27.11.2026 Pay geri alım işlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1703501",
+   "ratio": 0.845
   }
  }
 }
