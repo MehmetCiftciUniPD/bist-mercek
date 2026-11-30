@@ -63,7 +63,7 @@ Financial and statistical correctness first (master prompt §27); states use §2
    - Remaining: a per-run summary of collection, validation and publication status, and deduplicated issue alerts for BIST.
 2. **§16 Legacy vs active BIST architecture** — Done: `AGENTS.md` (BIST) rewritten around the active static site, with the private app kept as a protected section; ABD `AGENTS.md` updated (release, rollback, smoke test, publish guard, membership); dependency map in `docs/ARCHITECTURE.md`; handover note recorded.
 3. **§24 Shared data contract** — Partly done:
-   - Done: `research/contract.py` (identical in both repos) with tests. Envelope on the BIST outputs `event-study`, `screens`, `quant`, `signal-lab`, `validation-report`, `data-confidence` and `health`, and on the ABD outputs `backtest`, `pairs`, `membership` and `health`. `docs/DATA_SCHEMA.md` shows which files carry it.
+   - Done (deployed: BIST 20261130-222418, ABD 20261130-222930): `research/contract.py` (identical in both repos) with tests. Envelope on the BIST outputs `event-study`, `screens`, `quant`, `signal-lab`, `validation-report`, `data-confidence` and `health`, and on the ABD outputs `backtest`, `pairs`, `membership` and `health`. `docs/DATA_SCHEMA.md` shows which files carry it.
    - Remaining: the 36 other BIST data files (mostly raw source snapshots) and the other ABD files; a stable company id (KAP member id / CIK) in the site rows; per-observation provenance where it is missing.
 4. **Milestone 2 corporate-action validation** — Not started. Flag price jumps that no recorded split, bonus issue or dividend explains, and keep them out of backtests.
 5. **ABD data confidence per company (§8)** — Not started. Completeness, freshness and internal consistency, without SEC.
