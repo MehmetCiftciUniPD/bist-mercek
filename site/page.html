@@ -253,6 +253,10 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .ai-out p { margin: 6px 0; }
 .ai-out ul { margin: 6px 0; padding-left: 20px; }
 .ai-foot { color: var(--muted); font-size: 12px; margin-top: 10px; }
+.mkt { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; font-size: 12px; flex: 0 0 auto; }
+.mkt a { padding: 3px 8px; color: var(--ink2); text-decoration: none; }
+.mkt a[aria-current] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.mkt a:not([aria-current]):hover { color: var(--ink); background: var(--line); }
 .tabs { display: flex; flex-wrap: wrap; gap: 0 2px; margin-top: 16px; border-bottom: 1px solid var(--line); }
 .tab { white-space: nowrap; flex: 0 0 auto; padding: 8px 10px; }
 .tab .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--bad); vertical-align: middle; margin-left: 2px; }
@@ -293,6 +297,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 <header class="bar">
   <button type="button" class="iconbtn" id="menuBtn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="side">☰</button>
   <h1 style="margin:0;font-size:inherit"><a class="logo" href="#" id="home">Mercek <i>BIST</i></a></h1>
+  <nav class="mkt" aria-label="Piyasa"><a aria-current="page">BIST</a><a href="../abd-mercek/" title="ABD Mercek: S&amp;P 500 ve Nasdaq">ABD</a></nav>
   <div class="idx" id="idx" aria-label="Endeks, dolar ve altın, haftalık"></div>
   <input type="search" id="q" placeholder="Hisse ara  /" aria-label="Şirket ara" aria-keyshortcuts="/">
   <button type="button" class="iconbtn" id="themeBtn" aria-label="Açık ya da koyu tema" title="Tema"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
