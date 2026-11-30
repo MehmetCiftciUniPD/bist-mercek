@@ -39,6 +39,7 @@ HOLD = 21
 LIQ_CUT = 0.30
 import point_in_time  # noqa: E402
 import stats  # noqa: E402
+import execution  # noqa: E402
 AVAILABILITY = point_in_time.Availability()
 
 S = lambda authors, year, title, finding: {'authors': authors, 'year': year, 'title': title, 'finding': finding}
@@ -281,7 +282,7 @@ def half(rows):
     if len(rows) < 6:
         return {'months': len(rows)}
     ex = np.array([x[0] for x in rows])
-    net = ex - np.array([x[4] for x in rows])
+    net = ex - execution.rebalance_cost(np.array([x[4] for x in rows]))
     t = stats.newey_west_t(list(ex), lags=1)
     return {'months': len(rows), 'excess': round(float(ex.mean()) * 100, 2), 'excessNet': round(float(net.mean()) * 100, 2),
             't': round(t, 2) if t is not None else None}
@@ -430,22 +431,24 @@ def main():
     no_backtest = {'buyback', 'insider'}   # event data cover one year only
     for d in starts:
         i = np.searchsorted(cal, d)
-        if i + HOLD >= len(cal):
+        # Chosen on day d's close, bought at the next session's close, held HOLD sessions.
+        if i + execution.ENTRY_LAG + HOLD >= len(cal):
             break
-        end = cal[i + HOLD]
+        entry = cal[i + execution.ENTRY_LAG]
+        end = cal[i + execution.ENTRY_LAG + HOLD]
         m, uni = members_at(int(d), ind, rows_of, shares, fin)
         if not m:
             continue
 
         def fwd(c):
             x = ind[c]
-            a = np.searchsorted(x['d'], d, side='right') - 1
+            a = np.searchsorted(x['d'], entry, side='right') - 1
             b = np.searchsorted(x['d'], end, side='right') - 1
             return x['c'][b] / x['c'][a] - 1 if b > a and x['c'][a] > 0 else None
         rets = {c: fwd(c) for c in uni}
         rets = {c: r for c, r in rets.items() if r is not None and abs(r) < 3}
         base = float(np.mean(list(rets.values())))
-        xr = (xu[int(end)] / xu[int(d)] - 1) if int(d) in xu and int(end) in xu else None
+        xr = (xu[int(end)] / xu[int(entry)] - 1) if int(entry) in xu and int(end) in xu else None
         for sid, mem in m.items():
             if sid in no_backtest:
                 continue
@@ -456,8 +459,12 @@ def main():
                 # One-way turnover: share of this month's names that were not held last month.
                 turnover = 1.0 if not before else len(held - before) / len(held)
                 previous[sid] = held
+                advs = []
+                for c in held:
+                    k = np.searchsorted(ind[c]['d'], d, side='right') - 1
+                    advs.append(float(ind[c]['tv60'][k]) if k >= 0 and np.isfinite(ind[c]['tv60'][k]) else None)
                 results[sid].append((float(np.mean(rs)) - base, len(rs), None if xr is None else float(np.mean(rs)) - xr, int(d),
-                                     2 * COST_SIDE * turnover))
+                                     turnover, execution.capacity(advs)))
     out = []
     for sid, group, name, rule, src in SCREENS:
         mem = today.get(sid, {}) if today else {}
@@ -465,7 +472,9 @@ def main():
         bt = None
         if len(r) >= 12:
             ex = np.array([x[0] for x in r])
-            cost = np.array([x[4] for x in r])
+            turn = np.array([x[4] for x in r])
+            cost = execution.rebalance_cost(turn)
+            caps = [x[5] for x in r if x[5] is not None]
             nw = stats.newey_west_t(list(ex), lags=1)
             vs_xu = [x[2] for x in r if x[2] is not None]
             bt = {'months': len(r), 'avgCount': round(float(np.mean([x[1] for x in r])), 1),
@@ -473,8 +482,11 @@ def main():
                   't': round(float(ex.mean() / (ex.std(ddof=1) / math.sqrt(len(ex)))), 2) if ex.std() > 0 else None,
                   'excessXu': round(float(np.mean(vs_xu)) * 100, 2) if vs_xu else None,
                   'tNW': round(nw, 2) if nw is not None else None, 'p': stats.p_two_sided(nw),
-                  'turnover': round(float(cost.mean() / (2 * COST_SIDE)), 2),
+                  'turnover': round(float(turn.mean()), 2),
                   'excessNet': round(float((ex - cost).mean()) * 100, 2),
+                  'excessNetLow': round(float((ex - execution.rebalance_cost(turn, 'low')).mean()) * 100, 2),
+                  'excessNetHigh': round(float((ex - execution.rebalance_cost(turn, 'high')).mean()) * 100, 2),
+                  'capacityMTL': round(float(np.median(caps)), 1) if caps else None,
                   # Rules come from the literature, not fitted here; the split shows whether the
                   # result holds in both halves rather than in one regime only.
                   'halves': {name: half(part) for name, part in (('before2025', [x for x in r if x[3] < SPLIT_DAY]),
@@ -488,7 +500,9 @@ def main():
     for bt, q in zip(tested, stats.benjamini_hochberg([bt['p'] for bt in tested])):
         bt['q'], bt['p'] = round(q, 4), round(bt['p'], 4)
     OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
-                               'costPerSide': COST_SIDE, 'hypotheses': len(tested),
+                               'costPerSide': COST_SIDE, 'execution': {'entryLag': execution.ENTRY_LAG, 'scenarios': execution.SCENARIOS,
+                                                                       'participation': execution.PARTICIPATION},
+                               'hypotheses': len(tested),
                                'asOf': (EPOCH + timedelta(days=last_day)).isoformat(), 'universe': len(liquid or []),
                                'hold': HOLD, 'liquidityCut': LIQ_CUT, 'availability': AVAILABILITY.summary(), 'screens': out}, ensure_ascii=False, separators=(',', ':')) + '\n')
     for x in out:

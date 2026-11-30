@@ -46,6 +46,7 @@ COST = 0.002        # per side, commission + spread + slippage
 DAILY = Path('/tmp/mercek-daily.json.gz')
 import point_in_time  # noqa: E402
 import stats as inference  # noqa: E402  (quant.py has its own stats())
+import execution  # noqa: E402
 AVAILABILITY = point_in_time.Availability()
 
 
@@ -238,8 +239,13 @@ def scores(vals, sector=None):
     return out
 
 
-def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv):
-    """Quintile portfolios per factor, rebalanced every STEP weeks."""
+def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None):
+    """Quintile portfolios per factor, rebalanced every STEP weeks.
+
+    `fill(code, day)` gives the close of the first session after `day` (scores
+    use the week's close, trades happen at the next session); without the
+    daily cache the weekly closes are used and the output says so.
+    """
     curves = {f: {q: [1.0] for q in range(1, 6)} for f in FACTORS}
     net = {f: {q: [1.0] for q in range(1, 6)} for f in FACTORS}
     held = {f: {q: {} for q in range(1, 6)} for f in FACTORS}     # weights after last period's drift
@@ -257,9 +263,11 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv):
         sc = scores(vals, sector)
         fwd = {}
         for c in vals:
-            a, b = px[c][i], px[c][i + STEP]
+            a, b = (fill(c, grid[i]), fill(c, grid[i + STEP])) if fill else (px[c][i], px[c][i + STEP])
             if a and b:
                 fwd[c] = b / a - 1
+        if len(fwd) < 50:
+            continue   # no fills (outside the daily data): skip the period, never count it as 0%
         if not dates:
             dates.append(grid[i])
         dates.append(grid[i + STEP])
@@ -372,7 +380,19 @@ def main():
     today = {c: {k: round(v) for k, v in s.items() if v is not None} for c, s in sc.items()}
 
     # 3. Backtests
-    bt = backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv)
+    fill = None
+    if DAILY.exists():
+        closes = {c: (s['d'], s['c']) for c, s in daily.items()}
+
+        def fill(code, when):
+            if code not in closes:
+                return None
+            import bisect
+            days, cs = closes[code]
+            j = bisect.bisect_right(days, when) + execution.ENTRY_LAG - 1   # first session after `when`
+            return cs[j] if j < len(cs) and days[j] - when <= 7 else None
+    bt = backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill)
+    bt['entry'] = 'ertesi seans kapanışı (günlük veri)' if fill else 'haftalık kapanış (günlük veri yok)'
 
     OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'asOf': day(grid[last]).isoformat(),
                                'method': {'step': STEP, 'liquidityCut': LIQUIDITY_CUT, 'availability': AVAILABILITY.summary()},

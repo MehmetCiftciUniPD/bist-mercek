@@ -34,6 +34,8 @@ the reference share are its on/off display switches (signals, labels…) on.
    on months before SPLIT only (21-day excess significantly negative, BH q
    <= 0.05 within that period), then their buy marks are evaluated on the
    untouched months from SPLIT on. Nothing from the holdout is used to choose.
+   Returns start at the close of the session after the mark is seen
+   (execution.ENTRY_LAG), not at the close that produced it.
 3c. Today's buy marks (seen within the last 3 sessions) on liquid shares.
 
 4. Coverage: every vendored file gets a status (evaluated, insufficient
@@ -59,6 +61,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import execution
 import stats
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,7 +77,7 @@ LIQ_CUT = 0.30
 WARMUP = 120
 RECENT = 3
 CLIP = 0.5
-ROUND_TRIP = 0.004   # base cost scenario: 0.2% per side
+ROUND_TRIP = execution.round_trip('base')
 SPLIT = (2025, 1)    # holdout starts January 2025
 CAUSAL_STOCKS = 6
 CAUSAL_BARS = 16
@@ -334,10 +337,13 @@ def main():
     cut = np.nanpercentile(np.where(np.isfinite(tv60), tv60, np.nan), LIQ_CUT * 100, axis=0)
     liquid = (tv60 >= cut) & np.isfinite(tv60)
     fwd, bench, null = {}, {}, {}
+    lag = execution.ENTRY_LAG   # a mark seen at a close is bought at the next session's close
     for h in HORIZONS:
+        entry = np.full_like(close, np.nan)
+        entry[:, :-lag] = close[:, lag:]
         ahead = np.full_like(close, np.nan)
-        ahead[:, :-h] = close[:, h:]
-        fwd[h] = ahead / close - 1
+        ahead[:, :-(h + lag)] = close[:, h + lag:]
+        fwd[h] = ahead / entry - 1
         masked = np.where(liquid & np.isfinite(fwd[h]) & (np.abs(fwd[h]) < 3), fwd[h], np.nan)
         bench[h] = np.nanmean(masked, axis=0)
         null[h] = np.nanmean(np.clip(masked - bench[h], -CLIP, CLIP), axis=0)
@@ -434,6 +440,7 @@ def main():
                         item['tNW21'] = round(nw, 2) if nw is not None else None
                         item['p21'] = stats.p_two_sided(nw)
                         item['ex21Net'] = round((m - ROUND_TRIP) * 100, 2)
+                        item['ex21NetHigh'] = round((m - execution.round_trip('high')) * 100, 2)
                         raw = [float(np.mean(raw_month[k])) for k in sorted(raw_month)]
                         item['ex21Raw'] = round(float(np.mean(raw)) * 100, 2) if raw else None
             item['n'] = n_buy
