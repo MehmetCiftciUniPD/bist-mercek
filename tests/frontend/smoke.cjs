@@ -41,6 +41,7 @@ const fail = msg => { failures.push(msg); console.log('FAIL', msg); };
     // Stock file: header, statement history from co/<CODE>.json, AI text from ai/<CODE>.json.
     await p.goto(BASE + '/#THYAO');
     await p.waitForTimeout(2500);
+    await p.click('#file .tab[data-tab="file"]');   // statement history lives in the "Mali tablolar" tab
     const file = await p.locator('#file').innerText();
     if (!file.includes('THYAO')) fail(`${name}: THYAO file did not open`);
     if (!/Milyon TL/.test(file)) fail(`${name}: statement history did not load`);
@@ -48,11 +49,14 @@ const fail = msg => { failures.push(msg); console.log('FAIL', msg); };
     await p.close();
   }
   // A failed detail request must show a message, not break the page.
-  const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  // Service workers off: a request the worker makes itself would bypass the blocked route.
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+  const p = await ctx.newPage();
   p.on('pageerror', e => fail(`offline detail: page error ${e.message}`));
   await p.route('**/co/*.json', r => r.abort());
   await p.goto(BASE + '/#ASELS');
   await p.waitForTimeout(2500);
+  await p.click('#file .tab[data-tab="file"]');
   if (!/yüklenemedi/.test(await p.locator('#file').innerText())) fail('failed detail request shows no message');
   await b.close();
   console.log(failures.length ? `${failures.length} failure(s)` : 'smoke test passed');
