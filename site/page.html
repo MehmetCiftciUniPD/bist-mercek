@@ -334,6 +334,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
       <button type="button" role="tab" data-view="lit" aria-selected="false">Literatür taramaları</button>
       <button type="button" role="tab" data-view="signals" aria-selected="false">İndikatör lab</button>
       <button type="button" role="tab" data-view="strategy" aria-selected="false">Strateji kurucu</button>
+      <button type="button" role="tab" data-view="events" aria-selected="false">Olay çalışması</button>
       <button type="button" role="tab" data-view="factors" aria-selected="false">Faktörler</button>
       <button type="button" role="tab" data-view="lab" aria-selected="false">Portföy Lab</button>
       <button type="button" role="tab" data-view="compare" aria-selected="false">Karşılaştır <span class="num" id="cmpCount"></span></button>
@@ -352,6 +353,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   <section id="viewLit" class="view" hidden></section>
   <section id="viewSignals" class="view" hidden></section>
   <section id="viewStrategy" class="view" hidden></section>
+  <section id="viewEvents" class="view" hidden></section>
 
   <div id="viewList">
   <div class="controls" id="controls">
@@ -1035,7 +1037,7 @@ async function renderFactors() {
   el.querySelectorAll('[data-qwatch]').forEach(b => b.addEventListener('click', () => { for (const c of READY[b.dataset.qwatch]) if (!WATCHLIST.has(c)) toggleWatch(c); b.textContent = 'İzleme listesine eklendi ✓'; }));
   el.querySelectorAll('[data-qlab]').forEach(b => b.addEventListener('click', () => { PL_BASKET = READY[b.dataset.qlab].slice(0, 15); plSave(); showView('lab'); }));
 }
-const VIEW_SLUG = { list: '', feed: 'akis', sectors: 'sektorler', compare: 'karsilastir', weekly: 'haftalik', lab: 'portfoy-lab', factors: 'faktorler', lit: 'literatur', signals: 'indikator-lab', strategy: 'strateji' };
+const VIEW_SLUG = { list: '', feed: 'akis', sectors: 'sektorler', compare: 'karsilastir', weekly: 'haftalik', lab: 'portfoy-lab', factors: 'faktorler', lit: 'literatur', signals: 'indikator-lab', strategy: 'strateji', events: 'olay-calismasi' };
 // --- Literature screens -----------------------------------------------------------
 let LIT = null;
 const litGet = () => LIT || (LIT = fetch('screens.json').then(x => x.ok ? x.json() : null).catch(() => null));
@@ -1085,6 +1087,44 @@ const sigGet = () => SIG || (SIG = fetch('signal-lab.json').then(x => x.ok ? x.j
 const rowCodes = list => { const alt = new Map(); for (const r of rows) for (const a of r.alt || []) alt.set(a, r.c); return [...new Set(list.map(c => alt.get(c) || c))].filter(c => rows.some(r => r.c === c)); };
 const fq = q => q < 0.01 ? '<0,01' : N2.format(q);
 const SIG_Q = 0.05; // Benjamini-Hochberg false discovery rate
+// ---------- Event study (research/event-study.py) ----------
+let EVT = null;
+const evGet = () => EVT || (EVT = fetch('event-study.json').then(x => x.ok ? x.json() : null).catch(() => null));
+function evChart(C) {
+  const lines = [['all', 'Tüm açıklamalar', 'var(--ink2)'], ['q5', 'En iyi tepki (üst %20)', 'var(--good)'], ['q1', 'En kötü tepki (alt %20)', 'var(--bad)']].filter(([k]) => C[k]?.car?.length);
+  if (!lines.length) return '';
+  const W = 640, H = 220, L = 40, R = 8, T = 8, B = 22, n = C[lines[0][0]].car.length, d0 = -20;
+  const all = lines.flatMap(([k]) => C[k].car).concat([0]);
+  const lo = Math.min(...all), hi = Math.max(...all), span = (hi - lo) || 1;
+  const x = i => L + i / (n - 1) * (W - L - R), y = v => T + (hi - v) / span * (H - T - B);
+  const ticks = [-20, 0, 21, 61].map(d => `<line x1="${x(d - d0)}" x2="${x(d - d0)}" y1="${T}" y2="${H - B}" stroke="var(--line)"${d ? ' stroke-dasharray="3 3"' : ''}/><text x="${x(d - d0)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--ink2)">${d > 0 ? '+' + d : d}</text>`).join('');
+  const yt = [lo, 0, hi].map(v => `<text x="${L - 4}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${sPct(v * 100, 1)}</text>`).join('');
+  const paths = lines.map(([k, , col]) => `<path d="M${C[k].car.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('L')}" fill="none" stroke="${col}" stroke-width="2"/>`).join('');
+  return `<figure class="stchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Açıklama gününe göre ortalama birikimli fazla getiri"><line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--muted)"/>${ticks}${yt}${paths}</svg>
+    <figcaption>${lines.map(([k, t, col]) => `<span style="color:${col}">━ ${t}</span> (${N0.format(C[k].n)})`).join(' · ')} · yatay eksen: açıklamadan bu yana işlem günü</figcaption></figure>`;
+}
+async function renderEvents() {
+  const el = $('viewEvents');
+  el.innerHTML = '<h2>Olay çalışması</h2><p class="note">Yükleniyor…</p>';
+  const E = await evGet();
+  if (!E?.tests) { el.innerHTML = '<h2>Olay çalışması</h2><p class="note">Olay çalışması verisi yok.</p>'; return; }
+  const S = E.sample, M = E.method;
+  const tcell = t => !has(t) ? DASH : Math.abs(t) >= 2 ? `<b>${N2.format(t)}</b>` : N2.format(t);
+  const half = h => h && has(h.mean) ? `${pctCell(h.mean * 100)} <span class="dash">t ${has(h.t) ? N2.format(h.t) : '—'}</span>` : DASH;
+  const row = t => `<tr><td class="l wrap">${esc(t.group)}${t.exploratory ? ' <span class="pill mid">keşif</span>' : ''}</td><td class="l">${esc(t.window)}</td><td class="num">${N0.format(t.n)}${t.cohorts ? ` <span class="dash">/ ${N0.format(t.cohorts)} ${esc(t.cohort || '')}</span>` : ''}</td><td>${has(t.mean) ? pctCell(t.mean * 100) : DASH}</td><td>${has(t.median) ? pctCell(t.median * 100) : DASH}</td><td class="num">${tcell(t.t)}</td><td class="num">${has(t.q) ? (t.q <= SIG_Q ? `<b>${fq(t.q)}</b>` : fq(t.q)) : DASH}</td><td>${half(t.before2025)}</td><td>${half(t.from2025)}</td></tr>`;
+  const groups = [...new Set(E.tests.map(t => t.event))];
+  el.innerHTML = `<h2>Olay çalışması</h2>
+  <p class="note">KAP'ta bir şirketin mali tablosu ilk yayımlandığında (${N0.format(S.statements)} açıklama, ${esc(S.from)} – ${esc(S.to)}) ve yöneticiler kendi şirketlerinden pay aldığında (${N0.format(S.insiderBuys)} olay) hisse piyasaya göre nasıl davrandı? Fazla getiri = hissenin günlük getirisi eksi tüm hisselerin eşit ağırlıklı ortalaması; pencereler işlem günüdür. Yatırım tavsiyesi değildir.</p>
+  ${evChart(E.curves)}
+  ${groups.map(g => `<h3>${esc(g)}</h3><div class="scroll" tabindex="0" role="region" aria-label="Tablo: ${esc(g)}"><table class="ledger"><thead><tr><th class="l">Grup</th><th class="l">Pencere</th><th>Olay / kohort</th><th>Ortalama</th><th>Ortanca</th><th>t (NW)</th><th>q (FDR)</th><th>2025 öncesi</th><th>2025 ve sonrası</th></tr></thead><tbody>${E.tests.filter(t => t.event === g).map(row).join('')}</tbody></table></div>`).join('')}
+  <div class="risk soft"><b>Nasıl okunur, sınırlar</b><ul>
+    <li>Ortalama, takvim kohortlarının (kısa pencerelerde hafta, uzun pencerelerde ay; fark testinde bilanço dönemi) ortalamasıdır; t bu kohortlar üzerinden Newey-West ile hesaplanır, çünkü aynı günlerde açıklanan bilançolar birbirinden bağımsız değildir. |t| ≥ 2 kalın; q, sayfadaki tüm testler için yanlış keşif oranına göre düzeltilmiş p-değeridir (q ≤ ${N2.format(SIG_Q)} kalın). Ortalamalar %1/%99 uçlardan kırpılmıştır.</li>
+    <li>“En iyi / en kötü tepki” grupları, açıklama günü ve ertesi günün fazla getirisine göre bir <b>önceki</b> bilanço döneminin eşikleriyle belirlenir; grup, açıklamadan sonraki gün kapanışta bilinir. Sonraki pencere [+2, …] o günden sonra başlar.</li>
+    <li>${esc(M.dayZero)}. ${esc(M.missing)}. Getiriler brüttür: işlem maliyeti, vergi ve temettü dahil değildir.</li>
+    <li>Yalnızca bugün işlem gören şirketler var (hayatta kalanlar yanlılığı). İçeriden alım verisi Eylül 2026'da başladığından kısa örneklemdir ve fon tasfiyesi dönemine denk gelir; keşif amaçlıdır.</li>
+    <li>Kaynaklar: ${M.sources.map(esc).join(', ')}. Hesap: <code>research/event-study.py</code>, ${esc(new Date(E.generatedAt).toLocaleString('tr-TR'))}.</li>
+  </ul></div>`;
+}
 // ---------- Strategy builder (rules as JSON; engine in strategy.js) ----------
 const ST_KIND = { price: 'Fiyat', sma: 'Basit ortalama', ema: 'Üstel ortalama', rsi: 'RSI', roc: 'Getiri %', high: 'Zirveden uzaklık %', low: 'Dipten uzaklık %', value: 'Sayı' };
 const ST_OP = { '>': 'büyük', '<': 'küçük', crossUp: 'yukarı keser', crossDown: 'aşağı keser' };
@@ -1220,7 +1260,7 @@ async function stRun() {
   out.innerHTML = `<h3>${esc(row.c)} · ${esc(row.n || '')}</h3>
   ${warn.length ? `<div class="risk"><b>Dikkat</b>${warn.map(w => `<p style="margin:2px 0">${esc(w)}</p>`).join('')}</div>` : ''}
   ${stChart(res)}
-  <div class="scroll"><table class="ledger"><thead><tr><th class="l">${stDate(res.dates[0])} – ${stDate(res.dates.at(-1))} (${N1.format(s.years)} yıl)</th><th>Strateji</th><th>Al-tut</th><th>BIST 100</th></tr></thead><tbody>
+  <div class="scroll" tabindex="0" role="region" aria-label="Tablo: strateji sonuçları"><table class="ledger"><thead><tr><th class="l">${stDate(res.dates[0])} – ${stDate(res.dates.at(-1))} (${N1.format(s.years)} yıl)</th><th>Strateji</th><th>Al-tut</th><th>BIST 100</th></tr></thead><tbody>
     <tr><td>Toplam getiri (TL)</td><td>${stPct(s.total)}</td><td>${stPct(b.total)}</td><td>${stPct(xu?.total)}</td></tr>
     <tr><td>Yıllık getiri (TL)</td><td>${stPct(s.cagr)}</td><td>${stPct(b.cagr)}</td><td>${stPct(xu?.cagr)}</td></tr>
     <tr><td>Yıllık getiri (dolar bazında)</td><td>${stPct(usd(s.total))}</td><td>${stPct(usd(b.total))}</td><td>${stPct(xu ? usd(xu.total) : null)}</td></tr>
@@ -1233,7 +1273,7 @@ async function stRun() {
     <li>Maliyet senaryolarına göre stratejinin yıllık getirisi: ${net}</li>
     ${sp ? `<li>Zamana göre bölünmüş: ilk %70 (${stDate(res.dates[0])} – ${stDate(sp.cutDay)}) strateji ${stPct(sp.first.s)}, al-tut ${stPct(sp.first.bh)}; son %30 strateji ${stPct(sp.second.s)}, al-tut ${stPct(sp.second.bh)}. Kuralı ilk bölüme bakarak ayarladıysanız, yalnızca son bölüm bağımsız bir sınamadır.</li>` : ''}
   </ul>
-  ${tr.length ? `<details><summary>Son ${tr.length} işlem</summary><div class="scroll"><table class="ledger"><thead><tr><th class="l">Giriş</th><th class="l">Çıkış</th><th>Hafta</th><th>Getiri</th><th class="l">Neden</th></tr></thead><tbody>${tr.map(x => `<tr><td class="l num">${stDate(x.in)}</td><td class="l num">${stDate(x.out)}</td><td class="num">${x.weeks}</td><td>${stPct(x.ret)}</td><td class="l">${esc(x.why)}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
+  ${tr.length ? `<details><summary>Son ${tr.length} işlem</summary><div class="scroll" tabindex="0" role="region" aria-label="Tablo: işlemler"><table class="ledger"><thead><tr><th class="l">Giriş</th><th class="l">Çıkış</th><th>Hafta</th><th>Getiri</th><th class="l">Neden</th></tr></thead><tbody>${tr.map(x => `<tr><td class="l num">${stDate(x.in)}</td><td class="l num">${stDate(x.out)}</td><td class="num">${x.weeks}</td><td>${stPct(x.ret)}</td><td class="l">${esc(x.why)}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
   ${stCaveats()}`;
 }
 
@@ -1266,7 +1306,7 @@ async function stRunAll() {
   const noTrade = per.filter(x => x.n === 0).length;
   out.innerHTML = `<h3>Tüm hisseler · ${per.length} hisse</h3>
   <p class="note">Her hisse için aynı kural, aynı maliyet; en az iki yıllık sınaması olan hisseler. Her hissenin kendi al-tut getirisiyle karşılaştırılır.</p>
-  <div class="scroll"><table class="ledger"><thead><tr><th class="l">Hisseler arasında</th><th>Strateji</th><th>Al-tut</th></tr></thead><tbody>
+  <div class="scroll" tabindex="0" role="region" aria-label="Tablo: tüm hisselerde sonuç"><table class="ledger"><thead><tr><th class="l">Hisseler arasında</th><th>Strateji</th><th>Al-tut</th></tr></thead><tbody>
     <tr><td>Ortanca yıllık getiri (TL)</td><td>${stPct(M(per.map(x => x.s)))}</td><td>${stPct(M(per.map(x => x.b)))}</td></tr>
     <tr><td>Ortanca en büyük düşüş</td><td>${stPct(M(per.map(x => x.dd)))}</td><td>${stPct(M(per.map(x => x.bdd)))}</td></tr>
   </tbody></table></div>
@@ -1358,12 +1398,13 @@ function showView(v, fromLink) {
   if (!fromLink && v === 'list' && location.hash.startsWith('#/')) history.pushState(null, '', location.pathname + location.search);
   state.view = v;
   document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
-  $('viewList').hidden = v !== 'list'; $('viewFeed').hidden = v !== 'feed'; $('viewSectors').hidden = v !== 'sectors'; $('viewCompare').hidden = v !== 'compare'; $('viewWeekly').hidden = v !== 'weekly'; $('viewLab').hidden = v !== 'lab'; $('viewFactors').hidden = v !== 'factors'; $('viewLit').hidden = v !== 'lit'; $('viewSignals').hidden = v !== 'signals'; $('viewStrategy').hidden = v !== 'strategy';
+  $('viewList').hidden = v !== 'list'; $('viewFeed').hidden = v !== 'feed'; $('viewSectors').hidden = v !== 'sectors'; $('viewCompare').hidden = v !== 'compare'; $('viewWeekly').hidden = v !== 'weekly'; $('viewLab').hidden = v !== 'lab'; $('viewFactors').hidden = v !== 'factors'; $('viewLit').hidden = v !== 'lit'; $('viewSignals').hidden = v !== 'signals'; $('viewStrategy').hidden = v !== 'strategy'; $('viewEvents').hidden = v !== 'events';
   if (v === 'lab') renderLabView();
   if (v === 'factors') renderFactors();
   if (v === 'lit') renderLit();
   if (v === 'signals') renderSignals();
   if (v === 'strategy') renderStrategy();
+  if (v === 'events') renderEvents();
   if (v === 'weekly') renderWeekly();
   if (v === 'feed') renderFeed(); if (v === 'sectors') renderSectors(); if (v === 'compare') renderCompare();
 }

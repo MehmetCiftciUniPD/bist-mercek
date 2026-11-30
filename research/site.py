@@ -431,6 +431,8 @@ def main():
         for x in lab['indicators']:
             x.pop('switches', None)
         (OUT / 'signal-lab.json').write_text(json.dumps(lab, ensure_ascii=False, separators=(',', ':')))
+    if (DATA / 'event-study.json').exists():
+        (OUT / 'event-study.json').write_text((DATA / 'event-study.json').read_text())
     if (DATA / 'screens.json').exists():
         (OUT / 'screens.json').write_text((DATA / 'screens.json').read_text())
     if (DATA / 'quant.json').exists():

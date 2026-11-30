@@ -30,7 +30,7 @@ const fail = msg => { failures.push(msg); console.log('FAIL', msg); };
       }
       console.log(`screens checked: ${keys.length}`);
     }
-    for (const hash of ['#/akis', '#/sektorler', '#/haftalik', '#/faktorler', '#/literatur', '#/indikator-lab', '#/portfoy-lab', '#/karsilastir', '#/strateji']) {
+    for (const hash of ['#/akis', '#/sektorler', '#/haftalik', '#/faktorler', '#/literatur', '#/indikator-lab', '#/portfoy-lab', '#/karsilastir', '#/strateji', '#/olay-calismasi']) {
       await p.goto(BASE + '/' + hash);
       await p.waitForTimeout(1200);
       const w = await p.evaluate(() => document.documentElement.scrollWidth);

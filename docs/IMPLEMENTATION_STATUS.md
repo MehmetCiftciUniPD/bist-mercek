@@ -37,16 +37,24 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 | Inference: Newey-West t, BH q, raw and net (lab, screens, factors) | Deployed and verified | 20261130-142329 |
 | ABD pairs: FDR + out-of-sample (0 of 717 pass; 28 exploratory); missing returns not 0% | Deployed and verified (data branch backed up) | ABD 20261130-142716 |
 | Lazy loading: initial 6.64 MB -> 3.16 MB; data.json gzip 1.17 MB -> 0.62 MB | Deployed and verified | 20261130-143443 |
+| Off-calendar fiscal years processed with a flag (labels match KAP); 593 current, 14 not normalized | Deployed and verified | 20261130-144406 |
+| Chronological holdout (before / from 2025) in the lab and screens; contrarian reading does not persist (−0.12%/month, t −0.83) | Deployed and verified | 20261130-144911 |
+| Shared execution model (`research/execution.py`): next-session fills, cost scenarios 0.1/0.2/0.4% per side, capacity at 10% of ADV60 | Deployed and verified | 20261130-145903 |
+| Point-in-time share counts (paid-in capital × split/bonus ratios, calibrated within 2%) | Deployed and verified | 20261130-150901 |
+| Stock-file tabs (WAI-ARIA), frontend smoke test in CI and release.sh | Deployed and verified | 20261130-151627 |
+| Valuation tab: real DCF, reverse DCF, sensitivity, justified P/B for banks; NAV note for holdings; engine unit-tested | Deployed; live smoke test passed | 20261130-153219 |
+| ABD: browser smoke test (every tab, company file, failed request) in CI, daily workflow and release; `#SYMBOL` links open on an open page | Deployed; live smoke test passed | ABD 20261130-153924 |
+| Strategy builder: JSON rules from a fixed vocabulary (no user code), next-close fills, cost scenarios, XU100 and USD comparison, 70/30 split, all-stocks test; THYAO matches an independent pandas run | Deployed; live smoke test passed | 20261130-154830 |
+| Event study (KAP statement announcements, insider buys): EW market-adjusted CAR, monthly/weekly cohort NW t, BH q, causal EAR quintiles, before/from 2025 | See the release row below | — |
 
 ## Blocked / needs the owner
 - ABD SEC Form 4 / 13F: set repository variable `SEC_USER_AGENT`.
 - Scheduled improvement task re-enabled on 2026-11-30 with the reversible release rule.
 
 ## Next actions (in order)
-1. Off-calendar fiscal years (8 pending: clubs, KAYSE, MERKO…): map KAP terms to İş Yatırım labels and normalize.
-2. Walk-forward / chronological holdout for screens and the indicator lab (incl. the contrarian reading of the 3 FDR-negative indicators, selected on data before 2025 and tested after).
-3. Execution model module (cost scenarios low/base/high, ADV participation, next-session fills) shared by screens, lab and quant.
-4. Historical share counts from KAP capital-change notices (backfill) for point-in-time market value.
-5. ABD: SEC Form 4 / 13F once `SEC_USER_AGENT` is set; SEC Company Facts vs Yahoo validation.
-6. Milestone 3 rest: stock-file tabs, shared design tokens across both sites, frontend smoke tests in CI.
-7. Milestones 4–5: DCF / reverse DCF, strategy builder, unified portfolio, behavioral lab, macro scenarios.
+1. Point-in-time index membership (BIST 100 / S&P 500 changes) so backtests can include names that left the index; survivorship bias is stated on every lab page until then.
+2. Docs: `docs/DATA_SCHEMA.md`, `docs/METHODOLOGY.md`, `docs/DATA_SOURCES.md` from the scripts' docstrings.
+3. Unified portfolio (BIST + ABD positions in the browser, `localStorage` only) with currency-aware returns.
+4. Macro scenarios (rate / FX / inflation shocks) on the valuation inputs.
+5. Shared design tokens across both sites.
+6. ABD: SEC Form 4 / 13F once `SEC_USER_AGENT` is set (blocked on the owner).
