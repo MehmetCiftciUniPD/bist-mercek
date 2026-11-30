@@ -46,6 +46,10 @@ const fail = msg => { failures.push(msg); console.log('FAIL', msg); };
     if (!file.includes('THYAO')) fail(`${name}: THYAO file did not open`);
     if (!/Milyon TL/.test(file)) fail(`${name}: statement history did not load`);
     if (/yüklenemedi/i.test(file)) fail(`${name}: a detail file failed to load`);
+    // Valuation tab: the DCF renders a value per share and a reverse DCF line.
+    await p.click('#file .tab[data-tab="deger"]');
+    const val = await p.locator('#file').innerText();
+    if (!/Pay başına değer/i.test(val)) fail(`${name}: valuation tab shows no value per share`);
     await p.close();
   }
   // A failed detail request must show a message, not break the page.

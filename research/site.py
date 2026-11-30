@@ -386,6 +386,14 @@ def main():
             (co_dir / f"{row['c']}.json").write_text(json.dumps(detail, **compact))
             row['co'] = 1
     data['meta']['version'] = data['meta'].get('collectedAt')
+    # TMS 29 restatement factors in the companies' own reports (statement-update.py versions): one year's
+    # CPI change as the companies applied it. The valuation tab uses it to carry last year's cash flow to today.
+    hist = json.loads((DATA / 'history.json').read_text())['companies']
+    factors = sorted({(c, v['period']): v['factor'] for c, h in hist.items() for v in h.get('versions', [])
+                      if v.get('reason') == 'tms29' and v.get('factor')}.values())
+    if factors:
+        data['meta']['cpi12'] = {'factor': factors[len(factors) // 2], 'n': len(factors),
+                                 'source': "şirketlerin son raporlarındaki TMS 29 yeniden ifade katsayısı (ortanca, 12 ay)"}
     (OUT / 'data.json').write_text(json.dumps(data, **compact))
     # AI analyses: a small index for the first load, the text of each company on demand.
     analyses = json.loads((DATA / 'ai-analyses.json').read_text()) if (DATA / 'ai-analyses.json').exists() else {}
