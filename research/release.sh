@@ -26,6 +26,7 @@ git merge -q origin/main -m "Merge main into $branch before release" || { echo "
 python3 -m py_compile research/*.py
 python3 -m pytest -q tests
 node tests/frontend/valuation.test.cjs
+node tests/frontend/strategy.test.cjs
 # Frontend smoke test on the site about to be published (skipped only when Playwright is absent).
 python3 research/site.py >/dev/null
 if node -e "require('playwright')" 2>/dev/null; then

@@ -30,7 +30,7 @@ const fail = msg => { failures.push(msg); console.log('FAIL', msg); };
       }
       console.log(`screens checked: ${keys.length}`);
     }
-    for (const hash of ['#/akis', '#/sektorler', '#/haftalik', '#/faktorler', '#/literatur', '#/indikator-lab', '#/portfoy-lab', '#/karsilastir']) {
+    for (const hash of ['#/akis', '#/sektorler', '#/haftalik', '#/faktorler', '#/literatur', '#/indikator-lab', '#/portfoy-lab', '#/karsilastir', '#/strateji']) {
       await p.goto(BASE + '/' + hash);
       await p.waitForTimeout(1200);
       const w = await p.evaluate(() => document.documentElement.scrollWidth);
@@ -38,6 +38,11 @@ const fail = msg => { failures.push(msg); console.log('FAIL', msg); };
       const text = await p.locator('main').innerText();
       if (text.trim().length < 50) fail(`${name} ${hash}: view is empty`);
     }
+    // Strategy builder: the default rule runs on the default stock and reports a result table.
+    await p.goto(BASE + '/#/strateji');
+    await p.waitForTimeout(1200);
+    await p.click('#stRun');
+    await p.waitForSelector('#stOut table', { timeout: 15000 }).catch(() => fail(`${name}: strategy builder produced no result`));
     // Stock file: header, statement history from co/<CODE>.json, AI text from ai/<CODE>.json.
     await p.goto(BASE + '/#THYAO');
     await p.waitForTimeout(2500);

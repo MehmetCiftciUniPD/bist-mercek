@@ -90,7 +90,7 @@ a { color: var(--accent); }
 .controls input[type=search] { flex: 1 1 220px; max-width: 340px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
-.chip[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip[aria-pressed=true], .chip.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .count { color: var(--muted); font-size: 13px; margin-left: auto; }
 
 .desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
@@ -262,6 +262,16 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .vf span { color: var(--ink2); }
 .vf input { font: 15px var(--mono); padding: 6px 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
 .vf small { color: var(--muted); font-size: 11.5px; }
+.vf select { font: inherit; padding: 6px 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
+.stlist { list-style: none; padding: 0; margin: 6px 0 8px; display: grid; gap: 6px; }
+.stcond { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 8px; background: var(--sunk); border-radius: 6px; }
+.stcond > span { display: inline-flex; gap: 4px; align-items: center; }
+.stcond select, .stcond input { font: inherit; font-size: 13px; padding: 5px 6px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
+.stcond input { width: 76px; font-family: var(--mono); }
+.stjson textarea { width: 100%; font: 12px var(--mono); background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 6px; }
+.stchart { margin: 10px 0; }
+.stchart svg { width: 100%; height: 200px; display: block; background: var(--sunk); border-radius: 6px; }
+.stchart figcaption { font-size: 12px; color: var(--ink2); margin-top: 4px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0 2px; margin-top: 16px; border-bottom: 1px solid var(--line); }
 .tab { white-space: nowrap; flex: 0 0 auto; padding: 8px 10px; }
 .tab .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--bad); vertical-align: middle; margin-left: 2px; }
@@ -323,6 +333,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
     <div role="tablist" aria-orientation="vertical" aria-labelledby="navAnalysis">
       <button type="button" role="tab" data-view="lit" aria-selected="false">Literatür taramaları</button>
       <button type="button" role="tab" data-view="signals" aria-selected="false">İndikatör lab</button>
+      <button type="button" role="tab" data-view="strategy" aria-selected="false">Strateji kurucu</button>
       <button type="button" role="tab" data-view="factors" aria-selected="false">Faktörler</button>
       <button type="button" role="tab" data-view="lab" aria-selected="false">Portföy Lab</button>
       <button type="button" role="tab" data-view="compare" aria-selected="false">Karşılaştır <span class="num" id="cmpCount"></span></button>
@@ -340,6 +351,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   <section id="viewFactors" class="view" hidden></section>
   <section id="viewLit" class="view" hidden></section>
   <section id="viewSignals" class="view" hidden></section>
+  <section id="viewStrategy" class="view" hidden></section>
 
   <div id="viewList">
   <div class="controls" id="controls">
@@ -359,6 +371,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 </div>
 
 <script src="valuation.js"></script>
+<script src="strategy.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1022,7 +1035,7 @@ async function renderFactors() {
   el.querySelectorAll('[data-qwatch]').forEach(b => b.addEventListener('click', () => { for (const c of READY[b.dataset.qwatch]) if (!WATCHLIST.has(c)) toggleWatch(c); b.textContent = 'İzleme listesine eklendi ✓'; }));
   el.querySelectorAll('[data-qlab]').forEach(b => b.addEventListener('click', () => { PL_BASKET = READY[b.dataset.qlab].slice(0, 15); plSave(); showView('lab'); }));
 }
-const VIEW_SLUG = { list: '', feed: 'akis', sectors: 'sektorler', compare: 'karsilastir', weekly: 'haftalik', lab: 'portfoy-lab', factors: 'faktorler', lit: 'literatur', signals: 'indikator-lab' };
+const VIEW_SLUG = { list: '', feed: 'akis', sectors: 'sektorler', compare: 'karsilastir', weekly: 'haftalik', lab: 'portfoy-lab', factors: 'faktorler', lit: 'literatur', signals: 'indikator-lab', strategy: 'strateji' };
 // --- Literature screens -----------------------------------------------------------
 let LIT = null;
 const litGet = () => LIT || (LIT = fetch('screens.json').then(x => x.ok ? x.json() : null).catch(() => null));
@@ -1072,6 +1085,199 @@ const sigGet = () => SIG || (SIG = fetch('signal-lab.json').then(x => x.ok ? x.j
 const rowCodes = list => { const alt = new Map(); for (const r of rows) for (const a of r.alt || []) alt.set(a, r.c); return [...new Set(list.map(c => alt.get(c) || c))].filter(c => rows.some(r => r.c === c)); };
 const fq = q => q < 0.01 ? '<0,01' : N2.format(q);
 const SIG_Q = 0.05; // Benjamini-Hochberg false discovery rate
+// ---------- Strategy builder (rules as JSON; engine in strategy.js) ----------
+const ST_KIND = { price: 'Fiyat', sma: 'Basit ortalama', ema: 'Üstel ortalama', rsi: 'RSI', roc: 'Getiri %', high: 'Zirveden uzaklık %', low: 'Dipten uzaklık %', value: 'Sayı' };
+const ST_OP = { '>': 'büyük', '<': 'küçük', crossUp: 'yukarı keser', crossDown: 'aşağı keser' };
+const ST_COST = { low: [0.001, 'Düşük (%0,1)'], base: [0.002, 'Temel (%0,2)'], high: [0.004, 'Yüksek (%0,4)'] };
+const stP = k => ({ k }), stI = (k, n) => ({ k, n }), stX = x => ({ k: 'value', x });
+const ST_PRESETS = [
+  ['Trend: fiyat 40 haftalık ortalamanın üstünde', { entry: [{ a: stP('price'), op: '>', b: stI('sma', 40) }], exit: [{ a: stP('price'), op: '<', b: stI('sma', 40) }], stop: null, maxHold: null }],
+  ['Kesişim: 10 haftalık ortalama 40 haftalığı keser', { entry: [{ a: stI('sma', 10), op: 'crossUp', b: stI('sma', 40) }], exit: [{ a: stI('sma', 10), op: 'crossDown', b: stI('sma', 40) }], stop: null, maxHold: null }],
+  ['RSI(14) 30 altında al, 70 üstünde sat', { entry: [{ a: stI('rsi', 14), op: '<', b: stX(30) }], exit: [{ a: stI('rsi', 14), op: '>', b: stX(70) }], stop: 0.2, maxHold: null }],
+  ['52 hafta zirvesine %5 yakın', { entry: [{ a: stI('high', 52), op: '>', b: stX(-5) }], exit: [{ a: stI('high', 52), op: '<', b: stX(-15) }], stop: null, maxHold: null }],
+  ['Momentum: 26 haftalık getiri %20 üstü', { entry: [{ a: stI('roc', 26), op: '>', b: stX(20) }], exit: [{ a: stI('roc', 26), op: '<', b: stX(0) }], stop: null, maxHold: null }],
+];
+let ST = store.get('mercek.strategy', null);
+if (!ST || !Strategy.validate(ST.rule).ok) ST = { code: 'THYAO', cost: 'base', rule: JSON.parse(JSON.stringify(ST_PRESETS[0][1])) };
+
+function stOperand(o, side, i, list) {
+  const kinds = Object.entries(ST_KIND).map(([k, t]) => `<option value="${k}"${o.k === k ? ' selected' : ''}>${t}</option>`).join('');
+  const num = o.k === 'value' ? `<input type="number" step="any" data-f="x" value="${esc(o.x)}" aria-label="Sayı">`
+    : Strategy.KINDS[o.k] ? `<input type="number" min="1" max="104" step="1" data-f="n" value="${esc(o.n)}" aria-label="Dönem (hafta)"><span class="dash">hf</span>` : '';
+  return `<span class="stop-${side}" data-list="${list}" data-i="${i}" data-side="${side}"><select data-f="k" aria-label="Gösterge">${kinds}</select>${num}</span>`;
+}
+function stCondRow(c, i, list) {
+  const ops = Object.entries(ST_OP).map(([k, t]) => `<option value="${k}"${c.op === k ? ' selected' : ''}>${t}</option>`).join('');
+  return `<li class="stcond">${stOperand(c.a, 'a', i, list)}<select data-list="${list}" data-i="${i}" data-f="op" aria-label="Karşılaştırma">${ops}</select>${stOperand(c.b, 'b', i, list)}<button type="button" class="chip" data-del="${list}" data-i="${i}" aria-label="Koşulu sil">Sil</button></li>`;
+}
+// Read the editor back into ST.rule (numbers stay as typed; validate() normalises).
+function stRead() {
+  const el = $('viewStrategy');
+  el.querySelectorAll('[data-side]').forEach(sp => {
+    const c = ST.rule[sp.dataset.list][+sp.dataset.i], o = {};
+    o.k = sp.querySelector('[data-f=k]').value;
+    const n = sp.querySelector('[data-f=n]'), x = sp.querySelector('[data-f=x]');
+    if (o.k === 'value') o.x = x ? x.value : 0; else if (Strategy.KINDS[o.k]) o.n = n ? n.value : 10;
+    c[sp.dataset.side] = o;
+  });
+  el.querySelectorAll('select[data-f=op]').forEach(s => { ST.rule[s.dataset.list][+s.dataset.i].op = s.value; });
+  const stop = $('stStop').value, hold = $('stHold').value;
+  ST.rule.stop = stop === '' ? null : Number(stop) / 100;
+  ST.rule.maxHold = hold === '' ? null : Number(hold);
+  ST.code = $('stCode').value.trim().toUpperCase();
+  ST.cost = $('stCost').value;
+}
+function stDefaultOperand(k) { return k === 'value' ? stX(0) : Strategy.KINDS[k] ? I(k, k === 'rsi' ? 14 : 10) : P(k); }
+
+function renderStrategy() {
+  const el = $('viewStrategy');
+  const r = ST.rule;
+  const list = name => `<ol class="stlist">${r[name].map((c, i) => stCondRow(c, i, name)).join('')}</ol><button type="button" class="chip" data-add="${name}">+ Koşul ekle</button>`;
+  el.innerHTML = `<h2>Strateji kurucu</h2>
+  <p class="note">Haftalık kapanışlar üzerinde kural tabanlı sınama. Kurallar hazır göstergelerden seçilir; yazdığınız hiçbir şey kod olarak çalıştırılmaz. Sinyal bir haftanın kapanışında oluşur, işlem <b>bir sonraki haftanın kapanışında</b> ve seçilen maliyetle yapılır. Yatırım tavsiyesi değildir.</p>
+  <div class="vform">
+    <label class="vf"><span>Hisse</span><input id="stCode" list="stCodes" value="${esc(ST.code)}" autocomplete="off" spellcheck="false"><datalist id="stCodes">${rows.map(x => `<option value="${esc(x.c)}">`).join('')}</datalist></label>
+    <label class="vf"><span>Hazır kural</span><select id="stPreset"><option value="">Seçin…</option>${ST_PRESETS.map(([t], i) => `<option value="${i}">${esc(t)}</option>`).join('')}</select></label>
+    <label class="vf"><span>İşlem maliyeti (tek yön)</span><select id="stCost">${Object.entries(ST_COST).map(([k, [, t]]) => `<option value="${k}"${ST.cost === k ? ' selected' : ''}>${t}</option>`).join('')}</select><small>Komisyon, alış-satış farkı ve kayma</small></label>
+  </div>
+  <h3>Giriş: bu koşulların <em>hepsi</em> sağlanınca al</h3>${list('entry')}
+  <h3>Çıkış: bu koşullardan <em>biri</em> sağlanınca sat</h3>${list('exit')}
+  <div class="vform">
+    <label class="vf"><span>Zarar durdur (%)</span><input id="stStop" type="number" min="1" max="90" step="1" value="${r.stop === null ? '' : esc(Math.round(r.stop * 100))}"><small>Haftalık kapanışta denetlenir; boş bırakılabilir</small></label>
+    <label class="vf"><span>En uzun tutma (hafta)</span><input id="stHold" type="number" min="1" max="260" step="1" value="${r.maxHold === null ? '' : esc(r.maxHold)}"><small>Boş bırakılabilir</small></label>
+  </div>
+  <p id="stErr" class="down" role="alert"></p>
+  <p class="chips"><button type="button" class="chip primary" id="stRun">Sına</button> <button type="button" class="chip" id="stAll">Tüm hisselerde sına</button></p>
+  <details class="stjson"><summary>Kural JSON (kopyala, sakla, paylaş)</summary><textarea id="stJson" rows="6" spellcheck="false" aria-label="Kural JSON">${esc(JSON.stringify(Strategy.validate(r).rule))}</textarea><p><button type="button" class="chip" id="stJsonApply">JSON'u uygula</button></p></details>
+  <div id="stOut" aria-live="polite"></div>`;
+  el.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => { stRead(); r[b.dataset.add].push({ a: stP('price'), op: '>', b: stI('sma', 20) }); renderStrategy(); }));
+  el.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { stRead(); r[b.dataset.del].splice(+b.dataset.i, 1); renderStrategy(); }));
+  // A different indicator kind changes which number box is shown.
+  el.querySelectorAll('[data-side] select[data-f=k]').forEach(s => s.addEventListener('change', () => {
+    stRead(); const sp = s.closest('[data-side]'); r[sp.dataset.list][+sp.dataset.i][sp.dataset.side] = stDefaultOperand(s.value); renderStrategy();
+  }));
+  $('stPreset').addEventListener('change', e => { if (e.target.value === '') return; stRead(); ST.rule = JSON.parse(JSON.stringify(ST_PRESETS[+e.target.value][1])); renderStrategy(); });
+  $('stJsonApply').addEventListener('click', () => {
+    let parsed; try { parsed = JSON.parse($('stJson').value); } catch (e) { $('stErr').textContent = 'JSON okunamadı.'; return; }
+    const v = Strategy.validate(parsed);
+    if (!v.ok) { $('stErr').textContent = v.errors.join(' · '); return; }
+    stRead(); ST.rule = v.rule; renderStrategy();
+  });
+  $('stRun').addEventListener('click', () => stRun());
+  $('stAll').addEventListener('click', () => stRunAll());
+}
+
+function stCheck() {
+  stRead();
+  const v = Strategy.validate(ST.rule);
+  $('stErr').textContent = v.ok ? '' : v.errors.join(' · ');
+  if (v.ok) { store.set('mercek.strategy', { code: ST.code, cost: ST.cost, rule: v.rule }); $('stJson').value = JSON.stringify(v.rule); }
+  return v.ok ? v.rule : null;
+}
+const stPrices = code => priceCache[code] || (priceCache[code] = fetch(`prices/${code}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
+const stDate = day => new Date(day * 864e5).toLocaleDateString('tr-TR');
+const stPct = v => has(v) ? pctCell(v * 100) : DASH;
+const stShare = v => has(v) ? `<span class="num">%${N0.format(v * 100)}</span>` : DASH;
+
+function stChart(res) {
+  const W = 640, H = 200, n = res.eq.length;
+  const all = res.eq.concat(res.bh).filter(v => v > 0);
+  const lo = Math.log(Math.min(...all)), hi = Math.log(Math.max(...all)), span = hi - lo || 1;
+  const xy = (v, i) => `${(i / (n - 1) * W).toFixed(1)},${(H - 6 - (Math.log(v) - lo) / span * (H - 12)).toFixed(1)}`;
+  const path = s => 'M' + s.map(xy).join('L');
+  const y1 = (H - 6 - (0 - lo) / span * (H - 12)).toFixed(1);
+  return `<figure class="stchart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Strateji ve al-tut değer eğrisi, logaritmik ölçek">
+    <line x1="0" x2="${W}" y1="${y1}" y2="${y1}" stroke="var(--line)" stroke-dasharray="3 3"/>
+    <path d="${path(res.bh)}" fill="none" stroke="var(--muted)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    <path d="${path(res.eq)}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+    <figcaption><span style="color:var(--accent)">━ Strateji</span> · <span style="color:var(--muted)">━ Al-tut</span> · logaritmik ölçek, ${stDate(res.dates[0])} – ${stDate(res.dates[n - 1])}</figcaption></figure>`;
+}
+
+async function stRun() {
+  const rule = stCheck(); if (!rule) return;
+  const out = $('stOut');
+  const row = rows.find(x => x.c === ST.code);
+  if (!row) { out.innerHTML = '<p class="note">Bu kodla bir hisse yok.</p>'; return; }
+  out.innerHTML = '<p class="note">Hesaplanıyor…</p>';
+  const [p, B] = await Promise.all([stPrices(row.c), benchGet()]);
+  if (!p?.d?.length) { out.innerHTML = '<p class="note">Bu hissenin fiyat serisi yüklenemedi.</p>'; return; }
+  const cost = ST_COST[ST.cost][0];
+  const res = Strategy.backtest(p.d, p.c, rule, cost);
+  if (!res) { out.innerHTML = '<p class="note">Seri bu kurallar için çok kısa: göstergeler hesaplanacak kadar hafta yok.</p>'; return; }
+  const s = Strategy.stats(res.dates, res.eq), b = Strategy.stats(res.dates, res.bh), t = Strategy.tradeStats(res.trades);
+  // BIST 100 and dollar terms over the same window; no value where a benchmark week is missing.
+  const x0 = B && lookup(B.XU100, res.dates[0]), x1 = B && lookup(B.XU100, res.dates.at(-1));
+  const xu = x0 && x1 ? (() => { const tot = x1 / x0 - 1; return { total: tot, cagr: Math.pow(1 + tot, 1 / s.years) - 1 }; })() : null;
+  const u0 = B && lookup(B.USDTRY, res.dates[0]), u1 = B && lookup(B.USDTRY, res.dates.at(-1));
+  const usd = tot => u0 && u1 ? Math.pow((1 + tot) / (u1 / u0), 1 / s.years) - 1 : null;
+  const exposure = res.held.filter(Boolean).length / res.held.length;
+  const sp = Strategy.split(res);
+  const net = Object.entries(ST_COST).map(([k, [c, label]]) => { const r2 = Strategy.backtest(p.d, p.c, rule, c); const s2 = r2 && Strategy.stats(r2.dates, r2.eq); return `${label.split(' ')[0]} ${s2 ? stPct(s2.cagr) : DASH}`; }).join(' · ');
+  const warn = [];
+  if (t.n < 5) warn.push(`Yalnızca ${t.n} tamamlanmış işlem var; bu kadar az işlemle sonuç büyük ölçüde rastlantı olabilir.`);
+  if (s.years < 3) warn.push('Sınama süresi üç yıldan kısa.');
+  const tr = res.trades.slice(-15).reverse();
+  out.innerHTML = `<h3>${esc(row.c)} · ${esc(row.n || '')}</h3>
+  ${warn.length ? `<div class="risk"><b>Dikkat</b>${warn.map(w => `<p style="margin:2px 0">${esc(w)}</p>`).join('')}</div>` : ''}
+  ${stChart(res)}
+  <div class="scroll"><table class="ledger"><thead><tr><th class="l">${stDate(res.dates[0])} – ${stDate(res.dates.at(-1))} (${N1.format(s.years)} yıl)</th><th>Strateji</th><th>Al-tut</th><th>BIST 100</th></tr></thead><tbody>
+    <tr><td>Toplam getiri (TL)</td><td>${stPct(s.total)}</td><td>${stPct(b.total)}</td><td>${stPct(xu?.total)}</td></tr>
+    <tr><td>Yıllık getiri (TL)</td><td>${stPct(s.cagr)}</td><td>${stPct(b.cagr)}</td><td>${stPct(xu?.cagr)}</td></tr>
+    <tr><td>Yıllık getiri (dolar bazında)</td><td>${stPct(usd(s.total))}</td><td>${stPct(usd(b.total))}</td><td>${stPct(xu ? usd(xu.total) : null)}</td></tr>
+    <tr><td>En büyük düşüş</td><td>${stPct(s.maxDD)}</td><td>${stPct(b.maxDD)}</td><td>${DASH}</td></tr>
+    <tr><td>Yıllık oynaklık (haftalık getirilerden)</td><td>${stShare(s.vol)}</td><td>${stShare(b.vol)}</td><td>${DASH}</td></tr>
+  </tbody></table></div>
+  <ul class="plain">
+    <li>Tamamlanan işlem: <b>${t.n}</b>${t.n ? ` · kazanan oranı ${stShare(t.win)} · ortalama işlem ${stPct(t.avg)} · ortalama ${N1.format(t.weeks)} hafta` : ''}${res.open ? ` · açık pozisyon ${stDate(res.open.in)} tarihinden beri ${stPct(res.open.ret)}` : ''}</li>
+    <li>Piyasada kalma oranı: ${stShare(exposure)} (kalan sürede nakit; faiz geliri eklenmez)</li>
+    <li>Maliyet senaryolarına göre stratejinin yıllık getirisi: ${net}</li>
+    ${sp ? `<li>Zamana göre bölünmüş: ilk %70 (${stDate(res.dates[0])} – ${stDate(sp.cutDay)}) strateji ${stPct(sp.first.s)}, al-tut ${stPct(sp.first.bh)}; son %30 strateji ${stPct(sp.second.s)}, al-tut ${stPct(sp.second.bh)}. Kuralı ilk bölüme bakarak ayarladıysanız, yalnızca son bölüm bağımsız bir sınamadır.</li>` : ''}
+  </ul>
+  ${tr.length ? `<details><summary>Son ${tr.length} işlem</summary><div class="scroll"><table class="ledger"><thead><tr><th class="l">Giriş</th><th class="l">Çıkış</th><th>Hafta</th><th>Getiri</th><th class="l">Neden</th></tr></thead><tbody>${tr.map(x => `<tr><td class="l num">${stDate(x.in)}</td><td class="l num">${stDate(x.out)}</td><td class="num">${x.weeks}</td><td>${stPct(x.ret)}</td><td class="l">${esc(x.why)}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
+  ${stCaveats()}`;
+}
+
+function stCaveats() {
+  return `<div class="risk soft"><b>Bu sınamanın sınırları</b><ul>
+    <li>Tek hissede iyi görünen bir kural çoğu zaman şanstır. Aynı kuralı <b>Tüm hisselerde sına</b> ile deneyin; kural ayarlamayı ne kadar çok denerseniz geçmişe uydurma riski o kadar artar.</li>
+    <li>Yalnızca bugün işlem gören şirketler var; işlemden kaldırılan ya da batan şirketler yok (hayatta kalanlar yanlılığı). Sonuçlar olduğundan iyi görünebilir.</li>
+    <li>Fiyatlar bölünmelere göre düzeltilmiş haftalık kapanışlardır, temettüler dahil değildir. Zarar durdur haftalık kapanışta denetlenir ve sonraki haftanın kapanışında uygulanır; arada fiyat çok daha fazla düşebilir.</li>
+    <li>Piyasa dışında geçen sürede mevduat faizi eklenmez. TL faizi yüksek olduğundan bu, sık nakitte kalan stratejileri olduğundan kötü gösterir. Vergiler dahil değildir.</li>
+  </ul></div>`;
+}
+
+async function stRunAll() {
+  const rule = stCheck(); if (!rule) return;
+  const out = $('stOut'), cost = ST_COST[ST.cost][0];
+  const list = rows.filter(x => x.c);
+  out.innerHTML = `<p class="note">${list.length} hissenin fiyat serisi yükleniyor…</p>`;
+  const got = await Promise.all(list.map(x => stPrices(x.c)));
+  const per = [];
+  got.forEach((p, i) => {
+    if (!p?.d?.length) return;
+    const res = Strategy.backtest(p.d, p.c, rule, cost); if (!res) return;
+    const s = Strategy.stats(res.dates, res.eq), b = Strategy.stats(res.dates, res.bh);
+    if (!s || s.years < 2 || !has(s.cagr) || !has(b.cagr)) return;   // at least two years of signals
+    per.push({ c: list[i].c, s: s.cagr, b: b.cagr, dd: s.maxDD, bdd: b.maxDD, n: Strategy.tradeStats(res.trades).n, exp: res.held.filter(Boolean).length / res.held.length });
+  });
+  if (!per.length) { out.innerHTML = '<p class="note">Hiçbir hissede en az iki yıllık sınama yapılamadı.</p>'; return; }
+  const M = Strategy.median, q = (xs, f) => { const v = xs.filter(Number.isFinite).sort((a, b) => a - b); return v[Math.floor((v.length - 1) * f)]; };
+  const diff = per.map(x => x.s - x.b), beat = diff.filter(d => d > 0).length;
+  const noTrade = per.filter(x => x.n === 0).length;
+  out.innerHTML = `<h3>Tüm hisseler · ${per.length} hisse</h3>
+  <p class="note">Her hisse için aynı kural, aynı maliyet; en az iki yıllık sınaması olan hisseler. Her hissenin kendi al-tut getirisiyle karşılaştırılır.</p>
+  <div class="scroll"><table class="ledger"><thead><tr><th class="l">Hisseler arasında</th><th>Strateji</th><th>Al-tut</th></tr></thead><tbody>
+    <tr><td>Ortanca yıllık getiri (TL)</td><td>${stPct(M(per.map(x => x.s)))}</td><td>${stPct(M(per.map(x => x.b)))}</td></tr>
+    <tr><td>Ortanca en büyük düşüş</td><td>${stPct(M(per.map(x => x.dd)))}</td><td>${stPct(M(per.map(x => x.bdd)))}</td></tr>
+  </tbody></table></div>
+  <ul class="plain">
+    <li>Stratejinin al-tutu geçtiği hisse: <b>${beat}</b> / ${per.length} (${stShare(beat / per.length)})</li>
+    <li>Yıllık getiri farkı (strateji − al-tut): ortanca ${stPct(M(diff))}, çeyrekler ${stPct(q(diff, 0.25))} ile ${stPct(q(diff, 0.75))} arası</li>
+    <li>Ortanca piyasada kalma oranı ${stShare(M(per.map(x => x.exp)))}, ortanca işlem sayısı ${N0.format(M(per.map(x => x.n)))}${noTrade ? ` · ${noTrade} hissede hiç işlem yok` : ''}</li>
+  </ul>
+  ${stCaveats()}`;
+}
+
 async function renderSignals() {
   const el = $('viewSignals');
   el.innerHTML = '<h2>İndikatör lab</h2><p class="note">Yükleniyor…</p>';
@@ -1152,11 +1358,12 @@ function showView(v, fromLink) {
   if (!fromLink && v === 'list' && location.hash.startsWith('#/')) history.pushState(null, '', location.pathname + location.search);
   state.view = v;
   document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
-  $('viewList').hidden = v !== 'list'; $('viewFeed').hidden = v !== 'feed'; $('viewSectors').hidden = v !== 'sectors'; $('viewCompare').hidden = v !== 'compare'; $('viewWeekly').hidden = v !== 'weekly'; $('viewLab').hidden = v !== 'lab'; $('viewFactors').hidden = v !== 'factors'; $('viewLit').hidden = v !== 'lit'; $('viewSignals').hidden = v !== 'signals';
+  $('viewList').hidden = v !== 'list'; $('viewFeed').hidden = v !== 'feed'; $('viewSectors').hidden = v !== 'sectors'; $('viewCompare').hidden = v !== 'compare'; $('viewWeekly').hidden = v !== 'weekly'; $('viewLab').hidden = v !== 'lab'; $('viewFactors').hidden = v !== 'factors'; $('viewLit').hidden = v !== 'lit'; $('viewSignals').hidden = v !== 'signals'; $('viewStrategy').hidden = v !== 'strategy';
   if (v === 'lab') renderLabView();
   if (v === 'factors') renderFactors();
   if (v === 'lit') renderLit();
   if (v === 'signals') renderSignals();
+  if (v === 'strategy') renderStrategy();
   if (v === 'weekly') renderWeekly();
   if (v === 'feed') renderFeed(); if (v === 'sectors') renderSectors(); if (v === 'compare') renderCompare();
 }
