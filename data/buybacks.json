@@ -12446,6 +12446,36 @@
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1704016",
    "ratio": 1.213
+  },
+  "1704023": {
+   "codes": [
+    "GARAN"
+   ],
+   "kind": "islem",
+   "date": "2026-11-30T23:12",
+   "summary": "Günlük Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1704023",
+   "ratio": 0.8689
+  },
+  "1704028": {
+   "codes": [
+    "METEN"
+   ],
+   "kind": "islem",
+   "date": "2026-11-30T23:30",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1704028",
+   "ratio": null
+  },
+  "1704029": {
+   "codes": [
+    "TABGD"
+   ],
+   "kind": "islem",
+   "date": "2026-12-01T00:00",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1704029",
+   "ratio": 0.2798
   }
  }
 }

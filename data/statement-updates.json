@@ -271,6 +271,14 @@
 "source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=TSPOR&exchange=TRY&financialGroup=XI_29&year1=2026&period1=3&year2=2025&period2=3&year3=2025&period3=12&year4=2026&period4=3",
 "documentHash": "97e40d72b9420fcad631858fe003d3e16ea40734ccfef4f4187de4b3caf6eb09",
 "restated": 0
+},
+{
+"code": "BTCIM",
+"period": "2026/9",
+"at": "2026-12-01T00:39+03:00",
+"kapPublished": "2026-11-30T22:11",
+"result": "skipped",
+"reason": "İş Yatırım tablosunda dönem yok ya da bilanço tutmuyor"
 }
 ]
 }

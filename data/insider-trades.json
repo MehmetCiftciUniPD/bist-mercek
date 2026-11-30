@@ -22261,6 +22261,159 @@
    "role": "YÖNETİM KURULU ÜYESİ",
    "text": "GÜRİŞ HOLDİNG A.Ş. olarak ; MOGAN Enerji Yatırım Holding A.Ş.’nin paylarından 30.11.2026 tarihinde ortalama 7,81- TL fiyatından toplam 127.995- TL nominal değerli (127.995 adet) hisse alış işlemi gerçekleştirmiştir. İşleme konu toplam tutar 1.000.000,-TL. (Birmilyon Türk Lirası) olup bu işlemle birlikte MOGAN Enerji Yatırım Holding A.Ş. sermayesindeki payı 30.11.2026 tarihi itibarıyla %0,27 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false
+  },
+  "1703747": {
+   "codes": [
+    "RUZYE"
+   ],
+   "published": "2026-11-30T16:09",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1703747",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-11-30",
+     "buy": 1000000.0,
+     "sell": 0.0,
+     "start": 88930940.0,
+     "end": 89930940.0,
+     "startPct": 32.34,
+     "endPct": 32.7
+    }
+   ],
+   "who": "MEHMED NUREDDİN ÇEVİK",
+   "role": "Yönetim Kurulu Baaşkanı",
+   "text": "30/11/2026 - 30/11/2026 tarihinde RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 3,52 - 3,92 TL fiyat aralığından 1.000.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca /ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 30/11/2026 tarihi itibariyle %32,70 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 3.92,
+   "offExchange": false
+  },
+  "1703818": {
+   "codes": [
+    "BALSU"
+   ],
+   "published": "2026-11-30T17:11",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1703818",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-11-27",
+     "buy": 443819.0,
+     "sell": 0.0,
+     "start": 546970792.0,
+     "end": 547414611.0,
+     "startPct": 49.19,
+     "endPct": 49.23
+    }
+   ],
+   "who": "BG HOLDİNG A.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "27.11.2026 tarihinde BALSU GIDA SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 6,35-6,50 TL fiyat aralığından 443.819 TL toplam nominal tutarlı borsada alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BALSU GIDA SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 27.11.2026 tarihi itibariyle %49,2279 / %70,4715 sınırına ulaşmıştır.",
+   "price": -6.5,
+   "offExchange": false
+  },
+  "1703903": {
+   "codes": [
+    "MAGEN"
+   ],
+   "published": "2026-11-30T18:13",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1703903",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-11-30",
+     "buy": 0.0,
+     "sell": 15509673.0,
+     "start": 74129989.0,
+     "end": 58620316.0,
+     "startPct": 2.51,
+     "endPct": 1.99
+    }
+   ],
+   "who": "NATUREL HOLDİNG ANONİM ŞİRKETİ",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "30/11/2026 - 30/11/2026 tarihinde MARGÜN ENERJİ ÜRETİM SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 3,02 - 3,49 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 15.509.673 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte MARGÜN ENERJİ ÜRETİM SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 30/11 /2026 tarihi itibariyle %1,987 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 3.49,
+   "offExchange": false
+  },
+  "1703921": {
+   "codes": [
+    "NTHOL"
+   ],
+   "published": "2026-11-30T18:17",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1703921",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-11-30",
+     "buy": 150000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 38.33,
+     "endPct": 38.36
+    }
+   ],
+   "who": "BESİM TİBUK",
+   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "text": "30/11/2026 - 30/11/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 31,70 - 32,90 TL fiyat aralığından 150.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 30/11/2026 tarihi itibariyle %38,36 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 32.9,
+   "offExchange": false
+  },
+  "1703944": {
+   "codes": [
+    "IZENR"
+   ],
+   "published": "2026-11-30T18:26",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1703944",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-11-30",
+     "buy": 940622.0,
+     "sell": 0.0,
+     "start": 85477723.0,
+     "end": 86418345.0,
+     "startPct": 5.7,
+     "endPct": 5.76
+    },
+    {
+     "date": "2026-11-30",
+     "buy": 940622.0,
+     "sell": 0.0,
+     "start": 85477723.0,
+     "end": 86418345.0,
+     "startPct": 5.7,
+     "endPct": 5.76
+    }
+   ],
+   "text": "30.11.2026 tarihinde, İzmir Demir Çelik Sanayi A.Ş. paylarında Borsa İstanbul'da 6,11 TL - 6,25 TL fiyat aralığından toplam 940.622 TL nominal değerli pay alış işlemi gerçekleştirilmiştir. Söz konusu alış işlemi sonucunda, ortaklığımızın İzmir Demir Çelik Sanayi A.Ş. sermayesindeki pay oranı % 5,76'e yükselmiştir. İşlem detaylarına ilişkin bilgiler aşağıda verilmektedir. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama esas kabul edilecektir. On November 30, 2026, shares of İzmir Demir Çelik Sanayi A.Ş. were purchased on Borsa Istanbul a",
+   "price": 6.25,
+   "targets": [
+    "IZMDC"
+   ]
+  },
+  "1703955": {
+   "codes": [
+    "QUICK"
+   ],
+   "published": "2026-11-30T18:32",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1703955",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-11-30",
+     "buy": 2868542.0,
+     "sell": 0.0,
+     "start": 1223546449.75,
+     "end": 1226414991.75,
+     "startPct": 65.75,
+     "endPct": 65.91
+    }
+   ],
+   "text": "30.11.2026 tarihinde bağlı ortaklığımız MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,87 TL - 1,94 TL fiyat aralığından 2.868.542 TL nominal tutarlı pay alış işlemi Şirketimiz tarafından gerçekleştirilmiştir. MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.'ndeki pay oranımız, bu işlemlerle birlikte %65,75'ten %65,91'e ulaşmıştır.",
+   "price": 1.94,
+   "targets": [
+    "MHRGY"
+   ]
   }
  }
 }
