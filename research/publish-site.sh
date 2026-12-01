@@ -20,26 +20,7 @@ if git -C "$root" fetch -q --depth 1 origin gh-pages 2>/dev/null; then
   git -C "$root" archive FETCH_HEAD smc 2>/dev/null | tar -x -C "$pub" || true
   if [ -d "$pub/smc" ]; then
     mkdir -p "$work/smc"
-    python3 - "$work/smc" "$pub/smc" <<'PY'
-import json, shutil, sys
-from pathlib import Path
-mine, published = Path(sys.argv[1]), Path(sys.argv[2])
-def last_bar(p):
-    try:
-        return json.loads(p.read_text())['bars']['d'][-1]
-    except (OSError, ValueError, KeyError, IndexError):
-        return -1
-# With a local build, a missing file is a share SMC rejected on purpose: do not bring it back.
-local = any(mine.glob('*.json'))
-kept = 0
-for path in published.glob('*.json'):
-    target = mine / path.name
-    if (target.exists() or not local) and last_bar(path) > last_bar(target):
-        shutil.copy(path, target)
-        kept += 1
-if kept:
-    print(f'smc: {kept} dosyada yayındaki daha yeni sürüm korundu')
-PY
+    python3 "$root/research/smc_merge.py" "$work/smc" "$pub/smc" "$root/data/smc-summary.json"
   fi
   rm -rf "$pub"
 fi

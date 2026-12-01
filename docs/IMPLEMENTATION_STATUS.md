@@ -55,6 +55,12 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - ABD SEC Form 4 / 13F: set repository variable `SEC_USER_AGENT`.
 - Scheduled improvement task re-enabled on 2026-11-30 with the reversible release rule.
 
+## Incident 2026-12-01 (BIST run 07:17 UTC)
+- The 02:23 night run started about 5 hours late, inside market hours. Yahoo's daily bars were inconsistent right after the open, so `smc.py` rejected 190 shares ("last close does not match İş Yatırım").
+- The publish guard refused the build (`smc/ 603 -> 415`) and the live site stayed on its last good version. Data was still committed to main.
+- Cause: `publish-site.sh` treated every locally missing SMC file as a deliberate rejection.
+- Fix: `research/smc_merge.py` (tested) keeps the last published analysis for transient gaps. Deliberate rejections (too little data) still stay out. A replay of the run's own files gives 415 + 188 = 603.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
