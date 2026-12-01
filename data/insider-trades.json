@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-01T21:19+03:00",
+ "generatedAt": "2026-12-01T23:02+03:00",
  "asOf": "2026-12-01",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 890
+  "records": 895
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -22645,6 +22645,126 @@
    "text": "30.11.2026 tarihinde Bayrak EBT Taban Sanayi ve Ticaret A.Ş. payları ile ilgili olarak 2,65 - 2,70 TL fiyat aralığından toplam 178.666 TL /adet nominal tutarlı borsada alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlem ile birlikte Şirketimizin tek pay sahibi olan ve aynı zamanda Bayrak EBT Taban Sanayi ve Ticaret A.Ş. Yönetim Kurulu Başkanlığı görevini yürüten Sayın Serhat KURT ile beraber Bayrak EBT Taban Sanayi ve Ticaret A.Ş. sermayesindeki paylarımız /oy haklarımız 30.11.2026 tarihi itibariyle %26,71 / %43,72 sınırına ulaşmıştır. Kamuoyunun bilgisine sunarız.",
    "price": 2.7,
    "offExchange": false
+  },
+  "1704458": {
+   "codes": [
+    "AVPGY"
+   ],
+   "published": "2026-12-01T14:37",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1704458",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-01",
+     "buy": 10000.0,
+     "sell": 0.0,
+     "start": 98249514.0,
+     "end": 98259514.0,
+     "startPct": 24.56,
+     "endPct": 24.56
+    }
+   ],
+   "who": "SÜLEYMAN ÇETİNSAYA",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "01/12/2026 - 01/12/2026 tarihinde AVRUPAKENT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 47,03 - 47,14 TL fiyat aralığından 10.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte AVRUPAKENT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 01/12 /2026 tarihi itibariyle %24,565 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 47.14,
+   "offExchange": false
+  },
+  "1704661": {
+   "codes": [
+    "RUZYE"
+   ],
+   "published": "2026-12-01T17:16",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1704661",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-01",
+     "buy": 1000000.0,
+     "sell": 0.0,
+     "start": 89930940.0,
+     "end": 90930940.0,
+     "startPct": 32.7,
+     "endPct": 33.07
+    }
+   ],
+   "who": "MEHMED NUREDDİN ÇEVİK",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "01/12/2026 - 01/12/2026 tarihinde RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 3,97 - 4,26 TL fiyat aralığından 1.000.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca /ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 01/12/2026 tarihi itibariyle %33,07 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 4.26,
+   "offExchange": false
+  },
+  "1704766": {
+   "codes": [
+    "BALSU"
+   ],
+   "published": "2026-12-01T18:01",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1704766",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-11-30",
+     "buy": 700000.0,
+     "sell": 0.0,
+     "start": 547414611.0,
+     "end": 548114611.0,
+     "startPct": 49.23,
+     "endPct": 49.29
+    }
+   ],
+   "who": "BG HOLDİNG A.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "30.11.2026 tarihinde BALSU GIDA SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 6,21-6,27 TL fiyat aralığından 700.000 TL toplam nominal tutarlı alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BALSU GIDA SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 30.11.2026 tarihi itibariyle %49,2906 / %70,5081 sınırına ulaşmıştır.",
+   "price": -6.27,
+   "offExchange": false
+  },
+  "1704843": {
+   "codes": [
+    "QUICK"
+   ],
+   "published": "2026-12-01T18:40",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1704843",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-01",
+     "buy": 3196583.0,
+     "sell": 0.0,
+     "start": 1226414991.75,
+     "end": 1229611574.75,
+     "startPct": 65.91,
+     "endPct": 66.08
+    }
+   ],
+   "text": "01.12.2026 tarihinde bağlı ortaklığımız MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,92 TL - 2,01 TL fiyat aralığından 3.196.583 TL nominal tutarlı pay alış işlemi Şirketimiz tarafından gerçekleştirilmiştir. MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.'ndeki pay oranımız, bu işlemlerle birlikte %65,91'den %66,08'e ulaşmıştır.",
+   "price": 2.01,
+   "targets": [
+    "MHRGY"
+   ]
+  },
+  "1704876": {
+   "codes": [
+    "IZENR"
+   ],
+   "published": "2026-12-01T19:10",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1704876",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-01",
+     "buy": 161005.0,
+     "sell": 0.0,
+     "start": 86418345.0,
+     "end": 86579350.0,
+     "startPct": 5.76,
+     "endPct": 5.77
+    }
+   ],
+   "text": "01.12.2026 tarihinde, İzmir Demir Çelik Sanayi A.Ş. paylarında Borsa İstanbul'da 6,28 TL - 6,51 TL fiyat aralığından toplam 161.005 TL nominal değerli pay alış işlemi gerçekleştirilmiştir. Söz konusu alış işlemi sonucunda, ortaklığımızın İzmir Demir Çelik Sanayi A.Ş. sermayesindeki pay oranı % 5,77'e yükselmiştir. İşlem detaylarına ilişkin bilgiler aşağıda verilmektedir. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama esas kabul edilecektir. On December 1, 2026, a total of 161,005 TL nominal value of shares in İzmir Demir Çelik Sanayi A",
+   "price": 6.51,
+   "targets": [
+    "IZMDC"
+   ]
   }
  }
 }
