@@ -88,7 +88,15 @@ Financial and statistical correctness first (master prompt §27); states use §2
    - ABD's first real CI run with the new code (2026-12-01 10:57 UTC) passed every check: membership and backtest (coverage 0.96), confidence for S&P 500 and Nasdaq, the smoke-test gate, the publish guard ok, and valid contract keys on backtest, pairs, membership, health and confidence.
    - Round of 2026-12-01 18:18 UTC (deployed 20261201-181950): the KAP stores `market-events`, `insider-trades` and `buybacks` carry the envelope (`contract.store_envelope`, as of the newest record; added to the stored files with the payload unchanged).
    - BIST scheduled runs: the workflow is active, but GitHub fired only 1–3 of its scheduled triggers a day (none since 07:17 UTC on 2026-12-01). Data health is still 27/27.
-   - Remaining: broker/flow snapshots and the other ABD files; per-observation provenance where it is missing.
+   - Round of 2026-12-01 18:2x UTC (deployed 20261201-182824): 14 more BIST producers write the envelope:
+     - broker scorecard, daily summary, foreign flows, foreign ratios, Foreks reports;
+     - fund holdings, fund transfers, KAP universe, live prices, scorecard;
+     - SMC summary, SPK actions, statement-update log, takas.
+     All consumers read named keys (checked); the files get it on their next CI run; the scorecard is regenerated now (payload unchanged).
+   - Not stamped on purpose:
+     - top-level maps keyed by code (`ai-analyses`, `kap-summary-*`, `research-*`, `broker-summary-*`, `*-gaps`): extra keys would be read as codes, so these need a sidecar or a migration;
+     - `broker-calls`, `broker-reports` and `risk-flags` already use `sources` / `asOf` with their own meaning, which the page reads.
+   - Remaining: those two groups and the other ABD files; per-observation provenance where it is missing.
 4. **Milestone 2 corporate-action validation** — Done for BIST (deployed 20261130-223543): `price_checks.py` classifies the 634 moves beyond ±10%: 408 gaps, 139 stale closes, 73 unexplained ≥25%, 12 split days and 2 capital events. The 70 flagged shares' series start after the jump in every backtest, and the effect on results is recorded in `METHODOLOGY.md`. Remaining: weekly charts still show the raw series; ABD has no price limit to test against, so it would need a different check.
 5. **ABD data confidence per company (§8)** — Deployed and verified (ABD 20261201-000150). `confidence.py` uses the BIST scale for S&P 500 and Nasdaq: S&P median 88, one company below 60. Without SEC there is no cross-source check, so that component gets 0.6 and the reason is stated. Remaining: SEC comparison once `SEC_USER_AGENT` is set.
 6. **§21 Unified portfolio** — Mostly done (deployed 20261201-001019, verified live).
