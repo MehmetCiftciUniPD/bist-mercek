@@ -60,6 +60,14 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - The publish guard refused the build (`smc/ 603 -> 415`) and the live site stayed on its last good version. Data was still committed to main.
 - Cause: `publish-site.sh` treated every locally missing SMC file as a deliberate rejection.
 - Fix: `research/smc_merge.py` (tested) keeps the last published analysis for transient gaps. Deliberate rejections (too little data) still stay out. A replay of the run's own files gives 415 + 188 = 603.
+- Deployed 20261201-090316: the guard passes at 603/603, and the 07:39 data from CI is now live.
+- Verified in the same run's output, from the new code:
+  - `price-anomalies.json` is current (73 shares flagged);
+  - contract keys are valid on screens, quant, event-study and signal-lab;
+  - the MAX screen is present (−0.10%/month, t −0.21, q 0.89);
+  - the event-study robustness tests (5) and the CSV/codebook are served;
+  - the run-summary step ran.
+- ABD's scheduled run of 30 Nov 22:17 never started (the last ABD run was 28 Nov), so the ABD checks wait for tonight's run or a manual run by the owner.
 
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
