@@ -12476,6 +12476,36 @@
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1704029",
    "ratio": 0.2798
+  },
+  "1704052": {
+   "codes": [
+    "OZYSR"
+   ],
+   "kind": "islem",
+   "date": "2026-12-01T09:09",
+   "summary": "30 Kasım 2026 Tarihli Geri Alım İşlemi",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1704052",
+   "ratio": 0.6528
+  },
+  "1704064": {
+   "codes": [
+    "MEYSU"
+   ],
+   "kind": "islem",
+   "date": "2026-12-01T09:26",
+   "summary": "30.11.2026 Tarihli Pay Alım İşlemleri hk",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1704064",
+   "ratio": 0.58
+  },
+  "1704079": {
+   "codes": [
+    "ORGE"
+   ],
+   "kind": "islem",
+   "date": "2026-12-01T09:39",
+   "summary": "30.11.2026 Tarihli Pay Geri Alım İşlemi",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1704079",
+   "ratio": 2.538
   }
  }
 }

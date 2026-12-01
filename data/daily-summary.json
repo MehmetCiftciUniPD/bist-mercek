@@ -1,72 +1,70 @@
 {
- "generatedAt": "2026-11-30T15:13+03:00",
+ "generatedAt": "2026-12-01T10:39+03:00",
  "facts": {
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "breadth": {
-   "up": 405,
-   "down": 183,
-   "flat": 41,
-   "median": 0.93
+   "up": 162,
+   "down": 446,
+   "flat": 21,
+   "median": -1.33
   },
   "gainers": [
    {
-    "c": "KGYO",
+    "c": "SMART",
     "r": 10.0
    },
    {
-    "c": "ESCAR",
+    "c": "QUAGR",
     "r": 10.0
    },
    {
-    "c": "BULGS",
+    "c": "LIDER",
     "r": 10.0
    },
    {
-    "c": "A1CAP",
-    "r": 10.0
+    "c": "MOPAS",
+    "r": 9.99
    },
    {
-    "c": "BIGEN",
-    "r": 9.98
+    "c": "GZNMI",
+    "r": 9.99
    }
   ],
   "losers": [
    {
-    "c": "SOHOE",
+    "c": "IEYHO",
     "r": -10.0
    },
    {
-    "c": "TRHOL",
+    "c": "KONTR",
     "r": -10.0
    },
    {
-    "c": "DSTKF",
-    "r": -9.99
+    "c": "NETGL",
+    "r": -10.0
    },
    {
-    "c": "GUNDG",
-    "r": -9.99
+    "c": "UFUK",
+    "r": -10.0
    },
    {
-    "c": "OZATD",
+    "c": "LYDHO",
     "r": -9.99
    }
   ],
   "buybacks": {
-   "notices": 187,
-   "companies": 72
+   "notices": 172,
+   "companies": 65
   },
-  "fundPurchases": [
-   "MCARD"
-  ],
+  "fundPurchases": [],
   "insiderBuyers": [
-   "EFOR",
    "AKSA",
-   "IZMDC",
    "ENTRA",
-   "KRSTL",
+   "IZMDC",
    "MHRGY",
-   "BALSU",
+   "EFOR",
+   "KRSTL",
+   "AZTEK",
    "BIOEN"
   ],
   "insiderSellers": [
@@ -77,22 +75,17 @@
   ],
   "choch": {
    "up": [
-    "BAHKM",
     "CWENE",
-    "FRIGO",
     "KATMR"
    ],
    "down": [
     "DEVA",
     "ENJSA",
-    "HUNER",
-    "LIDER",
-    "LKMNH",
     "RYGYO",
     "YKBNK"
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul’da 27 Kasım 2026 oturumu genişliği olumlu seyretti; 405 hisse yükselirken 183’ü düştü, 41 hisse değişmez kaldı. Medyan getiri %0,93 ile geniş tabanlı bir iyileşme sinyali verdi.\n\n**Öne Çıkan Hareketler**  \nYükselişlerde KGYO, ESCAR, BULGS, A1CAP ve BIGEN %10 tavan yaparak öne çıktı. Düşüş tarafında SOHOE, TRHOL, DSTKF, GUNDG ve OZATD %10 taban çekerek günün en çok değer kaybedenleri oldu.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alma ilan sayısı 187’ye, bunu yapan şirket sayısı 72’ye ulaştı. Tasfiyedeki fonlardan MCARD alım aldı. Yönetici/hakim ortak alımları EFOR, AKSA, IZMDC, ENTRA, KRSTL, MHRGY, BALSU ve BIOEN’de gerçekleşirken; MAGEN, HEDEF, LYDHO ve LIDER’de satış baskısı görüldü.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı BAHKM, CWENE, FRIGO ve KATMR’da izlendi. Aşağı yönlü sinyal ise DEVA, ENJSA, HUNER, LIDER, LKMNH, RYGYO ve YKBNK hisselerinde oluştu.",
+ "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul’da 30 Kasım 2026 oturumu satış baskısıyla geçti. 162 hisse yükselirken 446’sı düştü, 21’i değişmedi. Medyan getiri -1,33% seviyesinde gerçekleşerek geniş çaplı bir zayıflama sinyali verdi.\n\n**Öne Çıkan Hareketler**  \nÜst tavanı gören SMART, QUAGR, LIDER, MOPAS ve GZNMI %10 luk artışla öne çıktı. Alt tabanına çeken IEYHO, KONTR, NETGL, UFUK ve LYDHO ise %10 kayıp ile günün en büyük düşüşlerini kaydetti.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \n65 şirket toplam 172 geri alma bildirimi yayınladı. Tasfiyedeki fonlardan alım bildirimi yok. Yönetici/hakim ortak alımı AKSA, ENTRA, IZMDC, MHRGY, EFOR, KRSTL, AZTEK ve BIOEN’de gerçekleşirken; MAGEN, HEDEF, LYDHO ve LIDER’da satış yapıldı.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYükseliş yapısı bozulan (bearish CHoCH) hisseler: DEVA, ENJSA, RYGYO, YKBNK. Düşüş yapısı kırılan (bullish CHoCH) hisseler ise CWENE ve KATMR olarak tespit edildi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
