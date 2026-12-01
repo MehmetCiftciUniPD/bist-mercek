@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
+import contract
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -84,7 +85,11 @@ def main():
                 failed += 1
                 continue
             stored.setdefault(code, {}).update(got)
-    OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
+    meta = contract.envelope('BIST', as_of=datetime.now(ISTANBUL).date(), sources=['İş Yatırım mali tablolar (ödenmiş sermaye)'],
+                             coverage={'companies': len(stored), 'periods': sum(len(v) for v in stored.values()), 'failed': failed},
+                             validation='partial' if failed else 'passed', methodology='share-history@1',
+                             limitations=['Pay sayısı 1 TL nominal ödenmiş sermayedir; bölünme ve bedelsizler point_in_time.Shares ile eklenir.'])
+    OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
                                'source': history.CARD, 'unit': 'adet (1 TL nominal pay)', 'failed': failed,
                                'companies': dict(sorted(stored.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f'{len(stored)} şirket · {sum(len(v) for v in stored.values())} dönem · {failed} başarısız')

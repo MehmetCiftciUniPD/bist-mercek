@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
+import contract
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -26,6 +27,20 @@ CACHE = Path('/tmp/mercek-daily.json.gz')
 CHART = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?range=5y&interval=1d&events=split'
 SPLITS = DATA / 'splits.json'
 ISTANBUL = timezone(timedelta(hours=3))
+
+
+SESSION_DONE = (18, 30)   # Istanbul time after the closing auction: a bar from earlier today is not a close yet
+
+
+def drop_unfinished(series, now=None):
+    """Remove today's bar while the session is still running. A run that falls into market hours (a
+    delayed nightly run) would otherwise store an intraday price as the day's close."""
+    now = now or datetime.now(ISTANBUL)
+    today = (now.date() - datetime(1970, 1, 1).date()).days
+    if (now.hour, now.minute) >= SESSION_DONE or not series['d'] or series['d'][-1] < today:
+        return series
+    k = next(i for i, d in enumerate(series['d']) if d >= today)
+    return {key: (v[:k] if isinstance(v, list) and key != 'splits' else v) for key, v in series.items()}
 
 
 def fetch(code):
@@ -60,7 +75,7 @@ def fetch(code):
                     continue
                 d = (datetime.fromtimestamp(ev['date'], ISTANBUL).date() - datetime(1970, 1, 1).date()).days
                 splits.append([d, round(ratio, 6)])
-            return code, {'d': days, 'c': close, 'v': volume, 'o': opens, 'h': highs, 'l': lows, 'splits': sorted(splits)}
+            return code, drop_unfinished({'d': days, 'c': close, 'v': volume, 'o': opens, 'h': highs, 'l': lows, 'splits': sorted(splits)})
         except (OSError, KeyError, IndexError, TypeError, ValueError):
             time.sleep(1.5 * (attempt + 1))
     return code, None
@@ -101,12 +116,24 @@ def main():
             series[code] = s
     with gzip.open(CACHE, 'wt') as f:
         json.dump(series, f, separators=(',', ':'))
-    SPLITS.write_text(json.dumps({'source': 'Yahoo Finance (events=split)', 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
+    newest = max((max(s['d']) for s in series.values() if s['d']), default=None)
+    as_of = (datetime(1970, 1, 1) + timedelta(days=newest)).date() if newest is not None else datetime.now(ISTANBUL).date()
+    with_splits = sum(1 for s in series.values() if s.get('splits'))
+    SPLITS.write_text(json.dumps({**contract.envelope('BIST', as_of=as_of, sources=['Yahoo Finance (events=split)'],
+                                                      coverage={'shares': len(series), 'withSplits': with_splits},
+                                                      validation='passed', methodology='splits@1',
+                                                      limitations=['Yahoo\'nun kaydettiği bölünme ve bedelsizler; eksik ya da yanlış oran price_checks.py ile yakalanır.']),
+                                  'source': 'Yahoo Finance (events=split)', 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
                                   'note': 'gün numarası (1970-01-01 sonrası), oran = sonrası/öncesi pay',
                                   'companies': {c: s['splits'] for c, s in sorted(series.items()) if s.get('splits')}},
                                  ensure_ascii=False, separators=(',', ':')) + chr(10))
     out = {code: summary(s) for code, s in series.items()}
-    OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'source': 'Yahoo Finance günlük',
+    OUT.write_text(json.dumps({**contract.envelope('BIST', as_of=as_of, sources=['Yahoo Finance günlük fiyat ve hacim'],
+                                                   coverage={'shares': len(out), 'rejected': len(rejected)},
+                                                   validation='partial' if len(rejected) > 0.05 * max(len(codes), 1) else 'passed',
+                                                   methodology='liquidity@1',
+                                                   limitations=['Son kapanışı İş Yatırım\'dan %3\'ten fazla ayrılan seriler atılır.']),
+                               'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'source': 'Yahoo Finance günlük',
                                'unit': 'milyon TL', 'rejected': rejected, 'companies': dict(sorted(out.items()))},
                               ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f'{len(series)} günlük seri · {len(rejected)} tutarsız seri atıldı · önbellek {CACHE}')

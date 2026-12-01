@@ -35,6 +35,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import insiders as ins
+import contract
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -145,8 +146,12 @@ def main():
     normalized = normalized_periods(json.loads((DATA / 'history.json').read_text()))
     companies, counts = summarize(notices, universe, normalized)
     stamps = [n['published'] for n in notices.values()]
+    meta = contract.envelope('BIST', as_of=(max(stamps) if stamps else datetime.now(ISTANBUL).isoformat())[:10], sources=['KAP bildirim sorgusu (Finansal Rapor)'],
+                             coverage={'notices': len(notices), **counts}, validation='passed' if not failed else 'partial',
+                             methodology='statement-registry@1', schema_version=SCHEMA,
+                             limitations=['Kayıt Eylül 2021\'de başlar; daha eski dönemler için yayım tarihi tahmindir (point_in_time.py).'])
     OUT.write_text(json.dumps({
-        'schemaVersion': SCHEMA, 'market': 'BIST', 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
+        **meta, 'schemaVersion': SCHEMA, 'market': 'BIST', 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
         'source': ins.SEARCH, 'notice': ins.NOTICE, 'window': {'from': min(stamps) if stamps else None, 'to': max(stamps) if stamps else None},
         'lastRun': {'windows': len(windows), 'failed': failed, 'added': added},
         'counts': counts, 'companies': companies, 'notices': dict(sorted(notices.items()))},
