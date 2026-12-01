@@ -58,7 +58,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
-1. **§25 Deployment reliability** — Done (round of 2026-12-01 03:18 UTC; see the release row).
+1. **§25 Deployment reliability** — Done (round of 2026-12-01 03:18 UTC; BIST 20261201-031923, ABD 20261201-032128).
    - A publish guard keeps the live site, the last known good one, when the build loses more than 10% of companies or 20% of the files in a directory.
    - CI fast-forwards to the latest main before publishing.
    - A hand data push uses a lease; the SMC and live.json safeguards are kept.
