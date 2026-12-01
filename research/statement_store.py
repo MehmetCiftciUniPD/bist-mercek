@@ -82,3 +82,21 @@ def merge_record(old, new, seen, source):
         if key in new:
             old[key] = new[key]
     return added
+
+
+def history_envelope(history):
+    """Data-contract keys for data/history.json (both writers: history.py and statement-update.py)."""
+    import contract
+    companies = history.get('companies', {})
+    periods = [p for c in companies.values() for p in c.get('periods', [])]
+    newest = max(periods, key=sort_key) if periods else None
+    year, month = (newest.split('/') if newest else ('1970', '1'))
+    end = {'3': '03-31', '6': '06-30', '9': '09-30', '12': '12-31'}.get(month, '12-31')
+    return contract.envelope('BIST', as_of=f'{year}-{end}', sources=['İş Yatırım mali tablolar (TRY)', 'KAP (yeni dönemler ve sürümler)'],
+                             coverage={'companies': len(companies), 'periods': len(periods),
+                                       'versions': sum(len(c.get('versions', [])) for c in companies.values())},
+                             validation='not_validated', methodology='history@2',
+                             limitations=['KAP ile karşılaştırma validation-report.json\'dadır (validate-sources.py); bu dosya kaynaktaki tutarları taşır.',
+                                          'Yıllar ortak satın alma gücüne (TMS 29) getirilmemiştir; ara dönem gelir ve nakit akışı kümülatiftir.',
+                                          'Saklanan değerler ezilmez; yeniden düzenlemeler sürüm olarak eklenir.'])
+

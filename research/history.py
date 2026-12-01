@@ -270,6 +270,7 @@ def main():
         'note': 'Değerler her dönemin kendi raporunda yayımlandığı tutardır; yıllar ortak satın alma gücüne (TMS 29) getirilmemiştir. Ara dönem gelir ve nakit akışı kalemleri kümülatiftir.',
         'companies': dict(sorted(companies.items())),
     }
+    history = {**statement_store.history_envelope(history), **history}
     compact = dict(ensure_ascii=False, separators=(',', ':'))
     (DATA / 'history.json').write_text(json.dumps(history, **compact) + '\n')
     (DATA / 'history-gaps.json').write_text(json.dumps(dict(sorted(gaps.items())), ensure_ascii=False, indent=2) + '\n')

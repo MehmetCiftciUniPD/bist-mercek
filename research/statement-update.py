@@ -42,7 +42,7 @@ LOG = DATA / 'statement-updates.json'
 ISTANBUL = timezone(timedelta(hours=3))
 
 import statement_store  # noqa: E402
-from statement_store import append_period, classify, compare, sort_key, year_before  # noqa: E402,F401
+from statement_store import append_period, classify, compare, history_envelope, sort_key, year_before  # noqa: E402,F401
 
 _spec = importlib.util.spec_from_file_location('history', Path(__file__).with_name('history.py'))
 history = importlib.util.module_from_spec(_spec)
@@ -126,6 +126,7 @@ def main():
     if added:
         hist['periodOrder'] = sorted({p for c in hist['companies'].values() for p in c['periods']}, key=sort_key)
         hist['updatedAt'] = now
+        hist.update(history_envelope(hist))
         (DATA / 'history.json').write_text(json.dumps(hist, ensure_ascii=False, separators=(',', ':')) + '\n')
     log = json.loads(LOG.read_text()) if LOG.exists() else {'entries': []}
     log['entries'] = (log['entries'] + entries)[-5000:]

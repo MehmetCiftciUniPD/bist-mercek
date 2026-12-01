@@ -91,3 +91,13 @@ def test_full_rerun_merge_keeps_stored_values_and_added_periods(research):
     assert old['periods'] == ['2025/12', '2026/6', '2026/9']
     assert old['values']['assets'] == [120.0, 140.0, 160.0]   # 2025/12 kept as stored, 2026/6 added, 2026/9 kept
     assert n == 1 and old['versions'][0]['new'] == 150.0
+
+
+def test_history_envelope_is_valid_and_dates_the_newest_period():
+    import contract
+    import statement_store as ss
+    h = {'companies': {'A': {'periods': ['2025/12', '2026/9'], 'versions': [{}]}, 'B': {'periods': ['2026/6']}}}
+    m = ss.history_envelope(h)
+    assert contract.check(m) == [] and m['asOf'] == '2026-09-30'
+    assert m['coverage'] == {'companies': 2, 'periods': 3, 'versions': 1}
+    assert m['validationStatus'] == 'not_validated'

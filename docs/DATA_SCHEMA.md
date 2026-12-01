@@ -489,8 +489,20 @@ Contract: not yet (see `research/contract.py`)
 
 ## `history.json` (1,642 KB)
 
-Contract: not yet (see `research/contract.py`)
+Contract: valid · `history@2` · validation `not_validated` · as of 2026-09-30
 
+- `schemaVersion`: number
+- `market`: string
+- `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `companies`: number
+  - `periods`: number
+  - `versions`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
 - `source`: string
 - `collectedAt`: string
 - `unit`: string
