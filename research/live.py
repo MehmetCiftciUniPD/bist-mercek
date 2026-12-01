@@ -13,6 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 API = 'https://query1.finance.yahoo.com/v7/finance/spark?symbols={}&range=1d&interval=15m'
@@ -51,7 +53,8 @@ def main():
         time.sleep(0.5)
     if len(live) < len(codes) * 0.7:
         sys.exit(f'Yalnızca {len(live)}/{len(codes)} gecikmeli fiyat alındı; yayımlanmadı.')
-    out = {'source': 'https://finance.yahoo.com', 'fetchedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+    meta = contract.envelope('BIST', as_of=datetime.now(timezone.utc).date(), sources=['Yahoo Finance (yaklaşık 15 dakika gecikmeli)'], coverage={'prices': len(live), 'rejected': dropped}, validation='passed', methodology='live@1', limitations=['Gecikmeli fiyat; resmî kapanış değildir.'])
+    out = {**meta, 'source': 'https://finance.yahoo.com', 'fetchedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
            'base': market['date'], 'note': 'Yaklaşık 15 dakika gecikmeli. Değişim, son resmî kapanışa göredir.', 'prices': live}
     (DATA / 'live.json').write_text(json.dumps(out, separators=(',', ':')) + '\n')
     print(f'{len(live)} gecikmeli fiyat · {dropped} reddedildi')

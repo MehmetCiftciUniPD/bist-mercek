@@ -16,6 +16,10 @@ import time
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from datetime import datetime
+
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'spk-actions.json'
@@ -94,7 +98,8 @@ def main():
                 actions.append({'bulletin': name, 'date': day, 'code': code, 'type': kind, 'persons': persons,
                                 'ban': ban.group(0) if ban else None, 'text': flat[:400], 'url': url})
         done[name] = day
-    OUT.write_text(json.dumps({'source': INDEX, 'bulletins': done, 'actions': actions}, ensure_ascii=False, indent=1) + '\n')
+    meta = contract.envelope('BIST', as_of=datetime.now().date(), sources=['SPK haftalık bültenleri'], coverage={'bulletins': len(done), 'actions': len(actions)}, validation='passed', methodology='spk-actions@1', limitations=['Bülten metninden okunur; şirket kodu eşleşmeyen kayıtlar dışarıda kalır.'])
+    OUT.write_text(json.dumps({**meta, 'source': INDEX, 'bulletins': done, 'actions': actions}, ensure_ascii=False, indent=1) + '\n')
     print(f'{len(done)} bülten · {len(actions)} kayıt · {len({a["code"] for a in actions})} hisse')
 
 

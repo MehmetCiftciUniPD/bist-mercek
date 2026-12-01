@@ -13,6 +13,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 ISTANBUL = timezone(timedelta(hours=3))
@@ -90,7 +92,8 @@ def main():
     old = load('daily-summary.json')
     if not text and old and old.get('facts', {}).get('date') == f['date']:
         text, model = old.get('text'), old.get('model')
-    (DATA / 'daily-summary.json').write_text(json.dumps({
+    meta = contract.envelope('BIST', as_of=f.get('date') or datetime.now(ISTANBUL).date(), sources=['data/*.json (sitenin veri kesitleri)', 'OpenRouter ücretsiz model (yorum)'], coverage={'facts': len(f)}, validation='passed', methodology='daily-summary@1', limitations=['Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir.'])
+    (DATA / 'daily-summary.json').write_text(json.dumps({**meta,
         'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'facts': f, 'text': text, 'model': model},
         ensure_ascii=False, indent=1) + '\n')
     print(f"Özet {f['date']} · yorum {'var' if text else 'yok'}")

@@ -44,6 +44,8 @@ ISTANBUL = timezone(timedelta(hours=3))
 import statement_store  # noqa: E402
 from statement_store import append_period, classify, compare, history_envelope, sort_key, year_before  # noqa: E402,F401
 
+import contract
+
 _spec = importlib.util.spec_from_file_location('history', Path(__file__).with_name('history.py'))
 history = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(history)
@@ -130,6 +132,7 @@ def main():
         (DATA / 'history.json').write_text(json.dumps(hist, ensure_ascii=False, separators=(',', ':')) + '\n')
     log = json.loads(LOG.read_text()) if LOG.exists() else {'entries': []}
     log['entries'] = (log['entries'] + entries)[-5000:]
+    log.update(contract.envelope('BIST', as_of=now[:10], sources=['KAP Finansal Rapor kaydı', 'İş Yatırım mali tablolar'], coverage={'entries': len(log['entries'])}, validation='passed', methodology='statement-update@1', limitations=['Son 5000 deneme; eklenemeyen dönemler nedeniyle birlikte kaydedilir.']))
     LOG.write_text(json.dumps(log, ensure_ascii=False, indent=0) + '\n')
 
 

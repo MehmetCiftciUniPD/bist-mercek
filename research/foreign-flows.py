@@ -18,6 +18,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'foreign-flows.json'
@@ -123,7 +125,8 @@ def main():
         entry['conflicts'] = sorted(set(conflicts)) or None
     cutoff = (datetime.now(ISTANBUL) - timedelta(days=730)).strftime('%Y-%m-%d')
     weeks = {k: v for k, v in sorted(weeks.items()) if k >= cutoff}
-    OUT.write_text(json.dumps({'source': 'TCMB haftalık menkul kıymet istatistikleri; Şeker Yatırım ve Bizim Menkul raporları (Foreks)',
+    meta = contract.envelope('BIST', as_of=max(weeks) if weeks else datetime.now(ISTANBUL).date(), sources=['TCMB haftalık menkul kıymet istatistikleri', 'Şeker Yatırım ve Bizim Menkul raporları (Foreks)'], coverage={'weeks': len(weeks)}, validation='passed', methodology='foreign-flows@1', limitations=['Piyasa geneli haftalık akım; hisse bazında değildir.'])
+    OUT.write_text(json.dumps({**meta, 'source': 'TCMB haftalık menkul kıymet istatistikleri; Şeker Yatırım ve Bizim Menkul raporları (Foreks)',
                                'weeks': weeks, 'read': sorted(read)[-300:]}, ensure_ascii=False, indent=1) + '\n')
     print(f'{len(weeks)} hafta')
 

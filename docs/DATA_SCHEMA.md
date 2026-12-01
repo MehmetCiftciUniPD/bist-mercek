@@ -1023,8 +1023,18 @@ Contract: not yet (see `research/contract.py`)
 
 ## `scorecard.json` (522 KB)
 
-Contract: not yet (see `research/contract.py`)
+Contract: valid · `scorecard@2` · validation `passed` · as of 2026-11-30
 
+- `schemaVersion`: number
+- `market`: string
+- `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `companies`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
 - `bases`: array<array>
 - `priceDate`: string
 - `report`: string

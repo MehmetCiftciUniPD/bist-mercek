@@ -28,6 +28,8 @@ from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'takas.json'
@@ -221,7 +223,8 @@ def main():
         print(f'{day}: {len(rows)} hisse, {checked} dönem değeri doğrulandı')
     cutoff = (datetime.now(ISTANBUL) - timedelta(days=60)).strftime('%Y-%m-%d')
     days = {k: v for k, v in sorted(days.items()) if k >= cutoff}
-    OUT.write_text(json.dumps({'source': 'QNB Invest, Kurumsal Takas Değişimleri (Foreks)', 'days': days},
+    meta = contract.envelope('BIST', as_of=max(days) if days else datetime.now(ISTANBUL).date(), sources=['QNB Invest kurumsal takas değişimleri (Foreks)'], coverage={'days': len(days)}, validation='passed', methodology='takas@1', limitations=['Görüntüden okunur (OCR); okunamayan satır boş kalır.'])
+    OUT.write_text(json.dumps({**meta, 'source': 'QNB Invest, Kurumsal Takas Değişimleri (Foreks)', 'days': days},
                               ensure_ascii=False, indent=1) + '\n')
 
 

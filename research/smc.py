@@ -35,6 +35,8 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'smc'
@@ -229,7 +231,8 @@ def main():
                 (OUT / f'{code}.json').unlink(missing_ok=True)
             if count % 100 == 0 or count == len(codes):
                 print(f'{count}/{len(codes)} · analiz: {len(summary)} · açık: {len(gaps)}', flush=True)
-    (DATA / 'smc-summary.json').write_text(json.dumps({
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['Yahoo Finance günlük çubuklar'], coverage={'analysed': len(summary), 'gaps': len(gaps)}, validation='partial' if len(gaps) > 0.1 * max(len(codes), 1) else 'passed', methodology='smc@1', limitations=['Son kapanışı resmî kapanıştan %3 fazla ayrılan hisse analiz edilmez (geçici olabilir).'])
+    (DATA / 'smc-summary.json').write_text(json.dumps({**meta,
         'date': market['date'], 'swing': SWING, 'companies': dict(sorted(summary.items())), 'gaps': dict(sorted(gaps.items()))},
         ensure_ascii=False, separators=(',', ':')) + '\n')
 

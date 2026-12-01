@@ -27,6 +27,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'foreks-reports.json'
@@ -314,7 +316,8 @@ def main():
     now = datetime.now(ISTANBUL)
     items = {k: v for k, v in items.items() if (v.get('date') or now.isoformat()) >= (now - timedelta(days=30)).isoformat()}
     ideas = {k: v for k, v in ideas.items() if (v.get('date') or now.isoformat()) >= (now - timedelta(days=60)).strftime('%Y-%m-%d')}
-    OUT.write_text(json.dumps({'fetchedAt': now.isoformat(timespec='minutes'), 'source': 'https://www.foreks.com/analizler/',
+    meta = contract.store_envelope('BIST', items.values(), 'date', sources=['Foreks analizler sayfası (aracı kurum raporları)'], methodology='foreks-reports@1', coverage={'ideas': len(ideas)}, limitations=['Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır.'])
+    OUT.write_text(json.dumps({**meta, 'fetchedAt': now.isoformat(timespec='minutes'), 'source': 'https://www.foreks.com/analizler/',
                                'items': dict(sorted(items.items())), 'ideas': ideas}, ensure_ascii=False, indent=1) + '\n')
     print(f'{len(items)} rapor · {sum(len(v["rows"]) for v in ideas.values())} öneri ({len(ideas)} rapordan) · {files} dosya indirildi')
 

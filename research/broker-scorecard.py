@@ -23,6 +23,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'broker-scorecard.json'
@@ -153,7 +155,8 @@ def main():
         b['avg'] = round(sum(b['results']) / len(b['results']), 2) if b['results'] else None
         b['avgDays'] = round(sum(b['days']) / len(b['days']), 1) if b['days'] else None
         del b['results'], b['days']
-    OUT.write_text(json.dumps({'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'source': 'Yahoo Finance günlük fiyatlar',
+    meta = contract.envelope('BIST', as_of=datetime.now(ISTANBUL).date(), sources=['Aracı kurum fikirleri (Paratic, CNBC-e, Foreks)', 'Yahoo Finance günlük fiyat'], coverage={'brokers': len(brokers), 'ideas': len(ideas)}, validation='passed', methodology='broker-scorecard@1', limitations=['Yalnızca giriş, hedef ve stop seviyesi verilen fikirler; sonuç günlük kapanışlarla ölçülür.'])
+    OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'source': 'Yahoo Finance günlük fiyatlar',
                                'brokers': dict(sorted(brokers.items(), key=lambda kv: -kv[1]['n'])), 'ideas': ideas},
                               ensure_ascii=False, indent=1) + '\n')
     counts = {}

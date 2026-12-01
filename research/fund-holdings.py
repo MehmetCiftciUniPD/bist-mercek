@@ -17,6 +17,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data' / 'fund-holdings.json'
 SOURCE = 'https://fonoloji.com/spk-tasfiye'
@@ -61,7 +63,8 @@ def main():
         rows[head[1]] = row
     if len(rows) < 30:
         sys.exit(f'Yalnızca {len(rows)} satır okundu; eski dosya korundu.')
-    OUT.write_text(json.dumps({
+    meta = contract.envelope('BIST', as_of=datetime.now(timezone(timedelta(hours=3))).date(), sources=['fonoloji.com SPK tasfiye listesi (fon portföy raporları)'], coverage={'companies': len(rows)}, validation='passed', methodology='fund-holdings@1', limitations=['Fonların portföy raporlarına dayanan tahmini lotlar; rapor dönemi reports alanındadır.'])
+    OUT.write_text(json.dumps({**meta,
         'source': SOURCE, 'sourceUpdated': updated.group(1) if updated else None,
         'reports': period.group(1) if period else None,
         'fetchedAt': datetime.now(timezone(timedelta(hours=3))).isoformat(timespec='minutes'),

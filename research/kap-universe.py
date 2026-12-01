@@ -8,6 +8,8 @@ from urllib.request import urlopen
 
 from lxml import html
 
+import contract
+
 SOURCE = "https://kap.org.tr/tr/Pazarlar"
 SEGMENTS = {"YILDIZ PAZAR", "ANA PAZAR", "ALT PAZAR", "YAKIN İZLEME PAZARI"}
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,5 +58,6 @@ if __name__ == "__main__":
             document = response.read()
     companies = collect(document)
     target = ROOT / "data" / "kap-universe.json"
-    target.write_text(json.dumps({"date": args.date.isoformat(), "source": SOURCE, "companies": companies}, ensure_ascii=False, indent=2) + "\n")
+    meta = contract.envelope('BIST', as_of=args.date, sources=['KAP pazar listeleri'], coverage={'issuers': len(companies)}, validation='passed', methodology='kap-universe@1', limitations=['Dört ana pay piyasası segmenti; kod değişebilir, kalıcı kimlik kapProfile içindeki üye numarasıdır.'])
+    target.write_text(json.dumps({**meta, "date": args.date.isoformat(), "source": SOURCE, "companies": companies}, ensure_ascii=False, indent=2) + "\n")
     print(f"{len(companies)} issuers, {sum(len(i['codes']) for i in companies)} codes")

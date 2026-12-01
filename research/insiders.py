@@ -31,6 +31,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'fund-transfers.json'
@@ -246,7 +248,8 @@ def main():
         kept += 1
     cutoff = (datetime.now(ISTANBUL) - timedelta(days=365)).strftime('%Y-%m-%d')
     items = {k: v for k, v in items.items() if v['date'] >= cutoff}
-    OUT.write_text(json.dumps({'source': SEARCH, 'since': (datetime.now(ISTANBUL) - timedelta(days=args.days)).strftime('%Y-%m-%d')
+    meta = contract.store_envelope('BIST', items.values(), 'date', sources=['KAP bildirimleri (borsa dışı alımlar)'], methodology='fund-transfers@1', coverage={'checked': len(checked)}, limitations=['Fiyat, adet ve oran bildirim metninden okunur; metinde yoksa boştur.'])
+    OUT.write_text(json.dumps({**meta, 'source': SEARCH, 'since': (datetime.now(ISTANBUL) - timedelta(days=args.days)).strftime('%Y-%m-%d')
                                if not old.get('since') else old['since'],
                                'items': dict(sorted(items.items())), 'checked': sorted(checked, key=int)[-5000:]},
                               ensure_ascii=False, indent=1) + '\n')

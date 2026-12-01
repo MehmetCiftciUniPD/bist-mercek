@@ -16,6 +16,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'foreign-ratios.json'
@@ -97,7 +99,8 @@ def main():
         print(f'{day}: {len(current)} hisse · hareket listeleri {sorted(movers)}')
     cutoff = (datetime.now(ISTANBUL) - timedelta(days=120)).strftime('%Y-%m-%d')
     days = {k: v for k, v in sorted(days.items()) if k >= cutoff}
-    OUT.write_text(json.dumps({'source': 'İş Yatırım, Günlük Yabancı Oranları Tablosu (Foreks)', 'date': latest[0], 'movers': latest[1],
+    meta = contract.envelope('BIST', as_of=latest[0], sources=['İş Yatırım günlük yabancı oranları tablosu (Foreks)'], coverage={'days': len(days)}, validation='passed', methodology='foreign-ratios@1', limitations=['Tablo görüntüden okunur (OCR); okunamayan satır boş kalır.'])
+    OUT.write_text(json.dumps({**meta, 'source': 'İş Yatırım, Günlük Yabancı Oranları Tablosu (Foreks)', 'date': latest[0], 'movers': latest[1],
                                'days': days, 'read': sorted(read)[-200:]}, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f'{len(days)} gün · son {latest[0]}')
 
