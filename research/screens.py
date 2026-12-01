@@ -71,6 +71,8 @@ SCREENS = [
      S('Bollinger', 2001, 'Bollinger on Bollinger Bands (McGraw-Hill)', 'Düşük oynaklık dönemlerini genellikle sert bir hareket izler; yönü söylemez.')),
     ('lowvol', 'Teknik', 'Düşük oynaklık', 'Son 252 günün günlük getiri oynaklığı en düşük %20.',
      S('Ang, Hodrick, Xing, Zhang', 2006, 'The Cross-Section of Volatility and Expected Returns (Journal of Finance)', 'Yüksek oynaklıklı hisseler beklenenin tersine düşük getirdi; düşük oynaklık riske göre daha iyi.')),
+    ('max', 'Teknik', 'Piyango hisseleri (MAX)', 'Son 21 işlem gününün en yüksek günlük getirisi en yüksek %20 (bu bir kaçınma listesidir; BIST\'te günlük getiri ±%10 ile sınırlıdır).',
+     S('Bali, Cakici, Whitelaw', 2011, 'Maxing Out: Stocks as Lotteries and the Cross-Section of Expected Returns (Journal of Financial Economics)', 'Son ayda en yüksek günlük getirisi büyük olan hisseler sonraki ay belirgin düşük getirdi; yatırımcıların piyango benzeri getiriye fazla ödediği yorumlanır.')),
     ('piotroski', 'Temel', 'Piotroski F-skoru 8+', 'Son iki yıllık bilançodan 9 sağlık testinin en az 8\'i geçiyor (kârlılık, nakit, borçluluk, likidite, marj, devir).',
      S('Piotroski', 2000, 'Value Investing: The Use of Historical Financial Statement Information (Journal of Accounting Research)', 'Ucuz hisseler içinde F-skoru yüksekler düşüklerden yılda ~%23 fazla getirdi.')),
     ('magic', 'Temel', 'Sihirli formül', 'Faaliyet kârı / şirket değeri ve sermaye getirisi sıralamalarının toplamı ilk %20 (finans şirketleri hariç).',
@@ -150,7 +152,7 @@ def indicators(s):
     return {'d': np.array(s['d']), 'c': c, 'v': v, 'tv': c * v / 1e6, 'r': r,
             'sma10': sma(c, 10), 'sma50': sma(c, 50), 'sma150': sma(c, 150), 'sma200': sma(c, 200),
             'max252': rolling(c, 252, np.max), 'min252': rolling(c, 252, np.min), 'max20': rolling(c, 20, np.max),
-            'vol252': rolling(r, 252, np.std), 'rsi2': rsi(c, 2), 'bw': bw,
+            'vol252': rolling(r, 252, np.std), 'max21': rolling(r, 21, np.max), 'rsi2': rsi(c, 2), 'bw': bw,
             'bwq': rolling(bw, 120, lambda w, axis: np.nanpercentile(w, 10, axis=axis)),
             'v50': sma(v, 50), 'v5': sma(v, 5), 'tv60': sma(c * v / 1e6, 60)}
 
@@ -373,6 +375,10 @@ def members_at(day, ind, rows_of, shares, fin, buy_days=None, insider_days=None)
     for c, q in pct_rank(vol).items():
         if q <= 0.2:
             m['lowvol'][c] = vol[c]
+    mx = {c: ind[c]['max21'][at[c]] for c in liquid if np.isfinite(ind[c]['max21'][at[c]])}
+    for c, q in pct_rank(mx).items():
+        if q >= 0.8:
+            m['max'][c] = mx[c]
     for key, src, top in (('gp', 'gp', True), ('accrual', 'acc', False)):
         vals = {c: funds[c].get(src) for c in liquid if funds.get(c, {}).get(src) is not None}
         for c, q in pct_rank(vals).items():

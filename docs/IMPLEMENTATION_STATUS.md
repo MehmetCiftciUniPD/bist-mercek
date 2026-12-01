@@ -74,10 +74,13 @@ Financial and statistical correctness first (master prompt §27); states use §2
      - Risk: historical VaR/ES at 95% and risk contribution on the current weights; concentration by market, currency and sector.
      - Data: CSV/JSON import and export (bad rows reported, never guessed).
    - Remaining: EUR reporting and inflation-adjusted returns (no weekly EUR or CPI series on the site yet); factor and beta exposure; out-of-sample evaluation of the optimisers; automatic corporate actions (today bonus shares are entered as zero-price buys).
-7. **§22 Behavioral lab** — Partly done. Done: the event study for statement announcements and insider buys.
-   - Missing: a market-model option with an estimation window, buyback and analyst-revision events, and CAAR confidence bands.
-   - Missing indicators: 52-week-high anchoring, MAX (lottery), abnormal volume and attention proxies.
-   - Missing: panel regressions with firm/time fixed effects and clustered standard errors, and an academic CSV/JSON export with variable definitions and provenance.
+7. **§22 Behavioral lab** — Partly done.
+   - Done:
+     - The event study (statement announcements, insider buys) with a market-model robustness check (α, β on [−250, −31]; drift spread +6.5%, t 6.2, vs market-adjusted +6.1%, t 7.8), in its own FDR family.
+     - An academic export: `event-study-events.csv` (10,539 events) plus `event-study-codebook.json` with definitions, provenance, missing-value and inclusion rules, and Python/R/Stata read lines.
+     - The MAX (lottery) screen (Bali, Cakici & Whitelaw 2011): no effect on BIST, −0.14%/month, t −0.3; the ±10% limit caps MAX.
+     - The results appear after the next CI run with fresh daily data; the local run used an older, intraday cache.
+   - Remaining: buyback and analyst-revision events (the buyback record starts 2026-10-19, too short yet); abnormal volume and attention proxies; panel regressions with firm and time fixed effects and clustered standard errors.
 8. **§23 Macro scenarios** — Partly done. Done: weekly OLS on BIST 100 and USD/TRY for a portfolio.
    - Missing: the policy rate (TCMB, Fed), inflation, Brent and VIX from FRED/EVDS, using rolling or distributed-lag estimates with stationarity checks.
    - Missing: sector sensitivities and uncertainty bands, keeping association and forecast clearly apart.

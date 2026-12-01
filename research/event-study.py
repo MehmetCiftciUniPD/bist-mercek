@@ -115,6 +115,24 @@ def car(ar_row, i0, a, b):
     return float(w.sum()) if np.all(np.isfinite(w)) else None
 
 
+EST = (-250, -31)        # market-model estimation window (trading days before day 0)
+EST_MIN = 120            # valid days needed in it
+
+
+def mm_car(ret_row, mkt, i0, a, b):
+    """CAR under a market model fitted on EST before the event; None without enough clean data."""
+    lo, hi = i0 + EST[0], i0 + EST[1]
+    if lo < 0 or i0 + b >= len(ret_row):
+        return None
+    y, x = ret_row[lo:hi + 1], mkt[lo:hi + 1]
+    ok = np.isfinite(y) & np.isfinite(x)
+    if ok.sum() < EST_MIN:
+        return None
+    beta, alpha = np.polyfit(x[ok], y[ok], 1)
+    w = ret_row[i0 + a:i0 + b + 1] - alpha - beta * mkt[i0 + a:i0 + b + 1]
+    return float(w.sum()) if np.all(np.isfinite(w)) else None
+
+
 def winsor(x, p=0.01):
     v = np.asarray(x, dtype=float)
     if len(v) < 20:
@@ -222,7 +240,7 @@ def path(events, ar, rows, days):
     return {'n': len(paths), 'car': [round(float(v), 5) for v in np.cumsum(np.clip(m, lo_q, hi_q).mean(axis=0))]}
 
 
-def build_events(registry, insiders, days, codes, ar):
+def build_events(registry, insiders, days, codes, ar, ret=None, mkt=None):
     rows = {c: i for i, c in enumerate(codes)}
     stmts, buys, skipped = [], [], {'noPrice': 0, 'outside': 0}
     for code, c in registry['companies'].items():
@@ -234,9 +252,11 @@ def build_events(registry, insiders, days, codes, ar):
             if i0 is None or i0 == 0:
                 skipped['outside'] += 1
                 continue
-            e = {'code': code, 'period': period, 'i0': i0}
+            e = {'code': code, 'period': period, 'i0': i0, 'published': rec[0]}
             for k, (a, b) in WINDOWS.items():
                 e[k] = car(ar[rows[code]], i0, a, b)
+                if ret is not None:
+                    e[k + '_mm'] = mm_car(ret[rows[code]], mkt, i0, a, b)
             stmts.append(e)
     for item in insiders.get('items', {}).values():
         if item.get('filer') != 'insider':
@@ -272,13 +292,60 @@ LABELS = {
 }
 
 
+EXPORT_CSV = DATA / 'event-study-events.csv'
+EXPORT_BOOK = DATA / 'event-study-codebook.json'
+VARIABLES = {
+    'code': 'Borsa İstanbul işlem kodu (hisse)',
+    'period': 'Mali tablo dönemi (YYYY/A, A = çeyrek sonu ayı)',
+    'published': 'KAP ilk yayım zamanı (Europe/Istanbul, ISO 8601)',
+    'day0': 'Olay günü: 18:00 öncesi yayımlandıysa o işlem günü, değilse sonraki işlem günü (YYYY-MM-DD)',
+    'car_pre': 'Birikimli fazla getiri [-20,-1], piyasaya göre düzeltilmiş (ondalık)',
+    'car_ear': 'Birikimli fazla getiri [0,+1] (açıklama tepkisi)',
+    'car_h21': 'Birikimli fazla getiri [+2,+21]',
+    'car_h61': 'Birikimli fazla getiri [+2,+61]',
+    'car_ear_mm': 'car_ear, piyasa modeliyle (alfa, beta [-250,-31] işlem gününde)',
+    'car_h21_mm': 'car_h21, piyasa modeliyle',
+    'car_h61_mm': 'car_h61, piyasa modeliyle',
+    'ear_quintile': 'car_ear beşliği (1 en kötü, 5 en iyi), bir önceki dönemin eşikleriyle; ilk dönemde boş',
+}
+
+
+def export(stmts, days):
+    """Event-level CSV and a codebook for research use (Python, R, Stata). Empty cell = not computable."""
+    import csv
+    cols = list(VARIABLES)
+    with EXPORT_CSV.open('w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for e in sorted(stmts, key=lambda e: (e['published'], e['code'])):
+            d0 = (datetime(1970, 1, 1) + timedelta(days=days[e['i0']])).date().isoformat()
+            vals = {'code': e['code'], 'period': e['period'], 'published': e['published'], 'day0': d0,
+                    'car_pre': e.get('pre'), 'car_ear': e.get('ear'), 'car_h21': e.get('h21'), 'car_h61': e.get('h61'),
+                    'car_ear_mm': e.get('ear_mm'), 'car_h21_mm': e.get('h21_mm'), 'car_h61_mm': e.get('h61_mm'),
+                    'ear_quintile': e.get('q')}
+            w.writerow(['' if vals[c] is None else (f'{vals[c]:.6f}' if isinstance(vals[c], float) else vals[c]) for c in cols])
+    book = {**contract.envelope('BIST', as_of=(datetime(1970, 1, 1) + timedelta(days=days[-1])).date(),
+                                sources=['KAP Finansal Rapor bildirimleri', 'Yahoo Finance günlük kapanış'],
+                                coverage={'rows': len(stmts)}, validation='passed', methodology='event-study@2',
+                                limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
+                                             'Fiyat sınırını açıklanamayan biçimde aşan hisselerin serisi sıçramadan sonra başlar (price_checks.py).',
+                                             'Getiriler brüt; işlem maliyeti, vergi ve temettü yok.']),
+            'file': EXPORT_CSV.name, 'encoding': 'UTF-8, virgülle ayrılmış, ondalık nokta', 'variables': VARIABLES,
+            'missing': 'Boş hücre: pencerede eksik işlem günü, örneklem dışı ya da piyasa modeli için yetersiz tahmin verisi. Sıfır değildir.',
+            'inclusion': 'KAP\'ta ilk yayımlanan her şirket-dönem mali tablosu; fiyatı olmayan ya da olay günü örneklemin ilk günü olanlar dışarıda.',
+            'market': 'Eşit ağırlıklı piyasa getirisi: o gün getirisi olan tüm hisselerin ortalaması; ±%25 üstü günlük hareketler veri hatası sayılır.',
+            'read': {'python': "pandas.read_csv('event-study-events.csv')", 'r': "read.csv('event-study-events.csv')",
+                     'stata': 'import delimited event-study-events.csv, clear'}}
+    EXPORT_BOOK.write_text(json.dumps(book, ensure_ascii=False, indent=1) + '\n')
+
+
 def main():
     registry = json.loads((DATA / 'statement-registry.json').read_text())
     insiders = json.loads((DATA / 'insider-trades.json').read_text())
     series = price_checks.trim(load_prices(), price_checks.load_flags())   # no window across a flagged jump
     days, codes, ret = returns_matrix(series)
-    ar, _ = abnormal(ret)
-    stmts, buys, skipped, rows = build_events(registry, insiders, days, codes, ar)
+    ar, mkt = abnormal(ret)
+    stmts, buys, skipped, rows = build_events(registry, insiders, days, codes, ar, ret, mkt)
     by_period = quintiles(stmts)
 
     tests = []
@@ -304,6 +371,19 @@ def main():
     for t, v in zip(tests, q):
         t['q'] = v
 
+    # Robustness: the same tests with a market model (alpha, beta on EST before each event); its own BH family.
+    robust = []
+    for k in ('ear', 'h21', 'h61'):
+        r = cohort_test(stmts, k + '_mm', days, WINDOWS[k])
+        robust.append({'key': f'mm-{k}', 'group': 'Tümü', 'window': LABELS[k], **r})
+    for k in ('h21', 'h61'):
+        s_mm = spread_test(by_period, k + '_mm')
+        robust.append({'key': f'mm-spread-{k}', 'group': 'Üst − alt %20 farkı (dönem başına)', 'window': LABELS[k],
+                       'n': s_mm['n'], 'mean': s_mm['mean'], 't': s_mm['t'], 'p': s_mm['p'], 'cohort': 'dönem'})
+    for t, v in zip(robust, stats.benjamini_hochberg([t['p'] for t in robust])):
+        t['q'] = v
+    export(stmts, days)
+
     curves = {
         'all': path(stmts, ar, rows, days),
         'q5': path([e for e in stmts if e.get('q') == 5], ar, rows, days),
@@ -316,7 +396,7 @@ def main():
         **contract.envelope('BIST', as_of=(datetime(1970, 1, 1) + timedelta(days=days[-1])).date(),
                             sources=['KAP Finansal Rapor bildirimleri', 'KAP pay alım-satım bildirimleri', 'Yahoo Finance günlük kapanış'],
                             coverage={'statements': len(stmts), 'insiderBuys': len(buys), 'stocks': len(codes)},
-                            validation='passed' if ok else 'partial', methodology='event-study@1',
+                            validation='passed' if ok else 'partial', methodology='event-study@2',
                             limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                          'Getiriler brüt; işlem maliyeti, vergi ve temettü yok.',
                                          'İçeriden alım verisi Eylül 2026\'da başladı; kısa örneklem, keşif amaçlı.']),
@@ -335,6 +415,9 @@ def main():
         'tests': [{k: (round(v, 6) if isinstance(v, float) else v) for k, v in t.items()} for t in tests],
         'spreadByPeriod': {k: v['byPeriod'] for k, v in spreads.items()},
         'curves': curves,
+        'robustness': {'model': f'Piyasa modeli: alfa ve beta olaydan önceki [{EST[0]},{EST[1]}] işlem gününde (en az {EST_MIN} gün)',
+                       'tests': [{k: (round(v, 6) if isinstance(v, float) else v) for k, v in t.items()} for t in robust]},
+        'export': {'csv': 'event-study-events.csv', 'codebook': 'event-study-codebook.json'},
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
     for t in tests:

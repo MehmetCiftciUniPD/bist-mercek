@@ -433,6 +433,9 @@ def main():
         (OUT / 'signal-lab.json').write_text(json.dumps(lab, ensure_ascii=False, separators=(',', ':')))
     if (DATA / 'event-study.json').exists():
         (OUT / 'event-study.json').write_text((DATA / 'event-study.json').read_text())
+    for name in ('event-study-events.csv', 'event-study-codebook.json'):
+        if (DATA / name).exists():
+            (OUT / name).write_text((DATA / name).read_text())
     if (DATA / 'screens.json').exists():
         (OUT / 'screens.json').write_text((DATA / 'screens.json').read_text())
     if (DATA / 'quant.json').exists():
