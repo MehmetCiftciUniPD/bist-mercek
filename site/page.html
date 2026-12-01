@@ -402,7 +402,7 @@ const cell = (v, f = money) => has(v) ? `<span class="num${v < 0 ? ' neg' : ''}"
 const ratio = v => has(v) ? `<span class="num">${N1.format(v)}</span>` : DASH;
 const pct = v => (v < 0 ? '-%' : '%') + N1.format(Math.abs(v));
 // Signed percent, Turkish order: "+%5,4", "-%23".
-const sPct = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '-' : ''}%${nf(d).format(Math.abs(v))}`;
+const sPct = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}%${nf(d).format(Math.abs(v))}`;   // U+2212 minus (docs/DESIGN_SYSTEM.md)
 const YEARS = ['2020/12', '2021/12', '2022/12', '2023/12', '2024/12', '2025/12'];
 const periodLabel = p => p.endsWith('/12') ? p.slice(0, 4) : `${p} · ${p.split('/')[1]}A`;
 

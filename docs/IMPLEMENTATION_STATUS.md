@@ -84,6 +84,8 @@ Financial and statistical correctness first (master prompt §27); states use §2
 8. **§23 Macro scenarios** — Mostly done (deployed 20261201-002408, verified live).
    - Done: Brent, VIX and the US 10-year yield (FRED, weekly changes) alongside BIST 100 and USD/TRY in the scenario card; presets for an oil shock, a global risk-off and a US rate rise; a coefficient table with t and half-sample stability; equal-weighted BIST sector sensitivities; factors without data are left out.
    - Remaining: TCMB policy rate and Turkish inflation (EVDS needs a key; no weekly real-time series); vintage (ALFRED) data for predictive research; local projections / distributed lags; US sector sensitivities on the ABD site.
-9. **§15 Shared design system** — Not started. Shared specifications (typography, colors, number formats, tables, charts, risk and confidence indicators) while the two sites stay separate.
+9. **§15 Shared design system** — Specification done.
+   - Done: `docs/DESIGN_SYSTEM.md` (identical in both repos) covering principles, number formatting, the semantic token mapping, tables, charts, risk and data-confidence indicators, toggles and layout. The typographic differences are aligned: Unicode minus on BIST and the em dash for missing values on ABD.
+   - Open, owner's call: the gain colour (BIST green, ABD blue), the fonts, and the breakpoints when a layout is next revised.
 10. BIST shares delisted from Borsa İstanbul are still missing from the backtests (no free source of delisted prices yet); every lab page states this.
 11. **ABD SEC Form 4 / 13F and the SEC Company Facts vs Yahoo validation** — Blocked: the owner must set `SEC_USER_AGENT` (SEC requires contact details in the User-Agent).
