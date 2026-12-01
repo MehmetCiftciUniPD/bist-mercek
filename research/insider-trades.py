@@ -22,6 +22,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'insider-trades.json'
@@ -197,7 +199,7 @@ def main():
             items[index] = item
     cutoff = (datetime.now(timezone(timedelta(hours=3))) - timedelta(days=365)).strftime('%Y-%m-%d')
     items = {k: v for k, v in items.items() if (v.get('published') or '') >= cutoff}
-    OUT.write_text(json.dumps({'source': ins.SEARCH, 'items': dict(sorted(items.items()))}, ensure_ascii=False, indent=1) + '\n')
+    OUT.write_text(json.dumps({**contract.store_envelope('BIST', items.values(), 'published', sources=['KAP pay alım-satım bildirimleri'], methodology='insider-trades@1', limitations=['Son 365 günün bildirimleri; kayıtlar Eylül 2026\'da başladı.', 'Adet, fiyat ve oran bildirim tablosundan okunur; okunamayan alan boş kalır.']), 'source': ins.SEARCH, 'items': dict(sorted(items.items()))}, ensure_ascii=False, indent=1) + '\n')
     print(f'{len(indexes)} bildirim okundu · toplam {len(items)} işlem bildirimi')
 
 

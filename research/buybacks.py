@@ -23,6 +23,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'buybacks.json'
@@ -153,7 +155,8 @@ def main():
                 items[index]['ratio'] = value
                 if cap:
                     items[index]['cap'] = cap
-    OUT.write_text(json.dumps({'source': SEARCH, 'since': min(v['date'] for v in items.values())[:10] if items else None,
+    OUT.write_text(json.dumps({**contract.store_envelope('BIST', items.values(), 'date', sources=['KAP pay geri alım bildirimleri'], methodology='buybacks@1', limitations=['Kayıtlar 19 Ekim 2026\'da başladı.', 'Sermaye oranı bildirim metninden okunur; metinde yoksa boştur.']),
+                               'source': SEARCH, 'since': min(v['date'] for v in items.values())[:10] if items else None,
                                'items': dict(sorted(items.items()))}, ensure_ascii=False, indent=1) + '\n')
     parsed = sum(1 for i in todo if items[i].get('ratio') is not None)
     print(f'{added} yeni bildirim · toplam {len(items)} · {len(todo)} bildirim açıldı, {parsed} tanesinde sermaye oranı bulundu')

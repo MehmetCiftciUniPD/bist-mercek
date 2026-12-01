@@ -1,4 +1,20 @@
 {
+ "schemaVersion": 1,
+ "market": "BIST",
+ "generatedAt": "2026-12-01T21:19+03:00",
+ "asOf": "2026-12-01",
+ "sources": [
+  "KAP pay geri alım bildirimleri"
+ ],
+ "coverage": {
+  "records": 1247
+ },
+ "validationStatus": "passed",
+ "methodologyVersion": "buybacks@1",
+ "limitations": [
+  "Kayıtlar 19 Ekim 2026'da başladı.",
+  "Sermaye oranı bildirim metninden okunur; metinde yoksa boştur."
+ ],
  "source": "https://www.kap.org.tr/tr/api/disclosure/members/byCriteria",
  "since": "2026-10-19",
  "items": {

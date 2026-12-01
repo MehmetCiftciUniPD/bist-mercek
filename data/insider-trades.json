@@ -1,4 +1,20 @@
 {
+ "schemaVersion": 1,
+ "market": "BIST",
+ "generatedAt": "2026-12-01T21:19+03:00",
+ "asOf": "2026-12-01",
+ "sources": [
+  "KAP pay alım-satım bildirimleri"
+ ],
+ "coverage": {
+  "records": 890
+ },
+ "validationStatus": "passed",
+ "methodologyVersion": "insider-trades@1",
+ "limitations": [
+  "Son 365 günün bildirimleri; kayıtlar Eylül 2026'da başladı.",
+  "Adet, fiyat ve oran bildirim tablosundan okunur; okunamayan alan boş kalır."
+ ],
  "source": "https://www.kap.org.tr/tr/api/disclosure/members/byCriteria",
  "items": {
   "1659839": {

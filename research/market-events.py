@@ -18,6 +18,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'market-events.json'
@@ -121,7 +123,7 @@ def main():
             if event['kind'] in ('capital', 'dividends') and '-' not in index:
                 text = body(index)
                 event.update(capital(text) if event['kind'] == 'capital' else dividend(text))
-        OUT.write_text(json.dumps({'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
+        OUT.write_text(json.dumps({**contract.store_envelope('BIST', events.values(), 'date', sources=['KAP bildirim sorgusu'], methodology='market-events@1', limitations=['Son 400 günün olayları; metinden okunan oranlar bildirim metninde yoksa boştur.']), 'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
         return
     only = set(args.kinds.split(',')) if args.kinds else None
     for kind, oid in SUBJECTS.items():
@@ -170,7 +172,7 @@ def main():
     cutoff = (datetime.now(ISTANBUL) - timedelta(days=400)).strftime('%Y-%m-%d')
     # IPO records are kept for 400 days; the rest of the file holds 400 days too.
     events = {k: v for k, v in events.items() if (v.get('date') or '') >= cutoff}
-    OUT.write_text(json.dumps({'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
+    OUT.write_text(json.dumps({**contract.store_envelope('BIST', events.values(), 'date', sources=['KAP bildirim sorgusu'], methodology='market-events@1', limitations=['Son 400 günün olayları; metinden okunan oranlar bildirim metninde yoksa boştur.']), 'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
     counts = {}
     for v in events.values():
         counts[v['kind']] = counts.get(v['kind'], 0) + 1

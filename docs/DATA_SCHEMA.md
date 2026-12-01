@@ -156,8 +156,18 @@ Contract: not yet (see `research/contract.py`)
 
 ## `buybacks.json` (292 KB)
 
-Contract: not yet (see `research/contract.py`)
+Contract: valid · `buybacks@1` · validation `passed` · as of 2026-12-01
 
+- `schemaVersion`: number
+- `market`: string
+- `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `records`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
 - `source`: string
 - `since`: string
 - `items`: object
@@ -519,10 +529,20 @@ Contract: valid · `history@2` · validation `not_validated` · as of 2026-09-30
     - `values`: object
 - `updatedAt`: string
 
-## `insider-trades.json` (924 KB)
+## `insider-trades.json` (925 KB)
 
-Contract: not yet (see `research/contract.py`)
+Contract: valid · `insider-trades@1` · validation `passed` · as of 2026-12-01
 
+- `schemaVersion`: number
+- `market`: string
+- `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `records`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
 - `source`: string
 - `items`: object
   - `<key>` × 890 (e.g. `1659839`): object
@@ -650,10 +670,20 @@ Contract: not yet (see `research/contract.py`)
     - `monthReturn`: number
     - `ytdReturn`: number
 
-## `market-events.json` (2,586 KB)
+## `market-events.json` (2,587 KB)
 
-Contract: not yet (see `research/contract.py`)
+Contract: valid · `market-events@1` · validation `passed` · as of 2026-12-01
 
+- `schemaVersion`: number
+- `market`: string
+- `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `records`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
 - `source`: string
 - `events`: object
   - `<key>` × 11882 (e.g. `1509107`): object

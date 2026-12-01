@@ -9,7 +9,7 @@ import contract
 DATA = Path(__file__).resolve().parents[1] / 'data'
 # Outputs whose producers write the contract keys.
 FILES = {'bist': ['event-study', 'screens', 'quant', 'signal-lab', 'validation-report', 'data-confidence', 'health', 'price-anomalies', 'panel', 'market-latest', 'price-history', 'benchmarks',
-                  'statement-registry', 'liquidity', 'splits', 'share-history', 'history'],
+                  'statement-registry', 'liquidity', 'splits', 'share-history', 'history', 'market-events', 'insider-trades', 'buybacks'],
          'abd': ['backtest', 'pairs', 'membership', 'health']}
 
 
@@ -44,14 +44,15 @@ def test_kap_id():
 
 RESEARCH = Path(__file__).resolve().parents[1] / 'research'
 PRODUCERS = {'bist': ['event-study', 'screens', 'quant', 'signal-lab', 'validate-sources', 'health', 'price_checks', 'panel', 'prices', 'price-history',
-                      'statement-registry', 'daily-prices', 'share-history', 'statement_store'],
+                      'statement-registry', 'daily-prices', 'share-history', 'statement_store', 'market-events', 'insider-trades', 'buybacks'],
              'abd': ['backtest', 'pairs', 'membership', 'health']}
 REPO = 'bist' if (RESEARCH / 'statement-registry.py').exists() else 'abd'
 
 
 @pytest.mark.parametrize('script', PRODUCERS[REPO])
 def test_producers_write_the_contract(script):
-    assert 'contract.envelope(' in (RESEARCH / f'{script}.py').read_text()
+    src = (RESEARCH / f'{script}.py').read_text()
+    assert 'contract.envelope(' in src or 'contract.store_envelope(' in src
 
 
 @pytest.mark.parametrize('name', FILES[REPO])
@@ -64,3 +65,9 @@ def test_datasets_with_contract_keys_are_valid(name):
     if not any(k in doc for k in ('methodologyVersion', 'validationStatus', 'limitations')):
         pytest.skip(f'{name}.json predates the contract; its producer adds it on the next run')
     assert contract.check(doc) == []
+
+
+def test_store_envelope_dates_the_newest_record():
+    m = contract.store_envelope('BIST', [{'d': '2026-11-02T10:00'}, {'d': '2026-11-30T18:30'}, {'x': 1}], 'd',
+                                sources=['KAP'], methodology='x@1')
+    assert contract.check(m) == [] and m['asOf'] == '2026-11-30' and m['coverage'] == {'records': 2}
