@@ -63,3 +63,8 @@ def test_cohort_test_weekly_for_short_windows_and_needs_enough_cohorts():
     r = es.cohort_test(events, 'ear', days, (2, 61))
     assert r['cohort'] == 'ay' and r['cohorts'] == 3 and r['t'] is None    # three months: too few
     assert es.cohort_test(events[:5], 'ear', days, (0, 1))['mean'] is None
+
+
+def test_export_carries_the_stable_issuer_id():
+    assert list(es.VARIABLES)[:2] == ['code', 'kap_id']
+    assert all(v is None or v.isdigit() for v in list(es.KAP_IDS.values())[:50])

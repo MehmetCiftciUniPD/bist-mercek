@@ -293,9 +293,13 @@ LABELS = {
 
 
 EXPORT_CSV = DATA / 'event-study-events.csv'
+# Stable issuer ids: every listed code of an issuer maps to its KAP member id.
+KAP_IDS = {c: contract.kap_id(i['kapProfile']) for i in json.loads((DATA / 'kap-universe.json').read_text())['companies']
+           for c in i['codes']} if (DATA / 'kap-universe.json').exists() else {}
 EXPORT_BOOK = DATA / 'event-study-codebook.json'
 VARIABLES = {
-    'code': 'Borsa İstanbul işlem kodu (hisse)',
+    'code': 'Borsa İstanbul işlem kodu (hisse); kod değişebilir, kalıcı anahtar için kap_id',
+    'kap_id': 'KAP üye numarası: şirketin kalıcı kimliği (kod değişse de aynı kalır)',
     'period': 'Mali tablo dönemi (YYYY/A, A = çeyrek sonu ayı)',
     'published': 'KAP ilk yayım zamanı (Europe/Istanbul, ISO 8601)',
     'day0': 'Olay günü: 18:00 öncesi yayımlandıysa o işlem günü, değilse sonraki işlem günü (YYYY-MM-DD)',
@@ -319,7 +323,7 @@ def export(stmts, days):
         w.writerow(cols)
         for e in sorted(stmts, key=lambda e: (e['published'], e['code'])):
             d0 = (datetime(1970, 1, 1) + timedelta(days=days[e['i0']])).date().isoformat()
-            vals = {'code': e['code'], 'period': e['period'], 'published': e['published'], 'day0': d0,
+            vals = {'code': e['code'], 'kap_id': KAP_IDS.get(e['code']), 'period': e['period'], 'published': e['published'], 'day0': d0,
                     'car_pre': e.get('pre'), 'car_ear': e.get('ear'), 'car_h21': e.get('h21'), 'car_h61': e.get('h61'),
                     'car_ear_mm': e.get('ear_mm'), 'car_h21_mm': e.get('h21_mm'), 'car_h61_mm': e.get('h61_mm'),
                     'ear_quintile': e.get('q')}

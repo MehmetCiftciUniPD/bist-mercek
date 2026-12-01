@@ -7,6 +7,8 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = ROOT / 'site' / 'dist'
@@ -202,7 +204,7 @@ def companies():
         code = max(codes, key=lambda c: quotes.get(c, {}).get('marketCap') or -1)
         q = quotes.get(code, {})
         row = {'c': code, 'n': issuer['name'], 'sn': q.get('name'), 's': q.get('sector'), 'seg': issuer['segments'],
-               'kap': issuer['kapProfile'], 'px': q.get('price'), 'mc': q.get('marketCap'), 'pe': q.get('pe'),
+               'kap': issuer['kapProfile'], 'kid': contract.kap_id(issuer['kapProfile']), 'px': q.get('price'), 'mc': q.get('marketCap'), 'pe': q.get('pe'),
                'pb': q.get('pb'), 'ytd': q.get('ytdReturn'), 'wk': q.get('weekReturn'), 'mo': q.get('monthReturn'), 'rt': q.get('return')}
         if len(codes) > 1:
             row['alt'] = [c for c in codes if c != code]
