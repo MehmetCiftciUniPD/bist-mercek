@@ -32,6 +32,39 @@ def fred(series):
         return None
 
 
+MACRO = {'brent': ('DCOILBRENTEU', 'pct'), 'vix': ('VIXCLS', 'diff'), 'us10y': ('DGS10', 'diff')}
+
+
+def fred_history(series):
+    """Daily FRED observations as [(day number, value)]; [] when FRED cannot be reached."""
+    try:
+        req = urllib.request.Request(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}', headers={'User-Agent': 'Mozilla/5.0 (research script)'})
+        out = []
+        for r in csv.reader(io.StringIO(urllib.request.urlopen(req, timeout=30).read().decode())):
+            if len(r) != 2:
+                continue
+            try:
+                out.append(((date.fromisoformat(r[0]) - EPOCH).days, float(r[1])))
+            except ValueError:
+                continue
+        return out
+    except Exception:
+        return []
+
+
+def macro_weekly(weeks, wk):
+    """Weekly change of each MACRO series on the lab's weeks (last observation of the week); None where missing.
+    Changes, not levels: levels of these series trend, and regressing returns on them would be spurious."""
+    out = {}
+    for name, (series, how) in MACRO.items():
+        last = {}
+        for d, v in fred_history(series):
+            last[wk(d)] = v
+        lv = [last.get(w) for w in weeks]
+        out[name] = [None if a is None or b is None else round((b / a - 1) if how == 'pct' else (b - a), 6) for a, b in zip(lv, lv[1:])]
+    return out
+
+
 def build(prices, bench):
     # Series are weekly but not all on the same weekday: align by calendar week (Monday-based).
     wk = lambda d: (d + 3) // 7
@@ -64,7 +97,9 @@ def build(prices, bench):
     # label each week by its Friday
     return {'dates': [(EPOCH + timedelta(days=w * 7 + 1)).isoformat() for w in weeks[1:]], 'tl': out_tl, 'usd': out_usd, 'fx': fxr,
             'bench': {'tl': b_tl, 'usd': b_usd, 'label': 'BIST 100'},
-            'rf': {'usd': fred('DGS3MO'), 'tl': fred('IRSTCI01TRM156N')}}
+            'rf': {'usd': fred('DGS3MO'), 'tl': fred('IRSTCI01TRM156N')},
+            'macro': macro_weekly(weeks, wk),
+            'macroSources': {k: f'FRED {v[0]} ({"haftalık % değişim" if v[1] == "pct" else "haftalık puan değişimi"})' for k, v in MACRO.items()}}
 
 
 def write(out_dir, prices, bench):

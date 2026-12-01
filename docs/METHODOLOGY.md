@@ -125,12 +125,16 @@ signal; nothing is estimated silently; results that use estimates say how many.
 
 ## 7. Scenarios (portfolio lab)
 
-`site/static/scenario.js`: the chosen mix's weekly returns (TL or USD) are regressed on the same
-weeks' BIST 100 return and USD/TRY change (OLS with an intercept). A scenario's estimated move is
-the slopes times the shocks, applied as a one-week move; the intercept (drift) is left out. The
-95% band is for the mean response; the residual volatility shows how far a single week can
-deviate. It is a description of past co-movement, not a forecast; there is no inflation or
-interest-rate shock, because the site has no exposure data that would support one.
+`site/static/scenario.js`: OLS with an intercept, run in the browser.
+- **Inputs.** The chosen mix's weekly returns (TL or USD) are regressed on the same weeks' changes in five factors:
+  - BIST 100 return and USD/TRY change (Yahoo);
+  - Brent return, VIX point change and US 10-year yield point change (FRED DCOILBRENTEU, VIXCLS, DGS10, built into `lab.json` by `lab_data.py`).
+  Changes, not levels, so trending series do not create spurious regressions.
+- **Estimate.** A scenario's estimated move is the slopes times the shocks, applied as a one-week move; the intercept (drift) is left out. The 95% band is for the mean response. The residual volatility shows how far a single week can deviate.
+- **Stability.** The model detail shows each coefficient's t and its value in the first and second half of the sample, so instability is visible (e.g. the US 10-year coefficient).
+- **Sectors.** Equal-weighted sector baskets (at least 5 shares) are estimated the same way.
+- **Missing data.** A factor with fewer than 52 observations (e.g. FRED unreachable at build time) is left out, not zero-filled.
+- **Interpretation.** This describes past co-movement, not a forecast or a causal effect. There is no policy-rate or inflation shock: the site has no weekly, real-time series for them.
 
 ## 8. What is not modelled
 

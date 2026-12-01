@@ -946,43 +946,63 @@ function pfBind(box) {
   box.querySelectorAll('[data-pfdel]').forEach(b => b.addEventListener('click', () => { PF = PF.filter((_, i) => i !== +b.dataset.pfdel); pfSave(); pfRender(); }));
 }
 /* ---------- Portföy Lab: in-browser portfolio optimisation on weekly returns ---------- */
-// Scenario card: how the chosen mix moved with BIST 100 and USD/TRY in the past (weekly OLS, scenario.js).
-const PL_SHOCKS = [['BIST 100 −%10', -0.10, 0], ['Dolar/TL +%10', 0, 0.10], ['Kur şoku: dolar +%15, BIST 100 −%10', -0.10, 0.15], ['BIST 100 +%10', 0.10, 0]];
-let PL_SHOCK = store.get('mercek.plShock', [-0.10, 0]);
+// Scenario card: how the chosen mix moved with market, currency and global factors in the past (weekly OLS, scenario.js).
+// Factors are weekly changes (returns, or point changes for VIX and the US 10-year yield), so trending levels never enter.
+const PL_FACTORS = [['mkt', 'BIST 100', '%'], ['fx', 'Dolar/TL', '%'], ['brent', 'Brent petrol', '%'], ['vix', 'VIX', 'puan'], ['us10y', 'ABD 10 yıllık faiz', 'puan']];
+const PL_SHOCKS = [['BIST 100 −%10', { mkt: -0.10 }], ['Dolar/TL +%10', { fx: 0.10 }], ['Kur şoku: dolar +%15, BIST 100 −%10', { mkt: -0.10, fx: 0.15 }],
+  ['Petrol +%20', { brent: 0.20 }], ['Küresel risk-off: VIX +10, BIST −%8, dolar +%5', { vix: 10, mkt: -0.08, fx: 0.05 }], ['ABD faizi +0,5 puan', { us10y: 0.5 }]];
+let PL_SHOCK = (() => { const v = store.get('mercek.plShock2', null); return v && typeof v === 'object' && !Array.isArray(v) ? v : { mkt: -0.10 }; })();
+const plFactorSeries = D => ({ mkt: D.bench?.[PL.basis], fx: D.fx, brent: D.macro?.brent, vix: D.macro?.vix, us10y: D.macro?.us10y });
+function plSectorBaskets(D, idx) {
+  const by = {};
+  for (const r of rows) { const x = D[PL.basis][r.c]; if (x && r.s) (by[r.s] = by[r.s] || []).push(x); }
+  return Object.entries(by).filter(([, xs]) => xs.length >= 5).map(([sec, xs]) => [sec, idx.map(t => { const v = xs.map(x => x[t]).filter(Number.isFinite); return v.length >= 3 ? v.reduce((a, b) => a + b, 0) / v.length : null; }), xs.length]);
+}
 function plScenario(box, D, idx, X0, w, methodName) {
   if (!box) return;
-  const mkt = D.bench?.[PL.basis], fx = D.fx;
-  if (!mkt || !fx || typeof Scenario === 'undefined') { box.innerHTML = '<h3>Senaryo</h3><p class="note">Endeks ya da kur serisi yok; senaryo hesaplanamadı.</p>'; return; }
-  const Xf = idx.map(t => [mkt[t], fx[t]]);
+  const F = plFactorSeries(D);
+  // A factor without data (e.g. FRED unreachable when the site was built) is left out, not zero-filled.
+  const use = PL_FACTORS.filter(([k]) => Array.isArray(F[k]) && F[k].filter(Number.isFinite).length >= 52);
+  if (!use.some(([k]) => k === 'mkt') || typeof Scenario === 'undefined') { box.innerHTML = '<h3>Senaryo</h3><p class="note">Endeks ya da kur serisi yok; senaryo hesaplanamadı.</p>'; return; }
+  const Xf = idx.map(t => use.map(([k]) => F[k][t]));
   const port = X0.map(r => plDot(w, r));
   const fit = Scenario.ols(port, Xf);
+  const half = Math.floor(idx.length / 2);
+  const f1 = Scenario.ols(port.slice(0, half), Xf.slice(0, half)), f2 = Scenario.ols(port.slice(half), Xf.slice(half));
   const each = PL_BASKET.map((c, i) => [c, Scenario.ols(X0.map(r => r[i]), Xf)]);
+  const sectors = plSectorBaskets(D, idx).map(([sec, y, n]) => [sec, Scenario.ols(y, Xf), n]).filter(x => x[1]);
   const ccy = PL.basis === 'usd' ? 'dolar' : 'TL';
   const pp = v => has(v) ? `${v > 0 ? '+' : v < 0 ? '−' : ''}%${N1.format(Math.abs(v * 100))}` : '—';
+  const shockVec = () => use.map(([k]) => PL_SHOCK[k] || 0);
+  const unitIn = (k, u) => (u === '%' ? 100 : 1);
+  const bi = k => 1 + use.findIndex(([x]) => x === k);
   const draw = () => {
-    const sc = Scenario.scenario(fit, PL_SHOCK);
+    const v = shockVec(), sc = Scenario.scenario(fit, v);
     const lo = sc && sc.move - 1.96 * sc.se, hi = sc && sc.move + 1.96 * sc.se;
-    box.innerHTML = `<h3>Senaryo: piyasa ve kur şokları</h3>
-      <p class="note" style="margin-top:0">"${esc(methodName)}" karışımının ${ccy} bazında haftalık getirileri, aynı haftalardaki BIST 100 (${ccy}) ve dolar/TL değişimine göre bağlanır (${N0.format(fit?.n || 0)} hafta, en küçük kareler). Şok, bir haftalık hareket olarak uygulanır.</p>
-      <div class="chips" style="margin-bottom:8px">${PL_SHOCKS.map(([t, a, b], i) => `<button type="button" class="chip" data-pls="${i}" aria-pressed="${a === PL_SHOCK[0] && b === PL_SHOCK[1]}">${esc(t)}</button>`).join('')}</div>
-      <form class="vform" id="plShockForm" onsubmit="return false">
-        <label class="vf"><span>BIST 100 değişimi (%, ${ccy})</span><input type="number" step="1" min="-60" max="60" id="plS1" value="${Math.round(PL_SHOCK[0] * 100)}"></label>
-        <label class="vf"><span>Dolar/TL değişimi (%)</span><input type="number" step="1" min="-60" max="100" id="plS2" value="${Math.round(PL_SHOCK[1] * 100)}"></label>
-      </form>
+    const same = (a, b) => use.every(([k]) => Math.abs((a[k] || 0) - (b[k] || 0)) < 1e-9);
+    box.innerHTML = `<h3>Senaryo: piyasa, kur ve küresel şoklar</h3>
+      <p class="note" style="margin-top:0">"${esc(methodName)}" karışımının ${ccy} bazında haftalık getirileri, aynı haftalardaki ${use.map(([, t]) => t).join(', ')} değişimlerine göre bağlanır (${N0.format(fit?.n || 0)} hafta, en küçük kareler, haftalık değişimler: düzeylerle sahte ilişki kurulmaz). Şok bir haftalık hareket olarak uygulanır. Bu geçmişteki birlikte hareketin özetidir; tahmin ya da nedensel etki değildir.</p>
+      <div class="chips" style="margin-bottom:8px">${PL_SHOCKS.map(([t, x], i) => `<button type="button" class="chip" data-pls="${i}" aria-pressed="${same(x, PL_SHOCK)}">${esc(t)}</button>`).join('')}</div>
+      <form class="vform" id="plShockForm" onsubmit="return false">${use.map(([k, t, u]) => `<label class="vf"><span>${esc(t)} (${u === '%' ? '%' : 'puan'}${k === 'mkt' ? ', ' + ccy : ''})</span><input type="number" step="any" data-plk="${k}" value="${Math.round((PL_SHOCK[k] || 0) * unitIn(k, u) * 100) / 100}"></label>`).join('')}</form>
       ${sc ? `<p style="font-size:15px">Geçmiş ilişkiye göre bu karışımın tahmini hareketi <b class="num">${pp(sc.move)}</b> <span class="dash">(ortalama tepki için %95 güven aralığı ${pp(lo)} ile ${pp(hi)})</span>. Açıklanan pay R² = ${N2.format(fit.r2)}; kalan haftalık oynaklık ±%${N1.format(fit.residSd * 100)}, yani gerçek hareket bu tahminden kolayca sapabilir.</p>` : '<p class="note">Bu sepet için regresyon kurulamadı (ortak geçmiş çok kısa ya da seriler birebir aynı).</p>'}
+      ${fit ? `<details><summary>Model ayrıntısı: duyarlılıklar, t değerleri, zaman içinde kararlılık</summary><div class="scroll" tabindex="0" role="region" aria-label="Tablo: model katsayıları"><table class="ledger"><thead><tr><th class="l">Etken</th><th>Duyarlılık</th><th>t</th><th>İlk yarı</th><th>İkinci yarı</th></tr></thead><tbody>
+        ${use.map(([k, t, u], j) => `<tr><td class="l">${esc(t)}${u === 'puan' ? ' (1 puan)' : ' (%1)'}</td><td class="num">${N2.format(fit.beta[j + 1] * (u === '%' ? 1 : 100))}${u === '%' ? '' : ' %'}</td><td class="num">${N2.format(fit.beta[j + 1] / fit.se[j + 1])}</td><td class="num">${f1 ? N2.format(f1.beta[j + 1] * (u === '%' ? 1 : 100)) : '—'}</td><td class="num">${f2 ? N2.format(f2.beta[j + 1] * (u === '%' ? 1 : 100)) : '—'}</td></tr>`).join('')}
+        </tbody></table></div><p class="note">%-etkenlerde duyarlılık 1,0: etken %1 değişince karışım ortalamada %1 değişmiş. Puan etkenlerinde: 1 puanlık değişimde karışımın % değişimi. |t| < 2 olan duyarlılıklar istatistiksel olarak sıfırdan ayırt edilemez. İlk ve ikinci yarı farklıysa ilişki zamanla değişmiş demektir. Etkenler birbiriyle ilişkili (ör. VIX ile BIST); tek tek katsayılar bu yüzden oynak olabilir.</p></details>` : ''}
       <div class="scroll" tabindex="0" role="region" aria-label="Tablo: hisse duyarlılıkları"><table class="ledger"><thead><tr><th class="l">Hisse</th><th>BIST 100 duyarlılığı</th><th>Dolar/TL duyarlılığı</th><th>R²</th><th>Bu senaryoda</th></tr></thead><tbody>
-      ${each.map(([c, f]) => { const s1 = Scenario.scenario(f, PL_SHOCK); return `<tr><td class="l">${esc(plLab(c))}</td><td class="num">${f ? N2.format(f.beta[1]) : '—'}</td><td class="num">${f ? N2.format(f.beta[2]) : '—'}</td><td class="num">${f && has(f.r2) ? N2.format(f.r2) : '—'}</td><td>${s1 ? pctCell(s1.move * 100) : DASH}</td></tr>`; }).join('')}
+      ${each.map(([c, f]) => { const s1 = Scenario.scenario(f, v); return `<tr><td class="l">${esc(plLab(c))}</td><td class="num">${f ? N2.format(f.beta[bi('mkt')]) : '—'}</td><td class="num">${f && bi('fx') ? N2.format(f.beta[bi('fx')]) : '—'}</td><td class="num">${f && has(f.r2) ? N2.format(f.r2) : '—'}</td><td>${s1 ? pctCell(s1.move * 100) : DASH}</td></tr>`; }).join('')}
       </tbody></table></div>
-      <p class="note">Duyarlılık 1,0: BIST 100 (ya da dolar) %1 değişince hisse ortalamada %1 değişmiş. Doğrusal ve geçmişe dayalıdır: büyük şoklarda ilişkiler bozulabilir, yeni bir bilgi ya da politika değişikliği bu tahmini geçersiz kılar. Tahmin değil, geçmişteki birlikte hareketin özetidir.</p>`;
-    box.querySelectorAll('[data-pls]').forEach(b => b.addEventListener('click', () => { const x = PL_SHOCKS[+b.dataset.pls]; PL_SHOCK = [x[1], x[2]]; store.set('mercek.plShock', PL_SHOCK); draw(); }));
-    box.querySelectorAll('#plS1, #plS2').forEach(inp => inp.addEventListener('change', () => {
-      const a = parseFloat($('plS1').value), b = parseFloat($('plS2').value);
-      if (Number.isFinite(a) && Number.isFinite(b) && Math.abs(a) <= 60 && b >= -60 && b <= 100) { PL_SHOCK = [a / 100, b / 100]; store.set('mercek.plShock', PL_SHOCK); draw(); }
+      ${sectors.length ? `<details><summary>BIST sektörleri bu senaryoda (eşit ağırlıklı sektör sepetleri)</summary><div class="scroll" tabindex="0" role="region" aria-label="Tablo: sektör duyarlılıkları"><table class="ledger"><thead><tr><th class="l">Sektör</th><th>Hisse</th><th>BIST 100</th><th>Dolar/TL</th><th>R²</th><th>Bu senaryoda</th></tr></thead><tbody>
+        ${sectors.map(([sec, f, n]) => [sec, f, n, Scenario.scenario(f, v)]).sort((a, b) => (b[3]?.move ?? -9) - (a[3]?.move ?? -9)).map(([sec, f, n, s1]) => `<tr><td class="l">${esc(sec)}</td><td class="num">${n}</td><td class="num">${N2.format(f.beta[bi('mkt')])}</td><td class="num">${bi('fx') ? N2.format(f.beta[bi('fx')]) : '—'}</td><td class="num">${has(f.r2) ? N2.format(f.r2) : '—'}</td><td>${s1 ? pctCell(s1.move * 100) : DASH} <span class="dash">±${s1 ? N1.format(1.96 * s1.se * 100) : '—'}</span></td></tr>`).join('')}
+      </tbody></table></div></details>` : ''}
+      <p class="note">Kaynaklar: BIST 100 ve dolar/TL Yahoo Finance; ${use.filter(([k]) => D.macroSources?.[k]).map(([k]) => esc(D.macroSources[k])).join(', ')}. Doğrusal ve geçmişe dayalıdır: büyük şoklarda ilişkiler bozulabilir, bir politika değişikliği bu tahmini geçersiz kılar. Politika faizi ve enflasyon şoku yok: sitede bunları haftalık ve dönemine uygun (gerçek zamanlı) veren bir seri yok.</p>`;
+    box.querySelectorAll('[data-pls]').forEach(b => b.addEventListener('click', () => { PL_SHOCK = { ...PL_SHOCKS[+b.dataset.pls][1] }; store.set('mercek.plShock2', PL_SHOCK); draw(); }));
+    box.querySelectorAll('[data-plk]').forEach(inp => inp.addEventListener('change', () => {
+      const k = inp.dataset.plk, u = PL_FACTORS.find(f => f[0] === k)[2], x = parseFloat(inp.value);
+      if (Number.isFinite(x) && Math.abs(x) <= (u === '%' ? 100 : 50)) { PL_SHOCK = { ...PL_SHOCK, [k]: x / unitIn(k, u) }; store.set('mercek.plShock2', PL_SHOCK); draw(); }
     }));
   };
   draw();
 }
-
 let PLAB = null, plabP = null;
 let PL_BASKET = store.get('mercek.basket', []);
 const PL = { basis: store.get('mercek.plBasis', 'usd'), cap: 0.35, method: 'maxsharpe', rfUser: null };
@@ -1710,7 +1730,8 @@ function openCode(code) {
 function syncChips() {
   const md = $('moreFilters'); if (md && !md.dataset.bound) { md.dataset.bound = 1; md.addEventListener('toggle', () => store.set('mercek.filtersOpen', md.open)); }
   const ac = $('activeCount'); if (ac) ac.textContent = state.screens.size ? `(${state.screens.size} seçili)` : '';
-  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === 'all' ? !state.screens.size : state.screens.has(c.dataset.k)));
+  // Only screen chips (data-k) are toggles; other .chip buttons and labels are plain actions.
+  document.querySelectorAll('.chip[data-k]').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === 'all' ? !state.screens.size : state.screens.has(c.dataset.k)));
   const box = $('savedBox'); if (box) box.querySelector('#saveScreen').disabled = !state.screens.size;
 }
 let SAVED = store.get('mercek.screens', []);
