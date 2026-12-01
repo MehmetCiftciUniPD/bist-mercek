@@ -69,7 +69,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - the run-summary step ran.
 - ABD's scheduled run of 30 Nov 22:17 never started (the last ABD run was 28 Nov), so the ABD checks wait for tonight's run or a manual run by the owner.
 
-## Round 2026-12-01 21:18 UTC (health)
+## Round 2026-12-01 21:18 UTC (health; deployed 20261201-212001)
 - The BIST 19:36 run succeeded: SMC merge, price checks and new contract producers all worked.
 - `daily-summary.py` crashed on an OpenRouter error body that had no `choices` (pre-existing bug). It now falls through to the next model and keeps the facts (tested).
 - Two late sources, both caused by their publishers and correctly flagged:
