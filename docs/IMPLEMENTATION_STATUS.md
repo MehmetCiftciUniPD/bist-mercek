@@ -101,7 +101,11 @@ Financial and statistical correctness first (master prompt §27); states use §2
      - An academic export: `event-study-events.csv` (10,539 events) plus `event-study-codebook.json` with definitions, provenance, missing-value and inclusion rules, and Python/R/Stata read lines.
      - The MAX (lottery) screen (Bali, Cakici & Whitelaw 2011): no effect on BIST, −0.14%/month, t −0.3; the ±10% limit caps MAX.
      - The results appear after the next CI run with fresh daily data; the local run used an older, intraday cache.
-   - Remaining: buyback and analyst-revision events (the buyback record starts 2026-10-19, too short yet); abnormal volume and attention proxies; panel regressions with firm and time fixed effects and clustered standard errors.
+   - Panel regression (`panel.py`; synthetic-panel tests recover known coefficients): 15,518 stock-months.
+     - Main model with month effects and two-way clustered errors, run on the full sample and both halves; firm effects shown only as a check (dynamic-panel bias).
+     - Abnormal volume is included as the attention proxy; it is not significant.
+     - The only robust result is 52-week-high proximity (+0.93%/month per SD, t 2.50). Results are on the event-study page, with a CSV of the observations.
+   - Remaining: buyback and analyst-revision events (the buyback record starts 2026-10-19, too short yet).
 8. **§23 Macro scenarios** — Mostly done (deployed 20261201-002408, verified live).
    - Done: Brent, VIX and the US 10-year yield (FRED, weekly changes) alongside BIST 100 and USD/TRY in the scenario card; presets for an oil shock, a global risk-off and a US rate rise; a coefficient table with t and half-sample stability; equal-weighted BIST sector sensitivities; factors without data are left out.
    - Remaining: TCMB policy rate and Turkish inflation (EVDS needs a key; no weekly real-time series); vintage (ALFRED) data for predictive research; local projections / distributed lags; US sector sensitivities on the ABD site.

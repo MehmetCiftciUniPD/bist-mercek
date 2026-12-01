@@ -675,6 +675,62 @@ Contract: not yet (see `research/contract.py`)
     - `monthReturn`: number
     - `ytdReturn`: number
 
+## `panel.json` (3 KB)
+
+Contract: valid · `panel@1` · validation `passed` · as of 2026-10-01
+
+- `schemaVersion`: number
+- `market`: string
+- `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `observations`: number
+  - `firms`: number
+  - `months`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
+- `variables`: object
+  - `mom`: string
+  - `hi52`: string
+  - `max`: string
+  - `abvol`: string
+  - `rev`: string
+- `from`: string
+- `to`: string
+- `dependent`: string
+- `scaling`: string
+- `se`: string
+- `main`: string
+- `models`: object
+  - `month`: object
+    - `n`: number
+    - `firms`: number
+    - `months`: number
+    - `within_r2`: number
+    - `coef`: object
+  - `before2025`: object
+    - `n`: number
+    - `firms`: number
+    - `months`: number
+    - `within_r2`: number
+    - `coef`: object
+  - `from2025`: object
+    - `n`: number
+    - `firms`: number
+    - `months`: number
+    - `within_r2`: number
+    - `coef`: object
+  - `twoway`: object
+    - `n`: number
+    - `firms`: number
+    - `months`: number
+    - `within_r2`: number
+    - `coef`: object
+- `export`: object
+  - `csv`: string
+
 ## `price-anomalies.json` (38 KB)
 
 Contract: valid · `price-checks@1` · validation `passed` · as of 2026-11-30

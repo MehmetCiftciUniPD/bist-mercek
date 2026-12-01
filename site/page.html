@@ -1358,6 +1358,22 @@ function evChart(C) {
   return `<figure class="stchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Açıklama gününe göre ortalama birikimli fazla getiri"><line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--muted)"/>${ticks}${yt}${paths}</svg>
     <figcaption>${lines.map(([k, t, col]) => `<span style="color:${col}">━ ${t}</span> (${N0.format(C[k].n)})`).join(' · ')} · yatay eksen: açıklamadan bu yana işlem günü</figcaption></figure>`;
 }
+let PANEL = null;
+const panelGet = () => PANEL || (PANEL = fetch('panel.json').then(x => x.ok ? x.json() : null).catch(() => null));
+async function renderPanel() {
+  const box = $('evPanel'); if (!box) return;
+  const P = await panelGet();
+  if (!P?.models?.month) { box.innerHTML = ''; return; }
+  const M = P.models, V = Object.keys(P.variables);
+  const cell = c => c ? `${pctCell(c.b * 100)} <span class="dash">t ${has(c.t) ? N2.format(c.t) : '—'}</span>` : DASH;
+  const tb = t => !has(t) ? '' : Math.abs(t) >= 2 ? ' style="font-weight:600"' : '';
+  box.innerHTML = `<h3>Panel regresyonu: hangi özellik sonraki ayın getirisiyle ilişkili?</h3>
+    <p class="note" style="margin-top:0">${N0.format(M.month.n)} hisse-ay gözlemi (${N0.format(M.month.firms)} hisse, ${esc(P.from)} – ${esc(P.to)}, her ay en az işlem gören %30 dışarıda). Bağımlı değişken: sonraki ayın getirisi. ${esc(P.scaling)}. Ana model ay sabit etkili (o ayın piyasa hareketi çıkar). Standart hatalar: ${esc(P.se)}.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Tablo: panel regresyonu"><table class="ledger"><thead><tr><th class="l">Değişken</th><th>Ana model</th><th>2025 öncesi</th><th>2025 ve sonrası</th><th>Firma etkisi de eklenince*</th></tr></thead><tbody>
+    ${V.map(k => `<tr><td class="l">${esc(P.variables[k])}</td><td${tb(M.month.coef[k]?.t)}>${cell(M.month.coef[k])}</td><td>${cell(M.before2025?.coef[k])}</td><td>${cell(M.from2025?.coef[k])}</td><td class="dash">${cell(M.twoway?.coef[k])}</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="note">Katsayı: değişkende bir standart sapmalık farkın sonraki aydaki ortalama getiri farkı; |t| ≥ 2 kalın. *Firma sabit etkisi, geçmiş getiriden kurulan değişkenlerde mekanik bir yanlılık yaratır (dinamik panel); bu sütun yalnızca kontrol içindir. ${P.limitations.map(esc).join(' ')} Gözlem verisi: <a href="${esc(P.export.csv)}" download>CSV</a>.</p>`;
+}
 async function renderEvents() {
   const el = $('viewEvents');
   el.innerHTML = '<h2>Olay çalışması</h2><p class="note">Yükleniyor…</p>';
@@ -1373,6 +1389,7 @@ async function renderEvents() {
   ${evChart(E.curves)}
   ${groups.map(g => `<h3>${esc(g)}</h3><div class="scroll" tabindex="0" role="region" aria-label="Tablo: ${esc(g)}"><table class="ledger"><thead><tr><th class="l">Grup</th><th class="l">Pencere</th><th>Olay / kohort</th><th>Ortalama</th><th>Ortanca</th><th>t (NW)</th><th>q (FDR)</th><th>2025 öncesi</th><th>2025 ve sonrası</th></tr></thead><tbody>${E.tests.filter(t => t.event === g).map(row).join('')}</tbody></table></div>`).join('')}
   ${E.robustness ? `<h3>Sağlamlık: piyasa modeli</h3><p class="note">${esc(E.robustness.model)}. Aynı testler, kendi yanlış keşif ailesinde.</p><div class="scroll" tabindex="0" role="region" aria-label="Tablo: piyasa modeli"><table class="ledger"><thead><tr><th class="l">Grup</th><th class="l">Pencere</th><th>Olay / kohort</th><th>Ortalama</th><th>t (NW)</th><th>q (FDR)</th></tr></thead><tbody>${E.robustness.tests.map(t => `<tr><td class="l wrap">${esc(t.group)}</td><td class="l">${esc(t.window)}</td><td class="num">${N0.format(t.n)}</td><td>${has(t.mean) ? pctCell(t.mean * 100) : DASH}</td><td class="num">${tcell(t.t)}</td><td class="num">${has(t.q) ? (t.q <= SIG_Q ? `<b>${fq(t.q)}</b>` : fq(t.q)) : DASH}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  <div id="evPanel"></div>
   ${E.export ? `<p class="note">Araştırma için olay düzeyinde veri: <a href="${esc(E.export.csv)}" download>CSV</a> ve <a href="${esc(E.export.codebook)}" target="_blank" rel="noopener">değişken sözlüğü</a> (tanımlar, kaynak, kapsam, eksik değer açıklaması; Python, R ve Stata ile okunur).</p>` : ''}
   <div class="risk soft"><b>Nasıl okunur, sınırlar</b><ul>
     <li>Ortalama, takvim kohortlarının (kısa pencerelerde hafta, uzun pencerelerde ay; fark testinde bilanço dönemi) ortalamasıdır; t bu kohortlar üzerinden Newey-West ile hesaplanır, çünkü aynı günlerde açıklanan bilançolar birbirinden bağımsız değildir. |t| ≥ 2 kalın; q, sayfadaki tüm testler için yanlış keşif oranına göre düzeltilmiş p-değeridir (q ≤ ${N2.format(SIG_Q)} kalın). Ortalamalar %1/%99 uçlardan kırpılmıştır.</li>
@@ -1381,6 +1398,7 @@ async function renderEvents() {
     <li>Yalnızca bugün işlem gören şirketler var (hayatta kalanlar yanlılığı). İçeriden alım verisi Eylül 2026'da başladığından kısa örneklemdir ve fon tasfiyesi dönemine denk gelir; keşif amaçlıdır.</li>
     <li>Kaynaklar: ${M.sources.map(esc).join(', ')}. Hesap: <code>research/event-study.py</code>, ${esc(new Date(E.generatedAt).toLocaleString('tr-TR'))}.</li>
   </ul></div>`;
+  renderPanel();
 }
 // ---------- Strategy builder (rules as JSON; engine in strategy.js) ----------
 const ST_KIND = { price: 'Fiyat', sma: 'Basit ortalama', ema: 'Üstel ortalama', rsi: 'RSI', roc: 'Getiri %', high: 'Zirveden uzaklık %', low: 'Dipten uzaklık %', value: 'Sayı' };

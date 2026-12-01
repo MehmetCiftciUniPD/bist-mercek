@@ -99,6 +99,14 @@ signal; nothing is estimated silently; results that use estimates say how many.
   - Inference uses calendar cohorts (weeks for short windows, months otherwise) with NW t and
     BH q.
   - Reaction quintiles use the **previous** period's breakpoints, so the group is known at day +1.
+- **Panel regression** (`panel.py`). Stock-month panel (liquid 70%, final closes, flagged series
+  trimmed). Next month's return is regressed on month-end characteristics, each z-scored within the
+  month: 12-1 momentum, closeness to the 52-week high, MAX, abnormal volume and last month's return.
+  The main model has month fixed effects (a cross-sectional reading) and standard errors clustered
+  by firm and month (Cameron, Gelbach & Miller 2011); it is also run before and from 2025.
+  Adding firm fixed effects is shown only as a check: with regressors built from a share's own past
+  returns it is biased (dynamic panel). Result on 2026-12-01: only the 52-week-high proximity is
+  significant, +0.93%/month per SD, t 2.50, and positive in both halves.
 - **ABD backtests** (`abd-mercek/research/backtest.py`). Monthly price-only rules on each date's
   S&P 500 members. The same rules on today's members are kept as a comparison, showing how much
   survivorship and look-ahead flatter them.
