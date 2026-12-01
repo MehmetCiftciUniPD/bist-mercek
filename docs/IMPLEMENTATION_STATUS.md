@@ -81,7 +81,7 @@ Financial and statistical correctness first (master prompt §27); states use §2
      - The MAX (lottery) screen (Bali, Cakici & Whitelaw 2011): no effect on BIST, −0.14%/month, t −0.3; the ±10% limit caps MAX.
      - The results appear after the next CI run with fresh daily data; the local run used an older, intraday cache.
    - Remaining: buyback and analyst-revision events (the buyback record starts 2026-10-19, too short yet); abnormal volume and attention proxies; panel regressions with firm and time fixed effects and clustered standard errors.
-8. **§23 Macro scenarios** — Mostly done (see the release row).
+8. **§23 Macro scenarios** — Mostly done (deployed 20261201-002408, verified live).
    - Done: Brent, VIX and the US 10-year yield (FRED, weekly changes) alongside BIST 100 and USD/TRY in the scenario card; presets for an oil shock, a global risk-off and a US rate rise; a coefficient table with t and half-sample stability; equal-weighted BIST sector sensitivities; factors without data are left out.
    - Remaining: TCMB policy rate and Turkish inflation (EVDS needs a key; no weekly real-time series); vintage (ALFRED) data for predictive research; local projections / distributed lags; US sector sensitivities on the ABD site.
 9. **§15 Shared design system** — Not started. Shared specifications (typography, colors, number formats, tables, charts, risk and confidence indicators) while the two sites stay separate.
