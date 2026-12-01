@@ -376,6 +376,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 <script src="strategy.js"></script>
 <script src="scenario.js"></script>
 <script src="portfolio.js"></script>
+<script src="walkforward.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1050,18 +1051,43 @@ function plLedoitWolf(X) {
   b2 = Math.min(b2 / (T * T), d2); const k = d2 ? b2 / d2 : 0;
   return { S: S.map((r, i) => r.map((v, j) => (1 - k) * v + (i === j ? k * mu : 0))), shrink: k };
 }
-function plOptimise(mu, C, cap, rf) {
+function plOptimise(mu, C, cap, rf, fast = false) {
+  // fast: fewer frontier points and iterations, for the walk-forward test that refits ~26 times.
+  const K = fast ? 0.2 : 1, STEP = fast ? 0.5 : 0.1;
   const n = mu.length, eq = Array(n).fill(1 / n);
   let L = 0; { let v = Array(n).fill(1); for (let i = 0; i < 50; i++) { const u = plMv(C, v), nn = Math.hypot(...u); v = u.map(x => x / nn); L = nn; } }
   const st = w => { const r = plDot(w, mu), vol = Math.sqrt(Math.max(plDot(w, plMv(C, w)), 1e-12)); return { r, vol, sharpe: (r - rf) / vol }; };
-  const solve = lam => { let w = eq.slice(); const lr = 1 / (2 * lam * L + 1e-9); for (let it = 0; it < 1500; it++) { const g = plMv(C, w); w = plProject(w.map((x, i) => x + lr * (mu[i] - 2 * lam * g[i])), cap); } return w; };
-  let wmv = eq.slice(); { const lr = 1 / (2 * L); for (let it = 0; it < 3000; it++) { const g = plMv(C, wmv); wmv = plProject(wmv.map((x, i) => x - lr * 2 * g[i]), cap); } }
-  const fr = []; for (let e = -1; e <= 3; e += 0.1) { const w = solve(Math.pow(10, e)); fr.push({ w, ...st(w) }); }
+  const solve = lam => { let w = eq.slice(); const lr = 1 / (2 * lam * L + 1e-9); for (let it = 0; it < 1500 * K; it++) { const g = plMv(C, w); w = plProject(w.map((x, i) => x + lr * (mu[i] - 2 * lam * g[i])), cap); } return w; };
+  let wmv = eq.slice(); { const lr = 1 / (2 * L); for (let it = 0; it < 3000 * K; it++) { const g = plMv(C, wmv); wmv = plProject(wmv.map((x, i) => x - lr * 2 * g[i]), cap); } }
+  const fr = []; for (let e = -1; e <= 3; e += STEP) { const w = solve(Math.pow(10, e)); fr.push({ w, ...st(w) }); }
   fr.push({ w: wmv, ...st(wmv) }); fr.sort((a, b) => a.vol - b.vol);
   const best = fr.reduce((a, b) => (b.sharpe > a.sharpe ? b : a));
   let wrp = eq.slice();
-  for (let it = 0; it < 600; it++) { const g = plMv(C, wrp), tot = plDot(wrp, g); wrp = wrp.map((x, i) => x * Math.sqrt((tot / n) / Math.max(x * g[i], 1e-12))); const s = wrp.reduce((a, b) => a + b, 0); wrp = wrp.map(x => x / s); }
+  for (let it = 0; it < 600 * K; it++) { const g = plMv(C, wrp), tot = plDot(wrp, g); wrp = wrp.map((x, i) => x * Math.sqrt((tot / n) / Math.max(x * g[i], 1e-12))); const s = wrp.reduce((a, b) => a + b, 0); wrp = wrp.map(x => x / s); }
   return { methods: { equal: eq, minvar: wmv, maxsharpe: best.w, riskparity: wrp }, frontier: fr, st };
+}
+// The lab's estimation steps (demeaned Ledoit-Wolf covariance, half-shrunk mean) on one window, fast optimiser.
+function plFit(Xe, cap, rf) {
+  const N = Xe[0].length, T = Xe.length, means = Array.from({ length: N }, (_, i) => Xe.reduce((a, r) => a + r[i], 0) / T);
+  const { S } = plLedoitWolf(Xe.map(r => r.map((v, i) => v - means[i])));
+  const C = S.map(r => r.map(v => v * 52)), muRaw = means.map(m => (1 + m) ** 52 - 1), grand = muRaw.reduce((a, b) => a + b, 0) / N;
+  return plOptimise(muRaw.map(m => 0.5 * m + 0.5 * grand), C, cap, rf, true).methods;
+}
+// Out-of-sample card: weights chosen on the previous 52 weeks only, held 4 weeks, costs per unit of turnover.
+function plWalkForward(box, X0, rf, MS, ccy) {
+  if (!box || typeof WalkForward === 'undefined') return;
+  const cost = 0.002;
+  const res = WalkForward.run(X0, Xe => plFit(Xe, PL.cap, rf), { est: 52, hold: 4, cost });
+  if (!res) { box.innerHTML = '<h3>Örneklem dışı sınama</h3><p class="note">Ortak geçmiş 56 haftadan kısa; ileriye yürüyen sınama yapılamadı.</p>'; return; }
+  const st = Object.fromEntries(PL_METHODS.map(([k]) => [k, WalkForward.stats(res.methods[k].returns, rf)]));
+  const to = k => res.methods[k].turnover.slice(1).reduce((a, b) => a + b, 0) / Math.max(res.methods[k].turnover.length - 1, 1);
+  const best = PL_METHODS.map(([k]) => k).filter(k => st[k]?.sharpe != null).sort((a, b) => st[b].sharpe - st[a].sharpe)[0];
+  box.innerHTML = `<h3>Örneklem dışı sınama (ileriye yürüyen)</h3>
+    <p class="note" style="margin-top:0">Her 4 haftada bir ağırlıklar yalnızca <b>önceki 52 haftayla</b> seçildi ve sonraki 4 hafta tutuldu (${N0.format(res.rebalances)} yeniden dengeleme, ${N0.format(st.equal?.weeks || 0)} hafta, ${ccy} bazında). Her dengelemede devir başına %${N1.format(cost * 100)} maliyet düşüldü. Yukarıdaki tablo ağırlıkları aynı dönemle seçtiği için iyimserdir; bu tablo o gün bilinebilecek olanla yapılanı gösterir.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Tablo: örneklem dışı sonuçlar"><table class="ledger"><thead><tr><th class="l">Yöntem</th><th>Yıllık getiri</th><th>Dalgalanma</th><th>Sharpe</th><th>En büyük düşüş</th><th>Ort. devir</th><th>Örneklem içi Sharpe*</th></tr></thead><tbody>
+    ${PL_METHODS.map(([k, t]) => { const x = st[k]; return `<tr><td class="l">${k === best ? `<b>${esc(t)}</b>` : esc(t)}</td><td>${x ? pctCell(x.ann * 100) : DASH}</td><td class="num">${x ? plPct(x.vol) : '—'}</td><td class="num">${x && has(x.sharpe) ? N2.format(x.sharpe) : '—'}</td><td class="num">${x ? plPct(x.mdd) : '—'}</td><td class="num">${plPct(to(k), 0)}</td><td class="num dash">${has(MS[k]?.sharpe) ? N2.format(MS[k].sharpe) : '—'}</td></tr>`; }).join('')}
+    </tbody></table></div>
+    <p class="note">*Tüm dönemde, aynı dönemle seçilmiş ağırlıklarla (dönemler farklı: bire bir kıyas değil). Bir yöntemin örneklem içi Sharpe'ı dışarıdakinden çok yüksekse ağırlıkları geçmişe uydurulmuş demektir. Dönem kısa (yaklaşık ${N1.format((st.equal?.weeks || 0) / 52)} yıl); yöntemler arasındaki farklar istatistiksel olarak kesin değildir. Hayatta kalanlar yanlılığı: yalnızca bugün işlem gören hisseler.</p>`;
 }
 function plTip(svg, W, H, pts, fmt) {
   // Crosshair tooltip for an SVG line chart: pts = [{x, label, rows: [[name, colour, value]]}]
@@ -1131,12 +1157,15 @@ async function renderLabView() {
    <div class="pl-card"><h3>Etkin sınır</h3><div id="plFront"></div><p class="note">Her nokta bir portföy. Turuncu eğri her risk seviyesinde ulaşılabilecek en iyi getiri; eğrinin altındakiler verimsiz. Gri bulut rastgele portföyler.</p></div>
    <div class="pl-card"><h3>${esc(sel[1])}: geçmiş (başlangıç = 100, ${ccy})</h3><div id="plHist"></div><p class="note">Ağırlıklar aynı dönemle hesaplandığı için iyimser bir tablodur (örneklem içi).</p></div>
    <div class="pl-card"><h3>Korelasyon</h3><div id="plCorr"></div><p class="note">Haftalık getirilerin birlikte hareketi. Koyu mavi: birlikte; kırmızı: ters yönde.</p></div>
+   <div class="pl-card" style="grid-column:1/-1" id="plWf"><h3>Örneklem dışı sınama</h3><p class="note">Hesaplanıyor…</p></div>
    <div class="pl-card" style="grid-column:1/-1" id="plScen"></div>
   </div>
   <p class="note">${N0.format(T)} haftalık getiri, ${esc(D.dates[idx[0]])} – ${esc(D.dates[idx[T - 1]])}. Kovaryans Ledoit-Wolf ile %${N0.format(shrink * 100)} daraltıldı. *Beklenen getiri, tarihsel ortalamanın yarısı ile sepet ortalamasının yarısıdır; tahmin değildir. Risksiz faiz %${N2.format(rf * 100)}.</p>`;
   el.innerHTML = html;
   plBind(el, presets);
   plScenario($('plScen'), D, idx, X0, opt.methods[PL.method], sel[1]);
+  // The walk-forward refits ~26 times: after the first paint, so the page does not wait for it.
+  setTimeout(() => plWalkForward($('plWf'), X0, rf, MS, ccy), 30);
   // frontier
   { const W = 520, H = 280, m = { l: 44, r: 12, t: 10, b: 30 };
     const rnd = []; for (let k = 0; k < 1200; k++) { let w = PL_BASKET.map(() => -Math.log(Math.random())); const s = w.reduce((a, b) => a + b, 0); rnd.push(opt.st(w.map(x => x / s))); }

@@ -123,6 +123,16 @@ signal; nothing is estimated silently; results that use estimates say how many.
   subsidiaries' debt gives no meaningful equity value. The page explains why instead.
 - No target price is shown when a required input is missing.
 
+## 6b. Portfolio lab: out of sample
+
+The optimiser's weights in the main table are fitted on the same three years they are scored on
+(in sample, optimistic). `site/static/walkforward.js` refits every method every 4 weeks on the
+previous 52 weeks only. Each refit uses the same Ledoit-Wolf covariance and half-shrunk mean, with
+a faster optimiser. The weights are held for 4 weeks while they drift with prices, and each
+rebalance pays 0.2% per unit of one-way turnover. The table reports out-of-sample annual return,
+volatility, Sharpe, maximum drawdown and turnover. About two years of out-of-sample weeks are too
+few to rank the methods reliably, and the page says so.
+
 ## 7. Scenarios (portfolio lab)
 
 `site/static/scenario.js`: OLS with an intercept, run in the browser.
