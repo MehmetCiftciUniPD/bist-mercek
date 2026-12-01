@@ -93,7 +93,8 @@ Financial and statistical correctness first (master prompt §27); states use §2
      - Risk: historical VaR/ES at 95% and risk contribution on the current weights; concentration by market, currency and sector.
      - Data: CSV/JSON import and export (bad rows reported, never guessed).
    - Out-of-sample evaluation of the optimisers (2026-12-01; deployed 20261201-105856, verified live): a walk-forward test in the lab (`site/static/walkforward.js`, unit-tested). Every 4 weeks the weights are refitted on the previous 52 weeks only and held for 4, with 0.2% per unit of turnover. It shows OOS return, volatility, Sharpe, drawdown and turnover next to the in-sample Sharpe; for a 10-stock basket it runs in under 1 s.
-   - Remaining: EUR reporting and inflation-adjusted returns (no weekly EUR or CPI series on the site yet); factor and beta exposure; automatic corporate actions (today bonus shares are entered as zero-price buys).
+   - Factor exposure of the holdings: BIST 100 beta and USD/TRY sensitivity, with t and R², from a weekly OLS on today's weights.
+   - Remaining: EUR reporting and inflation-adjusted returns (no weekly EUR or CPI series on the site yet); automatic corporate actions (today bonus shares are entered as zero-price buys).
 7. **§22 Behavioral lab** — Partly done.
    - Done:
      - The event study (statement announcements, insider buys) with a market-model robustness check (α, β on [−250, −31]; drift spread +6.5%, t 6.2, vs market-adjusted +6.1%, t 7.8), in its own FDR family.

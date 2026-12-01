@@ -881,7 +881,9 @@ async function pfRender() {
         const X = idx.map(t => assets.map(x => x[1][t])), pr = X.map(r => plDot(w, r));
         const mu = assets.map((_, i) => X.reduce((a, r) => a + r[i], 0) / X.length);
         const cov = assets.map((_, i) => assets.map((_, j) => X.reduce((a, r) => a + (r[i] - mu[i]) * (r[j] - mu[j]), 0) / (X.length - 1)));
-        risk = { ve: Portfolio.varES(pr, 0.95), rc: Portfolio.riskContrib(w, cov), assets, w, n: idx.length, tot };
+        // Factor exposure of today's holdings: weekly OLS on BIST 100 (TL) and USD/TRY (scenario.js).
+        const fit = typeof Scenario !== 'undefined' && D.bench?.tl ? Scenario.ols(pr, idx.map(t => [D.bench.tl[t], D.fx?.[t]])) : null;
+        risk = { ve: Portfolio.varES(pr, 0.95), rc: Portfolio.riskContrib(w, cov), assets, w, n: idx.length, tot, fit };
       }
     }
   }
@@ -912,7 +914,7 @@ async function pfRender() {
       <tr><td>Yıllık oynaklık / en büyük düşüş (haftalık)</td><td class="num">${has(sd(rTRY)) ? '%' + N0.format(sd(rTRY) * 100) : '—'} / ${rTRY.length ? pct(ddOf(rTRY)) : DASH}</td><td class="num">${has(sd(rUSD)) ? '%' + N0.format(sd(rUSD) * 100) : '—'} / ${rUSD.length ? pct(ddOf(rUSD)) : DASH}</td></tr>
     </tbody></table></div>
     ${held.length ? `<div class="scroll" tabindex="0" role="region" aria-label="Tablo: pozisyonlar"><table class="ledger"><thead><tr><th class="l">Pozisyon</th><th>Adet</th><th>Ort. maliyet</th><th>Son fiyat</th><th>Değer (TL)</th><th>Ağırlık</th><th>Gerçekleşmemiş</th><th>Risk payı</th></tr></thead><tbody>${posRows}</tbody></table></div>` : ''}
-    ${risk?.ve ? `<p>Bugünkü ağırlıklarla son ${N0.format(risk.n)} haftada (TL bazında) haftalık kayıp, haftaların %5'inde <b class="num">%${N1.format(risk.ve.var * 100)}</b> ya da daha fazla oldu (tarihsel VaR %95); o kötü haftaların ortalaması %${N1.format(risk.ve.es * 100)} (beklenen kayıp, ES). Risk payı, her pozisyonun toplam dalgalanmaya katkısıdır.</p>` : ''}
+    ${risk?.ve ? `<p>Bugünkü ağırlıklarla son ${N0.format(risk.n)} haftada (TL bazında) haftalık kayıp, haftaların %5'inde <b class="num">%${N1.format(risk.ve.var * 100)}</b> ya da daha fazla oldu (tarihsel VaR %95); o kötü haftaların ortalaması %${N1.format(risk.ve.es * 100)} (beklenen kayıp, ES). Risk payı, her pozisyonun toplam dalgalanmaya katkısıdır.${risk.fit ? ` Aynı haftalarda TL bazında BIST 100 betası <b class="num">${N2.format(risk.fit.beta[1])}</b> (t ${N1.format(risk.fit.beta[1] / risk.fit.se[1])}), dolar/TL duyarlılığı <b class="num">${N2.format(risk.fit.beta[2])}</b> (t ${N1.format(risk.fit.beta[2] / risk.fit.se[2])}); R² ${N2.format(risk.fit.r2)}. Beta 1: BIST 100 %1 değişince portföy ortalamada %1 değişmiş; dolar duyarlılığı 1: dolar %1 artınca portföy TL değeri %1 artmış.` : ''}</p>` : ''}
     <div class="pl-grid">${concHtml('Piyasa', conc((k, p) => (p.market === 'US' ? 'ABD' : 'BIST')))}${concHtml('Para birimi', conc((k, p) => p.ccy))}${concHtml('Sektör', conc(k => meta[k]?.sector || '—'))}</div>
     <details><summary>İşlemler (${PF.length})</summary><div class="scroll" tabindex="0" role="region" aria-label="Tablo: işlemler"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">İşlem</th><th class="l">Kod</th><th>Adet</th><th>Fiyat/tutar</th><th>Komisyon</th><th><span class="sr">Sil</span></th></tr></thead><tbody>
       ${PF.map((t, i) => [t, i]).sort((a, b) => b[0].date.localeCompare(a[0].date)).map(([t, i]) => `<tr><td class="l num">${esc(t.date)}</td><td class="l">${PF_TYPE[t.type]}</td><td class="l">${esc(t.code)}${t.market === 'US' ? ' ABD' : ''}</td><td class="num">${N2.format(t.qty)}</td><td class="num">${N2.format(t.price)}</td><td class="num">${N2.format(t.fee || 0)}</td><td><button type="button" class="chip" data-pfdel="${i}" aria-label="İşlemi sil">Sil</button></td></tr>`).join('')}
