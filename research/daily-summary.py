@@ -77,9 +77,13 @@ def comment(f):
         try:
             with urllib.request.urlopen(request, timeout=120) as response:
                 reply = json.load(response)
-        except OSError:
+        except (OSError, ValueError):
             continue
-        choice = reply['choices'][0]
+        # An error body (rate limit, quota, provider error) has no choices: try the next model.
+        choices = reply.get('choices') if isinstance(reply, dict) else None
+        if not choices or not isinstance(choices[0], dict) or not isinstance(choices[0].get('message'), dict):
+            continue
+        choice = choices[0]
         text = (choice['message'].get('content') or '').strip()
         if choice.get('finish_reason') == 'stop' and len(text) > 200 and not reply.get('usage', {}).get('cost'):
             return text, reply.get('model') or model
