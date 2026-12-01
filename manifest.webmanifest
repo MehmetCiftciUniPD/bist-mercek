@@ -1,0 +1,16 @@
+{
+  "name": "Mercek · BIST",
+  "short_name": "Mercek",
+  "description": "Borsa İstanbul için bilançolar, KAP olayları, aracı kurum görüşleri, takas ve faktör analizi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f4f6",
+  "theme_color": "#0b5c6e",
+  "lang": "tr",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
