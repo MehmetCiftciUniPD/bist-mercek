@@ -58,9 +58,12 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
-1. **§25 Deployment reliability** — Partly done:
-   - Done: a publish guard keeps the live site (last known good) when the build loses more than 10% of companies or 20% of the files in a directory; CI fast-forwards to the latest main before publishing; a hand data push uses a lease; the SMC and live.json safeguards are kept.
-   - Remaining: a per-run summary of collection, validation and publication status, and deduplicated issue alerts for BIST.
+1. **§25 Deployment reliability** — Done (round of 2026-12-01 03:18 UTC; see the release row).
+   - A publish guard keeps the live site, the last known good one, when the build loses more than 10% of companies or 20% of the files in a directory.
+   - CI fast-forwards to the latest main before publishing.
+   - A hand data push uses a lease; the SMC and live.json safeguards are kept.
+   - Every CI run ends with a summary (`research/run_summary.py`, identical in both repos) that keeps collection, recording, validation and publication apart. A guard refusal is written to the same summary.
+   - Persistent failures open or update a single GitHub issue (`health.py --issue`, deduplicated by title).
 2. **§16 Legacy vs active BIST architecture** — Done: `AGENTS.md` (BIST) rewritten around the active static site, with the private app kept as a protected section; ABD `AGENTS.md` updated (release, rollback, smoke test, publish guard, membership); dependency map in `docs/ARCHITECTURE.md`; handover note recorded.
 3. **§24 Shared data contract** — Partly done:
    - Done (deployed: BIST 20261130-222418, ABD 20261130-222930): `research/contract.py` (identical in both repos) with tests. Envelope on the BIST outputs `event-study`, `screens`, `quant`, `signal-lab`, `validation-report`, `data-confidence` and `health`, and on the ABD outputs `backtest`, `pairs`, `membership` and `health`. `docs/DATA_SCHEMA.md` shows which files carry it.
