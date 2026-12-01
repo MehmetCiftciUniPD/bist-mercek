@@ -13,6 +13,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 SOURCE = 'https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Temel-Degerler-Ve-Oranlar.aspx'
@@ -102,7 +104,11 @@ def main():
     if known < len(baseline) * 0.9 or with_ratio < len(priced) * 0.8:
         sys.exit(f'Sayfa eksik görünüyor ({len(priced)} fiyat, {known} bilinen kod, {with_ratio} çarpan); eski dosya korundu.')
     now = datetime.now(ISTANBUL)
-    OUT.write_text(json.dumps({'date': last_close(now), 'fetchedAt': now.isoformat(timespec='minutes'), 'source': SOURCE,
+    meta = contract.envelope('BIST', as_of=last_close(now), sources=['İş Yatırım temel değerler ve oranlar tablosu'],
+                             coverage={'rows': len(companies), 'priced': len(priced), 'withRatios': with_ratio},
+                             validation='passed', methodology='prices@1',
+                             limitations=['Fiyat ve çarpanlar İş Yatırım tablosundandır; bağımsız denetim health.py ve validate-sources.py\'dedir.'])
+    OUT.write_text(json.dumps({**meta, 'date': last_close(now), 'fetchedAt': now.isoformat(timespec='minutes'), 'source': SOURCE,
                                'companies': companies}, ensure_ascii=False, indent=1) + '\n')
     print(f'{len(companies)} satır · {len(priced)} fiyat · son kapanış {last_close(now)} · çekim {now:%d.%m.%Y %H:%M}')
 

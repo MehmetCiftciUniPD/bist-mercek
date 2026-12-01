@@ -34,6 +34,8 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 API = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?range=5y&interval=1wk'
@@ -209,7 +211,13 @@ def main():
     priced = sum(1 for code in codes if prices.get(code))
     if not args.limit and len(kept) < priced * 0.8:
         sys.exit(f'Yalnızca {len(kept)}/{priced} seri doğrulandı; eski dosya korundu.')
-    out = {'source': 'https://finance.yahoo.com', 'fetchedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['Yahoo Finance haftalık kapanış'],
+                             coverage={'series': len(kept), 'gaps': len(gaps), 'priced': priced},
+                             validation='partial' if args.limit or len(gaps) > 0.05 * max(priced, 1) else 'passed',
+                             methodology='price-history@1',
+                             limitations=['Bölünmelere göre düzeltilmiş, temettüye göre düzeltilmemiş haftalık kapanış.',
+                                          'Fiyat sınırı dışı sıçramalar backtest\'lerde price_checks.py ile ayıklanır; grafiklerde ham seri görünür.'])
+    out = {**meta, 'source': 'https://finance.yahoo.com', 'fetchedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
            'interval': '1wk', 'reference': market['date'],
            'note': 'Haftalık kapanış, bölünmelere göre düzeltilmiş, nominal TL; temettüye göre düzeltilmemiştir. Tarihler 1970-01-01 gününden itibaren gün sayısıdır.',
            'companies': dict(sorted(kept.items()))}
@@ -220,7 +228,10 @@ def main():
         if found:
             marks[name] = {'label': label, 'symbol': symbol, **found}
     if len(marks) == len(BENCHMARKS):
-        (DATA / 'benchmarks.json').write_text(json.dumps({'source': 'https://finance.yahoo.com', 'interval': '1wk', 'series': marks},
+        bmeta = contract.envelope('BIST', as_of=market['date'], sources=['Yahoo Finance haftalık kapanış (XU100.IS, TRY=X, altın)'],
+                                  coverage={'series': len(marks)}, validation='passed', methodology='benchmarks@1',
+                                  limitations=['Haftalık kapanış; dolar/TL ve altın Yahoo kotasyonudur.'])
+        (DATA / 'benchmarks.json').write_text(json.dumps({**bmeta, 'source': 'https://finance.yahoo.com', 'interval': '1wk', 'series': marks},
                                                          ensure_ascii=False, separators=(',', ':')) + '\n')
     else:
         print('Karşılaştırma serileri eksik geldi; eski dosya korundu.')
