@@ -1,0 +1,83 @@
+// Portfolio engine against hand-computed cases. Run: node tests/frontend/portfolio.test.cjs
+const assert = require('assert');
+require('../../site/static/portfolio.js');
+const P = globalThis.Portfolio || require('../../site/static/portfolio.js');
+const near = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${a} != ${b}`);
+const T = (date, market, code, type, qty, price, fee = 0) => ({ date, market, code, type, qty, price, fee });
+
+// --- validation ---
+assert.deepStrictEqual(P.validate(T('2026-01-02', 'BIST', 'THYAO', 'buy', 10, 300)), []);
+assert.ok(P.validate(T('02.01.2026', 'BIST', 'THYAO', 'buy', 10, 300)).length);
+assert.ok(P.validate(T('2026-01-02', 'LSE', 'X', 'buy', 10, 300)).length);
+assert.ok(P.validate(T('2026-01-02', 'BIST', 'THYAO', 'buy', -1, 300)).length);
+assert.ok(P.validate(T('2026-01-02', '', 'EUR', 'deposit', 1, 100)).length);
+assert.deepStrictEqual(P.validate(T('2026-01-02', '', 'TRY', 'deposit', 1, 100)), []);
+
+// --- FIFO lots, fees, realized gain, cash ---
+const txs = [
+  T('2026-01-02', '', 'TRY', 'deposit', 1, 10000),
+  T('2026-01-05', 'BIST', 'ABC', 'buy', 10, 100, 5),     // unit cost 100.5
+  T('2026-02-02', 'BIST', 'ABC', 'buy', 10, 120, 5),     // unit cost 120.5
+  T('2026-03-02', 'BIST', 'ABC', 'sell', 15, 150, 10),   // basis 10*100.5 + 5*120.5 = 1607.5; proceeds 2240
+  T('2026-03-10', 'BIST', 'ABC', 'dividend', 1, 50),
+];
+let L = P.ledger(txs);
+const pos = L.positions['BIST:ABC'];
+assert.strictEqual(pos.qty, 5); near(pos.cost, 5 * 120.5);
+near(L.realized.TRY, 2240 - 1607.5);
+near(L.cash.TRY, 10000 - 1005 - 1205 + 2240 + 50);
+near(L.fees.TRY, 20); near(L.dividends.TRY, 50);
+assert.deepStrictEqual(L.flows.map(f => f.amount), [10000]);
+// Selling more than held is an error, not a short position.
+L = P.ledger([...txs, T('2026-04-01', 'BIST', 'ABC', 'sell', 99, 1)]);
+assert.strictEqual(L.errors.length, 1); assert.strictEqual(L.positions['BIST:ABC'].qty, 5);
+
+// --- implicit funding: a buy without cash is an external flow ---
+L = P.ledger([T('2026-01-05', 'US', 'AAPL', 'buy', 2, 100, 1)]);
+assert.deepStrictEqual(L.flows, [{ day: P.day('2026-01-05'), ccy: 'USD', amount: 201, implicit: true }]);
+near(L.cash.USD, 0);
+
+// --- valuation in two currencies; a missing price gives no value (not zero) ---
+const mixed = [T('2026-01-05', 'BIST', 'ABC', 'buy', 10, 100), T('2026-01-05', 'US', 'XYZ', 'buy', 1, 50)];
+const st = P.ledger(mixed);
+const fx = () => 40;
+let v = P.value(st, P.day('2026-01-09'), k => ({ 'BIST:ABC': 110, 'US:XYZ': 60 }[k]), fx);
+near(v.TRY, 10 * 110 + 60 * 40); near(v.USD, 60 + 1100 / 40);
+assert.deepStrictEqual(P.value(st, P.day('2026-01-09'), k => (k === 'US:XYZ' ? null : 110), fx), { missing: ['US:XYZ'] });
+
+// --- time-weighted return removes the effect of flows; money-weighted does not ---
+// Week 0: deposit 100, value 100. Week 1: value 110 (+10%), then deposit 100 -> 210. Week 2: value 189 (-10%).
+const s = [
+  { day: 0, value: { TRY: 100, USD: 100 }, flow: { TRY: 100, USD: 100 } },
+  { day: 7, value: { TRY: 210, USD: 210 }, flow: { TRY: 100, USD: 100 } },
+  { day: 14, value: { TRY: 189, USD: 189 }, flow: { TRY: 0, USD: 0 } },
+];
+near(P.twr(s, 'TRY'), 1.1 * 0.9 - 1);
+// IRR: -100 at day 0, -100 at day 7, +189 at day 14 -> negative
+const irr = P.xirr([{ day: 0, amount: -100 }, { day: 7, amount: -100 }, { day: 14, amount: 189 }]);
+assert.ok(irr < 0);
+near(P.xirr([{ day: 0, amount: -100 }, { day: 365.25, amount: 110 }]), 0.10, 1e-7);
+
+// --- historical VaR / ES ---
+const rets = Array.from({ length: 100 }, (_, i) => (i - 50) / 1000);    // -5.0% .. +4.9%
+const ve = P.varES(rets, 0.95);
+near(ve.var, 0.046); near(ve.es, (0.05 + 0.049 + 0.048 + 0.047 + 0.046) / 5);
+assert.strictEqual(P.varES([0.01, 0.02]), null);
+
+// --- risk contributions sum to 1; uncorrelated equal-vol assets split equally ---
+const rc = P.riskContrib([0.5, 0.5], [[0.04, 0], [0, 0.04]]);
+near(rc[0], 0.5); near(rc[0] + rc[1], 1);
+const rc2 = P.riskContrib([0.5, 0.5], [[0.09, 0], [0, 0.01]]);
+near(rc2[0], 0.9);
+
+// --- CSV and JSON round trips; bad rows are reported, not guessed ---
+const csv = P.toCSV(txs);
+const back = P.parseCSV(csv);
+assert.deepStrictEqual(back.errors, []); assert.strictEqual(back.txs.length, txs.length);
+const bad = P.parseCSV('date,market,code,type,qty,price,fee\n2026-01-02,BIST,THYAO,buy,abc,300,0\n');
+assert.strictEqual(bad.txs.length, 0); assert.strictEqual(bad.errors.length, 1);
+assert.ok(P.parseCSV('a,b\n1,2').errors.length);
+const js = P.parseJSON(P.toJSON(txs));
+assert.deepStrictEqual(js.errors, []); assert.strictEqual(js.txs.length, txs.length);
+assert.ok(P.parseJSON('{"x":1}').errors.length);
+console.log('portfolio tests passed');

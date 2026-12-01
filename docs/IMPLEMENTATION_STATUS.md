@@ -67,9 +67,13 @@ Financial and statistical correctness first (master prompt §27); states use §2
    - Remaining: the 36 other BIST data files (mostly raw source snapshots) and the other ABD files; a stable company id (KAP member id / CIK) in the site rows; per-observation provenance where it is missing.
 4. **Milestone 2 corporate-action validation** — Done for BIST (deployed 20261130-223543): `price_checks.py` classifies the 634 moves beyond ±10%: 408 gaps, 139 stale closes, 73 unexplained ≥25%, 12 split days and 2 capital events. The 70 flagged shares' series start after the jump in every backtest, and the effect on results is recorded in `METHODOLOGY.md`. Remaining: weekly charts still show the raw series; ABD has no price limit to test against, so it would need a different check.
 5. **ABD data confidence per company (§8)** — Deployed and verified (ABD 20261201-000150). `confidence.py` uses the BIST scale for S&P 500 and Nasdaq: S&P median 88, one company below 60. Without SEC there is no cross-source check, so that component gets 0.6 and the reason is stated. Remaining: SEC comparison once `SEC_USER_AGENT` is set.
-6. **§21 Unified portfolio** — Partly done. Done: one basket with BIST and S&P 500 names, TL/USD views, optimizers and a scenario card.
-   - Missing: positions with lots, dates and cost basis; cash and dividends; transaction costs; realized and unrealized gains; EUR reporting; time- and money-weighted returns; inflation-adjusted returns; historical VaR and expected shortfall; risk contribution; sector, country and currency concentration.
-   - Also missing: out-of-sample evaluation of the optimizers, JSON/CSV import/export, and a versioned, namespaced `localStorage` schema.
+6. **§21 Unified portfolio** — Mostly done (see the release row).
+   - Done: the "Pozisyonlarım" ledger in the portfolio lab (`site/static/portfolio.js`, unit-tested), kept only in the browser under the versioned, namespaced key `mercek.portfolio.v1`.
+     - Transactions: BIST and US shares, buys and sells with FIFO lots and fees, dividends, deposits and withdrawals (a shortfall is funded implicitly and flagged), errors for selling more than held.
+     - Values and returns: TL and USD values at each week's USD/TRY rate; realized and unrealized gains; time-weighted and money-weighted (XIRR) returns; volatility and drawdown.
+     - Risk: historical VaR/ES at 95% and risk contribution on the current weights; concentration by market, currency and sector.
+     - Data: CSV/JSON import and export (bad rows reported, never guessed).
+   - Remaining: EUR reporting and inflation-adjusted returns (no weekly EUR or CPI series on the site yet); factor and beta exposure; out-of-sample evaluation of the optimisers; automatic corporate actions (today bonus shares are entered as zero-price buys).
 7. **§22 Behavioral lab** — Partly done. Done: the event study for statement announcements and insider buys.
    - Missing: a market-model option with an estimation window, buyback and analyst-revision events, and CAAR confidence bands.
    - Missing indicators: 52-week-high anchoring, MAX (lottery), abnormal volume and attention proxies.

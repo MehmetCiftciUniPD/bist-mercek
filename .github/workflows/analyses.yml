@@ -179,6 +179,7 @@ jobs:
           node tests/frontend/valuation.test.cjs
           node tests/frontend/strategy.test.cjs
           node tests/frontend/scenario.test.cjs
+          node tests/frontend/portfolio.test.cjs
           # Frontend smoke test on the site about to be published.
           python research/site.py
           mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y >/dev/null && npm i -q playwright@1.63.0 && npx playwright install --with-deps chromium >/dev/null)

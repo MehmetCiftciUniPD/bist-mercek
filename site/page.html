@@ -375,6 +375,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 <script src="valuation.js"></script>
 <script src="strategy.js"></script>
 <script src="scenario.js"></script>
+<script src="portfolio.js"></script>
 <script>
 (() => {
 'use strict';
@@ -806,6 +807,144 @@ function renderWeekly() {
     box.innerHTML = `<h4>Endeks, dolar, altın</h4><ul class="plain"><li>BIST 100 ${pctCell(ch(S.XU100))}</li><li>Dolar/TL ${pctCell(ch(S.USDTRY))}</li><li>Altın ($) ${pctCell(ch(S.GOLD))}</li></ul><p class="note" style="margin:0">Son iki haftalık kapanış arası.</p>`;
   });
 }
+/* ---------- Pozisyonlarım: transaction ledger (portfolio.js), kept only in this browser ---------- */
+const PF_KEY = 'mercek.portfolio.v1';   // namespaced and versioned; the ABD site shares this origin
+let PF = (() => { const v = store.get(PF_KEY, null); return v && Array.isArray(v.transactions) ? v.transactions : []; })();
+const pfSave = () => store.set(PF_KEY, { schema: 'mercek.portfolio', version: Portfolio.SCHEMA, transactions: PF });
+let PF_MSG = '';   // message that survives the re-render (e.g. rows an import could not read)
+const PF_TYPE = { buy: 'Alış', sell: 'Satış', dividend: 'Temettü', deposit: 'Para yatırma', withdraw: 'Para çekme' };
+const usCache = {};
+const usGet = s => usCache[s] || (usCache[s] = fetch(`../abd-mercek/co/${encodeURIComponent(s)}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
+function pfDownload(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function pfRender() {
+  const box = $('pfHold'); if (!box) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const form = `<form class="alarm" id="pfForm" style="flex-wrap:wrap">
+    <label>Tarih <input type="date" id="pfDate" value="${today}" required></label>
+    <label>İşlem <select id="pfType">${Object.entries(PF_TYPE).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label>
+    <label>Piyasa <select id="pfMkt"><option value="BIST">BIST</option><option value="US">ABD</option></select></label>
+    <label>Kod <input id="pfCode" placeholder="THYAO / AAPL / TRY" autocomplete="off" style="width:110px"></label>
+    <label>Adet <input id="pfQty" type="number" step="any" min="0" style="width:90px"></label>
+    <label>Fiyat / tutar <input id="pfPrice" type="number" step="any" min="0" style="width:100px"></label>
+    <label>Komisyon <input id="pfFee" type="number" step="any" min="0" value="0" style="width:80px"></label>
+    <button class="primary" type="submit">Ekle</button></form>
+    <p class="note" style="margin:2px 0 6px">Para yatırma/çekmede kod TRY ya da USD, adet 1, tutar fiyat alanına. Temettüde adet 1, tutar fiyat alanına (hissenin para biriminde). Bedelsiz ve bölünmede gelen payları 0 fiyatlı alış olarak girin.</p>
+    <p id="pfErr" class="down" role="alert">${esc(PF_MSG)}</p>
+    <p class="chips"><button type="button" class="chip" id="pfCsv">CSV indir</button> <button type="button" class="chip" id="pfJson">JSON indir</button>
+      <label class="chip" style="cursor:pointer">İçe aktar (CSV/JSON)<input type="file" id="pfFile" accept=".csv,.json,text/csv,application/json" hidden></label>
+      ${PF.length ? '<button type="button" class="chip" id="pfClear">Tümünü sil</button>' : ''}</p>`;
+  const head = `<h2 id="pozisyonlarim">Pozisyonlarım</h2><p class="note" style="margin-top:0">İşlemleriniz yalnızca bu tarayıcıda saklanır; sunucuya gitmez, başka cihaza taşınmaz (dışa aktarıp öbür cihazda içe aktarın). TL ve dolar değerleri işlem ve değerleme haftasının kuruyla hesaplanır.</p>`;
+  if (!PF.length) { box.innerHTML = head + form + '<p class="note">Henüz işlem yok.</p>'; pfBind(box); return; }
+  box.innerHTML = head + form + '<p class="note">Hesaplanıyor…</p>';
+  const [B, D] = await Promise.all([benchGet(), plGet()]);
+  const st = Portfolio.ledger(PF);
+  const held = Object.entries(st.positions).filter(([, p]) => p.qty > 1e-9);
+  // Weekly closes per held or ever-held position: BIST prices/<CODE>.json (day numbers), ABD co/<SYM>.json (ISO dates).
+  const keys = [...new Set(PF.filter(t => t.market).map(t => `${t.market}:${t.code}`))];
+  const ser = {}, meta = {};
+  await Promise.all(keys.map(async k => {
+    const [m, c] = k.split(':');
+    if (m === 'BIST') { const p = await (priceCache[c] || (priceCache[c] = fetch(`prices/${c}.json`).then(x => x.ok ? x.json() : null).catch(() => null))); if (p?.d) ser[k] = p; const r = rows.find(x => x.c === c); meta[k] = { sector: r?.s || '—' }; }
+    else { const d = await usGet(c); if (d?.weekly?.d) ser[k] = { d: d.weekly.d.map(Portfolio.day), c: d.weekly.c }; meta[k] = { sector: d?.m?.sector || '—' }; }
+  }));
+  const fxS = B?.USDTRY;
+  const fxAt = d => (fxS ? lookup(fxS, d) : null);
+  const priceAt = (k, d) => (ser[k] ? lookup(ser[k], d) : null);
+  const first = Math.min(...PF.map(t => Portfolio.day(t.date)));
+  const grid = (fxS?.d || []).filter(d => d >= first - 7);
+  const s = Portfolio.series(PF, grid, priceAt, fxAt);
+  const last = [...s].reverse().find(x => x.value) || null;
+  const nowV = last ? Portfolio.value(st, last.day, priceAt, fxAt) : null;
+  const missing = keys.filter(k => !ser[k]);
+  const money = (v, c) => has(v) ? `${N0.format(v)} ${c === 'USD' ? '$' : 'TL'}` : '—';
+  const twr = { TRY: Portfolio.twr(s, 'TRY'), USD: Portfolio.twr(s, 'USD') };
+  const irr = c => { if (!last?.value) return null; const f = s.filter(x => x.flow[c]).map(x => ({ day: x.day, amount: -x.flow[c] })); return Portfolio.xirr([...f, { day: last.day, amount: last.value[c] }]); };
+  // Weekly returns of the value series net of flows, for volatility and drawdown.
+  const wr = c => { const r = []; for (let i = 1; i < s.length; i++) { const a = s[i - 1].value, b = s[i].value; if (a && b && a[c] > 0) r.push((b[c] - s[i].flow[c]) / a[c] - 1); } return r; };
+  const ddOf = r => { let v = 1, pk = 1, m = 0; for (const x of r) { v *= 1 + x; pk = Math.max(pk, v); m = Math.min(m, v / pk - 1); } return m; };
+  const sd = r => { if (r.length < 8) return null; const m = r.reduce((a, b) => a + b, 0) / r.length; return Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / (r.length - 1) * 52); };
+  // Risk of today's holdings on three years of weekly returns (portfolio lab matrix), TL basis.
+  let risk = null;
+  if (D && nowV && !nowV.missing) {
+    const R = D.tl, items = held.map(([k, p]) => [k, R[k.startsWith('US:') ? k : k.slice(5)], nowV.byPos[k]?.TRY]).filter(x => x[1] && has(x[2]));
+    const cashTRY = st.cash.TRY, cashUSD = st.cash.USD * nowV.fx;
+    const assets = [...items.map(([k, r, v]) => [k, r, v]), ...(cashUSD > 0 ? [['Nakit USD', D.fx, cashUSD]] : []), ...(cashTRY > 0 ? [['Nakit TL', D.dates.map(() => 0), cashTRY]] : [])];
+    const tot = assets.reduce((a, x) => a + x[2], 0);
+    if (assets.length && tot > 0) {
+      const w = assets.map(x => x[2] / tot), idx = D.dates.map((_, t) => t).filter(t => assets.every(x => x[1][t] != null));
+      if (idx.length >= 26) {
+        const X = idx.map(t => assets.map(x => x[1][t])), pr = X.map(r => plDot(w, r));
+        const mu = assets.map((_, i) => X.reduce((a, r) => a + r[i], 0) / X.length);
+        const cov = assets.map((_, i) => assets.map((_, j) => X.reduce((a, r) => a + (r[i] - mu[i]) * (r[j] - mu[j]), 0) / (X.length - 1)));
+        risk = { ve: Portfolio.varES(pr, 0.95), rc: Portfolio.riskContrib(w, cov), assets, w, n: idx.length, tot };
+      }
+    }
+  }
+  const conc = by => { const m = {}; if (!nowV || nowV.missing) return m; for (const [k, p] of held) { const g = by(k, p); m[g] = (m[g] || 0) + (nowV.byPos[k]?.TRY || 0); } m['Nakit'] = (m['Nakit'] || 0) + st.cash.TRY + st.cash.USD * nowV.fx; return m; };
+  const concHtml = (title, m) => { const t = Object.values(m).reduce((a, b) => a + Math.max(b, 0), 0); return t > 0 ? `<div><h3>${title}</h3><ul class="plain">${Object.entries(m).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([g, v]) => `<li>${esc(g)} <b class="num">%${N0.format(v / t * 100)}</b></li>`).join('')}</ul></div>` : ''; };
+  const rcOf = k => (risk ? risk.rc?.[risk.assets.findIndex(a => a[0] === k)] : null);
+  const posRows = held.map(([k, p]) => {
+    const v = nowV?.byPos?.[k], px = last ? priceAt(k, last.day) : null, unreal = v ? v.native - p.cost : null;
+    return `<tr><td class="l">${p.market === 'US' ? `<a href="../abd-mercek/#${encodeURIComponent(p.code)}" target="_blank" rel="noopener">${esc(p.code)} ABD ↗</a>` : `<button class="cmp-add" type="button" data-open="${esc(p.code)}">${esc(p.code)}</button>`}</td>
+      <td class="num">${N2.format(p.qty)}</td><td class="num">${N2.format(p.cost / p.qty)}</td><td class="num">${has(px) ? N2.format(px) : '—'}</td>
+      <td class="num">${v ? money(v.TRY, 'TRY') : '—'}</td><td class="num">${v && nowV.TRY ? '%' + N1.format(v.TRY / nowV.TRY * 100) : '—'}</td>
+      <td>${has(unreal) ? pctCell(unreal / p.cost * 100) : DASH} <span class="dash">${has(unreal) ? N0.format(unreal) + (p.ccy === 'USD' ? ' $' : ' TL') : ''}</span></td>
+      <td class="num">${has(rcOf(k)) ? '%' + N0.format(rcOf(k) * 100) : '—'}</td></tr>`;
+  }).join('');
+  const rTRY = wr('TRY'), rUSD = wr('USD');
+  const pct = v => has(v) ? pctCell(v * 100) : DASH;
+  box.innerHTML = head + form + `
+    ${st.errors.length ? `<div class="risk"><b>İşlem hataları</b><ul>${st.errors.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
+    ${missing.length ? `<p class="note">Fiyatı bulunamayan: ${missing.map(esc).join(', ')}. Bu pozisyonlar varken toplam değer hesaplanmaz.</p>` : ''}
+    ${st.flows.some(f => f.implicit) ? '<p class="note">Nakit yetmeyen alımlar, eksik tutar kadar para yatırılmış sayıldı (getiri hesabında dış akış).</p>' : ''}
+    <div class="scroll" tabindex="0" role="region" aria-label="Tablo: portföy özeti"><table class="ledger"><thead><tr><th class="l">${last ? esc(new Date(last.day * 864e5).toLocaleDateString('tr-TR')) + ' haftalık kapanış' : 'Özet'}</th><th>TL</th><th>Dolar</th></tr></thead><tbody>
+      <tr><td>Toplam değer</td><td class="num">${money(last?.value?.TRY, 'TRY')}</td><td class="num">${money(last?.value?.USD, 'USD')}</td></tr>
+      <tr><td>Nakit</td><td class="num">${money(st.cash.TRY, 'TRY')}</td><td class="num">${money(st.cash.USD, 'USD')}</td></tr>
+      <tr><td>Gerçekleşen kâr/zarar (hissenin para biriminde)</td><td class="num">${money(st.realized.TRY, 'TRY')}</td><td class="num">${money(st.realized.USD, 'USD')}</td></tr>
+      <tr><td>Temettü / komisyon</td><td class="num">${money(st.dividends.TRY, 'TRY')} / ${money(st.fees.TRY, 'TRY')}</td><td class="num">${money(st.dividends.USD, 'USD')} / ${money(st.fees.USD, 'USD')}</td></tr>
+      <tr><td>Zaman ağırlıklı getiri (yatırımın kendi getirisi)</td><td>${pct(twr.TRY)}</td><td>${pct(twr.USD)}</td></tr>
+      <tr><td>Para ağırlıklı getiri, yıllık (sizin yatırma zamanlamanızla)</td><td>${pct(irr('TRY'))}</td><td>${pct(irr('USD'))}</td></tr>
+      <tr><td>Yıllık oynaklık / en büyük düşüş (haftalık)</td><td class="num">${has(sd(rTRY)) ? '%' + N0.format(sd(rTRY) * 100) : '—'} / ${rTRY.length ? pct(ddOf(rTRY)) : DASH}</td><td class="num">${has(sd(rUSD)) ? '%' + N0.format(sd(rUSD) * 100) : '—'} / ${rUSD.length ? pct(ddOf(rUSD)) : DASH}</td></tr>
+    </tbody></table></div>
+    ${held.length ? `<div class="scroll" tabindex="0" role="region" aria-label="Tablo: pozisyonlar"><table class="ledger"><thead><tr><th class="l">Pozisyon</th><th>Adet</th><th>Ort. maliyet</th><th>Son fiyat</th><th>Değer (TL)</th><th>Ağırlık</th><th>Gerçekleşmemiş</th><th>Risk payı</th></tr></thead><tbody>${posRows}</tbody></table></div>` : ''}
+    ${risk?.ve ? `<p>Bugünkü ağırlıklarla son ${N0.format(risk.n)} haftada (TL bazında) haftalık kayıp, haftaların %5'inde <b class="num">%${N1.format(risk.ve.var * 100)}</b> ya da daha fazla oldu (tarihsel VaR %95); o kötü haftaların ortalaması %${N1.format(risk.ve.es * 100)} (beklenen kayıp, ES). Risk payı, her pozisyonun toplam dalgalanmaya katkısıdır.</p>` : ''}
+    <div class="pl-grid">${concHtml('Piyasa', conc((k, p) => (p.market === 'US' ? 'ABD' : 'BIST')))}${concHtml('Para birimi', conc((k, p) => p.ccy))}${concHtml('Sektör', conc(k => meta[k]?.sector || '—'))}</div>
+    <details><summary>İşlemler (${PF.length})</summary><div class="scroll" tabindex="0" role="region" aria-label="Tablo: işlemler"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">İşlem</th><th class="l">Kod</th><th>Adet</th><th>Fiyat/tutar</th><th>Komisyon</th><th><span class="sr">Sil</span></th></tr></thead><tbody>
+      ${PF.map((t, i) => [t, i]).sort((a, b) => b[0].date.localeCompare(a[0].date)).map(([t, i]) => `<tr><td class="l num">${esc(t.date)}</td><td class="l">${PF_TYPE[t.type]}</td><td class="l">${esc(t.code)}${t.market === 'US' ? ' ABD' : ''}</td><td class="num">${N2.format(t.qty)}</td><td class="num">${N2.format(t.price)}</td><td class="num">${N2.format(t.fee || 0)}</td><td><button type="button" class="chip" data-pfdel="${i}" aria-label="İşlemi sil">Sil</button></td></tr>`).join('')}
+    </tbody></table></div></details>
+    <p class="note">Sınırlar: değerleme haftalık kapanışlarla, akışlar hafta sonunda varsayılır. Fiyatlar bölünmeye göre düzeltilmiş seriden gelir: bölünme öncesi haftalarda geçmiş değer, gelen payları girdiğiniz tarihe kadar düşük görünebilir. Avro bazı ve enflasyondan arındırılmış getiri için sitede haftalık seri yok; reel karşılaştırma için dolar sütununa bakın. Yatırım tavsiyesi değildir.</p>`;
+  pfBind(box);
+}
+function pfBind(box) {
+  const err = m => { box.querySelector('#pfErr').textContent = m; };
+  box.querySelector('#pfForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const type = $('pfType').value, cashT = type === 'deposit' || type === 'withdraw';
+    const t = { date: $('pfDate').value, market: cashT ? '' : $('pfMkt').value, code: $('pfCode').value.trim().toUpperCase(), type,
+      qty: parseFloat($('pfQty').value), price: parseFloat($('pfPrice').value), fee: parseFloat($('pfFee').value || '0') };
+    const v = Portfolio.validate(t);
+    if (v.length) { err(v.join(' · ')); return; }
+    const trial = Portfolio.ledger([...PF, t]);
+    if (trial.errors.length > Portfolio.ledger(PF).errors.length) { err(trial.errors[trial.errors.length - 1]); return; }
+    PF_MSG = ''; PF = [...PF, t]; pfSave(); pfRender();
+  });
+  box.querySelector('#pfCsv').addEventListener('click', () => pfDownload('mercek-portfoy.csv', Portfolio.toCSV(PF), 'text/csv'));
+  box.querySelector('#pfJson').addEventListener('click', () => pfDownload('mercek-portfoy.json', Portfolio.toJSON(PF), 'application/json'));
+  box.querySelector('#pfFile').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const text = await f.text();
+    const r = /\.json$/i.test(f.name) || text.trim().startsWith('{') || text.trim().startsWith('[') ? Portfolio.parseJSON(text) : Portfolio.parseCSV(text);
+    PF_MSG = r.errors.length ? `${r.txs.length} işlem eklendi; ${r.errors.length} satır okunamadı: ${r.errors.slice(0, 3).join(' · ')}` : '';
+    if (!r.txs.length) { err(PF_MSG); return; }
+    PF = [...PF, ...r.txs]; pfSave(); pfRender();
+  });
+  box.querySelector('#pfClear')?.addEventListener('click', () => { if (confirm('Tüm işlemler bu tarayıcıdan silinsin mi? Önce dışa aktarmanız önerilir.')) { PF = []; pfSave(); pfRender(); } });
+  box.querySelectorAll('[data-pfdel]').forEach(b => b.addEventListener('click', () => { PF = PF.filter((_, i) => i !== +b.dataset.pfdel); pfSave(); pfRender(); }));
+}
 /* ---------- Portföy Lab: in-browser portfolio optimisation on weekly returns ---------- */
 // Scenario card: how the chosen mix moved with BIST 100 and USD/TRY in the past (weekly OLS, scenario.js).
 const PL_SHOCKS = [['BIST 100 −%10', -0.10, 0], ['Dolar/TL +%10', 0, 0.10], ['Kur şoku: dolar +%15, BIST 100 −%10', -0.10, 0.15], ['BIST 100 +%10', 0.10, 0]];
@@ -918,7 +1057,10 @@ function plTip(svg, W, H, pts, fmt) {
   svg.addEventListener('pointerleave', () => { tip.hidden = true; hair.style.display = 'none'; });
 }
 async function renderLabView() {
-  const el = $('viewLab');
+  // Two parts: the optimiser (#plOpt, re-rendered on every change) and the holdings ledger (#pfHold).
+  if (!$('plOpt')) $('viewLab').innerHTML = '<div id="plOpt"></div><section id="pfHold" class="pl-card" style="margin-top:18px"></section>';
+  const el = $('plOpt');
+  pfRender();
   el.innerHTML = '<h2>Portföy Lab</h2><p class="note">Yükleniyor…</p>';
   const D = await plGet();
   if (!D) { el.innerHTML = '<h2>Portföy Lab</h2><p class="note">Getiri verisi yüklenemedi.</p>'; return; }
@@ -933,7 +1075,7 @@ async function renderLabView() {
   const rfAuto = D.rf && D.rf[PL.basis] ? D.rf[PL.basis].value / 100 : null;
   const rf = PL.rfUser ?? rfAuto ?? 0;
   let html = `<h2>Portföy Lab</h2>
-  <p class="note" style="margin-top:0">Seçtiğiniz hisselerden dört yöntemle portföy kurar. Hesap tarayıcınızda, son 3 yılın haftalık kapanışlarıyla yapılır. ${D.us?.n ? `BIST hisselerinin yanına ${N0.format(D.us.n)} S&amp;P 500 hissesini kodlarıyla ekleyebilirsiniz (ör. AAPL); dolar getirileri ABD Mercek'ten, TL'ye haftalık dolar kuru değişimiyle çevrilir. ` : ''}Sepetiniz yalnızca bu tarayıcıda saklanır. Yatırım tavsiyesi değildir.</p>
+  <p class="note" style="margin-top:0">Seçtiğiniz hisselerden dört yöntemle portföy kurar. Hesap tarayıcınızda, son 3 yılın haftalık kapanışlarıyla yapılır. ${D.us?.n ? `BIST hisselerinin yanına ${N0.format(D.us.n)} S&amp;P 500 hissesini kodlarıyla ekleyebilirsiniz (ör. AAPL); dolar getirileri ABD Mercek'ten, TL'ye haftalık dolar kuru değişimiyle çevrilir. ` : ''}Sepetiniz yalnızca bu tarayıcıda saklanır. Gerçek pozisyonlarınızın değeri, getirisi ve riski için aşağıdaki <button type="button" class="cmp-add" data-pfgo>Pozisyonlarım</button> bölümü. Yatırım tavsiyesi değildir.</p>
   <form class="alarm" id="plForm"><label for="plInput">Hisse ekle</label><input id="plInput" list="plCodes" placeholder="Kod" autocomplete="off"><datalist id="plCodes">${top.map(r => `<option value="${esc(r.c)}">`).join('')}${Object.keys(R).filter(c => c.startsWith('US:')).map(c => `<option value="${esc(c.slice(3))} ABD">`).join('')}</datalist><button class="primary" type="submit">Ekle</button>
    <label>Para birimi <select id="plBasis"><option value="usd"${PL.basis === 'usd' ? ' selected' : ''}>Dolar</option><option value="tl"${PL.basis === 'tl' ? ' selected' : ''}>TL</option></select></label>
    <label>En fazla ağırlık <select id="plCap">${[[0.2, '%20'], [0.35, '%35'], [0.5, '%50'], [1, 'sınırsız']].map(([v, t]) => `<option value="${v}"${v === PL.cap ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
@@ -1011,6 +1153,7 @@ async function renderLabView() {
     $('plCorr').innerHTML = `<div class="scroll"><div style="display:grid;grid-template-columns:56px repeat(${N}, ${cell}px);gap:2px;font:500 10.5px var(--mono)"><span></span>${PL_BASKET.map(c => `<span style="writing-mode:vertical-rl;transform:rotate(180deg);height:48px;color:var(--muted)">${esc(c.replace('US:', ''))}</span>`).join('')}${PL_BASKET.map((c, i) => `<span style="color:var(--muted);align-self:center">${esc(c.replace('US:', ''))}</span>${PL_BASKET.map((d, j) => `<span title="${esc(plLab(c))} – ${esc(plLab(d))}: ${N2.format(corr[i][j])}" style="height:${cell}px;border-radius:3px;display:grid;place-items:center;background:${col(corr[i][j])}">${cell >= 30 ? `<b style="background:var(--surface);color:var(--ink);font-weight:500;padding:0 3px;border-radius:3px">${N1.format(corr[i][j])}</b>` : ''}</span>`).join('')}`).join('')}</div></div>`; }
 }
 function plBind(el, presets) {
+  el.querySelector('[data-pfgo]')?.addEventListener('click', () => $('pozisyonlarim')?.scrollIntoView({ behavior: 'smooth' }));
   el.querySelector('#plForm').addEventListener('submit', e => { e.preventDefault(); const raw = el.querySelector('#plInput').value.trim().toUpperCase().replace(/\s+ABD$/, ''); const R = PLAB?.[PL.basis] || {}; const v = R[raw] ? raw : R['US:' + raw] ? 'US:' + raw : raw; if (v && !PL_BASKET.includes(v)) { PL_BASKET = [...PL_BASKET, v].slice(0, 25); plSave(); } renderLabView(); });
   el.querySelector('#plBasis').addEventListener('change', e => { PL.basis = e.target.value; PL.rfUser = null; store.set('mercek.plBasis', PL.basis); renderLabView(); });
   el.querySelector('#plCap').addEventListener('change', e => { PL.cap = +e.target.value; renderLabView(); });
