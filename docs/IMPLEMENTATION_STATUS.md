@@ -133,6 +133,14 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - US series stay as Yahoo gives them (split- and dividend-adjusted); the page says so.
 - Tests: price_checks (breaks, adjusted splits), portfolio (flat price across a split gives 0%; adjusted prices would give a false +100%; missing-bonus detection), pytest, smoke test. Browser check with A1CAP's 5-for-1 split, with and without the bonus entry (warning shown only without it); axe clean on desktop and phone.
 
+## Round 2026-12-02 16:27 UTC (owner: "devam et"; per-period provenance of statements; deployed STAMP)
+- Health: BIST runs green; ABD still has no scheduled run since 2026-12-01 10:57 UTC.
+- §24 per-observation provenance for financial statements:
+  - `history.json` held the source only per company (İş Yatırım card URL and a document hash). A period added later (statement-update.py, or a full re-collection) now records `provenance[period]`: source URL, retrieved time, document hash and the first KAP publication.
+  - The 21 periods added so far were backfilled from `statement-updates.json`; no value changed (checked).
+  - The stock file shows it under the statement table, in Istanbul time, with the source link. A period without an entry is stated to come from the company card at the first collection.
+- Tests: `test_statement_update` (provenance from both writers; unknown fields left out, not null), pytest 190, smoke test, axe on a stock file with provenance (desktop, phone).
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
@@ -159,7 +167,7 @@ Financial and statistical correctness first (master prompt §27); states use §2
      All consumers read named keys (checked); the files get it on their next CI run; the scorecard is regenerated now (payload unchanged).
    - Maps keyed by code (`ai-analyses`, `kap-summary-*`, `research-*`, `broker-summary-*`, `*-gaps`) carry it in a sidecar `<name>.meta.json` (round of 2026-12-02 06:18 UTC).
    - `broker-calls`, `broker-reports` and `risk-flags`, whose own `sources` / `asOf` mean something else, use a sidecar too (round of 2026-12-02 09:18 UTC). Every BIST data file now carries the contract except the dated snapshot `market-2026-11-09.json` (private app).
-   - ABD producers all write it (round of 2026-12-02 12:18 UTC); the files carry it after the next ABD CI run. Remaining: per-observation provenance where it is missing.
+   - ABD producers all write it (round of 2026-12-02 12:18 UTC); the files carry it after the next ABD CI run. Statement periods carry per-period provenance (round of 2026-12-02 16:27 UTC). Remaining: per-observation provenance for other datasets where a record has no source of its own.
 4. **Milestone 2 corporate-action validation** — Done for BIST (deployed 20261130-223543): `price_checks.py` classifies the 634 moves beyond ±10%: 408 gaps, 139 stale closes, 73 unexplained ≥25%, 12 split days and 2 capital events. The 70 flagged shares' series start after the jump in every backtest, and the effect on results is recorded in `METHODOLOGY.md`. The site's weekly series are checked against the same flags (round of 2026-12-02 00:18 UTC). Remaining: ABD has no price limit to test against, so it would need a different check.
 5. **ABD data confidence per company (§8)** — Deployed and verified (ABD 20261201-000150). `confidence.py` uses the BIST scale for S&P 500 and Nasdaq: S&P median 88, one company below 60. Without SEC there is no cross-source check, so that component gets 0.6 and the reason is stated. Remaining: SEC comparison once `SEC_USER_AGENT` is set.
 6. **§21 Unified portfolio** — Mostly done (deployed 20261201-001019, verified live).

@@ -237,6 +237,8 @@ def companies():
             full = {'g': h['group'], 'basis': h['basis'], 'src': h['source'], 'p': h['periods'], 'v': h['values']}
             if h.get('warnings'):
                 full['w'] = h['warnings']
+            if h.get('provenance'):
+                full['prov'] = h['provenance']   # where and when each later-added period was read
             row['_detail'] = {'h': full}
             # The list needs only these fields and periods (page.html derive/spark/compare);
             # the stock file loads the full history from co/<CODE>.json.

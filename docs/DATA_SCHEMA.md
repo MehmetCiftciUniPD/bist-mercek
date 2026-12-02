@@ -573,7 +573,7 @@ Contract: valid in sidecar `history-gaps.meta.json` · `history@1` · validation
 
 - `<key>` × 14 (e.g. `BRKVY`): string
 
-## `history.json` (1,644 KB)
+## `history.json` (1,653 KB)
 
 Contract: valid · `history@2` · validation `not_validated` · as of 2026-09-30
 

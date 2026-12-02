@@ -4,6 +4,11 @@ A stored value is never overwritten: when a source later shows a different
 figure for a stored period, the difference becomes a version entry labelled
 `tms29` (every field moved by one factor: TMS 29 restatement into a later
 purchasing power) or `restated`.
+
+Provenance per period: a period added after the first collection records where and when it was
+read (`provenance[period]` = source URL, retrieved time, document hash and, for KAP-registered
+periods, the first KAP publication). A period without an entry comes from the company-level
+`source` at the file's `collectedAt`.
 """
 CORE = ('assets', 'equity', 'revenue', 'netIncome')
 TOLERANCE = 0.005
@@ -19,8 +24,11 @@ def year_before(period):
     return f'{int(y) - 1}/{m}'
 
 
-def append_period(company, period, values):
-    """Add one period column to a history.json company record (in period order)."""
+def append_period(company, period, values, provenance=None):
+    """Add one period column to a history.json company record (in period order), with where and
+    when it was read when known."""
+    if provenance:
+        company.setdefault('provenance', {})[period] = {k: v for k, v in provenance.items() if v is not None}
     periods = company['periods']
     order = sorted(periods + [period], key=sort_key)
     at = order.index(period)
@@ -77,7 +85,7 @@ def merge_record(old, new, seen, source):
                 old.setdefault('versions', []).extend(entries)
                 added += len(entries)
         else:
-            append_period(old, period, values)
+            append_period(old, period, values, {'source': new.get('source') or source, 'retrieved': seen, 'documentHash': new.get('documentHash')})
     for key in ('name', 'group', 'basis', 'source', 'documentHash', 'rejected', 'warnings'):
         if key in new:
             old[key] = new[key]

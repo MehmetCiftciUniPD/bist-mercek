@@ -2080,7 +2080,7 @@ function renderFile(r) {
     }).join('');
     const derived = derivedRows(h).map(([label, vals, f], i) => `<tr class="derived${i ? '' : ' sep'}"><td>${label}</td>${vals.map(v => `<td>${cell(v, f === money ? (x => N1.format(x)) : f)}</td>`).join('')}</tr>`).join('');
     html += `<h3>Mali tablo geçmişi</h3><div class="scroll"><table class="ledger"><thead><tr><th>Milyon TL</th>${headCols}</tr></thead><tbody>${body}${derived}</tbody></table></div>
-      <p class="note">${esc(h.basis)}. Ara dönem (6A, 9A) gelir ve nakit akışı kalemleri yılbaşından itibaren kümülatiftir. Eğik satırlar bu sayfada hesaplanmıştır. Kaynak: <a href="${esc(h.src)}" target="_blank" rel="noreferrer">İş Yatırım şirket kartı ↗</a></p>`;
+      <p class="note">${esc(h.basis)}. Ara dönem (6A, 9A) gelir ve nakit akışı kalemleri yılbaşından itibaren kümülatiftir. Eğik satırlar bu sayfada hesaplanmıştır. Kaynak: <a href="${esc(h.src)}" target="_blank" rel="noreferrer">İş Yatırım şirket kartı ↗</a>${provNote(h.prov)}</p>`;
   } else {
     html += `<h3>Mali tablo geçmişi</h3><p class="note">${waiting ? (r.detailFailed ? 'Mali tablo geçmişi yüklenemedi; bağlantıyı kontrol edip şirketi yeniden açın.' : 'Mali tablo geçmişi yükleniyor…') : `Bu şirket için geçmiş mali tablo bulunamadı. Kaynakta tablo yok ya da bilanço toplamı tutmuyor.`}</p>`;
   }
@@ -2302,6 +2302,13 @@ function inMode(p, b, mode) {
     if (has(v)) { d.push(day); c.push(v); }
   });
   return d.length > 1 ? { d, c, cut: p.cut, brk: p.brk } : p;
+}
+// Where and when each later-added statement period was read (statement_store.py provenance).
+function provNote(prov) {
+  const when = t => new Date(t.length > 16 ? t : t + ':00+03:00').toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' });   // KAP times are Istanbul time
+  const items = Object.entries(prov || {}).sort((a, b) => b[0].localeCompare(a[0])).map(([per, x]) =>
+    `${esc(per)}: ${x.source ? `<a href="${esc(x.source)}" target="_blank" rel="noreferrer">İş Yatırım tablosu ↗</a>` : 'kaynak'}${x.retrieved ? `, ${esc(when(x.retrieved))} alındı` : ''}${x.kapPublished ? `; KAP'ta ilk yayın ${esc(when(x.kapPublished))}` : ''}`);
+  return items.length ? ` Sonradan eklenen dönemler: ${items.join(' · ')}. Diğer dönemler şirket kartından, ilk toplama sırasında alındı.` : '';
 }
 function perfTable(p, b) {
   if (!b) return '';

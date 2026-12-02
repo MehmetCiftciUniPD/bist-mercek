@@ -101,3 +101,15 @@ def test_history_envelope_is_valid_and_dates_the_newest_period():
     assert contract.check(m) == [] and m['asOf'] == '2026-09-30'
     assert m['coverage'] == {'companies': 2, 'periods': 3, 'versions': 1}
     assert m['validationStatus'] == 'not_validated'
+
+
+def test_added_periods_record_where_and_when_they_were_read(su, research):
+    h = history()
+    su.update(h, REG, fake_fetch, '2026-11-30T15:00')
+    assert h['companies']['AAA']['provenance'] == {'2026/9': {
+        'source': 'https://example.invalid', 'retrieved': '2026-11-30T15:00', 'documentHash': 'hash', 'kapPublished': '2026-11-16T18:25'}}
+    assert 'provenance' not in h['companies']['GAP']            # nothing added, nothing recorded
+    store = research('statement_store')
+    old = {'periods': ['2025/12'], 'values': {'assets': [120.0]}, 'group': 'XI_29'}
+    store.merge_record(old, {'periods': ['2025/12', '2026/6'], 'values': {'assets': [120.0, 140.0]}, 'group': 'XI_29', 'source': 's'}, 'now', 's')
+    assert old['provenance'] == {'2026/6': {'source': 's', 'retrieved': 'now'}}   # unknown hash left out, not null

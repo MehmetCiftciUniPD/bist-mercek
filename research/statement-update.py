@@ -104,7 +104,8 @@ def update(hist, registry, fetch, now):
                 'note': f'{year_before(target)} as restated in the {target} report (same purchasing power)'}
         if versions:
             company.setdefault('versions', []).extend(versions)
-        append_period(company, target, columns[target][0])
+        append_period(company, target, columns[target][0],
+                      {'source': url, 'retrieved': now, 'documentHash': digest, 'kapPublished': entry['kapPublished']})
         company['documentHash'] = digest
         entries.append({**entry, 'result': 'added', 'source': url, 'documentHash': digest, 'restated': len(versions)})
     return entries
