@@ -856,7 +856,9 @@ async function pfRender() {
   const fxS = B?.USDTRY;
   const fxAt = d => (fxS ? lookup(fxS, d) : null);
   const eurS = B?.EURTRY, eurAt = eurS ? d => lookup(eurS, d) : null;   // euro basis only with a weekly EUR/TRY series
-  const priceAt = (k, d) => (ser[k] ? lookup(ser[k], d) : null);
+  // BIST weekly closes are split-adjusted; past weeks are valued at the traded price (× later split ratios).
+  const priceAt = (k, d) => { const v = ser[k] ? lookup(ser[k], d) : null; return has(v) ? v * Portfolio.splitFactor(ser[k].spl, d) : null; };
+  const noBonus = Portfolio.missingSplits(PF, Object.fromEntries(Object.entries(ser).filter(([k, p]) => k.startsWith('BIST:') && p.spl).map(([k, p]) => [k, p.spl])));
   const first = Math.min(...PF.map(t => Portfolio.day(t.date)));
   const grid = (fxS?.d || []).filter(d => d >= first - 7);
   const s = Portfolio.series(PF, grid, priceAt, fxAt, eurAt);
@@ -910,6 +912,7 @@ async function pfRender() {
   box.innerHTML = head + form + `
     ${st.errors.length ? `<div class="risk"><b>İşlem hataları</b><ul>${st.errors.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
     ${missing.length ? `<p class="note">Fiyatı bulunamayan: ${missing.map(esc).join(', ')}. Bu pozisyonlar varken toplam değer hesaplanmaz.</p>` : ''}
+    ${noBonus.length ? `<div class="risk"><b>Bedelsiz / bölünme</b><ul>${noBonus.map(x => `<li>${esc(x.key.slice(5))}: ${esc(new Date(x.day * 864e5).toLocaleDateString('tr-TR'))} tarihinde ${N2.format(x.ratio)} oranında bölünme kayıtlı (Yahoo), ama yakınında sıfır fiyatlı bir alım (gelen paylar) yok. Paylar geldiyse bunları sıfır fiyatlı alım olarak girin; yoksa adet ve değer eksik kalır.</li>`).join('')}</ul></div>` : ''}
     ${st.flows.some(f => f.implicit) ? '<p class="note">Nakit yetmeyen alımlar, eksik tutar kadar para yatırılmış sayıldı (getiri hesabında dış akış).</p>' : ''}
     <div class="scroll" tabindex="0" role="region" aria-label="Tablo: portföy özeti"><table class="ledger"><thead><tr><th class="l">${last ? esc(new Date(last.day * 864e5).toLocaleDateString('tr-TR')) + ' haftalık kapanış' : 'Özet'}</th><th>TL</th><th>Dolar</th><th>Avro</th></tr></thead><tbody>
       <tr><td>Toplam değer</td><td class="num">${money(last?.value?.TRY, 'TRY')}</td><td class="num">${money(last?.value?.USD, 'USD')}</td><td class="num">${money(last?.value?.EUR, 'EUR')}</td></tr>
@@ -926,7 +929,7 @@ async function pfRender() {
     <details><summary>İşlemler (${PF.length})</summary><div class="scroll" tabindex="0" role="region" aria-label="Tablo: işlemler"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">İşlem</th><th class="l">Kod</th><th>Adet</th><th>Fiyat/tutar</th><th>Komisyon</th><th><span class="sr">Sil</span></th></tr></thead><tbody>
       ${PF.map((t, i) => [t, i]).sort((a, b) => b[0].date.localeCompare(a[0].date)).map(([t, i]) => `<tr><td class="l num">${esc(t.date)}</td><td class="l">${PF_TYPE[t.type]}</td><td class="l">${esc(t.code)}${t.market === 'US' ? ' ABD' : ''}</td><td class="num">${N2.format(t.qty)}</td><td class="num">${N2.format(t.price)}</td><td class="num">${N2.format(t.fee || 0)}</td><td><button type="button" class="chip" data-pfdel="${i}" aria-label="İşlemi sil">Sil</button></td></tr>`).join('')}
     </tbody></table></div></details>
-    <p class="note">Sınırlar: değerleme haftalık kapanışlarla, akışlar hafta sonunda varsayılır. Fiyatlar bölünmeye göre düzeltilmiş seriden gelir: bölünme öncesi haftalarda geçmiş değer, gelen payları girdiğiniz tarihe kadar düşük görünebilir. Avro sütunu TL değerini o haftanın Euro/TL kapanışına böler (Yahoo, haftalık); nakit ve kâr satırları hisse ya da hesap para birimindedir. Enflasyondan arındırılmış getiri için sitede güncel aylık TÜFE serisi yok (TCMB EVDS anahtar ister); reel karşılaştırma için dolar ve avro sütunlarına bakın. Yatırım tavsiyesi değildir.</p>`;
+    <p class="note">Sınırlar: değerleme haftalık kapanışlarla, akışlar hafta sonunda varsayılır. BIST fiyatları bölünmeye göre düzeltilmiş seriden gelir; geçmiş haftalar, kayıtlı bölünme oranlarıyla o gün işlem gören fiyata çevrilerek değerlenir (bedelsiz payları sıfır fiyatlı alım olarak girin). ABD serisi bölünme ve temettüye göre düzeltilmiştir ve geri çevrilmez. Avro sütunu TL değerini o haftanın Euro/TL kapanışına böler (Yahoo, haftalık); nakit ve kâr satırları hisse ya da hesap para birimindedir. Enflasyondan arındırılmış getiri için sitede güncel aylık TÜFE serisi yok (TCMB EVDS anahtar ister); reel karşılaştırma için dolar ve avro sütunlarına bakın. Yatırım tavsiyesi değildir.</p>`;
   pfBind(box);
 }
 function pfBind(box) {

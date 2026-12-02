@@ -124,6 +124,15 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - Inflation-adjusted returns: still blocked. TÜİK's data portal is a bot-protected JavaScript app (not scraped). FRED's OECD series for Turkey ends 2025-04 and Eurostat's HICP for Türkiye ends 2025-12. A current monthly CPI needs the TCMB EVDS key (owner).
 - Tests: portfolio unit tests, pytest 188, smoke test, axe on the ledger (desktop light/dark, phone): no violations.
 
+## Round 2026-12-02 15:18 UTC (portfolio: split-aware valuation; deployed STAMP)
+- Health: BIST runs green. ABD still has no scheduled run since 2026-12-01 10:57 UTC.
+- Financial correctness in the portfolio ledger. The BIST weekly closes are split-adjusted, while the ledger holds actual buys and bonus shares entered as zero-price buys. So every week before a split was valued too low, and the split week showed a false gain (+100% for a 2-for-1 bonus).
+  - `price_checks.weekly_breaks` lists every confirmed break.
+  - `adjusted_splits` keeps the recorded Yahoo splits that the weekly series is actually adjusted for; a split inside a break week is left out, because there the series still shows the traded price. 261 price files now carry `spl`.
+  - `portfolio.js`: `splitFactor` values past weeks at the traded price. `missingSplits` lists splits after a position was opened that have no zero-price buy within 45 days; the page warns that the share count is probably missing the bonus shares.
+  - US series stay as Yahoo gives them (split- and dividend-adjusted); the page says so.
+- Tests: price_checks (breaks, adjusted splits), portfolio (flat price across a split gives 0%; adjusted prices would give a false +100%; missing-bonus detection), pytest, smoke test. Browser check with A1CAP's 5-for-1 split, with and without the bonus entry (warning shown only without it); axe clean on desktop and phone.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
@@ -161,7 +170,7 @@ Financial and statistical correctness first (master prompt §27); states use §2
      - Data: CSV/JSON import and export (bad rows reported, never guessed).
    - Out-of-sample evaluation of the optimisers (2026-12-01; deployed 20261201-105856, verified live): a walk-forward test in the lab (`site/static/walkforward.js`, unit-tested). Every 4 weeks the weights are refitted on the previous 52 weeks only and held for 4, with 0.2% per unit of turnover. It shows OOS return, volatility, Sharpe, drawdown and turnover next to the in-sample Sharpe; for a 10-stock basket it runs in under 1 s.
    - Factor exposure of the holdings: BIST 100 beta and USD/TRY sensitivity, with t and R², from a weekly OLS on today's weights.
-   - EUR reporting done (round of 2026-12-02 14:54 UTC). Remaining: inflation-adjusted returns (needs a current monthly CPI: TCMB EVDS key); automatic corporate actions (today bonus shares are entered as zero-price buys).
+   - EUR reporting done (round of 2026-12-02 14:54 UTC). Remaining: inflation-adjusted returns (needs a current monthly CPI: TCMB EVDS key); automatic corporate actions: past weeks are now valued at traded prices and a split without entered bonus shares is flagged (round of 2026-12-02 15:18 UTC); entering them automatically is left out on purpose, since a share count the user did not type could silently double-count.
 7. **§22 Behavioral lab** — Partly done.
    - Done:
      - The event study (statement announcements, insider buys) with a market-model robustness check (α, β on [−250, −31]; drift spread +6.5%, t 6.2, vs market-adjusted +6.1%, t 7.8), in its own FDR family.

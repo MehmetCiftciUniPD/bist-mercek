@@ -66,6 +66,22 @@ assert.strictEqual(P.value(st, P.day('2026-01-09'), k => ({ 'BIST:ABC': 110, 'US
   assert.strictEqual(plain[1].value.EUR, null); assert.strictEqual(plain[0].flow.EUR, null);
 }
 
+// --- splits: past weeks valued at traded prices; a split without the bonus shares is reported ---
+{
+  const spl = [[P.day('2026-03-02'), 2]];                // 2-for-1 (100% bonus issue) on 2 March
+  near(P.splitFactor(spl, P.day('2026-02-27')), 2); near(P.splitFactor(spl, P.day('2026-03-02')), 1); near(P.splitFactor(null, 0), 1);
+  // Bought 100 at 50 TL (adjusted series shows 25), bonus 100 shares entered at price 0, price flat at 25 after.
+  const tx = [T('2026-01-05', 'BIST', 'ABC', 'buy', 100, 50), T('2026-03-02', 'BIST', 'ABC', 'buy', 100, 0)];
+  const adjusted = () => 25, traded = (k, d) => adjusted() * P.splitFactor(spl, d);
+  const days = [P.day('2026-02-27'), P.day('2026-03-06')];
+  near(P.twr(P.series(tx, days, traded, () => 40), 'TRY'), 0);                 // flat: no false gain or loss
+  near(P.twr(P.series(tx, days, () => 25, () => 40), 'TRY'), 1);               // adjusted prices: a false +100%
+  assert.deepStrictEqual(P.missingSplits(tx, { 'BIST:ABC': spl }), []);
+  assert.deepStrictEqual(P.missingSplits(tx.slice(0, 1), { 'BIST:ABC': spl }), [{ key: 'BIST:ABC', day: spl[0][0], ratio: 2 }]);
+  // A split before the position was opened is not the holder's concern.
+  assert.deepStrictEqual(P.missingSplits([T('2026-04-01', 'BIST', 'ABC', 'buy', 10, 30)], { 'BIST:ABC': spl }), []);
+}
+
 // --- time-weighted return removes the effect of flows; money-weighted does not ---
 // Week 0: deposit 100, value 100. Week 1: value 110 (+10%), then deposit 100 -> 210. Week 2: value 189 (-10%).
 const s = [

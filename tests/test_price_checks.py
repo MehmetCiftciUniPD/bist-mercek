@@ -49,3 +49,17 @@ def test_weekly_break_needs_the_same_jump_in_the_weekly_series():
     # The newest confirmed flag wins: an older confirmed jump is ignored when a newer one shows.
     two = {'d': [7, 14, 21, 28], 'c': [10.0, 20.0, 20.0, 8.0]}
     assert pc.weekly_break(two, [{'d': 10, 'r': 0.9, 'kind': 'split_day'}, {'d': 26, 'r': -0.6, 'kind': 'capital_event'}])['d'] == 28
+
+
+def test_adjusted_splits_skip_the_ones_the_series_still_jumps_at():
+    weekly = {'d': [7, 14, 21, 28, 35], 'c': [30.0, 30.0, 10.0, 10.0, 10.5]}
+    breaks = pc.weekly_breaks(weekly, [{'d': 19, 'r': -0.66, 'kind': 'split_day'}])
+    assert breaks == [{'d': 21, 'r': -0.6667, 'k': 'split_day'}]
+    # The split on day 19 is not adjusted in the series (it jumps there); the one on day 33 is.
+    assert pc.adjusted_splits(weekly, [[19, 3.0], [33, 2.0], [40, 1.0]], breaks) == [[33, 2.0]]
+    assert pc.adjusted_splits(weekly, None, []) == []
+    # weekly_breaks lists every confirmed break, newest first; weekly_break is the newest.
+    two = {'d': [7, 14, 21, 28], 'c': [10.0, 20.0, 20.0, 8.0]}
+    moves = [{'d': 10, 'r': 0.9, 'kind': 'split_day'}, {'d': 26, 'r': -0.6, 'kind': 'capital_event'}]
+    assert [b['d'] for b in pc.weekly_breaks(two, moves)] == [28, 14]
+    assert pc.weekly_break(two, moves)['d'] == 28

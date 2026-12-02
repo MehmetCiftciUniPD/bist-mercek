@@ -436,9 +436,15 @@ def main():
     for old in (OUT / 'prices').glob('*.json'):
         old.unlink()
     breaks = price_breaks(prices)
+    splits = load('splits.json').get('companies', {}) if (DATA / 'splits.json').exists() else {}
+    flags = load('price-anomalies.json').get('companies', {}) if (DATA / 'price-anomalies.json').exists() else {}
     for code, series in prices.items():
         if code in breaks:
             series = {**series, 'brk': breaks[code]}
+        # Splits the weekly series is adjusted for: the portfolio ledger values past weeks at traded prices.
+        spl = price_checks.adjusted_splits(series, splits.get(code), price_checks.weekly_breaks(series, (flags.get(code) or {}).get('moves', [])))
+        if spl:
+            series = {**series, 'spl': spl}
         (OUT / 'prices' / f'{code}.json').write_text(json.dumps(series, separators=(',', ':')))
     # Daily Smart Money files and the (uncommitted) delayed prices.
     # data/smc is not committed: when it is absent, publish-site.sh carries the

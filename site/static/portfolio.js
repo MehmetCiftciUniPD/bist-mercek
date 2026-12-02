@@ -117,6 +117,31 @@
     return out;
   }
 
+  // Price series that are adjusted for splits and bonus issues show past weeks in today's share units.
+  // A ledger of actual buys (and bonus shares entered as zero-price buys) needs the price as traded:
+  // the adjusted close times the ratios of the adjusted splits after that day. spl: [[day, ratio]].
+  function splitFactor(spl, d) {
+    let f = 1;
+    for (const [sd, r] of spl || []) if (sd > d && r > 0) f *= r;
+    return f;
+  }
+
+  // Splits after a position was opened with no zero-price buy (the bonus shares) within `window`
+  // days of the split: the share count is probably missing them. Returns [{key, day, ratio}].
+  function missingSplits(txs, splitsByKey, window = 45) {
+    const out = [];
+    for (const [k, spl] of Object.entries(splitsByKey || {})) {
+      const own = sortTx(txs).filter(t => key(t) === k);
+      for (const [sd, r] of spl || []) {
+        const held = ledger(own, sd - 1).positions[k];
+        if (!held || held.qty <= 1e-12) continue;
+        const bonus = own.some(t => t.type === 'buy' && t.price === 0 && Math.abs(day(t.date) - sd) <= window);
+        if (!bonus) out.push({ key: k, day: sd, ratio: r });
+      }
+    }
+    return out;
+  }
+
   // Time-weighted return: chain-linked sub-period returns, flows assumed at the end of each period.
   function twr(s, ccy) {
     let g = 1, n = 0;
@@ -196,7 +221,7 @@
     return { txs, errors };
   }
 
-  const api = { validate, ledger, value, series, twr, xirr, varES, riskContrib, toCSV, parseCSV, toJSON, parseJSON, day, key, CCY, TYPES, SCHEMA };
+  const api = { validate, ledger, value, series, splitFactor, missingSplits, twr, xirr, varES, riskContrib, toCSV, parseCSV, toJSON, parseJSON, day, key, CCY, TYPES, SCHEMA };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Portfolio = api;
 })(typeof window !== 'undefined' ? window : globalThis);

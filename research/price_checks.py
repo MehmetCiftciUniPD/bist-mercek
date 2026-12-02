@@ -108,23 +108,47 @@ def load_flags(path=OUT):
     return {c: v['since'] for c, v in doc.get('companies', {}).items() if v.get('since') is not None}
 
 
-def weekly_break(series, moves, confirm=0.2):
-    """The newest flagged daily move that also shows in a weekly series {d, c}, or None.
+def weekly_breaks(series, moves, confirm=0.2):
+    """Every flagged daily move that also shows in a weekly series {d, c}, newest first.
 
     A flagged daily move (split day, capital event or unexplained jump) is a break in the weekly
     series when the weekly return across it has the same sign and is at least `confirm` in size;
-    otherwise the weekly source is already adjusted or the daily bar was wrong. Returns
+    otherwise the weekly source is already adjusted or the daily bar was wrong. Each break is
     {'d': first weekly close after the move, 'r': weekly return across it, 'k': kind}. A return
     from a weekly close before 'd' to a later one spans the break and is not a real return."""
     d, c = series.get('d') or [], series.get('c') or []
+    out = []
     for m in sorted((m for m in moves if m['kind'] in FLAG), key=lambda m: m['d'], reverse=True):
         i = next((k for k, x in enumerate(d) if x >= m['d']), None)
         if not i or not c[i - 1] or not c[i]:
             continue
         r = c[i] / c[i - 1] - 1
-        if abs(r) >= confirm and (r > 0) == (m['r'] > 0):
-            return {'d': d[i], 'r': round(r, 4), 'k': m['kind']}
-    return None
+        if abs(r) >= confirm and (r > 0) == (m['r'] > 0) and all(b['d'] != d[i] for b in out):
+            out.append({'d': d[i], 'r': round(r, 4), 'k': m['kind']})
+    return out
+
+
+def weekly_break(series, moves, confirm=0.2):
+    """The newest break of weekly_breaks(), or None."""
+    found = weekly_breaks(series, moves, confirm)
+    return found[0] if found else None
+
+
+def adjusted_splits(series, splits, breaks):
+    """Recorded splits [[day, ratio]] that the weekly series is adjusted for: every split except
+    one inside a break week (the series still jumps there, so its prices are already the traded
+    ones). Multiplying a weekly close by the ratios of later adjusted splits gives the price as
+    traded that week, which is what a ledger of actual buys and bonus shares needs."""
+    d = series.get('d') or []
+    out = []
+    for day, ratio in splits or []:
+        if not ratio or ratio <= 0 or ratio == 1:
+            continue
+        i = next((k for k, x in enumerate(d) if x >= day), None)
+        if i is not None and any(b['d'] == d[i] for b in breaks):
+            continue
+        out.append([day, ratio])
+    return out
 
 
 def trim(series, flags):
