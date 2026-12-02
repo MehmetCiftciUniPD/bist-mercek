@@ -92,6 +92,14 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - Tests: `tests/test_backtest.py`, full pytest (45), smoke test, and axe on the Lab backtest card (desktop light/dark, phone).
 - Data: the local cache was older than CI's (27 vs 30 Nov), so only the code was released; `backtest.json` changes on the next ABD CI run.
 
+## Round 2026-12-02 06:18 UTC (contract sidecars; deployed STAMP)
+- Health: every run green. A full BIST run started 06:07 UTC; the release waited for it. The nightly AI step has not run since 2026-11-23 (GitHub fired no 02:23 trigger), which the new sidecar makes visible (`ai-analyses.meta.json` as of 2026-11-23). A manual dispatch is the owner's call.
+- §24: maps keyed by stock code carry the contract in a sidecar `<name>.meta.json` (`contract.sidecar`, `write_sidecar`, `meta`; same `contract.py` in ABD). The data files are unchanged.
+  - Files: `ai-analyses`, `kap-summary-2026-09`, `kap-summary-gaps`, `broker-summary-2026-09`, `research-2026-09`, `history-gaps`, `price-history-gaps`.
+  - Producers write the sidecar (`ai-analyses.py`, `kap-summary.py`, `broker-summary.py`, `history.py`, `price-history.py`, `enrich.py`); the current files' sidecars were written with the same functions.
+  - CI commits the two sidecars it refreshes; `docs/DATA_SCHEMA.md` reports them.
+- Tests: `test_contract` (sidecar round trip, the maps keep only their own keys, producers), full pytest 181 passed.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
@@ -116,10 +124,10 @@ Financial and statistical correctness first (master prompt §27); states use §2
      - fund holdings, fund transfers, KAP universe, live prices, scorecard;
      - SMC summary, SPK actions, statement-update log, takas.
      All consumers read named keys (checked); the files get it on their next CI run; the scorecard is regenerated now (payload unchanged).
+   - Maps keyed by code (`ai-analyses`, `kap-summary-*`, `research-*`, `broker-summary-*`, `*-gaps`) carry it in a sidecar `<name>.meta.json` (round of 2026-12-02 06:18 UTC).
    - Not stamped on purpose:
-     - top-level maps keyed by code (`ai-analyses`, `kap-summary-*`, `research-*`, `broker-summary-*`, `*-gaps`): extra keys would be read as codes, so these need a sidecar or a migration;
      - `broker-calls`, `broker-reports` and `risk-flags` already use `sources` / `asOf` with their own meaning, which the page reads.
-   - Remaining: those two groups and the other ABD files; per-observation provenance where it is missing.
+   - Remaining: the three files above (they need a key migration in the page) and the other ABD files; per-observation provenance where it is missing.
 4. **Milestone 2 corporate-action validation** — Done for BIST (deployed 20261130-223543): `price_checks.py` classifies the 634 moves beyond ±10%: 408 gaps, 139 stale closes, 73 unexplained ≥25%, 12 split days and 2 capital events. The 70 flagged shares' series start after the jump in every backtest, and the effect on results is recorded in `METHODOLOGY.md`. The site's weekly series are checked against the same flags (round of 2026-12-02 00:18 UTC). Remaining: ABD has no price limit to test against, so it would need a different check.
 5. **ABD data confidence per company (§8)** — Deployed and verified (ABD 20261201-000150). `confidence.py` uses the BIST scale for S&P 500 and Nasdaq: S&P median 88, one company below 60. Without SEC there is no cross-source check, so that component gets 0.6 and the reason is stated. Remaining: SEC comparison once `SEC_USER_AGENT` is set.
 6. **§21 Unified portfolio** — Mostly done (deployed 20261201-001019, verified live).
