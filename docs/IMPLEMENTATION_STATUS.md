@@ -124,7 +124,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - Inflation-adjusted returns: still blocked. TÜİK's data portal is a bot-protected JavaScript app (not scraped). FRED's OECD series for Turkey ends 2025-04 and Eurostat's HICP for Türkiye ends 2025-12. A current monthly CPI needs the TCMB EVDS key (owner).
 - Tests: portfolio unit tests, pytest 188, smoke test, axe on the ledger (desktop light/dark, phone): no violations.
 
-## Round 2026-12-02 15:18 UTC (portfolio: split-aware valuation; deployed STAMP)
+## Round 2026-12-02 15:18 UTC (portfolio: split-aware valuation; deployed 20261202-152252, verified live)
 - Health: BIST runs green. ABD still has no scheduled run since 2026-12-01 10:57 UTC.
 - Financial correctness in the portfolio ledger. The BIST weekly closes are split-adjusted, while the ledger holds actual buys and bonus shares entered as zero-price buys. So every week before a split was valued too low, and the split week showed a false gain (+100% for a 2-for-1 bonus).
   - `price_checks.weekly_breaks` lists every confirmed break.
