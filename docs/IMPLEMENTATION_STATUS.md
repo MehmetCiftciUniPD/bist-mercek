@@ -133,7 +133,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - US series stay as Yahoo gives them (split- and dividend-adjusted); the page says so.
 - Tests: price_checks (breaks, adjusted splits), portfolio (flat price across a split gives 0%; adjusted prices would give a false +100%; missing-bonus detection), pytest, smoke test. Browser check with A1CAP's 5-for-1 split, with and without the bonus entry (warning shown only without it); axe clean on desktop and phone.
 
-## Round 2026-12-02 16:27 UTC (owner: "devam et"; per-period provenance of statements; deployed STAMP)
+## Round 2026-12-02 16:27 UTC (owner: "devam et"; per-period provenance of statements; deployed 20261202-163130, verified live)
 - Health: BIST runs green; ABD still has no scheduled run since 2026-12-01 10:57 UTC.
 - §24 per-observation provenance for financial statements:
   - `history.json` held the source only per company (İş Yatırım card URL and a document hash). A period added later (statement-update.py, or a full re-collection) now records `provenance[period]`: source URL, retrieved time, document hash and the first KAP publication.
