@@ -1,16 +1,16 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-02T12:19+03:00",
- "asOf": "2026-11-19",
+ "generatedAt": "2026-12-02T17:23+03:00",
+ "asOf": "2026-12-02",
  "sources": [
   "https://www.cnbce.com/borsa/borsada-hedef-fiyat-g40478",
   "https://paratic.com"
  ],
  "coverage": {
   "targetLists": 1,
-  "ideaArticles": 8,
-  "ideas": 46
+  "ideaArticles": 11,
+  "ideas": 59
  },
  "validationStatus": "not_validated",
  "methodologyVersion": "broker-calls@1",

@@ -1,46 +1,53 @@
 {
- "generatedAt": "2026-12-01T10:39+03:00",
+ "schemaVersion": 1,
+ "market": "BIST",
+ "generatedAt": "2026-12-02T17:25+03:00",
+ "asOf": "2026-12-01",
+ "sources": [
+  "data/*.json (sitenin veri kesitleri)",
+  "OpenRouter ücretsiz model (yorum)"
+ ],
+ "coverage": {
+  "facts": 9
+ },
+ "validationStatus": "passed",
+ "methodologyVersion": "daily-summary@1",
+ "limitations": [
+  "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
+ ],
  "facts": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "breadth": {
-   "up": 162,
-   "down": 446,
-   "flat": 21,
-   "median": -1.33
+   "up": 506,
+   "down": 104,
+   "flat": 19,
+   "median": 1.99
   },
   "gainers": [
    {
-    "c": "SMART",
+    "c": "POLHO",
     "r": 10.0
    },
    {
-    "c": "QUAGR",
+    "c": "PKENT",
     "r": 10.0
    },
    {
-    "c": "LIDER",
+    "c": "DSTKF",
     "r": 10.0
    },
    {
-    "c": "MOPAS",
-    "r": 9.99
+    "c": "BRLSM",
+    "r": 10.0
    },
    {
-    "c": "GZNMI",
+    "c": "SEGMN",
     "r": 9.99
    }
   ],
   "losers": [
    {
-    "c": "IEYHO",
-    "r": -10.0
-   },
-   {
-    "c": "KONTR",
-    "r": -10.0
-   },
-   {
-    "c": "NETGL",
+    "c": "SEKUR",
     "r": -10.0
    },
    {
@@ -48,24 +55,32 @@
     "r": -10.0
    },
    {
-    "c": "LYDHO",
-    "r": -9.99
+    "c": "BSOKE",
+    "r": -9.97
+   },
+   {
+    "c": "GUNDG",
+    "r": -9.97
+   },
+   {
+    "c": "BULGS",
+    "r": -9.95
    }
   ],
   "buybacks": {
-   "notices": 172,
-   "companies": 65
+   "notices": 153,
+   "companies": 62
   },
   "fundPurchases": [],
   "insiderBuyers": [
+   "HEKTS",
    "AKSA",
-   "ENTRA",
-   "IZMDC",
    "MHRGY",
+   "ENTRA",
+   "KRPLS",
+   "IZMDC",
    "EFOR",
-   "KRSTL",
-   "AZTEK",
-   "BIOEN"
+   "KRSTL"
   ],
   "insiderSellers": [
    "MAGEN",
@@ -75,17 +90,22 @@
   ],
   "choch": {
    "up": [
+    "BAHKM",
     "CWENE",
-    "KATMR"
+    "FRIGO",
+    "KATMR",
+    "TKNSA"
    ],
    "down": [
     "DEVA",
     "ENJSA",
+    "LIDER",
+    "LKMNH",
     "RYGYO",
     "YKBNK"
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul’da 30 Kasım 2026 oturumu satış baskısıyla geçti. 162 hisse yükselirken 446’sı düştü, 21’i değişmedi. Medyan getiri -1,33% seviyesinde gerçekleşerek geniş çaplı bir zayıflama sinyali verdi.\n\n**Öne Çıkan Hareketler**  \nÜst tavanı gören SMART, QUAGR, LIDER, MOPAS ve GZNMI %10 luk artışla öne çıktı. Alt tabanına çeken IEYHO, KONTR, NETGL, UFUK ve LYDHO ise %10 kayıp ile günün en büyük düşüşlerini kaydetti.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \n65 şirket toplam 172 geri alma bildirimi yayınladı. Tasfiyedeki fonlardan alım bildirimi yok. Yönetici/hakim ortak alımı AKSA, ENTRA, IZMDC, MHRGY, EFOR, KRSTL, AZTEK ve BIOEN’de gerçekleşirken; MAGEN, HEDEF, LYDHO ve LIDER’da satış yapıldı.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYükseliş yapısı bozulan (bearish CHoCH) hisseler: DEVA, ENJSA, RYGYO, YKBNK. Düşüş yapısı kırılan (bullish CHoCH) hisseler ise CWENE ve KATMR olarak tespit edildi.",
+ "text": "**Piyasa Genel Görünümü**  \n1 Aralık 2026 oturumunda Borsa İstanbul’a yön güçlü alıcı tarafta kaldı. Yükselen hisse sayısı 506, düşen 104, değişmeyen 19 olarak gerçekleşti; medyan getiri %1,99 ile geniş bir yükseliş yaygınlığı sinyali verdi.\n\n**Öne Çıkan Hareketler**  \nGünün en çok artanları POLHO, PKENT, DSTKF, BRLSM ve SEGMN hisseleri %10 tavan yaparak liderlik etti. Düşenler listesinde ise SEKUR, UFUK, BSOKE, GUNDG ve BULGS %10 tabanla yer aldı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nŞirketler 153 bildirimle 62 farklı kalemde kendi hisse geri alma kararı aldı. Fon alımı bildirimi bulunmamasına karşın, yönetici/hakim ortak alımı HEKTS, AKSA, MHRGY, ENTRA, KRPLS, IZMDC, EFOR ve KRSTL’de görüldü; satış ise MAGEN, HEDEF, LYDHO ve LIDER’de gerçekleşti.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nTeknik yapı kırılımında alıcı yönlü sinyal BAHKM, CWENE, FRIGO, KATMR ve TKNSA’da; satıcı yönlü sinyal ise DEVA, ENJSA, LIDER, LKMNH, RYGYO ve YKBNK hisselerinde tespit edildi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
