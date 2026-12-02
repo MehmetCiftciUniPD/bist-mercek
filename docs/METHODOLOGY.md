@@ -37,8 +37,9 @@ signal; nothing is estimated silently; results that use estimates say how many.
   every date. It uses today's members with their addition dates and Wikipedia's dated changes
   table (CC BY-SA, last revision that has it), plus the names removed after that revision.
   Ticker renames are not departures. Backtests use the members of each month end. Departed
-  names are included where Yahoo still has prices; the ones without prices are listed,
-  including failed companies.
+  names are included where Yahoo still has prices for a month in which they were members; the
+  others are listed, including failed companies. A Yahoo series that starts after the company's
+  removal belongs to another security under a reused symbol and is not used.
 - **Price series checks** (`price_checks.py`). A daily move beyond the ±10% limit is a
   multi-day move after a trading gap (kept), a likely stale close below ±25% (kept, recorded), or
   a recorded split day, capital event or unexplained jump of ±25% or more (flagged). Flagged shares'

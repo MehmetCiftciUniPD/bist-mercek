@@ -85,6 +85,13 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - the strategy builder and the comparison chart start the series at the break; the fund-purchase performance table skips purchases before it.
 - Tests: `test_price_checks` (weekly break), `test_site_breaks` (one-year return withheld), smoke test, axe on a flagged stock file (desktop light/dark, phone): no violations.
 
+## Round 2026-12-02 03:18 UTC (ABD backtest universe; deployed ABD 20261202-032322, verified live)
+- Health: every BIST and ABD run green; BIST sources as in the previous round.
+- ABD data check of the departed-member prices (`.cache/departed.pkl`): six Yahoo series start after the company left the index, because the symbol now belongs to another security (SBNY, INFO, STI, APC, NFX, CSRA). Several others hold only one or a few quotes (Yahoo deleted the history: ANSS, EA, QRVO, WBD, KVUE, PSKY). Both used to count as "priced", so the unpriced list was short and the caveat missed the failed bank SBNY.
+- `backtest.py` (`backtest@3`): reused-symbol series are dropped (`foreign_series`). A former member counts as priced only with a month-end price in a month it was a member (`unpriced_members`, with a reason per name). Strategy results are unchanged, because those series were never used. The unpriced list grows from 30 to 38, and the caveat now names FRC, SBNY and SIVB. The page shows the reason and the reused symbols.
+- Tests: `tests/test_backtest.py`, full pytest (45), smoke test, and axe on the Lab backtest card (desktop light/dark, phone).
+- Data: the local cache was older than CI's (27 vs 30 Nov), so only the code was released; `backtest.json` changes on the next ABD CI run.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
