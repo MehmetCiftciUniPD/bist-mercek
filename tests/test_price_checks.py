@@ -34,3 +34,18 @@ def test_trim_starts_after_the_last_flag_and_keeps_others():
     assert t['A']['d'] == [3, 4] and t['A']['c'] == [3, 3] and t['A']['v'] == [5, 5]
     assert t['A']['splits'] == [] and t['B'] is s['B']
     assert pc.trim(s, {'A': 99})['A']['d'] == []        # flagged after the end: nothing usable
+
+
+def test_weekly_break_needs_the_same_jump_in_the_weekly_series():
+    weekly = {'d': [7, 14, 21, 28], 'c': [10.0, 10.0, 4.0, 4.2]}
+    moves = [{'d': 17, 'r': -0.6, 'kind': 'unexplained'}, {'d': 3, 'r': 0.5, 'kind': 'split_day'}, {'d': 25, 'r': -0.3, 'kind': 'stale'}]
+    assert pc.weekly_break(weekly, moves) == {'d': 21, 'r': -0.6, 'k': 'unexplained'}
+    # The weekly source is already adjusted (no jump): no break.
+    assert pc.weekly_break({'d': [7, 14, 21, 28], 'c': [10.0, 10.0, 9.8, 10.1]}, moves) is None
+    # Opposite sign or a move before the first weekly close does not count; stale moves are not flags.
+    assert pc.weekly_break({'d': [7, 14, 21], 'c': [10.0, 10.0, 16.0]}, moves[:1]) is None
+    assert pc.weekly_break(weekly, moves[2:]) is None
+    assert pc.weekly_break({'d': [], 'c': []}, moves) is None
+    # The newest confirmed flag wins: an older confirmed jump is ignored when a newer one shows.
+    two = {'d': [7, 14, 21, 28], 'c': [10.0, 20.0, 20.0, 8.0]}
+    assert pc.weekly_break(two, [{'d': 10, 'r': 0.9, 'kind': 'split_day'}, {'d': 26, 'r': -0.6, 'kind': 'capital_event'}])['d'] == 28

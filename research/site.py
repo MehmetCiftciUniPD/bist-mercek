@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import contract
+import price_checks
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -38,10 +39,11 @@ def at_or_before(series, day):
     return best
 
 
-def performance(series, marks):
-    """One-year return in TL, in dollars and against BIST 100, from weekly closes."""
+def performance(series, marks, brk=None):
+    """One-year return in TL, in dollars and against BIST 100, from weekly closes. None when the
+    year spans a break in the series (an unadjusted corporate action, price_checks.weekly_break)."""
     end, start = series['d'][-1], series['d'][-1] - 364
-    if series['d'][0] > start + 7:
+    if series['d'][0] > start + 7 or (brk and start < brk['d']):
         return None
     p0, p1 = at_or_before(series, start), series['c'][-1]
     u0, u1 = at_or_before(marks['USDTRY'], start), at_or_before(marks['USDTRY'], end)
@@ -49,6 +51,20 @@ def performance(series, marks):
     if not all((p0, u0, u1, x0, x1)):
         return None
     return {'tl': round(p1 / p0 - 1, 4), 'usd': round((p1 / u1) / (p0 / u0) - 1, 4), 'rel': round((p1 / p0) / (x1 / x0) - 1, 4)}
+
+
+def price_breaks(weekly):
+    """{code: break} for weekly series that contain a flagged, unadjusted jump (price_checks.py)."""
+    path = DATA / 'price-anomalies.json'
+    if not path.exists():
+        return {}
+    flags = load('price-anomalies.json').get('companies', {})
+    out = {}
+    for code, series in weekly.items():
+        b = price_checks.weekly_break(series, (flags.get(code) or {}).get('moves', []))
+        if b:
+            out[code] = b
+    return out
 
 
 LIST_FIELDS = ('revenue', 'netIncome', 'assets', 'equity', 'cash', 'shortDebt', 'longDebt')
@@ -83,6 +99,7 @@ def companies():
     scorecard = load('scorecard.json') if (DATA / 'scorecard.json').exists() else {'companies': {}}
     smc = load('smc-summary.json')['companies'] if (DATA / 'smc-summary.json').exists() else {}
     weekly = load('price-history.json')['companies'] if (DATA / 'price-history.json').exists() else {}
+    breaks = price_breaks(weekly)
     marks = load('benchmarks.json')['series'] if (DATA / 'benchmarks.json').exists() else None
     buybacks = load('buybacks.json') if (DATA / 'buybacks.json').exists() else {'items': {}, 'since': None}
     by_code = {}
@@ -245,13 +262,16 @@ def companies():
         if trust:
             row['dc'] = {'s': trust['score'], 'r': trust['reasons'][:3]}
         series = weekly.get(code)
+        brk = breaks.get(code)
+        if brk:
+            row['pxb'] = (datetime(1970, 1, 1) + timedelta(days=brk['d'])).date().isoformat()
         if series:
             last = series['d'][-1]
-            year = [c for d, c in zip(series['d'], series['c']) if d > last - 365]
-            if len(year) >= 40:
-                row['hi52'] = max(year)
+            year = [(d, c) for d, c in zip(series['d'], series['c']) if d > last - 365]
+            if len(year) >= 40 and not (brk and year[0][0] < brk['d']):   # no 52-week high across a break
+                row['hi52'] = max(c for _, c in year)
             if marks:
-                perf = performance(series, marks)
+                perf = performance(series, marks, brk)
                 if perf:
                     row['perf'] = perf
         bb = sorted((x for c in codes for x in by_code.get(c, [])), key=lambda x: x['d'], reverse=True)
@@ -267,7 +287,7 @@ def companies():
             if series:
                 first = min(x['d'] for x in bb)[:10]
                 day = (datetime.fromisoformat(first) - datetime(1970, 1, 1)).days
-                price = at_or_before(series, day)
+                price = at_or_before(series, day) if not (brk and day < brk['d']) else None
                 if price:
                     row['bbFrom'] = {'d': first, 'p': price}
             row['bbn'] = len(bb)
@@ -415,7 +435,10 @@ def main():
     (OUT / 'prices').mkdir(exist_ok=True)
     for old in (OUT / 'prices').glob('*.json'):
         old.unlink()
+    breaks = price_breaks(prices)
     for code, series in prices.items():
+        if code in breaks:
+            series = {**series, 'brk': breaks[code]}
         (OUT / 'prices' / f'{code}.json').write_text(json.dumps(series, separators=(',', ':')))
     # Daily Smart Money files and the (uncommitted) delayed prices.
     # data/smc is not committed: when it is absent, publish-site.sh carries the

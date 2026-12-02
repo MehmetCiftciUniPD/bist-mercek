@@ -13,6 +13,9 @@ Borsa İstanbul's daily price limit is ±10%. A larger close-to-close move in th
 `split_day`, `capital_event` and `unexplained` are flagged. Backtests that read the daily cache call trim(): a flagged
 share's series starts at its last flagged day, so no return window spans a flagged move and no
 price is invented. Writes data/price-anomalies.json (with the data contract).
+The site's weekly series (price-history.json) is checked against the same flags with
+weekly_break(): numbers shown on the site (one-year return, 52-week high, return tables, the
+strategy builder, the comparison chart) never use a window that spans a confirmed break.
 
 Run after daily-prices.py: python research/price_checks.py
 """
@@ -103,6 +106,25 @@ def load_flags(path=OUT):
         return {}
     doc = json.loads(path.read_text())
     return {c: v['since'] for c, v in doc.get('companies', {}).items() if v.get('since') is not None}
+
+
+def weekly_break(series, moves, confirm=0.2):
+    """The newest flagged daily move that also shows in a weekly series {d, c}, or None.
+
+    A flagged daily move (split day, capital event or unexplained jump) is a break in the weekly
+    series when the weekly return across it has the same sign and is at least `confirm` in size;
+    otherwise the weekly source is already adjusted or the daily bar was wrong. Returns
+    {'d': first weekly close after the move, 'r': weekly return across it, 'k': kind}. A return
+    from a weekly close before 'd' to a later one spans the break and is not a real return."""
+    d, c = series.get('d') or [], series.get('c') or []
+    for m in sorted((m for m in moves if m['kind'] in FLAG), key=lambda m: m['d'], reverse=True):
+        i = next((k for k, x in enumerate(d) if x >= m['d']), None)
+        if not i or not c[i - 1] or not c[i]:
+            continue
+        r = c[i] / c[i - 1] - 1
+        if abs(r) >= confirm and (r > 0) == (m['r'] > 0):
+            return {'d': d[i], 'r': round(r, 4), 'k': m['kind']}
+    return None
 
 
 def trim(series, flags):

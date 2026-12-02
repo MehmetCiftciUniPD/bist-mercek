@@ -76,6 +76,15 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - The CNBC-e weekly target gallery is unchanged since 2026-11-10 and no newer edition is in their sitemap.
   - QNB's "Kurumsal Takas Değişimleri" has had no report since 2026-11-27, although the Foreks listing is current to 2026-12-01.
 
+## Round 2026-12-02 00:18 UTC (price breaks on the site; deployed STAMP)
+- Health: every BIST and ABD run green; 25/27 sources fresh (CNBC-e and QNB takas late at the publisher, as before).
+- Financial correctness: the site's weekly series (`price-history.json`) still contained the unadjusted jumps that `price_checks.py` flags in the daily cache. `price_checks.weekly_break` confirms a flagged daily move in the weekly series (same sign, at least 20%); 41 shares have one.
+- No number on the site spans such a break any more:
+  - stock rows: one-year return (TL, USD, vs BIST 100), 52-week high and "Zirveden" (withheld for 12 shares, e.g. KONTR −93% → withheld; DITAS, USAK, TUCLK similar), buyback-start price;
+  - the stock file: the return table rows that span the break say so, the chart marks the week with a dashed line and measures its change from the break, with a note;
+  - the strategy builder and the comparison chart start the series at the break; the fund-purchase performance table skips purchases before it.
+- Tests: `test_price_checks` (weekly break), `test_site_breaks` (one-year return withheld), smoke test, axe on a flagged stock file (desktop light/dark, phone): no violations.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
@@ -104,7 +113,7 @@ Financial and statistical correctness first (master prompt §27); states use §2
      - top-level maps keyed by code (`ai-analyses`, `kap-summary-*`, `research-*`, `broker-summary-*`, `*-gaps`): extra keys would be read as codes, so these need a sidecar or a migration;
      - `broker-calls`, `broker-reports` and `risk-flags` already use `sources` / `asOf` with their own meaning, which the page reads.
    - Remaining: those two groups and the other ABD files; per-observation provenance where it is missing.
-4. **Milestone 2 corporate-action validation** — Done for BIST (deployed 20261130-223543): `price_checks.py` classifies the 634 moves beyond ±10%: 408 gaps, 139 stale closes, 73 unexplained ≥25%, 12 split days and 2 capital events. The 70 flagged shares' series start after the jump in every backtest, and the effect on results is recorded in `METHODOLOGY.md`. Remaining: weekly charts still show the raw series; ABD has no price limit to test against, so it would need a different check.
+4. **Milestone 2 corporate-action validation** — Done for BIST (deployed 20261130-223543): `price_checks.py` classifies the 634 moves beyond ±10%: 408 gaps, 139 stale closes, 73 unexplained ≥25%, 12 split days and 2 capital events. The 70 flagged shares' series start after the jump in every backtest, and the effect on results is recorded in `METHODOLOGY.md`. The site's weekly series are checked against the same flags (round of 2026-12-02 00:18 UTC). Remaining: ABD has no price limit to test against, so it would need a different check.
 5. **ABD data confidence per company (§8)** — Deployed and verified (ABD 20261201-000150). `confidence.py` uses the BIST scale for S&P 500 and Nasdaq: S&P median 88, one company below 60. Without SEC there is no cross-source check, so that component gets 0.6 and the reason is stated. Remaining: SEC comparison once `SEC_USER_AGENT` is set.
 6. **§21 Unified portfolio** — Mostly done (deployed 20261201-001019, verified live).
    - Done: the "Pozisyonlarım" ledger in the portfolio lab (`site/static/portfolio.js`, unit-tested), kept only in the browser under the versioned, namespaced key `mercek.portfolio.v1`.

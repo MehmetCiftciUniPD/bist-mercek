@@ -567,7 +567,7 @@ function renderFeed() {
   const perf = [];
   for (const r of rows) {
     const p = livePrice(r)?.p ?? r.px;
-    for (const x of r.ft || []) if (x.kind === 'purchase' && has(x.price) && has(p) && !x.via) perf.push(['Fondan alım', r.c, x.date.slice(0, 10), x.price, p]);
+    for (const x of r.ft || []) if (x.kind === 'purchase' && has(x.price) && has(p) && !x.via && !(r.pxb && x.date.slice(0, 10) < r.pxb)) perf.push(['Fondan alım', r.c, x.date.slice(0, 10), x.price, p]);
     if (r.bbFrom && has(p) && recentBuyback(r)) perf.push(['Geri alım başlangıcı', r.c, r.bbFrom.d, r.bbFrom.p, p]);
   }
   const avg = kind => { const v = perf.filter(x => x[0] === kind).map(x => (x[4] / x[3] - 1) * 100); return v.length ? [v.length, v.reduce((a, b) => a + b, 0) / v.length, v.filter(y => y > 0).length] : null; };
@@ -620,7 +620,8 @@ function renderCompare() {
   html += `<div class="scroll" style="margin-top:12px"><table class="ledger"><thead><tr><th class="l">Ölçü</th>${list.map((r, i) => `<th><span class="legend-dot" style="background:${CMP_COLORS[i]}"></span>${esc(r.c)} <button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="true" title="Çıkar">×</button></th>`).join('')}</tr></thead><tbody>${metrics.map(([label, get, fmt]) => `<tr><td class="l">${label}</td>${list.map(r => { const x = get(r); return `<td>${x !== null && x !== undefined && x !== '' && !(typeof x === 'number' && !isFinite(x)) ? `<span class="num">${fmt(x)}</span>` : DASH}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><h3>Fiyat, son 5 yıl (başlangıç = 100)</h3><div id="cmpChart" class="price"><p class="note">Yükleniyor…</p></div>`;
   $('viewCompare').innerHTML = html;
   Promise.all(list.map(r => priceCache[r.c] || (priceCache[r.c] = fetch(`prices/${r.c}.json`).then(x => x.ok ? x.json() : null).catch(() => null)))).then(series => {
-    const ok = series.map((p, i) => [p, i]).filter(([p]) => p && p.d.length > 1);
+    const cut = series.filter(p => p?.brk && p.d[0] < p.brk.d).length;
+    const ok = series.map((p, i) => [afterBreak(p), i]).filter(([p]) => p && p.d.length > 1);
     if (!ok.length || !$('cmpChart')) return;
     const start = Math.max(...ok.map(([p]) => p.d[0])), end = Math.min(...ok.map(([p]) => p.d[p.d.length - 1]));
     const lines = ok.map(([p, i]) => { const pts = []; const base = lookup(p, start); p.d.forEach((d, k) => { if (d >= start && d <= end && base) pts.push([d, p.c[k] / base * 100]); }); return [pts, i]; });
@@ -630,7 +631,7 @@ function renderCompare() {
     for (const v of [lo + (hi - lo) * 0.1, (hi + lo) / 2, hi - (hi - lo) * 0.1]) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"></line><text x="${L - 6}" y="${Y(v) + 3.5}" text-anchor="end">${N0.format(v)}</text>`;
     for (let yr = new Date(start * 864e5).getUTCFullYear() + 1; yr <= new Date(end * 864e5).getUTCFullYear(); yr++) { const dd = Date.UTC(yr, 0, 1) / 864e5; g += `<text x="${X(dd)}" y="${H - 6}" text-anchor="middle">${yr}</text>`; }
     for (const [pts, i] of lines) g += `<path d="M${pts.map(([d, v]) => `${X(d).toFixed(1)},${Y(v).toFixed(1)}`).join('L')}" fill="none" stroke="${CMP_COLORS[i]}" stroke-width="2"></path>`;
-    $('cmpChart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Karşılaştırmalı fiyat grafiği">${g}</svg><p class="note">Haftalık kapanış, ortak başlangıç tarihinden itibaren 100'e endeksli; TL, temettü hariç.</p>`;
+    $('cmpChart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Karşılaştırmalı fiyat grafiği">${g}</svg><p class="note">Haftalık kapanış, ortak başlangıç tarihinden itibaren 100'e endeksli; TL, temettü hariç.${cut ? ' Fiyat serisinde düzeltilmemiş bir sıçrama olan hisseler o haftadan başlatıldı.' : ''}</p>`;
   });
 }
 // --- Weekly report and brokerage research -------------------------------------
@@ -1489,7 +1490,7 @@ function stCheck() {
   if (v.ok) { store.set('mercek.strategy', { code: ST.code, cost: ST.cost, rule: v.rule }); $('stJson').value = JSON.stringify(v.rule); }
   return v.ok ? v.rule : null;
 }
-const stPrices = code => priceCache[code] || (priceCache[code] = fetch(`prices/${code}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
+const stPrices = code => (priceCache[code] || (priceCache[code] = fetch(`prices/${code}.json`).then(x => x.ok ? x.json() : null).catch(() => null))).then(afterBreak);   // backtests start after a break
 const stDate = day => new Date(day * 864e5).toLocaleDateString('tr-TR');
 const stPct = v => has(v) ? pctCell(v * 100) : DASH;
 const stShare = v => has(v) ? `<span class="num">%${N0.format(v * 100)}</span>` : DASH;
@@ -1531,6 +1532,7 @@ async function stRun() {
   const warn = [];
   if (t.n < 5) warn.push(`Yalnızca ${t.n} tamamlanmış işlem var; bu kadar az işlemle sonuç büyük ölçüde rastlantı olabilir.`);
   if (s.years < 3) warn.push('Sınama süresi üç yıldan kısa.');
+  if (p.brk) warn.push(brkText(p.brk) + ' Sınama bu haftadan başlatıldı.');
   const tr = res.trades.slice(-15).reverse();
   out.innerHTML = `<h3>${esc(row.c)} · ${esc(row.n || '')}</h3>
   ${warn.length ? `<div class="risk"><b>Dikkat</b>${warn.map(w => `<p style="margin:2px 0">${esc(w)}</p>`).join('')}</div>` : ''}
@@ -2275,6 +2277,11 @@ function lookup(series, day) {
   while (lo <= hi) { const mid = (lo + hi) >> 1; if (series.d[mid] <= day + 3) { best = mid; lo = mid + 1; } else hi = mid - 1; }
   return best === null || day - series.d[best] > 10 ? null : series.c[best];
 }
+// A weekly series can contain a jump the ±10% daily limit cannot explain (an unadjusted bonus issue or
+// split, or a data error), confirmed by price_checks.py; site.py adds it as `brk` {d, r, k}. Returns
+// that start before the break are not real returns, so they are not computed.
+const afterBreak = p => { if (!p?.brk) return p; const k = p.d.findIndex(d => d >= p.brk.d); return k <= 0 ? p : { ...p, d: p.d.slice(k), c: p.c.slice(k) }; };
+const brkText = brk => `Fiyat serisinde ${new Date(brk.d * 864e5).toLocaleDateString('tr-TR')} haftasında ${sPct(brk.r * 100, 0)} sıçrama var: günlük ±%10 sınırıyla açıklanamıyor, büyük olasılıkla düzeltilmemiş bir sermaye artırımı ya da bölünme (veya veri hatası). Bu tarihten önceye uzanan getiriler hesaplanmaz.`;
 function inMode(p, b, mode) {
   if (mode === 'tl' || !b) return p;
   const d = [], c = [];
@@ -2285,7 +2292,7 @@ function inMode(p, b, mode) {
     else { const x = lookup(b.XU100, day); v = x && x0 ? (p.c[i] / p.c[0]) / (x / x0) * 100 : null; }
     if (has(v)) { d.push(day); c.push(v); }
   });
-  return d.length > 1 ? { d, c, cut: p.cut } : p;
+  return d.length > 1 ? { d, c, cut: p.cut, brk: p.brk } : p;
 }
 function perfTable(p, b) {
   if (!b) return '';
@@ -2295,12 +2302,13 @@ function perfTable(p, b) {
   const rowsP = [['3 ay', 91], ['1 yıl', 364], ['3 yıl', 1092], ['5 yıl', 1820]].map(([label, days]) => {
     const day = end - days;
     if (p.d[0] > day + 7) return `<tr><td>${label}</td><td colspan="4" class="l"><span class="dash">fiyat geçmişi yetmiyor</span></td></tr>`;
+    if (p.brk && day + 3 < p.brk.d) return `<tr><td>${label}</td><td colspan="4" class="l"><span class="dash">serideki sıçramayı aşıyor, hesaplanmaz</span></td></tr>`;
     const p0 = lookup(p, day), u0 = at(b.USDTRY, day), u1 = at(b.USDTRY, end), x0 = at(b.XU100, day), x1 = at(b.XU100, end), g0 = gold(day), g1 = gold(end);
     const f = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPct(v * 100, 0)}</span>` : DASH;
     const tl = p0 ? last / p0 - 1 : null;
     return `<tr><td>${label}</td><td>${f(tl)}</td><td>${f(p0 && u0 && u1 ? (last / u1) / (p0 / u0) - 1 : null)}</td><td>${f(p0 && x0 && x1 ? (last / p0) / (x1 / x0) - 1 : null)}</td><td>${f(p0 && g0 && g1 ? (last / p0) / (g1 / g0) - 1 : null)}</td></tr>`;
   }).join('');
-  return `<h3>Getiri karşılaştırması</h3><div class="scroll"><table class="ledger"><thead><tr><th>Dönem</th><th>TL</th><th>Dolar bazında</th><th>BIST 100'e göre</th><th>Altına göre</th></tr></thead><tbody>${rowsP}</tbody></table></div><p class="note">Haftalık kapanışlarla, son resmî kapanışa kadar; temettü dahil değil. "BIST 100'e göre" ve "Altına göre", hissenin o varlıktan ne kadar fazla ya da az kazandırdığını gösterir. Yüksek enflasyonda TL getirisi yanıltıcı olabilir; dolar ve altın karşılaştırması daha anlamlıdır. Kaynak: Yahoo Finance.</p>`;
+  return `<h3>Getiri karşılaştırması</h3><div class="scroll"><table class="ledger"><thead><tr><th>Dönem</th><th>TL</th><th>Dolar bazında</th><th>BIST 100'e göre</th><th>Altına göre</th></tr></thead><tbody>${rowsP}</tbody></table></div>${p.brk ? `<p class="note">${esc(brkText(p.brk))}</p>` : ''}<p class="note">Haftalık kapanışlarla, son resmî kapanışa kadar; temettü dahil değil. "BIST 100'e göre" ve "Altına göre", hissenin o varlıktan ne kadar fazla ya da az kazandırdığını gösterir. Yüksek enflasyonda TL getirisi yanıltıcı olabilir; dolar ve altın karşılaştırması daha anlamlıdır. Kaynak: Yahoo Finance.</p>`;
 }
 function loadPrice(r) {
   const get = priceCache[r.c] || (priceCache[r.c] = fetch(`prices/${r.c}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
@@ -2321,10 +2329,12 @@ function drawPrice(p, mode = 'tl', modes = false) {
   let ticks = '';
   for (const v of [hi - (hi - lo) * 0.08, (hi + lo) / 2, lo + (hi - lo) * 0.08]) ticks += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"></line><text x="${L - 6}" y="${y(v) + 3.5}" text-anchor="end">${N1.format(v)}</text>`;
   for (let yr = date(d0).getUTCFullYear() + 1; yr <= date(d1).getUTCFullYear(); yr++) { const dd = Date.UTC(yr, 0, 1) / 864e5; if (dd > d0 && dd < d1) ticks += `<text x="${x(dd)}" y="${H - 6}" text-anchor="middle">${yr}</text>`; }
-  const change = (p.c[n - 1] / p.c[0] - 1) * 100;
+  const k0 = p.brk && p.brk.d > d0 ? Math.max(0, p.d.findIndex(d => d >= p.brk.d)) : 0;   // no change across a break
+  const change = (p.c[n - 1] / p.c[k0] - 1) * 100;
+  if (k0) ticks += `<line x1="${x(p.d[k0])}" x2="${x(p.d[k0])}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3"></line>`;
   const seg = modes ? `<div class="seg" role="group" aria-label="Grafik birimi">${[['tl', 'TL'], ['usd', 'Dolar'], ['rel', "BIST 100'e göre"]].map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${mode === k}">${t}</button>`).join('')}</div>` : '';
   const unit = mode === 'usd' ? 'Dolar cinsinden haftalık kapanış.' : mode === 'rel' ? "BIST 100'e göre, başlangıç = 100. 100'ün üstü endeksten iyi, altı kötü." : 'Haftalık kapanış, TL.';
-  box.innerHTML = `<h3>Fiyat, son ${Math.max(1, Math.round((d1 - d0) / 365))} yıl</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Haftalık kapanış fiyatı grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(d1)},${H - B}L${x(d0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${unit} Bölünmelere göre düzeltilmiş; temettü ve enflasyon düzeltmesi yok. İlk noktadan son kapanışa değişim <span class="num">${sPct(change, Math.abs(change) < 10 ? 1 : 0)}</span>${mode === 'tl' ? ' (nominal)' : ''}. ${p.adj?.length ? ` ${p.adj.map(x => `${date(x.day).toLocaleDateString('tr-TR')} öncesi fiyatlar KAP'ta açıklanan bedelsiz artırım oranına göre düzeltildi`).join('; ')}.` : ''}${p.cut ? ` ${date(p.cut).toLocaleDateString('tr-TR')} öncesi gösterilmiyor: o hafta kaynakta düzeltilmemiş bir bölünme ya da bedelsiz artırım izi var.` : ''} Kaynak: Yahoo Finance; son fiyat İş Yatırım kapanışıyla karşılaştırılarak doğrulanır.</p>`;
+  box.innerHTML = `<h3>Fiyat, son ${Math.max(1, Math.round((d1 - d0) / 365))} yıl</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Haftalık kapanış fiyatı grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(d1)},${H - B}L${x(d0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${unit} Bölünmelere göre düzeltilmiş; temettü ve enflasyon düzeltmesi yok. ${k0 ? esc(brkText(p.brk)) + ' Kesikli çizgi o haftayı gösterir. ' + date(p.d[k0]).toLocaleDateString('tr-TR') + ' kapanışından' : 'İlk noktadan'} son kapanışa değişim <span class="num">${sPct(change, Math.abs(change) < 10 ? 1 : 0)}</span>${mode === 'tl' ? ' (nominal)' : ''}. ${p.adj?.length ? ` ${p.adj.map(x => `${date(x.day).toLocaleDateString('tr-TR')} öncesi fiyatlar KAP'ta açıklanan bedelsiz artırım oranına göre düzeltildi`).join('; ')}.` : ''}${p.cut ? ` ${date(p.cut).toLocaleDateString('tr-TR')} öncesi gösterilmiyor: o hafta kaynakta düzeltilmemiş bir bölünme ya da bedelsiz artırım izi var.` : ''} Kaynak: Yahoo Finance; son fiyat İş Yatırım kapanışıyla karşılaştırılarak doğrulanır.</p>`;
   const wrap = box.querySelector('.price'), svg = wrap.querySelector('svg'), cross = svg.querySelector('.cross'), dot = svg.querySelector('.dot');
   let tipEl = null;
   const hide = () => { cross.setAttribute('hidden', ''); dot.setAttribute('hidden', ''); tipEl?.remove(); tipEl = null; };
