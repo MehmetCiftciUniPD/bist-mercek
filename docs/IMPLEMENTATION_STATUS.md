@@ -153,6 +153,14 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - Tests: `tests/test_weekly.py` (unfinished week, holiday Friday, frames, empty), ABD pytest 64, smoke test; `risk.py` run in a copy gives complete weeks only.
 - Still open on ABD: `returns.json` writes 0 for a missing SPY week (stated in its limitations; never happened in the data). It should become null, with the Lab chart showing a gap.
 
+## Round 2026-12-02 21:18 UTC (ABD: missing SPY week stays null; deployed ABD 20261202-212001, verified live)
+- Health: all runs green. BIST: GitHub has fired no scheduled run since 14:08 UTC; the data are from that run.
+- ABD `returns.json` wrote 0 for a missing SPY week, which breaks the rule that missing values are never replaced with zero. It now stays null (`returns@3`). When the window has a missing SPY week, the Lab chart leaves out the SPY line and says why, instead of compounding a 0.
+- Tests: ABD pytest 85, smoke test. Browser check with normal data (SPY line drawn) and with one SPY week removed (no line, note shown, no errors); axe clean.
+- Remaining zero-fills seen while checking, both harmless today:
+  - `backtest.py` fills a missing risk-free month with 0 after a forward fill; it only applies before FRED's DGS3MO history starts, which is before the window.
+  - `options.py` sums contract volume with NaN counted as 0; Yahoo reports no trades that way.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
