@@ -71,6 +71,41 @@ def test_datasets_with_contract_keys_are_valid(name):
     assert contract.check(doc) == []
 
 
+# Maps keyed by company code carry the contract in a sidecar <name>.meta.json.
+SIDECARS = {'bist': ['ai-analyses', 'kap-summary-2026-09', 'kap-summary-gaps', 'broker-summary-2026-09', 'research-2026-09',
+                     'history-gaps', 'price-history-gaps'], 'abd': []}
+SIDECAR_PRODUCERS = {'bist': ['ai-analyses', 'kap-summary', 'broker-summary', 'history', 'price-history', 'enrich'], 'abd': []}
+
+
+@pytest.mark.parametrize('script', SIDECAR_PRODUCERS[REPO])
+def test_map_producers_write_a_sidecar(script):
+    assert 'contract.write_sidecar(' in (RESEARCH / f'{script}.py').read_text()
+
+
+@pytest.mark.parametrize('name', SIDECARS[REPO])
+def test_sidecars_are_valid_and_leave_the_map_unchanged(name):
+    path = DATA / f'{name}.json'
+    if not path.exists():
+        pytest.skip(f'{name}.json not present (data not pulled)')
+    assert contract.check(contract.meta(path)) == []
+    doc = json.loads(path.read_text())
+    assert not set(contract.REQUIRED) & set(doc)     # the map itself has only its own keys
+
+
+def test_write_sidecar_and_meta(tmp_path):
+    path = tmp_path / 'x.json'
+    path.write_text(json.dumps({'AAA': 1}))
+    contract.write_sidecar(path, good())
+    assert contract.sidecar(path).name == 'x.meta.json'
+    assert contract.check(contract.meta(path)) == [] and json.loads(path.read_text()) == {'AAA': 1}
+    inline = tmp_path / 'y.json'
+    inline.write_text(json.dumps({**good(), 'rows': []}))
+    assert contract.meta(inline)['methodologyVersion'] == 'x@1'
+    assert contract.meta(tmp_path / 'none.json') is None
+    with pytest.raises(ValueError):
+        contract.write_sidecar(path, {'schemaVersion': 1})
+
+
 def test_store_envelope_dates_the_newest_record():
     m = contract.store_envelope('BIST', [{'d': '2026-11-02T10:00'}, {'d': '2026-11-30T18:30'}, {'x': 1}], 'd',
                                 sources=['KAP'], methodology='x@1')

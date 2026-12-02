@@ -25,6 +25,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 import statement_store
+import contract
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -274,6 +275,14 @@ def main():
     compact = dict(ensure_ascii=False, separators=(',', ':'))
     (DATA / 'history.json').write_text(json.dumps(history, **compact) + '\n')
     (DATA / 'history-gaps.json').write_text(json.dumps(dict(sorted(gaps.items())), ensure_ascii=False, indent=2) + '\n')
+    gaps_meta(at, gaps)
+
+
+def gaps_meta(at, gaps):
+    """Contract sidecar of the code-keyed map history-gaps.json."""
+    contract.write_sidecar(DATA / 'history-gaps.json', contract.envelope(
+        'BIST', as_of=str(at)[:10], sources=['İş Yatırım mali tablo kartı', 'KAP özeti'], coverage={'companies': len(gaps)},
+        validation='passed', methodology='history@1', limitations=['Mali tablo geçmişi alınamayan ya da KAP ile çelişen şirketler ve nedeni.']))
 
 
 if __name__ == '__main__':

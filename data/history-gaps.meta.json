@@ -1,0 +1,18 @@
+{
+ "schemaVersion": 1,
+ "market": "BIST",
+ "generatedAt": "2026-12-02T09:19+03:00",
+ "asOf": "2026-11-11",
+ "sources": [
+  "İş Yatırım mali tablo kartı",
+  "KAP özeti"
+ ],
+ "coverage": {
+  "companies": 14
+ },
+ "validationStatus": "passed",
+ "methodologyVersion": "history@1",
+ "limitations": [
+  "Mali tablo geçmişi alınamayan ya da KAP ile çelişen şirketler ve nedeni."
+ ]
+}

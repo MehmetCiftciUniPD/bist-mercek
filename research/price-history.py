@@ -236,6 +236,14 @@ def main():
     else:
         print('Karşılaştırma serileri eksik geldi; eski dosya korundu.')
     GAPS.write_text(json.dumps(dict(sorted(gaps.items())), ensure_ascii=False, indent=1) + '\n')
+    gaps_meta(market['date'], gaps)
+
+
+def gaps_meta(as_of, gaps):
+    """Contract sidecar of the code-keyed map price-history-gaps.json."""
+    contract.write_sidecar(GAPS, contract.envelope('BIST', as_of=as_of, sources=['Yahoo Finance haftalık kapanış'],
+                                                   coverage={'companies': len(gaps)}, validation='passed', methodology='price-history@1',
+                                                   limitations=['Haftalık fiyat serisi alınamayan şirketler ve nedeni.']))
 
 
 if __name__ == '__main__':

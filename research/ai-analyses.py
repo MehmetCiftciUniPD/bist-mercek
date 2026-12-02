@@ -16,6 +16,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+import contract
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data' / 'ai-analyses.json'
@@ -101,6 +102,18 @@ def ask(key, model, text):
     return (choice['message'].get('content') or '').strip(), reply.get('model') or model, choice.get('finish_reason')
 
 
+def save(done):
+    """The analyses (a map keyed by code) and their contract sidecar, ai-analyses.meta.json."""
+    OUT.write_text(json.dumps(dict(sorted(done.items())), ensure_ascii=False, indent=1) + '\n')
+    contract.write_sidecar(OUT, contract.envelope(
+        'BIST', as_of=max(a['generatedAt'] for a in done.values())[:10],
+        sources=['OpenRouter ücretsiz modeller', 'KAP ve İş Yatırım mali tabloları (history.json)'],
+        coverage={'companies': len(done), 'models': len({a['model'] for a in done.values()})},
+        validation='not_validated', methodology='ai-analyses@1',
+        limitations=['Yapay zekâ metnidir; sayılar girdideki tablolardan alınır ama metin denetlenmez.',
+                     'Her şirketin metni kendi üretim tarihindeki dönemlere dayanır (periods); yatırım tavsiyesi değildir.']))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--limit', type=int, default=40, help='Bu çalıştırmada en çok kaç yeni analiz üretilecek')
@@ -143,7 +156,7 @@ def main():
         answer = re.sub(r' ?\[[^\]\n]*(?:yıl sonu, 12 ay|kümülatif|Piyasa)[^\]\n]*\]', '', answer)
         done[row['c']] = {'text': answer, 'model': used, 'generatedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
                           'periods': row['h']['p']}
-        OUT.write_text(json.dumps(dict(sorted(done.items())), ensure_ascii=False, indent=1) + '\n')
+        save(done)
         made += 1
         print(f"{made}/{args.limit} · {row['c']} · {len(answer)} karakter · {used}", flush=True)
         time.sleep(args.pause)

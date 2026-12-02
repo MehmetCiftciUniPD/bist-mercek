@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 from lxml import html
+import contract
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -157,6 +158,20 @@ def main():
                 print(f'{count}/{len(jobs)} · kaynaklı özet: {len(out)} · açık: {len(missing)}', flush=True)
                 (args.output_dir / 'kap-summary-2026-09.json').write_text(json.dumps(dict(sorted(out.items())), ensure_ascii=False, separators=(',', ':')) + '\n')
                 (args.output_dir / 'kap-summary-gaps.json').write_text(json.dumps(dict(sorted(missing.items())), ensure_ascii=False, indent=2) + '\n')
+                write_meta(args.output_dir, out, missing)
+
+
+
+def write_meta(folder, out, missing):
+    """Contract sidecars of the two code-keyed maps (kap-summary-2026-09.meta.json, kap-summary-gaps.meta.json)."""
+    as_of = max((r['importedAt'] for r in out.values()), default=None) or contract.datetime.now(contract.ISTANBUL)
+    common = dict(as_of=str(as_of)[:10], sources=['KAP finansal rapor özetleri'], methodology='kap-summary@1')
+    contract.write_sidecar(folder / 'kap-summary-2026-09.json', contract.envelope(
+        'BIST', coverage={'companies': len(out), 'missing': len(missing)}, validation='passed' if out else 'failed',
+        limitations=['Yalnızca 2026/9 özet tablolar; bağımsız denetim yok, KAP ile İş Yatırım karşılaştırması validation-report.json içinde.'], **common))
+    contract.write_sidecar(folder / 'kap-summary-gaps.json', contract.envelope(
+        'BIST', coverage={'companies': len(missing)}, validation='passed',
+        limitations=['Özet tablosu okunamayan şirketler ve nedeni.'], **common))
 
 
 if __name__ == '__main__':

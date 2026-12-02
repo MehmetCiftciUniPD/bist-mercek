@@ -106,5 +106,7 @@ macro={
 'Kur':('10.11.2026 sabah Tacirler bülteni: USD/TRY 50,25; EUR/TRY 56,38. İhracat gelirleri, yabancı para borcu ve fonksiyonel para birimi birlikte değerlendirilmeli. Canlı fiyat değildir.','Belirsiz','https://tacirler.com.tr/upload/files/arastirma/gunluk-bulten/2026/kasim/tacirler-gunluk-bulten-10-kasim.pdf')}
 for k,(note,direction,url) in macro.items():base['macro:2026/9:'+k]={'note':note,'direction':direction,'source':url,'updated':'2026-11-10T08:00:00Z'}
 (R.parent/'data/research-2026-09.json').write_text(json.dumps(base,ensure_ascii=False,indent=2))
+import contract  # sidecar: the file is a map keyed by code:period (contract.py)
+contract.write_sidecar(R.parent/'data/research-2026-09.json',contract.envelope('BIST',as_of=max(v.get('updated') or v.get('importedAt') or '' for v in base.values())[:10],sources=['KAP XBRL finansal raporlar','İş Yatırım','Şeker Yatırım','AA','Tacirler'],coverage={'records':len(base)},validation='passed',methodology='enrich@1',limitations=['2026/9 ayrıntılı finansallar ve 10.11.2026 makro notları; elle derlenmiş bir kesit, otomatik yenilenmez.']))
 (R.parent/'data/market-2026-11-09.json').write_text(json.dumps({'date':'2026-11-09','source':PRICE,'companies':list(market.values())},ensure_ascii=False,indent=2))
 print('Saved',len(D),'financials;',len(market),'market rows;',sum(len(d['fieldSources']) for d in D.values()),'field source mappings')

@@ -1,0 +1,21 @@
+{
+ "schemaVersion": 1,
+ "market": "BIST",
+ "generatedAt": "2026-12-02T09:19+03:00",
+ "asOf": "2026-11-10",
+ "sources": [
+  "KAP XBRL finansal raporlar",
+  "İş Yatırım",
+  "Şeker Yatırım",
+  "AA",
+  "Tacirler"
+ ],
+ "coverage": {
+  "records": 23
+ },
+ "validationStatus": "passed",
+ "methodologyVersion": "enrich@1",
+ "limitations": [
+  "2026/9 ayrıntılı finansallar ve 10.11.2026 makro notları; elle derlenmiş bir kesit, otomatik yenilenmez."
+ ]
+}

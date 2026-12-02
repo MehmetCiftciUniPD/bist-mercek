@@ -1,0 +1,18 @@
+{
+ "schemaVersion": 1,
+ "market": "BIST",
+ "generatedAt": "2026-12-02T09:19+03:00",
+ "asOf": "2026-11-10",
+ "sources": [
+  "KAP finansal rapor özetleri"
+ ],
+ "coverage": {
+  "companies": 555,
+  "missing": 35
+ },
+ "validationStatus": "passed",
+ "methodologyVersion": "kap-summary@1",
+ "limitations": [
+  "Yalnızca 2026/9 özet tablolar; bağımsız denetim yok, KAP ile İş Yatırım karşılaştırması validation-report.json içinde."
+ ]
+}

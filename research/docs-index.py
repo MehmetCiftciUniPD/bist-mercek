@@ -124,6 +124,8 @@ def schema():
              '`limitations`. Each section says whether its file already does.\n']
     n = 0
     for f in sorted(DATA.glob('*.json')):
+        if f.name.endswith('.meta.json'):
+            continue   # contract sidecar, reported with its data file
         try:
             obj = json.loads(f.read_text())
         except (ValueError, OSError) as e:
@@ -136,6 +138,11 @@ def schema():
             problems = contract.check(obj)
             lines.append(f"Contract: {'valid' if not problems else 'INVALID (' + '; '.join(problems) + ')'} · "
                          f"`{obj['methodologyVersion']}` · validation `{obj['validationStatus']}` · as of {obj['asOf']}\n")
+        elif contract.sidecar(f).exists():
+            side = contract.meta(f)
+            problems = contract.check(side)
+            lines.append(f"Contract: {'valid' if not problems else 'INVALID (' + '; '.join(problems) + ')'} in sidecar "
+                         f"`{contract.sidecar(f).name}` · `{side['methodologyVersion']}` · validation `{side['validationStatus']}` · as of {side['asOf']}\n")
         else:
             lines.append('Contract: not yet (see `research/contract.py`)\n')
         lines += describe(obj) or [f'- {kind(obj)}']

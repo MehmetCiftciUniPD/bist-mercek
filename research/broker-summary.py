@@ -10,6 +10,7 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 
 from lxml import html
+import contract
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -137,6 +138,17 @@ def main():
             if count % 25 == 0 or count == len(jobs):
                 print(f'{count}/{len(jobs)} · kaynaklı: {len(result)} · açık: {len(missing)}', flush=True)
                 (DATA / 'broker-summary-2026-09.json').write_text(json.dumps(dict(sorted(result.items())), ensure_ascii=False, separators=(',', ':')) + '\n')
+                write_meta(result, missing)
+
+
+
+def write_meta(result, missing):
+    """Contract sidecar of the code-keyed map broker-summary-2026-09.json."""
+    contract.write_sidecar(DATA / 'broker-summary-2026-09.json', contract.envelope(
+        'BIST', as_of=max(r['importedAt'] for r in result.values())[:10] if result else contract.datetime.now(contract.ISTANBUL).date(),
+        sources=['İş Yatırım şirket kartı'], coverage={'companies': len(result), **({'missing': len(missing)} if missing is not None else {})},
+        validation='passed' if result else 'failed', methodology='broker-summary@1',
+        limitations=['Yalnızca KAP özeti olmayan şirketler için ikinci kaynak; KAP her zaman önce gelir.']))
 
 
 if __name__ == '__main__':
