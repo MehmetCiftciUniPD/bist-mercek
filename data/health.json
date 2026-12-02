@@ -1,21 +1,21 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-01T23:11+03:00",
- "asOf": "2026-12-01",
+ "generatedAt": "2026-12-02T06:59+03:00",
+ "asOf": "2026-12-02",
  "sources": [
   "data/*.json (depodaki kesitler)"
  ],
  "coverage": {
   "checks": 27,
-  "ok": 27
+  "ok": 25
  },
- "validationStatus": "passed",
+ "validationStatus": "partial",
  "methodologyVersion": "health@1",
  "limitations": [
   "Tazelik ve boyut denetimidir; değerlerin doğruluğunu ölçmez."
  ],
- "checkedAt": "2026-12-01T23:11+03:00",
+ "checkedAt": "2026-12-02T06:59+03:00",
  "checks": [
   {
    "name": "prices",
@@ -25,7 +25,7 @@
    "min": 400,
    "ok": true,
    "latest": "2026-12-01",
-   "age": 0,
+   "age": 1,
    "n": 629,
    "problem": null
   },
@@ -37,7 +37,7 @@
    "min": 400,
    "ok": true,
    "latest": "2026-11-29T09:25:36+00:00",
-   "age": 2,
+   "age": 3,
    "n": 604,
    "problem": null
   },
@@ -49,7 +49,7 @@
    "min": 400,
    "ok": true,
    "latest": "2026-11-30",
-   "age": 1,
+   "age": 2,
    "n": 415,
    "problem": null
   },
@@ -61,7 +61,7 @@
    "min": 400,
    "ok": true,
    "latest": "2026-12-01",
-   "age": 0,
+   "age": 1,
    "n": 593,
    "problem": null
   },
@@ -73,7 +73,7 @@
    "min": 50,
    "ok": true,
    "latest": "2026-12-01T21:14",
-   "age": 0,
+   "age": 1,
    "n": 1265,
    "problem": null
   },
@@ -85,7 +85,7 @@
    "min": 50,
    "ok": true,
    "latest": "2026-12-01T19:10",
-   "age": 0,
+   "age": 1,
    "n": 895,
    "problem": null
   },
@@ -97,7 +97,7 @@
    "min": 1,
    "ok": true,
    "latest": "2026-11-30T10:58",
-   "age": 1,
+   "age": 2,
    "n": 96,
    "problem": null
   },
@@ -109,7 +109,7 @@
    "min": 10,
    "ok": true,
    "latest": "2026-12-01T23:02+03:00",
-   "age": 0,
+   "age": 1,
    "n": 40,
    "problem": null
   },
@@ -121,7 +121,7 @@
    "min": 100,
    "ok": true,
    "latest": "2026-12-01T20:30",
-   "age": 0,
+   "age": 1,
    "n": 12059,
    "problem": null
   },
@@ -133,7 +133,7 @@
    "min": 10,
    "ok": true,
    "latest": "2026-11-27",
-   "age": 4,
+   "age": 5,
    "n": 131,
    "problem": null
   },
@@ -145,7 +145,7 @@
    "min": 40,
    "ok": true,
    "latest": "2026-12-01T23:04+03:00",
-   "age": 0,
+   "age": 1,
    "n": 56,
    "problem": null
   },
@@ -157,7 +157,7 @@
    "min": 100,
    "ok": true,
    "latest": "2026-12-01T23:04+03:00",
-   "age": 0,
+   "age": 1,
    "n": 401,
    "problem": null
   },
@@ -167,11 +167,11 @@
    "file": "broker-calls.json",
    "maxAge": 21,
    "min": 1,
-   "ok": true,
+   "ok": false,
    "latest": "2026-11-10",
-   "age": 21,
+   "age": 22,
    "n": 1,
-   "problem": null
+   "problem": "22 gündür güncellenmedi"
   },
   {
    "name": "foreks",
@@ -181,7 +181,7 @@
    "min": 20,
    "ok": true,
    "latest": "2026-12-01T18:42",
-   "age": 0,
+   "age": 1,
    "n": 518,
    "problem": null
   },
@@ -193,7 +193,7 @@
    "min": 100,
    "ok": true,
    "latest": "2026-12-01",
-   "age": 0,
+   "age": 1,
    "n": 244,
    "problem": null
   },
@@ -203,11 +203,11 @@
    "file": "takas.json",
    "maxAge": 4,
    "min": 5,
-   "ok": true,
+   "ok": false,
    "latest": "2026-11-27",
-   "age": 4,
+   "age": 5,
    "n": 18,
-   "problem": null
+   "problem": "5 gündür güncellenmedi"
   },
   {
    "name": "flows",
@@ -217,7 +217,7 @@
    "min": 1,
    "ok": true,
    "latest": "2026-11-20",
-   "age": 11,
+   "age": 12,
    "n": 1,
    "problem": null
   },
@@ -229,7 +229,7 @@
    "min": 400,
    "ok": true,
    "latest": "2026-12-01T22:37+03:00",
-   "age": 0,
+   "age": 1,
    "n": 628,
    "problem": null
   },
@@ -241,7 +241,7 @@
    "min": 500,
    "ok": true,
    "latest": "2026-12-01T22:36+03:00",
-   "age": 0,
+   "age": 1,
    "n": 592,
    "problem": null
   },
@@ -253,7 +253,7 @@
    "min": 450,
    "ok": true,
    "latest": "2026-12-01T22:36+03:00",
-   "age": 0,
+   "age": 1,
    "n": 531,
    "problem": null
   },
@@ -265,7 +265,7 @@
    "min": 15,
    "ok": true,
    "latest": "2026-12-01T22:38+03:00",
-   "age": 0,
+   "age": 1,
    "n": 21,
    "problem": null
   },
@@ -277,7 +277,7 @@
    "min": 50,
    "ok": true,
    "latest": "2026-12-01T23:02+03:00",
-   "age": 0,
+   "age": 1,
    "n": 111,
    "problem": null
   },
@@ -289,7 +289,7 @@
    "min": 400,
    "ok": true,
    "latest": "2026-12-01T22:37+03:00",
-   "age": 0,
+   "age": 1,
    "n": 628,
    "problem": null
   },
@@ -301,7 +301,7 @@
    "min": 5000,
    "ok": true,
    "latest": "2026-12-01T23:02+03:00",
-   "age": 0,
+   "age": 1,
    "n": 10559,
    "problem": null
   },
@@ -313,7 +313,7 @@
    "min": 300,
    "ok": true,
    "latest": "2026-12-01T22:37+03:00",
-   "age": 0,
+   "age": 1,
    "n": 552,
    "problem": null
   },
@@ -325,7 +325,7 @@
    "min": 1,
    "ok": true,
    "latest": "2026-12-01T23:05+03:00",
-   "age": 0,
+   "age": 1,
    "n": 87,
    "problem": null
   },
@@ -337,7 +337,7 @@
    "min": 1,
    "ok": true,
    "latest": "2026-12-01T10:39+03:00",
-   "age": 0,
+   "age": 1,
    "n": 1,
    "problem": null
   }
