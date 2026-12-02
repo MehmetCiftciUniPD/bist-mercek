@@ -141,6 +141,18 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - The stock file shows it under the statement table, in Istanbul time, with the source link. A period without an entry is stated to come from the company card at the first collection.
 - Tests: `test_statement_update` (provenance from both writers; unknown fields left out, not null), pytest 190, smoke test, axe on a stock file with provenance (desktop, phone).
 
+## Round 2026-12-02 18:18 UTC (ABD verification and unfinished weeks; deployed ABD 20261202-182045, verified live)
+- The first ABD scheduled run in 31 hours (17:34 UTC) used the new code, and it all checked out:
+  - 21 data files carry a valid contract (only `nasdaq-universe` was not refreshed in that run).
+  - The backtest is `backtest@3`, with 35 unpriced former members and six reused symbols dropped; the caveat names FRC, SBNY and SIVB.
+  - The live Lab page shows it.
+- Financial correctness found during the check: `resample('W-FRI')` labelled the week in progress with the coming Friday (`returns.json` as of 2026-12-04), and the Lab's weekly returns included that partial week as if it were a full one.
+  - `common.weekly` labels an unfinished week with its last close's date.
+  - The Lab's weekly returns keep only complete weeks (`returns@2`).
+  - Price history, rolling beta, breadth and the macro charts use the same rule.
+  - Tests: `tests/test_weekly.py` (unfinished week, holiday Friday, frames, empty), ABD pytest 64, smoke test; `risk.py` run in a copy gives complete weeks only.
+- Still open on ABD: `returns.json` writes 0 for a missing SPY week (stated in its limitations; never happened in the data). It should become null, with the Lab chart showing a gap.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
