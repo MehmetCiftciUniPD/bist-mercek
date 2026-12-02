@@ -92,7 +92,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - Tests: `tests/test_backtest.py`, full pytest (45), smoke test, and axe on the Lab backtest card (desktop light/dark, phone).
 - Data: the local cache was older than CI's (27 vs 30 Nov), so only the code was released; `backtest.json` changes on the next ABD CI run.
 
-## Round 2026-12-02 06:18 UTC (contract sidecars; deployed STAMP)
+## Round 2026-12-02 06:18 UTC (contract sidecars; deployed 20261202-064052, verified live)
 - Health: every run green. A full BIST run started 06:07 UTC; the release waited for it. The nightly AI step has not run since 2026-11-23 (GitHub fired no 02:23 trigger), which the new sidecar makes visible (`ai-analyses.meta.json` as of 2026-11-23). A manual dispatch is the owner's call.
 - §24: maps keyed by stock code carry the contract in a sidecar `<name>.meta.json` (`contract.sidecar`, `write_sidecar`, `meta`; same `contract.py` in ABD). The data files are unchanged.
   - Files: `ai-analyses`, `kap-summary-2026-09`, `kap-summary-gaps`, `broker-summary-2026-09`, `research-2026-09`, `history-gaps`, `price-history-gaps`.
