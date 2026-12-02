@@ -22,6 +22,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'broker-calls.json'
@@ -231,7 +233,20 @@ def main():
     OUT.write_text(json.dumps({'fetchedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
                                'sources': {'targets': CNBCE, 'ideas': 'https://paratic.com'},
                                'targets': dict(sorted(targets.items())), 'ideas': ideas}, ensure_ascii=False, indent=1) + '\n')
+    write_meta(targets, ideas)
     print(f'{len(targets)} haftalık hedef derlemesi · {sum(len(v["rows"]) for v in ideas.values())} teknik öneri, {len(ideas)} yazı')
+
+
+
+def write_meta(targets, ideas):
+    """Contract sidecar (broker-calls.meta.json): the file's own `sources` key names its two sources."""
+    days = list(targets) + [v['date'] for v in ideas.values() if v.get('date')]
+    contract.write_sidecar(OUT, contract.envelope(
+        'BIST', as_of=max(days) if days else datetime.now(ISTANBUL).date(), sources=[CNBCE, 'https://paratic.com'],
+        coverage={'targetLists': len(targets), 'ideaArticles': len(ideas), 'ideas': sum(len(v['rows']) for v in ideas.values())},
+        validation='not_validated', methodology='broker-calls@1',
+        limitations=['Basında yayımlanan kurum hedefleri ve teknik seviyeler; kurumların kendi raporları okunmaz.',
+                     'Hedef derlemeleri 120, teknik öneriler 60 gün tutulur; isabetleri broker-scorecard.json ölçer.']))
 
 
 if __name__ == '__main__':

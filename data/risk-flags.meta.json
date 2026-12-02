@@ -1,0 +1,27 @@
+{
+ "schemaVersion": 1,
+ "market": "BIST",
+ "generatedAt": "2026-12-02T12:19+03:00",
+ "asOf": "2026-11-11",
+ "sources": [
+  "https://tr.euronews.com/2026/10/23/fon-sorusturmasi-spkdan-48-kisiye-suc-duyurusu-5-sirkete-islem-yasagi",
+  "https://tr.euronews.com/2026/09/17/turk-piyasalarinda-fon-skandali-tam-olarak-ne-oldu-ve-sirketler-neyle-suclaniyor",
+  "https://www.istiklal.com.tr/gundem/fon-sorusturmasinda-kritik-gelisme-spkdan-51-kisi-ve-3-hisse-icin-karar-1109270h",
+  "https://www.yenisafak.com/gundem/spkdan-uc-hisse-icin-daha-suc-duyurusu-4868106",
+  "https://www.habermeydan.com/gundem/spkdan-fon-sorusturmasinda-37-kisi-hakkinda-suc-duyurusu-h225636/",
+  "https://pegahukuk.com/fon-krizi-hisseleri/",
+  "https://paraajansi.com.tr/gundem/fon-sorusturmasina-yonelik-25-hisse-senedine-inceleme-baslatildi-22230771h",
+  "https://beyazgazete.com/haber/2026/10/15/savcilik-manipulasyon-carkinin-rontgenini-cekti-iste-inceleme-altindaki-25-sirket-7176515.html",
+  "https://www.ekovitrin.com/fon-sorusturmasinda-2-milyar-liralik-iade-31-sirket-incelemede"
+ ],
+ "coverage": {
+  "companies": 37,
+  "records": 46
+ },
+ "validationStatus": "partial",
+ "methodologyVersion": "risk-flags@1",
+ "limitations": [
+  "Basın haberlerinden elle derlenmiştir; SPK bültenleri ve savcılık belgeleri doğrudan okunmamıştır.",
+  "Soruşturma ve suç duyurusu kesinleşmiş yargı kararı değildir; basındaki listeler birbirinden farklıdır."
+ ]
+}

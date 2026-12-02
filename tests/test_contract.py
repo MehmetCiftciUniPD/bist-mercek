@@ -74,7 +74,10 @@ def test_datasets_with_contract_keys_are_valid(name):
 # Maps keyed by company code carry the contract in a sidecar <name>.meta.json.
 SIDECARS = {'bist': ['ai-analyses', 'kap-summary-2026-09', 'kap-summary-gaps', 'broker-summary-2026-09', 'research-2026-09',
                      'history-gaps', 'price-history-gaps'], 'abd': []}
-SIDECAR_PRODUCERS = {'bist': ['ai-analyses', 'kap-summary', 'broker-summary', 'history', 'price-history', 'enrich'], 'abd': []}
+# Files whose own `sources` / `asOf` keys mean something else (read by the page) also use a sidecar.
+CLASHING = {'bist': ['broker-calls', 'broker-reports', 'risk-flags'], 'abd': []}
+SIDECAR_PRODUCERS = {'bist': ['ai-analyses', 'kap-summary', 'broker-summary', 'history', 'price-history', 'enrich',
+                              'broker-calls', 'broker-reports'], 'abd': []}
 
 
 @pytest.mark.parametrize('script', SIDECAR_PRODUCERS[REPO])
@@ -90,6 +93,16 @@ def test_sidecars_are_valid_and_leave_the_map_unchanged(name):
     assert contract.check(contract.meta(path)) == []
     doc = json.loads(path.read_text())
     assert not set(contract.REQUIRED) & set(doc)     # the map itself has only its own keys
+
+
+@pytest.mark.parametrize('name', CLASHING[REPO])
+def test_clashing_files_keep_their_keys_and_have_a_valid_sidecar(name):
+    path = DATA / f'{name}.json'
+    if not path.exists():
+        pytest.skip(f'{name}.json not present (data not pulled)')
+    assert contract.check(json.loads(contract.sidecar(path).read_text())) == []
+    doc = json.loads(path.read_text())
+    assert 'methodologyVersion' not in doc and 'validationStatus' not in doc   # the page reads its own sources / asOf
 
 
 def test_write_sidecar_and_meta(tmp_path):

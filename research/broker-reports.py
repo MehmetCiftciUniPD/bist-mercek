@@ -24,6 +24,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+import contract
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'broker-reports.json'
@@ -163,7 +165,19 @@ def main():
         'sources': {'isy': LIST, 'model': MODEL, 'consensus': 'Yahoo Finance (yfinance)'},
         'isy': isy, 'model': model, 'consensus': cons,
         'changes': [c for c in changes if c['seen'] >= keep]}, ensure_ascii=False, indent=1) + '\n')
+    write_meta(isy, model, cons)
     print(f'İş Yatırım {len(isy)} hisse · model portföy {len(model)} · konsensüs {len(cons)} · değişiklik {len(changes)}')
+
+
+
+def write_meta(isy, model, cons):
+    """Contract sidecar (broker-reports.meta.json): the file's own `sources` key maps each block to its source."""
+    contract.write_sidecar(OUT, contract.envelope(
+        'BIST', as_of=datetime.now(ISTANBUL).date(), sources=[LIST, MODEL, 'Yahoo Finance (yfinance) analist konsensüsü'],
+        coverage={'isy': len(isy), 'model': len(model), 'consensus': len(cons)},
+        validation='passed' if isy else 'failed', methodology='broker-reports@1',
+        limitations=['Tavsiye ve hedef fiyatlar kurumların görüşüdür; isabetleri ölçülmeden gösterilir.',
+                     'Konsensüs Yahoo kotasyonudur; analist sayısı az olan hisselerde tek görüş belirleyici olabilir.']))
 
 
 if __name__ == '__main__':
