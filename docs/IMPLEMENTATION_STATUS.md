@@ -76,7 +76,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - The CNBC-e weekly target gallery is unchanged since 2026-11-10 and no newer edition is in their sitemap.
   - QNB's "Kurumsal Takas Değişimleri" has had no report since 2026-11-27, although the Foreks listing is current to 2026-12-01.
 
-## Round 2026-12-02 00:18 UTC (price breaks on the site; deployed STAMP)
+## Round 2026-12-02 00:18 UTC (price breaks on the site; deployed 20261202-002739, verified live)
 - Health: every BIST and ABD run green; 25/27 sources fresh (CNBC-e and QNB takas late at the publisher, as before).
 - Financial correctness: the site's weekly series (`price-history.json`) still contained the unadjusted jumps that `price_checks.py` flags in the daily cache. `price_checks.weekly_break` confirms a flagged daily move in the weekly series (same sign, at least 20%); 41 shares have one.
 - No number on the site spans such a break any more:
