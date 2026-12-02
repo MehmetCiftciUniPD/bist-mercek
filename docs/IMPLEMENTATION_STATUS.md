@@ -100,7 +100,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - CI commits the two sidecars it refreshes; `docs/DATA_SCHEMA.md` reports them.
 - Tests: `test_contract` (sidecar round trip, the maps keep only their own keys, producers), full pytest 181 passed.
 
-## Round 2026-12-02 09:18 UTC (contract for the clashing files; deployed STAMP)
+## Round 2026-12-02 09:18 UTC (contract for the clashing files; deployed 20261202-092129, verified live)
 - Health: every BIST and ABD run green. The next ABD CI run will produce the new backtest universe (round of 03:18).
 - §24: `broker-calls`, `broker-reports` and `risk-flags` use `sources` (and `asOf`) with their own meaning, which the page reads. Instead of a key migration, they get the same sidecar as the code-keyed maps: `<name>.meta.json`. The page and data files are unchanged.
   - `broker-calls.py` and `broker-reports.py` write theirs, and CI commits them.
