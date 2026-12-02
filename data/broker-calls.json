@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-02T09:35+03:00",
+ "fetchedAt": "2026-12-02T17:23+03:00",
  "sources": {
   "targets": "https://www.cnbce.com/borsa/borsada-hedef-fiyat-g40478",
   "ideas": "https://paratic.com"
@@ -3035,6 +3035,186 @@
   "https://paratic.com/qnb-investin-haftanin-yildizlari-listesinde-tuprs-one-cikti/": {
    "date": "2026-11-09",
    "rows": []
+  },
+  "https://paratic.com/altin-ve-gumus-icin-fed-uyarisi-gcm-kritik-seviyeleri-siraladi/": {
+   "date": "2026-12-02",
+   "rows": []
+  },
+  "https://paratic.com/aselsan-asels-icin-347-50-tl-hedef-6-hissede-gunun-teknik-seviyeleri/": {
+   "date": "2026-12-02",
+   "rows": [
+    {
+     "code": "BERA",
+     "broker": null,
+     "entry": 9.77,
+     "stop": null,
+     "targets": [
+      9.97,
+      10.18
+     ],
+     "supports": [
+      9.49,
+      9.22
+     ]
+    },
+    {
+     "code": "BETAE",
+     "broker": null,
+     "entry": 42.64,
+     "stop": null,
+     "targets": [
+      42.99,
+      43.35
+     ],
+     "supports": [
+      41.93,
+      41.23
+     ]
+    },
+    {
+     "code": "BIMAS",
+     "broker": null,
+     "entry": 371.5,
+     "stop": null,
+     "targets": [
+      376.75,
+      382.0
+     ],
+     "supports": [
+      368.25,
+      365.0
+     ]
+    },
+    {
+     "code": "EREGL",
+     "broker": null,
+     "entry": 30.6,
+     "stop": null,
+     "targets": [
+      31.23,
+      31.85
+     ],
+     "supports": [
+      30.17,
+      29.73
+     ]
+    },
+    {
+     "code": "GLRMK",
+     "broker": null,
+     "entry": 118.0,
+     "stop": null,
+     "targets": [
+      119.1,
+      120.2
+     ],
+     "supports": [
+      116.1,
+      114.2
+     ]
+    }
+   ]
+  },
+  "https://paratic.com/enkai-tavhl-ve-toaso-dahil-8-hisse-icin-kritik-seviyeler-belli-oldu/": {
+   "date": "2026-12-02",
+   "rows": [
+    {
+     "code": "ENKAI",
+     "broker": "ICBC Yatırım",
+     "entry": 81.65,
+     "stop": null,
+     "targets": [
+      82.15
+     ],
+     "supports": [
+      79.1
+     ]
+    },
+    {
+     "code": "TAVHL",
+     "broker": "ICBC Yatırım",
+     "entry": 298.25,
+     "stop": null,
+     "targets": [
+      300.25
+     ],
+     "supports": [
+      292.5
+     ]
+    },
+    {
+     "code": "CCOLA",
+     "broker": "ICBC Yatırım",
+     "entry": 80.25,
+     "stop": null,
+     "targets": [
+      81.75
+     ],
+     "supports": [
+      77.45
+     ]
+    },
+    {
+     "code": "AKSA",
+     "broker": "ICBC Yatırım",
+     "entry": 10.93,
+     "stop": null,
+     "targets": [
+      11.01
+     ],
+     "supports": [
+      10.8
+     ]
+    },
+    {
+     "code": "TCELL",
+     "broker": "ICBC Yatırım",
+     "entry": 89.55,
+     "stop": null,
+     "targets": [
+      90.5
+     ],
+     "supports": [
+      88.8
+     ]
+    },
+    {
+     "code": "TOASO",
+     "broker": "ICBC Yatırım",
+     "entry": 255.5,
+     "stop": null,
+     "targets": [
+      258.75
+     ],
+     "supports": [
+      252.25
+     ]
+    },
+    {
+     "code": "ISCTR",
+     "broker": "ICBC Yatırım",
+     "entry": 11.9,
+     "stop": null,
+     "targets": [
+      12.0
+     ],
+     "supports": [
+      11.81
+     ]
+    },
+    {
+     "code": "SASA",
+     "broker": "ICBC Yatırım",
+     "entry": 1.47,
+     "stop": null,
+     "targets": [
+      1.52
+     ],
+     "supports": [
+      1.45
+     ]
+    }
+   ]
   }
  }
 }

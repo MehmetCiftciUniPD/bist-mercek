@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-02T09:37+03:00",
+ "generatedAt": "2026-12-02T17:24+03:00",
  "asOf": "2026-12-02",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1266
+  "records": 1267
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -12712,6 +12712,17 @@
    "summary": "1 Aralık 2026 Tarihli Geri Alım İşlemi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1704921",
    "ratio": 0.6765
+  },
+  "1704949": {
+   "codes": [
+    "DGATE"
+   ],
+   "kind": "islem",
+   "date": "2026-12-02T09:37",
+   "summary": "Geri Alımına İlişkin Programın Başlatılması",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1704949",
+   "ratio": null,
+   "cap": 2000000.0
   }
  }
 }
