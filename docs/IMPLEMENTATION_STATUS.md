@@ -115,7 +115,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - Consumers read named keys only (checked `site.py` and the page). `tests/test_contract.py` is now identical in both repos.
 - Tests: `risk.py` and `scorecard.py` run offline in a copy (valid envelopes), the site built from those files passed the smoke test, ABD pytest 61 passed, BIST 186 passed.
 
-## Round 2026-12-02 14:54 UTC (owner: "devam edelim"; euro basis in the portfolio; deployed STAMP)
+## Round 2026-12-02 14:54 UTC (owner: "devam edelim"; euro basis in the portfolio; deployed 20261202-145942, verified live)
 - Health: BIST runs green (14:08 UTC). ABD: GitHub has fired no scheduled run since 2026-12-01 10:57 UTC.
 - §21 euro reporting:
   - A weekly EUR/TRY series (Yahoo `EURTRY=X`, aligned to the same weeks) is added to `benchmarks.json`. `price-history.py` keeps it as an optional series, so a missing euro series does not hold back the others.
