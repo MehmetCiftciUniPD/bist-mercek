@@ -45,6 +45,27 @@ let v = P.value(st, P.day('2026-01-09'), k => ({ 'BIST:ABC': 110, 'US:XYZ': 60 }
 near(v.TRY, 10 * 110 + 60 * 40); near(v.USD, 60 + 1100 / 40);
 assert.deepStrictEqual(P.value(st, P.day('2026-01-09'), k => (k === 'US:XYZ' ? null : 110), fx), { missing: ['US:XYZ'] });
 
+// --- euro basis: TRY value / TRY per EUR; no rate -> null, never estimated ---
+v = P.value(st, P.day('2026-01-09'), k => ({ 'BIST:ABC': 110, 'US:XYZ': 60 }[k]), fx, () => 50);
+near(v.EUR, (10 * 110 + 60 * 40) / 50);
+assert.strictEqual(P.value(st, P.day('2026-01-09'), k => ({ 'BIST:ABC': 110, 'US:XYZ': 60 }[k]), fx, () => null).EUR, null);
+assert.strictEqual(P.value(st, P.day('2026-01-09'), k => ({ 'BIST:ABC': 110, 'US:XYZ': 60 }[k]), fx).EUR, null);
+// A TL deposit is converted at its own week's euro rate; the euro TWR reflects the TL/EUR move.
+{
+  const tx = [{ date: '2026-01-05', market: '', code: 'TRY', type: 'deposit', qty: 1, price: 1000, fee: 0 }];
+  const d0 = P.day('2026-01-05'), days = [d0, d0 + 7];
+  const eurRate = d => (d < d0 + 7 ? 50 : 55);           // TL weakens against the euro: 50 -> 55 TL per EUR
+  const se = P.series(tx, days, () => null, () => 40, eurRate);
+  near(se[0].flow.EUR, 1000 / 50); near(se[1].value.EUR, 1000 / 55);
+  near(P.twr(se, 'EUR'), 50 / 55 - 1); near(P.twr(se, 'TRY'), 0);
+  // One missing euro week inside the period: no euro return at all.
+  const gap = P.series(tx, [d0, d0 + 7, d0 + 14], () => null, () => 40, d => (d === d0 + 7 ? null : 50));
+  assert.strictEqual(P.twr(gap, 'EUR'), null); near(P.twr(gap, 'TRY'), 0);
+  // Without eurAt the series has no euro values and the old two-currency results are unchanged.
+  const plain = P.series(tx, days, () => null, () => 40);
+  assert.strictEqual(plain[1].value.EUR, null); assert.strictEqual(plain[0].flow.EUR, null);
+}
+
 // --- time-weighted return removes the effect of flows; money-weighted does not ---
 // Week 0: deposit 100, value 100. Week 1: value 110 (+10%), then deposit 100 -> 210. Week 2: value 189 (-10%).
 const s = [

@@ -74,8 +74,9 @@
   }
 
   // Value in TRY and USD. priceAt(key, day) -> close in share currency or null; fxAt(day) -> TRY per USD or null.
+  // eurAt(day) -> TRY per EUR (optional): adds the euro value; without a rate EUR is null, never estimated.
   // A position without a price makes the value null (never zero).
-  function value(state, d, priceAt, fxAt) {
+  function value(state, d, priceAt, fxAt, eurAt) {
     const fx = fxAt(d);
     if (!Number.isFinite(fx)) return null;
     let tryV = state.cash.TRY, usdV = state.cash.USD, missing = [];
@@ -89,24 +90,28 @@
       if (p.ccy === 'TRY') tryV += v; else usdV += v;
     }
     if (missing.length) return { missing };
-    return { TRY: tryV + usdV * fx, USD: usdV + tryV / fx, byPos, fx };
+    const eur = eurAt ? eurAt(d) : null, TRY = tryV + usdV * fx;
+    return { TRY, USD: usdV + tryV / fx, EUR: Number.isFinite(eur) && eur > 0 ? TRY / eur : null, byPos, fx };
   }
 
-  // Weekly value series on `days` (ascending day numbers) with external flows between points, both currencies.
-  function series(txs, days, priceAt, fxAt) {
+  // Weekly value series on `days` (ascending day numbers) with external flows between points, in TRY, USD
+  // and (with eurAt) EUR. A flow is converted at its own day's rate; EUR is null when a rate is missing.
+  function series(txs, days, priceAt, fxAt, eurAt) {
     const out = [];
     let prev = -Infinity;
     for (const d of days) {
-      const st = ledger(txs, d), v = value(st, d, priceAt, fxAt);
-      const fx = fxAt(d);
+      const st = ledger(txs, d), v = value(st, d, priceAt, fxAt, eurAt);
+      const fx = fxAt(d), eur = eurAt ? eurAt(d) : null;
       const fl = st.flows.filter(f => f.day > prev && f.day <= d);
-      const flow = { TRY: 0, USD: 0 };
+      const flow = { TRY: 0, USD: 0, EUR: eurAt ? 0 : null };
       for (const f of fl) {
         const fxF = fxAt(f.day) ?? fx;                    // historical rate on the flow's day
-        flow.TRY += f.ccy === 'TRY' ? f.amount : f.amount * fxF;
+        const inTRY = f.ccy === 'TRY' ? f.amount : f.amount * fxF;
+        flow.TRY += inTRY;
         flow.USD += f.ccy === 'USD' ? f.amount : f.amount / fxF;
+        if (flow.EUR !== null) { const e = eurAt(f.day) ?? eur; flow.EUR = Number.isFinite(e) && e > 0 ? flow.EUR + inTRY / e : null; }
       }
-      out.push({ day: d, value: v && !v.missing ? { TRY: v.TRY, USD: v.USD } : null, flow, missing: v?.missing || null });
+      out.push({ day: d, value: v && !v.missing ? { TRY: v.TRY, USD: v.USD, EUR: v.EUR ?? null } : null, flow, missing: v?.missing || null });
       prev = d;
     }
     return out;
@@ -116,9 +121,13 @@
   function twr(s, ccy) {
     let g = 1, n = 0;
     for (let i = 1; i < s.length; i++) {
-      const a = s[i - 1].value, b = s[i].value;
-      if (!a || !b || a[ccy] <= 0) continue;
-      g *= (b[ccy] - s[i].flow[ccy]) / a[ccy]; n++;
+      const a = s[i - 1].value, b = s[i].value, f = s[i].flow[ccy];
+      if (!a || !b || !Number.isFinite(a[ccy]) || !Number.isFinite(b[ccy]) || !Number.isFinite(f)) {
+        if (ccy === 'EUR' && a && b) return null;      // a missing euro rate inside the period: no euro return
+        continue;
+      }
+      if (a[ccy] <= 0) continue;
+      g *= (b[ccy] - f) / a[ccy]; n++;
     }
     return n ? g - 1 : null;
   }

@@ -40,7 +40,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 API = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?range=5y&interval=1wk'
 RAW = 'https://query1.finance.yahoo.com/v8/finance/chart/{}?range=5y&interval=1wk'
-BENCHMARKS = {'XU100': ('XU100.IS', 'TRY', 'BIST 100 endeksi'), 'USDTRY': ('USDTRY=X', 'TRY', 'Dolar/TL'), 'GOLD': ('GC=F', 'USD', 'Altın (ons, dolar)')}
+BENCHMARKS = {'XU100': ('XU100.IS', 'TRY', 'BIST 100 endeksi'), 'USDTRY': ('USDTRY=X', 'TRY', 'Dolar/TL'), 'GOLD': ('GC=F', 'USD', 'Altın (ons, dolar)'),
+              'EURTRY': ('EURTRY=X', 'TRY', 'Euro/TL')}
+OPTIONAL = {'EURTRY'}   # portfolio lab's euro basis; a missing euro series does not hold back the others
 OUT, GAPS = DATA / 'price-history.json', DATA / 'price-history-gaps.json'
 DAILY = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?period1={}&period2={}&interval=1d'
 TOLERANCE = 0.03
@@ -227,8 +229,8 @@ def main():
         found = benchmark(symbol, currency, reference_day)
         if found:
             marks[name] = {'label': label, 'symbol': symbol, **found}
-    if len(marks) == len(BENCHMARKS):
-        bmeta = contract.envelope('BIST', as_of=market['date'], sources=['Yahoo Finance haftalık kapanış (XU100.IS, TRY=X, altın)'],
+    if set(BENCHMARKS) - OPTIONAL <= set(marks):
+        bmeta = contract.envelope('BIST', as_of=market['date'], sources=['Yahoo Finance haftalık kapanış (XU100.IS, USDTRY=X, EURTRY=X, altın)'],
                                   coverage={'series': len(marks)}, validation='passed', methodology='benchmarks@1',
                                   limitations=['Haftalık kapanış; dolar/TL ve altın Yahoo kotasyonudur.'])
         (DATA / 'benchmarks.json').write_text(json.dumps({**bmeta, 'source': 'https://finance.yahoo.com', 'interval': '1wk', 'series': marks},

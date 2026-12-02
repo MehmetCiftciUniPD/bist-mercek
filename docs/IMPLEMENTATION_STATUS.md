@@ -115,6 +115,15 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - Consumers read named keys only (checked `site.py` and the page). `tests/test_contract.py` is now identical in both repos.
 - Tests: `risk.py` and `scorecard.py` run offline in a copy (valid envelopes), the site built from those files passed the smoke test, ABD pytest 61 passed, BIST 186 passed.
 
+## Round 2026-12-02 14:54 UTC (owner: "devam edelim"; euro basis in the portfolio; deployed STAMP)
+- Health: BIST runs green (14:08 UTC). ABD: GitHub has fired no scheduled run since 2026-12-01 10:57 UTC.
+- §21 euro reporting:
+  - A weekly EUR/TRY series (Yahoo `EURTRY=X`, aligned to the same weeks) is added to `benchmarks.json`. `price-history.py` keeps it as an optional series, so a missing euro series does not hold back the others.
+  - `portfolio.js` computes the euro value (TL value / that week's EUR/TRY), converts each flow at its own week's rate, and gives the euro TWR. A missing euro rate inside the period gives no euro return rather than an estimate. The page shows a euro column for value, TWR, IRR, volatility and drawdown.
+  - Unit tests: deposit converted at its week's rate, TWR equals the TL/EUR move, a missing rate gives null, and without a euro series the results are unchanged.
+- Inflation-adjusted returns: still blocked. TÜİK's data portal is a bot-protected JavaScript app (not scraped). FRED's OECD series for Turkey ends 2025-04 and Eurostat's HICP for Türkiye ends 2025-12. A current monthly CPI needs the TCMB EVDS key (owner).
+- Tests: portfolio unit tests, pytest 188, smoke test, axe on the ledger (desktop light/dark, phone): no violations.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
@@ -152,7 +161,7 @@ Financial and statistical correctness first (master prompt §27); states use §2
      - Data: CSV/JSON import and export (bad rows reported, never guessed).
    - Out-of-sample evaluation of the optimisers (2026-12-01; deployed 20261201-105856, verified live): a walk-forward test in the lab (`site/static/walkforward.js`, unit-tested). Every 4 weeks the weights are refitted on the previous 52 weeks only and held for 4, with 0.2% per unit of turnover. It shows OOS return, volatility, Sharpe, drawdown and turnover next to the in-sample Sharpe; for a 10-stock basket it runs in under 1 s.
    - Factor exposure of the holdings: BIST 100 beta and USD/TRY sensitivity, with t and R², from a weekly OLS on today's weights.
-   - Remaining: EUR reporting and inflation-adjusted returns (no weekly EUR or CPI series on the site yet); automatic corporate actions (today bonus shares are entered as zero-price buys).
+   - EUR reporting done (round of 2026-12-02 14:54 UTC). Remaining: inflation-adjusted returns (needs a current monthly CPI: TCMB EVDS key); automatic corporate actions (today bonus shares are entered as zero-price buys).
 7. **§22 Behavioral lab** — Partly done.
    - Done:
      - The event study (statement announcements, insider buys) with a market-model robustness check (α, β on [−250, −31]; drift spread +6.5%, t 6.2, vs market-adjusted +6.1%, t 7.8), in its own FDR family.
