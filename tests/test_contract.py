@@ -12,7 +12,10 @@ FILES = {'bist': ['event-study', 'screens', 'quant', 'signal-lab', 'validation-r
                   'statement-registry', 'liquidity', 'splits', 'share-history', 'history', 'market-events', 'insider-trades', 'buybacks',
                   'broker-scorecard', 'daily-summary', 'foreign-flows', 'foreign-ratios', 'foreks-reports', 'fund-holdings',
                   'fund-transfers', 'kap-universe', 'live', 'scorecard', 'smc-summary', 'spk-actions', 'statement-updates', 'takas'],
-         'abd': ['backtest', 'pairs', 'membership', 'health']}
+         'abd': ['backtest', 'pairs', 'membership', 'health', 'confidence', 'prices', 'price-history', 'earnings', 'factors', 'fundamentals',
+                 'macro', 'nasdaq-universe', 'options', 'extras', 'risk', 'returns', 'regime', 'scorecard', 'universe',
+                 'nasdaq-prices', 'nasdaq-price-history', 'nasdaq-earnings', 'nasdaq-factors', 'nasdaq-fundamentals', 'nasdaq-risk',
+                 'nasdaq-returns', 'nasdaq-scorecard', 'nasdaq-confidence']}
 
 
 def good(**kw):
@@ -49,14 +52,15 @@ PRODUCERS = {'bist': ['event-study', 'screens', 'quant', 'signal-lab', 'validate
                       'statement-registry', 'daily-prices', 'share-history', 'statement_store', 'market-events', 'insider-trades', 'buybacks',
                       'broker-scorecard', 'daily-summary', 'foreign-flows', 'foreign-ratios', 'foreks-reports', 'fund-holdings',
                       'insiders', 'kap-universe', 'live', 'scorecard', 'smc', 'spk-bulletins', 'statement-update', 'takas'],
-             'abd': ['backtest', 'pairs', 'membership', 'health']}
+             'abd': ['backtest', 'pairs', 'membership', 'health', 'confidence', 'prices', 'earnings', 'factors', 'fundamentals', 'macro',
+                     'nasdaq-universe', 'options', 'providers', 'risk', 'scorecard', 'universe']}
 REPO = 'bist' if (RESEARCH / 'statement-registry.py').exists() else 'abd'
 
 
 @pytest.mark.parametrize('script', PRODUCERS[REPO])
 def test_producers_write_the_contract(script):
     src = (RESEARCH / f'{script}.py').read_text()
-    assert 'contract.envelope(' in src or 'contract.store_envelope(' in src
+    assert 'contract.envelope(' in src or 'contract.store_envelope(' in src or '**envelope(' in src   # ABD: common.envelope
 
 
 @pytest.mark.parametrize('name', FILES[REPO])
@@ -73,11 +77,11 @@ def test_datasets_with_contract_keys_are_valid(name):
 
 # Maps keyed by company code carry the contract in a sidecar <name>.meta.json.
 SIDECARS = {'bist': ['ai-analyses', 'kap-summary-2026-09', 'kap-summary-gaps', 'broker-summary-2026-09', 'research-2026-09',
-                     'history-gaps', 'price-history-gaps'], 'abd': []}
+                     'history-gaps', 'price-history-gaps'], 'abd': ['ai-analyses']}
 # Files whose own `sources` / `asOf` keys mean something else (read by the page) also use a sidecar.
 CLASHING = {'bist': ['broker-calls', 'broker-reports', 'risk-flags'], 'abd': []}
 SIDECAR_PRODUCERS = {'bist': ['ai-analyses', 'kap-summary', 'broker-summary', 'history', 'price-history', 'enrich',
-                              'broker-calls', 'broker-reports'], 'abd': []}
+                              'broker-calls', 'broker-reports'], 'abd': ['ai-analyses']}
 
 
 @pytest.mark.parametrize('script', SIDECAR_PRODUCERS[REPO])
