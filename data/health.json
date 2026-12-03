@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-03T04:06+03:00",
+ "generatedAt": "2026-12-03T11:43+03:00",
  "asOf": "2026-12-03",
  "sources": [
   "data/*.json (depodaki kesitler)"
@@ -15,7 +15,7 @@
  "limitations": [
   "Tazelik ve boyut denetimidir; değerlerin doğruluğunu ölçmez."
  ],
- "checkedAt": "2026-12-03T04:06+03:00",
+ "checkedAt": "2026-12-03T11:43+03:00",
  "checks": [
   {
    "name": "prices",
@@ -72,9 +72,9 @@
    "maxAge": 5,
    "min": 50,
    "ok": true,
-   "latest": "2026-12-02T23:06",
-   "age": 1,
-   "n": 1295,
+   "latest": "2026-12-03T09:04",
+   "age": 0,
+   "n": 1298,
    "problem": null
   },
   {
