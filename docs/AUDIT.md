@@ -62,7 +62,7 @@ branch, with a regression test) or **limitation** (data source or hosting).
 | A5 | Backtests use today's S&P 500 members. | **fixed** (2026-11-30): point-in-time membership (`membership.py`); unpriced former members listed, so the bias is reduced, not removed (warning stays) |
 | A6 | Pairs: 1,453 Engle-Granger tests at 5% without correction; hedge ratio and z-history fitted on the same window. | **fixed**: MacKinnon p, BH q, out-of-sample re-test with next-close fills, hedge stability (`pairs@3`) |
 | A7 | Yahoo fundamentals not reconciled with SEC Company Facts. | blocked: needs `SEC_USER_AGENT` |
-| A8 | History-free data branch keeps no statement vintages. | confirmed by design; open (point-in-time store) |
+| A8 | History-free data branch keeps no statement vintages. | **fixed** (ABD 20261203-132614): append-only `statement-vintages.json` with a lost-store guard; versions from 2026-12-03 on |
 | A9 | No automated tests. | **fixed**: `tests/` (5 tests), `tests.yml` |
 | A10 | No data-error check of the Yahoo daily series (no price limit to test against). | **fixed** (`price_checks.py`, 20261203-122759; departed series 20261203-124111) |
 
