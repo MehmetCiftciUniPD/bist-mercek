@@ -37,7 +37,9 @@ def test_chain_rescales_the_old_index_on_the_newest_common_month(research):
     cpi, chained = ev.chain(new, old)
     assert chained
     assert cpi['2025-02'] == 102.0 and cpi['2025-01'] == 100.0
-    assert abs(cpi['2024-12'] - 500.0 * 102.0 / 530.4) < 1e-3       # scaled on 2025-02, the newest common month
+    assert abs(cpi['2024-12'] - 500.0 * 100.0 / 520.0) < 1e-3       # ratio and switch on 2025-01, the first common month
+    # The month across the switch keeps the old index's own inflation (520 / 500 = 4%), whatever the later ratio.
+    assert abs(cpi['2025-01'] / cpi['2024-12'] - 520.0 / 500.0) < 1e-6
     only, ok = ev.chain(new, [('2024-11', 1.0)])
     assert not ok and list(only) == ['2025-01', '2025-02']
 

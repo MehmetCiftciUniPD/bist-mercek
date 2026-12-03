@@ -282,6 +282,22 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - The sentence now depends on the test: significant with t and months, not significant, or not yet tested.
 - Recomputed offline from the stored events (identical to CI's), and pushed with `LOCAL_DATA=1`; only `earnings.json`'s pooled block changed.
 
+## Round 2026-12-03 04:25 UTC (validator findings fixed; deployed BIST STAMP, ABD 20261203-042217)
+The `dogrulayici` agent reviewed tonight's commits (both repos, read-only). It confirmed two defects; both are fixed:
+1. ABD `common.weekly`: a lagging FRED series ending mid-week (WTI, last value Tuesday 24 Nov) was labelled with that week's Friday and used as a full week, so the sector table took a Friday→Tuesday oil return as a week.
+   - A week whose newest observation is before its Friday is now unfinished and keeps its real date.
+   - `sector-macro.py` also drops such points from an older `macro.json`.
+   - The table was recomputed on 260 complete weeks; results are essentially unchanged (energy/oil +3.8%, t 7.3).
+2. BIST `evds.chain`: the CPI rescaling ratio and the switch from the old index to the new one used different months. With a ratio that moves over the overlap, that distorts the months in between. Both now use the first common month (tested: the month across the switch keeps the old index's own inflation).
+Suspected items, handled:
+- `macro-lp.py` drops the newest, possibly partial week.
+- Shocks are exact log sizes: +1% is ln 1.01, +10% is ln 1.10.
+- Results are unchanged in substance (257 weeks).
+Noted, not changed:
+- The §14 classes of the BIST screens and the ABD backtest use the later half of the same sample as the confirmation, so it is a stability check, not an independent holdout. These rules come from the literature, not fitted here. The indicator lab is the one with a real train/test split.
+- `screens.py` `cum` points are dated on the selection day and include the next month's holding.
+- Pre-existing: `signal-lab.py` pools holdout months by position, not by calendar month. To check in a later round.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 

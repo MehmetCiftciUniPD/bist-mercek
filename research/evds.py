@@ -8,7 +8,7 @@ Series (checked in the EVDS catalogue on 2026-12-03):
   TP.TUKFIY2025.GENEL  CPI, general index, 2025=100 (TÜİK), monthly
   TP.GENENDEKS.T1      CPI, general index, 2003=100 (TÜİK), monthly: the longer history
   TP.APIFON4           CBRT weighted average cost of funding, %, business days
-The two CPI indices are chained on their overlapping months (ratio of the newest common month);
+The two CPI indices are chained at their first common month (ratio and switch on the same month);
 without an overlap only the 2025-based index is kept and the limitation says so.
 Writes data/tr-macro.json (data contract): monthly CPI and weekly (last business day) funding cost.
 """
@@ -56,16 +56,18 @@ def month(tarih):
 
 
 def chain(new, old):
-    """Monthly CPI {YYYY-MM: index} on the 2025=100 scale, the older index rescaled on the newest common month."""
+    """Monthly CPI {YYYY-MM: index} on the 2025=100 scale. The ratio and the switch use the same month, the first
+    common one: the older index (rescaled) before it, the new index from it on (also later, where the old one
+    continues). Using different months would distort the inflation of the months in between."""
     new = {month(d): v for d, v in new}
     old = {month(d): v for d, v in old}
     common = sorted(set(new) & set(old))
     if not common:
         return dict(sorted(new.items())), False
-    k = common[-1]
+    k = common[0]
     scale = new[k] / old[k]
-    merged = {m: round(v * scale, 4) for m, v in old.items() if m < common[0]}
-    merged.update({m: new.get(m, round(old[m] * scale, 4)) for m in set(new) | {m for m in old if m >= common[0]}})
+    merged = {m: round(v * scale, 4) for m, v in old.items() if m < k}
+    merged.update({m: v for m, v in new.items() if m >= k})
     return dict(sorted(merged.items())), True
 
 

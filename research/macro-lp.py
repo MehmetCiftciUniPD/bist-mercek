@@ -30,7 +30,7 @@ OUT = DATA / 'macro-lp.json'
 EPOCH = date(1970, 1, 1)
 H = 8
 LAGS = 2
-SHOCKS = {'fx': ('Dolar/TL', '+%1', 0.01), 'brent': ('Brent petrol', '+%10', 0.10),
+SHOCKS = {'fx': ('Dolar/TL', '+%1', math.log(1.01)), 'brent': ('Brent petrol', '+%10', math.log(1.10)),   # log changes
           'vix': ('VIX', '+5 puan', 5.0), 'us10y': ('ABD 10 yıllık faiz', '+0,25 puan', 0.25)}
 RESPONSES = {'tl': 'BIST 100 (TL)', 'usd': 'BIST 100 (dolar)'}
 FRED = {'brent': ('DCOILBRENTEU', 'log'), 'vix': ('VIXCLS', 'diff'), 'us10y': ('DGS10', 'diff')}
@@ -114,7 +114,9 @@ def series():
     for k, (sid, how) in FRED.items():
         shocks[k] = changes(weekly_last(lab_data.fred_history(sid)), weeks, how)
     resp = {'tl': r_tl, 'usd': [None if a is None or b is None else a - b for a, b in zip(r_tl, d_fx)]}
-    return weeks[1:], resp, shocks
+    # The newest week can be partial (the weekly close is capped at the reference day) while the FRED values are
+    # the last of the week: drop it, so every row covers the same days.
+    return weeks[1:-1], {k: v[:-1] for k, v in resp.items()}, {k: v[:-1] for k, v in shocks.items()}
 
 
 def main():
