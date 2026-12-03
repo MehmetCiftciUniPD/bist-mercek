@@ -169,7 +169,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - Results: 8 coefficients have q ≤ 0.05. Utilities −6.0% and real estate −6.8% per +1 point in the 10-year yield, health care and staples about −2.5%. Energy +3.8% per +10% oil, consumer discretionary −0.5%. Materials −1.0% and real estate −0.4% per +1% in the dollar.
   - Tests: synthetic data recovers known coefficients; a missing macro week is dropped; BH by hand. Shared contract test updated in both repos; ABD pytest 90; smoke test; axe clean on desktop light/dark and phone (also fixed a heading-order issue that was already in the Makro tab).
 
-## Round 2026-12-03 02:30 UTC (owner: "devam"; local projections; deployed STAMP)
+## Round 2026-12-03 02:30 UTC (owner: "devam"; local projections; deployed 20261203-023807, verified live)
 - Health: all runs green; a BIST scheduled run fired at 00:44 UTC.
 - §23 local projections (`research/macro-lp.py`, Jordà 2005), shown in the portfolio lab as "Şokun haftalar içindeki etkisi".
   - Data: 258 weeks of BIST 100 and USD/TRY (Yahoo weekly) plus Brent, VIX and the US 10-year yield (FRED).
