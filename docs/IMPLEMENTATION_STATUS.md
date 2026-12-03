@@ -177,7 +177,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - Results: a +1% USD/TRY week passes into BIST 100 (TL) +0.3% in the same week and +1.2% within eight weeks (in dollars −0.7% at first, about 0 by week 8). A +5 point VIX week: −1.1% in the same week and −2.7% after four weeks (significant). Brent and the US 10-year yield are not significant.
   - Tests: synthetic distributed lag recovered (0.5, then 0.8 cumulative); missing weeks dropped; HAC sanity; contract lists (shared test file); pytest 195; smoke test; axe clean on desktop light/dark and phone.
 
-## Round 2026-12-03 02:45 UTC (owner: "devam et"; §17 initial payload; deployed STAMP)
+## Round 2026-12-03 02:45 UTC (owner: "devam et"; §17 initial payload; deployed 20261203-025157, verified live)
 - Reconciled with the master prompt §17: `data.json` was 2.69 MB, against a target of under 750 KB "where practical".
 - Moved out of `data.json`; the list views keep every field they filter on:
   - insider filing texts (237 KB) and the Piotroski item tables (207 KB) go to `co/<CODE>.json`, merged when a stock file opens;
