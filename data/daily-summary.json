@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-03T04:05+03:00",
- "asOf": "2026-12-02",
+ "generatedAt": "2026-12-03T21:57+03:00",
+ "asOf": "2026-12-03",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,92 +16,94 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "breadth": {
-   "up": 156,
-   "down": 454,
-   "flat": 19,
-   "median": -1.43
+   "up": 146,
+   "down": 459,
+   "flat": 24,
+   "median": -1.41
   },
   "gainers": [
    {
-    "c": "HEDEF",
+    "c": "LYDYE",
     "r": 10.0
    },
    {
-    "c": "DSTKF",
-    "r": 9.99
-   },
-   {
-    "c": "ARENA",
-    "r": 9.99
-   },
-   {
-    "c": "BIENY",
+    "c": "PRKAB",
     "r": 9.98
    },
    {
-    "c": "SDTTR",
-    "r": 9.96
+    "c": "KTLEV",
+    "r": 9.98
+   },
+   {
+    "c": "CASA",
+    "r": 9.98
+   },
+   {
+    "c": "ANELE",
+    "r": 9.98
    }
   ],
   "losers": [
    {
-    "c": "VKING",
-    "r": -10.0
-   },
-   {
-    "c": "ISBIR",
-    "r": -9.98
-   },
-   {
-    "c": "ESCAR",
-    "r": -9.97
-   },
-   {
     "c": "GUNDG",
-    "r": -9.97
+    "r": -9.96
    },
    {
-    "c": "PRZMA",
-    "r": -9.97
+    "c": "SMART",
+    "r": -9.96
+   },
+   {
+    "c": "BINHO",
+    "r": -9.79
+   },
+   {
+    "c": "TUCLK",
+    "r": -9.42
+   },
+   {
+    "c": "PEKGY",
+    "r": -9.32
    }
   ],
   "buybacks": {
-   "notices": 139,
-   "companies": 54
+   "notices": 140,
+   "companies": 58
   },
   "fundPurchases": [],
   "insiderBuyers": [
    "HEKTS",
    "MHRGY",
-   "IZMDC",
-   "AKSA",
    "KRPLS",
+   "IZMDC",
    "EFOR",
+   "AZTEK",
    "RUZYE",
-   "AZTEK"
+   "ENTRA"
   ],
   "insiderSellers": [
    "MAGEN",
    "HEDEF",
-   "LYDHO",
-   "LIDER"
+   "LYDHO"
   ],
   "choch": {
    "up": [
     "BAHKM",
+    "BIENY",
     "CWENE",
-    "KATMR",
+    "POLHO",
+    "QUAGR",
+    "SMART",
     "TKNSA"
    ],
    "down": [
-    "DEVA",
-    "LIDER",
+    "ETILR",
+    "RYSAS",
     "YKBNK"
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \n2 Aralık 2026 tarihinde Borsa İstanbul geniş çapta satış baskısı altında kaldı. Yükselen hisse sayısı 156 iken, düşenler 454 seviyesine çıktı; 19 hisse değişimsiz kaldı. Medyan getiri -1,43% ile geniş piyasa negatif ayrıştı.\n\n**Öne Çıkan Hareketler**  \nGünün en çok kazananları HEDEF (%10,00), DSTKF, ARENA, BIENY ve SDTTR (%9,96-9,99) tavan yaparak öne çıktı. En çok kaybedenler ise VKING (%-10,00), ISBIR, ESCAR, GUNDG ve PRZMA (%-9,97/-9,98) taban çekerek listeyi oluşturdu.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nŞirket geri alımı gündemde yer aldı; 54 şirketten 139 bildirim kaydedildi. Tasfiyedeki fonlardan alım bulunmamaktadır. Yönetici/hakim ortak alımları HEKTS, MHRGY, IZMDC, AKSA, KRPLS, EFOR, RUZYE ve AZTEK hisselerinde gerçekleşirken; MAGEN, HEDEF, LYDHO ve LIDER hisselerinde satış yapıldı.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nTeknik yapı değişimi sinyalleri karmaşıktı. BAHKM, CWENE, KATMR ve TKNSA hisselerinde yukarı yönlü (bullish) CHoCH oluşumu gözlemlenirken; DEVA, LIDER ve YKBNK hisselerinde aşağı yönlü (bearish) sinyal verildi.",
+ "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul’da 3 Aralık 2026 oturumu geniş bir satış baskısıyla sonuçlandı. 459 hisse düşerken yükselen sayısı 146, düz kalan 24 ile sınırlı kaldı. Medyan getiri -%1,41 seviyesinde gerçekleşerek piyasadaki olumsuz yaygınlığı yansıttı.\n\n**Öne Çıkan Hareketler**  \nYükselenler listesinde LYDYE (%10,00), PRKAB, KTLEV, CASA ve ANELE (%9,98) üst sıralarda yer aldı. Düşenler tarafında GUNDG ve SMART (%9,96), BINHO (%9,79), TUCLK (%9,42) ve PEKGY (%9,32) en büyük kayıpları kaydetti.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım ilan sayısı 140, bunu yapan şirket sayısı 58 olarak bildirildi. Tasfiyedeki fonlardan alım verisi bulunmamaktadır. Yönetici/hakim ortak alımlı şirketler: HEKTS, MHRGY, KRPLS, IZMDC, EFOR, AZTEK, RUZYE, ENTRA. Satış yapanlarda MAGEN, HEDEF, LYDHO yer aldı.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı (CHoCH Up) veren hisseler: BAHKM, BIENY, CWENE, POLHO, QUAGR, SMART, TKNSA. Aşağı yönlü kırılım (CHoCH Down) gösterenler: ETILR, RYSAS, YKBNK.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
