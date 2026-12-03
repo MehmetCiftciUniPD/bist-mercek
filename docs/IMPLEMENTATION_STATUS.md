@@ -204,6 +204,11 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - The feed had a heading-order gap; it now has a hidden "Günün özeti" heading.
   - An axe sweep of all 12 views (desktop light, phone dark) shows no violations.
 
+## Round 2026-12-03 03:30 UTC (accessibility gate in CI; deployed BIST 20261203-033051, ABD 20261203-032945)
+- §18: both smoke tests now run axe-core (installed with Playwright in CI; skipped with a message when absent). BIST covers 12 views on desktop light and 4 on phone dark; ABD covers every tab and a company file, on both. Serious and critical violations fail the release; moderate ones are printed.
+- The gate found pre-existing ABD issues, now fixed: on a phone, scrollable tables and the correlation grid were not keyboard-focusable (serious), and the factors and data-health tabs had a heading-order gap. A sweep of every tab shows no violations.
+- ABD `update.yml` reads `SEC_USER_AGENT` from a secret first (released with ABD 20261203-031529).
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
