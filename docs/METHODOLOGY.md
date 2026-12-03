@@ -85,6 +85,12 @@ signal; nothing is estimated silently; results that use estimates say how many.
   - Look-ahead test: on 6 liquid shares × 16 bars, each indicator is re-run on data ending at
     that bar and 1–5 bars later. An indicator whose marks appear late or change (causal < 0.9
     or delay > 3 bars) is reported as looking ahead and kept out of rankings.
+  - Full prefix test (`signal-lab@5`): every indicator that earns a class above exploratory is re-run on
+    every prefix of the last 700 days of the 8 most liquid shares. It passes when at least 90% of its
+    marks appear within the delay the event study uses and at most 10% of the marks seen on the last bar
+    of a prefix are gone in the full run (repainting). One that fails is methodologically invalid and
+    leaves the rankings; the BH families are not recomputed, which keeps the other q-values conservative.
+    Checked on known look-ahead indicators: delays up to 20 days and up to 80% vanished marks are caught.
   - Tradeable indicators are measured from the bar where the mark could first be seen. The 10-
     and 21-day excess return over the equal-weighted return of liquid shares is shown with
     NW t, BH q, net of costs and per holdout half.

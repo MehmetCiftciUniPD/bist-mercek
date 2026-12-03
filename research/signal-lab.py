@@ -86,6 +86,9 @@ CAUSAL_BARS = 16
 CAUSAL_MIN = 0.9
 MAX_DELAY = 3
 SEARCH_DELAY = 5
+FULL_STOCKS = 8      # full prefix test of the classified indicators
+FULL_BARS = 700
+MAX_VANISHED = 0.10
 SOURCES = {}
 
 
@@ -248,6 +251,61 @@ def causal_stock(job):
     return out
 
 
+def full_causal_stock(job):
+    """Full prefix test on one share: the indicator is re-run on every prefix of the series (bar WARMUP onward).
+    Returns the delay after which each mark of the full run first appears (None: never within the data), the
+    number of marks seen on the last bar of their prefix (real time) and how many of those the full run no
+    longer has (repainted away)."""
+    code, s, key, switches = job
+    n = len(s['d'])
+    try:
+        b, sl = marks(key, frame(s), switches)
+    except Exception:
+        return key, [], 0, 0
+    full = set(b) | set(sl)
+    seen, realtime = {}, set()
+    for e in range(WARMUP + 1, n + 1):
+        try:
+            b, sl = marks(key, frame(s, e), switches)
+        except Exception:
+            continue
+        m = set(b) | set(sl)
+        if e - 1 in m:
+            realtime.add(e - 1)
+        for i in m:
+            if i >= WARMUP and i not in seen:
+                seen[i] = e
+    last = n - SEARCH_DELAY - 1
+    delays = [seen[i] - (i + 1) if i in seen else None for i in sorted(full) if WARMUP <= i <= last]
+    rt = [i for i in realtime if i <= last]
+    return key, delays, len(rt), sum(1 for i in rt if i not in full)
+
+
+def full_summary(delays, realtime, vanished, lag):
+    """Pass when at least CAUSAL_MIN of the marks appear within the delay the event study uses and at most
+    MAX_VANISHED of the real-time marks disappear later."""
+    within = sum(1 for d in delays if d is not None and d <= lag)
+    share = within / len(delays) if delays else None
+    gone = vanished / realtime if realtime else 0.0
+    return {'marks': len(delays), 'within': round(share, 3) if share is not None else None,
+            'maxDelay': max((d for d in delays if d is not None), default=None), 'realtime': realtime, 'vanished': vanished,
+            'ok': share is not None and share >= CAUSAL_MIN and gone <= MAX_VANISHED}
+
+
+def full_causality(daily, items, workers, liquid_codes):
+    """{id: summary} of the full prefix test for the given indicator rows, pooled over FULL_STOCKS liquid shares."""
+    jobs = [(c, {k: v[-FULL_BARS:] for k, v in daily[c].items()}, x['id'], x.get('switches', False))
+            for x in items for c in liquid_codes[:FULL_STOCKS]]
+    acc = {x['id']: ([], 0, 0) for x in items}
+    with ProcessPoolExecutor(max_workers=workers, initializer=_init) as pool:
+        for key, d, rt, gone in pool.map(full_causal_stock, jobs):
+            a = acc[key]
+            acc[key] = (a[0] + d, a[1] + rt, a[2] + gone)
+    lag = {x['id']: x.get('delay') or 0 for x in items}
+    return {k: {**full_summary(d, rt, gone, lag[k]), 'stocks': min(FULL_STOCKS, len(liquid_codes)), 'bars': FULL_BARS}
+            for k, (d, rt, gone) in acc.items()}
+
+
 def causality(daily, plan, workers, liquid_codes):
     jobs = [(c, {k: v[-700:] for k, v in daily[c].items()}, plan, n) for n, c in enumerate(liquid_codes[:CAUSAL_STOCKS])]
     acc = {k: ([], 0, 0) for k in plan}
@@ -282,7 +340,7 @@ def research_class(x, q_max=0.05, min_months=24):
     holdout is chronological: chosen on the earlier months (BH q over all indicators), confirmed when the
     later months show the same sign with a BH q <= 0.05 among the chosen ones (`test21.q`, see
     holdout_q); robust when the high-cost net result keeps the sign."""
-    if x.get('status') == 'look_ahead':
+    if x.get('status') == 'look_ahead' or (x.get('fullCausal') or {}).get('ok') is False:
         return 'Methodologically invalid'
     if x.get('status') != 'evaluated' or (x.get('months21') or 0) < min_months:
         return 'Insufficient data'
@@ -309,7 +367,7 @@ def lab_meta(cover, as_of, indicators, tested, stocks):
     return contract.envelope('BIST', as_of=as_of, sources=['QuantDinger indikatör kütüphanesi (Apache-2.0)', 'Yahoo Finance günlük kapanış'],
                              # the file-status coverage the site reads (files, byStatus, items) plus the contract counts
                              coverage={**(cover or {}), 'indicators': indicators, 'tested': tested, 'stocks': stocks},
-                             validation='partial' if failed else 'passed', methodology='signal-lab@4',
+                             validation='partial' if failed else 'passed', methodology='signal-lab@5',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Geleceği gören indikatörler sıralamaya girmez; ileriye bakma testi örneklemdir (6 hisse x 16 çubuk).'])
 
@@ -551,6 +609,18 @@ def main():
     holdout_q(unique)
     for x in unique:                       # after coverage(), which sets each indicator's status
         x['class'] = research_class(x)
+    # Full prefix test (every bar of FULL_STOCKS shares) for the indicators that earned a class above exploratory.
+    # One that fails is methodologically invalid and leaves the rankings; the BH families are not recomputed, which
+    # keeps the other indicators' q-values conservative (it stays counted as a test).
+    classed = [x for x in unique if x['class'] in ('In-sample tested', 'Out-of-sample tested', 'Robustness tested')]
+    full = full_causality(daily, classed, args.workers, by_value) if classed else {}
+    for x in classed:
+        x['fullCausal'] = full[x['id']]
+        if not full[x['id']]['ok']:
+            x['ok'], x['today'] = False, []
+            x['class'] = research_class(x)
+    full_test = {'tested': len(classed), 'passed': sum(1 for x in classed if x['fullCausal']['ok']), 'stocks': FULL_STOCKS, 'bars': FULL_BARS,
+                 'rule': 'her çubukta yeniden çalıştırma; işaretlerin en az %90\'ı kullanılan gecikme içinde görünür, gerçek zamanlı işaretlerin en çok %10\'u sonradan kaybolur'}
     meta = lab_meta(cover, as_of, len(unique), len(tested), len(codes))
     OUT.write_text(json.dumps({
         **meta, 'generatedAt': now, 'todayAt': now, 'asOf': as_of,
@@ -559,7 +629,7 @@ def main():
         'causalMin': CAUSAL_MIN, 'maxDelay': MAX_DELAY, 'roundTrip': ROUND_TRIP,
         'inference': {'hypotheses': len(tested), 'method': 'Newey-West t (1 gecikme), iki yönlü p, Benjamini-Hochberg q'},
         'source': 'QuantDinger indicator library (Apache-2.0), via github.com/MrRakun35/NovaTrade',
-        'holdout': holdout, 'indicators': unique}, ensure_ascii=False, separators=(',', ':')) + '\n')
+        'holdout': holdout, 'fullCausality': full_test, 'indicators': unique}, ensure_ascii=False, separators=(',', ':')) + '\n')
     good = [x for x in unique if x['ok'] and (x.get('t21') or 0) >= 2]
     print(f"{len(unique)} indikatör · {len(codes)} hisse · geleceği gören {sum(not x['ok'] for x in unique)} · "
           f"işlem yapılabilir ve t21≥2: {len(good)}")
