@@ -66,14 +66,17 @@ signal; nothing is estimated silently; results that use estimates say how many.
 - Price limits and halts (2026-12-03): a close at least 9.5% above the previous close and at the
   day's high is a limit-up close, usually with an unfilled buy queue; a buy there is rejected, and so
   is a buy on a session the share did not trade (never filled at an earlier, stale close). A sell at
-  a limit-down close waits for the first close off the limit (at most 10 of the share's sessions and
-  30 days). Screens and the indicator lab apply both rules to every trade and to their benchmark; the
+  a limit-down close (or on a halt) waits, however long, for the first close off the limit; when the
+  data end first, the position is marked at its last close and counted as unsold. It is never dropped:
+  an earlier version dropped sells still locked after 10 sessions, which removed the worst losses
+  (−44% to −81%; dogrulayici review). Screens and the indicator lab apply both rules to every trade and to their benchmark; the
   factor test applies the buy rule to new holdings only (holdings carried over are not traded), and
   each quintile is a long-only portfolio, so no short sale is assumed. Rejected buys and delayed
   sells are reported. On the 2026-12-01 cache 3.0% of share-days closed limit-up and 1.4% limit-down;
-  rejected buys were 0.4–8% per screen and 3.9% of new factor holdings. Effect on the same data:
-  the 52-week-high screen +2.93% → +3.10% per month, NW t 3.21 → 2.95 (class: in-sample tested →
-  exploratory); high-volatility net +0.29% → 0.00%; factor classes unchanged.
+  rejected buys were 0.4–8% per screen and 3.9% of new factor holdings. The factor test checks
+  only the buy side (a holding sold out of a quintile fills at its next close even at the lower limit),
+  and its universe benchmark keeps every share. Not modelled: dividends are not adjusted in the daily
+  cache, so an ex-date drop of 9.5% or more closing at the low would read as a limit-down close.
 - The browser strategy builder (`site/static/strategy.js`) uses weekly closes with the same
   rule: a signal at a week's close fills at the next week's close.
 

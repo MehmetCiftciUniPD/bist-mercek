@@ -12,10 +12,12 @@ A round trip costs twice that; a monthly rebalance costs 2 x side x turnover.
 
 Price limits and halts: a share whose close sits at the upper daily limit (at least LOCK above the
 previous close and at the day's high) usually closed with an unfilled buy queue, so a buy at that close
-is rejected; a sell at a close at the lower limit is likewise not filled and waits for the first close off
-the limit within SELL_WAIT of the share's sessions (and SELL_DAYS calendar days). A share with no bar on the
-entry session (a halt or suspension) cannot be bought that day: the buy is rejected, never filled at an
-earlier, stale close. Rejected buys and delayed sells are counted and reported.
+is rejected; a sell at a close at the lower limit is likewise not filled and waits, however long, for the
+first close off the limit (a halted share for its next trade). When the data end first, the position is
+marked at its last close and counted as unsold: it is never dropped, which would remove the worst losses.
+A share with no bar on the entry session (a halt or suspension) cannot be bought that day: the buy is
+rejected, never filled at an earlier, stale close. Rejected buys, delayed sells and unsold positions are
+counted and reported.
 
 Capacity: the portfolio size (million TL) at which, with equal weights, the
 least liquid holding would be `PARTICIPATION` of its 60-day average daily
@@ -26,7 +28,6 @@ import numpy as np
 
 ENTRY_LAG = 1
 LOCK = 0.095          # BIST limit is ±10% of the base price, rounded to the tick: 9.5% leaves room for rounding
-SELL_WAIT, SELL_DAYS = 10, 30
 SCENARIOS = {'low': 0.001, 'base': 0.002, 'high': 0.004}
 PARTICIPATION = 0.10
 
@@ -69,29 +70,35 @@ def buy_at(days, c, up, day):
     return None
 
 
-def sell_at(days, c, down, day, wait=SELL_WAIT, max_days=SELL_DAYS):
-    """Index of the first bar on or after `day` whose close is not at the lower limit, within `wait` bars and
-    `max_days` calendar days; None when there is none (the sell is not filled in time)."""
+def sell_at(days, c, down, day):
+    """(index, unsold) of a sell placed for the close of `day`: the first bar on or after `day` whose close is
+    not at the lower limit. When there is none (the data end while the share is still locked or halted), the
+    position is marked at the share's last close on or before the end of the data (unsold=True); None only when
+    the share has no bar at all."""
     k = int(np.searchsorted(days, day))
-    for j in range(k, min(k + wait, len(days))):
-        if days[j] - day > max_days:
-            break
+    for j in range(k, len(days)):
         if not down[j] and c[j] > 0:
-            return j
-    return None
+            return j, False
+    return (len(days) - 1, True) if len(days) else None
 
 
-def sell_prices(close, down, wait=SELL_WAIT):
+def sell_prices(close, down):
     """Matrix version on a common session grid (rows: shares, columns: sessions; NaN where a share has no bar):
-    the close a sell placed at each column fills at (the first column from it with a bar off the lower limit,
-    within `wait` columns), the number of columns waited, NaN / -1 when none."""
+    for a sell placed at each column, the close it fills at (the first column from it with a bar off the lower
+    limit), the number of columns waited, and whether it is unsold (no such column: marked at the share's last
+    close in the row, waited = -1)."""
     n, T = close.shape
     ok = np.isfinite(close) & ~down
     cols = np.where(ok, np.arange(T)[None, :], T)
     nxt = np.minimum.accumulate(cols[:, ::-1], axis=1)[:, ::-1]
-    waited = nxt - np.arange(T)[None, :]
-    good = (nxt < T) & (waited < wait)
+    good = nxt < T
     price = np.full_like(close, np.nan)
     rows = np.nonzero(good)
     price[rows] = close[rows[0], nxt[rows]]
-    return price, np.where(good, waited, -1)
+    has = np.isfinite(close)
+    last_col = np.where(has.any(axis=1), T - 1 - np.argmax(has[:, ::-1], axis=1), -1)
+    unsold = ~good & (last_col >= 0)[:, None]
+    r, t = np.nonzero(unsold)
+    price[r, t] = close[r, last_col[r]]
+    waited = np.where(good, nxt - np.arange(T)[None, :], -1)
+    return price, waited, unsold

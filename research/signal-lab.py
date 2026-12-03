@@ -444,7 +444,7 @@ def main():
     # A buy fills only on a session the share traded off its upper limit (no bar or a limit-up close: rejected);
     # a sell at a lower-limit close waits for the first close off it (execution.py). Same rules for the benchmark.
     buyable = np.where(np.isfinite(close) & ~up, close, np.nan)
-    sell_px, waited = execution.sell_prices(close, down)
+    sell_px, waited, unsold = execution.sell_prices(close, down)
     entry = np.full_like(close, np.nan)
     entry[:, :-lag] = buyable[:, lag:]
     fills = {'rejectedBuys': None, 'delayedSells': None}
@@ -456,9 +456,11 @@ def main():
             # shares of liquid share-days (a buy tried at the next session) whose buy is rejected / sell waits
             k = slice(0, T - (h + lag))
             liq_try = (liquid & np.isfinite(close))[:, k]
-            n_try = int(liq_try.sum())
+            bought = liq_try & np.isfinite(fwd[h][:, k])
+            n_try, n_buy = int(liq_try.sum()), int(bought.sum())
             fills = {'rejectedBuys': round(float((liq_try & np.isnan(entry[:, k])).sum()) / n_try, 4) if n_try else None,
-                     'delayedSells': round(float((liq_try & np.isfinite(fwd[h][:, k]) & (waited[:, h + lag:] > 0)).sum()) / n_try, 4) if n_try else None}
+                     'delayedSells': round(float((bought & (waited[:, h + lag:] > 0)).sum()) / n_buy, 4) if n_buy else None,
+                     'unsold': int((bought & unsold[:, h + lag:]).sum())}
         masked = np.where(liquid & np.isfinite(fwd[h]) & (np.abs(fwd[h]) < 3), fwd[h], np.nan)
         bench[h] = np.nanmean(masked, axis=0)
         null[h] = np.nanmean(np.clip(masked - bench[h], -CLIP, CLIP), axis=0)
@@ -644,7 +646,7 @@ def main():
         'causalMin': CAUSAL_MIN, 'maxDelay': MAX_DELAY, 'roundTrip': ROUND_TRIP,
         'inference': {'hypotheses': len(tested), 'method': 'Newey-West t (1 gecikme), iki yönlü p, Benjamini-Hochberg q'},
         'source': 'QuantDinger indicator library (Apache-2.0), via github.com/MrRakun35/NovaTrade',
-        'execution': {'entryLag': execution.ENTRY_LAG, 'limitLock': execution.LOCK, 'sellWait': execution.SELL_WAIT, **fills},
+        'execution': {'entryLag': execution.ENTRY_LAG, 'limitLock': execution.LOCK, **fills},
         'holdout': holdout, 'fullCausality': full_test, 'indicators': unique}, ensure_ascii=False, separators=(',', ':')) + '\n')
     good = [x for x in unique if x['ok'] and (x.get('t21') or 0) >= 2]
     print(f"{len(unique)} indikatör · {len(codes)} hisse · geleceği gören {sum(not x['ok'] for x in unique)} · "

@@ -488,7 +488,7 @@ def main():
     cal = np.array(sorted({int(d) for x in ind.values() for d in x['d']}))
     starts = [d for i, d in enumerate(cal) if i > 0 and (EPOCH + timedelta(days=int(d))).month != (EPOCH + timedelta(days=int(cal[i - 1]))).month]
     results = {s[0]: [] for s in SCREENS}
-    fills = {s[0]: [0, 0, 0] for s in SCREENS}   # rejected buys, delayed sells, attempted buys
+    fills = {s[0]: [0, 0, 0, 0, 0] for s in SCREENS}   # rejected buys, delayed sells, attempted buys, filled buys, unsold
     previous = {}
     no_backtest = {'buyback', 'insider'}   # event data cover one year only
     for d in starts:
@@ -504,18 +504,21 @@ def main():
 
         def fwd(c):
             # bought at the entry session's close only if the share traded that day off the upper limit; sold at
-            # the exit session's close, or the first close after it off the lower limit (execution.py)
+            # the exit session's close, or the first close after it off the lower limit; still locked or halted
+            # when the data end: marked at the last close, never dropped (execution.py)
             x = ind[c]
             a = execution.buy_at(x['d'], x['c'], x['up'], entry)
             if a is None:
                 return 'rejected'
-            b = execution.sell_at(x['d'], x['c'], x['down'], end)
-            if b is None or b <= a:
+            b, open_ = execution.sell_at(x['d'], x['c'], x['down'], end)
+            if b <= a:
                 return None
-            if x['d'][b] != end:
+            if open_:
+                unsold.add(c)
+            elif x['d'][b] != end:
                 delayed.add(c)
             return x['c'][b] / x['c'][a] - 1
-        delayed = set()
+        delayed, unsold = set(), set()
         rets = {c: fwd(c) for c in uni}
         rejected = {c for c, r in rets.items() if r == 'rejected'}
         rets = {c: r for c, r in rets.items() if r is not None and r != 'rejected' and abs(r) < 3}
@@ -528,6 +531,8 @@ def main():
             fills[sid][0] += sum(1 for c in mem if c in rejected)
             fills[sid][1] += sum(1 for c in mem if c in delayed and c in rets)
             fills[sid][2] += sum(1 for c in mem if c in rets or c in rejected)
+            fills[sid][3] += sum(1 for c in mem if c in rets)
+            fills[sid][4] += sum(1 for c in mem if c in unsold and c in rets)
             if len(rs) >= 3:
                 held = {c for c in mem if c in rets}
                 before = previous.get(sid)
@@ -563,7 +568,8 @@ def main():
                   'excessNetHigh': round(float((ex - execution.rebalance_cost(turn, 'high')).mean()) * 100, 2),
                   'capacityMTL': round(float(np.median(caps)), 1) if caps else None,
                   'rejectedBuys': round(fills[sid][0] / fills[sid][2], 4) if fills[sid][2] else None,
-                  'delayedSells': round(fills[sid][1] / fills[sid][2], 4) if fills[sid][2] else None,
+                  'delayedSells': round(fills[sid][1] / fills[sid][3], 4) if fills[sid][3] else None,
+                  'unsold': fills[sid][4],
                   # Rules come from the literature, not fitted here; the split shows whether the
                   # result holds in both halves rather than in one regime only.
                   'halves': {name: half(part) for name, part in (('before2025', [x for x in r if x[3] < SPLIT_DAY]),
@@ -586,7 +592,7 @@ def main():
                                           'Mali tablolar KAP ilk yayımından bir gün sonra kullanılır; 2021 öncesi tarih tahminidir.',
                                           'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).'])
     OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
-                               'costPerSide': COST_SIDE, 'execution': {'entryLag': execution.ENTRY_LAG, 'scenarios': execution.SCENARIOS, 'limitLock': execution.LOCK, 'sellWait': execution.SELL_WAIT,
+                               'costPerSide': COST_SIDE, 'execution': {'entryLag': execution.ENTRY_LAG, 'scenarios': execution.SCENARIOS, 'limitLock': execution.LOCK,
                                                                        'participation': execution.PARTICIPATION},
                                'hypotheses': len(tested),
                                'asOf': (EPOCH + timedelta(days=last_day)).isoformat(), 'universe': len(liquid or []),
