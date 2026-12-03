@@ -298,7 +298,7 @@ Noted, not changed:
 - `screens.py` `cum` points are now dated at the end of each holding period (fixed in the same night; data with the next full CI run).
 - Pre-existing, fixed in this round (`signal-lab@4`): the indicator lab's group holdout now pools by calendar month instead of list position. The training part now leaves out the last month before the split (one-month embargo), whose 21-day returns ran into 2025. The data change with the next full lab run (Saturdays).
 
-## Round 2026-12-03 04:45 UTC (stock-file profile; deployed BIST 20261203-044335, ABD after it)
+## Round 2026-12-03 04:45 UTC (stock-file profile; deployed BIST 20261203-044335, ABD 20261203-045147)
 - Profiling a stock-file open (mobile profile) showed the accessibility observer added tonight. It scanned the whole document on every DOM change and read every region name for each new table.
 - It now searches only the added nodes and reads the names once per batch, in both repos: the scan time when opening a stock file fell from 93 ms to 36 ms.
 - An A/B run of the list's first render (3 runs each, same conditions) shows no difference (about 2.5 s on this slower machine state). Axe clean on all views; both smoke tests pass.
