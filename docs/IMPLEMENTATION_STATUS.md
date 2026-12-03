@@ -266,6 +266,13 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - Preview on the current CI file: 3 robustness tested, 31 in-sample only, 75 exploratory, 12 invalid, 2 insufficient. Without the multiplicity correction in the holdout, 7 would have looked robust.
 - The table shows the class. The data arrive with the next indicator-lab run (weekly or nightly); without them the column stays empty. Axe clean.
 
+## Round 2026-12-03 04:15 UTC (§14 ABD backtest significance and class; deployed ABD 20261203-041530)
+- `backtest.py` (`backtest@4`) tests each rule's monthly excess over SPY (net of costs) with Newey-West t (3 lags) and Benjamini-Hochberg q across the rules. Each rule also gets the §14 class from the two halves of the window and doubled costs.
+- On the local cache, no rule beats SPY significantly; all six are exploratory. Momentum's +0.29% a month has t 0.6.
+- The page shows the excess, t, q and class. The summary box says when no difference is significant.
+- Fixed an outdated sentence in the summary box: "this test used today's members" is replaced by the point-in-time universe and the number of unpriced former members.
+- Axe clean; the data change with the next ABD CI run.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
