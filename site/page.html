@@ -386,17 +386,31 @@ const fold = t => String(t || '').toLocaleLowerCase('tr-TR').replace(/[çğıö�
 // Scrollable tables get keyboard focus so they can be scrolled without a mouse.
 // Scrollable tables become labelled, focusable regions. The label comes from the nearest heading before the
 // table (else its first column), and is made unique, because screen readers list regions by name.
-const regionLabel = el => {
+const regionLabel = (el, used) => {
   let h = el.previousElementSibling;
   while (h && !/^H[2-4]$/.test(h.tagName)) h = h.previousElementSibling;
   const base = 'Tablo: ' + ((h?.textContent || el.querySelector('th')?.textContent || '').replace(/\s+/g, ' ').trim() || 'veri');
-  const used = new Set([...document.querySelectorAll('[role="region"][aria-label]')].filter(x => x !== el).map(x => x.getAttribute('aria-label')));
   let label = base, n = 2;
   while (used.has(label)) label = `${base} (${n++})`;
+  used.add(label);
   return label;
 };
-new MutationObserver(() => document.querySelectorAll('.scroll:not([tabindex])').forEach(el => { el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', regionLabel(el)); }))
-  .observe(document.documentElement, { childList: true, subtree: true });
+// Only the nodes a mutation added are searched (a whole-document scan on every change was slow while the
+// list renders in chunks); the names already in use are read once per batch.
+new MutationObserver(muts => {
+  const found = [];
+  for (const m of muts) for (const n of m.addedNodes) {
+    if (n.nodeType !== 1) continue;
+    if (n.matches('.scroll:not([tabindex])')) found.push(n);
+    if (n.firstElementChild) found.push(...n.querySelectorAll('.scroll:not([tabindex])'));
+  }
+  if (!found.length) return;
+  const used = new Set([...document.querySelectorAll('[role="region"][aria-label]')].map(x => x.getAttribute('aria-label')));
+  for (const el of found) {
+    if (el.hasAttribute('tabindex')) continue;
+    el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', regionLabel(el, used));
+  }
+}).observe(document.documentElement, { childList: true, subtree: true });
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = d => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
 const N0 = nf(0), N1 = nf(1), N2 = nf(2);
