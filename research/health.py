@@ -28,6 +28,15 @@ def newest(values):
     return max(values) if values else None
 
 
+def ai_current(analyses):
+    """Number of AI analyses whose newest period is the company's newest period in history.json."""
+    path = DATA / 'history.json'
+    if not path.exists():
+        return 0
+    latest = {c: (v.get('periods') or [None])[-1] for c, v in json.loads(path.read_text()).get('companies', {}).items()}
+    return sum(1 for c, v in analyses.items() if isinstance(v, dict) and (v.get('periods') or [None])[-1] == latest.get(c) is not None)
+
+
 # name, label, file, (newest timestamp, record count), max age in days, min records
 CHECKS = [
     ('prices', 'Kapanış fiyatları (İş Yatırım)', 'market-latest.json', lambda d: (d.get('date'), len(d['companies'])), 4, 400),
@@ -56,7 +65,12 @@ CHECKS = [
     ('screens', 'Literatür taramaları', 'screens.json', lambda d: (d.get('generatedAt'), len(d.get('screens', []))), 3, 15),
     ('signals', 'İndikatör laboratuvarı', 'signal-lab.json', lambda d: (d.get('todayAt'), sum(1 for x in d.get('indicators', []) if x.get('ok'))), 4, 50),
     ('anomalies', 'Fiyat serisi denetimi (±%10 sınır dışı hareketler)', 'price-anomalies.json', lambda d: (d.get('generatedAt'), d.get('coverage', {}).get('shares', 0)), 3, 400),
-    ('events', 'Olay çalışması (mali tablo açıklamaları)', 'event-study.json', lambda d: (d.get('generatedAt'), d.get('sample', {}).get('statements', 0)), 3, 5000),
+    ('eventstudy', 'Olay çalışması (mali tablo açıklamaları)', 'event-study.json', lambda d: (d.get('generatedAt'), d.get('sample', {}).get('statements', 0)), 3, 5000),
+    # Analyses are rewritten only when a company reports a new period, so the count that rests on each
+    # company's latest period is the measure, not the age of the newest one.
+    ('ai', 'Yapay zekâ şirket analizleri (en son döneme dayanan)', 'ai-analyses.json',
+     lambda d: (newest(v.get('generatedAt') for v in d.values() if isinstance(v, dict)), ai_current(d)), 45, 540),
+    ('macrolp', 'Makro şokların haftalık etkisi (yerel projeksiyon)', 'macro-lp.json', lambda d: (d.get('generatedAt'), len(d.get('results', {}))), 9, 1),
     ('quant', 'Quant ölçüleri ve faktör testi', 'quant.json', lambda d: (d.get('generatedAt'), len(d.get('scores', {}))), 3, 300),
     ('karne', 'Kurum karnesi', 'broker-scorecard.json', lambda d: (d.get('generatedAt'), len(d['ideas'])), 3, 1),
     ('summary', 'Günlük özet', 'daily-summary.json', lambda d: (d.get('generatedAt'), 1 if d.get('facts') else 0), 3, 1),

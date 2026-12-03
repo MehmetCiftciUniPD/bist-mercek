@@ -102,6 +102,19 @@ def ask(key, model, text):
     return (choice['message'].get('content') or '').strip(), reply.get('model') or model, choice.get('finish_reason')
 
 
+def refresh_order(companies, done):
+    """Companies to (re)write: first those without an analysis, then those whose analysis rests on an older
+    latest period than the company now has (a new statement came out), each group by market value."""
+    def stale(r):
+        old = (done.get(r['c']) or {}).get('periods') or []
+        return bool(old) and old[-1] != r['h']['p'][-1]
+    rows = [r for r in companies if r.get('h')]
+    missing = [r for r in rows if r['c'] not in done]
+    outdated = [r for r in rows if r['c'] in done and stale(r)]
+    key = lambda r: -(r.get('mc') or 0)
+    return sorted(missing, key=key) + sorted(outdated, key=key)
+
+
 def save(done):
     """The analyses (a map keyed by code) and their contract sidecar, ai-analyses.meta.json."""
     OUT.write_text(json.dumps(dict(sorted(done.items())), ensure_ascii=False, indent=1) + '\n')
@@ -127,7 +140,7 @@ def main():
     spec.loader.exec_module(site)
     data = site.companies()
     done = json.loads(OUT.read_text()) if OUT.exists() else {}
-    todo = sorted((r for r in data['companies'] if r.get('h') and r['c'] not in done), key=lambda r: -(r.get('mc') or 0))
+    todo = refresh_order(data['companies'], done)
     made = 0
     for row in todo:
         if made >= args.limit:

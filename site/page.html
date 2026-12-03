@@ -436,8 +436,9 @@ const periodLabel = p => p.endsWith('/12') ? p.slice(0, 4) : `${p} · ${p.split(
 let DATA = null, ANALYSES = {}, LIVE_PX = null, rows = [], selected = null, aiAbort = null;
 // One request per company, shared by concurrent callers; a failed request is retried on the next call.
 const AI_TEXT = {};
+const AI_META = {};
 const aiText = code => AI_TEXT[code] || (AI_TEXT[code] = fetch(`ai/${encodeURIComponent(code)}.json`)
-  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => a.text || null)
+  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => { AI_META[code] = { periods: a.periods }; return a.text || null; })
   .catch(() => { delete AI_TEXT[code]; return null; }));
 const LIVE = typeof window.claude?.use === 'function';
 const state = { q: '', sector: '', screens: new Set(), sort: 'mc', dir: -1, tab: 'ozet', view: 'list' };
@@ -2198,7 +2199,18 @@ function renderFile(r) {
   if (ANALYSES[r.c] && $('aiOut')) {
     const code = r.c;
     $('aiOut').textContent = 'Analiz yükleniyor…';
-    aiText(code).then(t => { if (selected?.c === code && $('aiOut')) { if (t) renderMd($('aiOut'), t); else $('aiOut').textContent = 'Analiz yüklenemedi; bağlantıyı kontrol edip sayfayı yenileyin.'; } });
+    aiText(code).then(t => {
+      if (selected?.c !== code || !$('aiOut')) return;
+      if (!t) { $('aiOut').textContent = 'Analiz yüklenemedi; bağlantıyı kontrol edip sayfayı yenileyin.'; return; }
+      renderMd($('aiOut'), t);
+      // An analysis written before the company's newest statement says so (ai-analyses.py rewrites these first).
+      const done = AI_META[code]?.periods, now = r.h?.p;
+      if (done?.length && now?.length && done[done.length - 1] !== now[now.length - 1]) {
+        const n = document.createElement('p'); n.className = 'note';
+        n.textContent = `Bu analiz ${done[done.length - 1]} dönemine kadarki tablolarla yazıldı; ${now[now.length - 1]} dönemi henüz analize girmedi.`;
+        $('aiOut').prepend(n);
+      }
+    });
   }
   foldBoxes(el);
   renderValuation(r);

@@ -303,6 +303,16 @@ Noted, not changed:
 - It now searches only the added nodes and reads the names once per batch, in both repos: the scan time when opening a stock file fell from 93 ms to 36 ms.
 - An A/B run of the list's first render (3 runs each, same conditions) shows no difference (about 2.5 s on this slower machine state). Axe clean on all views; both smoke tests pass.
 
+## Round 2026-12-03 09:18 UTC (the 06:17 trigger, run after a worker restart; deployed STAMP)
+- Health: all runs green. The 08:42 BIST run updated live prices only, so the new screen and indicator classes and the dated cumulative charts arrive with the next full run.
+- Data reliability, AI analyses:
+  - `ai-analyses.py` wrote an analysis only for companies that had none. When a company reported a new period, its text was never refreshed: 21 of 593 rest on an older period (e.g. 2026/6 while 2026/9 is out).
+  - It now writes the missing ones first, then the outdated ones (`refresh_order`, tested).
+  - The stock file says when an analysis predates the newest period (checked on ARENA).
+  - `health.py` now counts the analyses resting on each company's latest period (572; warns below 540) instead of the newest one's age, which is not a measure here. The duplicate check name `events` (event study) is renamed `eventstudy`, and the local projections get a freshness check.
+- §17 closed for now with measurements. The remaining `data.json` (2.1 MB, 536 KB gzip) is screening data that the list views read. Measured: the payload is not the bottleneck (it arrives in 0.7 s locally; layout dominates). Reaching 750 KB would need a column-oriented index, a large rewrite, left for a later measured round.
+- Tests: pytest 206, smoke test.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
