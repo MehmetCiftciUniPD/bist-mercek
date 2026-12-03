@@ -343,6 +343,13 @@ Noted, not changed:
 - Local run: 29 of 29 classified indicators pass (9,255 marks, all seen on their bar, none repainted). On known look-ahead indicators the same test finds delays up to 20 days and up to 80% vanished marks. Cost: about 7 minutes on 4 workers in the weekly full run.
 - The indicator lab shows the result in a note; data with the next Saturday full run. Tests: `tests/test_signal_full_causal.py` (causal, delayed, repainting, class); pytest 213, browser check of the note.
 
+## Round 2026-12-03 15:18 UTC (scheduled; checks only, nothing released)
+- Health: both repos clean, latest CI runs green (BIST 10:37 UTC; ABD's next scheduled run 22:17 UTC, so `backtest@5`, `pairs@3`, the price checks and the statement vintages are not live yet).
+- Analyst-revision events (§22): not feasible yet. `broker-reports.json` has 3 recorded target changes since 2026-11-26.
+- Claim scan, BIST vendor returns: the vendor's year-to-date return agrees with the adjusted weekly series within 15 points for 619 of 629 shares. Six of the ten others have a flagged price break in our series (the vendor figure is the right one there); four differ by the base day (last weekly close before 1 January vs the 31 December close). No change needed.
+- ABD TTM: rebuilt only from four quarters spanning under 300 days with every quarter present (checked in `fundamentals.normalize`).
+- Failed ABD members (SIVB, FRC): Stooq answers with a JavaScript proof-of-work check, a bot protection; not bypassed. They stay listed as unpriced.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
@@ -391,7 +398,7 @@ Financial and statistical correctness first (master prompt §27); states use §2
      - Main model with month effects and two-way clustered errors, run on the full sample and both halves; firm effects shown only as a check (dynamic-panel bias).
      - Abnormal volume is included as the attention proxy; it is not significant.
      - The only robust result is 52-week-high proximity (+0.93%/month per SD, t 2.50). Results are on the event-study page, with a CSV of the observations.
-   - Remaining: buyback and analyst-revision events (the buyback record starts 2026-10-19, too short yet).
+   - Remaining: buyback and analyst-revision events (the buyback record starts 2026-10-19 and the target-change record 2026-11-26 with 3 changes; too short yet).
 8. **§23 Macro scenarios** — Mostly done (deployed 20261201-002408, verified live).
    - Done: Brent, VIX and the US 10-year yield (FRED, weekly changes) alongside BIST 100 and USD/TRY in the scenario card; presets for an oil shock, a global risk-off and a US rate rise; a coefficient table with t and half-sample stability; equal-weighted BIST sector sensitivities; factors without data are left out.
    - Remaining: TCMB policy rate and Turkish inflation (EVDS needs a key; no weekly real-time series); vintage (ALFRED) data: not needed for the current models, checked 2026-12-03. Every FRED series they use is either a market price that is not revised (DCOILBRENTEU, DCOILWTICO, VIXCLS, DGS10, DGS3MO, T10Y3M, BAMLH0A0HYM2, DTWEXBGS) or real-time by construction (SAHMREALTIME). Revised macro series (CPI, payrolls) are shown only as charts, never used in a backtest or regression; IRSTCI01TRM156N is only the portfolio lab's risk-free rate. Revisit if a revised series enters a test; US sector sensitivities and BIST local projections are done (rounds of 2026-12-03 00:18 and 02:30 UTC).
