@@ -4,6 +4,7 @@ site/page.html is the page body; this script wraps it in a document and writes
 data.json, ai/index.json and per-company ai/<CODE>.json next to it. Nothing here needs a key or a server.
 """
 import json
+import math
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -37,6 +38,17 @@ def at_or_before(series, day):
             break
         best = c
     return best
+
+
+def wilson(k, n, z=1.96):
+    """95% Wilson interval of a hit rate k/n in percent ({} when n is 0): small samples get wide intervals, so
+    ranking by the lower bound does not put a 3-for-3 record above a long, steady one."""
+    if not n:
+        return {}
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return {'hitLo': round((centre - half) * 100, 1), 'hitHi': round((centre + half) * 100, 1), 'resolved': n}
 
 
 def performance(series, marks, brk=None):
@@ -374,7 +386,8 @@ def companies():
             'eventsDay': latest_day,
             'broker': {k: brokers.get(k) for k in ('fetchedAt', 'sources', 'changes')} if brokers else None,
             'reports': report_feed,
-            'karne': {'brokers': karne.get('brokers', {}), 'generatedAt': karne.get('generatedAt')},
+            'karne': {'brokers': {k: {**b, **wilson(b.get('hedef', 0), b.get('hedef', 0) + b.get('stop', 0) + b.get('süre', 0))}
+                                  for k, b in karne.get('brokers', {}).items()}, 'generatedAt': karne.get('generatedAt')},
             'foreign': {'date': foreign.get('date'), 'movers': {k: v for k, v in foreign.get('movers', {}).items() if k != 'streaks'},
                         'streakUp': len(foreign.get('movers', {}).get('streaks', {}).get('up', [])),
                         'streakDown': len(foreign.get('movers', {}).get('streaks', {}).get('down', []))},

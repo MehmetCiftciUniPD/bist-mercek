@@ -323,6 +323,15 @@ Noted, not changed:
 - Preview on the current files: no BIST screen passes. The 52-week high is significant over the full sample but not before 2025 (t 1.5), so it is now "in-sample tested", not "robustness tested". All ABD rules stay exploratory.
 - The page notes explain the rule. The data change with the next full CI runs. Pytest 206 (BIST) and 96 (ABD); smoke test.
 
+## Round 2026-12-03 (owner: "devam et"; rankings and averages that could mislead; deployed STAMP)
+- Broker scorecard: brokers were ranked by raw hit rate, so a record of 3 for 3 (100%) came first.
+  - Each hit rate now has a 95% Wilson interval (`site.wilson`, tested), and the ranking uses its lower bound.
+  - Brokers with fewer than 10 resolved ideas are marked "az örnek" and listed last.
+  - The note says that overlapping intervals mean the difference is not distinguishable from chance.
+- "Olaydan bu yana fiyat" (feed): the average return after fund purchases and buyback starts was shown without the market.
+  - Each card now adds BIST 100's average change over the same windows (weekly closes, event week to the latest weekly close). Example now: after fund purchases +5.2% while BIST 100 fell 6.8% over the same windows.
+- Tests: pytest 207, smoke test, axe clean on the weekly view and the feed.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
