@@ -332,6 +332,11 @@ Noted, not changed:
   - Each card now adds BIST 100's average change over the same windows (weekly closes, event week to the latest weekly close). Example now: after fund purchases +5.2% while BIST 100 fell 6.8% over the same windows.
 - Tests: pytest 207, smoke test, axe clean on the weekly view and the feed.
 
+## Round 2026-12-03 (owner: "devam et"; factor research classes; deployed STAMP)
+- The factor test (`quant.py`, `quant@3`) had full-sample t and q only. Each factor's Q5−Q1 spread now has halves (before / from 2025, NW t) and the same holdout class as the screens and the indicator lab (`quant.classify`, tested): chosen before 2025 at BH q ≤ 0.05; confirmed from 2025 with the same sign at BH q among the chosen; robust if the net-of-cost spread keeps the sign.
+- Preview on the local cache: none passes. The sector-neutral composite (pre-2025 t 2.9) and quality (t 2.7) are chosen but fail from 2025 (t 0.6 and −0.3); short-term reversal is significant only over the full sample; the rest are exploratory.
+- The factor summary shows the class. The data change with the next full CI run; without the field the column stays empty. Pytest 209, smoke test, axe clean.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 

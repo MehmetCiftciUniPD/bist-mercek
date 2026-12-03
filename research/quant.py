@@ -326,12 +326,61 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None):
             'turnover': round(statistics.fmean(turnover[f][1:]), 3) if len(turnover[f]) > 1 else None,
             'spread': {'meanPerPeriod': round(mean, 4), 'annual': round((1 + mean) ** (52 / STEP) - 1, 4), 'tstat': round(tstat, 2) if tstat else None,
                        'tNW': round(nw, 2) if nw is not None else None, 'p': inference.p_two_sided(nw),
-                       'hitVsXu100': round(beat / len(spread), 3) if spread else None}}
+                       'hitVsXu100': round(beat / len(spread), 3) if spread else None,
+                       'halves': halves(spread, dates[1:]), '_net': net_spread(net[f][5], net[f][1])}}
     tested = [v['spread'] for v in result['factors'].values() if v['spread'].get('p') is not None]
     for sp, q in zip(tested, inference.benjamini_hochberg([sp['p'] for sp in tested])):
         sp['q'], sp['p'] = round(q, 4), round(sp['p'], 4)
+    classify([v['spread'] for v in result['factors'].values()])
+    for v in result['factors'].values():
+        v['spread'].pop('_net', None)
     result['hypotheses'] = len(tested)
     return result
+
+
+SPLIT_DAY = date(2025, 1, 1)
+
+
+def halves(spread, ends):
+    """Q5-Q1 spread per period split at 2025 (period dated by its end): mean and NW t of each half."""
+    out = {}
+    for name, part in (('before2025', [x for x, d in zip(spread, ends) if day(d) < SPLIT_DAY]),
+                       ('from2025', [x for x, d in zip(spread, ends) if day(d) >= SPLIT_DAY])):
+        t = inference.newey_west_t(part, lags=1) if len(part) >= 8 else None
+        out[name] = {'periods': len(part), 'mean': round(statistics.fmean(part), 4) if part else None,
+                     't': round(t, 2) if t is not None else None}
+    return out
+
+
+def net_spread(q5, q1):
+    """Mean net-of-cost Q5-Q1 spread per period."""
+    s = [b5 / a5 - b1 / a1 for a5, b5, a1, b1 in zip(q5, q5[1:], q1, q1[1:])]
+    return statistics.fmean(s) if s else None
+
+
+def classify(spreads, q_max=0.05):
+    """Research class (master prompt §14) of each factor's Q5-Q1 spread, with a real holdout: chosen before 2025
+    (BH q over all factors), confirmed from 2025 (same sign, BH q among the chosen); robust when the net-of-cost
+    spread keeps the sign. Not chosen: in-sample tested if the full-sample q passes, else exploratory."""
+    early = [sp for sp in spreads if sp['halves']['before2025']['t'] is not None]
+    for sp, q in zip(early, inference.benjamini_hochberg([inference.p_two_sided(sp['halves']['before2025']['t']) for sp in early])):
+        sp['halves']['before2025']['q'] = round(q, 4)
+    chosen = [sp for sp in early if sp['halves']['before2025']['q'] <= q_max and sp['halves']['from2025']['t'] is not None]
+    for sp, q in zip(chosen, inference.benjamini_hochberg([inference.p_two_sided(sp['halves']['from2025']['t']) for sp in chosen])):
+        sp['halves']['from2025']['q'] = round(q, 4)
+    ids = {id(sp) for sp in chosen}
+    for sp in spreads:
+        e, l = sp['halves']['before2025'], sp['halves']['from2025']
+        if (e.get('periods') or 0) < 8 or (l.get('periods') or 0) < 8:
+            sp['class'] = 'Insufficient data'
+        elif id(sp) not in ids:
+            sp['class'] = 'In-sample tested' if sp.get('q') is not None and sp['q'] <= q_max else 'Exploratory'
+        else:
+            sign = 1 if e['t'] > 0 else -1
+            if sign * l['t'] <= 0 or l.get('q') is None or l['q'] > q_max:
+                sp['class'] = 'In-sample tested'
+            else:
+                sp['class'] = 'Robustness tested' if sign * (sp.get('_net') or 0) > 0 else 'Out-of-sample tested'
 
 
 def main():
@@ -405,7 +454,7 @@ def main():
     meta = contract.envelope('BIST', as_of=day(grid[last]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'risk': len(risk), 'scores': len(today), 'backtestYears': bt.get('years')},
                              validation='passed' if len(risk) >= 400 and (bt.get('years') or 0) >= 3 else 'partial',
-                             methodology='quant@2',
+                             methodology='quant@3',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.'])
     OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'asOf': day(grid[last]).isoformat(),
