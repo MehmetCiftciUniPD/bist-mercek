@@ -282,7 +282,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - The sentence now depends on the test: significant with t and months, not significant, or not yet tested.
 - Recomputed offline from the stored events (identical to CI's), and pushed with `LOCAL_DATA=1`; only `earnings.json`'s pooled block changed.
 
-## Round 2026-12-03 04:25 UTC (validator findings fixed; deployed BIST STAMP, ABD 20261203-042217)
+## Round 2026-12-03 04:25 UTC (validator findings fixed; deployed BIST 20261203-042400, ABD 20261203-042217, verified live)
 The `dogrulayici` agent reviewed tonight's commits (both repos, read-only). It confirmed two defects; both are fixed:
 1. ABD `common.weekly`: a lagging FRED series ending mid-week (WTI, last value Tuesday 24 Nov) was labelled with that week's Friday and used as a full week, so the sector table took a Friday→Tuesday oil return as a week.
    - A week whose newest observation is before its Friday is now unfinished and keeps its real date.
