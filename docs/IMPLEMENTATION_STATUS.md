@@ -303,7 +303,7 @@ Noted, not changed:
 - It now searches only the added nodes and reads the names once per batch, in both repos: the scan time when opening a stock file fell from 93 ms to 36 ms.
 - An A/B run of the list's first render (3 runs each, same conditions) shows no difference (about 2.5 s on this slower machine state). Axe clean on all views; both smoke tests pass.
 
-## Round 2026-12-03 09:18 UTC (the 06:17 trigger, run after a worker restart; deployed STAMP)
+## Round 2026-12-03 09:18 UTC (the 06:17 trigger, run after a worker restart; deployed 20261203-092612, verified live)
 - Health: all runs green. The 08:42 BIST run updated live prices only, so the new screen and indicator classes and the dated cumulative charts arrive with the next full run.
 - Data reliability, AI analyses:
   - `ai-analyses.py` wrote an analysis only for companies that had none. When a company reported a new period, its text was never refreshed: 21 of 593 rest on an older period (e.g. 2026/6 while 2026/9 is out).
