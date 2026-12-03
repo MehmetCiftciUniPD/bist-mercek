@@ -337,7 +337,7 @@ Noted, not changed:
 - Preview on the local cache: none passes. The sector-neutral composite (pre-2025 t 2.9) and quality (t 2.7) are chosen but fail from 2025 (t 0.6 and −0.3); short-term reversal is significant only over the full sample; the rest are exploratory.
 - The factor summary shows the class. The data change with the next full CI run; without the field the column stays empty. Pytest 209, smoke test, axe clean.
 
-## Round 2026-12-03 (owner: "devam et"; audit refresh and full look-ahead test; deployed STAMP)
+## Round 2026-12-03 (owner: "devam et"; audit refresh and full look-ahead test; deployed 20261203-131324)
 - `docs/AUDIT.md` (both repos) still listed ten findings as open that later rounds had closed. Each was checked against the code and data and updated with its evidence: B1 statement updates, B4 point-in-time share counts (quant 22,792 point-in-time lookups vs 679 fallbacks), B9 holdout classes, B10 load size, B12 data contract, ABD A4–A6. Owner actions now name the `gh secret set` commands.
 - B8 indicator look-ahead (`signal-lab@5`): the sampled test (6 shares × 16 bars) still screens all 123 indicators. Every indicator with a class above exploratory now also gets a full prefix test: re-run on every prefix of the last 700 days of the 8 most liquid shares. A failure makes it methodologically invalid and removes it from rankings and today's lists.
 - Local run: 29 of 29 classified indicators pass (9,255 marks, all seen on their bar, none repainted). On known look-ahead indicators the same test finds delays up to 20 days and up to 80% vanished marks. Cost: about 7 minutes on 4 workers in the weekly full run.
