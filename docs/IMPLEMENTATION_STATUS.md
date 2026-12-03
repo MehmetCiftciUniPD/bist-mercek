@@ -169,6 +169,14 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - Results: 8 coefficients have q ≤ 0.05. Utilities −6.0% and real estate −6.8% per +1 point in the 10-year yield, health care and staples about −2.5%. Energy +3.8% per +10% oil, consumer discretionary −0.5%. Materials −1.0% and real estate −0.4% per +1% in the dollar.
   - Tests: synthetic data recovers known coefficients; a missing macro week is dropped; BH by hand. Shared contract test updated in both repos; ABD pytest 90; smoke test; axe clean on desktop light/dark and phone (also fixed a heading-order issue that was already in the Makro tab).
 
+## Round 2026-12-03 02:30 UTC (owner: "devam"; local projections; deployed STAMP)
+- Health: all runs green; a BIST scheduled run fired at 00:44 UTC.
+- §23 local projections (`research/macro-lp.py`, Jordà 2005), shown in the portfolio lab as "Şokun haftalar içindeki etkisi".
+  - Data: 258 weeks of BIST 100 and USD/TRY (Yahoo weekly) plus Brent, VIX and the US 10-year yield (FRED).
+  - Model: for h = 0..8 weeks, the cumulative return is regressed on the shock, controlling for the same week's other shocks and two lags of the shock and of the return. Newey-West errors with h+1 lags; missing weeks are dropped. Shown in TL and in dollars, with 95% bands and a table.
+  - Results: a +1% USD/TRY week passes into BIST 100 (TL) +0.3% in the same week and +1.2% within eight weeks (in dollars −0.7% at first, about 0 by week 8). A +5 point VIX week: −1.1% in the same week and −2.7% after four weeks (significant). Brent and the US 10-year yield are not significant.
+  - Tests: synthetic distributed lag recovered (0.5, then 0.8 cumulative); missing weeks dropped; HAC sanity; contract lists (shared test file); pytest 195; smoke test; axe clean on desktop light/dark and phone.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
@@ -220,7 +228,7 @@ Financial and statistical correctness first (master prompt §27); states use §2
    - Remaining: buyback and analyst-revision events (the buyback record starts 2026-10-19, too short yet).
 8. **§23 Macro scenarios** — Mostly done (deployed 20261201-002408, verified live).
    - Done: Brent, VIX and the US 10-year yield (FRED, weekly changes) alongside BIST 100 and USD/TRY in the scenario card; presets for an oil shock, a global risk-off and a US rate rise; a coefficient table with t and half-sample stability; equal-weighted BIST sector sensitivities; factors without data are left out.
-   - Remaining: TCMB policy rate and Turkish inflation (EVDS needs a key; no weekly real-time series); vintage (ALFRED) data for predictive research; local projections / distributed lags. US sector sensitivities are done (round of 2026-12-03 00:18 UTC).
+   - Remaining: TCMB policy rate and Turkish inflation (EVDS needs a key; no weekly real-time series); vintage (ALFRED) data for predictive research; US sector sensitivities and BIST local projections are done (rounds of 2026-12-03 00:18 and 02:30 UTC).
 9. **§15 Shared design system** — Specification done.
    - Done: `docs/DESIGN_SYSTEM.md` (identical in both repos) covering principles, number formatting, the semantic token mapping, tables, charts, risk and data-confidence indicators, toggles and layout. The typographic differences are aligned: Unicode minus on BIST and the em dash for missing values on ABD.
    - Open, owner's call: the gain colour (BIST green, ABD blue), the fonts, and the breakpoints when a layout is next revised.

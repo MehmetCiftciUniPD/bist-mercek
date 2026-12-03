@@ -971,6 +971,35 @@ function plSectorBaskets(D, idx) {
   for (const r of rows) { const x = D[PL.basis][r.c]; if (x && r.s) (by[r.s] = by[r.s] || []).push(x); }
   return Object.entries(by).filter(([, xs]) => xs.length >= 5).map(([sec, xs]) => [sec, idx.map(t => { const v = xs.map(x => x[t]).filter(Number.isFinite); return v.length >= 3 ? v.reduce((a, b) => a + b, 0) / v.length : null; }), xs.length]);
 }
+// How a shock passes into BIST 100 over the next weeks (research/macro-lp.py, local projections).
+let LP = null, LP_BASIS = 'tl';
+async function plLocalProjections(box) {
+  if (!box) return;
+  if (!LP) LP = await fetch('macro-lp.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+  if (!LP?.results?.[LP_BASIS]) { box.innerHTML = ''; return; }
+  const R = LP.results[LP_BASIS], keys = Object.keys(LP.shocks).filter(k => R[k]);
+  const pc = v => sPct(v * 100, Math.abs(v) < 0.1 ? 1 : 0);
+  const chart = x => {
+    const W = 300, Hh = 150, L = 48, Rr = 22, T = 10, B = 22, n = x.b.length;
+    const lo = Math.min(0, ...x.lo), hi = Math.max(0, ...x.hi), sx = i => L + i / (n - 1) * (W - L - Rr), sy = v => T + (hi - v) / ((hi - lo) || 1) * (Hh - T - B);
+    const band = x.hi.map((v, i) => `${sx(i)},${sy(v)}`).concat(x.lo.map((v, i) => `${sx(i)},${sy(v)}`).reverse()).join(' ');
+    return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Birikimli yanıt, 0–${n - 1} hafta" style="width:100%;max-width:420px;height:auto;font-size:10px;fill:var(--muted)"><line x1="${L}" x2="${W - Rr}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--line)"></line>
+      <polygon points="${band}" fill="var(--accent)" opacity=".15"></polygon><polyline points="${x.b.map((v, i) => `${sx(i)},${sy(v)}`).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2"></polyline>
+      <text x="${L - 4}" y="${sy(hi) + 4}" text-anchor="end">${pc(hi)}</text><text x="${L - 4}" y="${sy(lo) + 4}" text-anchor="end">${pc(lo)}</text>
+      ${[0, 4, 8].filter(i => i < n).map(i => `<text x="${sx(i)}" y="${Hh - 6}" text-anchor="middle">${i}. hf</text>`).join('')}</svg>`;
+  };
+  const sig = (x, i) => x.lo[i] > 0 || x.hi[i] < 0;
+  box.innerHTML = `<h3>Şokun haftalar içindeki etkisi (BIST 100)</h3>
+    <div class="seg" role="group" aria-label="Getiri birimi">${Object.entries(LP.responses).map(([k, t]) => `<button type="button" data-lp="${k}" aria-pressed="${k === LP_BASIS}">${esc(t.replace('BIST 100 ', '').replace(/[()]/g, ''))}</button>`).join('')}</div>
+    <div class="pl-grid">${keys.map(k => { const x = R[k]; return `<div><h4 style="margin:6px 0 2px">${esc(LP.shocks[k].label)} ${esc(LP.shocks[k].size)}</h4>${chart(x)}
+      <p class="note" style="margin:0">Aynı hafta ${pc(x.b[0])}${sig(x, 0) ? '*' : ''}, 4 hafta ${pc(x.b[4])}${sig(x, 4) ? '*' : ''}, 8 hafta ${pc(x.b[8])}${sig(x, 8) ? '*' : ''}</p></div>`; }).join('')}</div>
+    <details><summary>Tablo</summary><div class="scroll" tabindex="0" role="region" aria-label="Tablo: haftalara göre birikimli yanıt"><table class="ledger"><thead><tr><th class="l">Şok</th>${R[keys[0]].b.map((_, i) => `<th>${i}. hafta</th>`).join('')}</tr></thead><tbody>
+      ${keys.map(k => `<tr><td class="l">${esc(LP.shocks[k].label)} ${esc(LP.shocks[k].size)}</td>${R[k].b.map((v, i) => `<td class="num">${pc(v)}<br><span class="dash">${pc(R[k].lo[i])} / ${pc(R[k].hi[i])}</span></td>`).join('')}</tr>`).join('')}
+    </tbody></table></div></details>
+    <p class="note">Çizgi: şok haftasından h hafta sonraya kadar BIST 100'ün birikimli getirisi; gölge %95 aralık (Newey-West). *: aralık sıfırı içermiyor. ${esc(LP.method)} ${esc(LP.from.split('-').reverse().join('.'))} – ${esc(LP.to.split('-').reverse().join('.'))}, ${N0.format(R[keys[0]].n)} hafta. Geçmiş eş hareketlerdir, tahmin değildir; dolar/TL şoku aynı haftanın borsa haberlerinden etkilenmiş olabilir.${LP.missingShocks?.length ? ' Verisi olmayan şok gösterilmiyor.' : ''}</p>`;
+  box.querySelectorAll('[data-lp]').forEach(b => b.addEventListener('click', () => { LP_BASIS = b.dataset.lp; plLocalProjections(box); }));
+}
+
 function plScenario(box, D, idx, X0, w, methodName) {
   if (!box) return;
   const F = plFactorSeries(D);
@@ -1171,11 +1200,13 @@ async function renderLabView() {
    <div class="pl-card"><h3>Korelasyon</h3><div id="plCorr"></div><p class="note">Haftalık getirilerin birlikte hareketi. Koyu mavi: birlikte; kırmızı: ters yönde.</p></div>
    <div class="pl-card" style="grid-column:1/-1" id="plWf"><h3>Örneklem dışı sınama</h3><p class="note">Hesaplanıyor…</p></div>
    <div class="pl-card" style="grid-column:1/-1" id="plScen"></div>
+   <div class="pl-card" style="grid-column:1/-1" id="plLP"></div>
   </div>
   <p class="note">${N0.format(T)} haftalık getiri, ${esc(D.dates[idx[0]])} – ${esc(D.dates[idx[T - 1]])}. Kovaryans Ledoit-Wolf ile %${N0.format(shrink * 100)} daraltıldı. *Beklenen getiri, tarihsel ortalamanın yarısı ile sepet ortalamasının yarısıdır; tahmin değildir. Risksiz faiz %${N2.format(rf * 100)}.</p>`;
   el.innerHTML = html;
   plBind(el, presets);
   plScenario($('plScen'), D, idx, X0, opt.methods[PL.method], sel[1]);
+  plLocalProjections($('plLP'));
   // The walk-forward refits ~26 times: after the first paint, so the page does not wait for it.
   setTimeout(() => plWalkForward($('plWf'), X0, rf, MS, ccy), 30);
   // frontier

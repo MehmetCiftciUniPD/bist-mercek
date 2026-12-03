@@ -157,6 +157,7 @@ few to rank the methods reliably, and the page says so.
 - **Stability.** The model detail shows each coefficient's t and its value in the first and second half of the sample, so instability is visible (e.g. the US 10-year coefficient).
 - **Sectors.** Equal-weighted sector baskets (at least 5 shares) are estimated the same way.
 - **Missing data.** A factor with fewer than 52 observations (e.g. FRED unreachable at build time) is left out, not zero-filled.
+- **Over the following weeks** (`research/macro-lp.py`, local projections, Jordà 2005). For each shock and h = 0..8 weeks, BIST 100's cumulative log return from the shock week to h weeks later (in TL and in dollars) is regressed on the shock. The controls are the same week's other shocks and two lags of the shock and of the return. Errors are Newey-West with h+1 lags; missing weeks are dropped. About five years of weekly data (Yahoo weekly closes; FRED). Result on 2026-12-03: a +1% USD/TRY week passes into BIST 100 in TL only partly in the same week (+0.3%) and about fully within eight weeks (+1.2%); a +5 point VIX week is followed by −2.7% after four weeks. The USD/TRY shock is not exogenous to same-week BIST news, so that response is not causal.
 - **Interpretation.** This describes past co-movement, not a forecast or a causal effect. There is no policy-rate or inflation shock: the site has no weekly, real-time series for them.
 
 ## 8. What is not modelled
