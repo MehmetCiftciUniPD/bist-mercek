@@ -1366,6 +1366,23 @@ function halvesNote(hv) {
   const both = a.excessNet > 0 && b.excessNet > 0, mixed = (a.excessNet > 0) !== (b.excessNet > 0);
   return `<br><span class="note" style="margin:0">Dönemlere göre net: 2023–24 ${sPct(a.excessNet, 2)} (t ${has(a.t) ? N2.format(a.t) : '—'}), 2025 ve sonrası ${sPct(b.excessNet, 2)} (t ${has(b.t) ? N2.format(b.t) : '—'})${both ? ' · iki dönemde de pozitif' : mixed ? ' · dönemler arasında işaret değişiyor' : ''}.</span>`;
 }
+// Research class of a screen (screens.py research_class, master prompt §14).
+const LIT_CLASS = { 'Robustness tested': ['good', 'sağlamlık sınandı'], 'Out-of-sample tested': ['good', 'örneklem dışı sınandı'],
+  'In-sample tested': ['', 'örneklem içi sınandı'], 'Exploratory': ['', 'keşif'], 'Insufficient data': ['', 'veri yetersiz'] };
+const litClass = bt => { const c = LIT_CLASS[bt?.class]; return c ? pill(c[0], c[1]) : (bt ? '' : pill('', 'sınanmadı')); };
+// Monthly cumulative excess over the universe, gross and net of costs.
+function litCum(bt) {
+  const c = bt?.cum; if (!c?.d?.length || c.d.length < 2) return '';
+  const W = 300, H = 110, L = 40, R = 6, T = 6, B = 16, n = c.d.length;
+  const all = c.gross.concat(c.net, [0]), lo = Math.min(...all), hi = Math.max(...all), span = (hi - lo) || 1;
+  const x = i => L + i / (n - 1) * (W - L - R), y = v => T + (hi - v) / span * (H - T - B);
+  const line = (v, col, dash) => `<polyline points="${v.map((p, i) => `${x(i).toFixed(1)},${y(p).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="1.6"${dash ? ' stroke-dasharray="3 2"' : ''}/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Aylık birikimli aşırı getiri: brüt ${sPct(c.gross[n - 1] * 100, 0)}, net ${sPct(c.net[n - 1] * 100, 0)}" style="width:100%;max-width:360px;height:auto;font-size:10px;fill:var(--muted)">
+    <line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>${line(c.gross, 'var(--ink2)', true)}${line(c.net, 'var(--accent)')}
+    <text x="${L - 4}" y="${y(hi) + 4}" text-anchor="end">${sPct(hi * 100, 0)}</text><text x="${L - 4}" y="${y(lo) + 4}" text-anchor="end">${sPct(lo * 100, 0)}</text>
+    <text x="${L}" y="${H - 3}">${esc(c.d[0].slice(0, 7))}</text><text x="${W - R}" y="${H - 3}" text-anchor="end">${esc(c.d[n - 1].slice(0, 7))}</text></svg>
+    <p class="note" style="margin:0">Evrene göre birikimli fark, aylık: kesikli brüt, düz çizgi maliyet sonrası. ${litClass(bt)}</p>`;
+}
 async function renderLit() {
   const el = $('viewLit');
   el.innerHTML = '<h2>Literatür taramaları</h2><p class="note">Yükleniyor…</p>';
@@ -1374,7 +1391,7 @@ async function renderLit() {
   const byT = [...L.screens].sort((a, b) => (a.bt?.q ?? 9) - (b.bt?.q ?? 9) || (b.bt?.t ?? -99) - (a.bt?.t ?? -99));
   let html = `<h2>Literatür taramaları</h2>
   <p class="note">Her tarama bir makale ya da kitaptaki kurala dayanır ve BIST'te sınanmıştır: ${L.screens.find(s => s.bt)?.bt.from ? esc(new Date(L.screens.find(s => s.bt).bt.from).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' })) : ''} ayından beri her ayın ilk işlem günü kurala uyan likit hisseler alınır, ${L.hold} işlem günü tutulur, eşit ağırlıklı likit ortalamayla karşılaştırılır. Maliyet düşülmez; bugün işlem gören şirketlerle yapılır. Veri ${esc(new Date(L.asOf).toLocaleDateString('tr-TR'))}, ${L.universe} likit hisse.</p>
-  <div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarama</th><th class="l">Kaynak</th><th>Bugün</th><th>Aylık fark</th><th>Net</th><th>Önde olduğu aylar</th><th>q</th></tr></thead><tbody>${byT.map(s => `<tr><td class="l"><a href="#lit-${s.id}">${esc(s.name)}</a></td><td class="l">${esc(s.source.authors)} (${s.source.year})</td><td class="num">${s.members.length}</td><td>${s.bt ? `<span class="num ${s.bt.excess >= 0 ? 'up' : 'down'}">${sPct(s.bt.excess, 2)}</span>` : DASH}</td><td>${s.bt && has(s.bt.excessNet) ? `<span class="num ${s.bt.excessNet >= 0 ? 'up' : 'down'}">${sPct(s.bt.excessNet, 2)}</span>` : DASH}</td><td class="num">${s.bt ? '%' + s.bt.hit : ''}</td><td class="num">${s.bt && has(s.bt.q) ? (s.bt.q <= 0.05 ? `<b>${fq(s.bt.q)}</b>` : fq(s.bt.q)) : ''}</td></tr>`).join('')}</tbody></table></div>
+  <div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarama</th><th class="l">Kaynak</th><th>Bugün</th><th>Aylık fark</th><th>Net</th><th>Önde olduğu aylar</th><th>q</th><th class="l">Sınıf</th></tr></thead><tbody>${byT.map(s => `<tr><td class="l"><a href="#lit-${s.id}">${esc(s.name)}</a></td><td class="l">${esc(s.source.authors)} (${s.source.year})</td><td class="num">${s.members.length}</td><td>${s.bt ? `<span class="num ${s.bt.excess >= 0 ? 'up' : 'down'}">${sPct(s.bt.excess, 2)}</span>` : DASH}</td><td>${s.bt && has(s.bt.excessNet) ? `<span class="num ${s.bt.excessNet >= 0 ? 'up' : 'down'}">${sPct(s.bt.excessNet, 2)}</span>` : DASH}</td><td class="num">${s.bt ? '%' + s.bt.hit : ''}</td><td class="num">${s.bt && has(s.bt.q) ? (s.bt.q <= 0.05 ? `<b>${fq(s.bt.q)}</b>` : fq(s.bt.q)) : ''}</td><td class="l">${litClass(s.bt)}</td></tr>`).join('')}</tbody></table></div>
   <p class="note">Kurallar aynı veride birlikte denendiği için anlamlılık q değeriyle okunur (Benjamini-Hochberg; q ≤ 0,05 olanlarda yanlış keşif oranı en fazla %5). t, Newey-West hatasıyla hesaplanır. Hisseler ayın ilk işlem günü kapanışıyla seçilir, bir sonraki seansın kapanışından alınır. "Net", her ay değişen hisseler için alış ve satışta %0,2 maliyet düşülmüş farktır (düşük senaryo %0,1, yüksek %0,4). Kapasite: en az likit hissenin, son 60 günün ortalama işlem hacminin %10'unu aşmadan taşınabilecek eşit ağırlıklı portföy büyüklüğü. Bilançolar KAP'taki ilk yayın gününden sonra kullanılır. Tek bir sonuca dayanarak karar vermeyin.</p>`;
   for (const g of ['Teknik', 'Temel', 'Olay']) {
     html += `<h3>${g}</h3><div class="litgrid">`;
@@ -1382,7 +1399,7 @@ async function renderLit() {
       html += `<article class="lit" id="lit-${s.id}"><h4>${esc(s.name)} <span class="n">${s.members.length} hisse</span></h4>
         <p class="rule">${esc(s.rule)}</p>
         <p class="src">${esc(s.source.authors)} (${s.source.year}). <i>${esc(s.source.title)}</i>. ${esc(s.source.finding)}</p>
-        <p class="bt"><b>BIST'te:</b> ${litTest(s.bt)}</p>
+        <p class="bt"><b>BIST'te:</b> ${litTest(s.bt)}</p>${litCum(s.bt)}
         ${s.members.length ? codeBtns(s.members.slice(0, 18).map(x => x.c)) + (s.members.length > 18 ? `<span class="note"> +${s.members.length - 18}</span>` : '') : '<p class="note">Bugün kurala uyan likit hisse yok.</p>'}
         <p style="margin:8px 0 0"><button type="button" class="chip" data-litgo="${s.id}">Listede göster</button></p></article>`;
     }

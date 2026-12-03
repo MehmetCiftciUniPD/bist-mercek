@@ -283,6 +283,36 @@ def fundamentals(rows, when, mcap):
     return out
 
 
+def research_class(bt, q_max=0.05, min_months=24, min_count=5, min_capacity=10.0):
+    """Research classification of a screen (master prompt §14), from its full-sample q and the two halves.
+    The rules come from the literature (not fitted here), so the 2025+ half acts as the holdout."""
+    if not bt or bt.get('months', 0) < min_months or (bt.get('avgCount') or 0) < min_count:
+        return 'Insufficient data'
+    if bt.get('q') is None or bt['q'] > q_max:
+        return 'Exploratory'
+    late = (bt.get('halves') or {}).get('from2025') or {}
+    early = (bt.get('halves') or {}).get('before2025') or {}
+    sign = 1 if bt['excessNet'] >= 0 else -1
+    if (late.get('excessNet') is None) or sign * late['excessNet'] <= 0:
+        return 'In-sample tested'
+    robust = (sign * (bt.get('excessNetHigh') or 0) > 0 and sign * (early.get('excessNet') or 0) > 0
+              and (bt.get('capacityMTL') or 0) >= min_capacity)
+    return 'Robustness tested' if robust else 'Out-of-sample tested'
+
+
+def cumulative(rows, cost):
+    """Monthly cumulative excess over the universe, gross and net of costs (compounded), for the chart."""
+    g = n = 1.0
+    out = {'d': [], 'gross': [], 'net': []}
+    for (x, c) in zip(rows, cost):
+        g *= 1 + x[0]
+        n *= 1 + x[0] - c
+        out['d'].append((EPOCH + timedelta(days=x[3])).isoformat())
+        out['gross'].append(round(g - 1, 4))
+        out['net'].append(round(n - 1, 4))
+    return out
+
+
 def half(rows):
     """Monthly excess, net excess and Newey-West t of one sub-period."""
     if len(rows) < 6:
@@ -504,7 +534,8 @@ def main():
                   # result holds in both halves rather than in one regime only.
                   'halves': {name: half(part) for name, part in (('before2025', [x for x in r if x[3] < SPLIT_DAY]),
                                                                  ('from2025', [x for x in r if x[3] >= SPLIT_DAY]))},
-                  'from': (EPOCH + timedelta(days=r[0][3])).isoformat(), 'to': (EPOCH + timedelta(days=r[-1][3])).isoformat()}
+                  'from': (EPOCH + timedelta(days=r[0][3])).isoformat(), 'to': (EPOCH + timedelta(days=r[-1][3])).isoformat(),
+                  'cum': cumulative(r, cost)}
         ranked = sorted(mem.items(), key=lambda kv: kv[1], reverse=sid not in ('lowvol', 'accrual', 'squeeze', 'rsi2', 'graham'))
         out.append({'id': sid, 'group': group, 'name': name, 'rule': rule, 'source': src,
                     'members': [{'c': c, 'v': round(float(v), 4) if v is not None else None} for c, v in ranked],
@@ -512,10 +543,13 @@ def main():
     tested = [x['bt'] for x in out if x['bt'] and x['bt'].get('p') is not None]
     for bt, q in zip(tested, stats.benjamini_hochberg([bt['p'] for bt in tested])):
         bt['q'], bt['p'] = round(q, 4), round(bt['p'], 4)
+    for x in out:
+        if x['bt']:
+            x['bt']['class'] = research_class(x['bt'])
     meta = contract.envelope('BIST', as_of=(EPOCH + timedelta(days=last_day)), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'screens': len(out), 'tested': len(tested), 'universe': len(liquid or [])},
                              validation='passed' if len(tested) == sum(1 for x in out if x['bt']) and tested else 'partial',
-                             methodology='screens@2',
+                             methodology='screens@3',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Mali tablolar KAP ilk yayımından bir gün sonra kullanılır; 2021 öncesi tarih tahminidir.',
                                           'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).'])

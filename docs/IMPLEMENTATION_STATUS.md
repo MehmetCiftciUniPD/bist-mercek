@@ -244,6 +244,18 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - On the local cache (27 Nov): 717 tests and none survive BH. All 28 listed pairs are exploratory; 1 reverts out of sample and 27 are flagged broken. The median net test-window result of the 27 traded pairs is +1.4%, shown with the warning that exploratory results can be luck.
 - The page shows the class, the trade result, β drift and "bozuldu", and still works with the old file; axe clean on desktop and phone. The live data change with the next ABD CI run (the local price cache is older than CI's).
 
+## Round 2026-12-03 04:10 UTC (§14 BIST screens: research class and cumulative chart; deployed STAMP)
+- `screens.py` (`screens@3`) gives every literature screen the master prompt's research class (`research_class`, sign-aware):
+  - Insufficient data: fewer than 24 months or fewer than 5 shares on average.
+  - Exploratory: BH q above 0.05.
+  - In-sample tested: the 2025+ half does not confirm the effect.
+  - Out-of-sample tested: the 2025+ half confirms it.
+  - Robustness tested: also positive under the high-cost scenario, in the earlier half, and with a capacity of at least 10 million TL.
+- It also stores the monthly cumulative excess over the universe, gross and net (`cum`).
+- On the local daily cache (1 Dec): 1 robustness tested (52-week high), 18 exploratory, 2 untested. This is consistent with the panel regression.
+- The literature view shows the class in the table and a small gross/net cumulative chart per screen. It still works with the current CI file, without the new fields; axe clean on desktop and phone.
+- The data arrive with the next full CI run; the local cache is older, so the CI file was restored.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
