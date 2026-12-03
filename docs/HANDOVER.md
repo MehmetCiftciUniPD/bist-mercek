@@ -2,6 +2,17 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-03 · Claude Code · overnight rounds (owner asleep; both repos)
+
+Durable decisions, so later agents do not undo them:
+- **Price breaks.** Site numbers never span a confirmed unadjusted jump (`price_checks.weekly_break(s)`). Price files carry `brk` and `spl`. The portfolio ledger values past weeks at traded prices (`portfolio.js` `splitFactor`) and warns when bonus shares were not entered (`missingSplits`). Bonus shares are not added automatically, on purpose.
+- **Data contract everywhere.** Code-keyed maps and files whose own `sources`/`asOf` mean something else use a sidecar `<name>.meta.json` (`contract.write_sidecar`/`meta`). `contract.py` and `tests/test_contract.py` are identical in both repos; keep them that way.
+- **Research classes (§14)** on BIST screens, the indicator lab, ABD pairs and the ABD backtest: Exploratory / In-sample / Out-of-sample / Robustness tested / Insufficient data / Methodologically invalid. Holdout confirmations are BH-corrected among the chosen ones.
+- **Initial payload.** Insider texts, Piotroski items (`co/<CODE>.json`) and the report feed (`reports.json`) are not in `data.json`. The list renders in chunks (`REG_GEN`), and `livePrice` is cached per row and per `live.json`. Bump `sw.js` `CACHE` whenever the layout changes.
+- **Accessibility gate.** Both smoke tests run axe-core; serious or critical violations fail a release. Scrollable boxes become labelled regions automatically.
+- **Owner keys.** `EVDS_API_KEY` (BIST: real returns, the CBRT funding factor; `research/evds.py`) and `SEC_USER_AGENT` (ABD: a secret, preferred over the variable). Never write either value anywhere; the code skips quietly without them.
+- **Weeks.** ABD weekly series use `common.weekly`: an unfinished week keeps its last close's date, and lab returns use complete weeks only.
+
 ## 2026-11-29 · Claude Code · master plan, Milestone 1 start (feature branch)
 
 Owner's master plan received: work on `feature/mercek-research-upgrade` in both
