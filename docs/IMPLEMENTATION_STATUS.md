@@ -350,6 +350,11 @@ Noted, not changed:
 - ABD TTM: rebuilt only from four quarters spanning under 300 days with every quarter present (checked in `fundamentals.normalize`).
 - Failed ABD members (SIVB, FRC): Stooq answers with a JavaScript proof-of-work check, a bot protection; not bypassed. They stay listed as unpriced.
 
+## Round 2026-12-03 21:18 UTC (scheduled; health: late source; deployed STAMP)
+- Health found one late source: the CNBC-e weekly target compilation, 23 days old (limit 21). The collector works: CNBC-e's gallery link still leads to the 10 November list, and its November and December sitemaps hold no newer compilation. The publisher has not issued one.
+- `broker-calls.py` now records what the source offered at each check (`checked.targets`: time, address, source date, rows). `health.py` (`source_idle`) treats a late source as idle, not failed, when it was read within 3 days and offers nothing newer. It is then shown with a note and opens no GitHub issue. A source with something newer, or one not read lately, still fails. The health footer on the page shows the note.
+- Tests: `tests/test_health_idle.py`; local run: collector 401 targets dated 2026-11-10, health shows the check as current with the note.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 

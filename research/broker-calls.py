@@ -200,10 +200,14 @@ def main():
     old = json.loads(OUT.read_text()) if OUT.exists() else {'targets': {}, 'ideas': {}}
     today = datetime.now(ISTANBUL).strftime('%Y-%m-%d')
     targets, ideas = old['targets'], old['ideas']
+    checked = old.get('checked', {})
     try:
         url, day, rows = cnbce(known)
         if rows:
             targets[day or today] = {'url': url, 'rows': rows}
+        # What the source itself offers now: lets health.py tell a publisher that has not issued a new list
+        # from a collector that failed.
+        checked['targets'] = {'at': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'url': url, 'sourceLatest': day, 'rows': len(rows)}
         print(f'CNBC-e: {len(rows)} hedef fiyat ({day})')
     except OSError as e:
         print('CNBC-e okunamadı:', e)
@@ -232,7 +236,7 @@ def main():
     ideas = {k: v for k, v in ideas.items() if (v.get('date') or today) >= i_cut}
     OUT.write_text(json.dumps({'fetchedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
                                'sources': {'targets': CNBCE, 'ideas': 'https://paratic.com'},
-                               'targets': dict(sorted(targets.items())), 'ideas': ideas}, ensure_ascii=False, indent=1) + '\n')
+                               'checked': checked, 'targets': dict(sorted(targets.items())), 'ideas': ideas}, ensure_ascii=False, indent=1) + '\n')
     write_meta(targets, ideas)
     print(f'{len(targets)} haftalık hedef derlemesi · {sum(len(v["rows"]) for v in ideas.values())} teknik öneri, {len(ideas)} yazı')
 

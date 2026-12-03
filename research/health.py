@@ -52,7 +52,8 @@ CHECKS = [
     ('isy', 'İş Yatırım tavsiyeleri ve konsensüs', 'broker-reports.json', lambda d: (d.get('fetchedAt'), len(d.get('isy', {}))), 3, 40),
     ('calls', 'Kurum hedefleri (CNBC-e) ve teknik öneriler (Paratic)', 'broker-calls.json',
      lambda d: (d.get('fetchedAt'), sum(len(v['rows']) for v in d['targets'].values())), 3, 100),
-    ('cnbce', 'CNBC-e haftalık hedef derlemesi', 'broker-calls.json', lambda d: (max(d['targets'], default=None), 1 if d['targets'] else 0), 21, 1),
+    ('cnbce', 'CNBC-e haftalık hedef derlemesi', 'broker-calls.json', lambda d: (max(d['targets'], default=None), 1 if d['targets'] else 0), 21, 1,
+     lambda d: (d.get('checked') or {}).get('targets')),
     ('foreks', 'Kurum raporları (Foreks)', 'foreks-reports.json', lambda d: (newest(v.get('date') for v in d['items'].values()), len(d['items'])), 4, 20),
     ('foreign', 'Yabancı payı (İş Yatırım)', 'foreign-ratios.json', lambda d: (d.get('date'), len(d['days'].get(d.get('date'), {}))), 5, 100),
     ('takas', 'Kurumsal takas değişimi (QNB, OCR)', 'takas.json', lambda d: (max(d['days'], default=None), len(d['days'][max(d['days'])]['rows']) if d['days'] else 0), 4, 5),
@@ -80,11 +81,13 @@ CHECKS = [
 def run():
     today = datetime.now(ISTANBUL)
     results = []
-    for name, label, file, get, max_age, min_n in CHECKS:
+    for name, label, file, get, max_age, min_n, *rest in CHECKS:
         path = DATA / file
         row = {'name': name, 'label': label, 'file': file, 'maxAge': max_age, 'min': min_n}
         try:
-            stamp, n = get(json.loads(path.read_text()))
+            doc = json.loads(path.read_text())
+            stamp, n = get(doc)
+            seen = rest[0](doc) if rest else None
         except (OSError, ValueError, KeyError, TypeError) as e:
             results.append({**row, 'ok': False, 'problem': f'okunamadı ({type(e).__name__})'})
             continue
@@ -99,8 +102,25 @@ def run():
             problems.append(f'{age} gündür güncellenmedi')
         if n < min_n:
             problems.append(f'kayıt sayısı {n} (en az {min_n})')
-        results.append({**row, 'ok': not problems, 'latest': stamp, 'age': age, 'n': n, 'problem': ', '.join(problems) or None})
+        result = {**row, 'ok': not problems, 'latest': stamp, 'age': age, 'n': n, 'problem': ', '.join(problems) or None}
+        idle = source_idle(seen, stamp, today)
+        if problems and idle and n >= min_n:
+            # The collector read the source recently and it offers nothing newer than what is stored: the
+            # publisher has not issued a new list. Stated, not counted as a failure (no issue is opened).
+            result.update(ok=True, problem=None, note=idle)
+        results.append(result)
     return results
+
+
+def source_idle(seen, stamp, today, within=3):
+    """A note when the source was checked within `within` days and its newest item is not newer than ours."""
+    if not seen or not seen.get('at') or not stamp:
+        return None
+    at = datetime.fromisoformat(seen['at'])
+    latest = seen.get('sourceLatest')
+    if (today - at).days > within or not latest or latest[:10] > stamp[:10]:
+        return None
+    return f"kaynak {latest[:10]} tarihinden beri yeni liste yayımlamadı (son denetim {seen['at'][:10]})"
 
 
 def issue(results):
