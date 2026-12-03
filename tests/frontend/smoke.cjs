@@ -67,6 +67,28 @@ const fail = msg => { failures.push(msg); console.log('FAIL', msg); };
   await p.waitForTimeout(2500);
   await p.click('#file .tab[data-tab="file"]');
   if (!/yüklenemedi/.test(await p.locator('#file').innerText())) fail('failed detail request shows no message');
+  await ctx.close();
+  // Accessibility (axe-core): every view on desktop (light) and the main ones on a phone (dark).
+  // Serious and critical violations fail; moderate and minor ones are printed. Skipped when axe-core is absent.
+  let axeSrc = null;
+  try { axeSrc = require('fs').readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'); } catch (e) { console.log('axe-core not installed: accessibility check skipped'); }
+  if (axeSrc) {
+    const views = ['', '#/akis', '#/sektorler', '#/haftalik', '#/faktorler', '#/literatur', '#/indikator-lab', '#/portfoy-lab', '#/karsilastir', '#/strateji', '#/olay-calismasi', '#THYAO'];
+    for (const [name, vp, scheme, list] of [['desktop', { width: 1440, height: 900 }, 'light', views], ['phone', { width: 390, height: 844 }, 'dark', ['', '#/akis', '#/portfoy-lab', '#THYAO']]]) {
+      const page = await b.newPage({ viewport: vp, colorScheme: scheme });
+      for (const v of list) {
+        await page.goto(BASE + '/' + v);
+        await page.waitForTimeout(2000);
+        await page.addScriptTag({ content: axeSrc });
+        const found = await page.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map(x => [x.impact, x.id, x.nodes.length]));
+        for (const [impact, id, n] of found) {
+          if (impact === 'serious' || impact === 'critical') fail(`axe ${name} ${v || '#/'}: ${impact} ${id} (${n})`);
+          else console.log(`axe note ${name} ${v || '#/'}: ${impact} ${id} (${n})`);
+        }
+      }
+      await page.close();
+    }
+  }
   await b.close();
   console.log(failures.length ? `${failures.length} failure(s)` : 'smoke test passed');
   process.exit(failures.length ? 1 : 0);
