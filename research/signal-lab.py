@@ -309,7 +309,7 @@ def lab_meta(cover, as_of, indicators, tested, stocks):
     return contract.envelope('BIST', as_of=as_of, sources=['QuantDinger indikatör kütüphanesi (Apache-2.0)', 'Yahoo Finance günlük kapanış'],
                              # the file-status coverage the site reads (files, byStatus, items) plus the contract counts
                              coverage={**(cover or {}), 'indicators': indicators, 'tested': tested, 'stocks': stocks},
-                             validation='partial' if failed else 'passed', methodology='signal-lab@3',
+                             validation='partial' if failed else 'passed', methodology='signal-lab@4',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Geleceği gören indikatörler sıralamaya girmez; ileriye bakma testi örneklemdir (6 hisse x 16 çubuk).'])
 
@@ -470,14 +470,17 @@ def main():
                     item[f'months{h}'] = len(months)
                     if h == 21:
                         split = SPLIT[0] * 12 + SPLIT[1]
-                        train = [float(np.mean(per_month[h][k])) for k in sorted(per_month[h]) if k < split]
-                        test = [float(np.mean(per_month[h][k])) for k in sorted(per_month[h]) if k >= split]
+                        # Embargo: the last month before the split is left out of the training part, because its
+                        # 21-day returns run into the test period.
+                        train = [float(np.mean(per_month[h][k])) for k in sorted(per_month[h]) if k < split - 1]
+                        test_keys = [k for k in sorted(per_month[h]) if k >= split]
+                        test = [float(np.mean(per_month[h][k])) for k in test_keys]
                         tt = stats.newey_west_t(train, lags=1) if len(train) >= 12 else None
                         item['train21'] = {'months': len(train), 'ex': round(float(np.mean(train)) * 100, 2) if train else None,
                                            't': round(tt, 2) if tt is not None else None, 'p': stats.p_two_sided(tt)}
                         te = stats.newey_west_t(test, lags=1) if len(test) >= 6 else None
                         item['test21'] = {'months': len(test), 'ex': round(float(np.mean(test)) * 100, 2) if test else None,
-                                          't': round(te, 2) if te is not None else None, '_series': test}
+                                          't': round(te, 2) if te is not None else None, '_series': dict(zip(test_keys, test))}
                         nw = stats.newey_west_t(months, lags=1)
                         item['tNW21'] = round(nw, 2) if nw is not None else None
                         item['p21'] = stats.p_two_sided(nw)
@@ -525,12 +528,12 @@ def main():
         x['train21']['p'] = round(x['train21']['p'], 4)
     chosen = [x for x in train_set if x['train21']['q'] <= 0.05 and x['train21']['ex'] < 0]
     pooled = {}
-    for x in chosen:
-        for i, v in enumerate(x['test21']['_series']):
-            pooled.setdefault(i, []).append(v)
-    series = [float(np.mean(pooled[i])) for i in sorted(pooled)]
+    for x in chosen:                          # pooled by calendar month, not by position in each list
+        for k, v in x['test21']['_series'].items():
+            pooled.setdefault(k, []).append(v)
+    series = [float(np.mean(pooled[k])) for k in sorted(pooled)]
     t_hold = stats.newey_west_t(series, lags=1) if len(series) >= 6 else None
-    holdout = {'split': f'{SPLIT[0]}-{SPLIT[1]:02d}', 'selectedOn': 'aylar < split, BH q <= 0,05 ve negatif fark',
+    holdout = {'split': f'{SPLIT[0]}-{SPLIT[1]:02d}', 'selectedOn': 'aylar < split (son ay ambargolu), BH q <= 0,05 ve negatif fark',
                'selected': [x['id'] for x in chosen], 'trainTested': len(train_set),
                'months': len(series), 'ex21': round(float(np.mean(series)) * 100, 2) if series else None,
                't': round(t_hold, 2) if t_hold is not None else None, 'p': round(stats.p_two_sided(t_hold), 4) if t_hold is not None else None,

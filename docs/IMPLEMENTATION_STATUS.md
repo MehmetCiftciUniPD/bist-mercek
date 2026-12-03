@@ -296,7 +296,7 @@ Suspected items, handled:
 Noted, not changed:
 - The §14 classes of the BIST screens and the ABD backtest use the later half of the same sample as the confirmation, so it is a stability check, not an independent holdout. These rules come from the literature, not fitted here. The indicator lab is the one with a real train/test split.
 - `screens.py` `cum` points are dated on the selection day and include the next month's holding.
-- Pre-existing: `signal-lab.py` pools holdout months by position, not by calendar month. To check in a later round.
+- Pre-existing, fixed in this round (`signal-lab@4`): the indicator lab's group holdout now pools by calendar month instead of list position. The training part now leaves out the last month before the split (one-month embargo), whose 21-day returns ran into 2025. The data change with the next full lab run (Saturdays).
 
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
