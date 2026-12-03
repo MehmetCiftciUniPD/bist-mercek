@@ -52,7 +52,8 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 | Scenario card in the portfolio lab: weekly OLS of the mix on BIST 100 and USD/TRY, shock presets and custom shocks, 95% band for the mean response, per-holding sensitivities; engine unit-tested (`scenario.test.cjs`) | Deployed; verified live (desktop/phone, axe 0) | 20261130-212250 |
 
 ## Blocked / needs the owner
-- ABD SEC Form 4 / 13F: set repository variable `SEC_USER_AGENT`.
+- ABD SEC Form 4 / 13F: add the secret `SEC_USER_AGENT` = "an app name and your contact e-mail" (`gh secret set SEC_USER_AGENT --repo MehmetCiftciUniPD/abd-mercek`). The workflow reads the secret first.
+- BIST real returns and the CBRT funding-cost factor: get a free key at evds3.tcmb.gov.tr, then `gh secret set EVDS_API_KEY --repo MehmetCiftciUniPD/bist-mercek`. Everything else is in place (`research/evds.py`; the CI step skips quietly without the key).
 - Scheduled improvement task re-enabled on 2026-11-30 with the reversible release rule.
 
 ## Incident 2026-12-01 (BIST run 07:17 UTC)
@@ -219,6 +220,20 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - the last row can be selected and is highlighted;
   - search gives 132 rows with no duplicates, and a sort keeps all 607;
   - the smoke test with the axe gate passes.
+
+## Round 2026-12-03 04:00 UTC (EVDS ready for the key; deployed STAMP)
+- `research/evds.py` reads `EVDS_API_KEY` (a secret; sent only in the request header EVDS asks for). Without the key it changes nothing.
+  - Series: CPI 2025=100 (`TP.TUKFIY2025.GENEL`) chained with the 2003=100 index (`TP.GENENDEKS.T1`) on their newest common month, and the CBRT weighted average funding cost (`TP.APIFON4`). The codes were checked in the EVDS catalogue; `TP.FG.J0` is archived.
+  - Writes `data/tr-macro.json` (data contract), from a new CI step.
+- `lab_data.py` passes the CPI and the weekly change of the funding cost into `lab.json` when that file exists.
+- The page, only when the data exist:
+  - a real TL return row in the ledger (`portfolio.js` `realTwr`: values and flows deflated by their month's CPI, up to the last published month; a missing month gives no result);
+  - a "TCMB fonlama maliyeti" factor in the scenario, with a +5 point preset. The preset buttons now show only shocks whose factors have data.
+- Tests:
+  - fake EVDS responses: parsing, empty cells, the key in the header and never in the URL, chaining, nothing written without the key;
+  - lab integration; the real TWR in unit tests.
+  - A temporary synthetic `tr-macro.json` (deleted, not committed) showed the row and the factor, axe clean. Without it the site is unchanged (smoke test).
+- Not verified against the live API: there is no key here. The first CI run with the key will show it in the run summary.
 
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.

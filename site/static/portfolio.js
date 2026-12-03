@@ -157,6 +157,28 @@
     return n ? g - 1 : null;
   }
 
+  // Inflation-adjusted (real) time-weighted return in TL: each week's value and flows are divided by the CPI
+  // of that week's month (cpi = {m: ['YYYY-MM'], v: [index]}, monthly averages, so this is an approximation).
+  // Only weeks up to the last published CPI month count; a missing month inside the period gives null.
+  // Returns { r, from, through } or null.
+  function realTwr(s, cpi) {
+    if (!cpi?.m?.length) return null;
+    const C = Object.fromEntries(cpi.m.map((m, i) => [m, cpi.v[i]]));
+    const mon = d => new Date(d * 864e5).toISOString().slice(0, 7);
+    const last = cpi.m[cpi.m.length - 1];
+    let g = 1, n = 0, from = null, through = null;
+    for (let i = 1; i < s.length; i++) {
+      const a = s[i - 1], b = s[i];
+      if (mon(b.day) > last) break;
+      if (!a.value || !b.value || !(a.value.TRY > 0)) continue;
+      const ca = C[mon(a.day)], cb = C[mon(b.day)];
+      if (!(ca > 0) || !(cb > 0)) return null;
+      g *= ((b.value.TRY - b.flow.TRY) / cb) / (a.value.TRY / ca); n++;
+      from = from || mon(a.day); through = mon(b.day);
+    }
+    return n ? { r: g - 1, from, through } : null;
+  }
+
   // Money-weighted return (annual IRR): flows into the portfolio are negative for the investor.
   function xirr(cashflows) {      // [{day, amount}] investor's view: deposits negative, final value positive
     if (cashflows.length < 2 || !cashflows.some(c => c.amount < 0) || !cashflows.some(c => c.amount > 0)) return null;
@@ -221,7 +243,7 @@
     return { txs, errors };
   }
 
-  const api = { validate, ledger, value, series, splitFactor, missingSplits, twr, xirr, varES, riskContrib, toCSV, parseCSV, toJSON, parseJSON, day, key, CCY, TYPES, SCHEMA };
+  const api = { validate, ledger, value, series, splitFactor, missingSplits, twr, realTwr, xirr, varES, riskContrib, toCSV, parseCSV, toJSON, parseJSON, day, key, CCY, TYPES, SCHEMA };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Portfolio = api;
 })(typeof window !== 'undefined' ? window : globalThis);

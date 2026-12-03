@@ -82,6 +82,20 @@ assert.strictEqual(P.value(st, P.day('2026-01-09'), k => ({ 'BIST:ABC': 110, 'US
   assert.deepStrictEqual(P.missingSplits([T('2026-04-01', 'BIST', 'ABC', 'buy', 10, 30)], { 'BIST:ABC': spl }), []);
 }
 
+// --- real (CPI-deflated) TWR: flat TL value while prices rise 10% is a 9.1% real loss ---
+{
+  const d0 = P.day('2026-01-02'), d1 = P.day('2026-02-06'), d2 = P.day('2026-03-06');
+  const flat = [{ day: d0, value: { TRY: 100 }, flow: { TRY: 100 } }, { day: d1, value: { TRY: 100 }, flow: { TRY: 0 } }, { day: d2, value: { TRY: 100 }, flow: { TRY: 0 } }];
+  const cpi = { m: ['2026-01', '2026-02', '2026-03'], v: [100, 105, 110] };
+  const rr = P.realTwr(flat, cpi);
+  near(rr.r, 100 / 110 - 1); assert.strictEqual(rr.from, '2026-01'); assert.strictEqual(rr.through, '2026-03');
+  // CPI published only to February: the March week is left out, not estimated.
+  near(P.realTwr(flat, { m: ['2026-01', '2026-02'], v: [100, 105] }).r, 100 / 105 - 1);
+  // A missing month inside the period: no real return.
+  assert.strictEqual(P.realTwr(flat, { m: ['2026-01', '2026-03'], v: [100, 110] }), null);
+  assert.strictEqual(P.realTwr(flat, null), null);
+}
+
 // --- time-weighted return removes the effect of flows; money-weighted does not ---
 // Week 0: deposit 100, value 100. Week 1: value 110 (+10%), then deposit 100 -> 210. Week 2: value 189 (-10%).
 const s = [

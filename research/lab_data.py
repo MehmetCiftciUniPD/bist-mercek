@@ -65,6 +65,25 @@ def macro_weekly(weeks, wk):
     return out
 
 
+def tr_macro(weeks):
+    """From data/tr-macro.json: {'cpi': {m, v}} and '_policy' (weekly point change of the funding cost on `weeks`);
+    {} when the file is absent. Missing weeks stay None."""
+    path = Path(__file__).resolve().parents[1] / 'data' / 'tr-macro.json'
+    if not path.exists():
+        return {}
+    doc = json.loads(path.read_text())
+    out = {}
+    if doc.get('cpi', {}).get('m'):
+        out['cpi'] = {'m': doc['cpi']['m'], 'v': doc['cpi']['v'], 'base': doc['cpi'].get('base')}
+    f = doc.get('funding') or {}
+    if f.get('w'):
+        lv = dict(zip(f['w'], f['v']))
+        pol = [None if lv.get(a) is None or lv.get(b) is None else round(lv[b] - lv[a], 4) for a, b in zip(weeks, weeks[1:])]
+        if sum(x is not None for x in pol) >= 52:
+            out['_policy'] = pol
+    return out
+
+
 def build(prices, bench):
     # Series are weekly but not all on the same weekday: align by calendar week (Monday-based).
     wk = lambda d: (d + 3) // 7
@@ -94,12 +113,16 @@ def build(prices, bench):
     # Weekly USD/TRY change (TL per dollar), so dollar returns of other markets can be put in TL:
     # tl = (1 + usd) * (1 + fx) - 1. None where a week's rate is missing.
     fxr = [None if fx.get(a) is None or fx.get(b) is None else round(fx[b] / fx[a] - 1, 6) for a, b in zip(weeks, weeks[1:])]
+    # Turkish CPI and the CBRT funding cost (evds.py, data/tr-macro.json, only when EVDS_API_KEY was set).
+    tr = tr_macro(weeks)
+    policy = tr.pop('_policy', None)
     # label each week by its Friday
-    return {'dates': [(EPOCH + timedelta(days=w * 7 + 1)).isoformat() for w in weeks[1:]], 'tl': out_tl, 'usd': out_usd, 'fx': fxr,
+    return {**tr,'dates': [(EPOCH + timedelta(days=w * 7 + 1)).isoformat() for w in weeks[1:]], 'tl': out_tl, 'usd': out_usd, 'fx': fxr,
             'bench': {'tl': b_tl, 'usd': b_usd, 'label': 'BIST 100'},
             'rf': {'usd': fred('DGS3MO'), 'tl': fred('IRSTCI01TRM156N')},
-            'macro': macro_weekly(weeks, wk),
-            'macroSources': {k: f'FRED {v[0]} ({"haftalık % değişim" if v[1] == "pct" else "haftalık puan değişimi"})' for k, v in MACRO.items()}}
+            'macro': {**macro_weekly(weeks, wk), **({'policy': policy} if policy else {})},
+            'macroSources': {**{k: f'FRED {v[0]} ({"haftalık % değişim" if v[1] == "pct" else "haftalık puan değişimi"})' for k, v in MACRO.items()},
+                             **({'policy': 'TCMB EVDS TP.APIFON4 (ağırlıklı ortalama fonlama maliyeti, haftalık puan değişimi)'} if policy else {})}}
 
 
 def write(out_dir, prices, bench):

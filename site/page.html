@@ -922,6 +922,7 @@ async function pfRender() {
       <td class="num">${has(rcOf(k)) ? '%' + N0.format(rcOf(k) * 100) : '—'}</td></tr>`;
   }).join('');
   const rTRY = wr('TRY'), rUSD = wr('USD'), rEUR = eurAt ? wr('EUR') : [];
+  const realR = Portfolio.realTwr(s, D?.cpi);   // only when the site has a CPI series (evds.py, needs the EVDS key)
   const volDd = r => `${has(sd(r)) ? '%' + N0.format(sd(r) * 100) : '—'} / ${r.length ? pct(ddOf(r)) : DASH}`;
   const pct = v => has(v) ? pctCell(v * 100) : DASH;
   box.innerHTML = head + form + `
@@ -935,6 +936,7 @@ async function pfRender() {
       <tr><td>Gerçekleşen kâr/zarar (hissenin para biriminde)</td><td class="num">${money(st.realized.TRY, 'TRY')}</td><td class="num">${money(st.realized.USD, 'USD')}</td><td>${DASH}</td></tr>
       <tr><td>Temettü / komisyon</td><td class="num">${money(st.dividends.TRY, 'TRY')} / ${money(st.fees.TRY, 'TRY')}</td><td class="num">${money(st.dividends.USD, 'USD')} / ${money(st.fees.USD, 'USD')}</td><td>${DASH}</td></tr>
       <tr><td>Zaman ağırlıklı getiri (yatırımın kendi getirisi)</td><td>${pct(twr.TRY)}</td><td>${pct(twr.USD)}</td><td>${pct(twr.EUR)}</td></tr>
+      ${realR ? `<tr><td>Reel getiri, TL (TÜFE ile, ${esc(realR.from)} – ${esc(realR.through)})</td><td>${pct(realR.r)}</td><td>${DASH}</td><td>${DASH}</td></tr>` : ''}
       <tr><td>Para ağırlıklı getiri, yıllık (sizin yatırma zamanlamanızla)</td><td>${pct(irr('TRY'))}</td><td>${pct(irr('USD'))}</td><td>${eurAt ? pct(irr('EUR')) : DASH}</td></tr>
       <tr><td>Yıllık oynaklık / en büyük düşüş (haftalık)</td><td class="num">${volDd(rTRY)}</td><td class="num">${volDd(rUSD)}</td><td class="num">${eurAt ? volDd(rEUR) : '—'}</td></tr>
     </tbody></table></div>
@@ -944,7 +946,7 @@ async function pfRender() {
     <details><summary>İşlemler (${PF.length})</summary><div class="scroll" tabindex="0" role="region" aria-label="Tablo: işlemler"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">İşlem</th><th class="l">Kod</th><th>Adet</th><th>Fiyat/tutar</th><th>Komisyon</th><th><span class="sr">Sil</span></th></tr></thead><tbody>
       ${PF.map((t, i) => [t, i]).sort((a, b) => b[0].date.localeCompare(a[0].date)).map(([t, i]) => `<tr><td class="l num">${esc(t.date)}</td><td class="l">${PF_TYPE[t.type]}</td><td class="l">${esc(t.code)}${t.market === 'US' ? ' ABD' : ''}</td><td class="num">${N2.format(t.qty)}</td><td class="num">${N2.format(t.price)}</td><td class="num">${N2.format(t.fee || 0)}</td><td><button type="button" class="chip" data-pfdel="${i}" aria-label="İşlemi sil">Sil</button></td></tr>`).join('')}
     </tbody></table></div></details>
-    <p class="note">Sınırlar: değerleme haftalık kapanışlarla, akışlar hafta sonunda varsayılır. BIST fiyatları bölünmeye göre düzeltilmiş seriden gelir; geçmiş haftalar, kayıtlı bölünme oranlarıyla o gün işlem gören fiyata çevrilerek değerlenir (bedelsiz payları sıfır fiyatlı alım olarak girin). ABD serisi bölünme ve temettüye göre düzeltilmiştir ve geri çevrilmez. Avro sütunu TL değerini o haftanın Euro/TL kapanışına böler (Yahoo, haftalık); nakit ve kâr satırları hisse ya da hesap para birimindedir. Enflasyondan arındırılmış getiri için sitede güncel aylık TÜFE serisi yok (TCMB EVDS anahtar ister); reel karşılaştırma için dolar ve avro sütunlarına bakın. Yatırım tavsiyesi değildir.</p>`;
+    <p class="note">Sınırlar: değerleme haftalık kapanışlarla, akışlar hafta sonunda varsayılır. BIST fiyatları bölünmeye göre düzeltilmiş seriden gelir; geçmiş haftalar, kayıtlı bölünme oranlarıyla o gün işlem gören fiyata çevrilerek değerlenir (bedelsiz payları sıfır fiyatlı alım olarak girin). ABD serisi bölünme ve temettüye göre düzeltilmiştir ve geri çevrilmez. Avro sütunu TL değerini o haftanın Euro/TL kapanışına böler (Yahoo, haftalık); nakit ve kâr satırları hisse ya da hesap para birimindedir. ${D?.cpi ? 'Reel getiri, haftalık değerleri ve akışları o ayın TÜFE endeksine (TÜİK, TCMB EVDS) bölerek hesaplanır; aylık ortalama endeks kullanıldığı için yaklaşıktır ve son yayımlanan TÜFE ayında biter.' : 'Enflasyondan arındırılmış getiri için sitede güncel aylık TÜFE serisi yok (TCMB EVDS anahtar ister); reel karşılaştırma için dolar ve avro sütunlarına bakın.'} Yatırım tavsiyesi değildir.</p>`;
   pfBind(box);
 }
 function pfBind(box) {
@@ -976,11 +978,11 @@ function pfBind(box) {
 /* ---------- Portföy Lab: in-browser portfolio optimisation on weekly returns ---------- */
 // Scenario card: how the chosen mix moved with market, currency and global factors in the past (weekly OLS, scenario.js).
 // Factors are weekly changes (returns, or point changes for VIX and the US 10-year yield), so trending levels never enter.
-const PL_FACTORS = [['mkt', 'BIST 100', '%'], ['fx', 'Dolar/TL', '%'], ['brent', 'Brent petrol', '%'], ['vix', 'VIX', 'puan'], ['us10y', 'ABD 10 yıllık faiz', 'puan']];
+const PL_FACTORS = [['mkt', 'BIST 100', '%'], ['fx', 'Dolar/TL', '%'], ['brent', 'Brent petrol', '%'], ['vix', 'VIX', 'puan'], ['us10y', 'ABD 10 yıllık faiz', 'puan'], ['policy', 'TCMB fonlama maliyeti', 'puan']];
 const PL_SHOCKS = [['BIST 100 −%10', { mkt: -0.10 }], ['Dolar/TL +%10', { fx: 0.10 }], ['Kur şoku: dolar +%15, BIST 100 −%10', { mkt: -0.10, fx: 0.15 }],
-  ['Petrol +%20', { brent: 0.20 }], ['Küresel risk-off: VIX +10, BIST −%8, dolar +%5', { vix: 10, mkt: -0.08, fx: 0.05 }], ['ABD faizi +0,5 puan', { us10y: 0.5 }]];
+  ['Petrol +%20', { brent: 0.20 }], ['Küresel risk-off: VIX +10, BIST −%8, dolar +%5', { vix: 10, mkt: -0.08, fx: 0.05 }], ['ABD faizi +0,5 puan', { us10y: 0.5 }], ['TCMB faizi +5 puan', { policy: 5 }]];
 let PL_SHOCK = (() => { const v = store.get('mercek.plShock2', null); return v && typeof v === 'object' && !Array.isArray(v) ? v : { mkt: -0.10 }; })();
-const plFactorSeries = D => ({ mkt: D.bench?.[PL.basis], fx: D.fx, brent: D.macro?.brent, vix: D.macro?.vix, us10y: D.macro?.us10y });
+const plFactorSeries = D => ({ mkt: D.bench?.[PL.basis], fx: D.fx, brent: D.macro?.brent, vix: D.macro?.vix, us10y: D.macro?.us10y, policy: D.macro?.policy });
 function plSectorBaskets(D, idx) {
   const by = {};
   for (const r of rows) { const x = D[PL.basis][r.c]; if (x && r.s) (by[r.s] = by[r.s] || []).push(x); }
@@ -1039,7 +1041,7 @@ function plScenario(box, D, idx, X0, w, methodName) {
     const same = (a, b) => use.every(([k]) => Math.abs((a[k] || 0) - (b[k] || 0)) < 1e-9);
     box.innerHTML = `<h3>Senaryo: piyasa, kur ve küresel şoklar</h3>
       <p class="note" style="margin-top:0">"${esc(methodName)}" karışımının ${ccy} bazında haftalık getirileri, aynı haftalardaki ${use.map(([, t]) => t).join(', ')} değişimlerine göre bağlanır (${N0.format(fit?.n || 0)} hafta, en küçük kareler, haftalık değişimler: düzeylerle sahte ilişki kurulmaz). Şok bir haftalık hareket olarak uygulanır. Bu geçmişteki birlikte hareketin özetidir; tahmin ya da nedensel etki değildir.</p>
-      <div class="chips" style="margin-bottom:8px">${PL_SHOCKS.map(([t, x], i) => `<button type="button" class="chip" data-pls="${i}" aria-pressed="${same(x, PL_SHOCK)}">${esc(t)}</button>`).join('')}</div>
+      <div class="chips" style="margin-bottom:8px">${PL_SHOCKS.map((s, i) => [s, i]).filter(([[, x]]) => Object.keys(x).every(k => use.some(([u]) => u === k))).map(([[t, x], i]) => `<button type="button" class="chip" data-pls="${i}" aria-pressed="${same(x, PL_SHOCK)}">${esc(t)}</button>`).join('')}</div>
       <form class="vform" id="plShockForm" onsubmit="return false">${use.map(([k, t, u]) => `<label class="vf"><span>${esc(t)} (${u === '%' ? '%' : 'puan'}${k === 'mkt' ? ', ' + ccy : ''})</span><input type="number" step="any" data-plk="${k}" value="${Math.round((PL_SHOCK[k] || 0) * unitIn(k, u) * 100) / 100}"></label>`).join('')}</form>
       ${sc ? `<p style="font-size:15px">Geçmiş ilişkiye göre bu karışımın tahmini hareketi <b class="num">${pp(sc.move)}</b> <span class="dash">(ortalama tepki için %95 güven aralığı ${pp(lo)} ile ${pp(hi)})</span>. Açıklanan pay R² = ${N2.format(fit.r2)}; kalan haftalık oynaklık ±%${N1.format(fit.residSd * 100)}, yani gerçek hareket bu tahminden kolayca sapabilir.</p>` : '<p class="note">Bu sepet için regresyon kurulamadı (ortak geçmiş çok kısa ya da seriler birebir aynı).</p>'}
       ${fit ? `<details><summary>Model ayrıntısı: duyarlılıklar, t değerleri, zaman içinde kararlılık</summary><div class="scroll" tabindex="0" role="region" aria-label="Tablo: model katsayıları"><table class="ledger"><thead><tr><th class="l">Etken</th><th>Duyarlılık</th><th>t</th><th>İlk yarı</th><th>İkinci yarı</th></tr></thead><tbody>
