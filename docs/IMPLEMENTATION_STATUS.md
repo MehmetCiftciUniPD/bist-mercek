@@ -323,7 +323,7 @@ Noted, not changed:
 - Preview on the current files: no BIST screen passes. The 52-week high is significant over the full sample but not before 2025 (t 1.5), so it is now "in-sample tested", not "robustness tested". All ABD rules stay exploratory.
 - The page notes explain the rule. The data change with the next full CI runs. Pytest 206 (BIST) and 96 (ABD); smoke test.
 
-## Round 2026-12-03 (owner: "devam et"; rankings and averages that could mislead; deployed STAMP)
+## Round 2026-12-03 (owner: "devam et"; rankings and averages that could mislead; deployed 20261203-114721, verified live)
 - Broker scorecard: brokers were ranked by raw hit rate, so a record of 3 for 3 (100%) came first.
   - Each hit rate now has a 95% Wilson interval (`site.wilson`, tested), and the ranking uses its lower bound.
   - Brokers with fewer than 10 resolved ideas are marked "az örnek" and listed last.
