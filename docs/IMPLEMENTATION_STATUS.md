@@ -161,6 +161,14 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - `backtest.py` fills a missing risk-free month with 0 after a forward fill; it only applies before FRED's DGS3MO history starts, which is before the window.
   - `options.py` sums contract volume with NaN counted as 0; Yahoo reports no trades that way.
 
+## Round 2026-12-03 00:18 UTC (US sector macro sensitivities; deployed ABD 20261203-002346, verified live)
+- Health: all runs green; BIST data health 25/27 (CNBC-e and QNB late at the publisher). GitHub fired no BIST scheduled run after 14:08 UTC.
+- §24 provenance review closed. Every primary BIST record carries its own source, or comes from a single-source file with a file-level source: fund holdings are one page (fonoloji) and its update time; the URL-less market events are scan markers. The computed files are covered by their methodology version.
+- §23 US sector sensitivities (`abd-mercek/research/sector-macro.py`, Makro tab):
+  - Model: weekly returns of the 11 SPDR sector ETFs over the last 5 years (261 complete weeks), regressed on SPY, Δ10-year yield, ΔVIX, WTI return and dollar-index return. Newey-West t (4 lags), BH q over the 44 macro coefficients, and both halves for stability (↕ where the sign flips). Missing weeks are dropped, never filled.
+  - Results: 8 coefficients have q ≤ 0.05. Utilities −6.0% and real estate −6.8% per +1 point in the 10-year yield, health care and staples about −2.5%. Energy +3.8% per +10% oil, consumer discretionary −0.5%. Materials −1.0% and real estate −0.4% per +1% in the dollar.
+  - Tests: synthetic data recovers known coefficients; a missing macro week is dropped; BH by hand. Shared contract test updated in both repos; ABD pytest 90; smoke test; axe clean on desktop light/dark and phone (also fixed a heading-order issue that was already in the Makro tab).
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
@@ -187,7 +195,7 @@ Financial and statistical correctness first (master prompt §27); states use §2
      All consumers read named keys (checked); the files get it on their next CI run; the scorecard is regenerated now (payload unchanged).
    - Maps keyed by code (`ai-analyses`, `kap-summary-*`, `research-*`, `broker-summary-*`, `*-gaps`) carry it in a sidecar `<name>.meta.json` (round of 2026-12-02 06:18 UTC).
    - `broker-calls`, `broker-reports` and `risk-flags`, whose own `sources` / `asOf` mean something else, use a sidecar too (round of 2026-12-02 09:18 UTC). Every BIST data file now carries the contract except the dated snapshot `market-2026-11-09.json` (private app).
-   - ABD producers all write it (round of 2026-12-02 12:18 UTC); the files carry it after the next ABD CI run. Statement periods carry per-period provenance (round of 2026-12-02 16:27 UTC). Remaining: per-observation provenance for other datasets where a record has no source of its own.
+   - ABD producers all write it (round of 2026-12-02 12:18 UTC); the files carry it after the next ABD CI run. Statement periods carry per-period provenance (round of 2026-12-02 16:27 UTC); the review of the other datasets found no primary record without a source (round of 2026-12-03 00:18 UTC).
 4. **Milestone 2 corporate-action validation** — Done for BIST (deployed 20261130-223543): `price_checks.py` classifies the 634 moves beyond ±10%: 408 gaps, 139 stale closes, 73 unexplained ≥25%, 12 split days and 2 capital events. The 70 flagged shares' series start after the jump in every backtest, and the effect on results is recorded in `METHODOLOGY.md`. The site's weekly series are checked against the same flags (round of 2026-12-02 00:18 UTC). Remaining: ABD has no price limit to test against, so it would need a different check.
 5. **ABD data confidence per company (§8)** — Deployed and verified (ABD 20261201-000150). `confidence.py` uses the BIST scale for S&P 500 and Nasdaq: S&P median 88, one company below 60. Without SEC there is no cross-source check, so that component gets 0.6 and the reason is stated. Remaining: SEC comparison once `SEC_USER_AGENT` is set.
 6. **§21 Unified portfolio** — Mostly done (deployed 20261201-001019, verified live).
@@ -212,7 +220,7 @@ Financial and statistical correctness first (master prompt §27); states use §2
    - Remaining: buyback and analyst-revision events (the buyback record starts 2026-10-19, too short yet).
 8. **§23 Macro scenarios** — Mostly done (deployed 20261201-002408, verified live).
    - Done: Brent, VIX and the US 10-year yield (FRED, weekly changes) alongside BIST 100 and USD/TRY in the scenario card; presets for an oil shock, a global risk-off and a US rate rise; a coefficient table with t and half-sample stability; equal-weighted BIST sector sensitivities; factors without data are left out.
-   - Remaining: TCMB policy rate and Turkish inflation (EVDS needs a key; no weekly real-time series); vintage (ALFRED) data for predictive research; local projections / distributed lags; US sector sensitivities on the ABD site.
+   - Remaining: TCMB policy rate and Turkish inflation (EVDS needs a key; no weekly real-time series); vintage (ALFRED) data for predictive research; local projections / distributed lags. US sector sensitivities are done (round of 2026-12-03 00:18 UTC).
 9. **§15 Shared design system** — Specification done.
    - Done: `docs/DESIGN_SYSTEM.md` (identical in both repos) covering principles, number formatting, the semantic token mapping, tables, charts, risk and data-confidence indicators, toggles and layout. The typographic differences are aligned: Unicode minus on BIST and the em dash for missing values on ABD.
    - Open, owner's call: the gain colour (BIST green, ABD blue), the fonts, and the breakpoints when a layout is next revised.
