@@ -273,6 +273,15 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - Fixed an outdated sentence in the summary box: "this test used today's members" is replaced by the point-in-time universe and the number of unpriced former members.
 - Axe clean; the data change with the next ABD CI run.
 
+## Round 2026-12-03 04:20 UTC (ABD earnings drift claim now tested; deployed ABD 20261203-041935, verified live)
+- The Lab stated "post-earnings drift" as a fact, with no significance test, and grouped surprises using full-sample breakpoints (look-ahead in the grouping).
+- `earnings.py` (`earnings@2`) now:
+  - assigns surprise quintiles from earlier events only (`causal_quintile`, at least 200 earlier events);
+  - tests the differences on calendar-month cohorts with Newey-West t (`cohort_test`).
+- Results on the stored events: Q5−Q1 20-day drift 2.4 points (20 months, t 2.3); beat − miss drift 1.3 points (t 2.4); day-one reaction 3.6 points (t 7.4).
+- The sentence now depends on the test: significant with t and months, not significant, or not yet tested.
+- Recomputed offline from the stored events (identical to CI's), and pushed with `LOCAL_DATA=1`; only `earnings.json`'s pooled block changed.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
