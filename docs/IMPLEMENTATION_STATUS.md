@@ -190,7 +190,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - Checked in the browser: the Piotroski table and the insider texts appear after the stock file loads (IZMDC: 8 texts), and the weekly report feed loads. The only axe finding on the weekly view (landmark-unique on "Tablo: Hisse") is also on the live site; it predates this change.
 - Still above target: the rest of `data.json` is screening data (scorecard values, quant, statements summary, events). Reaching 750 KB would need a column-oriented index or splitting screens; left for a measured follow-up.
 
-## Round 2026-12-03 03:00 UTC (owner asleep: "continue all tasks"; main-thread time and accessibility; deployed STAMP)
+## Round 2026-12-03 03:00 UTC (owner asleep: "continue all tasks"; main-thread time and accessibility; deployed 20261203-031336, verified live)
 - SEC: `SEC_USER_AGENT` must contain the owner's contact e-mail, so it is not set here: no contact details are invented, and the owner's e-mail is not sent to an outside service without an explicit request. GitHub Actions secrets and variables are also not reachable from this environment (proxy 403).
   - ABD `update.yml` now reads `secrets.SEC_USER_AGENT` (masked in the public logs) and falls back to `vars.SEC_USER_AGENT`.
   - The owner's one step is in `abd-mercek/docs/AUDIT.md`: `gh secret set SEC_USER_AGENT --repo MehmetCiftciUniPD/abd-mercek`.
