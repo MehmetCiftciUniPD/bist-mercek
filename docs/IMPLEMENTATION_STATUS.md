@@ -209,6 +209,17 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - The gate found pre-existing ABD issues, now fixed: on a phone, scrollable tables and the correlation grid were not keyboard-focusable (serious), and the factors and data-health tabs had a heading-order gap. A sweep of every tab shows no violations.
 - ABD `update.yml` reads `SEC_USER_AGENT` from a secret first (released with ABD 20261203-031529).
 
+## Round 2026-12-03 03:40 UTC (progressive list rendering; deployed STAMP)
+- §17: the share list now renders its first 120 rows at once, and the rest in chunks of 160 after the first paint. A newer render (search typing, a screen, a sort) cancels the pending chunks.
+- Measured (Pixel 7 profile, 4× CPU throttle):
+  - Table ready: about 3.2 s → 1.9–2.0 s. Desktop is about 1.0 s, unchanged.
+  - Long tasks: 5.3 s in total at the start of this work → 1.5 s; the longest is 0.25 s.
+- Checked:
+  - all 607 rows arrive and `#count` is right;
+  - the last row can be selected and is highlighted;
+  - search gives 132 rows with no duplicates, and a sort keeps all 607;
+  - the smoke test with the axe gate passes.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 

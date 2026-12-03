@@ -2004,20 +2004,32 @@ function visible() {
   return list;
 }
 
+// The first rows render at once and the rest in chunks after the first paint, so the list is usable sooner
+// on slow phones. A newer render (typing in the search box) cancels the pending chunks.
+let REG_GEN = 0;
+const REG_FIRST = 120, REG_CHUNK = 160;
 function renderRegister() {
-  const list = visible();
+  const list = visible(), gen = ++REG_GEN;
   $('count').textContent = `${N0.format(list.length)} şirket`;
   const head = COLS.map(([k, label, cls, get]) =>
     `<th class="${cls}" data-k="${k}"${get ? ' tabindex="0"' : ''}${state.sort === k ? ` aria-sort="${state.dir < 0 ? 'descending' : 'ascending'}"` : ''}>${label}${state.sort === k ? (state.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('');
-  const body = list.map(r => `<tr data-c="${esc(r.c)}" tabindex="0" aria-selected="${selected === r}">
+  const rowHtml = r => `<tr data-c="${esc(r.c)}" tabindex="0" aria-selected="${selected === r}">
     <td class="co">${starBtn(r.c)}<b>${esc(r.c)}</b>${recentBuyback(r) ? '<span class="flag bb" title="Son bir ayda pay geri alımı">geri alım</span>' : ''}${fundBuy(r) ? '<span class="flag bb" title="Fon tasfiyesinden borsa dışı alım">fondan alım</span>' : ''}${fundCandidate(r) ? '<span class="flag" title="Tasfiyedeki fonlarda payı var, alım bildirimi yok">aday</span>' : ''}${insiderBuy(r) ? '<span class="flag bb" title="Son 30 günde yönetici/hakim ortak net alımı">patron alımı</span>' : ''}${isHigh(r) ? '<span class="flag bad" title="Yüksek risk işareti">risk</span>' : ''}${r.h?.w ? '<span class="flag" title="Veri uyarısı">uyarı</span>' : ''}<span>${esc(r.sn || r.n)}</span></td>
     <td class="l sec hide-s hide-m">${esc(r.s || '')}</td>
     <td class="live">${priceCell(r)}</td><td>${chgCell(r)}</td><td class="hide-s hide-m">${cell(r.mc)}</td><td class="hide-s hide-m">${recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH}</td><td class="hide-s hide-m">${has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH}</td><td class="hide-s">${has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">${sPct(drawdown(r), 0).replace('+', '')}</span>` : DASH}</td><td class="hide-s hide-m">${has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">${sPct(r.perf.usd * 100, 0)}</span>` : DASH}</td><td class="hide-s">${trendPill(r.smc)}</td><td class="hide-s hide-m">${ratio(r.pe)}</td><td class="hide-s hide-m">${ratio(r.pb)}</td><td class="hide-s hide-m">${r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH}</td>
     <td class="hide-s hide-m">${cell(r.d.rev)}</td><td class="hide-s">${cell(r.d.ni)}</td>
-    <td class="hide-s hide-m">${spark(r)}</td><td class="num hide-s hide-m">${r.d.last ? esc(r.d.last) : DASH}</td></tr>`).join('');
+    <td class="hide-s hide-m">${spark(r)}</td><td class="num hide-s hide-m">${r.d.last ? esc(r.d.last) : DASH}</td></tr>`;
   $('register').innerHTML = list.length
-    ? `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`
+    ? `<table><thead><tr>${head}</tr></thead><tbody>${list.slice(0, REG_FIRST).map(rowHtml).join('')}</tbody></table>`
     : '<div class="empty">Bu aramaya uyan şirket yok. Filtreleri gevşetin.</div>';
+  let at = REG_FIRST;
+  const more = () => {
+    if (gen !== REG_GEN || at >= list.length) return;
+    $('register').querySelector('tbody')?.insertAdjacentHTML('beforeend', list.slice(at, at + REG_CHUNK).map(rowHtml).join(''));
+    at += REG_CHUNK;
+    setTimeout(more, 0);
+  };
+  if (list.length > REG_FIRST) requestAnimationFrame(() => setTimeout(more, 0));
 }
 
 const FIELDS = [
