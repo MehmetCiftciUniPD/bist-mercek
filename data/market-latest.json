@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-03T03:44+03:00",
+ "generatedAt": "2026-12-03T13:38+03:00",
  "asOf": "2026-12-02",
  "sources": [
   "İş Yatırım temel değerler ve oranlar tablosu"
@@ -17,7 +17,7 @@
   "Fiyat ve çarpanlar İş Yatırım tablosundandır; bağımsız denetim health.py ve validate-sources.py'dedir."
  ],
  "date": "2026-12-02",
- "fetchedAt": "2026-12-03T03:44+03:00",
+ "fetchedAt": "2026-12-03T13:38+03:00",
  "source": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Temel-Degerler-Ve-Oranlar.aspx",
  "companies": [
   {

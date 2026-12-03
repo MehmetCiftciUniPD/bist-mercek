@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-03T04:02+03:00",
- "asOf": "2026-12-02",
+ "generatedAt": "2026-12-03T13:55+03:00",
+ "asOf": "2026-12-03",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 907
+  "records": 915
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -23095,6 +23095,198 @@
    "targets": [
     "IZMDC"
    ]
+  },
+  "1705744": {
+   "codes": [
+    "KRPLS"
+   ],
+   "published": "2026-12-03T08:59",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1705744",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-02",
+     "buy": 500000.0,
+     "sell": 0.0,
+     "start": 4727556.0,
+     "end": 5227556.0,
+     "startPct": 2.71,
+     "endPct": 2.99
+    }
+   ],
+   "who": "KOROZO DIŞ TİCARET ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "02/12/2026 - 02/12/2026 tarihinde KOROPLAST TEMİZLİK AMBALAJ ÜRÜNLERİ SANAYİ VE DIŞ TİCARET A.Ş. payları ile ilgili olarak 11,06 - 11,35 TL fiyat aralığından 500.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca /ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KOROPLAST TEMİZLİK AMBALAJ ÜRÜNLERİ SANAYİ VE DIŞ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 02/12/2026 tarihi itibariyle %2,99 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 11.35,
+   "offExchange": false
+  },
+  "1705747": {
+   "codes": [
+    "BAHKM"
+   ],
+   "published": "2026-12-03T09:04",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1705747",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-02",
+     "buy": 38500.0,
+     "sell": 0.0,
+     "start": 37469332.0,
+     "end": 37507832.0,
+     "startPct": 68.13,
+     "endPct": 68.2
+    }
+   ],
+   "who": "SERKAN BAHADIR",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "02/12/2026 - 02/12/2026 tarihinde BAHADIR KİMYA SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 220,00 - 225,00 TL fiyat aralığından 38.500 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BAHADIR KİMYA SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 02/12/2026 tarihi itibariyle %68,196 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 225.0,
+   "offExchange": false
+  },
+  "1705749": {
+   "codes": [
+    "MHRGY"
+   ],
+   "published": "2026-12-03T09:07",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1705749",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-02",
+     "buy": 3397532.0,
+     "sell": 0.0,
+     "start": 260721406.0,
+     "end": 264118938.0,
+     "startPct": 14.01,
+     "endPct": 14.19
+    }
+   ],
+   "who": "CORPUS SİGORTA ANONİM ŞİRKETİ",
+   "role": "MALİ İŞLER DİREKTÖRÜ",
+   "text": "02/12/2026 - 02/12/2026 tarihinde MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,93 - 2,1 TL fiyat aralığından 3.397.532 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 02/12/2026 tarihi itibariyle %14,19 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 2.1,
+   "offExchange": false
+  },
+  "1705750": {
+   "codes": [
+    "KMPUR"
+   ],
+   "published": "2026-12-03T09:08",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1705750",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-02",
+     "buy": 200000.0,
+     "sell": 0.0,
+     "start": 172414275.0,
+     "end": 172614275.0,
+     "startPct": 35.46,
+     "endPct": 35.5
+    }
+   ],
+   "who": "YUDA LEON MİZRAHİ",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "02.12.2026 tarihinde Kimteks Poliüretan Sanayi ve Ticaret A.Ş. payları ile ilgili olarak ortalama 10,4632 TL fiyattan 200.000 adet hisse alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Kimteks Poliüretan Sanayi ve Ticaret A.Ş. sermayesindeki paylarım 02.12.2026 tarihi itibarıyla %35,50 sınırına ulaşmıştır.",
+   "price": 10.4632,
+   "offExchange": false
+  },
+  "1705752": {
+   "codes": [
+    "BIOEN"
+   ],
+   "published": "2026-12-03T09:09",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1705752",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-02",
+     "buy": 110000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 51.28,
+     "endPct": 51.3
+    }
+   ],
+   "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "02/12/2026 - 02/12/2026 tarihinde BİOTREND ÇEVRE VE ENERJİ YATIRIMLARI A.Ş. payları ile ilgili olarak 13,95- 14,05 TL fiyat aralığından 110.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BİOTREND ÇEVRE VE ENERJİ YATIRIMLARI A.Ş. sermayesindeki paylarım/oy haklarım 02/12/2026 tarihi itibariyle %51,30 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 14.05,
+   "offExchange": false
+  },
+  "1705753": {
+   "codes": [
+    "EKSUN"
+   ],
+   "published": "2026-12-03T09:12",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1705753",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-02",
+     "buy": 341521.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 75.04,
+     "endPct": 75.1
+    }
+   ],
+   "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "02/12/2026 tarihinde EKSUN GIDA TARIM SANAYİ VE TİCARET ANONİM ŞİRKETİ payları ile ilgili olarak 3,83 - 3,94 TL fiyat aralığından toplam 341.521 adet pay karşılığı 1.331.584,50 TL tutarında alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte 2026 takvim yılı içerisinde ortaklığımızca gerçekleştirilen alış işlemi toplamı 14.128.438 adete ulaşırken, EKSUN GIDA TARIM SANAYİ VE TİCARET ANONİM ŞİRKETİ sermayesindeki paylarımız 02/12/2026 tarihi itibarıyla %75,10, oy haklarımız ise %85,47 olmuştur. 02/12/2026 tarihli işlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almakta",
+   "price": 3.94,
+   "offExchange": false
+  },
+  "1705766": {
+   "codes": [
+    "BAYRK"
+   ],
+   "published": "2026-12-03T09:36",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1705766",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-02",
+     "buy": 300000.0,
+     "sell": 0.0,
+     "start": 66775821.34,
+     "end": 67075821.34,
+     "startPct": 26.71,
+     "endPct": 26.83
+    }
+   ],
+   "who": "KURT TABAN AYAKKABI SANAYİ TİCARET ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "02.12.2026 tarihinde Bayrak EBT Taban Sanayi ve Ticaret A.Ş. payları ile ilgili olarak 2,77 - 2,79 TL fiyat aralığından toplam 300.000 TL /adet nominal tutarlı borsada alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlem ile birlikte Şirketimizin tek pay sahibi olan ve aynı zamanda Bayrak EBT Taban Sanayi ve Ticaret A.Ş. Yönetim Kurulu Başkanlığı görevini yürüten Sayın Serhat KURT ile beraber Bayrak EBT Taban Sanayi ve Ticaret A.Ş. sermayesindeki paylarımız /oy haklarımız 02.12.2026 tarihi itibariyle %26,83 / %43,81 sınırına ulaşmıştır. Kamuoyunun bilgisine sunarız",
+   "price": 2.79,
+   "offExchange": false
+  },
+  "1705997": {
+   "codes": [
+    "RUZYE"
+   ],
+   "published": "2026-12-03T13:34",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1705997",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-03",
+     "buy": 700000.0,
+     "sell": 0.0,
+     "start": 90930940.0,
+     "end": 91630940.0,
+     "startPct": 33.07,
+     "endPct": 33.32
+    }
+   ],
+   "who": "MEHMED NUREDDİN ÇEVİK",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "03/12/2026 - 03/12/2026 tarihinde RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 4,00 - 4,32 TL fiyat aralığından 700.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 03/12/2026 tarihi itibariyle %33,32 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 4.32,
+   "offExchange": false
   }
  }
 }
