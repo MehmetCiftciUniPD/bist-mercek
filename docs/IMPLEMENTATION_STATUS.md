@@ -235,6 +235,15 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - A temporary synthetic `tr-macro.json` (deleted, not committed) showed the row and the factor, axe clean. Without it the site is unchanged (smoke test).
 - Not verified against the live API: there is no key here. The first CI run with the key will show it in the run summary.
 
+## Round 2026-12-03 03:57 UTC (§14 ABD pairs; deployed ABD 20261203-035732, verified live)
+- `pairs.py` (`pairs@3`) adds, using only formation-window parameters:
+  - an out-of-sample trading check in the test window: enter at |z| > 2, exit at |z| < 0.5 or at the window end. Signal at a close, fill at the next close (checked by a test). Costs are 0.1% per side on each leg plus 1% a year borrowing on the short leg; returns are per unit of gross notional.
+  - hedge-ratio stability: the ratio refitted on both halves of the formation window.
+  - a breakdown flag: no out-of-sample mean reversion, ratio drift > 50%, or |z| > 4.
+  - the master prompt's research class for each pair: Exploratory / In-sample tested / Out-of-sample tested / Robustness tested.
+- On the local cache (27 Nov): 717 tests and none survive BH. All 28 listed pairs are exploratory; 1 reverts out of sample and 27 are flagged broken. The median net test-window result of the 27 traded pairs is +1.4%, shown with the warning that exploratory results can be luck.
+- The page shows the class, the trade result, β drift and "bozuldu", and still works with the old file; axe clean on desktop and phone. The live data change with the next ABD CI run (the local price cache is older than CI's).
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
