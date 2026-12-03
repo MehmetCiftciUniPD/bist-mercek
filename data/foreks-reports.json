@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-02T17:24+03:00",
+ "generatedAt": "2026-12-03T04:04+03:00",
  "asOf": "2026-12-02",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 641,
+  "records": 647,
   "ideas": 29
  },
  "validationStatus": "passed",
@@ -15,7 +15,7 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-02T17:24+03:00",
+ "fetchedAt": "2026-12-03T04:04+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
   "6aeacdbb492b8d3e52b5fcd6": {
@@ -5189,6 +5189,54 @@
    "url": "https://www.foreks.com/haber/detay/6b10288995131d72027e791c/FRKS/tr/analiz-yurt-disi-aksam-teknik-bulteni-ikon-menkul-02-12-26/",
    "codes": [],
    "file": "https://www.ikonmenkul.com.tr/storage/documents/research/yurt-disi-aksam-teknik-analiz-bulteni-02122026.pdf"
+  },
+  "6b102b9b95131d72027e7948": {
+   "title": "ANALİZ-Kasım TÜFE Ön Değerlendirmesi (Gedik Yatırım)",
+   "broker": "Gedik Yatırım",
+   "date": "2026-12-02T17:30",
+   "url": "https://www.foreks.com/haber/detay/6b102b9b95131d72027e7948/FRKS/tr/analiz-kasim-tufe-on-degerlendirmesi-gedik-yatirim-02-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-02/2aefea31c16f4f188358b39c62b4163f_gedikyatirimenflasyon-on-degerlendirmesikasim-202602122026.pdf"
+  },
+  "6b102ce095131d72027e7955": {
+   "title": "ANALİZ- Kasım 2026 Otomotiv Satışları Verileri Değerlendirmesi (GCM Yatırım)",
+   "broker": "GCM Yatırım",
+   "date": "2026-12-02T17:36",
+   "url": "https://www.foreks.com/haber/detay/6b102ce095131d72027e7955/FRKS/tr/analiz-kasim-2026-otomotiv-satislari-verileri-degerlendirmesi-gcm-yatirim-02-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b102e4e4b1852391446ca73": {
+   "title": "ANALİZ- Yurt Dışı Akşam Bülteni(IKON Menkul)",
+   "broker": "İkon Menkul",
+   "date": "2026-12-02T17:42",
+   "url": "https://www.foreks.com/haber/detay/6b102e4e4b1852391446ca73/FRKS/tr/analiz-yurt-disi-aksam-bulteniikon-menkul-02-12-26/",
+   "codes": [],
+   "file": "https://www.ikonmenkul.com.tr/storage/documents/research/0212-aksam-bulteni.pdf"
+  },
+  "6b103aa695131d72027e7a98": {
+   "title": "ANALİZ- Açığa Satış Raporu (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-02T18:35",
+   "url": "https://www.foreks.com/haber/detay/6b103aa695131d72027e7a98/FRKS/tr/analiz-aciga-satis-raporu-ahlatci-yatirim-02-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179622540179.1350372.9684713816131898584%40ahlatciyatirim.com.tr/Aciga%2520Satis%2520Raporu%2520-%252002.12.2026.pdf"
+  },
+  "6b103b2895131d72027e7a9e": {
+   "title": "ANALİZ- Günlük Basın Bülteni (TÜRİB)",
+   "broker": "TÜRİB",
+   "date": "2026-12-02T18:37",
+   "url": "https://www.foreks.com/haber/detay/6b103b2895131d72027e7a9e/FRKS/tr/analiz-gunluk-basin-bulteni-turib-02-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-02/3bda958c38144ac2b763e2f01ac06a43_TURISGunlukBasinBulteni.xlsx"
+  },
+  "6b103b924b1852391446cbb5": {
+   "title": "ANALİZ- İş Varant Raporu (İş Yatırım)",
+   "broker": "İş Yatırım",
+   "date": "2026-12-02T18:38",
+   "url": "https://www.foreks.com/haber/detay/6b103b924b1852391446cbb5/FRKS/tr/analiz-is-varant-raporu-is-yatirim-02-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-02/084854313cd44f80b143f2e45e223077_02.12.2026-Varant-Raporu.pdf"
   }
  },
  "ideas": {

@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-02T17:21+03:00",
+ "generatedAt": "2026-12-03T04:02+03:00",
  "asOf": "2026-12-02",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 904
+  "records": 907
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -23008,6 +23008,93 @@
    "text": "01/12/2026 – 01/12/2026 Tarihinde OYAK Yatırım Menkul Değerler A.Ş. payları ile ilgili olarak 22,12 TL – 22.60 TL fiyat aralığından toplam 170.107 adet pay karşılığı 3.812.737,00 TL tutarında alış işlemi gerçekleştirilmiştir. Bu işlem sonucunda, kurumumuzun OYAK Yatırım Menkul Değerler A.Ş. sermayesindeki payları 01/12/2026 tarihi itibarıyla %69,71'e ulaşmıştır. 01/12/2026 tarihi itibarıyla OYAK Yatırım Menkul Değerler A.Ş.’deki pay adedimiz ise 209.121.783,92'ye ulaşmıştır. İşbu açıklama Sermaye Piyasası Kurulu’nun II-15.1 sayılı Özel Durumlar Tebliği’nin 11 inci maddesi kapsamında yapılmakta",
    "price": 22.6,
    "offExchange": false
+  },
+  "1705597": {
+   "codes": [
+    "ISATR",
+    "ISBTR",
+    "ISCTR",
+    "ISKUR"
+   ],
+   "published": "2026-12-02T18:12",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1705597",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-02",
+     "buy": 0.0,
+     "sell": 56064670.0,
+     "start": 56064670.0,
+     "end": 0.0,
+     "startPct": 0.22,
+     "endPct": 0.0
+    }
+   ],
+   "who": "",
+   "role": "MÜDÜR",
+   "text": "Şirketimiz tarafından 02.12.2026 tarihinde Türkiye İş Bankası A.Ş. payları ile ilgili olarak Borsa İstanbul A.Ş. nezdinde İş Yatırım Menkul Değerler A.Ş. aracılığı ve özel emir işlemi ile Efes Holding A.Ş.’ne 12,10 TL fiyattan 56.064.670 TL nominal tutarlı satış işlemi gerçekleştirilmiştir. Bu işlemle birlikte Türkiye İş Bankası A.Ş. sermayesindeki paylarım/oy haklarım 02.12.2026 tarihi itibarıyla sona ermiştir. İşlem detaylarına ilişkin bilgiler aşağıda tabloda yer almaktadır. : TECİM YAPI ELEMANLARI İNŞAAT SERVİS VE YÖNETİM HİZMETLERİ SANAYİ VE",
+   "price": 12.1,
+   "offExchange": false
+  },
+  "1705599": {
+   "codes": [
+    "ISATR",
+    "ISBTR",
+    "ISCTR",
+    "ISKUR"
+   ],
+   "published": "2026-12-02T18:14",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1705599",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-02",
+     "buy": 56064670.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 0.54,
+     "endPct": 0.77
+    }
+   ],
+   "who": "EFES HOLDİNG A.Ş.",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "Şirketimiz tarafından 02.12.2026 tarihinde Türkiye İş Bankası A.Ş. payları ile ilgili olarak Borsa İstanbul A.Ş. nezdinde İş Yatırım Menkul Değerler A.Ş. aracılığı ve özel emir işlemi ile Tecim Yapı Elemanları İnşaat Servis ve Yönetim Hizmetleri Sanayi ve Ticaret Ltd. Şti.’nden 12,10 TL fiyattan 56.064.670 TL nominal tutarlı alış işlemi gerçekleştirilmiştir. Bu işlemle birlikte Türkiye İş Bankası A.Ş. sermayesindeki paylarım/oy haklarım 02.12.2026 tarihi itibarıyla %0,768 sınırına ulaşmıştır. İşlem detaylarına ilişkin bilgiler aşağıda tabloda yer almaktadır.",
+   "price": 12.1,
+   "offExchange": false
+  },
+  "1705655": {
+   "codes": [
+    "IZENR"
+   ],
+   "published": "2026-12-02T18:52",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1705655",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-02",
+     "buy": 952741.0,
+     "sell": 0.0,
+     "start": 86579350.0,
+     "end": 87532091.0,
+     "startPct": 5.77,
+     "endPct": 5.84
+    },
+    {
+     "date": "2026-12-02",
+     "buy": 952741.0,
+     "sell": 0.0,
+     "start": 86579350.0,
+     "end": 87532091.0,
+     "startPct": 5.77,
+     "endPct": 5.84
+    }
+   ],
+   "text": "02.12.2026 tarihinde, İzmir Demir Çelik Sanayi A.Ş. paylarında Borsa İstanbul'da 6,51 TL - 6,71 TL fiyat aralığından toplam 952.741 TL nominal değerli pay alış işlemi gerçekleştirilmiştir. Söz konusu alış işlemi sonucunda, ortaklığımızın İzmir Demir Çelik Sanayi A.Ş. sermayesindeki pay oranı % 5,84'e yükselmiştir. İşlem detaylarına ilişkin bilgiler aşağıda verilmektedir. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama esas kabul edilecektir. On December 2, 2026, shares of İzmir Demir Çelik Sanayi A.Ş. were purchased on Borsa Istanbul at",
+   "price": 6.71,
+   "targets": [
+    "IZMDC"
+   ]
   }
  }
 }
