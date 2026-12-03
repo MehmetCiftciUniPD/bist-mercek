@@ -244,7 +244,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - On the local cache (27 Nov): 717 tests and none survive BH. All 28 listed pairs are exploratory; 1 reverts out of sample and 27 are flagged broken. The median net test-window result of the 27 traded pairs is +1.4%, shown with the warning that exploratory results can be luck.
 - The page shows the class, the trade result, β drift and "bozuldu", and still works with the old file; axe clean on desktop and phone. The live data change with the next ABD CI run (the local price cache is older than CI's).
 
-## Round 2026-12-03 04:10 UTC (§14 BIST screens: research class and cumulative chart; deployed STAMP)
+## Round 2026-12-03 04:10 UTC (§14 BIST screens: research class and cumulative chart; deployed 20261203-040131, verified live)
 - `screens.py` (`screens@3`) gives every literature screen the master prompt's research class (`research_class`, sign-aware):
   - Insufficient data: fewer than 24 months or fewer than 5 shares on average.
   - Exploratory: BH q above 0.05.
