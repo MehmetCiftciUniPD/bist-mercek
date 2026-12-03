@@ -1,25 +1,21 @@
-"""Research classification of literature screens (master prompt §14)."""
+"""Research classification of literature screens (master prompt §14): chosen before 2025, confirmed after."""
 
 
-def bt(**kw):
-    base = {'months': 47, 'avgCount': 40, 'q': 0.01, 'excessNet': 1.0, 'excessNetHigh': 0.6, 'capacityMTL': 50,
-            'halves': {'before2025': {'excessNet': 0.8}, 'from2025': {'excessNet': 1.2}}}
-    base.update(kw)
-    return base
+def screen(t_early, t_late, q=0.01, months=47, cap=50, high=0.6, net=1.0):
+    return {'bt': {'months': months, 'avgCount': 40, 'q': q, 'excessNet': net, 'excessNetHigh': high, 'capacityMTL': cap,
+                   'halves': {'before2025': {'months': 24, 't': t_early}, 'from2025': {'months': 23, 't': t_late}}}}
 
 
-def test_classes(research):
+def test_holdout_classes(research):
     sc = research('screens')
-    assert sc.research_class(None) == 'Insufficient data'
-    assert sc.research_class(bt(months=12)) == 'Insufficient data'
-    assert sc.research_class(bt(q=0.2)) == 'Exploratory'
-    assert sc.research_class(bt(halves={'before2025': {'excessNet': 1.0}, 'from2025': {'excessNet': -0.3}})) == 'In-sample tested'
-    assert sc.research_class(bt()) == 'Robustness tested'
-    assert sc.research_class(bt(excessNetHigh=-0.1)) == 'Out-of-sample tested'
-    assert sc.research_class(bt(capacityMTL=2)) == 'Out-of-sample tested'
-    # A negative effect that holds in both halves is classified the same way (sign-aware).
-    neg = bt(excessNet=-1.0, excessNetHigh=-1.4, halves={'before2025': {'excessNet': -0.9}, 'from2025': {'excessNet': -1.1}})
-    assert sc.research_class(neg) == 'Robustness tested'
+    xs = [screen(4.0, 3.5), screen(4.0, -1.0), screen(0.3, 0.5, q=0.3), screen(0.5, 4.0, q=0.01),
+          screen(4.0, 3.5, high=-0.1), screen(4.0, 3.5, months=12), {'bt': None}, screen(-4.0, -3.5, net=-1.0, high=-0.6)]
+    sc.classify(xs)
+    got = [x['bt'] and x['bt']['class'] for x in xs]
+    assert got == ['Robustness tested', 'In-sample tested', 'Exploratory', 'In-sample tested',
+                   'Out-of-sample tested', 'Insufficient data', None, 'Robustness tested']
+    # The confirmation q is computed only among the screens chosen on the earlier months.
+    assert 'q' not in xs[2]['bt']['halves']['from2025'] and xs[0]['bt']['halves']['from2025']['q'] < 0.05
 
 
 def test_cumulative_compounds_gross_and_net(research):

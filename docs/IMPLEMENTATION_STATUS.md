@@ -313,6 +313,16 @@ Noted, not changed:
 - §17 closed for now with measurements. The remaining `data.json` (2.1 MB, 536 KB gzip) is screening data that the list views read. Measured: the payload is not the bottleneck (it arrives in 0.7 s locally; layout dominates). Reaching 750 KB would need a column-oriented index, a large rewrite, left for a later measured round.
 - Tests: pytest 206, smoke test.
 
+## Round 2026-12-03 (owner: "devam edelim"; a real holdout for the §14 classes; deployed STAMP)
+- The validator had noted that the BIST screen and ABD backtest classes used the later half of the same sample as the "out-of-sample" confirmation. Both now use the indicator lab's design:
+  - choose on the earlier part (BIST before 2025; ABD the first half of the window), with BH q over all rules;
+  - confirm on the later part with the same sign, at BH q ≤ 0.05 among the chosen ones;
+  - robustness also needs high costs (and, for BIST, capacity ≥ 10 million TL);
+  - a rule not chosen is in-sample tested if the full-sample q passes, else exploratory.
+  - Code: `screens.classify` (`screens@4`), `backtest.classify` (`backtest@5`), with tests.
+- Preview on the current files: no BIST screen passes. The 52-week high is significant over the full sample but not before 2025 (t 1.5), so it is now "in-sample tested", not "robustness tested". All ABD rules stay exploratory.
+- The page notes explain the rule. The data change with the next full CI runs. Pytest 206 (BIST) and 96 (ABD); smoke test.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 

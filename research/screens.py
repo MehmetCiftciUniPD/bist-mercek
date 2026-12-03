@@ -283,21 +283,36 @@ def fundamentals(rows, when, mcap):
     return out
 
 
-def research_class(bt, q_max=0.05, min_months=24, min_count=5, min_capacity=10.0):
-    """Research classification of a screen (master prompt §14), from its full-sample q and the two halves.
-    The rules come from the literature (not fitted here), so the 2025+ half acts as the holdout."""
-    if not bt or bt.get('months', 0) < min_months or (bt.get('avgCount') or 0) < min_count:
-        return 'Insufficient data'
-    if bt.get('q') is None or bt['q'] > q_max:
-        return 'Exploratory'
-    late = (bt.get('halves') or {}).get('from2025') or {}
-    early = (bt.get('halves') or {}).get('before2025') or {}
-    sign = 1 if bt['excessNet'] >= 0 else -1
-    if (late.get('excessNet') is None) or sign * late['excessNet'] <= 0:
-        return 'In-sample tested'
-    robust = (sign * (bt.get('excessNetHigh') or 0) > 0 and sign * (early.get('excessNet') or 0) > 0
-              and (bt.get('capacityMTL') or 0) >= min_capacity)
-    return 'Robustness tested' if robust else 'Out-of-sample tested'
+def classify(screens, q_max=0.05, min_months=24, min_count=5, min_capacity=10.0):
+    """Research class (master prompt §14) of every screen, with a real holdout. A screen is chosen on the months
+    before 2025 (BH q over all screens' pre-2025 NW t) and confirmed on 2025 onwards: the same sign at BH
+    q <= q_max among the chosen ones. Robust when it also keeps its sign under the high-cost scenario with a
+    capacity of at least `min_capacity` million TL. Not chosen: in-sample tested if the full-sample q passes,
+    else exploratory. Sets bt['class'], and the q of each half in bt['halves']."""
+    bts = [x['bt'] for x in screens if x.get('bt')]
+    early = [bt for bt in bts if ((bt.get('halves') or {}).get('before2025') or {}).get('t') is not None]
+    for bt, q in zip(early, stats.benjamini_hochberg([stats.p_two_sided(bt['halves']['before2025']['t']) for bt in early])):
+        bt['halves']['before2025']['q'] = round(q, 4)
+    chosen = [bt for bt in early if bt['halves']['before2025']['q'] <= q_max
+              and ((bt['halves'].get('from2025') or {}).get('t') is not None)]
+    for bt, q in zip(chosen, stats.benjamini_hochberg([stats.p_two_sided(bt['halves']['from2025']['t']) for bt in chosen])):
+        bt['halves']['from2025']['q'] = round(q, 4)
+    chosen_ids = {id(bt) for bt in chosen}
+    for bt in bts:
+        h = bt.get('halves') or {}
+        e, l = h.get('before2025') or {}, h.get('from2025') or {}
+        if bt.get('months', 0) < min_months or (bt.get('avgCount') or 0) < min_count or (e.get('months') or 0) < 6 or (l.get('months') or 0) < 6:
+            bt['class'] = 'Insufficient data'
+        elif id(bt) not in chosen_ids:
+            bt['class'] = 'In-sample tested' if bt.get('q') is not None and bt['q'] <= q_max else 'Exploratory'
+        else:
+            sign = 1 if (e.get('t') or 0) > 0 else -1
+            if sign * (l.get('t') or 0) <= 0 or l.get('q') is None or l['q'] > q_max:
+                bt['class'] = 'In-sample tested'
+            elif sign * (bt.get('excessNetHigh') or 0) > 0 and (bt.get('capacityMTL') or 0) >= min_capacity:
+                bt['class'] = 'Robustness tested'
+            else:
+                bt['class'] = 'Out-of-sample tested'
 
 
 def cumulative(rows, cost):
@@ -545,13 +560,11 @@ def main():
     tested = [x['bt'] for x in out if x['bt'] and x['bt'].get('p') is not None]
     for bt, q in zip(tested, stats.benjamini_hochberg([bt['p'] for bt in tested])):
         bt['q'], bt['p'] = round(q, 4), round(bt['p'], 4)
-    for x in out:
-        if x['bt']:
-            x['bt']['class'] = research_class(x['bt'])
+    classify(out)
     meta = contract.envelope('BIST', as_of=(EPOCH + timedelta(days=last_day)), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'screens': len(out), 'tested': len(tested), 'universe': len(liquid or [])},
                              validation='passed' if len(tested) == sum(1 for x in out if x['bt']) and tested else 'partial',
-                             methodology='screens@3',
+                             methodology='screens@4',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Mali tablolar KAP ilk yayımından bir gün sonra kullanılır; 2021 öncesi tarih tahminidir.',
                                           'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).'])
