@@ -277,6 +277,32 @@ def rank(items):
     return sorted(items, key=lambda x: (not x['ok'], -(x.get('t21') if x.get('t21') is not None else -99)))
 
 
+def research_class(x, q_max=0.05, min_months=24):
+    """Research classification of an indicator (master prompt §14). Look-ahead marks make it invalid. The
+    holdout is chronological: chosen on the earlier months (BH q over all indicators), confirmed when the
+    later months show the same sign with a BH q <= 0.05 among the chosen ones (`test21.q`, see
+    holdout_q); robust when the high-cost net result keeps the sign."""
+    if x.get('status') == 'look_ahead':
+        return 'Methodologically invalid'
+    if x.get('status') != 'evaluated' or (x.get('months21') or 0) < min_months:
+        return 'Insufficient data'
+    train, test = x.get('train21') or {}, x.get('test21') or {}
+    if train.get('q') is None or train['q'] > q_max or not train.get('ex'):
+        return 'Exploratory'
+    sign = 1 if train['ex'] > 0 else -1
+    if test.get('t') is None or sign * test['t'] <= 0 or test.get('q') is None or test['q'] > q_max:
+        return 'In-sample tested'
+    return 'Robustness tested' if sign * (x.get('ex21NetHigh') or 0) > 0 else 'Out-of-sample tested'
+
+
+def holdout_q(items, q_max=0.05):
+    """BH q of the later-months test for the indicators chosen on the earlier months (two-sided NW p)."""
+    chosen = [x for x in items if (x.get('train21') or {}).get('q') is not None and x['train21']['q'] <= q_max
+              and (x.get('test21') or {}).get('t') is not None]
+    for x, q in zip(chosen, stats.benjamini_hochberg([stats.p_two_sided(x['test21']['t']) for x in chosen])):
+        x['test21']['q'] = round(q, 4)
+
+
 def lab_meta(cover, as_of, indicators, tested, stocks):
     """Data-contract keys (contract.py); every write path refreshes them."""
     failed = (cover or {}).get('byStatus', {}).get('failed', 0)
@@ -519,6 +545,9 @@ def main():
         x['p21'] = round(x['p21'], 4)
     first = next((t for t in range(T) if liquid[:, t].sum() > 50), 0)
     cover = coverage(unique, sources, plan, frame(daily[by_value[0]]))
+    holdout_q(unique)
+    for x in unique:                       # after coverage(), which sets each indicator's status
+        x['class'] = research_class(x)
     meta = lab_meta(cover, as_of, len(unique), len(tested), len(codes))
     OUT.write_text(json.dumps({
         **meta, 'generatedAt': now, 'todayAt': now, 'asOf': as_of,

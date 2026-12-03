@@ -256,6 +256,16 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - The literature view shows the class in the table and a small gross/net cumulative chart per screen. It still works with the current CI file, without the new fields; axe clean on desktop and phone.
 - The data arrive with the next full CI run; the local cache is older, so the CI file was restored.
 
+## Round 2026-12-03 04:25 UTC (§14 indicator lab research class; deployed STAMP)
+- `signal-lab.py` gives each indicator the research class (`research_class`):
+  - Methodologically invalid: look-ahead.
+  - Insufficient data.
+  - Exploratory: not chosen on the pre-2025 months (BH q ≤ 0.05).
+  - In-sample tested: chosen, but the later months do not confirm it.
+  - Out-of-sample / robustness tested: confirmed with the same sign at BH q ≤ 0.05 among the chosen ones (`holdout_q`); robustness also requires the high-cost result to keep the sign.
+- Preview on the current CI file: 3 robustness tested, 31 in-sample only, 75 exploratory, 12 invalid, 2 insufficient. Without the multiplicity correction in the holdout, 7 would have looked robust.
+- The table shows the class. The data arrive with the next indicator-lab run (weekly or nightly); without them the column stays empty. Axe clean.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
