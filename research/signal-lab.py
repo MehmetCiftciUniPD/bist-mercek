@@ -367,7 +367,7 @@ def lab_meta(cover, as_of, indicators, tested, stocks):
     return contract.envelope('BIST', as_of=as_of, sources=['QuantDinger indikatör kütüphanesi (Apache-2.0)', 'Yahoo Finance günlük kapanış'],
                              # the file-status coverage the site reads (files, byStatus, items) plus the contract counts
                              coverage={**(cover or {}), 'indicators': indicators, 'tested': tested, 'stocks': stocks},
-                             validation='partial' if failed else 'passed', methodology='signal-lab@5',
+                             validation='partial' if failed else 'passed', methodology='signal-lab@6',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Geleceği gören indikatörler sıralamaya girmez; ileriye bakma testi örneklemdir (6 hisse x 16 çubuk).'])
 
@@ -428,22 +428,37 @@ def main():
     n, T = len(codes), len(cal)
     close = np.full((n, T), np.nan)
     tv = np.full((n, T), np.nan)
+    up, down = np.zeros((n, T), bool), np.zeros((n, T), bool)
     for r, c in enumerate(codes):
         s = daily[c]
         idx = [pos[d] for d in s['d']]
         close[r, idx] = s['c']
         tv[r, idx] = np.array(s['c']) * np.array(s['v']) / 1e6
+        if 'h' in s and 'l' in s:
+            up[r, idx], down[r, idx] = execution.limit_locks(s['c'], s['h'], s['l'])
     tv60 = pd.DataFrame(tv.T).rolling(60, min_periods=40).mean().to_numpy().T
     cut = np.nanpercentile(np.where(np.isfinite(tv60), tv60, np.nan), LIQ_CUT * 100, axis=0)
     liquid = (tv60 >= cut) & np.isfinite(tv60)
     fwd, bench, null = {}, {}, {}
     lag = execution.ENTRY_LAG   # a mark seen at a close is bought at the next session's close
+    # A buy fills only on a session the share traded off its upper limit (no bar or a limit-up close: rejected);
+    # a sell at a lower-limit close waits for the first close off it (execution.py). Same rules for the benchmark.
+    buyable = np.where(np.isfinite(close) & ~up, close, np.nan)
+    sell_px, waited = execution.sell_prices(close, down)
+    entry = np.full_like(close, np.nan)
+    entry[:, :-lag] = buyable[:, lag:]
+    fills = {'rejectedBuys': None, 'delayedSells': None}
     for h in HORIZONS:
-        entry = np.full_like(close, np.nan)
-        entry[:, :-lag] = close[:, lag:]
         ahead = np.full_like(close, np.nan)
-        ahead[:, :-(h + lag)] = close[:, h + lag:]
+        ahead[:, :-(h + lag)] = sell_px[:, h + lag:]
         fwd[h] = ahead / entry - 1
+        if h == 21:
+            # shares of liquid share-days (a buy tried at the next session) whose buy is rejected / sell waits
+            k = slice(0, T - (h + lag))
+            liq_try = (liquid & np.isfinite(close))[:, k]
+            n_try = int(liq_try.sum())
+            fills = {'rejectedBuys': round(float((liq_try & np.isnan(entry[:, k])).sum()) / n_try, 4) if n_try else None,
+                     'delayedSells': round(float((liq_try & np.isfinite(fwd[h][:, k]) & (waited[:, h + lag:] > 0)).sum()) / n_try, 4) if n_try else None}
         masked = np.where(liquid & np.isfinite(fwd[h]) & (np.abs(fwd[h]) < 3), fwd[h], np.nan)
         bench[h] = np.nanmean(masked, axis=0)
         null[h] = np.nanmean(np.clip(masked - bench[h], -CLIP, CLIP), axis=0)
@@ -629,6 +644,7 @@ def main():
         'causalMin': CAUSAL_MIN, 'maxDelay': MAX_DELAY, 'roundTrip': ROUND_TRIP,
         'inference': {'hypotheses': len(tested), 'method': 'Newey-West t (1 gecikme), iki yönlü p, Benjamini-Hochberg q'},
         'source': 'QuantDinger indicator library (Apache-2.0), via github.com/MrRakun35/NovaTrade',
+        'execution': {'entryLag': execution.ENTRY_LAG, 'limitLock': execution.LOCK, 'sellWait': execution.SELL_WAIT, **fills},
         'holdout': holdout, 'fullCausality': full_test, 'indicators': unique}, ensure_ascii=False, separators=(',', ':')) + '\n')
     good = [x for x in unique if x['ok'] and (x.get('t21') or 0) >= 2]
     print(f"{len(unique)} indikatör · {len(codes)} hisse · geleceği gören {sum(not x['ok'] for x in unique)} · "

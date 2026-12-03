@@ -30,6 +30,7 @@ import gzip
 import json
 import math
 import statistics
+import numpy as np
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import contract
@@ -244,17 +245,21 @@ def scores(vals, sector=None):
     return out
 
 
-def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None):
+def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, buyable=None):
     """Quintile portfolios per factor, rebalanced every STEP weeks.
 
     `fill(code, day)` gives the close of the first session after `day` (scores
     use the week's close, trades happen at the next session); without the
-    daily cache the weekly closes are used and the output says so.
+    daily cache the weekly closes are used and the output says so. `buyable(code, day)` is False when a share
+    that is not held yet cannot be bought at that fill (no bar that session, or a close at the upper limit:
+    execution.py); it is then left out of the quintile until a later rebalance can buy it. Shares already
+    held are not traded, so they stay.
     """
     curves = {f: {q: [1.0] for q in range(1, 6)} for f in FACTORS}
     net = {f: {q: [1.0] for q in range(1, 6)} for f in FACTORS}
     held = {f: {q: {} for q in range(1, 6)} for f in FACTORS}     # weights after last period's drift
     turnover = {f: [] for f in FACTORS}
+    buys = [0, 0]   # rejected, attempted (new holdings of every factor quintile)
     universe_curve, bench_curve, dates, counts = [1.0], [1.0], [], []
     start = MIN_HISTORY
     for i in range(start, len(grid) - STEP, STEP):
@@ -284,6 +289,11 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None):
             n = len(ranked)
             for q in range(1, 6):
                 members = [c for _, c in ranked[(q - 1) * n // 5: q * n // 5]]
+                if buyable is not None:
+                    new = [c for c in members if c not in held[f][q]]
+                    out = {c for c in new if not buyable(c, grid[i])}
+                    buys[0] += len(out); buys[1] += len(new)
+                    members = [c for c in members if c not in out]
                 r = statistics.fmean(fwd[c] for c in members) if members else 0.0
                 curves[f][q].append(curves[f][q][-1] * (1 + r))
                 target = {c: 1 / len(members) for c in members} if members else {}
@@ -335,6 +345,7 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None):
     for v in result['factors'].values():
         v['spread'].pop('_net', None)
     result['hypotheses'] = len(tested)
+    result['rejectedBuys'] = round(buys[0] / buys[1], 4) if buys[1] else None
     return result
 
 
@@ -448,13 +459,26 @@ def main():
             days, cs = closes[code]
             j = bisect.bisect_right(days, when) + execution.ENTRY_LAG - 1   # first session after `when`
             return cs[j] if j < len(cs) and days[j] - when <= 7 else None
-    bt = backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill)
+
+        locks = {c: execution.limit_locks(s['c'], s['h'], s['l'])[0] for c, s in daily.items() if 'h' in s and 'l' in s}
+        sessions = sorted({d for s in daily.values() for d in s['d']})
+
+        def buyable(code, when):
+            # the market's next session after `when`: the share must trade that day, off its upper limit
+            import bisect
+            k = bisect.bisect_right(sessions, when) + execution.ENTRY_LAG - 1
+            if k >= len(sessions) or code not in closes:
+                return False
+            days, cs = closes[code]
+            up = locks.get(code, np.zeros(len(days), bool))   # no high / low data: only the halt test applies
+            return execution.buy_at(np.asarray(days), np.asarray(cs, float), up, sessions[k]) is not None
+    bt = backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill, buyable if fill else None)
     bt['entry'] = 'ertesi seans kapanışı (günlük veri)' if fill else 'haftalık kapanış (günlük veri yok)'
 
     meta = contract.envelope('BIST', as_of=day(grid[last]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'risk': len(risk), 'scores': len(today), 'backtestYears': bt.get('years')},
                              validation='passed' if len(risk) >= 400 and (bt.get('years') or 0) >= 3 else 'partial',
-                             methodology='quant@3',
+                             methodology='quant@4',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.'])
     OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'asOf': day(grid[last]).isoformat(),

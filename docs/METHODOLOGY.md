@@ -63,6 +63,17 @@ signal; nothing is estimated silently; results that use estimates say how many.
   rebalance costs 2 × side × turnover.
 - Capacity: the equal-weight portfolio size at which the least liquid holding would trade 10% of
   its 60-day average daily value at the decision date.
+- Price limits and halts (2026-12-03): a close at least 9.5% above the previous close and at the
+  day's high is a limit-up close, usually with an unfilled buy queue; a buy there is rejected, and so
+  is a buy on a session the share did not trade (never filled at an earlier, stale close). A sell at
+  a limit-down close waits for the first close off the limit (at most 10 of the share's sessions and
+  30 days). Screens and the indicator lab apply both rules to every trade and to their benchmark; the
+  factor test applies the buy rule to new holdings only (holdings carried over are not traded), and
+  each quintile is a long-only portfolio, so no short sale is assumed. Rejected buys and delayed
+  sells are reported. On the 2026-12-01 cache 3.0% of share-days closed limit-up and 1.4% limit-down;
+  rejected buys were 0.4–8% per screen and 3.9% of new factor holdings. Effect on the same data:
+  the 52-week-high screen +2.93% → +3.10% per month, NW t 3.21 → 2.95 (class: in-sample tested →
+  exploratory); high-volatility net +0.29% → 0.00%; factor classes unchanged.
 - The browser strategy builder (`site/static/strategy.js`) uses weekly closes with the same
   rule: a signal at a week's close fills at the next week's close.
 
@@ -170,7 +181,8 @@ few to rank the methods reliably, and the page says so.
 
 - Taxes and dividends: the BIST price series are split-adjusted but not dividend-adjusted.
 - Interest on cash: in the strategy builder, time out of the market earns nothing.
-- Intraday prices and borrow costs for short positions.
+- Intraday prices and borrow costs for short positions; partial fills at a limit price (a buy at a
+  limit-up close is treated as not filled at all).
 - Survivorship bias for shares delisted from BIST.
 
 These limits are stated on the pages they affect.

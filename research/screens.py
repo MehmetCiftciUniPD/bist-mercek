@@ -149,7 +149,8 @@ def indicators(s):
     r[0] = 0
     sd20 = rolling(c, 20, np.std)
     bw = np.where(sma(c, 20) > 0, 4 * sd20 / sma(c, 20), np.nan)
-    return {'d': np.array(s['d']), 'c': c, 'v': v, 'tv': c * v / 1e6, 'r': r,
+    up, down = execution.limit_locks(c, s['h'], s['l']) if 'h' in s and 'l' in s else (np.zeros(len(c), bool),) * 2
+    return {'d': np.array(s['d']), 'c': c, 'v': v, 'tv': c * v / 1e6, 'r': r, 'up': up, 'down': down,
             'sma10': sma(c, 10), 'sma50': sma(c, 50), 'sma150': sma(c, 150), 'sma200': sma(c, 200),
             'max252': rolling(c, 252, np.max), 'min252': rolling(c, 252, np.min), 'max20': rolling(c, 20, np.max),
             'vol252': rolling(r, 252, np.std), 'max21': rolling(r, 21, np.max), 'rsi2': rsi(c, 2), 'bw': bw,
@@ -487,6 +488,7 @@ def main():
     cal = np.array(sorted({int(d) for x in ind.values() for d in x['d']}))
     starts = [d for i, d in enumerate(cal) if i > 0 and (EPOCH + timedelta(days=int(d))).month != (EPOCH + timedelta(days=int(cal[i - 1]))).month]
     results = {s[0]: [] for s in SCREENS}
+    fills = {s[0]: [0, 0, 0] for s in SCREENS}   # rejected buys, delayed sells, attempted buys
     previous = {}
     no_backtest = {'buyback', 'insider'}   # event data cover one year only
     for d in starts:
@@ -501,18 +503,31 @@ def main():
             continue
 
         def fwd(c):
+            # bought at the entry session's close only if the share traded that day off the upper limit; sold at
+            # the exit session's close, or the first close after it off the lower limit (execution.py)
             x = ind[c]
-            a = np.searchsorted(x['d'], entry, side='right') - 1
-            b = np.searchsorted(x['d'], end, side='right') - 1
-            return x['c'][b] / x['c'][a] - 1 if b > a and x['c'][a] > 0 else None
+            a = execution.buy_at(x['d'], x['c'], x['up'], entry)
+            if a is None:
+                return 'rejected'
+            b = execution.sell_at(x['d'], x['c'], x['down'], end)
+            if b is None or b <= a:
+                return None
+            if x['d'][b] != end:
+                delayed.add(c)
+            return x['c'][b] / x['c'][a] - 1
+        delayed = set()
         rets = {c: fwd(c) for c in uni}
-        rets = {c: r for c, r in rets.items() if r is not None and abs(r) < 3}
+        rejected = {c for c, r in rets.items() if r == 'rejected'}
+        rets = {c: r for c, r in rets.items() if r is not None and r != 'rejected' and abs(r) < 3}
         base = float(np.mean(list(rets.values())))
         xr = (xu[int(end)] / xu[int(entry)] - 1) if int(entry) in xu and int(end) in xu else None
         for sid, mem in m.items():
             if sid in no_backtest:
                 continue
             rs = [rets[c] for c in mem if c in rets]
+            fills[sid][0] += sum(1 for c in mem if c in rejected)
+            fills[sid][1] += sum(1 for c in mem if c in delayed and c in rets)
+            fills[sid][2] += sum(1 for c in mem if c in rets or c in rejected)
             if len(rs) >= 3:
                 held = {c for c in mem if c in rets}
                 before = previous.get(sid)
@@ -547,6 +562,8 @@ def main():
                   'excessNetLow': round(float((ex - execution.rebalance_cost(turn, 'low')).mean()) * 100, 2),
                   'excessNetHigh': round(float((ex - execution.rebalance_cost(turn, 'high')).mean()) * 100, 2),
                   'capacityMTL': round(float(np.median(caps)), 1) if caps else None,
+                  'rejectedBuys': round(fills[sid][0] / fills[sid][2], 4) if fills[sid][2] else None,
+                  'delayedSells': round(fills[sid][1] / fills[sid][2], 4) if fills[sid][2] else None,
                   # Rules come from the literature, not fitted here; the split shows whether the
                   # result holds in both halves rather than in one regime only.
                   'halves': {name: half(part) for name, part in (('before2025', [x for x in r if x[3] < SPLIT_DAY]),
@@ -564,12 +581,12 @@ def main():
     meta = contract.envelope('BIST', as_of=(EPOCH + timedelta(days=last_day)), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'screens': len(out), 'tested': len(tested), 'universe': len(liquid or [])},
                              validation='passed' if len(tested) == sum(1 for x in out if x['bt']) and tested else 'partial',
-                             methodology='screens@4',
+                             methodology='screens@5',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Mali tablolar KAP ilk yayımından bir gün sonra kullanılır; 2021 öncesi tarih tahminidir.',
                                           'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).'])
     OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
-                               'costPerSide': COST_SIDE, 'execution': {'entryLag': execution.ENTRY_LAG, 'scenarios': execution.SCENARIOS,
+                               'costPerSide': COST_SIDE, 'execution': {'entryLag': execution.ENTRY_LAG, 'scenarios': execution.SCENARIOS, 'limitLock': execution.LOCK, 'sellWait': execution.SELL_WAIT,
                                                                        'participation': execution.PARTICIPATION},
                                'hypotheses': len(tested),
                                'asOf': (EPOCH + timedelta(days=last_day)).isoformat(), 'universe': len(liquid or []),
