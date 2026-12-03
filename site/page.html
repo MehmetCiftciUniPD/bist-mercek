@@ -722,6 +722,7 @@ function brokerHtml(r) {
   return `<div class="risk soft" style="border-color:var(--violet)"><b style="color:var(--violet)">Aracı kurum görüşleri</b>${parts.length ? `<ul>${parts.join('')}</ul>` : ''}${extra}<small>Kaynaklar: İş Yatırım tavsiye listesi, Yahoo Finance konsensüsü, kurumların hedef fiyatları için CNBC-e'nin haftalık derlemesi${C.targetsDate ? ` (${esc(new Date(C.targetsDate).toLocaleDateString('tr-TR'))})` : ''}, teknik öneriler ve raporlar için kurum bültenlerini yayımlayan Foreks ile Paratic haberleri. "Durum" bugünkü fiyata göredir; gün içinde stop ya da hedefe değip dönmüş olabilir. Hedef ve stop seviyeleri kurumların görüşüdür; yatırım tavsiyesi değildir.</small></div>`;
 }
 let weeklySort = 'cons', reportBroker = '', reportStockOnly = false;
+let REPORTS = null, reportsP = null;
 function renderWeekly() {
   const codeBtns = (list, n = 24) => list.length > n ? codeBtnsAll(list.slice(0, n)) + `<p class="note" style="margin:4px 0 0">+${list.length - n} hisse daha (toplam ${list.length})</p>` : codeBtnsAll(list);
   const by = (k, n, desc = true) => rows.filter(r => has(r[k])).sort((a, b) => desc ? b[k] - a[k] : a[k] - b[k]).slice(0, n);
@@ -779,7 +780,9 @@ function renderWeekly() {
   const levels = ideas.filter(([r, x]) => !has(x.s));
   if (levels.length) html += `<details style="margin-top:8px"><summary>Destek ve direnç seviyeleri verilen hisseler (${levels.length})</summary><div class="scroll"><table class="ledger">${IDEA_HEAD(true)}<tbody>${levels.map(([r, x]) => ideaRow(r, x, true)).join('')}</tbody></table></div></details>`;
   html += `<p class="note">Kurumların haftalık ve günlük teknik listeleri: Foreks'te yayımlanan kurum raporlarından (PDF'ten otomatik okunur) ve Paratic'in aktardığı bültenlerden. "Kapandı" yazanlarda sonuç kurumun kendi kaydıdır; diğerlerinde durum bugünkü fiyata göredir, gün içinde stop ya da hedefe değip dönmüş olabilir.</p>`;
-  const feed = DATA.meta.reports || [];
+  // The report feed has its own file (reports.json), fetched the first time this view opens.
+  if (!REPORTS && !reportsP) reportsP = fetch('reports.json').then(x => (x.ok ? x.json() : [])).catch(() => []).then(v => { REPORTS = v; if (state.view === 'weekly') renderWeekly(); });
+  const feed = REPORTS || [];
   if (feed.length) {
     const kurumlar = [...new Set(feed.map(x => x.b).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
     html += `<h4 style="margin:18px 0 6px">Kurum raporları akışı <span class="dash">(son 7 gün, ${feed.length} rapor, ${kurumlar.length} kurum)</span></h4><form class="alarm"><label for="rpBroker">Kurum</label><select id="rpBroker"><option value="">Tümü</option>${kurumlar.map(k => `<option${k === reportBroker ? ' selected' : ''}>${esc(k)}</option>`).join('')}</select><label><input type="checkbox" id="rpStock"${reportStockOnly ? ' checked' : ''}> yalnızca hisse adı geçenler</label></form>
@@ -2060,7 +2063,13 @@ function loadDetail(r) {
   if (!r.co) return Promise.resolve(true);
   return DETAIL[r.c] || (DETAIL[r.c] = fetch(`co/${encodeURIComponent(r.c)}.json`)
     .then(x => x.ok ? x.json() : Promise.reject(x.status))
-    .then(d => { if (d.h) r.h = { ...d.h, w: d.h.w || r.h?.w }; if (d.snap) r.snap = d.snap; r.full = true; return true; })
+    .then(d => {
+      if (d.h) r.h = { ...d.h, w: d.h.w || r.h?.w };
+      if (d.snap) r.snap = d.snap;
+      if (d.ins) r.ins = d.ins;                                  // same trades, with the filing texts
+      if (d.fItems && r.sc?.f) r.sc = { ...r.sc, f: { ...r.sc.f, items: d.fItems } };
+      r.full = true; return true;
+    })
     .catch(() => { delete DETAIL[r.c]; return false; }));
 }
 function renderFile(r) {
@@ -2472,7 +2481,7 @@ function scoreHtml(r) {
       ${tile('Net borç / FAVÖK', has(lev.ratio) ? N2.format(lev.ratio) + '×' : '—', levBand, 'Bantlar gayriresmî pratik kuraldır')}
       ${tile('Greenblatt sırası', m.rank ? `${m.rank} / ${m.of}` : '—', m.rank ? pill(m.rank <= m.of * 0.2 ? 'good' : '', m.rank <= m.of * 0.2 ? '▲ İlk %20' : `İlk %${Math.ceil(m.rank / m.of * 100)}`) : '', 'Kazanç verimi + sermaye getirisi')}
     </div>`;
-    if (f) {
+    if (f?.items) {
       html += `<h3>Piotroski F-Skor: ${f.score} / ${f.n}</h3><div class="scroll"><table class="ledger"><thead><tr><th>Ölçüt</th><th>${esc(periodLabel(sc.year))}</th><th>${esc(periodLabel(sc.prev))}</th><th class="l">Sonuç</th></tr></thead><tbody>${f.items.map(i => {
         const [name, how, fmt] = F_ITEMS[i.k];
         const second = i.k === 'accrual' ? `<span class="dash">aktif kârlılığı ${has(i.b) ? fmt(i.b) : '—'}</span>` : has(i.b) ? show(i.b, fmt) : '';

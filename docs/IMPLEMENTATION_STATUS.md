@@ -177,6 +177,19 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - Results: a +1% USD/TRY week passes into BIST 100 (TL) +0.3% in the same week and +1.2% within eight weeks (in dollars −0.7% at first, about 0 by week 8). A +5 point VIX week: −1.1% in the same week and −2.7% after four weeks (significant). Brent and the US 10-year yield are not significant.
   - Tests: synthetic distributed lag recovered (0.5, then 0.8 cumulative); missing weeks dropped; HAC sanity; contract lists (shared test file); pytest 195; smoke test; axe clean on desktop light/dark and phone.
 
+## Round 2026-12-03 02:45 UTC (owner: "devam et"; §17 initial payload; deployed STAMP)
+- Reconciled with the master prompt §17: `data.json` was 2.69 MB, against a target of under 750 KB "where practical".
+- Moved out of `data.json`; the list views keep every field they filter on:
+  - insider filing texts (237 KB) and the Piotroski item tables (207 KB) go to `co/<CODE>.json`, merged when a stock file opens;
+  - the brokerage report feed (153 KB) goes to its own `reports.json`, fetched the first time the weekly view opens.
+- The service worker cache is bumped (`bilanco-v3`), so offline copies from different layouts are never mixed.
+- Measured on a local build with Playwright (Chromium, 22 initial requests before and after):
+  - `data.json`: 2,694 KB → 2,099 KB decoded; gzip 627 KB → 536 KB.
+  - Total decoded initial payload: 3,288 KB → 2,694 KB.
+  - Table ready on desktop: 2.53 s → 1.65 s. On a mobile profile (Pixel 7, 4× CPU throttle): 6.44 s → 5.94 s.
+- Checked in the browser: the Piotroski table and the insider texts appear after the stock file loads (IZMDC: 8 texts), and the weekly report feed loads. The only axe finding on the weekly view (landmark-unique on "Tablo: Hisse") is also on the live site; it predates this change.
+- Still above target: the rest of `data.json` is screening data (scorecard values, quant, statements summary, events). Reaching 750 KB would need a column-oriented index or splitting screens; left for a measured follow-up.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 

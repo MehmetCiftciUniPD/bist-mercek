@@ -407,8 +407,21 @@ def main():
         if 'snap' in row:
             detail['snap'] = row.pop('snap')
         if detail:
+            # Fields only the stock file reads move to co/<CODE>.json (loaded on open):
+            # insider filing texts and the Piotroski item table. The list keeps everything it filters on.
+            if row.get('ins') and any('text' in x for x in row['ins']):
+                detail['ins'] = row['ins']
+                row['ins'] = [{k: v for k, v in x.items() if k != 'text'} for x in row['ins']]
+            f = (row.get('sc') or {}).get('f')
+            if f and 'items' in f:
+                detail['fItems'] = f['items']
+                row['sc'] = {**row['sc'], 'f': {k: v for k, v in f.items() if k != 'items'}}
             (co_dir / f"{row['c']}.json").write_text(json.dumps(detail, **compact))
             row['co'] = 1
+    # The brokerage report feed is read only by the weekly view: its own file, loaded there.
+    reports = data['meta'].pop('reports', None) or []
+    (OUT / 'reports.json').write_text(json.dumps(reports, **compact))
+    data['meta']['reportsN'] = len(reports)
     data['meta']['version'] = data['meta'].get('collectedAt')
     # TMS 29 restatement factors in the companies' own reports (statement-update.py versions): one year's
     # CPI change as the companies applied it. The valuation tab uses it to carry last year's cash flow to today.
