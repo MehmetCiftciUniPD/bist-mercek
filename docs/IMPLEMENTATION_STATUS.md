@@ -256,7 +256,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - The literature view shows the class in the table and a small gross/net cumulative chart per screen. It still works with the current CI file, without the new fields; axe clean on desktop and phone.
 - The data arrive with the next full CI run; the local cache is older, so the CI file was restored.
 
-## Round 2026-12-03 04:25 UTC (§14 indicator lab research class; deployed STAMP)
+## Round 2026-12-03 04:25 UTC (§14 indicator lab research class; deployed 20261203-040909)
 - `signal-lab.py` gives each indicator the research class (`research_class`):
   - Methodologically invalid: look-ahead.
   - Insufficient data.
