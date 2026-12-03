@@ -313,7 +313,7 @@ Noted, not changed:
 - §17 closed for now with measurements. The remaining `data.json` (2.1 MB, 536 KB gzip) is screening data that the list views read. Measured: the payload is not the bottleneck (it arrives in 0.7 s locally; layout dominates). Reaching 750 KB would need a column-oriented index, a large rewrite, left for a later measured round.
 - Tests: pytest 206, smoke test.
 
-## Round 2026-12-03 (owner: "devam edelim"; a real holdout for the §14 classes; deployed STAMP)
+## Round 2026-12-03 (owner: "devam edelim"; a real holdout for the §14 classes; deployed BIST 20261203-095234, ABD 20261203-095732, verified live)
 - The validator had noted that the BIST screen and ABD backtest classes used the later half of the same sample as the "out-of-sample" confirmation. Both now use the indicator lab's design:
   - choose on the earlier part (BIST before 2025; ABD the first half of the window), with BH q over all rules;
   - confirm on the later part with the same sign, at BH q ≤ 0.05 among the chosen ones;
