@@ -41,6 +41,7 @@ branch, with a regression test) or **limitation** (data source or hosting).
 | B11 | No automated tests. | **fixed**: `tests/` (43 offline tests), `tests.yml`; `analyses.yml` publishes only when tests pass |
 | B12 | Health checks measure age and counts only. | mostly fixed: data contract on every data file (`validationStatus`, coverage, limitations), per-company data confidence (`data-confidence.json`), health checks for AI-analysis currency, macro projections and price breaks |
 | B13 | Off-calendar fiscal years (football clubs June–May; BANVT, IDGYO, KAYSE, MERKO, BALSU): KAP terms are fiscal, not calendar. | confirmed; flagged `offCalendar` in the registry and on the stock file |
+| B14 | Backtests filled trades at limit-up / limit-down closes (3.0% / 1.4% of share-days) and screens filled a halted share at an earlier, stale close (master prompt §11). | **fixed** (2026-12-03; screens@5, signal-lab@6, quant@4): no buy at a limit-up close or on a session without a trade; a limit-down or halted sell waits for the first close off the limit and is marked at the last close if the data end first (never dropped, validator finding); rejected, delayed and unsold counts reported. The factor test checks new buys only; dividends are not adjusted |
 
 ## ABD Mercek
 
