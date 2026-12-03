@@ -221,7 +221,7 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
   - search gives 132 rows with no duplicates, and a sort keeps all 607;
   - the smoke test with the axe gate passes.
 
-## Round 2026-12-03 04:00 UTC (EVDS ready for the key; deployed STAMP)
+## Round 2026-12-03 04:00 UTC (EVDS ready for the key; deployed 20261203-035043, verified live)
 - `research/evds.py` reads `EVDS_API_KEY` (a secret; sent only in the request header EVDS asks for). Without the key it changes nothing.
   - Series: CPI 2025=100 (`TP.TUKFIY2025.GENEL`) chained with the 2003=100 index (`TP.GENENDEKS.T1`) on their newest common month, and the CBRT weighted average funding cost (`TP.APIFON4`). The codes were checked in the EVDS catalogue; `TP.FG.J0` is archived.
   - Writes `data/tr-macro.json` (data contract), from a new CI step.
