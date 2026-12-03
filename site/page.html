@@ -1381,7 +1381,7 @@ function litCum(bt) {
     <line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>${line(c.gross, 'var(--ink2)', true)}${line(c.net, 'var(--accent)')}
     <text x="${L - 4}" y="${y(hi) + 4}" text-anchor="end">${sPct(hi * 100, 0)}</text><text x="${L - 4}" y="${y(lo) + 4}" text-anchor="end">${sPct(lo * 100, 0)}</text>
     <text x="${L}" y="${H - 3}">${esc(c.d[0].slice(0, 7))}</text><text x="${W - R}" y="${H - 3}" text-anchor="end">${esc(c.d[n - 1].slice(0, 7))}</text></svg>
-    <p class="note" style="margin:0">Evrene göre birikimli fark, aylık: kesikli brüt, düz çizgi maliyet sonrası. ${litClass(bt)}</p>`;
+    <p class="note" style="margin:0">Evrene göre birikimli fark, aylık (her nokta elde tutma döneminin sonunda): kesikli brüt, düz çizgi maliyet sonrası. ${litClass(bt)}</p>`;
 }
 async function renderLit() {
   const el = $('viewLit');

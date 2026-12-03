@@ -28,4 +28,4 @@ def test_cumulative_compounds_gross_and_net(research):
     c = sc.cumulative(rows, [0.01, 0.005])
     assert c['gross'] == [0.1, round(1.1 * 0.95 - 1, 4)]
     assert c['net'] == [0.09, round(1.09 * (1 - 0.05 - 0.005) - 1, 4)]
-    assert c['d'] == ['1970-01-01', '1970-02-01']
+    assert c['d'] == ['1970-02-01', '1970-03-03']        # dated at the end of each holding period

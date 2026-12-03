@@ -301,13 +301,15 @@ def research_class(bt, q_max=0.05, min_months=24, min_count=5, min_capacity=10.0
 
 
 def cumulative(rows, cost):
-    """Monthly cumulative excess over the universe, gross and net of costs (compounded), for the chart."""
+    """Monthly cumulative excess over the universe, gross and net of costs (compounded), for the chart. Each
+    point is dated at the end of its holding period (the next selection day; the last one about a month on)."""
     g = n = 1.0
     out = {'d': [], 'gross': [], 'net': []}
-    for (x, c) in zip(rows, cost):
+    for i, (x, c) in enumerate(zip(rows, cost)):
         g *= 1 + x[0]
         n *= 1 + x[0] - c
-        out['d'].append((EPOCH + timedelta(days=x[3])).isoformat())
+        end = rows[i + 1][3] if i + 1 < len(rows) else x[3] + 30
+        out['d'].append((EPOCH + timedelta(days=end)).isoformat())
         out['gross'].append(round(g - 1, 4))
         out['net'].append(round(n - 1, 4))
     return out
