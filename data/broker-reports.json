@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-02T17:23+03:00",
+ "fetchedAt": "2026-12-03T04:04+03:00",
  "sources": {
   "isy": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "model": "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -9,9 +9,9 @@
   "AEFES": {
    "rec": "AL",
    "target": 31.26,
-   "upside": 101.0,
+   "upside": 105.0,
    "date": "2026-04-24",
-   "close": 15.56,
+   "close": 15.24,
    "w1": {
     "rec": "AL",
     "target": 31.26
@@ -28,9 +28,9 @@
   "AKCNS": {
    "rec": "AL",
    "target": 302.03,
-   "upside": 80.0,
+   "upside": 82.0,
    "date": "2026-09-14",
-   "close": 168.0,
+   "close": 166.4,
    "w1": {
     "rec": "AL",
     "target": 302.03
@@ -47,9 +47,9 @@
   "AKSEN": {
    "rec": "AL",
    "target": 117.5,
-   "upside": 84.0,
+   "upside": 90.0,
    "date": "2026-04-13",
-   "close": 63.8,
+   "close": 61.85,
    "w1": {
     "rec": "AL",
     "target": 117.5
@@ -66,9 +66,9 @@
   "ARCLK": {
    "rec": "TUT",
    "target": 108.44,
-   "upside": 71.0,
+   "upside": 73.0,
    "date": "2026-10-27",
-   "close": 63.4,
+   "close": 62.55,
    "w1": {
     "rec": "TUT",
     "target": 108.44
@@ -85,9 +85,9 @@
   "ASELS": {
    "rec": "AL",
    "target": 534.57,
-   "upside": 58.0,
+   "upside": 60.0,
    "date": "2026-10-28",
-   "close": 337.5,
+   "close": 333.75,
    "w1": {
     "rec": "AL",
     "target": 534.57
@@ -104,9 +104,9 @@
   "AYGAZ": {
    "rec": "AL",
    "target": 450.0,
-   "upside": 75.0,
+   "upside": 79.0,
    "date": "2026-11-09",
-   "close": 257.5,
+   "close": 251.75,
    "w1": {
     "rec": "AL",
     "target": 450.0
@@ -125,7 +125,7 @@
    "target": 492.38,
    "upside": 33.0,
    "date": "2026-04-24",
-   "close": 371.5,
+   "close": 370.0,
    "w1": {
     "rec": "AL",
     "target": 492.38
@@ -144,7 +144,7 @@
    "target": null,
    "upside": null,
    "date": "2025-10-31",
-   "close": 13.56,
+   "close": 13.44,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -163,7 +163,7 @@
    "target": null,
    "upside": null,
    "date": "2003-12-31",
-   "close": 1.11,
+   "close": 1.08,
    "w1": {
     "rec": "Ö.Y.",
     "target": null
@@ -180,9 +180,9 @@
   "BRSAN": {
    "rec": "AL",
    "target": 952.0,
-   "upside": 37.0,
+   "upside": 42.0,
    "date": "2026-11-23",
-   "close": 695.0,
+   "close": 670.5,
    "w1": {
     "rec": "AL",
     "target": 952.0
@@ -200,9 +200,9 @@
   "CCOLA": {
    "rec": "AL",
    "target": 120.0,
-   "upside": 50.0,
+   "upside": 45.0,
    "date": "2026-08-11",
-   "close": 80.25,
+   "close": 82.65,
    "w1": {
     "rec": "AL",
     "target": 120.0
@@ -219,9 +219,9 @@
   "CIMSA": {
    "rec": "AL",
    "target": 80.28,
-   "upside": 104.0,
+   "upside": 106.0,
    "date": "2026-04-24",
-   "close": 39.4,
+   "close": 38.94,
    "w1": {
     "rec": "AL",
     "target": 80.28
@@ -238,9 +238,9 @@
   "DOAS": {
    "rec": "TUT",
    "target": 205.1,
-   "upside": 75.0,
+   "upside": 77.0,
    "date": "2026-04-24",
-   "close": 116.9,
+   "close": 115.6,
    "w1": {
     "rec": "TUT",
     "target": 205.1
@@ -259,7 +259,7 @@
    "target": 120.0,
    "upside": 47.0,
    "date": "2026-11-09",
-   "close": 81.65,
+   "close": 81.5,
    "w1": {
     "rec": "AL",
     "target": 120.0
@@ -276,9 +276,9 @@
   "EREGL": {
    "rec": "TUT",
    "target": 45.0,
-   "upside": 47.0,
+   "upside": 49.0,
    "date": "2026-08-07",
-   "close": 30.6,
+   "close": 30.3,
    "w1": {
     "rec": "TUT",
     "target": 45.0
@@ -295,9 +295,9 @@
   "FROTO": {
    "rec": "AL",
    "target": 149.43,
-   "upside": 112.0,
+   "upside": 117.0,
    "date": "2026-04-24",
-   "close": 70.4,
+   "close": 68.85,
    "w1": {
     "rec": "AL",
     "target": 149.43
@@ -314,9 +314,9 @@
   "KRDMD": {
    "rec": "AL",
    "target": 48.0,
-   "upside": 29.0,
+   "upside": 30.0,
    "date": "2026-04-24",
-   "close": 37.34,
+   "close": 36.86,
    "w1": {
     "rec": "AL",
     "target": 48.0
@@ -333,9 +333,9 @@
   "LOGO": {
    "rec": "AL",
    "target": 227.56,
-   "upside": 89.0,
+   "upside": 86.0,
    "date": "2025-10-30",
-   "close": 120.5,
+   "close": 122.2,
    "w1": {
     "rec": "AL",
     "target": 227.56
@@ -352,9 +352,9 @@
   "MGROS": {
    "rec": "AL",
    "target": 1050.7,
-   "upside": 152.0,
+   "upside": 151.0,
    "date": "2026-04-24",
-   "close": 417.5,
+   "close": 418.0,
    "w1": {
     "rec": "AL",
     "target": 1050.7
@@ -371,9 +371,9 @@
   "PETKM": {
    "rec": "SAT",
    "target": 18.0,
-   "upside": 15.0,
+   "upside": 17.0,
    "date": "2025-01-16",
-   "close": 15.67,
+   "close": 15.38,
    "w1": {
     "rec": "SAT",
     "target": 18.0
@@ -390,9 +390,9 @@
   "PGSUS": {
    "rec": "AL",
    "target": 232.0,
-   "upside": 53.0,
+   "upside": 54.0,
    "date": "2026-11-16",
-   "close": 151.4,
+   "close": 150.2,
    "w1": {
     "rec": "AL",
     "target": 232.0
@@ -412,7 +412,7 @@
    "target": null,
    "upside": null,
    "date": "2026-11-10",
-   "close": 80.05,
+   "close": 79.25,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -429,9 +429,9 @@
   "TAVHL": {
    "rec": "AL",
    "target": 403.09,
-   "upside": 35.0,
+   "upside": 33.0,
    "date": "2026-04-24",
-   "close": 298.25,
+   "close": 303.0,
    "w1": {
     "rec": "AL",
     "target": 403.09
@@ -448,9 +448,9 @@
   "TCELL": {
    "rec": "AL",
    "target": 167.64,
-   "upside": 87.0,
+   "upside": 89.0,
    "date": "2026-04-24",
-   "close": 89.55,
+   "close": 88.75,
    "w1": {
     "rec": "AL",
     "target": 167.64
@@ -467,9 +467,9 @@
   "THYAO": {
    "rec": "AL",
    "target": 490.0,
-   "upside": 53.0,
+   "upside": 54.0,
    "date": "2026-11-04",
-   "close": 319.25,
+   "close": 317.25,
    "w1": {
     "rec": "AL",
     "target": 490.0
@@ -488,7 +488,7 @@
    "target": null,
    "upside": null,
    "date": "2025-04-14",
-   "close": 191.1,
+   "close": 190.9,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -507,7 +507,7 @@
    "target": null,
    "upside": null,
    "date": "2026-10-27",
-   "close": 12.73,
+   "close": 12.1,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -524,9 +524,9 @@
   "TTKOM": {
    "rec": "AL",
    "target": 88.75,
-   "upside": 89.0,
+   "upside": 93.0,
    "date": "2026-04-24",
-   "close": 46.96,
+   "close": 46.1,
    "w1": {
     "rec": "AL",
     "target": 88.75
@@ -543,9 +543,9 @@
   "TTRAK": {
    "rec": "TUT",
    "target": 639.99,
-   "upside": 103.0,
+   "upside": 105.0,
    "date": "2026-04-24",
-   "close": 315.0,
+   "close": 312.0,
    "w1": {
     "rec": "TUT",
     "target": 639.99
@@ -562,9 +562,9 @@
   "ULKER": {
    "rec": "AL",
    "target": 160.7,
-   "upside": 147.0,
+   "upside": 152.0,
    "date": "2026-11-09",
-   "close": 65.05,
+   "close": 63.7,
    "w1": {
     "rec": "AL",
     "target": 160.7
@@ -583,7 +583,7 @@
    "target": null,
    "upside": null,
    "date": "2026-03-02",
-   "close": 3.34,
+   "close": 3.28,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -602,7 +602,7 @@
    "target": null,
    "upside": null,
    "date": "2025-10-30",
-   "close": 12.49,
+   "close": 12.25,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -619,9 +619,9 @@
   "YATAS": {
    "rec": "AL",
    "target": 48.39,
-   "upside": 163.0,
+   "upside": 166.0,
    "date": "2025-01-16",
-   "close": 18.4,
+   "close": 18.17,
    "w1": {
     "rec": "AL",
     "target": 48.39
@@ -638,9 +638,9 @@
   "MAVI": {
    "rec": "AL",
    "target": 67.09,
-   "upside": 109.0,
+   "upside": 115.0,
    "date": "2026-09-17",
-   "close": 32.16,
+   "close": 31.18,
    "w1": {
     "rec": "AL",
     "target": 67.09
@@ -657,9 +657,9 @@
   "ENJSA": {
    "rec": "AL",
    "target": 173.54,
-   "upside": 59.0,
+   "upside": 58.0,
    "date": "2026-05-05",
-   "close": 108.9,
+   "close": 109.6,
    "w1": {
     "rec": "AL",
     "target": 173.54
@@ -676,9 +676,9 @@
   "MPARK": {
    "rec": "AL",
    "target": 700.24,
-   "upside": 68.0,
+   "upside": 65.0,
    "date": "2026-05-07",
-   "close": 417.25,
+   "close": 423.75,
    "w1": {
     "rec": "AL",
     "target": 700.24
@@ -695,9 +695,9 @@
   "SOKM": {
    "rec": "AL",
    "target": 98.19,
-   "upside": 163.0,
+   "upside": 168.0,
    "date": "2026-04-24",
-   "close": 37.28,
+   "close": 36.66,
    "w1": {
     "rec": "AL",
     "target": 98.19
@@ -714,9 +714,9 @@
   "OYAKC": {
    "rec": "AL",
    "target": 35.26,
-   "upside": 86.0,
+   "upside": 91.0,
    "date": "2026-11-04",
-   "close": 18.95,
+   "close": 18.5,
    "w1": {
     "rec": "AL",
     "target": 35.26
@@ -733,9 +733,9 @@
   "GWIND": {
    "rec": "AL",
    "target": 39.0,
-   "upside": 118.0,
+   "upside": 120.0,
    "date": "2026-04-13",
-   "close": 17.93,
+   "close": 17.75,
    "w1": {
     "rec": "AL",
     "target": 39.0
@@ -752,9 +752,9 @@
   "AYDEM": {
    "rec": "AL",
    "target": 40.3,
-   "upside": 126.0,
+   "upside": 124.0,
    "date": "2026-04-13",
-   "close": 17.8,
+   "close": 18.01,
    "w1": {
     "rec": "AL",
     "target": 40.3
@@ -771,9 +771,9 @@
   "HTTBT": {
    "rec": "AL",
    "target": 60.22,
-   "upside": 123.0,
+   "upside": 126.0,
    "date": "2026-04-22",
-   "close": 26.96,
+   "close": 26.66,
    "w1": {
     "rec": "AL",
     "target": 60.22
@@ -790,9 +790,9 @@
   "GRSEL": {
    "rec": "AL",
    "target": 399.33,
-   "upside": 66.0,
+   "upside": 72.0,
    "date": "2026-11-24",
-   "close": 241.0,
+   "close": 231.9,
    "w1": {
     "rec": "AL",
     "target": 399.33
@@ -810,9 +810,9 @@
   "KCAER": {
    "rec": "AL",
    "target": 18.83,
-   "upside": 81.0,
+   "upside": 83.0,
    "date": "2026-05-08",
-   "close": 10.41,
+   "close": 10.3,
    "w1": {
     "rec": "AL",
     "target": 18.83
@@ -831,7 +831,7 @@
    "target": 297.24,
    "upside": 83.0,
    "date": "2026-11-10",
-   "close": 162.0,
+   "close": 162.5,
    "w1": {
     "rec": "AL",
     "target": 297.24
@@ -848,9 +848,9 @@
   "AKFYE": {
    "rec": "AL",
    "target": 4.53,
-   "upside": 67.0,
+   "upside": 69.0,
    "date": "2026-11-06",
-   "close": 2.72,
+   "close": 2.68,
    "w1": {
     "rec": "AL",
     "target": 4.53
@@ -869,7 +869,7 @@
    "target": null,
    "upside": null,
    "date": "2026-03-12",
-   "close": 11.55,
+   "close": 11.23,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -886,9 +886,9 @@
   "ATAKP": {
    "rec": "TUT",
    "target": 68.35,
-   "upside": 107.0,
+   "upside": 109.0,
    "date": "2026-03-13",
-   "close": 32.98,
+   "close": 32.78,
    "w1": {
     "rec": "TUT",
     "target": 68.35
@@ -905,9 +905,9 @@
   "TABGD": {
    "rec": "AL",
    "target": 411.41,
-   "upside": 131.0,
+   "upside": 136.0,
    "date": "2026-04-24",
-   "close": 178.4,
+   "close": 174.2,
    "w1": {
     "rec": "AL",
     "target": 411.41
@@ -924,9 +924,9 @@
   "MOGAN": {
    "rec": "AL",
    "target": 16.6,
-   "upside": 113.0,
+   "upside": 112.0,
    "date": "2026-11-09",
-   "close": 7.78,
+   "close": 7.83,
    "w1": {
     "rec": "AL",
     "target": 16.6
@@ -943,9 +943,9 @@
   "ENTRA": {
    "rec": "AL",
    "target": 7.27,
-   "upside": 58.0,
+   "upside": 60.0,
    "date": "2026-02-19",
-   "close": 4.59,
+   "close": 4.53,
    "w1": {
     "rec": "AL",
     "target": 7.27
@@ -962,9 +962,9 @@
   "KOTON": {
    "rec": "AL",
    "target": 26.62,
-   "upside": 237.0,
+   "upside": 236.0,
    "date": "2026-04-24",
-   "close": 7.9,
+   "close": 7.92,
    "w1": {
     "rec": "AL",
     "target": 26.62
@@ -981,9 +981,9 @@
   "LILAK": {
    "rec": "AL",
    "target": 51.5,
-   "upside": 186.0,
+   "upside": 194.0,
    "date": "2026-04-24",
-   "close": 17.99,
+   "close": 17.49,
    "w1": {
     "rec": "AL",
     "target": 51.5
@@ -1000,9 +1000,9 @@
   "TOASO": {
    "rec": "AL",
    "target": 442.45,
-   "upside": 73.0,
+   "upside": 78.0,
    "date": "2026-04-24",
-   "close": 255.5,
+   "close": 248.0,
    "w1": {
     "rec": "AL",
     "target": 442.45
@@ -1019,9 +1019,9 @@
   "TUPRS": {
    "rec": "AL",
    "target": 477.0,
-   "upside": 38.0,
+   "upside": 35.0,
    "date": "2026-11-09",
-   "close": 346.75,
+   "close": 352.25,
    "w1": {
     "rec": "AL",
     "target": 477.0
@@ -1040,7 +1040,7 @@
    "target": null,
    "upside": null,
    "date": "2026-10-06",
-   "close": 6.22,
+   "close": 6.0,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -1057,9 +1057,9 @@
   "TRALT": {
    "rec": "AL",
    "target": 56.0,
-   "upside": 57.0,
+   "upside": 58.0,
    "date": "2026-11-10",
-   "close": 35.68,
+   "close": 35.52,
    "w1": {
     "rec": "AL",
     "target": 56.0
@@ -1077,102 +1077,102 @@
  "model": {
   "AKSEN": {
    "since": "2026-10-02",
-   "close": 63.8,
+   "close": 61.85,
    "target": 117.5,
-   "upside": 84.0,
-   "retTl": -14.02,
-   "retUsd": -17.03,
-   "retRel": -5.3,
+   "upside": 90.0,
+   "retTl": -16.64,
+   "retUsd": -19.6,
+   "retRel": -7.92,
    "weight": 10.0
   },
   "ASELS": {
    "since": "2025-01-16",
-   "close": 337.5,
+   "close": 333.75,
    "target": 534.57,
-   "upside": 58.0,
-   "retTl": 321.65,
-   "retUsd": 194.12,
-   "retRel": 273.44,
+   "upside": 60.0,
+   "retTl": 316.97,
+   "retUsd": 190.73,
+   "retRel": 270.39,
    "weight": 12.0
   },
   "ASTOR": {
    "since": "2025-10-20",
-   "close": 162.0,
+   "close": 162.5,
    "target": 297.24,
    "upside": 83.0,
-   "retTl": 67.89,
-   "retUsd": 38.54,
-   "retRel": 58.0,
+   "retTl": 68.41,
+   "retUsd": 38.91,
+   "retRel": 58.96,
    "weight": 8.0
   },
   "BRSAN": {
    "since": "2026-11-26",
-   "close": 695.0,
+   "close": 670.5,
    "target": 952.0,
-   "upside": 37.0,
-   "retTl": 8.42,
-   "retUsd": 8.08,
-   "retRel": 4.56,
+   "upside": 42.0,
+   "retTl": 4.6,
+   "retUsd": 4.23,
+   "retRel": 1.17,
    "weight": 11.0
   },
   "CCOLA": {
    "since": "2026-11-30",
-   "close": 80.25,
+   "close": 82.65,
    "target": 120.0,
-   "upside": 50.0,
-   "retTl": 3.55,
-   "retUsd": 3.49,
-   "retRel": 1.73,
+   "upside": 45.0,
+   "retTl": 6.65,
+   "retUsd": 6.54,
+   "retRel": 5.08,
    "weight": 7.0
   },
   "ENJSA": {
    "since": "2026-03-12",
-   "close": 108.9,
+   "close": 109.6,
    "target": 173.54,
-   "upside": 59.0,
-   "retTl": -4.52,
-   "retUsd": -17.15,
-   "retRel": 13.87,
+   "upside": 58.0,
+   "retTl": -3.9,
+   "retUsd": -16.66,
+   "retRel": 14.94,
    "weight": 8.0
   },
   "GARAN": {
    "since": "2024-07-08",
-   "close": 140.8,
+   "close": 143.0,
    "target": 195.0,
-   "upside": 38.0,
-   "retTl": 22.7,
-   "retUsd": -21.08,
-   "retRel": 19.66,
+   "upside": 36.0,
+   "retTl": 24.62,
+   "retUsd": -19.88,
+   "retRel": 21.89,
    "weight": 16.0
   },
   "MPARK": {
    "since": "2025-12-23",
-   "close": 417.25,
+   "close": 423.75,
    "target": 700.24,
-   "upside": 68.0,
-   "retTl": 13.85,
-   "retUsd": -4.1,
-   "retRel": 15.38,
+   "upside": 65.0,
+   "retTl": 15.62,
+   "retUsd": -2.65,
+   "retRel": 17.52,
    "weight": 8.0
   },
   "THYAO": {
    "since": "2026-07-03",
-   "close": 319.25,
+   "close": 317.25,
    "target": 490.0,
-   "upside": 53.0,
-   "retTl": -4.42,
-   "retUsd": -12.16,
-   "retRel": 23.7,
+   "upside": 54.0,
+   "retTl": -5.02,
+   "retUsd": -12.75,
+   "retRel": 23.29,
    "weight": 13.0
   },
   "TUPRS": {
    "since": "2026-04-09",
-   "close": 346.75,
+   "close": 352.25,
    "target": 477.0,
-   "upside": 38.0,
-   "retTl": 38.42,
-   "retUsd": 21.41,
-   "retRel": 70.08,
+   "upside": 35.0,
+   "retTl": 40.61,
+   "retUsd": 23.28,
+   "retRel": 73.29,
    "weight": 7.0
   }
  },
@@ -1187,7 +1187,7 @@
    "median": 27.0,
    "low": 20.1,
    "high": 31.6,
-   "price": 15.15
+   "price": 15.24
   },
   "AGESA": {
    "strongBuy": 1,
@@ -1199,7 +1199,7 @@
    "median": 366.0,
    "low": 330.0,
    "high": 397.5,
-   "price": 205.5
+   "price": 206.0
   },
   "AGHOL": {
    "strongBuy": 0,
@@ -1211,7 +1211,7 @@
    "median": 50.8,
    "low": 44.0,
    "high": 53.0,
-   "price": 24.3
+   "price": 24.2
   },
   "AKBNK": {
    "strongBuy": 2,
@@ -1223,7 +1223,7 @@
    "median": 89.445,
    "low": 77.0,
    "high": 103.6,
-   "price": 60.25
+   "price": 60.7
   },
   "AKCNS": {
    "strongBuy": 0,
@@ -1247,7 +1247,7 @@
    "median": 4.535,
    "low": 4.535,
    "high": 4.535,
-   "price": 2.67
+   "price": 2.68
   },
   "AKSA": {
    "strongBuy": 0,
@@ -1259,7 +1259,7 @@
    "median": 15.5,
    "low": 12.66,
    "high": 18.5,
-   "price": 10.57
+   "price": 10.54
   },
   "AKSEN": {
    "strongBuy": 0,
@@ -1271,7 +1271,7 @@
    "median": 117.9,
    "low": 109.0,
    "high": 136.60538,
-   "price": 61.6
+   "price": 61.85
   },
   "AKSGY": {
    "strongBuy": 0,
@@ -1283,7 +1283,7 @@
    "median": 13.765,
    "low": 13.5,
    "high": 14.03,
-   "price": 8.26
+   "price": 8.28
   },
   "ALARK": {
    "strongBuy": 0,
@@ -1295,7 +1295,7 @@
    "median": 181.845,
    "low": 170.0,
    "high": 192.97,
-   "price": 109.8
+   "price": 109.2
   },
   "ALBRK": {
    "strongBuy": 0,
@@ -1331,19 +1331,19 @@
    "median": 43.5,
    "low": 37.9,
    "high": 49.88,
-   "price": 20.86
+   "price": 20.9
   },
   "ARCLK": {
    "strongBuy": 0,
-   "buy": 5,
-   "hold": 8,
+   "buy": 4,
+   "hold": 9,
    "sell": 0,
    "strongSell": 0,
-   "mean": 133.17833,
-   "median": 130.0,
+   "mean": 128.945,
+   "median": 124.0,
    "low": 82.0,
    "high": 208.0,
-   "price": 63.1
+   "price": 62.55
   },
   "ARMGD": {
    "strongBuy": 0,
@@ -1355,7 +1355,7 @@
    "median": 109.6,
    "low": 109.6,
    "high": 109.6,
-   "price": 74.1
+   "price": 74.0
   },
   "ASELS": {
    "strongBuy": 0,
@@ -1367,7 +1367,7 @@
    "median": 455.6,
    "low": 341.0,
    "high": 625.0,
-   "price": 334.25
+   "price": 333.75
   },
   "ASTOR": {
    "strongBuy": 0,
@@ -1379,7 +1379,7 @@
    "median": 367.28,
    "low": 272.0,
    "high": 431.0,
-   "price": 161.1
+   "price": 162.5
   },
   "ATAKP": {
    "strongBuy": 0,
@@ -1391,7 +1391,7 @@
    "median": 69.05,
    "low": 69.05,
    "high": 69.05,
-   "price": 32.82
+   "price": 32.78
   },
   "AVPGY": {
    "strongBuy": 0,
@@ -1403,7 +1403,7 @@
    "median": 103.8,
    "low": 97.5,
    "high": 110.1,
-   "price": 47.92
+   "price": 48.06
   },
   "AYDEM": {
    "strongBuy": 0,
@@ -1415,7 +1415,7 @@
    "median": 40.3,
    "low": 40.3,
    "high": 40.3,
-   "price": 18.17
+   "price": 18.01
   },
   "AYGAZ": {
    "strongBuy": 0,
@@ -1427,7 +1427,7 @@
    "median": 370.0,
    "low": 315.79962,
    "high": 385.0,
-   "price": 253.0
+   "price": 251.75
   },
   "BALSU": {
    "strongBuy": 0,
@@ -1439,19 +1439,19 @@
    "median": 27.14,
    "low": 27.14,
    "high": 27.14,
-   "price": 6.03
+   "price": 6.0
   },
   "BIMAS": {
    "strongBuy": 3,
-   "buy": 11,
+   "buy": 12,
    "hold": 0,
    "sell": 0,
    "strongSell": 0,
-   "mean": 537.14075,
-   "median": 520.0,
+   "mean": 544.48785,
+   "median": 525.0,
    "low": 463.0,
-   "high": 620.0,
-   "price": 372.0
+   "high": 640.0,
+   "price": 370.0
   },
   "BIZIM": {
    "strongBuy": 0,
@@ -1463,7 +1463,7 @@
    "median": 37.0,
    "low": 36.0,
    "high": 38.0,
-   "price": 13.46
+   "price": 13.44
   },
   "BRISA": {
    "strongBuy": 0,
@@ -1475,7 +1475,7 @@
    "median": 109.9,
    "low": 105.0,
    "high": 110.5,
-   "price": 73.0
+   "price": 72.5
   },
   "BRSAN": {
    "strongBuy": 0,
@@ -1487,19 +1487,19 @@
    "median": 952.0,
    "low": 952.0,
    "high": 952.0,
-   "price": 679.5
+   "price": 670.5
   },
   "CCOLA": {
    "strongBuy": 2,
-   "buy": 10,
+   "buy": 11,
    "hold": 1,
    "sell": 0,
    "strongSell": 0,
-   "mean": 113.56667,
-   "median": 119.0,
+   "mean": 114.44615,
+   "median": 120.0,
    "low": 93.0,
    "high": 126.0,
-   "price": 82.4
+   "price": 82.65
   },
   "CIMSA": {
    "strongBuy": 0,
@@ -1511,7 +1511,7 @@
    "median": 70.55,
    "low": 66.2,
    "high": 82.93,
-   "price": 38.84
+   "price": 38.94
   },
   "CWENE": {
    "strongBuy": 0,
@@ -1523,7 +1523,7 @@
    "median": 60.0,
    "low": 60.0,
    "high": 60.0,
-   "price": 20.08
+   "price": 20.12
   },
   "DOAS": {
    "strongBuy": 0,
@@ -1535,7 +1535,7 @@
    "median": 231.5,
    "low": 152.0,
    "high": 320.0,
-   "price": 114.8
+   "price": 115.6
   },
   "DOHOL": {
    "strongBuy": 1,
@@ -1547,7 +1547,7 @@
    "median": 33.17,
    "low": 30.2,
    "high": 35.56,
-   "price": 15.38
+   "price": 15.44
   },
   "EKGYO": {
    "strongBuy": 0,
@@ -1559,7 +1559,7 @@
    "median": 32.84,
    "low": 32.8,
    "high": 33.15,
-   "price": 15.79
+   "price": 15.86
   },
   "ENJSA": {
    "strongBuy": 0,
@@ -1571,7 +1571,7 @@
    "median": 143.76884,
    "low": 120.0,
    "high": 202.4,
-   "price": 109.2
+   "price": 109.6
   },
   "ENKAI": {
    "strongBuy": 0,
@@ -1579,11 +1579,11 @@
    "hold": 5,
    "sell": 0,
    "strongSell": 0,
-   "mean": 117.27467,
-   "median": 113.89273,
-   "low": 98.20355,
-   "high": 143.46568,
-   "price": 81.1
+   "mean": 117.3438,
+   "median": 113.95987,
+   "low": 98.261444,
+   "high": 143.55026,
+   "price": 81.5
   },
   "ENTRA": {
    "strongBuy": 0,
@@ -1595,7 +1595,7 @@
    "median": 7.96,
    "low": 7.96,
    "high": 7.96,
-   "price": 4.57
+   "price": 4.53
   },
   "EREGL": {
    "strongBuy": 1,
@@ -1607,7 +1607,7 @@
    "median": 42.24,
    "low": 24.0,
    "high": 59.2,
-   "price": 30.38
+   "price": 30.3
   },
   "FROTO": {
    "strongBuy": 3,
@@ -1619,7 +1619,7 @@
    "median": 121.0,
    "low": 83.61944,
    "high": 208.0,
-   "price": 68.95
+   "price": 68.85
   },
   "GARAN": {
    "strongBuy": 4,
@@ -1631,7 +1631,7 @@
    "median": 184.5,
    "low": 155.0,
    "high": 211.3,
-   "price": 142.5
+   "price": 143.0
   },
   "GOKNR": {
    "strongBuy": 0,
@@ -1643,7 +1643,7 @@
    "median": 36.11,
    "low": 36.11,
    "high": 36.11,
-   "price": 11.32
+   "price": 11.23
   },
   "GRSEL": {
    "strongBuy": 0,
@@ -1655,7 +1655,7 @@
    "median": 399.33,
    "low": 399.33,
    "high": 399.33,
-   "price": 231.4
+   "price": 231.9
   },
   "GWIND": {
    "strongBuy": 0,
@@ -1667,7 +1667,7 @@
    "median": 36.2,
    "low": 31.69,
    "high": 39.0,
-   "price": 17.66
+   "price": 17.75
   },
   "HALKB": {
    "strongBuy": 0,
@@ -1679,7 +1679,7 @@
    "median": 43.65,
    "low": 22.7,
    "high": 54.3184,
-   "price": 37.66
+   "price": 37.92
   },
   "HEKTS": {
    "strongBuy": 0,
@@ -1699,11 +1699,11 @@
    "hold": 1,
    "sell": 0,
    "strongSell": 0,
-   "mean": 63.14682,
-   "median": 61.892193,
-   "low": 59.40023,
-   "high": 68.14753,
-   "price": 26.74
+   "mean": 63.1772,
+   "median": 61.92197,
+   "low": 59.428806,
+   "high": 68.18031,
+   "price": 26.66
   },
   "ISCTR": {
    "strongBuy": 1,
@@ -1715,7 +1715,7 @@
    "median": 18.15,
    "low": 15.0,
    "high": 23.19,
-   "price": 11.99
+   "price": 12.04
   },
   "ISGYO": {
    "strongBuy": 0,
@@ -1727,7 +1727,7 @@
    "median": 27.2,
    "low": 27.2,
    "high": 27.2,
-   "price": 16.73
+   "price": 16.78
   },
   "ISMEN": {
    "strongBuy": 0,
@@ -1739,7 +1739,7 @@
    "median": 62.85,
    "low": 54.3,
    "high": 71.4,
-   "price": 25.06
+   "price": 25.14
   },
   "KCAER": {
    "strongBuy": 0,
@@ -1751,7 +1751,7 @@
    "median": 19.35,
    "low": 19.0,
    "high": 19.7,
-   "price": 10.32
+   "price": 10.3
   },
   "KCHOL": {
    "strongBuy": 1,
@@ -1759,11 +1759,11 @@
    "hold": 0,
    "sell": 0,
    "strongSell": 0,
-   "mean": 321.58487,
-   "median": 324.0,
+   "mean": 325.58487,
+   "median": 334.0,
    "low": 291.2,
    "high": 358.479,
-   "price": 191.8
+   "price": 191.0
   },
   "KOTON": {
    "strongBuy": 0,
@@ -1775,7 +1775,7 @@
    "median": 26.62,
    "low": 26.62,
    "high": 26.62,
-   "price": 7.91
+   "price": 7.92
   },
   "KRDMD": {
    "strongBuy": 0,
@@ -1783,11 +1783,11 @@
    "hold": 4,
    "sell": 0,
    "strongSell": 0,
-   "mean": 51.89882,
-   "median": 51.746258,
-   "low": 44.956944,
-   "high": 61.79037,
-   "price": 36.84
+   "mean": 51.92388,
+   "median": 51.771244,
+   "low": 44.978653,
+   "high": 61.82021,
+   "price": 36.86
   },
   "LILAK": {
    "strongBuy": 0,
@@ -1799,7 +1799,7 @@
    "median": 53.02,
    "low": 53.02,
    "high": 53.02,
-   "price": 17.52
+   "price": 17.49
   },
   "LOGO": {
    "strongBuy": 0,
@@ -1811,7 +1811,7 @@
    "median": 232.0,
    "low": 211.41,
    "high": 245.32,
-   "price": 123.4
+   "price": 122.2
   },
   "MAVI": {
    "strongBuy": 1,
@@ -1823,7 +1823,7 @@
    "median": 63.35,
    "low": 60.0,
    "high": 67.09,
-   "price": 31.38
+   "price": 31.18
   },
   "MGROS": {
    "strongBuy": 3,
@@ -1835,7 +1835,7 @@
    "median": 905.0,
    "low": 552.0,
    "high": 1061.74,
-   "price": 419.5
+   "price": 418.0
   },
   "MOGAN": {
    "strongBuy": 0,
@@ -1847,7 +1847,7 @@
    "median": 16.6,
    "low": 16.6,
    "high": 16.6,
-   "price": 7.8
+   "price": 7.83
   },
   "MPARK": {
    "strongBuy": 1,
@@ -1859,7 +1859,7 @@
    "median": 640.0,
    "low": 500.0,
    "high": 723.0,
-   "price": 422.25
+   "price": 423.75
   },
   "OTKAR": {
    "strongBuy": 0,
@@ -1883,7 +1883,7 @@
    "median": 34.2,
    "low": 31.6,
    "high": 38.92,
-   "price": 18.48
+   "price": 18.5
   },
   "PETKM": {
    "strongBuy": 0,
@@ -1895,7 +1895,7 @@
    "median": 18.91,
    "low": 16.0,
    "high": 26.13,
-   "price": 15.36
+   "price": 15.38
   },
   "PGSUS": {
    "strongBuy": 1,
@@ -1907,7 +1907,7 @@
    "median": 240.0,
    "low": 181.58443,
    "high": 290.0,
-   "price": 150.3
+   "price": 150.2
   },
   "RGYAS": {
    "strongBuy": 0,
@@ -1919,7 +1919,7 @@
    "median": 287.89,
    "low": 265.0,
    "high": 323.0,
-   "price": 155.3
+   "price": 155.6
   },
   "RYGYO": {
    "strongBuy": 0,
@@ -1931,7 +1931,7 @@
    "median": null,
    "low": null,
    "high": null,
-   "price": 41.28
+   "price": 41.02
   },
   "SAHOL": {
    "strongBuy": 0,
@@ -1943,7 +1943,7 @@
    "median": 165.78,
    "low": 138.2,
    "high": 181.0,
-   "price": 77.6
+   "price": 78.45
   },
   "SELEC": {
    "strongBuy": 0,
@@ -1955,7 +1955,7 @@
    "median": 150.9,
    "low": 131.58,
    "high": 190.0,
-   "price": 79.0
+   "price": 79.25
   },
   "SISE": {
    "strongBuy": 1,
@@ -1967,7 +1967,7 @@
    "median": 56.95,
    "low": 42.08797,
    "high": 68.0,
-   "price": 31.88
+   "price": 32.0
   },
   "SOKM": {
    "strongBuy": 0,
@@ -1979,7 +1979,7 @@
    "median": 85.0,
    "low": 72.0,
    "high": 110.0,
-   "price": 36.76
+   "price": 36.66
   },
   "TABGD": {
    "strongBuy": 1,
@@ -1991,7 +1991,7 @@
    "median": 361.5,
    "low": 340.0,
    "high": 416.41,
-   "price": 175.3
+   "price": 174.2
   },
   "TAVHL": {
    "strongBuy": 2,
@@ -1999,11 +1999,11 @@
    "hold": 0,
    "sell": 0,
    "strongSell": 0,
-   "mean": 426.05167,
-   "median": 426.4433,
-   "low": 369.71307,
-   "high": 502.06516,
-   "price": 303.25
+   "mean": 425.42908,
+   "median": 425.82013,
+   "low": 369.17282,
+   "high": 501.3315,
+   "price": 303.0
   },
   "TCELL": {
    "strongBuy": 1,
@@ -2015,7 +2015,7 @@
    "median": 160.0,
    "low": 134.0,
    "high": 167.7,
-   "price": 88.8
+   "price": 88.75
   },
   "THYAO": {
    "strongBuy": 3,
@@ -2039,7 +2039,7 @@
    "median": 130.7,
    "low": 101.4,
    "high": 160.0,
-   "price": 191.1
+   "price": 190.9
   },
   "TKNSA": {
    "strongBuy": 0,
@@ -2051,7 +2051,7 @@
    "median": 55.59,
    "low": 36.78,
    "high": 74.4,
-   "price": 12.15
+   "price": 12.1
   },
   "TOASO": {
    "strongBuy": 2,
@@ -2063,7 +2063,7 @@
    "median": 408.0,
    "low": 327.6,
    "high": 496.7,
-   "price": 245.2
+   "price": 248.0
   },
   "TRALT": {
    "strongBuy": 0,
@@ -2075,7 +2075,7 @@
    "median": 70.0,
    "low": 53.0,
    "high": 71.4,
-   "price": 35.46
+   "price": 35.52
   },
   "TRENJ": {
    "strongBuy": 0,
@@ -2087,7 +2087,7 @@
    "median": 218.7,
    "low": 218.7,
    "high": 218.7,
-   "price": 72.85
+   "price": 73.35
   },
   "TRGYO": {
    "strongBuy": 1,
@@ -2099,7 +2099,7 @@
    "median": 125.5,
    "low": 113.3,
    "high": 156.97,
-   "price": 81.85
+   "price": 81.75
   },
   "TRMET": {
    "strongBuy": 0,
@@ -2111,7 +2111,7 @@
    "median": 247.6,
    "low": 213.0,
    "high": 282.2,
-   "price": 107.1
+   "price": 107.0
   },
   "TSKB": {
    "strongBuy": 0,
@@ -2123,7 +2123,7 @@
    "median": 19.6458,
    "low": 16.8,
    "high": 20.0,
-   "price": 9.31
+   "price": 9.35
   },
   "TTKOM": {
    "strongBuy": 2,
@@ -2135,7 +2135,7 @@
    "median": 85.0,
    "low": 50.0,
    "high": 97.9,
-   "price": 46.16
+   "price": 46.1
   },
   "TTRAK": {
    "strongBuy": 0,
@@ -2147,7 +2147,7 @@
    "median": 570.0,
    "low": 460.0,
    "high": 640.5,
-   "price": 310.75
+   "price": 312.0
   },
   "TUPRS": {
    "strongBuy": 1,
@@ -2159,7 +2159,7 @@
    "median": 379.3,
    "low": 278.0,
    "high": 501.0,
-   "price": 351.25
+   "price": 352.25
   },
   "TURSG": {
    "strongBuy": 1,
@@ -2171,7 +2171,7 @@
    "median": 9.85,
    "low": 6.55,
    "high": 11.215,
-   "price": 2.76
+   "price": 2.75
   },
   "ULKER": {
    "strongBuy": 0,
@@ -2183,7 +2183,7 @@
    "median": 156.45,
    "low": 114.6,
    "high": 215.0,
-   "price": 63.4
+   "price": 63.7
   },
   "VAKBN": {
    "strongBuy": 0,
@@ -2195,7 +2195,7 @@
    "median": 41.8,
    "low": 31.6,
    "high": 47.27979,
-   "price": 30.44
+   "price": 30.64
   },
   "VESBE": {
    "strongBuy": 0,
@@ -2207,7 +2207,7 @@
    "median": 8.0,
    "low": 8.0,
    "high": 8.0,
-   "price": 3.25
+   "price": 3.28
   },
   "VESTL": {
    "strongBuy": 0,
@@ -2219,7 +2219,7 @@
    "median": 31.5,
    "low": 31.5,
    "high": 31.5,
-   "price": 12.1
+   "price": 12.25
   },
   "YATAS": {
    "strongBuy": 0,
@@ -2231,7 +2231,7 @@
    "median": 52.5,
    "low": 48.39,
    "high": 65.0,
-   "price": 18.16
+   "price": 18.17
   },
   "YKBNK": {
    "strongBuy": 0,
@@ -2243,7 +2243,7 @@
    "median": 47.37145,
    "low": 27.1,
    "high": 55.6,
-   "price": 32.78
+   "price": 32.94
   }
  },
  "changes": [

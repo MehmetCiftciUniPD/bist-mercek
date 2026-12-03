@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-02T17:25+03:00",
- "asOf": "2026-12-01",
+ "generatedAt": "2026-12-03T04:05+03:00",
+ "asOf": "2026-12-02",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,46 +16,46 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "breadth": {
-   "up": 506,
-   "down": 104,
+   "up": 156,
+   "down": 454,
    "flat": 19,
-   "median": 1.99
+   "median": -1.43
   },
   "gainers": [
    {
-    "c": "POLHO",
-    "r": 10.0
-   },
-   {
-    "c": "PKENT",
+    "c": "HEDEF",
     "r": 10.0
    },
    {
     "c": "DSTKF",
-    "r": 10.0
-   },
-   {
-    "c": "BRLSM",
-    "r": 10.0
-   },
-   {
-    "c": "SEGMN",
     "r": 9.99
+   },
+   {
+    "c": "ARENA",
+    "r": 9.99
+   },
+   {
+    "c": "BIENY",
+    "r": 9.98
+   },
+   {
+    "c": "SDTTR",
+    "r": 9.96
    }
   ],
   "losers": [
    {
-    "c": "SEKUR",
+    "c": "VKING",
     "r": -10.0
    },
    {
-    "c": "UFUK",
-    "r": -10.0
+    "c": "ISBIR",
+    "r": -9.98
    },
    {
-    "c": "BSOKE",
+    "c": "ESCAR",
     "r": -9.97
    },
    {
@@ -63,24 +63,24 @@
     "r": -9.97
    },
    {
-    "c": "BULGS",
-    "r": -9.95
+    "c": "PRZMA",
+    "r": -9.97
    }
   ],
   "buybacks": {
-   "notices": 153,
-   "companies": 62
+   "notices": 139,
+   "companies": 54
   },
   "fundPurchases": [],
   "insiderBuyers": [
    "HEKTS",
-   "AKSA",
    "MHRGY",
-   "ENTRA",
-   "KRPLS",
    "IZMDC",
+   "AKSA",
+   "KRPLS",
    "EFOR",
-   "KRSTL"
+   "RUZYE",
+   "AZTEK"
   ],
   "insiderSellers": [
    "MAGEN",
@@ -92,20 +92,16 @@
    "up": [
     "BAHKM",
     "CWENE",
-    "FRIGO",
     "KATMR",
     "TKNSA"
    ],
    "down": [
     "DEVA",
-    "ENJSA",
     "LIDER",
-    "LKMNH",
-    "RYGYO",
     "YKBNK"
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \n1 Aralık 2026 oturumunda Borsa İstanbul’a yön güçlü alıcı tarafta kaldı. Yükselen hisse sayısı 506, düşen 104, değişmeyen 19 olarak gerçekleşti; medyan getiri %1,99 ile geniş bir yükseliş yaygınlığı sinyali verdi.\n\n**Öne Çıkan Hareketler**  \nGünün en çok artanları POLHO, PKENT, DSTKF, BRLSM ve SEGMN hisseleri %10 tavan yaparak liderlik etti. Düşenler listesinde ise SEKUR, UFUK, BSOKE, GUNDG ve BULGS %10 tabanla yer aldı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nŞirketler 153 bildirimle 62 farklı kalemde kendi hisse geri alma kararı aldı. Fon alımı bildirimi bulunmamasına karşın, yönetici/hakim ortak alımı HEKTS, AKSA, MHRGY, ENTRA, KRPLS, IZMDC, EFOR ve KRSTL’de görüldü; satış ise MAGEN, HEDEF, LYDHO ve LIDER’de gerçekleşti.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nTeknik yapı kırılımında alıcı yönlü sinyal BAHKM, CWENE, FRIGO, KATMR ve TKNSA’da; satıcı yönlü sinyal ise DEVA, ENJSA, LIDER, LKMNH, RYGYO ve YKBNK hisselerinde tespit edildi.",
+ "text": "**Piyasa Genel Görünümü**  \n2 Aralık 2026 tarihinde Borsa İstanbul geniş çapta satış baskısı altında kaldı. Yükselen hisse sayısı 156 iken, düşenler 454 seviyesine çıktı; 19 hisse değişimsiz kaldı. Medyan getiri -1,43% ile geniş piyasa negatif ayrıştı.\n\n**Öne Çıkan Hareketler**  \nGünün en çok kazananları HEDEF (%10,00), DSTKF, ARENA, BIENY ve SDTTR (%9,96-9,99) tavan yaparak öne çıktı. En çok kaybedenler ise VKING (%-10,00), ISBIR, ESCAR, GUNDG ve PRZMA (%-9,97/-9,98) taban çekerek listeyi oluşturdu.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nŞirket geri alımı gündemde yer aldı; 54 şirketten 139 bildirim kaydedildi. Tasfiyedeki fonlardan alım bulunmamaktadır. Yönetici/hakim ortak alımları HEKTS, MHRGY, IZMDC, AKSA, KRPLS, EFOR, RUZYE ve AZTEK hisselerinde gerçekleşirken; MAGEN, HEDEF, LYDHO ve LIDER hisselerinde satış yapıldı.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nTeknik yapı değişimi sinyalleri karmaşıktı. BAHKM, CWENE, KATMR ve TKNSA hisselerinde yukarı yönlü (bullish) CHoCH oluşumu gözlemlenirken; DEVA, LIDER ve YKBNK hisselerinde aşağı yönlü (bearish) sinyal verildi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
