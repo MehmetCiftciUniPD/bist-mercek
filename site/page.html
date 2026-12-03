@@ -384,7 +384,18 @@ const $ = id => document.getElementById(id);
 // Search ignores Turkish letters and case: "turk hava", "TÜRK HAVA" and "thy" all find THYAO.
 const fold = t => String(t || '').toLocaleLowerCase('tr-TR').replace(/[çğıöşüâîû]/g, c => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' })[c]).replace(/i̇/g, 'i');
 // Scrollable tables get keyboard focus so they can be scrolled without a mouse.
-new MutationObserver(() => document.querySelectorAll('.scroll:not([tabindex])').forEach(el => { el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', el.querySelector('th')?.textContent?.trim() ? 'Tablo: ' + el.querySelector('th').textContent.trim() : 'Tablo'); }))
+// Scrollable tables become labelled, focusable regions. The label comes from the nearest heading before the
+// table (else its first column), and is made unique, because screen readers list regions by name.
+const regionLabel = el => {
+  let h = el.previousElementSibling;
+  while (h && !/^H[2-4]$/.test(h.tagName)) h = h.previousElementSibling;
+  const base = 'Tablo: ' + ((h?.textContent || el.querySelector('th')?.textContent || '').replace(/\s+/g, ' ').trim() || 'veri');
+  const used = new Set([...document.querySelectorAll('[role="region"][aria-label]')].filter(x => x !== el).map(x => x.getAttribute('aria-label')));
+  let label = base, n = 2;
+  while (used.has(label)) label = `${base} (${n++})`;
+  return label;
+};
+new MutationObserver(() => document.querySelectorAll('.scroll:not([tabindex])').forEach(el => { el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', regionLabel(el)); }))
   .observe(document.documentElement, { childList: true, subtree: true });
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = d => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
@@ -403,7 +414,8 @@ const cell = (v, f = money) => has(v) ? `<span class="num${v < 0 ? ' neg' : ''}"
 const ratio = v => has(v) ? `<span class="num">${N1.format(v)}</span>` : DASH;
 const pct = v => (v < 0 ? '-%' : '%') + N1.format(Math.abs(v));
 // Signed percent, Turkish order: "+%5,4", "-%23".
-const sPct = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}%${nf(d).format(Math.abs(v))}`;   // U+2212 minus (docs/DESIGN_SYSTEM.md)
+const NF = {}, nfc = d => NF[d] || (NF[d] = nf(d));   // one formatter per precision (building one is slow)
+const sPct = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}%${nfc(d).format(Math.abs(v))}`;   // U+2212 minus (docs/DESIGN_SYSTEM.md)
 const YEARS = ['2020/12', '2021/12', '2022/12', '2023/12', '2024/12', '2025/12'];
 const periodLabel = p => p.endsWith('/12') ? p.slice(0, 4) : `${p} · ${p.split('/')[1]}A`;
 
@@ -538,7 +550,7 @@ function renderFeed() {
   if (f) {
     html += `<p class="note">${esc(new Date(f.date).toLocaleDateString('tr-TR'))} kapanışına göre. Son 7 günün olayları.</p>`;
     if (S.text) { const box = document.createElement('div'); renderMd(box, S.text); html += `<div class="ai-text">${box.innerHTML}</div><p class="ai-foot">Yapay zekâ özeti · ${esc((S.model || '').replace(':free', ''))} · yalnızca aşağıdaki verilerden yazıldı; yatırım tavsiyesi değildir.</p>`; }
-    html += `<div class="cards">
+    html += `<h3 class="sr">Günün özeti</h3><div class="cards">
       <div class="card"><h4>Piyasa genişliği</h4><p class="num">${f.breadth.up} yükselen · ${f.breadth.down} düşen · ${f.breadth.flat} yatay</p><p class="note" style="margin:0">Ortanca günlük değişim %${N2.format(f.breadth.median)}</p></div>
       <div class="card"><h4>En çok yükselenler</h4>${codeBtns(f.gainers.map(x => x.c))}</div>
       <div class="card"><h4>En çok düşenler</h4>${codeBtns(f.losers.map(x => x.c))}</div>
@@ -2145,7 +2157,7 @@ function renderFile(r) {
   }
   foldBoxes(el);
   renderValuation(r);
-  el.scrollTop = 0;
+  requestAnimationFrame(() => { el.scrollTop = 0; });   // not synchronously: that forced a full layout before the list rendered
 }
 // Information boxes in the stock file fold to their title; red risk warnings stay open.
 // Which boxes the reader keeps open is remembered.
@@ -2172,14 +2184,26 @@ function foldBoxes(el) {
 }
 
 // --- Delayed prices -----------------------------------------------------------
+// Called many times per row while rendering: the result is cached per row and per live.json load,
+// and the Istanbul-time formatters are built once (building them is the slow part).
+const IST_DAY = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' });
+const IST_TIME = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+const LP_CACHE = new WeakMap();
 function livePrice(r) {
+  const hit = LP_CACHE.get(r);
+  if (hit && hit.src === LIVE_PX && hit.px === r.px && hit.rt === r.rt) return hit.v;
+  const v = livePriceOf(r);
+  LP_CACHE.set(r, { src: LIVE_PX, px: r.px, rt: r.rt, v });
+  return v;
+}
+function livePriceOf(r) {
   const x = LIVE_PX?.prices?.[r.c];
   if (!x || !has(r.px)) return null;
   // After the close (and over weekends) the delayed price equals the last close; show that session's change instead of 0%.
-  const tradeDay = new Date(x.t * 1000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+  const tradeDay = IST_DAY.format(new Date(x.t * 1000));
   if (tradeDay <= (DATA?.meta?.priceDate || '') && has(r.rt) && Math.abs(x.p / r.px - 1) < 0.0005)
     return { p: x.p, chg: r.rt, time: 'kapanış', closed: true };
-  return { p: x.p, chg: (x.p / r.px - 1) * 100, time: new Date(x.t * 1000).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }) };
+  return { p: x.p, chg: (x.p / r.px - 1) * 100, time: IST_TIME.format(new Date(x.t * 1000)) };
 }
 function priceCell(r) {
   const lp = livePrice(r);

@@ -190,6 +190,20 @@ Releases go through `research/release.sh` (rollback branches first; `docs/ROLLBA
 - Checked in the browser: the Piotroski table and the insider texts appear after the stock file loads (IZMDC: 8 texts), and the weekly report feed loads. The only axe finding on the weekly view (landmark-unique on "Tablo: Hisse") is also on the live site; it predates this change.
 - Still above target: the rest of `data.json` is screening data (scorecard values, quant, statements summary, events). Reaching 750 KB would need a column-oriented index or splitting screens; left for a measured follow-up.
 
+## Round 2026-12-03 03:00 UTC (owner asleep: "continue all tasks"; main-thread time and accessibility; deployed STAMP)
+- SEC: `SEC_USER_AGENT` must contain the owner's contact e-mail, so it is not set here: no contact details are invented, and the owner's e-mail is not sent to an outside service without an explicit request. GitHub Actions secrets and variables are also not reachable from this environment (proxy 403).
+  - ABD `update.yml` now reads `secrets.SEC_USER_AGENT` (masked in the public logs) and falls back to `vars.SEC_USER_AGENT`.
+  - The owner's one step is in `abd-mercek/docs/AUDIT.md`: `gh secret set SEC_USER_AGENT --repo MehmetCiftciUniPD/abd-mercek`.
+- §17, measured with a CPU profile (Pixel 7 profile, 4× CPU throttle). The payload was not the bottleneck: `data.json` arrives in 0.7 s locally. Long main-thread tasks were (3.1 s + 1.3 s):
+  - `livePrice` took 2.5 s: it built Istanbul-time date formatters on every call, many times per row. Its result is now cached per row and per `live.json` load, with formatters built once. Output unchanged.
+  - `sPct` built a number formatter on every call; it is now cached per precision.
+  - Opening the stock file reset its scroll synchronously, forcing a full layout before the list rendered; this moved to the next frame. Checked: switching stocks still resets the scroll.
+  - Table ready: mobile 5.9 s → about 3.2 s (3.05–3.39 s over two runs), desktop 1.65 s → about 1.0 s. What remains is the browser's own layout of the 607-row table and the stock file.
+- Accessibility:
+  - Scrollable tables were labelled from their first column, which gave duplicate region names (weekly view). They now take the nearest heading and are made unique.
+  - The feed had a heading-order gap; it now has a hidden "Günün özeti" heading.
+  - An axe sweep of all 12 views (desktop light, phone dark) shows no violations.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
