@@ -366,7 +366,7 @@ Noted, not changed:
 - dogrulayici found that the first version dropped sells still locked after 10 sessions, removing −44% to −81% losses (hi52 would have shown +3.10%); fixed before release. Remaining, documented: the factor test checks the buy side only; dividends are not adjusted in the daily cache.
 
 
-## Round 2026-12-04 00:18 UTC (scheduled; BIST dividends in the backtests; deployed STAMP)
+## Round 2026-12-04 00:18 UTC (scheduled; BIST dividends in the backtests; deployed 20261204-010143)
 - Health: no failed runs in either repo. Item: the BIST daily backtests used closes not adjusted for cash dividends (audit B15), so dividend payers looked worse.
 - `daily-prices.py` now stores Yahoo's cash-dividend events. `research/dividends.py` applies a backward total-return adjustment (no look-ahead: a later dividend never changes a ratio of earlier prices). The raw close (`craw`) is kept for traded value, liquidity cuts, capacity and market cap. Implausible events are skipped and counted: 1,106 of 1,108 applied in 308 shares. Checked against KAP notices since 2026-07-27: 36 of 48 matched, 29 within 2%, median difference 0.
 - Effect on the same cache (old code vs new): factor Q5 composite +25.6% → +28.6% a year, spread t 1.85 → 2.02; value Q5 +15.7% → +17.7%; quality +16.9% → +19.3%; low volatility +16.7% → +18.8%. Classes unchanged. Screens: low volatility +0.45 → +0.54%/month, RSI2 −0.54 → +0.04, 52-week high +2.34 → +2.12. Indicator lab: in-sample tested 15 → 16 (Leviathan Liquidity Sniper, a negative signal); other classes unchanged.
