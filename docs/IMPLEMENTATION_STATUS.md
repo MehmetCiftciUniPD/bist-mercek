@@ -382,7 +382,7 @@ Noted, not changed:
 - Tests: `test_point_in_time.py` (bonus timing both ways, inconsistent rows), `test_dividends.py` (index weights, no later prices, factor compounding); pytest 224; smoke test; browser check of the notes.
 
 
-## Round 2026-12-04 03:18 UTC (scheduled; BIST factor test sell side; deployed STAMP)
+## Round 2026-12-04 03:18 UTC (scheduled; BIST factor test sell side; deployed 20261204-032652)
 - Health: no failed runs. The only warning, the CNBC-e list (24 days), has no code fault: the scheduled CI has not run since 18:28 UTC on 2026-12-03 (GitHub fires the schedule irregularly), so the idle-source record (`checked`) added at 21:18 UTC is not in the data yet.
 - Item (next action 14, audit B14): the factor test sold a holding leaving its quintile at the next close even at the lower limit. Now (`quant.exit_return`, quant@6) the sell waits for the first close off the limit or after a halt (marked at the last close if the data end), and the difference to the rebalance price is booked in that period.
 - Effect on the same cache: 1.0% of sells waited, none unsold; reversal Q1 +29.3% → +27.5% a year, composite spread NW t 1.93 → 1.92, momentum 1.40 → 1.37; no class changed.
