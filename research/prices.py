@@ -8,6 +8,7 @@ kept and the script exits with an error.
 """
 import json
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -92,11 +93,27 @@ def parse(raw):
     return list(market.values())
 
 
+WAITS = (30, 90)   # seconds before the 2nd and 3rd attempt
+
+
+def fetch(url, opener=urlopen, sleep=time.sleep):
+    """The page's HTML. A timeout or connection error is retried after WAITS (2026-12-04: one read timeout
+    lost the day's prices and score card); the last error is raised when every attempt fails."""
+    request = Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'tr-TR,tr;q=0.9'})
+    for attempt, wait in enumerate((0,) + WAITS):
+        if wait:
+            print(f'{attempt + 1}. deneme {wait} sn sonra', file=sys.stderr)
+            sleep(wait)
+        try:
+            with opener(request, timeout=90) as response:
+                return response.read().decode('utf-8', 'replace')
+        except (TimeoutError, OSError) as error:   # URLError and socket timeouts are OSError
+            last = error
+    raise last
+
+
 def main():
-    request = Request(SOURCE, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'tr-TR,tr;q=0.9'})
-    with urlopen(request, timeout=90) as response:
-        raw = response.read().decode('utf-8', 'replace')
-    companies = parse(raw)
+    companies = parse(fetch(SOURCE))
     baseline = {c['code'] for c in json.loads(BASELINE.read_text())['companies']}
     priced = [c for c in companies if c.get('price')]
     known = sum(c['code'] in baseline for c in priced)
