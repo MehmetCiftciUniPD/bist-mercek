@@ -8,6 +8,7 @@ starts in September 2021) the old calendar estimate is kept and counted, so
 the output can say how much of a backtest rests on estimates.
 """
 import json
+import math
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -110,11 +111,36 @@ class Shares:
                 if abs(est / now - 1) > 0.02:
                     self.rejected.append(code)
                     del self.rows[code]
+        # Bonus timing: two consecutive statements with the same paid-in capital and a split dated between them
+        # means one of them is on the wrong side of the split. Either the earlier one already holds the bonus
+        # (registered before its ex-date: LINK 2025/12, then 41:1 on 2026-03-16) and would count it twice, or the
+        # later one does not hold it yet (registered after the period end: AZTEK 2025/12, 10:1 on 2025-12-01).
+        # The next statement (or today's count after the last one) decides: the row is corrected by the ratio.
+        self.correction = {}
+        for code, rows in self.rows.items():
+            for k in range(len(rows) - 1):
+                (pa, na), (pb, nb) = rows[k], rows[k + 1]
+                r = 1.0
+                for d, ratio in self.splits.get(code, []):
+                    if period_end_day(pa) < d <= period_end_day(pb):
+                        r *= ratio
+                if not na or abs(nb / na - 1) > 0.01 or abs(math.log(r)) < math.log(1.05):
+                    continue
+                scaled_b = nb * self._factor(code, pb)
+                if k + 2 < len(rows):
+                    pc, nc = rows[k + 2]
+                    ref = nc * self._factor(code, pc)
+                else:
+                    ref = (current or {}).get(code, 0) * self.unit
+                if ref > 0 and abs(math.log(ref / (scaled_b * r))) < abs(math.log(ref / scaled_b)):
+                    self.correction.setdefault(code, {})[pb] = r          # the later row misses the split
+                else:
+                    self.correction.setdefault(code, {})[pa] = 1 / r      # the earlier row already holds it
         # Consistency: on today's split-adjusted scale a company's share count does not shrink to under half
         # (a capital decrease large enough for that moves the price and starts the series anew, price_checks.py).
-        # A row more than twice a later row has a split ratio Yahoo reports but did not apply to the closes
-        # (TNZTP 2025-03-06 763,587:1), or a bonus already in the statement before its ex-date (LINK 2025/12,
-        # then 41:1 on 2026-03-16). Such rows are not used: value() returns None and the caller falls back.
+        # A row still more than twice a later one has a split ratio Yahoo reports but did not apply to the closes
+        # (TNZTP 2025-03-06 763,587:1) or a unit error (INTEM, OYAYO, KBORU). Such rows are not used: value()
+        # returns None and the caller falls back to today's count (counted).
         self.inconsistent = {}
         for code, rows in self.rows.items():
             later = float('inf')
@@ -127,7 +153,7 @@ class Shares:
 
     def _factor(self, code, period):
         end = period_end_day(period)
-        factor = 1.0
+        factor = self.correction.get(code, {}).get(period, 1.0) if hasattr(self, 'correction') else 1.0
         for d, ratio in self.splits.get(code, []):
             if d > end:
                 factor *= ratio
@@ -149,5 +175,6 @@ class Shares:
 
     def summary(self):
         return {'pointInTime': self.used, 'fallbackCurrent': self.missing, 'rejected': sorted(self.rejected),
+                'corrected': {c: {p: round(r, 4) for p, r in sorted(v.items())} for c, v in sorted(self.correction.items())},
                 'inconsistent': {c: sorted(v) for c, v in sorted(self.inconsistent.items())},
                 'rule': 'son bilinen bilançonun ödenmiş sermayesi x dönem sonundan sonraki bölünme/bedelsiz oranları; yoksa bugünkü pay sayısı'}

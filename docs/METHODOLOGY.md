@@ -32,12 +32,17 @@ signal; nothing is estimated silently; results that use estimates say how many.
 - **Shares outstanding.** `share-history.py` reads paid-in capital (1 TL nominal per share) per
   period; `point_in_time.Shares` scales it by Yahoo split and bonus-issue ratios after the
   period end and checks it against today's share count (within 2%). Market value at a past
-  date = that date's close × that date's shares. A stored count that, on today's split-adjusted
-  scale, is more than twice a later one is not used (the caller falls back to today's count, counted
-  in `fallbackCurrent`): on 2026-12-04 Yahoo listed a 763,587:1 split for TNZTP it never applied to the
-  closes (past market caps 10^5 too high, the largest company in every size ranking) and LINK's 41:1
-  bonus was already in its 2025/12 capital before the ex-date. 20 companies have such rows
-  (`shares.inconsistent` in screens.json and quant.json).
+  date = that date's close × that date's shares. Bonus timing: when two consecutive statements have
+  the same paid-in capital and a split is dated between them, one is on the wrong side of the split:
+  the earlier one already holds the bonus (registered before the ex-date: LINK 2025/12, 41:1 on
+  2026-03-16) or the later one does not yet (AZTEK 2025/12, 10:1 on 2025-12-01). The next statement,
+  or today's count after the last one, decides, and that row is corrected by the ratio (23 companies,
+  `shares.corrected`). A stored count still more than twice a later one on the same scale is not used
+  and the caller falls back to today's count (counted in `fallbackCurrent`; `shares.inconsistent`, 6
+  companies): Yahoo lists a 763,587:1 split for TNZTP that it never applied to the closes, which made
+  TNZTP's past market cap 7.6 × 10^5 too high and the largest company in every size ranking. Remaining
+  falls of up to 1.6× are left (AYGAZ and PAMEL are real capital decreases; ESEN, NATEN and AGESA
+  differ from Yahoo's ratio by about 1.5×).
 - **Index membership (ABD).** `abd-mercek/research/membership.py` reconstructs the S&P 500 of
   every date. It uses today's members with their addition dates and Wikipedia's dated changes
   table (CC BY-SA, last revision that has it), plus the names removed after that revision.
@@ -102,7 +107,10 @@ signal; nothing is estimated silently; results that use estimates say how many.
   ex-date XU100 is multiplied by 1 + the dividend yield of the 100 largest shares, weighted by market
   cap (ranked on the first session of each month with point-in-time share counts, drifting with the
   traded close until the session before). XU100 itself uses free-float weights and quarterly members,
-  so this matches the level of the index's dividend yield, not its exact timing. Estimate by year:
+  so this matches the level of the index's dividend yield, not its exact timing; full market cap gives
+  low-float shares without dividends more weight (QNBTR, about 9% in March 2026), so recent years are
+  if anything understated. The candidates are today's listed shares. The factor test applies the
+  dividends up to each weekly close (the bar is dated on its last session). Estimate by year:
   2022 4.1%, 2023 3.0%, 2024 2.7%, 2025 2.4%; check: over the year to 2026-12-03 the estimate is
   +1.73%, while Borsa İstanbul's return index rose 1.6 points more than XU100 (+0.26% vs −1.35%,
   doviz.com's public page; its weekly change equals XU100's, +1.35%). Betas use the price index, like

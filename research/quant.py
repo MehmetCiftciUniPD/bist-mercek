@@ -475,12 +475,14 @@ def main():
             up = locks.get(code, np.zeros(len(days), bool))   # no high / low data: only the halt test applies
             return execution.buy_at(np.asarray(days), np.asarray(cs, float), up, sessions[k]) is not None
     # XU100 is a price index; the holding returns include dividends: add the index's estimated dividends up to each
-    # weekly close (the bar dated g closes by g + 6). Betas above stay on the price index, like the weekly share prices.
+    # weekly close (price-history.py dates a weekly bar on its last session, so up to day g itself; a later ex-date's
+    # price drop is in the next bar). Betas above stay on the price index, like the weekly share prices.
     xu_bt, index_div = xu, None
     if DAILY.exists():
-        pit = point_in_time.Shares(point_in_time.Availability(), current=shares, unit=1e6)   # own counters
-        index_div = dividends.index_yield(daily, lambda c, d: pit.value(c, d) or shares.get(c))
-        xu_bt = [x * f if x else x for x, f in zip(xu, dividends.total_return_factor([g + 6 for g in grid], index_div))]
+        listed = {c: m['marketCap'] / m['price'] for c, m in market.items() if m.get('price') and m.get('marketCap')}   # every share, as screens.py
+        pit = point_in_time.Shares(point_in_time.Availability(), current=listed, unit=1e6)   # own counters
+        index_div = dividends.index_yield(daily, lambda c, d: pit.value(c, d) or listed.get(c))
+        xu_bt = [x * f if x else x for x, f in zip(xu, dividends.total_return_factor(grid, index_div))]
     bt = backtest(grid, px, codes, rows_of, shares, xu_bt, usd, sector, adv, fill, buyable if fill else None)
     if index_div is not None:
         bt['benchmark'] = {'name': 'XU100 + tahmini temettü', **dividends.index_summary(index_div)}

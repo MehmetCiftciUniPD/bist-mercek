@@ -80,7 +80,9 @@ def index_yield(daily, shares_at, top=INDEX_TOP):
     on the first session of each month, weighted by market cap and drifting with the traded close until the
     session before the ex-date. Its dividend return on a day is the weighted sum of the members' dividend yields
     (`divYield` from adjust()). XU100 itself weights by free-float market cap and changes members quarterly, so
-    this is an approximation of the level of the index's dividend yield, not of its exact timing."""
+    this is an approximation of the level of the index's dividend yield, not of its exact timing. Prices,
+    ranking dates and dividends are point in time; the weights are not strictly: the candidates are today's
+    listed shares, and a share without a usable point-in-time count uses today's (`shares_at`)."""
     cal = sorted({int(d) for s in daily.values() for d in s['d']})
     start, month = {}, None
     for d in cal:                                   # first session of each month

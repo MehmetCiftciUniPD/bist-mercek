@@ -57,25 +57,32 @@ def test_shares_point_in_time_with_bonus_after_period_end(tmp_path):
     assert s.summary()['fallbackCurrent'] == 1
 
 
-def test_shares_reject_a_count_above_twice_a_later_one(tmp_path):
-    """TNZTP: Yahoo reports a 763,587:1 split it never applied to the closes; LINK: a bonus already in the
-    2025/12 capital, then 41:1 on its ex-date. Both inflated past market caps by up to 10^5 (2026-12-04)."""
+def test_shares_bonus_timing_is_corrected_and_inconsistent_counts_are_not_used(tmp_path):
+    """TNZTP: Yahoo reports a 763,587:1 split it never applied to the closes (past market cap 7.6 x 10^5 too high);
+    LINK: a 41:1 bonus already in the 2025/12 capital before its ex-date; AZTEK: a 10:1 split on 2025-12-01 not yet
+    in the 2025/12 capital (2026-12-04)."""
     import json
     sh = tmp_path / 's.json'; sp = tmp_path / 'p.json'
     sh.write_text(json.dumps({'companies': {
         'BAD': {'2023/12': 128.0, '2025/9': 400.0},
         'BON': {'2025/9': 10.0, '2025/12': 410.0, '2026/6': 410.0},
+        'LAG': {'2025/9': 100.0, '2025/12': 100.0, '2026/6': 1000.0},
         'OK': {'2023/12': 100.0, '2025/9': 300.0}}}))
     sp.write_text(json.dumps({'companies': {'BAD': [[20153, 763587.0]],          # 2025-03-06
                                             'BON': [[20528, 41.0]],              # 2026-03-16
+                                            'LAG': [[20423, 10.0]],              # 2025-12-01
                                             'OK': [[20153, 2.0]]}}))             # bonus plus a rights issue
     av = pit.Availability(pubs={c: {'2023/12': datetime(2024, 3, 1), '2025/9': datetime(2025, 11, 1),
-                                    '2025/12': datetime(2026, 3, 1), '2026/6': datetime(2026, 8, 1)} for c in ('BAD', 'BON', 'OK')})
+                                    '2025/12': datetime(2026, 3, 1), '2026/6': datetime(2026, 8, 1)} for c in ('BAD', 'BON', 'LAG', 'OK')})
     s = pit.Shares(av, sh, sp)
     assert s.value('BAD', date(2024, 6, 1)) is None                 # 128 x 763,587 > 2 x 400: not used
     assert s.value('BAD', date(2025, 12, 1)) == 400.0
     assert s.value('BON', date(2025, 12, 1)) == 410.0               # 10 x 41
-    assert s.value('BON', date(2026, 4, 1)) is None                 # 410 x 41: the bonus counted twice
+    assert abs(s.value('BON', date(2026, 4, 1)) - 410.0) < 1e-9     # 410 already holds the 41:1 bonus
     assert s.value('BON', date(2026, 9, 1)) == 410.0
+    assert s.value('LAG', date(2025, 12, 1)) == 1000.0              # 100 x 10 (split after September)
+    assert s.value('LAG', date(2026, 4, 1)) == 1000.0               # 2025/12 does not hold the split yet: x 10
     assert s.value('OK', date(2024, 6, 1)) == 200.0                 # 100 x 2 < 300: a rights issue followed
-    assert s.summary()['inconsistent'] == {'BAD': ['2023/12'], 'BON': ['2025/12']}
+    summary = s.summary()
+    assert summary['inconsistent'] == {'BAD': ['2023/12']}
+    assert summary['corrected'] == {'BON': {'2025/12': round(1 / 41, 4)}, 'LAG': {'2025/12': 10.0}}
