@@ -373,6 +373,14 @@ Noted, not changed:
 - Data-edge fix: the cache had a 3 Dec bar for only 3 of 628 shares (Yahoo lag), so the backtest calendar ended on a near-empty session (370 "unsold" sells; 16 after the fix). `price_checks.on_market_days` keeps only market days (at least 100 shares trading).
 - Open: BIST 100 is a price index (Yahoo has no total-return version), so comparisons with it are optimistic by its dividend yield; the equal-weight universe comparison is like for like. Dividends are gross (no withholding tax). The weekly series (charts, strategy builder, event study) remain price-only.
 - Tests: `tests/test_dividends.py` (adjustment math, skip guards, no look-ahead, trim, market days); pytest 221; smoke test; browser check of the three notes. dogrulayici: release OK, no HIGH/MEDIUM; its six LOW items fixed (KAP-check wording, guard margin 0.11, market days before the adjustment, notes on adjusted technical levels).
+
+## Round 2026-12-04 01:10 UTC (owner: "devam et"; estimated total-return BIST 100; share-count fix; deployed STAMP)
+- Source search: Borsa İstanbul publishes a return index (XU100_CFNNTLTL), but Yahoo has only today's quote, İş Yatırım's chart service does not carry it, and doviz.com's history needs a hidden access token (not used). So `dividends.index_yield` estimates it: on each ex-date, the market-cap-weighted dividend yield of the 100 largest shares (point-in-time share counts, monthly ranking). Check: +1.73% over the year to 2026-12-03 against the published 1.6-point gap (doviz.com public page: return index +0.26%, XU100 −1.35%).
+- Found on the way: the estimate first showed 0.01% for 2024 because TNZTP took 99.7% of the weight. Yahoo lists a 763,587:1 TNZTP split it never applied to the closes, and `point_in_time.Shares` multiplied the share count by it (past market cap about 10^5 too high; the largest company in every size ranking). `Shares` now drops a stored count above twice a later one on the same scale (20 companies, e.g. LINK's bonus already in the 2025/12 capital); the caller falls back to today's count, counted.
+- Effect (old release vs new, same cache): factor-test BIST 100 +19.3% → +22.4% a year; periods beating it fall 2–8 points (composite 57% → 55%); screens vs XU100 about −0.21 points a month each, vs the universe unchanged except Graham (−0.16 → −0.18). Classes unchanged.
+- Tests: `test_point_in_time.py` (inconsistent rows), `test_dividends.py` (index weights, no later prices, factor compounding); pytest 224.
+
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
@@ -431,5 +439,5 @@ Financial and statistical correctness first (master prompt §27); states use §2
 10. BIST shares delisted from Borsa İstanbul are still missing from the backtests (no free source of delisted prices yet); every lab page states this.
 11. **ABD statement vintages (audit A8)** — Done (round of 2026-12-03; ABD 20261203-132614): `vintages.py` keeps every version of every Yahoo period (new, filled, revised; dated by retrieval day) in `statement-vintages.json`, with an `as_of()` reader. A store the previous run had is never restarted silently, and the data branch is not replaced without it (validator finding). Versions start with the next ABD CI run; earlier restatements cannot be recovered.
 12. **ABD SEC Form 4 / 13F and the SEC Company Facts vs Yahoo validation** — Blocked: the owner must set `SEC_USER_AGENT` (SEC requires contact details in the User-Agent).
-13. **BIST total-return benchmark** — The daily backtests include dividends (round of 2026-12-04), but BIST 100 is a price index. Next: find a free, citable BIST 100 total-return (getiri endeksi) series, or build one from the index's member dividends, and compare against it; until then the pages state the bias.
+13. **BIST total-return benchmark** — Done as an estimate (round of 2026-12-04 01:10 UTC): no free history of Borsa İstanbul's return index (XU100_CFNNTLTL); XU100 plus the 100 largest shares' dividends, checked against the published one-year gap. Switch to the official series if a free, citable source appears.
 14. **BIST factor test sell side** — The factor test checks only the buy side of the limit rule (audit B14).

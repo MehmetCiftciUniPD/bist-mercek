@@ -489,6 +489,11 @@ def main():
         xu = xu100_daily()
     except OSError:
         xu = {}
+    # XU100 is a price index; the backtests are total return: add the index's estimated dividends (dividends.py)
+    pit = point_in_time.Shares(point_in_time.Availability(), current=shares, unit=1e6)   # own counters: not in the summary
+    index_div = dividends.index_yield(daily, lambda c, d: pit.value(c, d) or shares.get(c))
+    xu_days = sorted(xu)
+    xu = {d: xu[d] * f for d, f in zip(xu_days, dividends.total_return_factor(xu_days, index_div))}
     cal = np.array(sorted({int(d) for x in ind.values() for d in x['d']}))
     starts = [d for i, d in enumerate(cal) if i > 0 and (EPOCH + timedelta(days=int(d))).month != (EPOCH + timedelta(days=int(cal[i - 1]))).month]
     results = {s[0]: [] for s in SCREENS}
@@ -595,10 +600,11 @@ def main():
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Mali tablolar KAP ilk yayımından bir gün sonra kullanılır; 2021 öncesi tarih tahminidir.',
                                           'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).',
-                                          'Getiriler brüt nakit temettü dahildir (Yahoo temettü kayıtları; stopaj düşülmez); XU100 fiyat endeksidir, ona göre fark endeksin temettü verimi kadar iyimserdir; teknik seviyeler düzeltilmiş fiyatla hesaplanır.'])
+                                          'Getiriler brüt nakit temettü dahildir (Yahoo temettü kayıtları; stopaj düşülmez); XU100\'e tahmini temettü eklenir (en büyük 100 hisse; Borsa İstanbul getiri endeksinin ücretsiz geçmişi yok); teknik seviyeler düzeltilmiş fiyatla hesaplanır.'])
     OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
                                'costPerSide': COST_SIDE, 'execution': {'entryLag': execution.ENTRY_LAG, 'scenarios': execution.SCENARIOS, 'limitLock': execution.LOCK,
                                                                        'participation': execution.PARTICIPATION, 'dividends': DIVIDENDS},
+                               'benchmark': {'name': 'XU100 + tahmini temettü', **dividends.index_summary(index_div)},
                                'hypotheses': len(tested),
                                'asOf': (EPOCH + timedelta(days=last_day)).isoformat(), 'universe': len(liquid or []),
                                'hold': HOLD, 'liquidityCut': LIQ_CUT, 'availability': AVAILABILITY.summary(), 'shares': SHARES.summary() if SHARES else None, 'screens': out}, ensure_ascii=False, separators=(',', ':')) + '\n')

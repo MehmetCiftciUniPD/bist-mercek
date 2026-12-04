@@ -71,6 +71,9 @@ def period_end_day(period):
     return (end - date(1970, 1, 1)).days
 
 
+MAX_SHRINK = 2.0   # a stored count above twice a later one (same split-adjusted scale) is inconsistent
+
+
 class Shares:
     """Point-in-time share count in today's split-adjusted units.
 
@@ -107,6 +110,28 @@ class Shares:
                 if abs(est / now - 1) > 0.02:
                     self.rejected.append(code)
                     del self.rows[code]
+        # Consistency: on today's split-adjusted scale a company's share count does not shrink to under half
+        # (a capital decrease large enough for that moves the price and starts the series anew, price_checks.py).
+        # A row more than twice a later row has a split ratio Yahoo reports but did not apply to the closes
+        # (TNZTP 2025-03-06 763,587:1), or a bonus already in the statement before its ex-date (LINK 2025/12,
+        # then 41:1 on 2026-03-16). Such rows are not used: value() returns None and the caller falls back.
+        self.inconsistent = {}
+        for code, rows in self.rows.items():
+            later = float('inf')
+            for period, n in reversed(rows):
+                scaled = n * self._factor(code, period)
+                if scaled > MAX_SHRINK * later:
+                    self.inconsistent.setdefault(code, set()).add(period)
+                else:
+                    later = min(later, scaled)
+
+    def _factor(self, code, period):
+        end = period_end_day(period)
+        factor = 1.0
+        for d, ratio in self.splits.get(code, []):
+            if d > end:
+                factor *= ratio
+        return factor
 
     def value(self, code, day):
         """day: datetime.date or day number."""
@@ -116,14 +141,13 @@ class Shares:
             self.missing += 1
             return None
         period, shares = known[-1]
-        end = period_end_day(period)
-        factor = 1.0
-        for d, ratio in self.splits.get(code, []):
-            if d > end:
-                factor *= ratio
+        if period in self.inconsistent.get(code, ()):
+            self.missing += 1
+            return None
         self.used += 1
-        return shares * factor / self.unit
+        return shares * self._factor(code, period) / self.unit
 
     def summary(self):
         return {'pointInTime': self.used, 'fallbackCurrent': self.missing, 'rejected': sorted(self.rejected),
+                'inconsistent': {c: sorted(v) for c, v in sorted(self.inconsistent.items())},
                 'rule': 'son bilinen bilançonun ödenmiş sermayesi x dönem sonundan sonraki bölünme/bedelsiz oranları; yoksa bugünkü pay sayısı'}

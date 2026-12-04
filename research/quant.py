@@ -474,7 +474,16 @@ def main():
             days, cs = closes[code]
             up = locks.get(code, np.zeros(len(days), bool))   # no high / low data: only the halt test applies
             return execution.buy_at(np.asarray(days), np.asarray(cs, float), up, sessions[k]) is not None
-    bt = backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill, buyable if fill else None)
+    # XU100 is a price index; the holding returns include dividends: add the index's estimated dividends up to each
+    # weekly close (the bar dated g closes by g + 6). Betas above stay on the price index, like the weekly share prices.
+    xu_bt, index_div = xu, None
+    if DAILY.exists():
+        pit = point_in_time.Shares(point_in_time.Availability(), current=shares, unit=1e6)   # own counters
+        index_div = dividends.index_yield(daily, lambda c, d: pit.value(c, d) or shares.get(c))
+        xu_bt = [x * f if x else x for x, f in zip(xu, dividends.total_return_factor([g + 6 for g in grid], index_div))]
+    bt = backtest(grid, px, codes, rows_of, shares, xu_bt, usd, sector, adv, fill, buyable if fill else None)
+    if index_div is not None:
+        bt['benchmark'] = {'name': 'XU100 + tahmini temettü', **dividends.index_summary(index_div)}
     bt['entry'] = 'ertesi seans kapanışı (günlük veri)' if fill else 'haftalık kapanış (günlük veri yok)'
 
     meta = contract.envelope('BIST', as_of=day(grid[last]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
@@ -483,7 +492,7 @@ def main():
                              methodology='quant@5',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.',
-                                          'Elde tutma getirileri brüt nakit temettü dahildir; XU100 fiyat endeksidir (temettüsüz), fark bu kadar iyimserdir.'])
+                                          'Elde tutma getirileri brüt nakit temettü dahildir; XU100\'e tahmini temettü eklenir (en büyük 100 hisse), Borsa İstanbul getiri endeksi değildir.'])
     OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'asOf': day(grid[last]).isoformat(),
                                'method': {'step': STEP, 'liquidityCut': LIQUIDITY_CUT, 'availability': AVAILABILITY.summary(), 'shares': SHARES.summary() if SHARES else None, 'dividends': div_info},
                                'risk': risk, 'scores': today, 'backtest': bt}, ensure_ascii=False, separators=(',', ':')) + '\n')

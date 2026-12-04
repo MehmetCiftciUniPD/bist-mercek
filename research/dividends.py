@@ -27,11 +27,12 @@ BIG, MAX_GAIN = 0.05, 0.11   # 0.11: a limit-up ex-date can reach +10.01% after 
 
 
 def adjust(series):
-    """(adjusted series, applied, skipped): a copy with c, o, h, l scaled for the dividends and `craw` added."""
+    """(adjusted series, applied, skipped): a copy with c, o, h, l scaled for the dividends, `craw` (the traded
+    close) and `divYield` added."""
     d = series['d']
     c = np.asarray(series['c'], float)
     factor = np.ones(len(d))
-    applied, skipped = 0, 0
+    applied, skipped, yields = 0, 0, {}
     for day, amount in series.get('divs') or []:
         i = int(np.searchsorted(d, day))          # the ex-date bar, or the first bar after it
         if i >= len(d):
@@ -44,9 +45,11 @@ def adjust(series):
             skipped += 1
             continue
         factor[:i] *= 1 - amount / c[i - 1]
+        yields[int(d[i])] = yields.get(int(d[i]), 0.0) + y
         applied += 1
     out = dict(series)
     out['craw'] = list(series['c'])
+    out['divYield'] = yields                      # {ex-date bar: amount / previous close}, applied events only (a dict: never sliced)
     for key in ('c', 'o', 'h', 'l'):
         if key in series:
             out[key] = list(np.asarray(series[key], float) * factor)
@@ -64,3 +67,85 @@ def adjust_all(daily):
         shares += a > 0
     return out, {'shares': shares, 'applied': applied, 'skipped': skipped,
                  'source': 'Yahoo Finance (events=div)' if any('divs' in s for s in daily.values()) else None}
+
+
+INDEX_TOP = 100
+
+
+def index_yield(daily, shares_at, top=INDEX_TOP):
+    """{ex-date: dividend return of a BIST 100 proxy}. Estimate for a total-return benchmark: Yahoo has XU100
+    only as a price index, and Borsa İstanbul's return index (XU100_CFNNTLTL) has no free history.
+
+    The proxy holds the `top` shares by market cap (traded close x point-in-time shares, `shares_at(code, day)`)
+    on the first session of each month, weighted by market cap and drifting with the traded close until the
+    session before the ex-date. Its dividend return on a day is the weighted sum of the members' dividend yields
+    (`divYield` from adjust()). XU100 itself weights by free-float market cap and changes members quarterly, so
+    this is an approximation of the level of the index's dividend yield, not of its exact timing."""
+    cal = sorted({int(d) for s in daily.values() for d in s['d']})
+    start, month = {}, None
+    for d in cal:                                   # first session of each month
+        m = (np.datetime64('1970-01-01') + np.timedelta64(d, 'D')).astype('datetime64[M]')
+        if m != month:
+            start[m], month = d, m
+    starts = sorted(start.values())
+    pos = {c: {int(d): i for i, d in enumerate(s['d'])} for c, s in daily.items()}
+    events = {}
+    for c, s in daily.items():
+        for d, y in (s.get('divYield') or {}).items():
+            events.setdefault(int(d), []).append((c, y))
+    ranked = {}
+
+    def members(m):
+        if m not in ranked:
+            caps = {}
+            for c, s in daily.items():
+                i = pos[c].get(m)
+                n = shares_at(c, m) if i is not None else None
+                if n and s['craw'][i] > 0:
+                    caps[c] = s['craw'][i] * n
+            ranked[m] = dict(sorted(caps.items(), key=lambda kv: -kv[1])[:top])
+        return ranked[m]
+
+    out = {}
+    for t in sorted(events):
+        k = int(np.searchsorted(starts, t, side='left')) - 1   # the last month start strictly before t
+        if k < 0:
+            continue
+        m = starts[k]
+        caps = members(m)
+        if len(caps) < top // 2:
+            continue
+        weight, total = {}, 0.0
+        for c, cap in caps.items():
+            s, p = daily[c], pos[c]
+            j = int(np.searchsorted(s['d'], t, side='left')) - 1   # the share's last session before t
+            if j < p[m]:
+                continue
+            w = cap * s['craw'][j] / s['craw'][p[m]]
+            weight[c] = w
+            total += w
+        if total > 0:
+            out[t] = sum(weight[c] * y for c, y in events[t] if c in weight) / total
+    return out
+
+
+def total_return_factor(days, dividend):
+    """Cumulative (1 + dividend return) up to and including each day in `days` (sorted day numbers)."""
+    ex = sorted(dividend)
+    out, f, k = [], 1.0, 0
+    for d in days:
+        while k < len(ex) and ex[k] <= d:
+            f *= 1 + dividend[ex[k]]
+            k += 1
+        out.append(f)
+    return out
+
+
+def index_summary(dividend):
+    """Calendar-year dividend return (%) of the index proxy, for the outputs."""
+    years = {}
+    for d, v in dividend.items():
+        y = str((np.datetime64('1970-01-01') + np.timedelta64(int(d), 'D')).astype('datetime64[Y]'))
+        years[y] = years.get(y, 1.0) * (1 + v)
+    return {'top': INDEX_TOP, 'exDates': len(dividend), 'byYear': {y: round((f - 1) * 100, 2) for y, f in sorted(years.items())},
+            'rule': 'XU100 fiyat endeksi x (1 + en büyük 100 hissenin piyasa değeri ağırlıklı temettü verimi), her temettü gününde; tahmin'}

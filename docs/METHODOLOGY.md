@@ -32,7 +32,12 @@ signal; nothing is estimated silently; results that use estimates say how many.
 - **Shares outstanding.** `share-history.py` reads paid-in capital (1 TL nominal per share) per
   period; `point_in_time.Shares` scales it by Yahoo split and bonus-issue ratios after the
   period end and checks it against today's share count (within 2%). Market value at a past
-  date = that date's close × that date's shares.
+  date = that date's close × that date's shares. A stored count that, on today's split-adjusted
+  scale, is more than twice a later one is not used (the caller falls back to today's count, counted
+  in `fallbackCurrent`): on 2026-12-04 Yahoo listed a 763,587:1 split for TNZTP it never applied to the
+  closes (past market caps 10^5 too high, the largest company in every size ranking) and LINK's 41:1
+  bonus was already in its 2025/12 capital before the ex-date. 20 companies have such rows
+  (`shares.inconsistent` in screens.json and quant.json).
 - **Index membership (ABD).** `abd-mercek/research/membership.py` reconstructs the S&P 500 of
   every date. It uses today's members with their addition dates and Wikipedia's dated changes
   table (CC BY-SA, last revision that has it), plus the names removed after that revision.
@@ -90,9 +95,18 @@ signal; nothing is estimated silently; results that use estimates say how many.
   instalments (Yahoo lists each payment) and 14 have no Yahoo event (ex-date still ahead, or missing at
   Yahoo: that return is understated, with no look-ahead). Eight ex-dates turn into exact upper-limit
   closes on the adjusted base (e.g. DOAS 2022-11-14), which confirms the date alignment. Dividends are gross:
-  withholding tax is not deducted. BIST 100 (Yahoo `XU100.IS`) is a price index; no total-return
-  version is available from the same source, so a comparison against it is optimistic by the index's
-  dividend yield. The comparison against the equal-weight universe is like for like. The weekly
+  withholding tax is not deducted. BIST 100 (Yahoo `XU100.IS`) is a price index, and Borsa
+  İstanbul's return index (XU100_CFNNTLTL) has no free history (Yahoo has only today's quote, İş
+  Yatırım's chart service does not carry it, doviz.com's history needs a hidden access token, not used).
+  The benchmark is therefore an estimate (`dividends.index_yield`, screens and factor test): on each
+  ex-date XU100 is multiplied by 1 + the dividend yield of the 100 largest shares, weighted by market
+  cap (ranked on the first session of each month with point-in-time share counts, drifting with the
+  traded close until the session before). XU100 itself uses free-float weights and quarterly members,
+  so this matches the level of the index's dividend yield, not its exact timing. Estimate by year:
+  2022 4.1%, 2023 3.0%, 2024 2.7%, 2025 2.4%; check: over the year to 2026-12-03 the estimate is
+  +1.73%, while Borsa İstanbul's return index rose 1.6 points more than XU100 (+0.26% vs −1.35%,
+  doviz.com's public page; its weekly change equals XU100's, +1.35%). Betas use the price index, like
+  the weekly share prices. The comparison against the equal-weight universe needs no estimate. The weekly
   closes (price-history.json) used for factor signals and the browser tools are not dividend-adjusted.
   Technical levels in screens and the indicator lab (52-week high, moving averages, Donchian, RSI) are
   computed on the adjusted prices, so after a dividend a share can be within 5% of its adjusted 52-week
