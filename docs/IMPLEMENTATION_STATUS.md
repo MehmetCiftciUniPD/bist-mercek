@@ -400,6 +400,11 @@ Noted, not changed:
 - Effect on the same cache: none (every curve identical to quant@6; no halt longer than a week in the current daily cache).
 - Tests: `tests/test_quant_class.py` (executor on fixtures: halt, lower limit, data end; a halted Q5 holding kept and valued at its next trade); pytest 228; smoke test in the release. Validator agent not run (owner's usage rule; results unchanged).
 
+## Round 2026-12-04 12:18 UTC (scheduled; ABD backtest delisting returns; deployed ABD 20261204-122432)
+- Health: no failed runs in either repo. BIST: no scheduled run has fired since 06:54 UTC (GitHub's irregular schedule; `workflow_dispatch` is not used), so the published `quant.json` is still quant@3 until the next full run; data health 28/29, only the known idle CNBC-e list.
+- Item (next action 16): ABD `execution.delisting_exit` (backtest@7). On the 2026-12-04 cache nothing changes: the 9 departed series that end before the cache's end are either outside their membership window or (EA, acquired 2026-08-05) hold a single quote, so they are unpriced. The rule guards the case the docstring described.
+- Tests: ABD `tests/test_execution.py` (acquired mid-month: last close booked once; a long halt stays unknown), a series stopping within 21 sessions of the data end left unknown); ABD pytest 118. dogrulayici: release OK, no HIGH/MEDIUM; its LOW finding (a halt at the data end looked like a delisting) fixed with the 21-session wait.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
@@ -461,4 +466,5 @@ Financial and statistical correctness first (master prompt §27); states use §2
 13. **BIST total-return benchmark** — Done as an estimate (round of 2026-12-04 01:10 UTC): no free history of Borsa İstanbul's return index (XU100_CFNNTLTL); XU100 plus the 100 largest shares' dividends, checked against the published one-year gap. Switch to the official series if a free, citable source appears.
 14. **BIST factor test sell side** — Done (round of 2026-12-04 03:18 UTC, quant@6): a holding leaving its quintile waits at a lower-limit close or a halt.
 15. **BIST factor test halted holdings** — Done (round of 2026-12-04 09:17 UTC, quant@7): ranking uses information up to the rebalance only; a share with no fill after a rebalance (long halt, delisting) is valued at the close a sell placed there gets (`quant.executor`), so a holding is never dropped because of a later halt.
-16. **ABD backtest delisting returns** — A holding with no next month-end price (acquired or delisted mid-month) is left out of that month's average and the rest are reweighted (`missing` count). Value it at its last close in the month (or the deal price if a free source has it) so the month includes the delisting return.
+16. **ABD backtest delisting returns** — Done (round of 2026-12-04 12:18 UTC, ABD backtest@7): `execution.delisting_exit` gives a share whose prices end between two trade sessions its last close as the exit, instead of leaving that month out; halts stay unknown. No case in the current cache (results identical, `missingReturns` 0): acquired members such as EA have no Yahoo history while a member, so they are among the 36 unpriced names.
+17. **ABD unpriced departed members (36)** — Most are acquisitions whose Yahoo history is gone. A free, citable exit price (the deal terms in the merger announcement, or SEC filings once `SEC_USER_AGENT` is set) plus the last month-end price before removal would let them enter the backtest; until then the survivorship note stays.
