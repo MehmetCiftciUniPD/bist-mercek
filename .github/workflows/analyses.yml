@@ -77,7 +77,9 @@ jobs:
           if [ -z "$OPENROUTER_API_KEY" ]; then
             echo "::warning::OPENROUTER_API_KEY tanımlı değil; yeni analiz üretilmedi."
           else
-            python research/ai-analyses.py --limit 48
+            # AI text must not stop the financial collection after it (2026-12-04 03:21: KeyError stopped the whole night);
+            # the error stays visible in the run and health.py reports the analyses' age.
+            python research/ai-analyses.py --limit 48 || echo "::error::Yapay zekâ analizleri başarısız oldu; sonraki adımlar sürüyor."
           fi
       - name: Quant ölçülerini ve faktör testini hesapla
         if: github.event.schedule != '*/15 7-15 * * 1-5'

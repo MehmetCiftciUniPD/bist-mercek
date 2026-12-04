@@ -59,9 +59,15 @@ def label(period):
     return f"{period} ara dönem, ilk {period.split('/')[1]} ay kümülatif"
 
 
+def history(row):
+    """The full statement history of a site.companies() row. The list row's `h` keeps only year-ends, the latest
+    period and seven fields (site.py, lazy loading); the full one is in `_detail` until site.py writes co/<CODE>.json."""
+    return (row.get('_detail') or {}).get('h') or row['h']
+
+
 def prompt(row, meta):
     """One block per period: weaker models misread wide tables but not labelled lists."""
-    h = row['h']
+    h = history(row)
     lines = [f"Şirket: {row['c']} · {row['n']}", f"Sektör: {row.get('s') or 'eksik'}",
              f"Piyasa ({meta['priceDate']}): fiyat {row.get('px') or 'eksik'} TL, piyasa değeri {fmt(row.get('mc'))} milyon TL, "
              f"F/K {row.get('pe') or 'eksik'}, PD/DD {row.get('pb') or 'eksik'}", '',
@@ -107,7 +113,7 @@ def refresh_order(companies, done):
     latest period than the company now has (a new statement came out), each group by market value."""
     def stale(r):
         old = (done.get(r['c']) or {}).get('periods') or []
-        return bool(old) and old[-1] != r['h']['p'][-1]
+        return bool(old) and old[-1] != history(r)['p'][-1]
     rows = [r for r in companies if r.get('h')]
     missing = [r for r in rows if r['c'] not in done]
     outdated = [r for r in rows if r['c'] in done and stale(r)]
@@ -168,7 +174,7 @@ def main():
         # The period tags were only there to keep the model on the right column.
         answer = re.sub(r' ?\[[^\]\n]*(?:yıl sonu, 12 ay|kümülatif|Piyasa)[^\]\n]*\]', '', answer)
         done[row['c']] = {'text': answer, 'model': used, 'generatedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-                          'periods': row['h']['p']}
+                          'periods': history(row)['p']}
         save(done)
         made += 1
         print(f"{made}/{args.limit} · {row['c']} · {len(answer)} karakter · {used}", flush=True)

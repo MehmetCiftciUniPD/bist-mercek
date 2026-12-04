@@ -389,6 +389,11 @@ Noted, not changed:
 - dogrulayici: release OK (probe: 38,789 exit sells, 382 waited, exit price equals the previous period's end price). LOW wording fixed; its MEDIUM finding, older code, is next action 15.
 - Tests: `tests/test_quant_class.py` (exit return, counts, kept holdings); pytest 225; smoke test; browser check of the note.
 
+## Round 2026-12-04 06:18 UTC (scheduled; health: failed nightly run; deployed STAMP)
+- Health found the nightly analyses run of 03:21 UTC failed: `ai-analyses.py` raised `KeyError: 'basis'`. Since the lazy-loading change of 2026-11-30, the rows of `site.companies()` carry a slimmed `h` (year-ends and the latest period, seven fields, no basis) and the full history in `_detail`. The refresh rule of 2026-12-03 (rewrite an analysis when a new period appears) sent the first such row to `prompt()`. No analysis was written from the slimmed table (the newest is from 2026-11-23).
+- Fix: `ai-analyses.history()` reads the full history for the prompt, the refresh check and the stored periods. Dry run on today's data: 21 analyses due, all 21 prompts build. The workflow no longer lets an AI failure stop the financial steps after it (quant, screens and the data commit did not run that night); the error stays as an annotation and `health.py` reports the analyses' age.
+- Tests: `tests/test_ai_refresh.py` (a site row with slimmed `h` and full `_detail`); pytest 226.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
