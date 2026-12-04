@@ -1,8 +1,16 @@
 {
- "fetchedAt": "2026-12-03T21:56+03:00",
+ "fetchedAt": "2026-12-04T20:46+03:00",
  "sources": {
   "targets": "https://www.cnbce.com/borsa/borsada-hedef-fiyat-g40478",
   "ideas": "https://paratic.com"
+ },
+ "checked": {
+  "targets": {
+   "at": "2026-12-04T20:46+03:00",
+   "url": "https://www.cnbce.com/borsa/borsada-100-hisseye-403-hedef-fiyat-iste-borsa-istanbulda-en-potansiyelli-hisseler-g40478",
+   "sourceLatest": "2026-11-10",
+   "rows": 401
+  }
  },
  "targets": {
   "2026-11-10": {
@@ -3215,6 +3223,10 @@
      ]
     }
    ]
+  },
+  "https://paratic.com/pegasus-pgsus-hissesinde-dip-olusumu-sinyali-kritik-seviyeler-belirlendi/": {
+   "date": "2026-12-04",
+   "rows": []
   }
  }
 }

@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-03T21:54+03:00",
- "asOf": "2026-12-03",
+ "generatedAt": "2026-12-04T20:44+03:00",
+ "asOf": "2026-12-04",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 919
+  "records": 932
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -23383,6 +23383,323 @@
    "targets": [
     "IZMDC"
    ]
+  },
+  "1706450": {
+   "codes": [
+    "KRPLS"
+   ],
+   "published": "2026-12-04T08:53",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706450",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-03",
+     "buy": 300000.0,
+     "sell": 0.0,
+     "start": 5227556.0,
+     "end": 5527556.0,
+     "startPct": 2.99,
+     "endPct": 3.17
+    }
+   ],
+   "who": "KOROZO DIŞ TİCARET ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "03/12/2026 - 03/12/2026 tarihinde KOROPLAST TEMİZLİK AMBALAJ ÜRÜNLERİ SANAYİ VE DIŞ TİCARET A.Ş. payları ile ilgili olarak 11,19 - 11,63 TL fiyat aralığından 300.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca /ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KOROPLAST TEMİZLİK AMBALAJ ÜRÜNLERİ SANAYİ VE DIŞ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 03/12/2026 tarihi itibariyle %3,17 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 11.63,
+   "offExchange": false
+  },
+  "1706451": {
+   "codes": [
+    "KMPUR"
+   ],
+   "published": "2026-12-04T08:53",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706451",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-03",
+     "buy": 464744.0,
+     "sell": 0.0,
+     "start": 172614275.0,
+     "end": 173079019.0,
+     "startPct": 35.5,
+     "endPct": 35.6
+    }
+   ],
+   "who": "YUDA LEON MİZRAHİ",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "03.12.2026 tarihinde Kimteks Poliüretan Sanayi ve Ticaret A.Ş. payları ile ilgili olarak ortalama 10,4877 TL fiyattan 464.744 adet hisse alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Kimteks Poliüretan Sanayi ve Ticaret A.Ş. sermayesindeki paylarım 03.12.2026 tarihi itibarıyla %35,60 sınırına ulaşmıştır.",
+   "price": 10.4877,
+   "offExchange": false
+  },
+  "1706452": {
+   "codes": [
+    "ORGE"
+   ],
+   "published": "2026-12-04T08:54",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706452",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-03",
+     "buy": 399638.0,
+     "sell": 0.0,
+     "start": 76521560.78,
+     "end": 76921198.78,
+     "startPct": 19.13,
+     "endPct": 19.23
+    }
+   ],
+   "who": "NEVHAN GÜNDÜZ",
+   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "text": "03/12/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 16,59 - 16,76 TL fiyat aralığından 399.638 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 03/12/2026 tarihi itibarıyla %19,23'e ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 16.76,
+   "offExchange": false
+  },
+  "1706453": {
+   "codes": [
+    "EKSUN"
+   ],
+   "published": "2026-12-04T08:54",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706453",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-03",
+     "buy": 185599.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 75.1,
+     "endPct": 75.13
+    }
+   ],
+   "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "03/12/2026 tarihinde EKSUN GIDA TARIM SANAYİ VE TİCARET ANONİM ŞİRKETİ payları ile ilgili olarak 3,85 - 3,92 TL fiyat aralığından toplam 185.599 adet pay karşılığı 718.528,14 TL tutarında alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte 2026 takvim yılı içerisinde ortaklığımızca gerçekleştirilen alış işlemi toplamı 14.314.037 adete ulaşırken, EKSUN GIDA TARIM SANAYİ VE TİCARET ANONİM ŞİRKETİ sermayesindeki paylarımız 03/12/2026 tarihi itibarıyla %75,13, oy haklarımız ise %85,49 olmuştur. 03/12/2026 tarihli işlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadı",
+   "price": 3.92,
+   "offExchange": false
+  },
+  "1706454": {
+   "codes": [
+    "TKFEN"
+   ],
+   "published": "2026-12-04T08:54",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706454",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-03",
+     "buy": 30000.0,
+     "sell": 0.0,
+     "start": 140662821.0,
+     "end": 140692821.0,
+     "startPct": 38.017,
+     "endPct": 38.025
+    }
+   ],
+   "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
+   "role": "Yönetim Kurulu Ofisi Direktörü",
+   "text": "Cevahir Taahhüt İnşaat ve Ticaret Anonim Şirketi olarak, 03.12.2026 tarihinde Tekfen Holding Anonim Şirketi payları ile ilgili olarak 187,30 TL - 192 TL fiyat aralığından toplam 30.000 adet pay karşılığı 5.862.000 TL tutarında alış işlemi gerçekleştirilmiştir. Bu işlemle birlikte, Tekfen Holding A.Ş. sermayesindeki paylarımız 03.12.2026 tarihi itibarıyla %2,024'e ulaşmıştır. Libco İnşaat Sanayi ve Ticaret Anonim Şirketi'nin sahip olduğu %32,077 oranındaki paylar ve CDC Taahhüt İnşaat Sanayi ve Ticaret Anonim Şirketi'nin sahip olduğu % 3,924 oranındaki paylar ortaklığımızla birlikte hareket etm",
+   "price": 192.0,
+   "offExchange": false
+  },
+  "1706455": {
+   "codes": [
+    "ENTRA"
+   ],
+   "published": "2026-12-04T08:54",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706455",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-02",
+     "buy": 582443.0,
+     "sell": 0.0,
+     "start": 348097805.0,
+     "end": 348680248.0,
+     "startPct": 8.62,
+     "endPct": 8.63
+    }
+   ],
+   "who": "IC İÇTAŞ İNŞAAT SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+   "role": "FİNANS MÜDÜRÜ",
+   "text": "02.12.2026 tarihinde IC Enterra Yenilenebilir Enerji A.Ş. payları ile ilgili olarak 4,54 ortalama fiyattan 582.443 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte IC Enterra Yenilenebilir Enerji A.Ş. sermayesindeki payımız %8,63’e ulaşmıştır. IC grubu olarak IC Enterra Yenilenebilir A.Ş.’ye desteğimizi tam olarak sürdürmekteyiz.",
+   "offExchange": false
+  },
+  "1706457": {
+   "codes": [
+    "KRSTL"
+   ],
+   "published": "2026-12-04T08:55",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706457",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-01",
+     "buy": 211.726,
+     "sell": 385.719,
+     "start": 5.832,
+     "end": 564.0,
+     "startPct": 3.04,
+     "endPct": 2.95
+    }
+   ],
+   "who": "",
+   "role": "",
+   "text": "",
+   "offExchange": false
+  },
+  "1706544": {
+   "codes": [
+    "RUZYE"
+   ],
+   "published": "2026-12-04T11:04",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706544",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-04",
+     "buy": 500000.0,
+     "sell": 0.0,
+     "start": 91630940.0,
+     "end": 92130940.0,
+     "startPct": 33.32,
+     "endPct": 33.5
+    }
+   ],
+   "who": "MEHMED NUREDDİN ÇEVİK",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "04/12/2026 - 04/12/2026 tarihinde RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 3,95 - 4,25 TL fiyat aralığından 500.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 04/12/2026 tarihi itibariyle %33,50 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 4.25,
+   "offExchange": false
+  },
+  "1706574": {
+   "codes": [
+    "BALSU"
+   ],
+   "published": "2026-12-04T11:40",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706574",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-03",
+     "buy": 200000.0,
+     "sell": 0.0,
+     "start": 548114611.0,
+     "end": 548314611.0,
+     "startPct": 49.29,
+     "endPct": 49.31
+    }
+   ],
+   "who": "BG HOLDİNG A.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "03.12.2026 tarihinde BALSU GIDA SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 6,00 TL fiyatla 200.000 TL toplam nominal tutarlı borsadan alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BALSU GIDA SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım /oy haklarım 03.12.2026 tarihi itibariyle %49,3089 / %70,5185 sınırına ulaşmıştır.",
+   "price": 6.0,
+   "offExchange": false
+  },
+  "1706943": {
+   "codes": [
+    "NTHOL"
+   ],
+   "published": "2026-12-04T18:12",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706943",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-04",
+     "buy": 170000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 38.36,
+     "endPct": 38.39
+    }
+   ],
+   "who": "BESİM TİBUK",
+   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "text": "04/12/2026 - 04/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 30,14 - 30,46 TL fiyat aralığından 170.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 04/12/2026 tarihi itibariyle %38,39 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 30.46,
+   "offExchange": false
+  },
+  "1706972": {
+   "codes": [
+    "IZENR"
+   ],
+   "published": "2026-12-04T18:29",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706972",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-04",
+     "buy": 105000.0,
+     "sell": 0.0,
+     "start": 87732091.0,
+     "end": 87837091.0,
+     "startPct": 5.85,
+     "endPct": 5.86
+    },
+    {
+     "date": "2026-12-04",
+     "buy": 105000.0,
+     "sell": 0.0,
+     "start": 87532091.0,
+     "end": 87837091.0,
+     "startPct": 5.85,
+     "endPct": 5.86
+    }
+   ],
+   "text": "04.12.2026 tarihinde, İzmir Demir Çelik Sanayi A.Ş. paylarında Borsa İstanbul'da 6,56 TL - 6,57 TL fiyat aralığından toplam 105.000 TL nominal değerli pay alış işlemi gerçekleştirilmiştir. Söz konusu alış işlemi sonucunda, ortaklığımızın İzmir Demir Çelik Sanayi A.Ş. sermayesindeki pay oranı % 5,86'ya yükselmiştir. İşlem detaylarına ilişkin bilgiler aşağıda verilmektedir. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama esas kabul edilecektir. On December 4, 2026, shares of İzmir Demir Çelik Sanayi A.Ş. were purchased on Borsa Istanbul a",
+   "price": 6.57,
+   "targets": [
+    "IZMDC"
+   ]
+  },
+  "1706976": {
+   "codes": [
+    "QUICK"
+   ],
+   "published": "2026-12-04T18:30",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706976",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-04",
+     "buy": 1282805.0,
+     "sell": 0.0,
+     "start": 1229611574.75,
+     "end": 1230894379.75,
+     "startPct": 66.08,
+     "endPct": 66.15
+    }
+   ],
+   "text": "04.12.2026 tarihinde bağlı ortaklığımız MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,96 TL - 2,15 TL fiyat aralığından 1.282.805 TL nominal tutarlı pay alış işlemi Şirketimiz tarafından gerçekleştirilmiştir. MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.'ndeki pay oranımız, bu işlemlerle birlikte %66,08'den %66,15'e ulaşmıştır.",
+   "price": 2.15,
+   "targets": [
+    "MHRGY"
+   ]
+  },
+  "1707015": {
+   "codes": [
+    "DOFRB"
+   ],
+   "published": "2026-12-04T18:57",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1707015",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-04",
+     "buy": 55000.0,
+     "sell": 0.0,
+     "start": 88341500.0,
+     "end": 88396500.0,
+     "startPct": 56.99,
+     "endPct": 57.03
+    }
+   ],
+   "text": "Şirket ortağımız ve Yönetim Kurulu Başkanımız Sayın Mustafa Mertcan, 04.12.2026 tarihinde DOF Robotik Sanayi A.Ş. (DOFRB) paylarından 46,76 TL – 47,92 TL fiyat aralığında (ağırlıklı ortalama 47,3837 TL) toplam 55.000 TL nominal değerli payı, 2.606.104,62 TL işlem bedeli karşılığında satın aldığını Şirketimize bildirmiştir.Sayın Mustafa Mertcan tarafından daha önce 09.10.2026 tarihinde 50.000 TL, 23.10.2026 tarihinde 100.000 TL ve 20.11.2026 tarihinde 191.500 TL nominal değerli pay alımı gerçekleştirildiği dikkate alındığında, söz konusu dört işlem kapsamında satın alınan payların toplam nomina",
+   "price": 47.3837,
+   "amount": 2606104.62
   }
  }
 }
