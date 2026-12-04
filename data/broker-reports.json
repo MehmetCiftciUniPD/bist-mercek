@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-04T20:46+03:00",
+ "fetchedAt": "2026-12-05T02:53+03:00",
  "sources": {
   "isy": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "model": "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -14,7 +14,7 @@
    "close": 15.22,
    "w1": {
     "rec": "AL",
-    "target": 31.26
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -33,7 +33,7 @@
    "close": 161.1,
    "w1": {
     "rec": "AL",
-    "target": 302.03
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -52,7 +52,7 @@
    "close": 62.2,
    "w1": {
     "rec": "AL",
-    "target": 117.5
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -71,7 +71,7 @@
    "close": 60.3,
    "w1": {
     "rec": "TUT",
-    "target": 108.44
+    "target": null
    },
    "m1": {
     "rec": "TUT",
@@ -90,7 +90,7 @@
    "close": 335.75,
    "w1": {
     "rec": "AL",
-    "target": 534.57
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -109,7 +109,7 @@
    "close": 247.5,
    "w1": {
     "rec": "AL",
-    "target": 450.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -128,7 +128,7 @@
    "close": 373.0,
    "w1": {
     "rec": "AL",
-    "target": 492.38
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -185,7 +185,7 @@
    "close": 667.0,
    "w1": {
     "rec": "AL",
-    "target": 952.0
+    "target": null
    },
    "m1": {
     "rec": "Ö.Y.",
@@ -205,7 +205,7 @@
    "close": 81.25,
    "w1": {
     "rec": "AL",
-    "target": 120.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -224,7 +224,7 @@
    "close": 38.52,
    "w1": {
     "rec": "AL",
-    "target": 80.28
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -243,7 +243,7 @@
    "close": 110.8,
    "w1": {
     "rec": "TUT",
-    "target": 205.1
+    "target": null
    },
    "m1": {
     "rec": "TUT",
@@ -262,7 +262,7 @@
    "close": 80.45,
    "w1": {
     "rec": "AL",
-    "target": 120.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -281,7 +281,7 @@
    "close": 30.24,
    "w1": {
     "rec": "TUT",
-    "target": 45.0
+    "target": null
    },
    "m1": {
     "rec": "TUT",
@@ -300,7 +300,7 @@
    "close": 66.8,
    "w1": {
     "rec": "AL",
-    "target": 149.43
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -319,7 +319,7 @@
    "close": 35.84,
    "w1": {
     "rec": "AL",
-    "target": 48.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -338,7 +338,7 @@
    "close": 123.1,
    "w1": {
     "rec": "AL",
-    "target": 227.56
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -357,7 +357,7 @@
    "close": 403.0,
    "w1": {
     "rec": "AL",
-    "target": 1050.7
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -376,7 +376,7 @@
    "close": 14.78,
    "w1": {
     "rec": "SAT",
-    "target": 18.0
+    "target": null
    },
    "m1": {
     "rec": "SAT",
@@ -395,7 +395,7 @@
    "close": 150.1,
    "w1": {
     "rec": "AL",
-    "target": 232.0
+    "target": null
    },
    "m1": {
     "rec": "TUT",
@@ -434,7 +434,7 @@
    "close": 288.5,
    "w1": {
     "rec": "AL",
-    "target": 403.09
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -453,7 +453,7 @@
    "close": 85.2,
    "w1": {
     "rec": "AL",
-    "target": 167.64
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -472,7 +472,7 @@
    "close": 317.25,
    "w1": {
     "rec": "AL",
-    "target": 490.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -529,7 +529,7 @@
    "close": 44.2,
    "w1": {
     "rec": "AL",
-    "target": 88.75
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -548,7 +548,7 @@
    "close": 312.0,
    "w1": {
     "rec": "TUT",
-    "target": 639.99
+    "target": null
    },
    "m1": {
     "rec": "TUT",
@@ -567,7 +567,7 @@
    "close": 62.0,
    "w1": {
     "rec": "AL",
-    "target": 160.7
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -624,7 +624,7 @@
    "close": 17.7,
    "w1": {
     "rec": "AL",
-    "target": 48.39
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -643,7 +643,7 @@
    "close": 30.58,
    "w1": {
     "rec": "AL",
-    "target": 67.09
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -662,7 +662,7 @@
    "close": 110.4,
    "w1": {
     "rec": "AL",
-    "target": 173.54
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -681,7 +681,7 @@
    "close": 430.0,
    "w1": {
     "rec": "AL",
-    "target": 700.24
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -700,7 +700,7 @@
    "close": 36.2,
    "w1": {
     "rec": "AL",
-    "target": 98.19
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -719,7 +719,7 @@
    "close": 17.84,
    "w1": {
     "rec": "AL",
-    "target": 35.26
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -738,7 +738,7 @@
    "close": 17.46,
    "w1": {
     "rec": "AL",
-    "target": 39.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -757,7 +757,7 @@
    "close": 17.35,
    "w1": {
     "rec": "AL",
-    "target": 40.3
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -776,7 +776,7 @@
    "close": 26.14,
    "w1": {
     "rec": "AL",
-    "target": 60.22
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -795,7 +795,7 @@
    "close": 219.2,
    "w1": {
     "rec": "AL",
-    "target": 399.33
+    "target": null
    },
    "m1": {
     "rec": null,
@@ -815,7 +815,7 @@
    "close": 10.08,
    "w1": {
     "rec": "AL",
-    "target": 18.83
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -834,7 +834,7 @@
    "close": 161.9,
    "w1": {
     "rec": "AL",
-    "target": 297.24
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -853,7 +853,7 @@
    "close": 2.66,
    "w1": {
     "rec": "AL",
-    "target": 4.53
+    "target": null
    },
    "m1": {
     "rec": "TUT",
@@ -891,7 +891,7 @@
    "close": 31.72,
    "w1": {
     "rec": "TUT",
-    "target": 68.35
+    "target": null
    },
    "m1": {
     "rec": "TUT",
@@ -910,7 +910,7 @@
    "close": 173.9,
    "w1": {
     "rec": "AL",
-    "target": 411.41
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -929,7 +929,7 @@
    "close": 7.51,
    "w1": {
     "rec": "AL",
-    "target": 16.6
+    "target": null
    },
    "m1": {
     "rec": "SAT",
@@ -948,7 +948,7 @@
    "close": 4.54,
    "w1": {
     "rec": "AL",
-    "target": 7.27
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -967,7 +967,7 @@
    "close": 7.79,
    "w1": {
     "rec": "AL",
-    "target": 26.62
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -986,7 +986,7 @@
    "close": 17.07,
    "w1": {
     "rec": "AL",
-    "target": 51.5
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -1005,7 +1005,7 @@
    "close": 248.9,
    "w1": {
     "rec": "AL",
-    "target": 442.45
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -1024,7 +1024,7 @@
    "close": 334.75,
    "w1": {
     "rec": "AL",
-    "target": 477.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -1062,7 +1062,7 @@
    "close": 35.9,
    "w1": {
     "rec": "AL",
-    "target": 56.0
+    "target": null
    },
    "m1": {
     "rec": "TUT",
@@ -1579,10 +1579,10 @@
    "hold": 5,
    "sell": 0,
    "strongSell": 0,
-   "mean": 117.56254,
-   "median": 114.172295,
-   "low": 98.4446,
-   "high": 143.81784,
+   "mean": 117.51929,
+   "median": 114.130295,
+   "low": 98.408394,
+   "high": 143.76494,
    "price": 80.45
   },
   "ENTRA": {
@@ -1699,10 +1699,10 @@
    "hold": 1,
    "sell": 0,
    "strongSell": 0,
-   "mean": 63.301216,
-   "median": 62.04352,
-   "low": 59.545467,
-   "high": 68.314156,
+   "mean": 63.27848,
+   "median": 62.02124,
+   "low": 59.524082,
+   "high": 68.28962,
    "price": 26.14
   },
   "ISCTR": {
@@ -1783,10 +1783,10 @@
    "hold": 4,
    "sell": 0,
    "strongSell": 0,
-   "mean": 52.028843,
-   "median": 51.875896,
-   "low": 45.069572,
-   "high": 61.945175,
+   "mean": 52.007126,
+   "median": 51.854244,
+   "low": 45.050762,
+   "high": 61.919315,
    "price": 35.84
   },
   "LILAK": {
@@ -1999,10 +1999,10 @@
    "hold": 0,
    "sell": 0,
    "strongSell": 0,
-   "mean": 426.17902,
-   "median": 426.57074,
-   "low": 369.82358,
-   "high": 502.2152,
+   "mean": 425.47266,
+   "median": 425.86374,
+   "low": 369.21063,
+   "high": 501.38284,
    "price": 288.5
   },
   "TCELL": {

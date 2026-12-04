@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-05T01:45+03:00",
+ "generatedAt": "2026-12-05T02:54+03:00",
  "asOf": "2026-12-05",
  "sources": [
   "data/*.json (depodaki kesitler)"
@@ -15,7 +15,7 @@
  "limitations": [
   "Tazelik ve boyut denetimidir; değerlerin doğruluğunu ölçmez."
  ],
- "checkedAt": "2026-12-05T01:45+03:00",
+ "checkedAt": "2026-12-05T02:54+03:00",
  "checks": [
   {
    "name": "prices",
@@ -24,8 +24,8 @@
    "maxAge": 4,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-03",
-   "age": 2,
+   "latest": "2026-12-04",
+   "age": 1,
    "n": 629,
    "problem": null
   },
@@ -48,9 +48,9 @@
    "maxAge": 4,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-03",
-   "age": 2,
-   "n": 596,
+   "latest": "2026-12-04",
+   "age": 1,
+   "n": 447,
    "problem": null
   },
   {
@@ -60,8 +60,8 @@
    "maxAge": 4,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-03",
-   "age": 2,
+   "latest": "2026-12-04",
+   "age": 1,
    "n": 593,
    "problem": null
   },
@@ -108,8 +108,8 @@
    "maxAge": 4,
    "min": 10,
    "ok": true,
-   "latest": "2026-12-04T20:44+03:00",
-   "age": 1,
+   "latest": "2026-12-05T02:51+03:00",
+   "age": 0,
    "n": 40,
    "problem": null
   },
@@ -120,9 +120,9 @@
    "maxAge": 4,
    "min": 100,
    "ok": true,
-   "latest": "2026-12-03T19:25",
-   "age": 2,
-   "n": 12475,
+   "latest": "2026-12-04T23:00",
+   "age": 1,
+   "n": 12710,
    "problem": null
   },
   {
@@ -144,8 +144,8 @@
    "maxAge": 3,
    "min": 40,
    "ok": true,
-   "latest": "2026-12-04T20:46+03:00",
-   "age": 1,
+   "latest": "2026-12-05T02:53+03:00",
+   "age": 0,
    "n": 56,
    "problem": null
   },
@@ -156,8 +156,8 @@
    "maxAge": 3,
    "min": 100,
    "ok": true,
-   "latest": "2026-12-04T20:46+03:00",
-   "age": 1,
+   "latest": "2026-12-05T02:53+03:00",
+   "age": 0,
    "n": 401,
    "problem": null
   },
@@ -172,7 +172,7 @@
    "age": 25,
    "n": 1,
    "problem": null,
-   "note": "kaynak 2026-11-10 tarihinden beri yeni liste yayımlamadı (son denetim 2026-12-04)"
+   "note": "kaynak 2026-11-10 tarihinden beri yeni liste yayımlamadı (son denetim 2026-12-05)"
   },
   {
    "name": "foreks",
@@ -229,9 +229,9 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-04T20:27+03:00",
-   "age": 1,
-   "n": 627,
+   "latest": "2026-12-05T02:32+03:00",
+   "age": 0,
+   "n": 628,
    "problem": null
   },
   {
@@ -241,8 +241,8 @@
    "maxAge": 3,
    "min": 500,
    "ok": true,
-   "latest": "2026-12-04T20:24+03:00",
-   "age": 1,
+   "latest": "2026-12-05T02:31+03:00",
+   "age": 0,
    "n": 593,
    "problem": null
   },
@@ -253,8 +253,8 @@
    "maxAge": 3,
    "min": 450,
    "ok": true,
-   "latest": "2026-12-04T20:24+03:00",
-   "age": 1,
+   "latest": "2026-12-05T02:31+03:00",
+   "age": 0,
    "n": 531,
    "problem": null
   },
@@ -265,8 +265,8 @@
    "maxAge": 3,
    "min": 15,
    "ok": true,
-   "latest": "2026-12-04T20:27+03:00",
-   "age": 1,
+   "latest": "2026-12-05T02:33+03:00",
+   "age": 0,
    "n": 21,
    "problem": null
   },
@@ -277,8 +277,8 @@
    "maxAge": 4,
    "min": 50,
    "ok": true,
-   "latest": "2026-12-04T20:44+03:00",
-   "age": 1,
+   "latest": "2026-12-05T02:51+03:00",
+   "age": 0,
    "n": 111,
    "problem": null
   },
@@ -289,9 +289,9 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-04T20:27+03:00",
-   "age": 1,
-   "n": 627,
+   "latest": "2026-12-05T02:32+03:00",
+   "age": 0,
+   "n": 628,
    "problem": null
   },
   {
@@ -301,9 +301,9 @@
    "maxAge": 3,
    "min": 5000,
    "ok": true,
-   "latest": "2026-12-04T20:44+03:00",
-   "age": 1,
-   "n": 10533,
+   "latest": "2026-12-05T02:51+03:00",
+   "age": 0,
+   "n": 10553,
    "problem": null
   },
   {
@@ -325,8 +325,8 @@
    "maxAge": 9,
    "min": 1,
    "ok": true,
-   "latest": "2026-12-04T20:44+03:00",
-   "age": 1,
+   "latest": "2026-12-05T02:51+03:00",
+   "age": 0,
    "n": 2,
    "problem": null
   },
@@ -337,8 +337,8 @@
    "maxAge": 3,
    "min": 300,
    "ok": true,
-   "latest": "2026-12-04T20:27+03:00",
-   "age": 1,
+   "latest": "2026-12-05T02:33+03:00",
+   "age": 0,
    "n": 552,
    "problem": null
   },
@@ -349,8 +349,8 @@
    "maxAge": 3,
    "min": 1,
    "ok": true,
-   "latest": "2026-12-04T20:48+03:00",
-   "age": 1,
+   "latest": "2026-12-05T02:53+03:00",
+   "age": 0,
    "n": 110,
    "problem": null
   },
@@ -361,8 +361,8 @@
    "maxAge": 3,
    "min": 1,
    "ok": true,
-   "latest": "2026-12-03T21:57+03:00",
-   "age": 2,
+   "latest": "2026-12-05T02:54+03:00",
+   "age": 0,
    "n": 1,
    "problem": null
   }

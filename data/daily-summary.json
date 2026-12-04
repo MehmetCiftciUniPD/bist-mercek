@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-03T21:57+03:00",
- "asOf": "2026-12-03",
+ "generatedAt": "2026-12-05T02:54+03:00",
+ "asOf": "2026-12-04",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,60 +16,60 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "breadth": {
-   "up": 146,
-   "down": 459,
-   "flat": 24,
-   "median": -1.41
+   "up": 190,
+   "down": 397,
+   "flat": 42,
+   "median": -0.84
   },
   "gainers": [
    {
-    "c": "LYDYE",
+    "c": "MAKTK",
     "r": 10.0
    },
    {
+    "c": "INTEK",
+    "r": 10.0
+   },
+   {
+    "c": "ACSEL",
+    "r": 10.0
+   },
+   {
+    "c": "VERTU",
+    "r": 9.99
+   },
+   {
     "c": "PRKAB",
-    "r": 9.98
-   },
-   {
-    "c": "KTLEV",
-    "r": 9.98
-   },
-   {
-    "c": "CASA",
-    "r": 9.98
-   },
-   {
-    "c": "ANELE",
-    "r": 9.98
+    "r": 9.99
    }
   ],
   "losers": [
    {
     "c": "GUNDG",
-    "r": -9.96
+    "r": -10.0
    },
    {
-    "c": "SMART",
-    "r": -9.96
+    "c": "DSTKF",
+    "r": -9.99
    },
    {
-    "c": "BINHO",
-    "r": -9.79
+    "c": "DUNYH",
+    "r": -9.99
    },
    {
-    "c": "TUCLK",
-    "r": -9.42
+    "c": "HEDEF",
+    "r": -9.98
    },
    {
-    "c": "PEKGY",
-    "r": -9.32
+    "c": "PASEU",
+    "r": -9.98
    }
   ],
   "buybacks": {
-   "notices": 140,
-   "companies": 58
+   "notices": 155,
+   "companies": 64
   },
   "fundPurchases": [],
   "insiderBuyers": [
@@ -77,33 +77,25 @@
    "MHRGY",
    "KRPLS",
    "IZMDC",
-   "EFOR",
-   "AZTEK",
    "RUZYE",
-   "ENTRA"
+   "AZTEK",
+   "BIOEN",
+   "KMPUR"
   ],
   "insiderSellers": [
    "MAGEN",
-   "HEDEF",
-   "LYDHO"
+   "KRSTL"
   ],
   "choch": {
    "up": [
-    "BAHKM",
-    "BIENY",
-    "CWENE",
-    "POLHO",
-    "QUAGR",
-    "SMART",
+    "KNFRT",
     "TKNSA"
    ],
    "down": [
-    "ETILR",
-    "RYSAS",
-    "YKBNK"
+    "RYSAS"
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul’da 3 Aralık 2026 oturumu geniş bir satış baskısıyla sonuçlandı. 459 hisse düşerken yükselen sayısı 146, düz kalan 24 ile sınırlı kaldı. Medyan getiri -%1,41 seviyesinde gerçekleşerek piyasadaki olumsuz yaygınlığı yansıttı.\n\n**Öne Çıkan Hareketler**  \nYükselenler listesinde LYDYE (%10,00), PRKAB, KTLEV, CASA ve ANELE (%9,98) üst sıralarda yer aldı. Düşenler tarafında GUNDG ve SMART (%9,96), BINHO (%9,79), TUCLK (%9,42) ve PEKGY (%9,32) en büyük kayıpları kaydetti.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım ilan sayısı 140, bunu yapan şirket sayısı 58 olarak bildirildi. Tasfiyedeki fonlardan alım verisi bulunmamaktadır. Yönetici/hakim ortak alımlı şirketler: HEKTS, MHRGY, KRPLS, IZMDC, EFOR, AZTEK, RUZYE, ENTRA. Satış yapanlarda MAGEN, HEDEF, LYDHO yer aldı.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı (CHoCH Up) veren hisseler: BAHKM, BIENY, CWENE, POLHO, QUAGR, SMART, TKNSA. Aşağı yönlü kırılım (CHoCH Down) gösterenler: ETILR, RYSAS, YKBNK.",
+ "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul’da 4 Aralık 2026 oturumu satıcı baskısıyla geçti. 190 hisse yükselirken 397’si düştü, 42’si değişmedi. Medyan getiri -0,84% seviyesinde gerçekleşerek geniş çaplı bir gerilemeyi işaret etti.\n\n**Öne Çıkan Hareketler**  \nÜst sınırda MAKTK, INTEK, ACSEL, VERTU ve PRKAB %10 civarında artışla öne çıktı. Alt sınırda ise GÜNDG, DSTKF, DÜNYH, HEDEF ve PASEU yaklaşık %10 kayıp vererek günün en çok satılanları oldu.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım bildirimi veren şirket sayısı 64, toplam bildirim adedi 155 olarak kaydedildi. Tasfiyedeki fonlardan alım bulunmamaktadır. Yönetici/hakim ortak alımı HEKTS, MHRGY, KRPLS, IZMDC, RUZYE, AZTEK, BIOEN ve KMPUR’da (8 şirket) gerçekleşirken, satış MAGEN ve KRSTL’da (2 şirket) görüldü.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı değişimi (CHoCH) KNFRT ve TKNSA’da; aşağı yönlü sinyal ise RYSAS’da tespit edildi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
