@@ -386,7 +386,8 @@ Noted, not changed:
 - Health: no failed runs. The only warning, the CNBC-e list (24 days), has no code fault: the scheduled CI has not run since 18:28 UTC on 2026-12-03 (GitHub fires the schedule irregularly), so the idle-source record (`checked`) added at 21:18 UTC is not in the data yet.
 - Item (next action 14, audit B14): the factor test sold a holding leaving its quintile at the next close even at the lower limit. Now (`quant.exit_return`, quant@6) the sell waits for the first close off the limit or after a halt (marked at the last close if the data end), and the difference to the rebalance price is booked in that period.
 - Effect on the same cache: 1.0% of sells waited, none unsold; reversal Q1 +29.3% → +27.5% a year, composite spread NW t 1.93 → 1.92, momentum 1.40 → 1.37; no class changed.
-- Tests: `tests/test_quant_class.py` (exit return, counts, kept holdings); pytest 225; smoke test.
+- dogrulayici: release OK (probe: 38,789 exit sells, 382 waited, exit price equals the previous period's end price). LOW wording fixed; its MEDIUM finding, older code, is next action 15.
+- Tests: `tests/test_quant_class.py` (exit return, counts, kept holdings); pytest 225; smoke test; browser check of the note.
 
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
@@ -448,3 +449,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
 12. **ABD SEC Form 4 / 13F and the SEC Company Facts vs Yahoo validation** — Blocked: the owner must set `SEC_USER_AGENT` (SEC requires contact details in the User-Agent).
 13. **BIST total-return benchmark** — Done as an estimate (round of 2026-12-04 01:10 UTC): no free history of Borsa İstanbul's return index (XU100_CFNNTLTL); XU100 plus the 100 largest shares' dividends, checked against the published one-year gap. Switch to the official series if a free, citable source appears.
 14. **BIST factor test sell side** — Done (round of 2026-12-04 03:18 UTC, quant@6): a holding leaving its quintile waits at a lower-limit close or a halt.
+15. **BIST factor test halted holdings** — A share enters a quintile only with a fill after the next rebalance too, so a holding facing a long halt leaves one rebalance early (look-ahead; no case in the current cache). Keep held names and value them through `sell_at`; add a fixture test of the `sell` closure (halt: ratio 1, counted as delayed).
