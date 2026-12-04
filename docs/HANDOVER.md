@@ -662,3 +662,11 @@ Not merged to `main` and not published to Sites.
   publishing needs approval (the owner allowed reversible releases on 2026-11-30); the `kap-summary`
   / `history.py` how-to, which is now in `docs/DATA_SOURCES.md`.
 - The previous text is in git history (`git show HEAD~1:AGENTS.md`).
+
+## 2026-12-04: dividends in the daily backtests
+- `screens.py`, `signal-lab.py` and `quant.py` load the daily cache through
+  `dividends.adjust_all(price_checks.on_market_days(...))`, then `price_checks.trim`. Prices (c, o, h, l)
+  are total-return; `craw` is the traded close. Use `craw` for anything priced in money at a date
+  (traded value, liquidity, capacity, market cap); use `c` for returns and technical levels.
+- BIST 100 stays a price index; pages state that comparisons with it are optimistic.
+

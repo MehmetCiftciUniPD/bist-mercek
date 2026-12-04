@@ -65,6 +65,7 @@ import execution
 import stats
 import contract
 import price_checks
+import dividends
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -367,9 +368,10 @@ def lab_meta(cover, as_of, indicators, tested, stocks):
     return contract.envelope('BIST', as_of=as_of, sources=['QuantDinger indikatör kütüphanesi (Apache-2.0)', 'Yahoo Finance günlük kapanış'],
                              # the file-status coverage the site reads (files, byStatus, items) plus the contract counts
                              coverage={**(cover or {}), 'indicators': indicators, 'tested': tested, 'stocks': stocks},
-                             validation='partial' if failed else 'passed', methodology='signal-lab@6',
+                             validation='partial' if failed else 'passed', methodology='signal-lab@7',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
-                                          'Geleceği gören indikatörler sıralamaya girmez; ileriye bakma testi örneklemdir (6 hisse x 16 çubuk).'])
+                                          'Geleceği gören indikatörler sıralamaya girmez; ileriye bakma testi örneklemdir (6 hisse x 16 çubuk).',
+                                          'Getiriler brüt nakit temettü dahildir (Yahoo temettü kayıtları; stopaj düşülmez).'])
 
 
 def main():
@@ -380,12 +382,13 @@ def main():
     if not DAILY.exists():
         raise SystemExit('Önce research/daily-prices.py çalıştırılmalı.')
     with gzip.open(DAILY, 'rt') as f:
-        daily = {c: s for c, s in price_checks.trim(json.load(f), price_checks.load_flags()).items()   # no window across a flagged jump
+        daily, div_info = dividends.adjust_all(price_checks.on_market_days(json.load(f)))   # total-return prices (dividends.py)
+        daily = {c: s for c, s in price_checks.trim(daily, price_checks.load_flags()).items()   # no window across a flagged jump
                  if 'h' in s and len(s['d']) > WARMUP + 30}
     _init()
     sources = SOURCES
     old = json.loads(OUT.read_text()) if OUT.exists() else None
-    by_value = sorted(daily, key=lambda c: -float(np.mean(np.array(daily[c]['c'][-250:]) * np.array(daily[c]['v'][-250:]))))
+    by_value = sorted(daily, key=lambda c: -float(np.mean(np.array(daily[c]['craw'][-250:]) * np.array(daily[c]['v'][-250:]))))
     if args.mode == 'coverage':
         ref = frame(daily[by_value[0]])
         plan = {}
@@ -433,7 +436,7 @@ def main():
         s = daily[c]
         idx = [pos[d] for d in s['d']]
         close[r, idx] = s['c']
-        tv[r, idx] = np.array(s['c']) * np.array(s['v']) / 1e6
+        tv[r, idx] = np.array(s.get('craw', s['c'])) * np.array(s['v']) / 1e6   # raw close: traded value
         if 'h' in s and 'l' in s:
             up[r, idx], down[r, idx] = execution.limit_locks(s['c'], s['h'], s['l'])
     tv60 = pd.DataFrame(tv.T).rolling(60, min_periods=40).mean().to_numpy().T
@@ -646,7 +649,7 @@ def main():
         'causalMin': CAUSAL_MIN, 'maxDelay': MAX_DELAY, 'roundTrip': ROUND_TRIP,
         'inference': {'hypotheses': len(tested), 'method': 'Newey-West t (1 gecikme), iki yönlü p, Benjamini-Hochberg q'},
         'source': 'QuantDinger indicator library (Apache-2.0), via github.com/MrRakun35/NovaTrade',
-        'execution': {'entryLag': execution.ENTRY_LAG, 'limitLock': execution.LOCK, **fills},
+        'execution': {'entryLag': execution.ENTRY_LAG, 'limitLock': execution.LOCK, **fills, 'dividends': div_info},
         'holdout': holdout, 'fullCausality': full_test, 'indicators': unique}, ensure_ascii=False, separators=(',', ':')) + '\n')
     good = [x for x in unique if x['ok'] and (x.get('t21') or 0) >= 2]
     print(f"{len(unique)} indikatör · {len(codes)} hisse · geleceği gören {sum(not x['ok'] for x in unique)} · "

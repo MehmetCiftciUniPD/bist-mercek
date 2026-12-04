@@ -26,6 +26,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 import contract
 import price_checks
+import dividends
 
 import numpy as np
 
@@ -145,17 +146,19 @@ def rsi(x, n):
 def indicators(s):
     c = np.array(s['c'], float)
     v = np.array(s['v'], float)
+    raw = np.array(s.get('craw', s['c']), float)   # the traded (not dividend-adjusted) close: traded value, market cap
+    tv = raw * v / 1e6
     r = np.diff(c, prepend=c[0]) / np.where(np.roll(c, 1) > 0, np.roll(c, 1), np.nan)
     r[0] = 0
     sd20 = rolling(c, 20, np.std)
     bw = np.where(sma(c, 20) > 0, 4 * sd20 / sma(c, 20), np.nan)
     up, down = execution.limit_locks(c, s['h'], s['l']) if 'h' in s and 'l' in s else (np.zeros(len(c), bool),) * 2
-    return {'d': np.array(s['d']), 'c': c, 'v': v, 'tv': c * v / 1e6, 'r': r, 'up': up, 'down': down,
+    return {'d': np.array(s['d']), 'c': c, 'craw': raw, 'v': v, 'tv': tv, 'r': r, 'up': up, 'down': down,
             'sma10': sma(c, 10), 'sma50': sma(c, 50), 'sma150': sma(c, 150), 'sma200': sma(c, 200),
             'max252': rolling(c, 252, np.max), 'min252': rolling(c, 252, np.min), 'max20': rolling(c, 20, np.max),
             'vol252': rolling(r, 252, np.std), 'max21': rolling(r, 21, np.max), 'rsi2': rsi(c, 2), 'bw': bw,
             'bwq': rolling(bw, 120, lambda w, axis: np.nanpercentile(w, 10, axis=axis)),
-            'v50': sma(v, 50), 'v5': sma(v, 5), 'tv60': sma(c * v / 1e6, 60)}
+            'v50': sma(v, 50), 'v5': sma(v, 5), 'tv60': sma(tv, 60)}
 
 
 def statements(hist):
@@ -371,7 +374,7 @@ def members_at(day, ind, rows_of, shares, fin, buy_days=None, insider_days=None)
         if j >= 252 and x['c'][j - 252] > 0 and x['c'][j - 21] > 0:
             mom[c] = x['c'][j - 21] / x['c'][j - 252] - 1
         pit_shares = SHARES.value(c, when) if SHARES else None
-        mcap = p * (pit_shares or shares.get(c) or 0) or None
+        mcap = x['craw'][j] * (pit_shares or shares.get(c) or 0) or None   # raw close: a later dividend must not move it
         funds[c] = fundamentals(rows_of.get(c, []), when, mcap) if c not in fin else {}
     mrank = pct_rank(mom)
     for c in liquid:
@@ -455,7 +458,8 @@ def main():
     if not DAILY.exists():
         raise SystemExit('Önce research/daily-prices.py çalıştırılmalı (günlük önbellek yok).')
     with gzip.open(DAILY, 'rt') as f:
-        daily = price_checks.trim(json.load(f), price_checks.load_flags())   # no window across a flagged jump
+        daily, DIVIDENDS = dividends.adjust_all(price_checks.on_market_days(json.load(f)))   # total-return prices (dividends.py)
+    daily = price_checks.trim(daily, price_checks.load_flags())   # no window across a flagged jump
     market = {c['code']: c for c in load('market-latest.json')['companies']}
     shares = {c: m['marketCap'] / m['price'] for c, m in market.items() if m.get('price') and m.get('marketCap')}
     global SHARES
@@ -587,13 +591,14 @@ def main():
     meta = contract.envelope('BIST', as_of=(EPOCH + timedelta(days=last_day)), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'screens': len(out), 'tested': len(tested), 'universe': len(liquid or [])},
                              validation='passed' if len(tested) == sum(1 for x in out if x['bt']) and tested else 'partial',
-                             methodology='screens@5',
+                             methodology='screens@6',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Mali tablolar KAP ilk yayımından bir gün sonra kullanılır; 2021 öncesi tarih tahminidir.',
-                                          'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).'])
+                                          'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).',
+                                          'Getiriler brüt nakit temettü dahildir (Yahoo temettü kayıtları; stopaj düşülmez); XU100 fiyat endeksidir, ona göre fark endeksin temettü verimi kadar iyimserdir; teknik seviyeler düzeltilmiş fiyatla hesaplanır.'])
     OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
                                'costPerSide': COST_SIDE, 'execution': {'entryLag': execution.ENTRY_LAG, 'scenarios': execution.SCENARIOS, 'limitLock': execution.LOCK,
-                                                                       'participation': execution.PARTICIPATION},
+                                                                       'participation': execution.PARTICIPATION, 'dividends': DIVIDENDS},
                                'hypotheses': len(tested),
                                'asOf': (EPOCH + timedelta(days=last_day)).isoformat(), 'universe': len(liquid or []),
                                'hold': HOLD, 'liquidityCut': LIQ_CUT, 'availability': AVAILABILITY.summary(), 'shares': SHARES.summary() if SHARES else None, 'screens': out}, ensure_ascii=False, separators=(',', ':')) + '\n')

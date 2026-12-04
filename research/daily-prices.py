@@ -1,6 +1,7 @@
 """Daily prices and traded value for every listed share, from Yahoo Finance.
 
-Downloads five years of daily open, high, low, close and volume per code. The full series are
+Downloads five years of daily open, high, low, close and volume per code, with Yahoo's split and cash
+dividend events (`splits`, `divs`: [day, amount per share]). The full series are
 written to a cache outside the repository (default /tmp/mercek-daily.json.gz,
 used by quant.py in the same run); only a liquidity summary is committed:
 data/liquidity.json with, per code, average daily traded value over 20 and 60
@@ -24,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'liquidity.json'
 CACHE = Path('/tmp/mercek-daily.json.gz')
-CHART = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?range=5y&interval=1d&events=split'
+CHART = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?range=5y&interval=1d&events=split%7Cdiv'
 SPLITS = DATA / 'splits.json'
 ISTANBUL = timezone(timedelta(hours=3))
 
@@ -40,7 +41,7 @@ def drop_unfinished(series, now=None):
     if (now.hour, now.minute) >= SESSION_DONE or not series['d'] or series['d'][-1] < today:
         return series
     k = next(i for i, d in enumerate(series['d']) if d >= today)
-    return {key: (v[:k] if isinstance(v, list) and key != 'splits' else v) for key, v in series.items()}
+    return {key: (v[:k] if isinstance(v, list) and key not in ('splits', 'divs') else v) for key, v in series.items()}
 
 
 def fetch(code):
@@ -75,7 +76,18 @@ def fetch(code):
                     continue
                 d = (datetime.fromtimestamp(ev['date'], ISTANBUL).date() - datetime(1970, 1, 1).date()).days
                 splits.append([d, round(ratio, 6)])
-            return code, drop_unfinished({'d': days, 'c': close, 'v': volume, 'o': opens, 'h': highs, 'l': lows, 'splits': sorted(splits)})
+            # Cash dividends per share on their ex-date, on the same (split-adjusted) scale as the closes; the closes
+            # are not adjusted for them (dividends.py does that for total-return backtests).
+            divs = []
+            for ev in ((res.get('events') or {}).get('dividends') or {}).values():
+                try:
+                    amount = float(ev['amount'])
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if amount > 0:
+                    divs.append([(datetime.fromtimestamp(ev['date'], ISTANBUL).date() - datetime(1970, 1, 1).date()).days, round(amount, 6)])
+            return code, drop_unfinished({'d': days, 'c': close, 'v': volume, 'o': opens, 'h': highs, 'l': lows,
+                                          'splits': sorted(splits), 'divs': sorted(divs)})
         except (OSError, KeyError, IndexError, TypeError, ValueError):
             time.sleep(1.5 * (attempt + 1))
     return code, None

@@ -47,6 +47,22 @@ def market_days(series):
     return sorted(d for d, n in count.items() if n >= MARKET_MIN)
 
 
+def on_market_days(series):
+    """Series dict with bars kept only on market days. A cache fetched while Yahoo has the newest session for a
+    handful of shares only would otherwise give the backtests a near-empty last session, on which every other
+    share has no trade (its buys read as rejected, its sells as unsold)."""
+    days = set(market_days(series))
+    out = {}
+    for code, s in series.items():
+        keep = [i for i, d in enumerate(s['d']) if d in days]
+        if len(keep) == len(s['d']):
+            out[code] = s
+            continue
+        out[code] = {key: ([v[i] for i in keep] if isinstance(v, list) and len(v) == len(s['d']) and key not in ('splits', 'divs') else v)
+                     for key, v in s.items()}
+    return out
+
+
 def capital_events(events):
     """code -> sorted day numbers of KAP capital-increase notices (market-events.json kind 'capital')."""
     out = {}
@@ -161,7 +177,8 @@ def trim(series, flags):
             out[code] = s
             continue
         k = next((i for i, d in enumerate(s['d']) if d >= since), len(s['d']))
-        out[code] = {key: (v[k:] if isinstance(v, list) and len(v) == len(s['d']) else v) for key, v in s.items()}
+        out[code] = {key: (v[k:] if isinstance(v, list) and len(v) == len(s['d']) and key not in ('splits', 'divs') else v)
+                     for key, v in s.items()}
     return out
 
 

@@ -44,7 +44,8 @@ small and put new code in new files.
   (`point_in_time.py`). Stored statement versions are never overwritten (`statement_store.py`).
 - Preserve dated source URLs, source values, units and periods. Keep issuer membership, dated
   quotes and financial records distinct.
-- Backtests: next-session fills (no buy at a limit-up close or on a session without a trade; a
+- Backtests: total-return daily prices (`dividends.py`; the raw close `craw` for traded value and
+  market cap), next-session fills (no buy at a limit-up close or on a session without a trade; a
   limit-down sell waits), cost scenarios (`execution.py`), NW t and BH q (`stats.py`),
   results before / from 2025. Survivorship and other limits stay stated on the pages.
 

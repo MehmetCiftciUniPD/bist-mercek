@@ -75,8 +75,28 @@ signal; nothing is estimated silently; results that use estimates say how many.
   sells are reported. On the 2026-12-01 cache 3.0% of share-days closed limit-up and 1.4% limit-down;
   rejected buys were 0.4–8% per screen and 3.9% of new factor holdings. The factor test checks
   only the buy side (a holding sold out of a quintile fills at its next close even at the lower limit),
-  and its universe benchmark keeps every share. Not modelled: dividends are not adjusted in the daily
-  cache, so an ex-date drop of 9.5% or more closing at the low would read as a limit-down close.
+  and its universe benchmark keeps every share.
+- Dividends (`research/dividends.py`, screens@6, signal-lab@7, quant@5): the daily cache carries Yahoo's cash
+  dividend events (gross amount per share on the ex-date, split-adjusted scale). Every price before an
+  ex-date (close, open, high, low) is multiplied by 1 − amount / previous close, so a holding return
+  includes the dividends paid during it and a ratio of two earlier prices never changes when a later
+  dividend is added (no look-ahead). Limit locks are judged on these adjusted prices, so an ex-date drop
+  is measured from the dividend-adjusted base price, as Borsa İstanbul sets the limits. Traded value,
+  liquidity cuts, capacity and the market cap behind valuation screens use the raw close (`craw`).
+  An event is skipped and counted when its amount is half the previous close or more, or when a dividend
+  of 5% or more would turn the ex-date into a gain above 11% (a limit-up close can reach +10.01%) (mis-scaled amount or stale close); on the
+  2026-12-04 cache 1,106 of 1,108 events in 308 shares were applied. Checked against the 48 KAP dividend
+  notices since 2026-07-27: 30 agree within 2% once later splits are applied to the KAP amount, 4 are
+  instalments (Yahoo lists each payment) and 14 have no Yahoo event (ex-date still ahead, or missing at
+  Yahoo: that return is understated, with no look-ahead). Eight ex-dates turn into exact upper-limit
+  closes on the adjusted base (e.g. DOAS 2022-11-14), which confirms the date alignment. Dividends are gross:
+  withholding tax is not deducted. BIST 100 (Yahoo `XU100.IS`) is a price index; no total-return
+  version is available from the same source, so a comparison against it is optimistic by the index's
+  dividend yield. The comparison against the equal-weight universe is like for like. The weekly
+  closes (price-history.json) used for factor signals and the browser tools are not dividend-adjusted.
+  Technical levels in screens and the indicator lab (52-week high, moving averages, Donchian, RSI) are
+  computed on the adjusted prices, so after a dividend a share can be within 5% of its adjusted 52-week
+  high while further below the traded high.
 - The browser strategy builder (`site/static/strategy.js`) uses weekly closes with the same
   rule: a signal at a week's close fills at the next week's close.
 
@@ -182,7 +202,8 @@ few to rank the methods reliably, and the page says so.
 
 ## 8. What is not modelled
 
-- Taxes and dividends: the BIST price series are split-adjusted but not dividend-adjusted.
+- Taxes: withholding tax on dividends and capital gains tax. The weekly series (charts, strategy builder,
+  event study) are split-adjusted but not dividend-adjusted; the daily backtests include gross dividends (§3).
 - Interest on cash: in the strategy builder, time out of the market earns nothing.
 - Intraday prices and borrow costs for short positions; partial fills at a limit price (a buy at a
   limit-up close is treated as not filled at all).

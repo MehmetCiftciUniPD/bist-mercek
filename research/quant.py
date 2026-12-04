@@ -35,6 +35,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import contract
 import price_checks
+import dividends
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -410,11 +411,12 @@ def main():
     rows_of = statements(hist)
     codes = sorted(px)
     sector = {c: m.get('sector') for c, m in market.items()}
-    adv = None
+    adv, div_info = None, None
     if DAILY.exists():
         with gzip.open(DAILY, 'rt') as f:
-            daily = price_checks.trim(json.load(f), flags)
-        traded = {c: (s['d'], [x * v / 1e6 for x, v in zip(s['c'], s['v'])]) for c, s in daily.items()}
+            daily, div_info = dividends.adjust_all(price_checks.on_market_days(json.load(f)))   # holding returns include dividends (dividends.py)
+        daily = price_checks.trim(daily, flags)
+        traded = {c: (s['d'], [x * v / 1e6 for x, v in zip(s.get('craw', s['c']), s['v'])]) for c, s in daily.items()}
 
         def adv(code, when):
             if code not in traded:
@@ -478,11 +480,12 @@ def main():
     meta = contract.envelope('BIST', as_of=day(grid[last]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'risk': len(risk), 'scores': len(today), 'backtestYears': bt.get('years')},
                              validation='passed' if len(risk) >= 400 and (bt.get('years') or 0) >= 3 else 'partial',
-                             methodology='quant@4',
+                             methodology='quant@5',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
-                                          'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.'])
+                                          'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.',
+                                          'Elde tutma getirileri brüt nakit temettü dahildir; XU100 fiyat endeksidir (temettüsüz), fark bu kadar iyimserdir.'])
     OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'asOf': day(grid[last]).isoformat(),
-                               'method': {'step': STEP, 'liquidityCut': LIQUIDITY_CUT, 'availability': AVAILABILITY.summary(), 'shares': SHARES.summary() if SHARES else None},
+                               'method': {'step': STEP, 'liquidityCut': LIQUIDITY_CUT, 'availability': AVAILABILITY.summary(), 'shares': SHARES.summary() if SHARES else None, 'dividends': div_info},
                                'risk': risk, 'scores': today, 'backtest': bt}, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f"risk {len(risk)} · skor {len(today)} · test {bt['years']} yıl, ortalama {bt['avgStocks']} hisse")
     for f, v in bt['factors'].items():
