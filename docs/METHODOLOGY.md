@@ -80,12 +80,16 @@ signal; nothing is estimated silently; results that use estimates say how many.
   data end first, the position is marked at its last close and counted as unsold. It is never dropped:
   an earlier version dropped sells still locked after 10 sessions, which removed the worst losses
   (−44% to −81%; dogrulayici review). Screens and the indicator lab apply both rules to every trade and to their benchmark; the
-  factor test applies the buy rule to new holdings only (holdings carried over are not traded), and
-  each quintile is a long-only portfolio, so no short sale is assumed. Rejected buys and delayed
+  factor test applies both rules to the shares that enter or leave a quintile (holdings carried over
+  are not traded), and each quintile is a long-only portfolio, so no short sale is assumed. Rejected buys and delayed
   sells are reported. On the 2026-12-01 cache 3.0% of share-days closed limit-up and 1.4% limit-down;
-  rejected buys were 0.4–8% per screen and 3.9% of new factor holdings. The factor test checks
-  only the buy side (a holding sold out of a quintile fills at its next close even at the lower limit),
-  and its universe benchmark keeps every share.
+  rejected buys were 0.4–8% per screen and 3.9% of new factor holdings. In the factor test (quant@6,
+  2026-12-04) a holding that leaves its quintile is sold at the next session's close, or, at a
+  lower-limit close or a halt, at the first close off the limit; the difference to that session's
+  price is booked in the period that starts at the rebalance (`quant.exit_return`; the proceeds are
+  taken as reinvested at the rebalance price). 1.0% of those sells waited, none was unsold; the
+  reversal factor's Q1 (last month's losers) fell most, +29.3% → +27.5% a year, and no class changed.
+  The factor test's universe benchmark keeps every share.
 - Dividends (`research/dividends.py`, screens@6, signal-lab@7, quant@5): the daily cache carries Yahoo's cash
   dividend events (gross amount per share on the ex-date, split-adjusted scale). Every price before an
   ex-date (close, open, high, low) is multiplied by 1 − amount / previous close, so a holding return

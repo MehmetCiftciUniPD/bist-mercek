@@ -246,7 +246,7 @@ def scores(vals, sector=None):
     return out
 
 
-def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, buyable=None):
+def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, buyable=None, sell=None):
     """Quintile portfolios per factor, rebalanced every STEP weeks.
 
     `fill(code, day)` gives the close of the first session after `day` (scores
@@ -254,13 +254,17 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, 
     daily cache the weekly closes are used and the output says so. `buyable(code, day)` is False when a share
     that is not held yet cannot be bought at that fill (no bar that session, or a close at the upper limit:
     execution.py); it is then left out of the quintile until a later rebalance can buy it. Shares already
-    held are not traded, so they stay.
+    held are not traded, so they stay. `sell(code, day)` gives (exit close / fill close, delayed, unsold) for a
+    holding that leaves its quintile: a sell at a lower-limit close or on a session without a trade waits for
+    the first close off the limit (marked at the last close if the data end first). The difference to the
+    fill is booked in the period that starts at that rebalance (the proceeds are reinvested at the fill).
     """
     curves = {f: {q: [1.0] for q in range(1, 6)} for f in FACTORS}
     net = {f: {q: [1.0] for q in range(1, 6)} for f in FACTORS}
     held = {f: {q: {} for q in range(1, 6)} for f in FACTORS}     # weights after last period's drift
     turnover = {f: [] for f in FACTORS}
     buys = [0, 0]   # rejected, attempted (new holdings of every factor quintile)
+    sells = [0, 0, 0]   # delayed, attempted, unsold (holdings leaving a factor quintile)
     universe_curve, bench_curve, dates, counts = [1.0], [1.0], [], []
     start = MIN_HISTORY
     for i in range(start, len(grid) - STEP, STEP):
@@ -295,7 +299,9 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, 
                     out = {c for c in new if not buyable(c, grid[i])}
                     buys[0] += len(out); buys[1] += len(new)
                     members = [c for c in members if c not in out]
+                exit_gain = exit_return(held[f][q], members, sell, grid[i], sells) if sell is not None else 0.0
                 r = statistics.fmean(fwd[c] for c in members) if members else 0.0
+                r = (1 + exit_gain) * (1 + r) - 1
                 curves[f][q].append(curves[f][q][-1] * (1 + r))
                 target = {c: 1 / len(members) for c in members} if members else {}
                 before = held[f][q]
@@ -303,7 +309,7 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, 
                 if q == 5:
                     turnover[f].append(traded / 2)
                 net[f][q].append(net[f][q][-1] * (1 - traded * COST) * (1 + r))
-                grown = {c: w * (1 + fwd[c]) for c, w in target.items()}
+                grown = {c: w * (1 + fwd[c]) for c, w in target.items()}   # fwd without the exit gain: the new holdings
                 total = sum(grown.values()) or 1
                 held[f][q] = {c: w / total for c, w in grown.items()}
     years = (dates[-1] - dates[0]) / 365.25 if dates else 0
@@ -347,7 +353,27 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, 
         v['spread'].pop('_net', None)
     result['hypotheses'] = len(tested)
     result['rejectedBuys'] = round(buys[0] / buys[1], 4) if buys[1] else None
+    result['delayedSells'] = round(sells[0] / sells[1], 4) if sells[1] else None
+    result['unsoldSells'] = sells[2]
     return result
+
+
+def exit_return(held, members, sell, when, counts):
+    """Return on the portfolio from selling the holdings that leave it at `when`: sum of weight x (exit / fill - 1).
+    `counts` (delayed, attempted, unsold) is updated; a sell without a price adds nothing (marked at the fill)."""
+    gain = 0.0
+    for c, w in held.items():
+        if c in members:
+            continue
+        got = sell(c, when)
+        counts[1] += 1
+        if got is None:
+            continue
+        ratio, delayed, unsold = got
+        gain += w * (ratio - 1)
+        counts[0] += delayed
+        counts[2] += unsold
+    return gain
 
 
 SPLIT_DAY = date(2025, 1, 1)
@@ -474,6 +500,24 @@ def main():
             days, cs = closes[code]
             up = locks.get(code, np.zeros(len(days), bool))   # no high / low data: only the halt test applies
             return execution.buy_at(np.asarray(days), np.asarray(cs, float), up, sessions[k]) is not None
+
+        arrays = {c: (np.asarray(s['d']), np.asarray(s['c'], float),
+                      execution.limit_locks(s['c'], s['h'], s['l'])[1] if 'h' in s and 'l' in s else np.zeros(len(s['d']), bool))
+                  for c, s in daily.items()}
+
+        def sell(code, when):
+            # placed for the market's next session after `when`; waits on a lower-limit close or a halt
+            import bisect
+            a = fill(code, when)
+            k = bisect.bisect_right(sessions, when) + execution.ENTRY_LAG - 1
+            if a is None or k >= len(sessions) or code not in arrays:
+                return None
+            days, cs, down = arrays[code]
+            got = execution.sell_at(days, cs, down, sessions[k])
+            if got is None:
+                return None
+            j, unsold = got
+            return cs[j] / a, bool(days[j] > sessions[k] or unsold), bool(unsold)
     # XU100 is a price index; the holding returns include dividends: add the index's estimated dividends up to each
     # weekly close (price-history.py dates a weekly bar on its last session, so up to day g itself; a later ex-date's
     # price drop is in the next bar). Betas above stay on the price index, like the weekly share prices.
@@ -483,7 +527,7 @@ def main():
         pit = point_in_time.Shares(point_in_time.Availability(), current=listed, unit=1e6)   # own counters
         index_div = dividends.index_yield(daily, lambda c, d: pit.value(c, d) or listed.get(c))
         xu_bt = [x * f if x else x for x, f in zip(xu, dividends.total_return_factor(grid, index_div))]
-    bt = backtest(grid, px, codes, rows_of, shares, xu_bt, usd, sector, adv, fill, buyable if fill else None)
+    bt = backtest(grid, px, codes, rows_of, shares, xu_bt, usd, sector, adv, fill, buyable if fill else None, sell if fill else None)
     if index_div is not None:
         bt['benchmark'] = {'name': 'XU100 + tahmini temettü', **dividends.index_summary(index_div)}
     bt['entry'] = 'ertesi seans kapanışı (günlük veri)' if fill else 'haftalık kapanış (günlük veri yok)'
@@ -491,7 +535,7 @@ def main():
     meta = contract.envelope('BIST', as_of=day(grid[last]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'risk': len(risk), 'scores': len(today), 'backtestYears': bt.get('years')},
                              validation='passed' if len(risk) >= 400 and (bt.get('years') or 0) >= 3 else 'partial',
-                             methodology='quant@5',
+                             methodology='quant@6',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.',
                                           'Elde tutma getirileri brüt nakit temettü dahildir; XU100\'e tahmini temettü eklenir (en büyük 100 hisse), Borsa İstanbul getiri endeksi değildir.'])

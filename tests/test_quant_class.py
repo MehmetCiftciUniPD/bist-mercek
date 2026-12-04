@@ -19,3 +19,16 @@ def test_halves_split_at_2025(research):
     ends = [(date(2024, 12, 1) - date(1970, 1, 1)).days + 7 * i for i in range(20)]   # straddles 1 Jan 2025
     h = qt.halves([0.01] * 20, ends)
     assert h['before2025']['periods'] + h['from2025']['periods'] == 20 and h['before2025']['periods'] == 5
+
+
+def test_exit_return_books_a_delayed_sell_and_skips_kept_holdings(research):
+    qt = research('quant')
+    held = {'KEEP': 0.5, 'DOWN': 0.3, 'OK': 0.2}
+    exits = {'DOWN': (0.85, True, False),    # locked at the lower limit, sold 15% below the fill
+             'OK': (1.0, False, False)}
+    counts = [0, 0, 0]
+    gain = qt.exit_return(held, ['KEEP', 'NEW'], lambda c, when: exits[c], 100, counts)
+    assert abs(gain - 0.3 * -0.15) < 1e-12
+    assert counts == [1, 2, 0]
+    counts = [0, 0, 0]
+    assert qt.exit_return(held, ['KEEP'], lambda c, when: None, 100, counts) == 0.0 and counts == [0, 2, 0]
