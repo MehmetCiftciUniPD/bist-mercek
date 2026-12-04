@@ -246,7 +246,7 @@ def scores(vals, sector=None):
     return out
 
 
-def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, buyable=None, sell=None):
+def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, buyable=None, sell=None, mark=None):
     """Quintile portfolios per factor, rebalanced every STEP weeks.
 
     `fill(code, day)` gives the close of the first session after `day` (scores
@@ -258,6 +258,8 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, 
     holding that leaves its quintile: a sell at a lower-limit close or on a session without a trade waits for
     the first close off the limit (marked at the last close if the data end first). The difference to the
     fill is booked in the period that starts at that rebalance (the proceeds are reinvested at the fill).
+    `mark(code, day)` values a share with no fill at a rebalance (halted, delisted) at the close a sell placed
+    there would get; the share is ranked on information up to `day` only, so a later halt never drops it early.
     """
     curves = {f: {q: [1.0] for q in range(1, 6)} for f in FACTORS}
     net = {f: {q: [1.0] for q in range(1, 6)} for f in FACTORS}
@@ -276,12 +278,18 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, 
         cut = sorted(v[key] for v in vals.values())[int(len(vals) * LIQUIDITY_CUT)]
         vals = {c: v for c, v in vals.items() if v[key] >= cut}
         sc = scores(vals, sector)
-        fwd = {}
+        fwd, traded = {}, 0
         for c in vals:
             a, b = (fill(c, grid[i]), fill(c, grid[i + STEP])) if fill else (px[c][i], px[c][i + STEP])
+            traded += bool(a and b)
+            if mark is not None:
+                # no fill at a rebalance (halt, delisting): the holding keeps the value a sell would get, so a
+                # held share is neither dropped with knowledge of a later halt nor sold at a price it never had
+                a = a or mark(c, grid[i])
+                b = b or (mark(c, grid[i + STEP]) if a else None)
             if a and b:
                 fwd[c] = b / a - 1
-        if len(fwd) < 50:
+        if traded < 50:
             continue   # no fills (outside the daily data): skip the period, never count it as 0%
         if not dates:
             dates.append(grid[i])
@@ -356,6 +364,67 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, 
     result['delayedSells'] = round(sells[0] / sells[1], 4) if sells[1] else None
     result['unsoldSells'] = sells[2]
     return result
+
+
+def executor(daily):
+    """Trade rules on the daily cache (execution.py): fill(code, day), buyable(code, day), sell(code, day) and
+    mark(code, day), each for an order placed for the market's next session after `day`.
+    - fill: that session's close, None when the share has no bar within a week;
+    - buyable: the share trades that session, off its upper limit;
+    - mark: the close a sell placed for that session gets (first close off the lower limit, or the last close
+      when the data end): the value of a holding that has no fill there (halted, delisted);
+    - sell: (mark / base, delayed, unsold), base = the fill, or the mark itself when there is no fill (a holding
+      halted at the rebalance was valued at that mark already: ratio 1, delayed)."""
+    import bisect
+    closes = {c: (s['d'], s['c']) for c, s in daily.items()}
+    locks = {c: execution.limit_locks(s['c'], s['h'], s['l'])[0] for c, s in daily.items() if 'h' in s and 'l' in s}
+    sessions = sorted({d for s in daily.values() for d in s['d']})
+    arrays = {c: (np.asarray(s['d']), np.asarray(s['c'], float),
+                  execution.limit_locks(s['c'], s['h'], s['l'])[1] if 'h' in s and 'l' in s else np.zeros(len(s['d']), bool))
+              for c, s in daily.items()}
+
+    def nxt(when):
+        k = bisect.bisect_right(sessions, when) + execution.ENTRY_LAG - 1
+        return sessions[k] if k < len(sessions) else None
+
+    def fill(code, when):
+        if code not in closes:
+            return None
+        days, cs = closes[code]
+        j = bisect.bisect_right(days, when) + execution.ENTRY_LAG - 1   # first session after `when`
+        return cs[j] if j < len(cs) and days[j] - when <= 7 else None
+
+    def buyable(code, when):
+        t = nxt(when)
+        if t is None or code not in arrays:
+            return False
+        days, cs, _ = arrays[code]
+        up = locks.get(code, np.zeros(len(days), bool))   # no high / low data: only the halt test applies
+        return execution.buy_at(days, cs, up, t) is not None
+
+    def exit_at(code, when):
+        t = nxt(when)
+        if t is None or code not in arrays:
+            return None
+        days, cs, down = arrays[code]
+        got = execution.sell_at(days, cs, down, t)
+        if got is None:
+            return None
+        j, unsold = got
+        return float(cs[j]), bool(days[j] > t or unsold), bool(unsold)
+
+    def mark(code, when):
+        got = exit_at(code, when)
+        return got[0] if got else None
+
+    def sell(code, when):
+        got = exit_at(code, when)
+        if got is None:
+            return None
+        base = fill(code, when) or got[0]
+        return got[0] / base, got[1], got[2]
+
+    return fill, buyable, sell, mark
 
 
 def exit_return(held, members, sell, when, counts):
@@ -476,48 +545,9 @@ def main():
     today = {c: {k: round(v) for k, v in s.items() if v is not None} for c, s in sc.items()}
 
     # 3. Backtests
-    fill = None
+    fill = buyable = sell = mark = None
     if DAILY.exists():
-        closes = {c: (s['d'], s['c']) for c, s in daily.items()}
-
-        def fill(code, when):
-            if code not in closes:
-                return None
-            import bisect
-            days, cs = closes[code]
-            j = bisect.bisect_right(days, when) + execution.ENTRY_LAG - 1   # first session after `when`
-            return cs[j] if j < len(cs) and days[j] - when <= 7 else None
-
-        locks = {c: execution.limit_locks(s['c'], s['h'], s['l'])[0] for c, s in daily.items() if 'h' in s and 'l' in s}
-        sessions = sorted({d for s in daily.values() for d in s['d']})
-
-        def buyable(code, when):
-            # the market's next session after `when`: the share must trade that day, off its upper limit
-            import bisect
-            k = bisect.bisect_right(sessions, when) + execution.ENTRY_LAG - 1
-            if k >= len(sessions) or code not in closes:
-                return False
-            days, cs = closes[code]
-            up = locks.get(code, np.zeros(len(days), bool))   # no high / low data: only the halt test applies
-            return execution.buy_at(np.asarray(days), np.asarray(cs, float), up, sessions[k]) is not None
-
-        arrays = {c: (np.asarray(s['d']), np.asarray(s['c'], float),
-                      execution.limit_locks(s['c'], s['h'], s['l'])[1] if 'h' in s and 'l' in s else np.zeros(len(s['d']), bool))
-                  for c, s in daily.items()}
-
-        def sell(code, when):
-            # placed for the market's next session after `when`; waits on a lower-limit close or a halt
-            import bisect
-            a = fill(code, when)
-            k = bisect.bisect_right(sessions, when) + execution.ENTRY_LAG - 1
-            if a is None or k >= len(sessions) or code not in arrays:
-                return None
-            days, cs, down = arrays[code]
-            got = execution.sell_at(days, cs, down, sessions[k])
-            if got is None:
-                return None
-            j, unsold = got
-            return cs[j] / a, bool(days[j] > sessions[k] or unsold), bool(unsold)
+        fill, buyable, sell, mark = executor(daily)
     # XU100 is a price index; the holding returns include dividends: add the index's estimated dividends up to each
     # weekly close (price-history.py dates a weekly bar on its last session, so up to day g itself; a later ex-date's
     # price drop is in the next bar). Betas above stay on the price index, like the weekly share prices.
@@ -527,7 +557,7 @@ def main():
         pit = point_in_time.Shares(point_in_time.Availability(), current=listed, unit=1e6)   # own counters
         index_div = dividends.index_yield(daily, lambda c, d: pit.value(c, d) or listed.get(c))
         xu_bt = [x * f if x else x for x, f in zip(xu, dividends.total_return_factor(grid, index_div))]
-    bt = backtest(grid, px, codes, rows_of, shares, xu_bt, usd, sector, adv, fill, buyable if fill else None, sell if fill else None)
+    bt = backtest(grid, px, codes, rows_of, shares, xu_bt, usd, sector, adv, fill, buyable, sell, mark)
     if index_div is not None:
         bt['benchmark'] = {'name': 'XU100 + tahmini temettü', **dividends.index_summary(index_div)}
     bt['entry'] = 'ertesi seans kapanışı (günlük veri)' if fill else 'haftalık kapanış (günlük veri yok)'
@@ -535,7 +565,7 @@ def main():
     meta = contract.envelope('BIST', as_of=day(grid[last]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'risk': len(risk), 'scores': len(today), 'backtestYears': bt.get('years')},
                              validation='passed' if len(risk) >= 400 and (bt.get('years') or 0) >= 3 else 'partial',
-                             methodology='quant@6',
+                             methodology='quant@7',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.',
                                           'Elde tutma getirileri brüt nakit temettü dahildir; XU100\'e tahmini temettü eklenir (en büyük 100 hisse), Borsa İstanbul getiri endeksi değildir.'])

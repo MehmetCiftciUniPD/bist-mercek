@@ -91,9 +91,13 @@ signal; nothing is estimated silently; results that use estimates say how many.
   taken as reinvested at the rebalance price; a wait can cross the next rebalance, 10 of 38,789 sells,
   booked one period early). 1.0% of those sells waited, none was unsold; the
   reversal factor's Q1 (last month's losers) fell most, +29.3% → +27.5% a year, and no class changed.
-  The factor test's universe benchmark keeps every share. Open: a share enters a quintile only if it
-  has a fill within 7 days after the next rebalance too, so a holding that will be halted longer than
-  that leaves its quintile one rebalance early and escapes the wait (no case in the 2026-12-04 cache).
+  The factor test's universe benchmark keeps every share. Since quant@7 a share is ranked on
+  information up to the rebalance only: one with no fill within 7 days after a rebalance (a long halt,
+  a delisting) is valued at the close a sell placed there gets (`quant.executor` `mark`: first close off
+  the lower limit, or the last close when the data end), so a holding is never dropped because of a
+  later halt. A held share without a fill at the rebalance stays if it is still ranked in, carried at that
+  mark; if it leaves, its sell has ratio 1 and counts as delayed. New shares still need a trade at the
+  fill session. No such case in the 2026-12-04 cache: results unchanged.
 - Dividends (`research/dividends.py`, screens@6, signal-lab@7, quant@5): the daily cache carries Yahoo's cash
   dividend events (gross amount per share on the ex-date, split-adjusted scale). Every price before an
   ex-date (close, open, high, low) is multiplied by 1 − amount / previous close, so a holding return

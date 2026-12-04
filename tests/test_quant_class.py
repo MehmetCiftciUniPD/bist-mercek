@@ -32,3 +32,52 @@ def test_exit_return_books_a_delayed_sell_and_skips_kept_holdings(research):
     assert counts == [1, 2, 0]
     counts = [0, 0, 0]
     assert qt.exit_return(held, ['KEEP'], lambda c, when: None, 100, counts) == 0.0 and counts == [0, 2, 0]
+
+
+def _bars(days, c, h=None, l=None):
+    return {'d': days, 'c': c, 'o': c, 'h': h or c, 'l': l or c, 'v': [1] * len(days)}
+
+
+def test_executor_sell_waits_for_a_halt_and_a_lower_limit(research):
+    qt = research('quant')
+    days = list(range(1, 21))
+    daily = {'MKT': _bars(days, [10.0] * 20),
+             # trades day 2, halted for more than a week (no fill within 7 days), back on day 15 at 8
+             'HALT': _bars([1, 2, 15, 16], [10.0, 10.0, 8.0, 8.0]),
+             # closes at the lower limit (-10%) on day 3, off it on day 4
+             'DOWN': _bars(days, [10.0, 10.0, 9.0] + [8.5] * 17, l=[10.0, 10.0, 9.0] + [8.0] * 17)}
+    fill, buyable, sell, mark = qt.executor(daily)
+    # an order placed on day 2 is for day 3: HALT has no bar there
+    assert fill('HALT', 2) is None and not buyable('HALT', 2) and buyable('MKT', 2)
+    assert mark('HALT', 2) == 8.0
+    assert sell('HALT', 2) == (1.0, True, False)       # valued at that mark already: ratio 1, counted as delayed
+    ratio, delayed, unsold = sell('DOWN', 2)
+    assert abs(ratio - 8.5 / 9.0) < 1e-12 and delayed and not unsold
+    assert sell('MKT', 2) == (1.0, False, False)
+    # data end while halted: marked at the last close, unsold
+    daily['GONE'] = _bars([1, 2], [10.0, 7.0])
+    _, _, sell, mark = qt.executor(daily)
+    assert mark('GONE', 3) == 7.0 and sell('GONE', 3) == (1.0, True, True)
+
+
+def test_a_holding_halted_at_the_next_rebalance_stays_and_is_valued_at_its_next_trade(research, monkeypatch):
+    qt = research('quant')
+    monkeypatch.setattr(qt, 'MIN_HISTORY', 0)
+    monkeypatch.setattr(qt, 'STEP', 1)
+    codes = [f'C{i:02d}' for i in range(80)]
+    grid = [7, 14, 21]
+    vals = {c: {'mcap': 100.0 + i, 'adv': None} for i, c in enumerate(codes)}
+    monkeypatch.setattr(qt, 'factor_values', lambda i, *a, **k: vals)
+    monkeypatch.setattr(qt, 'scores', lambda v, sector: {c: {f: float(i) for f in qt.FACTORS} for i, c in enumerate(codes)})
+    price = {c: {7: 10.0, 14: 11.0, 21: 12.0} for c in codes}
+    halted = codes[-1]                       # top quintile; no trade at the rebalance on day 14, back at 9 later
+    del price[halted][14]
+    fill = lambda c, d: price[c].get(d)
+    mark = lambda c, d: price[c].get(d) or 9.0
+    seen = []
+    bt = qt.backtest(grid, {c: [1.0] * 3 for c in codes}, codes, {}, {}, [1.0] * 3, [1.0] * 3, {}, None,
+                     fill, lambda c, d: fill(c, d) is not None, lambda c, d: seen.append(c) or None, mark)
+    q5 = bt['factors'][qt.FACTORS[0]]['quintiles'][5]['curve']
+    # first period (liquidity cut keeps 56, Q5 = 12): 11 holdings at +10% and the halted one valued at 9 (-10%)
+    assert abs(q5[1] - (1 + (11 * 0.10 - 0.10) / 12)) < 1e-4   # curve rounded to 4 places
+    assert halted not in seen               # still ranked in Q5 on day 14: kept, not sold

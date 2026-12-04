@@ -394,6 +394,12 @@ Noted, not changed:
 - Fix: `ai-analyses.history()` reads the full history for the prompt, the refresh check and the stored periods. Dry run on today's data: 21 analyses due, all 21 prompts build. The workflow no longer lets an AI failure stop the financial steps after it (quant, screens and the data commit did not run that night); the error stays as an annotation and `health.py` reports the analyses' age.
 - Tests: `tests/test_ai_refresh.py` (a site row with slimmed `h` and full `_detail`); pytest 226.
 
+## Round 2026-12-04 09:17 UTC (scheduled; BIST factor test halted holdings; release stamp below)
+- Health: no failed runs. The 03:21 nightly failure was fixed last round; the 06:54 run (intraday schedule) passed. The published `quant.json` / `screens.json` are still quant@3 / screens@4 from 18:28 UTC on 2026-12-03, because the quant step runs only on the full schedules; the next one (noon or 16:40 UTC) publishes quant@7 / screens@6. CNBC-e list idle (24 days), no code fault, as before.
+- Item (next action 15, audit B14 open part): the factor test ranked only shares with a fill after the next rebalance too, so a holding about to be halted for more than a week left its quintile one rebalance early (look-ahead). Now the trade rules live in `quant.executor(daily)` (fill, buyable, sell, mark); a share without a fill at a rebalance is valued at the close a sell placed there gets (first close off the lower limit, or the last close when the data end). A held share is kept while ranked in, and its later sell has ratio 1 and counts as delayed; new shares still need a trade at the fill session (quant@7).
+- Effect on the same cache: none (every curve identical to quant@6; no halt longer than a week in the current daily cache).
+- Tests: `tests/test_quant_class.py` (executor on fixtures: halt, lower limit, data end; a halted Q5 holding kept and valued at its next trade); pytest 228; smoke test in the release. Validator agent not run (owner's usage rule; results unchanged).
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
@@ -454,4 +460,5 @@ Financial and statistical correctness first (master prompt §27); states use §2
 12. **ABD SEC Form 4 / 13F and the SEC Company Facts vs Yahoo validation** — Blocked: the owner must set `SEC_USER_AGENT` (SEC requires contact details in the User-Agent).
 13. **BIST total-return benchmark** — Done as an estimate (round of 2026-12-04 01:10 UTC): no free history of Borsa İstanbul's return index (XU100_CFNNTLTL); XU100 plus the 100 largest shares' dividends, checked against the published one-year gap. Switch to the official series if a free, citable source appears.
 14. **BIST factor test sell side** — Done (round of 2026-12-04 03:18 UTC, quant@6): a holding leaving its quintile waits at a lower-limit close or a halt.
-15. **BIST factor test halted holdings** — A share enters a quintile only with a fill after the next rebalance too, so a holding facing a long halt leaves one rebalance early (look-ahead; no case in the current cache). Keep held names and value them through `sell_at`; add a fixture test of the `sell` closure (halt: ratio 1, counted as delayed).
+15. **BIST factor test halted holdings** — Done (round of 2026-12-04 09:17 UTC, quant@7): ranking uses information up to the rebalance only; a share with no fill after a rebalance (long halt, delisting) is valued at the close a sell placed there gets (`quant.executor`), so a holding is never dropped because of a later halt.
+16. **ABD backtest delisting returns** — A holding with no next month-end price (acquired or delisted mid-month) is left out of that month's average and the rest are reweighted (`missing` count). Value it at its last close in the month (or the deal price if a free source has it) so the month includes the delisting return.
