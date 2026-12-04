@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-03T21:57+03:00",
- "asOf": "2026-12-03",
+ "generatedAt": "2026-12-04T09:54+03:00",
+ "asOf": "2026-12-04",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1323
+  "records": 1328
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -13283,6 +13283,56 @@
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1706434",
    "ratio": 1.245
+  },
+  "1706435": {
+   "codes": [
+    "TNZTP"
+   ],
+   "kind": "islem",
+   "date": "2026-12-03T21:59",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706435",
+   "ratio": 0.012
+  },
+  "1706441": {
+   "codes": [
+    "ULUUN"
+   ],
+   "kind": "islem",
+   "date": "2026-12-03T23:44",
+   "summary": "03.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706441",
+   "ratio": null
+  },
+  "1706444": {
+   "codes": [
+    "SUNTK"
+   ],
+   "kind": "islem",
+   "date": "2026-12-04T07:55",
+   "summary": "03.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706444",
+   "ratio": 0.08
+  },
+  "1706445": {
+   "codes": [
+    "AZTEK"
+   ],
+   "kind": "islem",
+   "date": "2026-12-04T07:58",
+   "summary": "03.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706445",
+   "ratio": 0.93434
+  },
+  "1706448": {
+   "codes": [
+    "TCKRC"
+   ],
+   "kind": "islem",
+   "date": "2026-12-04T08:40",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1706448",
+   "ratio": 0.4849
   }
  }
 }
