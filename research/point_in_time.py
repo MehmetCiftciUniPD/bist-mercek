@@ -133,9 +133,11 @@ class Shares:
                 else:
                     ref = (current or {}).get(code, 0) * self.unit
                 if ref > 0 and abs(math.log(ref / (scaled_b * r))) < abs(math.log(ref / scaled_b)):
-                    self.correction.setdefault(code, {})[pb] = r          # the later row misses the split
+                    fix = self.correction.setdefault(code, {})
+                    fix[pb] = fix.get(pb, 1.0) * r                          # the later row misses the split
                 else:
-                    self.correction.setdefault(code, {})[pa] = 1 / r      # the earlier row already holds it
+                    fix = self.correction.setdefault(code, {})
+                    fix[pa] = fix.get(pa, 1.0) / r                          # the earlier row already holds it
         # Consistency: on today's split-adjusted scale a company's share count does not shrink to under half
         # (a capital decrease large enough for that moves the price and starts the series anew, price_checks.py).
         # A row still more than twice a later one has a split ratio Yahoo reports but did not apply to the closes

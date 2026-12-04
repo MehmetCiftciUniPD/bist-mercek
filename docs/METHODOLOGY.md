@@ -41,8 +41,8 @@ signal; nothing is estimated silently; results that use estimates say how many.
   and the caller falls back to today's count (counted in `fallbackCurrent`; `shares.inconsistent`, 6
   companies): Yahoo lists a 763,587:1 split for TNZTP that it never applied to the closes, which made
   TNZTP's past market cap 7.6 × 10^5 too high and the largest company in every size ranking. Remaining
-  falls of up to 1.6× are left (AYGAZ and PAMEL are real capital decreases; ESEN, NATEN and AGESA
-  differ from Yahoo's ratio by about 1.5×).
+  falls of up to 1.6× are left (AYGAZ and PAMEL are real capital decreases; ESEN, NATEN, AGESA and MAGEN
+  2021/12 differ from Yahoo's ratio by 1.3–1.6×).
 - **Index membership (ABD).** `abd-mercek/research/membership.py` reconstructs the S&P 500 of
   every date. It uses today's members with their addition dates and Wikipedia's dated changes
   table (CC BY-SA, last revision that has it), plus the names removed after that revision.
