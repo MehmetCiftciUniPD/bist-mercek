@@ -410,7 +410,7 @@ Noted, not changed:
 - No code fault to fix: the round's item is blocked on an owner decision (rules: no `workflow_dispatch` from agents). Options for the owner: (a) let this 3-hourly scheduled task send a `repository_dispatch` after a missed run (spends Actions minutes and, on full runs, the OpenRouter quota); (b) drop the `*/15` schedule and keep the 4 daily ones, which GitHub fires more reliably; (c) keep as is and accept a one-day lag.
 - Not started this round: next action 17 (ABD unpriced members' exit prices) needs a source search; left for the next round.
 
-## Round 2026-12-04 18:17 UTC (scheduled; health: price step timed out; release stamp below)
+## Round 2026-12-04 18:17 UTC (scheduled; health: price step timed out; deployed 20261204-181931)
 - Health: GitHub fired two BIST runs this afternoon (15:40 and 17:24 UTC, the latter the noon schedule 8.5 h late); both succeeded and published quant@7, screens@6, signal-lab@7. A Pages deploy at 15:46 failed with GitHub's own 503 and the 17:53 deploy succeeded. Hidden by `continue-on-error`: in the 17:24 run `prices.py` died on a read timeout of the İş Yatırım table, so `market-latest.json` (prices, multiples) and the score card stayed on the 2026-12-03 close.
 - Fix: `prices.fetch` retries a timeout or connection error twice (after 30 s and 90 s; three requests at most, public page) and raises the last error if all fail; the previous file is still kept on failure. A local run read 629 rows (close of 2026-12-04; not committed, CI writes data).
 - Tests: `tests/test_prices_fetch.py` (timeout then success; every attempt fails); pytest 230; smoke test in the release.
