@@ -405,6 +405,11 @@ Noted, not changed:
 - Item (next action 16): ABD `execution.delisting_exit` (backtest@7). On the 2026-12-04 cache nothing changes: the 9 departed series that end before the cache's end are either outside their membership window or (EA, acquired 2026-08-05) hold a single quote, so they are unpriced. The rule guards the case the docstring described.
 - Tests: ABD `tests/test_execution.py` (acquired mid-month: last close booked once; a long halt stays unknown), a series stopping within 21 sessions of the data end left unknown); ABD pytest 118. dogrulayici: release OK, no HIGH/MEDIUM; its LOW finding (a halt at the data end looked like a delisting) fixed with the 21-session wait.
 
+## Round 2026-12-04 15:18 UTC (scheduled; health only: GitHub schedule not firing; no release)
+- Health: no failed run in either repo, data health 28/29 (only the known idle CNBC-e list). But the BIST analyses workflow has not run since 06:54 UTC: none of today's ~40 schedule triggers fired after it (the noon run and every `*/15 7-15` intraday run). The workflow is active and nothing is queued. Since 2026-11-27 GitHub has fired 1–5 BIST scheduled runs a day (ABD: 1–2 of its schedules), so the intraday schedule effectively never runs and the published data lag by up to a day (market-latest as of 2026-12-03; quant@7 / screens@6 wait for the next full run).
+- No code fault to fix: the round's item is blocked on an owner decision (rules: no `workflow_dispatch` from agents). Options for the owner: (a) let this 3-hourly scheduled task send a `repository_dispatch` after a missed run (spends Actions minutes and, on full runs, the OpenRouter quota); (b) drop the `*/15` schedule and keep the 4 daily ones, which GitHub fires more reliably; (c) keep as is and accept a one-day lag.
+- Not started this round: next action 17 (ABD unpriced members' exit prices) needs a source search; left for the next round.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
