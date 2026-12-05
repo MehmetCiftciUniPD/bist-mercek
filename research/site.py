@@ -425,6 +425,10 @@ def main():
             if row.get('ins') and any('text' in x for x in row['ins']):
                 detail['ins'] = row['ins']
                 row['ins'] = [{k: v for k, v in x.items() if k != 'text'} for x in row['ins']]
+            # the statement status note and the KAP profile link appear only in the stock file
+            for k in ('fs', 'kap'):
+                if row.get(k) is not None:
+                    detail[k] = row.pop(k)
             f = (row.get('sc') or {}).get('f')
             if f and 'items' in f:
                 detail['fItems'] = f['items']
