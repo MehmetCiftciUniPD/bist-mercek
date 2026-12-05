@@ -2139,7 +2139,10 @@ function loadDetail(r) {
     .then(d => {
       if (d.h) r.h = { ...d.h, w: d.h.w || r.h?.w };
       if (d.snap) r.snap = d.snap;
-      if (d.ins) r.ins = d.ins;                                  // same trades, with the filing texts
+      if (d.ins) r.ins = d.ins;                                  // every trade, with the filing texts
+      if (d.bb) r.bb = d.bb;                                     // buybacks older than the list window
+      if (d.ft) r.ft = d.ft;                                     // fund-sale notices with their texts
+      if (d.spk) r.spk = d.spk;                                  // SPK bulletin items with their texts
       if (d.fs) r.fs = d.fs;                                     // statement status note
       if (d.kap) r.kap = d.kap;                                  // KAP profile link
       if (d.fItems && r.sc?.f) r.sc = { ...r.sc, f: { ...r.sc.f, items: d.fItems } };

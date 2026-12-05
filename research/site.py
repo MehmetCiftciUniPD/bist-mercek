@@ -406,6 +406,30 @@ def companies():
     return {'meta': meta, 'companies': rows}
 
 
+# The list views read these record lists only over a recent window (longest: 31 days for buybacks,
+# 30 for insider trades; page.html recentBuyback / insiderNet) or without their texts. The first load keeps
+# that part; the stock file (co/<CODE>.json) keeps every record and the page swaps it in on open.
+# The page's clock is never earlier than the build, so a window that starts WINDOW_DAYS before the build
+# covers every window the page computes later.
+WINDOW_DAYS = 35
+TEXT_ONLY = ('ins', 'ft', 'spk')     # records the list views need in full, but without the notice text
+
+
+def split_windowed(row, detail, today):
+    """Move old buyback / insider records and the notice texts from `row` to `detail`."""
+    since = (today - timedelta(days=WINDOW_DAYS)).isoformat()
+    for key, date in (('bb', 'd'), ('ins', 'date')):
+        recs = row.get(key)
+        if recs and any((x.get(date) or '')[:10] < since for x in recs):
+            detail[key] = recs
+            row[key] = [x for x in recs if (x.get(date) or '')[:10] >= since]
+    for key in TEXT_ONLY:
+        recs = row.get(key)
+        if recs and any('text' in x for x in recs):
+            detail[key] = detail.get(key, recs)
+            row[key] = [{k: v for k, v in x.items() if k != 'text'} for x in recs]
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     compact = dict(ensure_ascii=False, separators=(',', ':'))
@@ -415,16 +439,15 @@ def main():
     co_dir.mkdir(exist_ok=True)
     for old in co_dir.glob('*.json'):
         old.unlink()
+    today = datetime.now(timezone(timedelta(hours=3))).date()   # Istanbul
     for row in data['companies']:
         detail = row.pop('_detail', {})
         if 'snap' in row:
             detail['snap'] = row.pop('snap')
         if detail:
-            # Fields only the stock file reads move to co/<CODE>.json (loaded on open):
-            # insider filing texts and the Piotroski item table. The list keeps everything it filters on.
-            if row.get('ins') and any('text' in x for x in row['ins']):
-                detail['ins'] = row['ins']
-                row['ins'] = [{k: v for k, v in x.items() if k != 'text'} for x in row['ins']]
+            # Fields only the stock file reads move to co/<CODE>.json (loaded on open): older buyback and
+            # insider records, notice texts and the Piotroski item table. The list keeps everything it filters on.
+            split_windowed(row, detail, today)
             # the statement status note and the KAP profile link appear only in the stock file
             for k in ('fs', 'kap'):
                 if row.get(k) is not None:
