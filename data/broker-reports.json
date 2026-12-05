@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-05T02:53+03:00",
+ "fetchedAt": "2026-12-05T14:54+03:00",
  "sources": {
   "isy": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "model": "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -1706,15 +1706,15 @@
    "price": 26.14
   },
   "ISCTR": {
-   "strongBuy": 1,
+   "strongBuy": 0,
    "buy": 9,
    "hold": 4,
    "sell": 0,
    "strongSell": 0,
-   "mean": 18.23076,
-   "median": 18.15,
+   "mean": 17.84928,
+   "median": 18.0,
    "low": 15.0,
-   "high": 23.19,
+   "high": 22.89059,
    "price": 11.63
   },
   "ISGYO": {
@@ -2007,13 +2007,13 @@
   },
   "TCELL": {
    "strongBuy": 1,
-   "buy": 9,
-   "hold": 0,
+   "buy": 8,
+   "hold": 1,
    "sell": 0,
    "strongSell": 0,
-   "mean": 155.94333,
+   "mean": 149.83221,
    "median": 160.0,
-   "low": 134.0,
+   "low": 95.0,
    "high": 167.7,
    "price": 85.2
   },
@@ -2131,9 +2131,9 @@
    "hold": 1,
    "sell": 0,
    "strongSell": 1,
-   "mean": 80.17727,
+   "mean": 78.81364,
    "median": 85.0,
-   "low": 50.0,
+   "low": 45.0,
    "high": 97.9,
    "price": 44.2
   },

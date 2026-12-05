@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-05T02:53+03:00",
+ "generatedAt": "2026-12-05T14:54+03:00",
  "asOf": "2026-12-05",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1368
+  "records": 1369
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -13734,6 +13734,16 @@
    "summary": "04.12.2026 tarihli geri alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1707047",
    "ratio": 1.077
+  },
+  "1707048": {
+   "codes": [
+    "TNZTP"
+   ],
+   "kind": "islem",
+   "date": "2026-12-05T08:20",
+   "summary": "04.12.2026 tarihli pay geri alım işlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1707048",
+   "ratio": 0.087
   }
  }
 }

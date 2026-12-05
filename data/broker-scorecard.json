@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-05T02:53+03:00",
+ "generatedAt": "2026-12-05T14:54+03:00",
  "asOf": "2026-12-05",
  "sources": [
   "Aracı kurum fikirleri (Paratic, CNBC-e, Foreks)",
@@ -952,8 +952,8 @@
    "url": "https://www.foreks.com/haber/detay/6b0681c14b18523914468c41/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-ulker-al-yapi-kredi-yatirim-25-11-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 7,
-   "result": -2.11
+   "days": 8,
+   "result": -3.2
   },
   "İş Yatırım|THYAO|2026-11-25|321.0": {
    "broker": "İş Yatırım",
@@ -1507,8 +1507,8 @@
    "url": "https://www.foreks.com/haber/detay/6b0e6b593e59075acef6c384/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-hisse-ttkom-al-yapi-kredi-yatirim-01-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 3,
-   "result": -3.24
+   "days": 4,
+   "result": -4.66
   },
   "Kuveyt Türk Yatırım|ASELS|2026-12-02|337.5": {
    "broker": "Kuveyt Türk Yatırım",
@@ -1653,8 +1653,8 @@
    "url": "https://www.foreks.com/haber/detay/6b0fba014b1852391446c58b/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-brsan-al-yapi-kredi-yatirim-02-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 2,
-   "result": -3.96
+   "days": 3,
+   "result": -4.03
   },
   "Yapı Kredi Yatırım|CIMSA|2026-12-02|39.4": {
    "broker": "Yapı Kredi Yatırım",
@@ -1700,8 +1700,8 @@
    "url": "https://www.foreks.com/haber/detay/6b1109dd3946b525863745a1/FRKS/tr/analiz-teknik-bulten-seker-yatirim-03-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
-   "result": -1.0
+   "days": 2,
+   "result": 0.73
   },
   "Şeker Yatırım|TAVHL|2026-12-03|303.0": {
    "broker": "Şeker Yatırım",
@@ -1796,8 +1796,8 @@
    "url": "https://www.foreks.com/haber/detay/6b11197ec54a0501103e7ed7/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-dohol-alyapi-kredi-yatirim-03-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
-   "result": -1.74
+   "days": 2,
+   "result": -2.65
   },
   "Şeker Yatırım|AGHOL|2026-12-04|23.94": {
    "broker": "Şeker Yatırım",
@@ -1811,7 +1811,7 @@
    "url": "https://www.foreks.com/haber/detay/6b12588d02cc4f6e7349cae4/FRKS/tr/analiz-teknik-bulten-seker-yatirim-04-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 0,
+   "days": 1,
    "result": 0.0
   },
   "Phillip Capital|THYAO|2026-12-04|319.0": {
@@ -1826,7 +1826,7 @@
    "url": "https://www.foreks.com/haber/detay/6b125915176c482ec21b3c49/FRKS/tr/analiz-hisse-onerileri-ve-gunluk-bulten-phillipcapital-04-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 0,
+   "days": 1,
    "result": -0.55
   },
   "Anadolu Yatırım|TKFEN|2026-12-04|191.8": {
@@ -1841,7 +1841,7 @@
    "url": "https://www.foreks.com/haber/detay/6b125ce05623134edb2d632e/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-04-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 0,
+   "days": 1,
    "result": 0.16
   },
   "Anadolu Yatırım|PGSUS|2026-12-04|150.2": {
@@ -1856,7 +1856,7 @@
    "url": "https://www.foreks.com/haber/detay/6b125ce05623134edb2d632e/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-04-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 0,
+   "days": 1,
    "result": -0.07
   },
   "Yapı Kredi Yatırım|PGSUS|2026-12-04|151.3": {
@@ -1871,7 +1871,7 @@
    "url": "https://www.foreks.com/haber/detay/6b125fa85623134edb2d633e/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-pgsus-al-yapi-kredi-yatirim-04-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 0,
+   "days": 1,
    "result": -0.79
   }
  }

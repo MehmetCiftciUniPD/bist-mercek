@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-05T02:54+03:00",
+ "generatedAt": "2026-12-05T14:55+03:00",
  "asOf": "2026-12-04",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,7 +68,7 @@
    }
   ],
   "buybacks": {
-   "notices": 155,
+   "notices": 156,
    "companies": 64
   },
   "fundPurchases": [],
@@ -96,6 +96,6 @@
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul’da 4 Aralık 2026 oturumu satıcı baskısıyla geçti. 190 hisse yükselirken 397’si düştü, 42’si değişmedi. Medyan getiri -0,84% seviyesinde gerçekleşerek geniş çaplı bir gerilemeyi işaret etti.\n\n**Öne Çıkan Hareketler**  \nÜst sınırda MAKTK, INTEK, ACSEL, VERTU ve PRKAB %10 civarında artışla öne çıktı. Alt sınırda ise GÜNDG, DSTKF, DÜNYH, HEDEF ve PASEU yaklaşık %10 kayıp vererek günün en çok satılanları oldu.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım bildirimi veren şirket sayısı 64, toplam bildirim adedi 155 olarak kaydedildi. Tasfiyedeki fonlardan alım bulunmamaktadır. Yönetici/hakim ortak alımı HEKTS, MHRGY, KRPLS, IZMDC, RUZYE, AZTEK, BIOEN ve KMPUR’da (8 şirket) gerçekleşirken, satış MAGEN ve KRSTL’da (2 şirket) görüldü.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı değişimi (CHoCH) KNFRT ve TKNSA’da; aşağı yönlü sinyal ise RYSAS’da tespit edildi.",
+ "text": "**4 Aralık 2026 Borsa İstanbul Günlük Özeti**\n\nPiyasada satış baskısı ağırlık kazandırdı. Genişlik verilerine göre 190 hisse yükselirken 397’si düştü, 42’si ise düz seyretti; medyan getiri -0,84% ile negatif bölgede kapandı.\n\nGünün öne çıkan artışlarda MAKTK, INTEK, ACSEL, VERTU ve PRKAB %10 üst limitle ilk beşte yer alırken; en çok değer kaybedenlerde GUNDG, DSTKF, DUNYH, HEDEF ve PASEU %10 alt limitle yer aldı.\n\nŞirket geri alımlarında 64 şirkete ait 156 bildirim kaydedildi. Tasfiyedeki fonlardan alım bildirimi bulunmamakla birlikte, yönetici/hakim ortak alımlı 8 hisse (HEKTS, MHRGY, KRPLS, IZMDC, RUZYE, AZTEK, BIOEN, KMPUR), satış yapılan 2 hisseye (MAGEN, KRSTL) göre belirgin majority oluşturdu.\n\nYapı değişimi (CHoCH) sinyalleri yukarı yönlü KNFRT ve TKNSA’da, aşağı yönlü ise RYSAS’ta gözlemlendi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
