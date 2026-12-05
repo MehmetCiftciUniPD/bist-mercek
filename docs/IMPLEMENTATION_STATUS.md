@@ -436,6 +436,10 @@ Noted, not changed:
 - Health: no failed runs; BIST data health 29/29 (no BIST scheduled run since 23:31 UTC; Saturday, no session). ABD's first CI run with the new code (03:41 UTC) passed: `historyKept` empty (the CI cache had already lost AES and TECH), and health warns 'Fiyat geçmişi: AES, TECH' as intended.
 - No item taken: the open next actions are still blocked (owner decisions or sources), as in the 03:17 round.
 
+## Round 2026-12-05 09:17 UTC (scheduled; health only; no release)
+- Health: no failed runs; BIST data health 29/29. Neither today's BIST nightly run (02:23) nor the Saturday weekly price-history run (05:07) has fired yet (GitHub schedule; owner decision from the 2026-12-04 15:18 round still open). ABD ran at 03:41 UTC.
+- No item taken: open next actions still blocked.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
