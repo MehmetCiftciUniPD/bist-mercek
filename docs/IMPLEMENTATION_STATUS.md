@@ -428,6 +428,10 @@ Noted, not changed:
 - Item: ABD health passed price coverage at ≥98% while AES and TECH, current members, had no usable history. New warning check 'Fiyat geçmişi' names members without a usable history and series kept by `prices.keep_history` (published data now: AES, TECH).
 - Tests: ABD `tests/test_health.py` (names, older file, +N past ten); ABD pytest 124. dogrulayici: release OK; both LOW notes (label, count) applied.
 
+## Round 2026-12-05 03:17 UTC (scheduled; health only; no release)
+- Health: no failed runs in either repo; BIST data health 29/29 (the 02:23 nightly run has not fired yet). Yahoo still returns one close for AES and TECH on every endpoint (daily, weekly, `Ticker.history`); ABD health names them.
+- No item taken: every open next action is blocked on the owner (schedule reliability, `SEC_USER_AGENT`, `EVDS_API_KEY`) or on a source (17, 10), and B10 (load size) is a deferred UI rewrite, below financial correctness and owner-gated by design.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
