@@ -523,7 +523,7 @@ function renderAlarmBox(r) {
   const mine = ALARMS.filter(a => a.c === r.c);
   box.innerHTML = `<h3>Fiyat alarmı</h3><form class="alarm" id="alarmForm"><label for="alarmPrice">Fiyat</label><input id="alarmPrice" type="number" step="0.01" min="0" inputmode="decimal" required placeholder="${has(livePrice(r)?.p ?? r.px) ? N2.format(livePrice(r)?.p ?? r.px) : ''}"><label for="alarmDir" class="dash">TL</label><select id="alarmDir"><option value="below">altına inerse</option><option value="above">üstüne çıkarsa</option></select><button class="primary" type="submit">Alarm kur</button></form>
     ${mine.length ? `<ul class="alarms">${mine.map(a => `<li><span class="num">${N2.format(a.p)} TL</span> ${a.dir === 'below' ? 'altına inerse' : 'üstüne çıkarsa'} <button type="button" data-del="${a.id}">Sil</button></li>`).join('')}</ul>` : ''}
-    <p class="note">Alarm bu tarayıcıda saklanır ve sayfa açıkken çalışır; fiyatlar yaklaşık 15 dakika gecikmelidir. Sayfa kapalıyken bildirim gelmez.</p>`;
+    <p class="note">Alarm bu tarayıcıda saklanır ve sayfa açıkken çalışır; fiyatlar gecikmelidir ve günde birkaç kez yenilenir. Sayfa kapalıyken bildirim gelmez.</p>`;
 }
 function buybackHtml(r) {
   if (!r.bb?.length) return '';
@@ -2155,7 +2155,7 @@ function renderFile(r) {
   const waiting = r.co && !r.full;
   const h = waiting ? null : r.h, m = DATA.meta;
   const lp = livePrice(r);
-  const quote = [[lp ? 'Fiyat · 15 dk gecikmeli' : 'Fiyat · son kapanış', lp ? `${N2.format(lp.p)} TL <small class="${lp.chg >= 0 ? 'up' : 'down'}">${lp.chg >= 0 ? '▲' : '▼'} %${N2.format(Math.abs(lp.chg))} · ${esc(lp.time)}</small>` : has(r.px) ? N2.format(r.px) + ' TL' : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? pct(r.ytd) : null]]
+  const quote = [[lp ? 'Fiyat · gecikmeli' : 'Fiyat · son kapanış', lp ? `${N2.format(lp.p)} TL <small class="${lp.chg >= 0 ? 'up' : 'down'}">${lp.chg >= 0 ? '▲' : '▼'} %${N2.format(Math.abs(lp.chg))} · ${esc(lp.time)}</small>` : has(r.px) ? N2.format(r.px) + ' TL' : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? pct(r.ytd) : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2>${starBtn(r.c)}${esc(r.c)}</h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
     <div class="quote">${quote}</div><p class="note">${lp ? `Gecikmeli fiyat Yahoo Finance'ten alınır ve son resmî kapanışa (${N2.format(r.px)} TL) göre değişimi gösterir. ` : ''}Piyasa değeri ve çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışı${m.priceFetchedAt ? ` (${new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })} itibarıyla alındı; her iş günü kapanıştan sonra yenilenir)` : ''}. <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a></p>${statementNote(r)}`;
@@ -2341,7 +2341,7 @@ function renderLiveStamp() {
   const el = $('liveStamp');
   if (!el || !LIVE_PX?.prices) return;
   const ts = Math.max(...Object.values(LIVE_PX.prices).map(x => x.t));
-  el.textContent = `Fiyatlar yaklaşık 15 dakika gecikmeli · son işlem ${new Date(ts * 1000).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })} · seans içinde yaklaşık 15 dakikada bir yenilenir`;
+  el.textContent = `Gecikmeli fiyatlar · son işlem ${new Date(ts * 1000).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })} · günde birkaç kez yenilenir (GitHub zamanlamasına bağlı, saatlerce gecikebilir)`;
 }
 
 // --- Smart money ---------------------------------------------------------------

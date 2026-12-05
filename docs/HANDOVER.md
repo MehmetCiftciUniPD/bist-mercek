@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-05 · Claude Code · 15-minute schedule removed (owner's choice)
+
+- The owner chose option (b) of 2026-12-04: `analyses.yml` no longer has the `*/15 7-15 * * 1-5` schedule. GitHub fired 1–5 of its ~36 daily triggers, so it delivered almost nothing and crowded the other schedules. The four remaining schedules (02:23 nightly, 08:37 noon, 16:40 after close, Saturday 05:07) all run `live.py`, so delayed prices refresh a few times a day.
+- The conditions that skipped work on the 15-minute runs are gone; broker reports run on every weekday run and buybacks always look back 35 days.
+- The site no longer promises 15-minute updates: the stamp reads "Gecikmeli fiyatlar · son işlem … · günde birkaç kez yenilenir". Do not restore a high-frequency schedule without the owner; an external trigger (`repository_dispatch` from the scheduled task) was option (a) and was not chosen.
+
 ## 2026-12-03 · Claude Code · overnight rounds (owner asleep; both repos)
 
 Durable decisions, so later agents do not undo them:
