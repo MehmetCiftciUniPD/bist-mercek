@@ -448,7 +448,7 @@ Noted, not changed:
 - Health: no failed runs; BIST data health 29/29. The Saturday weekly price-history schedule (05:07) fired at 14:14 UTC and passed (607/607 companies, 603 series). Every BIST schedule of the last two days fired late (up to 9 h) but none failed.
 - No item taken: open next actions still blocked.
 
-## Round 2026-12-05 (owner: "b) 15 dakikalık zamanlamayı kaldıralım ve devam et"; release stamp below)
+## Round 2026-12-05 (owner: "b) 15 dakikalık zamanlamayı kaldıralım ve devam et"; deployed 20261205-162417)
 - Owner decision on the schedule question of 2026-12-04 15:18: option (b). `analyses.yml` drops the `*/15 7-15 * * 1-5` schedule (GitHub fired 1–5 of its ~36 daily triggers) and the nine step conditions and two branches that existed only for it; broker reports run on every weekday run, buybacks always look back 35 days. The four remaining schedules all refresh delayed prices.
 - The site no longer says prices refresh every 15 minutes ("Gecikmeli fiyatlar · son işlem … · günde birkaç kez yenilenir"; quote label "Fiyat · gecikmeli"; alarm note); service worker cache `bilanco-v4`. Handover entry added.
 - Tests: YAML parses with four schedules; pytest 230; frontend unit tests; smoke test in the release.
