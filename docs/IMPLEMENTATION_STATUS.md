@@ -444,6 +444,10 @@ Noted, not changed:
 - Health: no failed runs; BIST data health 29/29. The BIST nightly schedule (02:23) fired at 10:56 UTC and every step passed, including the AI analyses (first full nightly run since the 2026-12-04 `history()` fix). The Saturday weekly price-history schedule (05:07) has not fired yet.
 - No item taken: open next actions still blocked.
 
+## Round 2026-12-05 15:17 UTC (scheduled; health only; no release)
+- Health: no failed runs; BIST data health 29/29. The Saturday weekly price-history schedule (05:07) fired at 14:14 UTC and passed (607/607 companies, 603 series). Every BIST schedule of the last two days fired late (up to 9 h) but none failed.
+- No item taken: open next actions still blocked.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
