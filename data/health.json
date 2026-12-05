@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-04T20:49+03:00",
- "asOf": "2026-12-04",
+ "generatedAt": "2026-12-05T17:18+03:00",
+ "asOf": "2026-12-05",
  "sources": [
   "data/*.json (depodaki kesitler)"
  ],
@@ -15,7 +15,7 @@
  "limitations": [
   "Tazelik ve boyut denetimidir; değerlerin doğruluğunu ölçmez."
  ],
- "checkedAt": "2026-12-04T20:49+03:00",
+ "checkedAt": "2026-12-05T17:18+03:00",
  "checks": [
   {
    "name": "prices",
@@ -24,7 +24,7 @@
    "maxAge": 4,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "age": 1,
    "n": 629,
    "problem": null
@@ -36,9 +36,9 @@
    "maxAge": 9,
    "min": 400,
    "ok": true,
-   "latest": "2026-11-29T09:25:36+00:00",
-   "age": 5,
-   "n": 604,
+   "latest": "2026-12-05T14:15:40+00:00",
+   "age": 0,
+   "n": 603,
    "problem": null
   },
   {
@@ -48,9 +48,9 @@
    "maxAge": 4,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "age": 1,
-   "n": 596,
+   "n": 447,
    "problem": null
   },
   {
@@ -60,7 +60,7 @@
    "maxAge": 4,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "age": 1,
    "n": 593,
    "problem": null
@@ -72,9 +72,9 @@
    "maxAge": 5,
    "min": 50,
    "ok": true,
-   "latest": "2026-12-04T20:43",
+   "latest": "2026-12-05T08:20",
    "age": 0,
-   "n": 1361,
+   "n": 1369,
    "problem": null
   },
   {
@@ -85,7 +85,7 @@
    "min": 50,
    "ok": true,
    "latest": "2026-12-04T18:57",
-   "age": 0,
+   "age": 1,
    "n": 932,
    "problem": null
   },
@@ -97,7 +97,7 @@
    "min": 1,
    "ok": true,
    "latest": "2026-12-04T18:51",
-   "age": 0,
+   "age": 1,
    "n": 100,
    "problem": null
   },
@@ -108,7 +108,7 @@
    "maxAge": 4,
    "min": 10,
    "ok": true,
-   "latest": "2026-12-04T20:44+03:00",
+   "latest": "2026-12-05T17:17+03:00",
    "age": 0,
    "n": 40,
    "problem": null
@@ -120,9 +120,9 @@
    "maxAge": 4,
    "min": 100,
    "ok": true,
-   "latest": "2026-12-03T19:25",
+   "latest": "2026-12-04T23:00",
    "age": 1,
-   "n": 12475,
+   "n": 12710,
    "problem": null
   },
   {
@@ -132,9 +132,9 @@
    "maxAge": 14,
    "min": 10,
    "ok": true,
-   "latest": "2026-11-27",
-   "age": 7,
-   "n": 131,
+   "latest": "2026-12-03",
+   "age": 2,
+   "n": 133,
    "problem": null
   },
   {
@@ -144,7 +144,7 @@
    "maxAge": 3,
    "min": 40,
    "ok": true,
-   "latest": "2026-12-04T20:46+03:00",
+   "latest": "2026-12-05T14:54+03:00",
    "age": 0,
    "n": 56,
    "problem": null
@@ -156,7 +156,7 @@
    "maxAge": 3,
    "min": 100,
    "ok": true,
-   "latest": "2026-12-04T20:46+03:00",
+   "latest": "2026-12-05T14:54+03:00",
    "age": 0,
    "n": 401,
    "problem": null
@@ -169,10 +169,10 @@
    "min": 1,
    "ok": true,
    "latest": "2026-11-10",
-   "age": 24,
+   "age": 25,
    "n": 1,
    "problem": null,
-   "note": "kaynak 2026-11-10 tarihinden beri yeni liste yayımlamadı (son denetim 2026-12-04)"
+   "note": "kaynak 2026-11-10 tarihinden beri yeni liste yayımlamadı (son denetim 2026-12-05)"
   },
   {
    "name": "foreks",
@@ -182,7 +182,7 @@
    "min": 20,
    "ok": true,
    "latest": "2026-12-04T18:38",
-   "age": 0,
+   "age": 1,
    "n": 885,
    "problem": null
   },
@@ -194,7 +194,7 @@
    "min": 100,
    "ok": true,
    "latest": "2026-12-04",
-   "age": 0,
+   "age": 1,
    "n": 247,
    "problem": null
   },
@@ -206,7 +206,7 @@
    "min": 5,
    "ok": true,
    "latest": "2026-12-03",
-   "age": 1,
+   "age": 2,
    "n": 18,
    "problem": null
   },
@@ -218,7 +218,7 @@
    "min": 1,
    "ok": true,
    "latest": "2026-11-27",
-   "age": 7,
+   "age": 8,
    "n": 2,
    "problem": null
   },
@@ -229,7 +229,7 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-04T20:27+03:00",
+   "latest": "2026-12-05T17:16+03:00",
    "age": 0,
    "n": 627,
    "problem": null
@@ -241,7 +241,7 @@
    "maxAge": 3,
    "min": 500,
    "ok": true,
-   "latest": "2026-12-04T20:24+03:00",
+   "latest": "2026-12-05T17:14+03:00",
    "age": 0,
    "n": 593,
    "problem": null
@@ -253,7 +253,7 @@
    "maxAge": 3,
    "min": 450,
    "ok": true,
-   "latest": "2026-12-04T20:24+03:00",
+   "latest": "2026-12-05T17:14+03:00",
    "age": 0,
    "n": 531,
    "problem": null
@@ -265,7 +265,7 @@
    "maxAge": 3,
    "min": 15,
    "ok": true,
-   "latest": "2026-12-04T20:27+03:00",
+   "latest": "2026-12-05T17:16+03:00",
    "age": 0,
    "n": 21,
    "problem": null
@@ -277,7 +277,7 @@
    "maxAge": 4,
    "min": 50,
    "ok": true,
-   "latest": "2026-12-04T20:44+03:00",
+   "latest": "2026-12-05T14:52+03:00",
    "age": 0,
    "n": 111,
    "problem": null
@@ -289,7 +289,7 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-04T20:27+03:00",
+   "latest": "2026-12-05T17:16+03:00",
    "age": 0,
    "n": 627,
    "problem": null
@@ -301,7 +301,7 @@
    "maxAge": 3,
    "min": 5000,
    "ok": true,
-   "latest": "2026-12-04T20:44+03:00",
+   "latest": "2026-12-05T14:52+03:00",
    "age": 0,
    "n": 10533,
    "problem": null
@@ -313,9 +313,9 @@
    "maxAge": 45,
    "min": 540,
    "ok": true,
-   "latest": "2026-11-23T03:22",
-   "age": 11,
-   "n": 572,
+   "latest": "2026-12-05T11:30",
+   "age": 0,
+   "n": 593,
    "problem": null
   },
   {
@@ -325,7 +325,7 @@
    "maxAge": 9,
    "min": 1,
    "ok": true,
-   "latest": "2026-12-04T20:44+03:00",
+   "latest": "2026-12-05T14:52+03:00",
    "age": 0,
    "n": 2,
    "problem": null
@@ -337,9 +337,9 @@
    "maxAge": 3,
    "min": 300,
    "ok": true,
-   "latest": "2026-12-04T20:27+03:00",
+   "latest": "2026-12-05T17:16+03:00",
    "age": 0,
-   "n": 552,
+   "n": 554,
    "problem": null
   },
   {
@@ -349,7 +349,7 @@
    "maxAge": 3,
    "min": 1,
    "ok": true,
-   "latest": "2026-12-04T20:48+03:00",
+   "latest": "2026-12-05T14:54+03:00",
    "age": 0,
    "n": 110,
    "problem": null
@@ -361,8 +361,8 @@
    "maxAge": 3,
    "min": 1,
    "ok": true,
-   "latest": "2026-12-03T21:57+03:00",
-   "age": 1,
+   "latest": "2026-12-05T14:55+03:00",
+   "age": 0,
    "n": 1,
    "problem": null
   }
