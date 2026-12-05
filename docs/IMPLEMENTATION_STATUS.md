@@ -422,6 +422,12 @@ Noted, not changed:
 - Found on the way, fixed instead: Yahoo now returns a single close for AES and TECH, current S&P 500 members, so the published ABD `prices.json` lists them as "yetersiz geçmiş" and factors/risk/backtest leave them out. `prices.py` rebuilt `close.pkl` from each download, so one bad Yahoo answer erased a history. `prices.keep_history` keeps the previous run's checked series when a download returns less than half of it (appending new closes only when the last common day agrees within 1%; otherwise the series stays at its last close for at most 10 later sessions, never filled; listed in `historyKept`). dogrulayici blocked the first version (HIGH: a series cut by the price checks looked like a Yahoo drop and was restored with its bad print; MEDIUM: no age limit); both fixed: the drop is judged on the raw download, cut series are never restored, MAX_STALE 10. A local run kept TECH (1,504 closes). AES, and TECH on CI, were already lost in the caches and return only when Yahoo restores them.
 - Tests: ABD `tests/test_prices_keep.py` (kept and appended; mismatch not spliced; short or missing previous series untouched; a cut series not restored; expiry); ABD pytest 123; a second real run kept TECH again.
 
+## Round 2026-12-05 00:17 UTC (scheduled; ABD health names lost price histories; deployed ABD 20261205-001959)
+- Health: no failed runs. GitHub fired two late BIST runs (22:44 and 23:31 UTC); the retrying price step read 629 rows, so BIST prices and the score card are on the 2026-12-04 close; data health 29/29.
+- Next actions: 17 still blocked (no free, unprotected source of acquired members' prices); every other open item is blocked on the owner or deferred (B10 load size).
+- Item: ABD health passed price coverage at ≥98% while AES and TECH, current members, had no usable history. New warning check 'Fiyat geçmişi' names members without a usable history and series kept by `prices.keep_history` (published data now: AES, TECH).
+- Tests: ABD `tests/test_health.py` (names, older file, +N past ten); ABD pytest 124. dogrulayici: release OK; both LOW notes (label, count) applied.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
