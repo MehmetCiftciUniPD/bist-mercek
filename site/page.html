@@ -494,7 +494,10 @@ function fundHtml(r) {
   };
   return `${buys.length ? `<div class="risk soft" style="border-color:var(--good)"><b style="color:var(--good)">Fon tasfiyesinden borsa dışı alım</b><ul>${buys.map(line).join('')}</ul><small>SPK'nın Eylül 2026'da tasfiyeye aldığı fonların elindeki paylar, şirketin kendisi ya da hakim ortakları tarafından borsa dışında satın alınıyor. Fiyat, adet, tutar ve oran bildirim metninden okunur; metinde yoksa yazılmaz. Sermaye oranı bazen alınan payın, bazen alıcının toplam payının oranıdır; ayrıntı için bildirim metnine bakın.</small></div>` : ''}${notes.length ? `<div class="risk soft"><b>Fon tasfiyesiyle ilgili şirket açıklamaları</b><ul>${notes.map(x => `<li><span class="num">${esc(new Date(x.date + ':00+03:00').toLocaleDateString('tr-TR'))}</span> · ${esc(x.text.slice(0, 220))}… <a href="${esc(x.url)}" target="_blank" rel="noreferrer">KAP ↗</a></li>`).join('')}</ul></div>` : ''}`;
 }
-const recentBuyback = r => (r.bb || []).some(x => Date.now() - new Date(x.d + ':00+03:00').getTime() < BB_DAYS * 864e5);
+// One reference time for every time-window screen, fixed when the page loads: a badge and its list are
+// computed moments apart, and a record crossing the window edge in between made them disagree (109 vs 108).
+const NOW = Date.now();
+const recentBuyback = r => (r.bb || []).some(x => NOW - new Date(x.d + ':00+03:00').getTime() < BB_DAYS * 864e5);
 function toast(text) {
   document.querySelector('.toast')?.remove();
   const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
@@ -532,7 +535,7 @@ function buybackHtml(r) {
 }
 
 // --- Insider trades, comparison, views --------------------------------------------
-const daysAgo = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+const daysAgo = n => new Date(NOW - n * 864e5).toISOString().slice(0, 10);
 function insiderNet(r, days = 30) {
   const from = daysAgo(days);
   return (r.ins || []).filter(x => x.date >= from).reduce((t, x) => t + (x.buy || 0) - (x.sell || 0), 0);
