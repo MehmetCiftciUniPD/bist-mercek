@@ -432,6 +432,10 @@ Noted, not changed:
 - Health: no failed runs in either repo; BIST data health 29/29 (the 02:23 nightly run has not fired yet). Yahoo still returns one close for AES and TECH on every endpoint (daily, weekly, `Ticker.history`); ABD health names them.
 - No item taken: every open next action is blocked on the owner (schedule reliability, `SEC_USER_AGENT`, `EVDS_API_KEY`) or on a source (17, 10), and B10 (load size) is a deferred UI rewrite, below financial correctness and owner-gated by design.
 
+## Round 2026-12-05 06:17 UTC (scheduled; health only; no release)
+- Health: no failed runs; BIST data health 29/29 (no BIST scheduled run since 23:31 UTC; Saturday, no session). ABD's first CI run with the new code (03:41 UTC) passed: `historyKept` empty (the CI cache had already lost AES and TECH), and health warns 'Fiyat geçmişi: AES, TECH' as intended.
+- No item taken: the open next actions are still blocked (owner decisions or sources), as in the 03:17 round.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
