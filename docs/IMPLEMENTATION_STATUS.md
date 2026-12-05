@@ -453,9 +453,9 @@ Noted, not changed:
 - The site no longer says prices refresh every 15 minutes ("Gecikmeli fiyatlar · son işlem … · günde birkaç kez yenilenir"; quote label "Fiyat · gecikmeli"; alarm note); service worker cache `bilanco-v4`. Handover entry added.
 - Tests: YAML parses with four schedules; pytest 230; frontend unit tests; smoke test in the release.
 
-## Round 2026-12-05 (continued; audit B10 initial load; release stamp below)
+## Round 2026-12-05 (continued; audit B10 initial load; deployed 20261205-164453)
 - `fs` (statement status note) and `kap` (KAP profile link) are read only by the stock file: `site.py` moves them to `co/<CODE>.json`, `loadDetail` merges them, the KAP link renders once loaded. `data.json` 2,161,572 → 2,004,959 bytes (gzip 533,870 → 507,346). Other large fields are used by the cross-company views (feed, weekly, tape, sectors); trimming them to the windows those views show is the next B10 step.
-- Tests: pytest 230; smoke test passed (one earlier run failed "screen bb: badge 109 but list 108" and two reruns passed: a timing flake in the chunked list, not this change); browser check of THYAO's file (KAP link, statement note, no JS errors).
+- Tests: pytest 232; smoke test passed (one earlier run failed "screen bb: badge 109 but list 108" and two reruns passed: a timing flake in the chunked list, not this change); browser check of THYAO's file (KAP link, statement note, no JS errors).
 
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
