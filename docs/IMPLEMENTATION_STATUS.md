@@ -457,10 +457,10 @@ Noted, not changed:
 - `fs` (statement status note) and `kap` (KAP profile link) are read only by the stock file: `site.py` moves them to `co/<CODE>.json`, `loadDetail` merges them, the KAP link renders once loaded. `data.json` 2,161,572 → 2,004,959 bytes (gzip 533,870 → 507,346). Other large fields are used by the cross-company views (feed, weekly, tape, sectors); trimming them to the windows those views show is the next B10 step.
 - Tests: pytest 232; smoke test passed (one earlier run failed "screen bb: badge 109 but list 108" and two reruns passed: a timing flake in the chunked list, not this change); browser check of THYAO's file (KAP link, statement note, no JS errors).
 
-## Round 2026-12-05 18:17 UTC (scheduled; smoke-test flake was a page bug; release stamp below)
+## Round 2026-12-05 18:17 UTC (scheduled; smoke-test flake was a page bug; deployed 20261205-182909)
 - Health: no failed runs; BIST data health 29/29; ABD ran at 15:54 UTC.
 - Item (software reliability before the next B10 step): the smoke test's "screen bb: badge 109 but list 108" of the previous round was real. `recentBuyback` read `Date.now()` on every call, so a buyback crossing the 30-day edge between the badge count and the list filter (moments apart) counted in one and not the other; `daysAgo` (the other time-window screens) had the same exposure at a day boundary. Both now use one reference time fixed at page load (`NOW`).
-- Tests: smoke test passed three times in a row on the new build; pytest.
+- Tests: smoke test passed three times in a row on the new build and again in the release; pytest 232.
 
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
