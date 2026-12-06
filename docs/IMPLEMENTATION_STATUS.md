@@ -480,6 +480,7 @@ Noted, not changed:
 ## Round 2026-12-06 06:17 UTC (scheduled; health only, no release)
 - No scheduled run in either repository since Friday afternoon: BIST's last at 14:14 UTC (the noon trigger, 5.5 h late), ABD's at 15:54 UTC. BIST's Friday 16:40 UTC trigger never fired, Saturday's 02:23 (4 h) and 05:07 (1 h) and ABD's Friday 22:17 (8 h) had not fired by 06:17 UTC. Nothing failed or queued; every workflow is active; githubstatus.com reports Actions operational. Both live sites answer and show Thursday's close (2026-12-04).
 - Nothing in the repositories to fix: the gap is GitHub's scheduler. The remedies are the owner's call (a manual run spends the free OpenRouter quota; more cron entries or an outside trigger change the schedule the owner set on 2026-12-05). The SMC catch-up of the previous round will bring the Smart Money reading up to date on the first run that fires.
+- Round 2026-12-06 09:17 UTC (health only, no release): still no scheduled run in either repository (19 h for BIST; ABD's Saturday 06:41 trigger missed too); nothing failed or queued, githubstatus.com reports no incident, both sites answer with Thursday's close. Reported to the owner again.
 
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
