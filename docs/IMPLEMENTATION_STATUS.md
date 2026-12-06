@@ -477,6 +477,10 @@ Noted, not changed:
 - Item (data reliability): the SMC step still runs unconditionally after the close and on dispatch; any other run now runs it when the reading is older than the latest close (`research/smc_due.py`). smc.py reads bars only up to market-latest.json's date, so a morning catch-up never uses an unfinished session. The commit step already adds `smc-summary.json` on every run.
 - Tests: `tests/test_smc_due.py` (a session behind, current, missing reading, missing closes); pytest 240; workflow YAML parses. The step's first real catch-up will be the next night or Saturday run.
 
+## Round 2026-12-06 06:17 UTC (scheduled; health only, no release)
+- No scheduled run in either repository since Friday afternoon: BIST's last at 14:14 UTC (the noon trigger, 5.5 h late), ABD's at 15:54 UTC. BIST's Friday 16:40 UTC trigger never fired, Saturday's 02:23 (4 h) and 05:07 (1 h) and ABD's Friday 22:17 (8 h) had not fired by 06:17 UTC. Nothing failed or queued; every workflow is active; githubstatus.com reports Actions operational. Both live sites answer and show Thursday's close (2026-12-04).
+- Nothing in the repositories to fix: the gap is GitHub's scheduler. The remedies are the owner's call (a manual run spends the free OpenRouter quota; more cron entries or an outside trigger change the schedule the owner set on 2026-12-05). The SMC catch-up of the previous round will bring the Smart Money reading up to date on the first run that fires.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
