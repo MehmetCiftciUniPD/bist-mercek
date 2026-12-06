@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-05T17:17+03:00",
- "asOf": "2026-12-05",
+ "generatedAt": "2026-12-06T13:50+03:00",
+ "asOf": "2026-12-06",
  "sources": [
   "fonoloji.com SPK tasfiye listesi (fon portföy raporları)"
  ],
@@ -15,9 +15,9 @@
   "Fonların portföy raporlarına dayanan tahmini lotlar; rapor dönemi reports alanındadır."
  ],
  "source": "https://fonoloji.com/spk-tasfiye",
- "sourceUpdated": "5 Aralık 2026 17:13",
+ "sourceUpdated": "6 Aralık 2026 13:50",
  "reports": "Ağu 2026 – 4 Eki 2026",
- "fetchedAt": "2026-12-05T17:17+03:00",
+ "fetchedAt": "2026-12-06T13:50+03:00",
  "note": "Fonların portföy raporlarına dayanan tahmini lotlar. 'capital' şirket sermayesindeki pay (%), 'floatRatio' fonların lotunun fiili dolaşımdaki paylara oranı (%, 100'ü geçebilir).",
  "companies": {
   "TEHOL": {
