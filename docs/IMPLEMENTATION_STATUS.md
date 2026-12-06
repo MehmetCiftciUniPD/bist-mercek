@@ -488,6 +488,11 @@ Noted, not changed:
 - Item (data reliability): `market-latest.json`'s date came from the clock alone (`last_close`: the latest weekday after 18:30). The İş Yatırım table carries no date, so on a weekday exchange holiday (next: Friday 2027-01-01) or a run that reads the table before it updates after the close, the previous session's prices were stamped with the new date; daily-prices.py then compares them with Yahoo's real close of that day and can drop good series beyond 3%. `prices.session_date` keeps the previous date when ≥ 90% of prices equal the previous fetch: across the last 40 fetches a new session left at most 7% unchanged, no session 100%. No holiday calendar was typed in.
 - Tests: three cases in `tests/test_prices_fetch.py` (new session, unchanged table on a holiday, weekend / first run); the rule replayed on the 39 stored fetch pairs since 2026-11-13 gives every stored date; a live run (Sunday) gives 2026-12-04; pytest 243.
 
+## Round 2026-12-06 18:17 UTC (scheduled; ABD unfinished session bar; deployed ABD 20261206-182056)
+- Health: no failed runs; BIST data health 29/29; both sites answer with Friday's close.
+- Item (financial correctness, ABD): GitHub starts schedules hours late, and the ABD run of 2026-12-02 began at 12:34 New York time: Yahoo's daily download then holds that day's in-progress bar, which was stored as a close until the next run (site, `close.pkl`, risk, backtest, pairs, earnings). `common.drop_unfinished` drops a last daily row dated today (New York) before 16:30 on weekdays; `prices.py`, `factors.py`, `membership.py` use it. BIST already had this guard (`daily-prices.py`, 2026-12-01) and now dates the İş Yatırım table by its content (previous round).
+- Tests: ABD `tests/test_unfinished_session.py` (8 cases incl. daylight time, New York index, MultiIndex columns); ABD pytest 129. dogrulayici: release OK; its MEDIUM (status row said deployed before the release) fixed, LOWs noted (half days and 16:00–16:30 runs stay one session behind, never wrong).
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
