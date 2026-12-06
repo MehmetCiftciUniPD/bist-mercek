@@ -44,3 +44,9 @@ def test_recent_lists_without_texts_are_left_alone(site):
     row, detail = {'bb': [{'d': '2026-12-01T10:00'}], 'ins': [], 'ft': None}, {}
     site.split_windowed(row, detail, TODAY)
     assert detail == {} and row == {'bb': [{'d': '2026-12-01T10:00'}], 'ins': [], 'ft': None}
+
+
+def test_last_split_is_the_latest_real_share_change(site):
+    # 20137 = 2025-02-17; 20400 = 2025-11-07. A ratio of 1 (or none) is no share change.
+    assert site.last_split([[20137, 5.0], [20400, 1.0], [20300, 0.5]]) == '2025-07-31'
+    assert site.last_split([[20400, 1.0]]) is None and site.last_split(None) is None

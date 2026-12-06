@@ -65,6 +65,14 @@ def performance(series, marks, brk=None):
     return {'tl': round(p1 / p0 - 1, 4), 'usd': round((p1 / u1) / (p0 / u0) - 1, 4), 'rel': round((p1 / p0) / (x1 / x0) - 1, 4)}
 
 
+def last_split(splits):
+    """ISO day of the latest recorded split or bonus [[day, ratio]] (ratio not 1), or None. A price
+    quoted in a notice before that day is on the old share basis and cannot be set against today's
+    price, whether or not the weekly series is adjusted for it (an unadjusted one also has a break)."""
+    days = [day for day, ratio in splits or [] if ratio and ratio > 0 and ratio != 1]
+    return (datetime(1970, 1, 1) + timedelta(days=max(days))).date().isoformat() if days else None
+
+
 def price_breaks(weekly):
     """{code: break} for weekly series that contain a flagged, unadjusted jump (price_checks.py)."""
     path = DATA / 'price-anomalies.json'
@@ -112,6 +120,7 @@ def companies():
     smc = load('smc-summary.json')['companies'] if (DATA / 'smc-summary.json').exists() else {}
     weekly = load('price-history.json')['companies'] if (DATA / 'price-history.json').exists() else {}
     breaks = price_breaks(weekly)
+    splits = load('splits.json').get('companies', {}) if (DATA / 'splits.json').exists() else {}
     marks = load('benchmarks.json')['series'] if (DATA / 'benchmarks.json').exists() else None
     buybacks = load('buybacks.json') if (DATA / 'buybacks.json').exists() else {'items': {}, 'since': None}
     by_code = {}
@@ -279,6 +288,9 @@ def companies():
         brk = breaks.get(code)
         if brk:
             row['pxb'] = (datetime(1970, 1, 1) + timedelta(days=brk['d'])).date().isoformat()
+        spl = last_split(splits.get(code))
+        if spl:
+            row['spl'] = spl
         if series:
             last = series['d'][-1]
             year = [(d, c) for d, c in zip(series['d'], series['c']) if d > last - 365]
