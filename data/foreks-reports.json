@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-05T14:54+03:00",
- "asOf": "2026-12-04",
+ "generatedAt": "2026-12-06T13:52+03:00",
+ "asOf": "2026-12-06",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 885,
+  "records": 883,
   "ideas": 38
  },
  "validationStatus": "passed",
@@ -15,37 +15,9 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-05T14:54+03:00",
+ "fetchedAt": "2026-12-06T13:52+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
-  "6aed732b95131d72027d826f": {
-   "title": "ANALİZ- Günlük Hazine Bülteni (Gedik Yatırım)",
-   "broker": "Gedik Yatırım",
-   "date": "2026-11-06T09:26",
-   "url": "https://www.foreks.com/haber/detay/6aed732b95131d72027d826f/FRKS/tr/analiz-gunluk-hazine-bulteni-gedik-yatirim-06-11-26/",
-   "codes": [],
-   "file": "https://news-files.foreks.com/attachment/2026-11-06/fe1e40ebea2e4a9c85b6d447ae88c81d_06112026.pdf"
-  },
-  "6aed89c195131d72027d8394": {
-   "title": "ANALİZ- Oyak Çimento Konferansta Öne Çıkanlar (Gedik Yatırım)",
-   "broker": "Gedik Yatırım",
-   "date": "2026-11-06T11:03",
-   "url": "https://www.foreks.com/haber/detay/6aed89c195131d72027d8394/FRKS/tr/analiz-oyak-cimento-konferansta-one-cikanlar-gedik-yatirim-06-11-26/",
-   "codes": [
-    "OYAKC"
-   ],
-   "file": "https://news-files.foreks.com/attachment/2026-11-06/6bf6e03c092d44adb427742d626b6406_oyakc-3c26-konferans-one-cikanlar.pdf"
-  },
-  "6aed922a0427c75a2892f2db": {
-   "title": "ANALİZ- Kocaer Çelik Konferansta Öne Çıkanlar (Gedik Yatırım)",
-   "broker": "Gedik Yatırım",
-   "date": "2026-11-06T11:39",
-   "url": "https://www.foreks.com/haber/detay/6aed922a0427c75a2892f2db/FRKS/tr/analiz-kocaer-celik-konferansta-one-cikanlar-gedik-yatirim-06-11-26/",
-   "codes": [
-    "KCAER"
-   ],
-   "file": "https://news-files.foreks.com/attachment/2026-11-06/23c17e76962443279967905c5497d184_kcaer-3c26-konferans-one-cikanlar.pdf"
-  },
   "6af40abb5f5f43016edfe605": {
    "title": "ANALİZ- Günlük Hazine Bülteni (Gedik Yatırım)",
    "broker": "Gedik Yatırım",
@@ -7152,6 +7124,14 @@
    "url": "https://www.foreks.com/haber/detay/6b12de8d02cc4f6e7349d0d3/FRKS/tr/analiz-is-varant-raporu-is-yatirim-04-12-26/",
    "codes": [],
    "file": "https://news-files.foreks.com/attachment/2026-12-04/b37d36af13844d5d8fac209b802579b1_04.12.2026-Varant-Raporu.pdf"
+  },
+  "6b14f6435623134edb2d7174": {
+   "title": "ANALİZ- Haftalık Altın Raporu (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-06T08:44",
+   "url": "https://www.foreks.com/haber/detay/6b14f6435623134edb2d7174/FRKS/tr/analiz-haftalik-altin-raporu-ahlatci-yatirim-06-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179647447989.1429334.10465932525700192602%40ahlatciyatirim.com.tr/Haftalik%2520Altin%2520Raporu%2520-%252005.12.2026.pdf"
   }
  },
  "ideas": {
