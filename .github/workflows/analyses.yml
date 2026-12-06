@@ -49,9 +49,18 @@ jobs:
         continue-on-error: true
         run: python research/prices.py && python research/scorecard.py
       - name: Smart Money okumasını yenile
-        if: github.event.schedule == '40 16 * * 1-5' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
-        run: python research/smc.py
+        # After the close and on dispatch; any other run catches up when GitHub skipped the after-close
+        # trigger and the reading is older than the latest close (research/smc_due.py).
+        run: |
+          if [ "${{ github.event.schedule }}" = '40 16 * * 1-5' ] || [ "${{ github.event_name }}" = 'workflow_dispatch' ]; then
+            python research/smc.py
+          elif python research/smc_due.py; then
+            echo "Smart Money okuması son kapanışın gerisinde; yetişiyor."
+            python research/smc.py
+          else
+            echo "Smart Money okuması güncel."
+          fi
       - name: Fiyat geçmişini yenile
         if: github.event.schedule == '7 5 * * 6' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
