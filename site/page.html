@@ -2166,7 +2166,7 @@ function renderFile(r) {
   const waiting = r.co && !r.full;
   const h = waiting ? null : r.h, m = DATA.meta;
   const lp = livePrice(r);
-  const quote = [[lp ? 'Fiyat · gecikmeli' : 'Fiyat · son kapanış', lp ? `${N2.format(lp.p)} TL <small class="${lp.chg >= 0 ? 'up' : 'down'}">${lp.chg >= 0 ? '▲' : '▼'} %${N2.format(Math.abs(lp.chg))} · ${esc(lp.time)}</small>` : has(r.px) ? N2.format(r.px) + ' TL' : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? pct(r.ytd) : null]]
+  const quote = [[lp && !lp.closed ? 'Fiyat · gecikmeli' : 'Fiyat · son kapanış', lp ? `${N2.format(lp.p)} TL <small class="${lp.chg >= 0 ? 'up' : 'down'}">${lp.chg >= 0 ? '▲' : '▼'} %${N2.format(Math.abs(lp.chg))} · ${esc(lp.time)}</small>` : has(r.px) ? N2.format(r.px) + ' TL' : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? pct(r.ytd) : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2>${starBtn(r.c)}${esc(r.c)}</h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
     <div class="quote">${quote}</div><p class="note">${lp ? `Gecikmeli fiyat Yahoo Finance'ten alınır ve son resmî kapanışa (${N2.format(r.px)} TL) göre değişimi gösterir. ` : ''}Piyasa değeri ve çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışı${m.priceFetchedAt ? ` (${new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })} itibarıyla alındı; her iş günü kapanıştan sonra yenilenir)` : ''}.${r.kap ? ` <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
@@ -2279,10 +2279,12 @@ function livePrice(r) {
 function livePriceOf(r) {
   const x = LIVE_PX?.prices?.[r.c];
   if (!x || !has(r.px)) return null;
-  // After the close (and over weekends) the delayed price equals the last close; show that session's change instead of 0%.
+  // A delayed price from the official close's day or earlier is superseded by that close: after the close and over
+  // weekends it equals it, but a last trade before the closing auction (TSGYO 4.03 at 17:59 vs the 4.04 close,
+  // 2026-12-04) or a share without trades for days would otherwise stand in for it. Show the close and its change.
   const tradeDay = IST_DAY.format(new Date(x.t * 1000));
-  if (tradeDay <= (DATA?.meta?.priceDate || '') && has(r.rt) && Math.abs(x.p / r.px - 1) < 0.0005)
-    return { p: x.p, chg: r.rt, time: 'kapanış', closed: true };
+  if (tradeDay <= (DATA?.meta?.priceDate || ''))
+    return has(r.rt) ? { p: r.px, chg: r.rt, time: 'kapanış', closed: true } : null;
   return { p: x.p, chg: (x.p / r.px - 1) * 100, time: IST_TIME.format(new Date(x.t * 1000)) };
 }
 function priceCell(r) {
