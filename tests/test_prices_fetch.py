@@ -34,3 +34,37 @@ def test_fetch_raises_after_the_last_attempt(research):
 
     with pytest.raises(OSError):
         pr.fetch('https://example.invalid/', opener, lambda s: None)
+
+
+# --- session date (2026-12-06): the table carries no date ---------------------------------------------
+from datetime import datetime, timedelta, timezone
+
+IST = timezone(timedelta(hours=3))
+
+
+@pytest.fixture(scope='module')
+def prices(research):
+    return research('prices')
+
+
+def table(prices):
+    return [{'code': f'C{i}', 'price': p} for i, p in enumerate(prices)]
+
+
+def test_new_session_takes_the_clock_date(prices):
+    old = {'date': '2026-12-03', 'companies': table([10.0] * 100)}
+    new = table([10.0] * 5 + [11.0] * 95)                      # 5% unchanged: a normal session
+    assert prices.session_date(datetime(2026, 12, 4, 19, 40, tzinfo=IST), new, old) == '2026-12-04'
+
+
+def test_unchanged_table_keeps_the_previous_date(prices):
+    # A weekday holiday (Friday 2027-01-01) or a run before the source updated: the same prices as before.
+    old = {'date': '2026-12-31', 'companies': table([10.0] * 100)}
+    new = table([10.0] * 98 + [10.5] * 2)
+    assert prices.session_date(datetime(2027, 1, 1, 19, 40, tzinfo=IST), new, old) == '2026-12-31'
+
+
+def test_weekend_and_first_run_use_the_clock(prices):
+    old = {'date': '2026-12-04', 'companies': table([10.0] * 100)}
+    assert prices.session_date(datetime(2026, 12, 6, 13, 36, tzinfo=IST), table([10.0] * 100), old) == '2026-12-04'
+    assert prices.session_date(datetime(2026, 12, 4, 19, 40, tzinfo=IST), table([10.0] * 100), None) == '2026-12-04'

@@ -70,6 +70,26 @@ def last_close(now):
     return day.isoformat()
 
 
+SAME_SESSION = 0.9   # share of identical prices above which no new session has closed
+
+
+def session_date(now, companies, previous):
+    """Close date of the fetched table. The clock gives the latest weekday session (last_close), but the
+    table carries no date: on an exchange holiday, or when a run reads it before İş Yatırım has updated
+    after the close, it still holds the previous session. Then nearly every price equals the previous
+    fetch (between two real sessions at most 7% did in Nov-Dec 2026; with no session between, 100%),
+    and the previous date is kept."""
+    day = last_close(now)
+    old_date = (previous or {}).get('date')
+    if not old_date or old_date >= day:
+        return day
+    old = {c['code']: c.get('price') for c in previous.get('companies', []) if c.get('price')}
+    common = [c for c in companies if c.get('price') and c['code'] in old]
+    if common and sum(c['price'] == old[c['code']] for c in common) / len(common) >= SAME_SESSION:
+        return old_date
+    return day
+
+
 def parse(raw):
     parser = Tables()
     parser.feed(raw)
@@ -121,13 +141,20 @@ def main():
     if known < len(baseline) * 0.9 or with_ratio < len(priced) * 0.8:
         sys.exit(f'Sayfa eksik görünüyor ({len(priced)} fiyat, {known} bilinen kod, {with_ratio} çarpan); eski dosya korundu.')
     now = datetime.now(ISTANBUL)
-    meta = contract.envelope('BIST', as_of=last_close(now), sources=['İş Yatırım temel değerler ve oranlar tablosu'],
+    try:
+        previous = json.loads(OUT.read_text())
+    except (OSError, ValueError):
+        previous = None
+    day = session_date(now, companies, previous)
+    if day != last_close(now):
+        print(f'Fiyatlar önceki çekimle aynı: yeni seans yok (tatil ya da kaynak henüz güncellenmedi), tarih {day} kalıyor.')
+    meta = contract.envelope('BIST', as_of=day, sources=['İş Yatırım temel değerler ve oranlar tablosu'],
                              coverage={'rows': len(companies), 'priced': len(priced), 'withRatios': with_ratio},
                              validation='passed', methodology='prices@1',
                              limitations=['Fiyat ve çarpanlar İş Yatırım tablosundandır; bağımsız denetim health.py ve validate-sources.py\'dedir.'])
-    OUT.write_text(json.dumps({**meta, 'date': last_close(now), 'fetchedAt': now.isoformat(timespec='minutes'), 'source': SOURCE,
+    OUT.write_text(json.dumps({**meta, 'date': day, 'fetchedAt': now.isoformat(timespec='minutes'), 'source': SOURCE,
                                'companies': companies}, ensure_ascii=False, indent=1) + '\n')
-    print(f'{len(companies)} satır · {len(priced)} fiyat · son kapanış {last_close(now)} · çekim {now:%d.%m.%Y %H:%M}')
+    print(f'{len(companies)} satır · {len(priced)} fiyat · son kapanış {day} · çekim {now:%d.%m.%Y %H:%M}')
 
 
 if __name__ == '__main__':

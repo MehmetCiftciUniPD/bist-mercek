@@ -483,6 +483,11 @@ Noted, not changed:
 ## Round 2026-12-06 12:17 UTC (scheduled; health only, no release)
 - Health: BIST ran at 10:36 UTC (no failed step; market-latest and SMC at 2026-12-04, Friday's close; health 29/29); ABD's latest run (Saturday 15:54 UTC) succeeded with Friday's close; githubstatus.com reports no incident. Item: corrected the three earlier entries above, which had taken 2026-12-04 for a Thursday.
 
+## Round 2026-12-06 15:17 UTC (scheduled; session date of the closing prices; deployed STAMP)
+- Health: no failed runs; BIST ran at 10:36 UTC (Sunday's 02:23 trigger); data health 29/29; both sites answer with Friday's close.
+- Item (data reliability): `market-latest.json`'s date came from the clock alone (`last_close`: the latest weekday after 18:30). The İş Yatırım table carries no date, so on a weekday exchange holiday (next: Friday 2027-01-01) or a run that reads the table before it updates after the close, the previous session's prices were stamped with the new date; daily-prices.py then compares them with Yahoo's real close of that day and can drop good series beyond 3%. `prices.session_date` keeps the previous date when ≥ 90% of prices equal the previous fetch: across the last 40 fetches a new session left at most 7% unchanged, no session 100%. No holiday calendar was typed in.
+- Tests: three cases in `tests/test_prices_fetch.py` (new session, unchanged table on a holiday, weekend / first run); the rule replayed on the 39 stored fetch pairs since 2026-11-13 gives every stored date; a live run (Sunday) gives 2026-12-04; pytest 243.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
