@@ -524,6 +524,9 @@ Noted, not changed:
 ## Round 2026-12-07 15:18 UTC (scheduled; health only, no release)
 - No new CI run since the 11:48 UTC BIST run (successful); no failures in either repo; BIST data health 29/29. Today's close is collected by the 16:40 UTC trigger (late as usual), and ABD's unfinished-bar guard by the 22:17 UTC run. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
+- Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
