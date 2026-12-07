@@ -527,6 +527,9 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-07 21:17 UTC (scheduled; health only, no release)
+- No CI run since 11:48 UTC: Monday's close (16:40 UTC trigger) is not collected yet and ABD's 22:17 UTC run is still ahead. Lateness of 8–10 h has been usual this week, so no action (workflow_dispatch stays with the owner). No failures; BIST data health 29/29.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
