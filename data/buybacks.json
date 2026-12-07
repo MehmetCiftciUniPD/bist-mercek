@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-06T13:52+03:00",
- "asOf": "2026-12-05",
+ "generatedAt": "2026-12-07T15:05+03:00",
+ "asOf": "2026-12-07",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1369
+  "records": 1375
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -13744,6 +13744,66 @@
    "summary": "04.12.2026 tarihli pay geri alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1707048",
    "ratio": 0.087
+  },
+  "1707066": {
+   "codes": [
+    "AZTEK"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T07:45",
+   "summary": "04.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1707066",
+   "ratio": 1.04514
+  },
+  "1707067": {
+   "codes": [
+    "SUNTK"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T07:54",
+   "summary": "04.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1707067",
+   "ratio": 0.09
+  },
+  "1707071": {
+   "codes": [
+    "TCKRC"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T08:48",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1707071",
+   "ratio": 0.494
+  },
+  "1707099": {
+   "codes": [
+    "ARDYZ"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T09:34",
+   "summary": "04.12.2026 Tarihli Hisse Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1707099",
+   "ratio": 0.105
+  },
+  "1707113": {
+   "codes": [
+    "MEYSU"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T10:05",
+   "summary": "04.12.2026 Tarihli Pay Alım İşlemleri hk",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1707113",
+   "ratio": 0.61
+  },
+  "1707280": {
+   "codes": [
+    "MEYSU"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T11:54",
+   "summary": "04.12.2026 Tarihli Pay Alım İşlemleri hk (Düzeltme)",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1707280",
+   "ratio": 0.61
   }
  }
 }
