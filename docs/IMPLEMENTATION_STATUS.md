@@ -508,6 +508,9 @@ Noted, not changed:
 - Item (financial correctness): the feed's "BIST 100 aynı dönemlerde" note ended the index at the last weekly close, but the weekly series is refreshed on Saturdays only while the shares end at today's price, so by Thursday the index could stop four sessions earlier. `live.py` now also stores Yahoo's delayed BIST 100 level (`index.XU100` {p, t}; TRY, positive, within 15% of the last weekly close, else left out) and the feed ends the index there when it is newer than the last weekly close. Service-worker cache v9.
 - Tests: `tests/test_live_index.py` (kept with its time; half the weekly close, USD, missing price, empty answer, no weekly series all dropped); a real run gives 10922.46 for Friday, equal to the weekly close (feed unchanged); a copy with a later level 5% higher moves both notes (−7.3% → −2.6%, −5.1% → −0.3%), no page errors; pytest, node tests and the smoke test passed.
 
+## Round 2026-12-07 06:17 UTC (scheduled; health only, no release)
+- No failed runs; BIST data health 29/29; both sites answer with Friday's close (correct before Monday's close). Monday's 02:23 UTC BIST trigger had not fired by 06:17 (GitHub lateness). The weekend's changes (SMC catch-up, session date of the İş Yatırım table, delayed BIST 100 level; ABD unfinished-bar guard) wait for their first real runs, which are this round's checks for the next rounds.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
