@@ -527,7 +527,7 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
-## Round 2026-12-07 21:17 UTC (scheduled; takas OCR: new report layout and three wrong-value paths; deployed STAMP)
+## Round 2026-12-07 21:17 UTC (scheduled; takas OCR: new report layout and three wrong-value paths; deployed 20261207-213536)
 - Health: no CI run since 11:48 UTC (Monday's close not collected yet, usual lateness; ABD's 22:17 run still ahead). BIST data health was 28/29: the takas source had not been updated for 5 days. That is this round's item.
 - Cause: QNB Invest's report changed layout on 2026-12-04, from four images to three (written summary + summary table, daily + 5 days, 10 + 20 days). `takas.py` needed four images and skipped the day. The 2026-12-02 report was titled "Kurumsal Takas Oranları Değişimi" and did not match the title pattern.
 - Fix (`research/takas.py`, method `takas@2`):
