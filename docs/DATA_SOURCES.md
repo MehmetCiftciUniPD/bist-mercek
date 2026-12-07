@@ -35,7 +35,7 @@ Every research script, what it reads from outside the repository, which data fil
 | `kap-summary.py` | Collect 2026/09 KAP summary tables, retaining original periods and units. | — | `kap-summary-2026-09.json`, `kap-summary-gaps.json`, `kap-universe.json`, `market-2026-11-09.json`, `research-2026-09.json` | manual / imported |
 | `kap-universe.py` | Capture issuers on KAP's four main equity-market segments. | kap.org.tr | `kap-universe.json` | manual / imported |
 | `lab_data.py` | Weekly return matrix for the BIST portfolio lab (site/dist/lab.json). | fred.stlouisfed.org | `lab.json`, `tr-macro.json` | manual / imported |
-| `live.py` | Fetch 15-minute delayed prices for all issuers from Yahoo Finance. | finance.yahoo.com, query1.finance.yahoo.com | `live.json`, `market-latest.json` | analyses: Gecikmeli fiyatları al |
+| `live.py` | Fetch 15-minute delayed prices for all issuers from Yahoo Finance. | finance.yahoo.com, query1.finance.yahoo.com | `benchmarks.json`, `live.json`, `market-latest.json` | analyses: Gecikmeli fiyatları al |
 | `macro-lp.py` | How a macro shock passes into BIST 100 over the following weeks: local projections (Jordà 2005). | — | `benchmarks.json`, `macro-lp.json` | analyses: İndikatör laboratuvarı (QuantDinger kütüphanesi) |
 | `market-events.py` | Corporate and market events from KAP for the site, in data/market-events.json. | — | `kap-universe.json`, `market-events.json` | analyses: Şirket olaylarını ve borsa tedbirlerini topla |
 | `market.py` | — | www.isyatirim.com.tr, www.sekeryatirim.com.tr | `market-tables.json` | manual / imported |

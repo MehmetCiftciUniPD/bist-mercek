@@ -22,7 +22,11 @@ BATCH = 20
 
 
 def fetch(codes):
-    request = Request(API.format(','.join(f'{c}.IS' for c in codes)), headers={'User-Agent': 'Mozilla/5.0'})
+    return fetch_symbols([f'{c}.IS' for c in codes])
+
+
+def fetch_symbols(symbols):
+    request = Request(API.format(','.join(symbols)), headers={'User-Agent': 'Mozilla/5.0'})
     for attempt in range(3):
         try:
             with urlopen(request, timeout=30) as response:
@@ -31,6 +35,22 @@ def fetch(codes):
             if attempt == 2:
                 return []
             time.sleep(2 * (attempt + 1))
+
+
+def index_level(fetcher=None):
+    """Delayed BIST 100 level {p, t}, or None. The feed compares event returns with BIST 100 from the event to now;
+    the weekly index series is refreshed on Saturdays only, so without this the index would end up to four sessions
+    before the share prices. Checked against the last weekly close (TRY, positive, within 15%)."""
+    try:
+        weekly = json.loads((DATA / 'benchmarks.json').read_text())['series']['XU100']['c'][-1]
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
+        return None
+    items = (fetcher or (lambda: fetch_symbols(['XU100.IS'])))()
+    meta = ((items[0].get('response') or [{}])[0]).get('meta') or {} if items else {}
+    price, stamp = meta.get('regularMarketPrice'), meta.get('regularMarketTime')
+    if meta.get('currency') != 'TRY' or not price or price <= 0 or not stamp or abs(price / weekly - 1) > 0.15:
+        return None
+    return {'p': round(price, 2), 't': stamp}
 
 
 def main():
@@ -51,11 +71,14 @@ def main():
                 continue
             live[code] = {'p': round(price, 4), 't': stamp}
         time.sleep(0.5)
+    index = index_level()
     if len(live) < len(codes) * 0.7:
         sys.exit(f'Yalnızca {len(live)}/{len(codes)} gecikmeli fiyat alındı; yayımlanmadı.')
     meta = contract.envelope('BIST', as_of=datetime.now(timezone.utc).date(), sources=['Yahoo Finance (yaklaşık 15 dakika gecikmeli)'], coverage={'prices': len(live), 'rejected': dropped}, validation='passed', methodology='live@1', limitations=['Gecikmeli fiyat; resmî kapanış değildir.'])
     out = {**meta, 'source': 'https://finance.yahoo.com', 'fetchedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
            'base': market['date'], 'note': 'Yaklaşık 15 dakika gecikmeli. Değişim, son resmî kapanışa göredir.', 'prices': live}
+    if index:
+        out['index'] = {'XU100': index}
     (DATA / 'live.json').write_text(json.dumps(out, separators=(',', ':')) + '\n')
     print(f'{len(live)} gecikmeli fiyat · {dropped} reddedildi')
 
