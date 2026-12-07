@@ -514,6 +514,13 @@ Noted, not changed:
 ## Round 2026-12-07 09:17 UTC (scheduled; health only, no release)
 - No failed runs in either repo; BIST data health 29/29. Neither of Monday's BIST triggers (02:23, 08:37 UTC) had fired by 09:18; Sunday's 02:23 trigger ran at 10:36, so this is the usual lateness, not a failure. The live `live.json` is still Sunday's (13:53 +03), from before the BIST 100 level change, so `index` is not there yet. Every open item is blocked on the owner or a free source, so no new work was taken.
 
+## Round 2026-12-07 12:18 UTC (scheduled; weekend changes verified in a real run; no release)
+- Monday's first BIST run started at 11:48 UTC (the 02:23 trigger, about 9.5 h late) and succeeded. Its log and output confirm three of the weekend changes:
+  - `prices.py` dated the table 2026-12-04 at 14:48 Istanbul; all 629 prices equal Sunday's fetch, so the İş Yatırım table holds Friday's closes during the session and the date is right.
+  - The SMC step printed "Smart Money okuması güncel." and skipped, as `smc_due.py` intends off the 16:40 trigger.
+  - `live.json` (15:06 +03) carries `index.XU100` = 10792.94 at 11:51 UTC, 1.2% under Friday's weekly close 10922.46, inside the 15% check.
+- Publish guard ok (data.json rows 607->607); the live feed loads with no console errors. The top bar keeps the weekly close by design (labelled "haftalık"). ABD's unfinished-bar guard waits for tonight's 22:17 UTC run. BIST data health 29/29. Every open item is still blocked on the owner or a free source.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
