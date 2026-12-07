@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-07T15:05+03:00",
- "asOf": "2026-12-07",
+ "generatedAt": "2026-12-08T01:30+03:00",
+ "asOf": "2026-12-08",
  "sources": [
   "Aracı kurum fikirleri (Paratic, CNBC-e, Foreks)",
   "Yahoo Finance günlük fiyat"
@@ -1655,8 +1655,8 @@
    "url": "https://www.foreks.com/haber/detay/6b0fba014b1852391446c58b/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-brsan-al-yapi-kredi-yatirim-02-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 4,
-   "result": -4.68
+   "days": 3,
+   "result": -4.03
   },
   "Yapı Kredi Yatırım|CIMSA|2026-12-02|39.4": {
    "broker": "Yapı Kredi Yatırım",
@@ -1702,8 +1702,8 @@
    "url": "https://www.foreks.com/haber/detay/6b1109dd3946b525863745a1/FRKS/tr/analiz-teknik-bulten-seker-yatirim-03-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 3,
-   "result": -0.64
+   "days": 2,
+   "result": 0.73
   },
   "Şeker Yatırım|TAVHL|2026-12-03|303.0": {
    "broker": "Şeker Yatırım",
@@ -1846,8 +1846,8 @@
    "url": "https://www.foreks.com/haber/detay/6b125ce05623134edb2d632e/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-04-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 2,
-   "result": -1.41
+   "days": 1,
+   "result": 0.16
   },
   "Anadolu Yatırım|PGSUS|2026-12-04|150.2": {
    "broker": "Anadolu Yatırım",
