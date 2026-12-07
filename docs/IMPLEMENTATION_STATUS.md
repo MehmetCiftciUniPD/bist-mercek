@@ -527,6 +527,23 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-07 21:17 UTC (scheduled; takas OCR: new report layout and three wrong-value paths; deployed STAMP)
+- Health: no CI run since 11:48 UTC (Monday's close not collected yet, usual lateness; ABD's 22:17 run still ahead). BIST data health was 28/29: the takas source had not been updated for 5 days. That is this round's item.
+- Cause: QNB Invest's report changed layout on 2026-12-04, from four images to three (written summary + summary table, daily + 5 days, 10 + 20 days). `takas.py` needed four images and skipped the day. The 2026-12-02 report was titled "Kurumsal Takas Oranları Değişimi" and did not match the title pattern.
+- Fix (`research/takas.py`, method `takas@2`):
+  - Accepts both titles. Maps each period to its image for both layouts; on the three-image layout, the written text above the first table banner is cut off (its lines also start with share codes).
+  - Checking every value against the report images found three wrong-value paths in the existing checks, now closed:
+    - a summary row read without one % sign shifted the 20-day slot onto the 10-day amount, and its minus sign decided the sign (12-02 TRALT +329.9 would have been published as -329.9); minus signs now count only from whole rows, and that period is left out;
+    - a part shown rounded to a whole million failed the foreign + funds = total check for the right total, so a misread passed (12-04 BIMAS -377.6 read as -377.8); the tolerance now allows for the rounding;
+    - the custody-share change (%) on a coloured cell is misread the same way in every read and in both tables (12-04 TRALT 0.65% read as 0.85%); it is now kept only when both tables' most common reads agree and foreign % + funds % = total % (±0.015). This drops some correct % values when a part's cell is misread; amounts are unaffected.
+  - Stored days read with the older method are read again once, also when their report has left the listing (the stored link holds its id). One unreachable report no longer stops the others.
+- Verified against the images by eye: 12-02 (53 values), 12-04 (52) and 12-03 all match. Re-reading 11-25, 11-26 and 11-27 changes no published amount or sign; it drops 4, 20 and 12 % values (unverifiable) and adds 2 amounts. Data arrives with the next CI run; locally `takas.json` goes 4 → 6 days.
+- Tests: `tests/test_takas.py` (6, offline: titles, banner cut, % identity, rounded part, shifted row replayed with simulated OCR (fails without the fix), three-image layout); BIST pytest 252 passed, 3 skipped; node tests pass.
+- Next: colour-cell OCR (6/8 misreads on highlighted % cells) could win back the dropped % values.
+
+## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
+- Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
+
 ## Round 2026-12-07 21:17 UTC (scheduled; health only, no release)
 - No CI run since 11:48 UTC: Monday's close (16:40 UTC trigger) is not collected yet and ABD's 22:17 UTC run is still ahead. Lateness of 8–10 h has been usual this week, so no action (workflow_dispatch stays with the owner). No failures; BIST data health 29/29.
 

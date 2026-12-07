@@ -34,12 +34,24 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'takas.json'
 CONTENT = 'https://news-content.foreks.com/{}'
-TITLE = re.compile(r'Kurumsal Takas Değişimleri', re.I)
+# 2026-12-02 the same report came as "Kurumsal Takas Oranları Değişimi"
+TITLE = re.compile(r'Kurumsal Takas (?:Oranları )?Değişim', re.I)
 ISTANBUL = timezone(timedelta(hours=3))
 UA = {'User-Agent': 'Mozilla/5.0 (mercek research)'}
 CONFIGS = [(4, 'L', 150), (4, 'max', 170), (3, 'L', 150), (3, 'max', 170), (5, 'L', 150), (4, 'L', 165), (5, 'max', 175)]
 WHITELIST = ['-c', 'tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,%- ']
 PERIODS = ['d', 'w5', 'w10', 'w20']
+# Stored days read with an older method are read again while their report is still listed (takas@2,
+# 2026-12-07: three-image layout, minus signs only from whole rows, rounded parts, share-change identity).
+METHOD = 'takas@2'
+# Where each table sits: (image, nth appearance of a code in that image). 'sum' is the period summary
+# table (ARTAN first, then AZALAN), each period block lists foreign, funds and total.
+# Four images until 2026-12-03: written summary (skipped), summary + daily, 5 + 10 days, 20 days.
+# Three from 2026-12-04: written summary + summary table (cut at the table's banner), daily + 5 days, 10 + 20 days.
+LAYOUTS = {
+    4: {'sum': (0, 0), 'd': (0, 1), 'w5': (1, 0), 'w10': (1, 1), 'w20': (2, 0)},
+    3: {'sum': (0, 0), 'd': (1, 0), 'w5': (1, 1), 'w10': (2, 0), 'w20': (2, 1)},
+}
 
 
 def get(url, binary=False):
@@ -63,6 +75,26 @@ def ocr(image_bytes, scale, mode, cut):
     with tempfile.NamedTemporaryFile(suffix='.png') as f:
         gray.point(lambda p: 255 if p > cut else 0).save(f.name)
         return subprocess.run(['tesseract', f.name, '-', '--psm', '6', *WHITELIST], capture_output=True, text=True).stdout
+
+
+def table_part(image_bytes):
+    """The image from the first table banner (dark blue bar across the page) down, as PNG bytes; None
+    when there is none. Used on the three-image layout, whose first image starts with the written summary:
+    its lines start with share codes too and would be read as table rows."""
+    from PIL import Image
+    import io
+    im = Image.open(io.BytesIO(image_bytes)).convert('RGB')
+    xs = range(im.width // 10, im.width * 9 // 10)
+    content = False
+    for y in range(im.height):
+        row = [im.getpixel((x, y)) for x in xs]
+        if not content:
+            content = sum(min(p) > 200 for p in row) > len(row) / 2   # skip the frame above the white page
+        elif sum(b > 70 and r < 40 and g < 60 for r, g, b in row) > len(row) / 2:
+            out = io.BytesIO()
+            im.crop((0, y, im.width, im.height)).save(out, format='PNG')
+            return out.getvalue()
+    return None
 
 
 def tokens(rest):
@@ -109,8 +141,10 @@ def solve(t_sum, t_blk, y_c, f_c, minus, section=None):
         if abs(t1 - t2) > (0.55 if t1 == int(t1) or t2 == int(t2) else 0.05):
             continue
         t = t2 if t2 != int(t2) or t1 == int(t1) else t1   # the block value carries the decimal
+        # a part shown rounded to a whole million ("-431" next to a total of "-377.6") is off by up to 0.5
+        tol = 0.15 + 0.5 * (y == int(y)) + 0.5 * (f == int(f))
         for sign in (1, -1):
-            fits = [(sy * y, sf * f) for sy in (1, -1) for sf in (1, -1) if abs(sy * y + sf * f - t * sign) <= 0.15]
+            fits = [(sy * y, sf * f) for sy in (1, -1) for sf in (1, -1) if abs(sy * y + sf * f - t * sign) <= tol]
             if len(fits) != 1:
                 continue
             yv, fv = fits[0]
@@ -139,15 +173,33 @@ def solve(t_sum, t_blk, y_c, f_c, minus, section=None):
     return {'t': t, 'y': y, 'f': f}
 
 
-def parse(images, known=None):
-    """images: [summary+daily, 5-day+10-day, 20-day] as bytes."""
+def share_change(value, tp_sum, tp_blk, yp_c, fp_c):
+    """Change in the institutional custody share (percentage points), or None.
+    Both tables' most common reads must agree, and foreign + funds must give the total, as for the amounts
+    (each shown to two decimals, so they may differ by 0.015). OCR misreads a digit on a coloured cell the
+    same way in every read and in both tables (2026-12-04: TRALT 0.65% read as 0.85% everywhere); only the
+    identity catches that."""
+    if not (tp_sum and tp_blk and yp_c and fp_c) or best(tp_sum, 1) != best(tp_blk, 1):
+        return None
+    sign = lambda v: 1 if v >= 0 else -1
+    tp = best(tp_sum, 1)[0] * sign(value['t'])
+    yp = best(yp_c, 1)[0] * sign(value['y'])
+    fp = best(fp_c, 1)[0] * sign(value['f'])
+    if abs(tp) > 25 or abs(yp + fp - tp) > 0.015 + 1e-9:   # "1.41%" read as "141%" is dropped
+        return None
+    return round(tp, 2)
+
+
+def parse(images, known=None, layout=LAYOUTS[4]):
+    """images: the three table images as bytes, placed as `layout` says."""
     if known is None:
         known = {c for i in json.loads((DATA / 'kap-universe.json').read_text())['companies'] for c in i['codes']}
     reads = [[appearances(ocr(img, *c), known) for c in CONFIGS] for img in images]
-    codes = Counter(code for img in reads[:1] for r in img for code in r)
+    s_img, s_k = layout['sum']
+    codes = Counter(code for r in reads[s_img] for code in r)
     # ARTAN (first ten rows) or AZALAN (next ten) in the summary table, voted over reads
     section = Counter()
-    for r in reads[0]:
+    for r in reads[s_img]:
         ordered = list(r)
         if len(ordered) >= 20:
             for i, code in enumerate(ordered[:20]):
@@ -159,41 +211,54 @@ def parse(images, known=None):
         out = {}
         for p, period in enumerate(PERIODS):
             t_sum, t_blk, y_c, f_c, tp_sum, tp_blk = Counter(), Counter(), Counter(), Counter(), Counter(), Counter()
+            yp_c, fp_c = Counter(), Counter()
             minus = {'t': [0, 0], 'y': [0, 0], 'f': [0, 0]}
 
             def seen(cell, token):
                 minus[cell][0] += token[1]
                 minus[cell][1] += 1
-            img, k = {'d': (0, 1), 'w5': (1, 0), 'w10': (1, 1), 'w20': (2, 0)}[period]
-            for r0, ri in zip(reads[0], reads[img]):
+            img, k = layout[period]
+            for r0, ri in zip(reads[s_img], reads[img]):
                 summary = r0.get(code, [])
                 block = ri.get(code, [])
-                if not summary or len(block) <= k:
+                if len(summary) <= s_k or len(block) <= k:
                     continue
-                s_tl, s_pct, b_tl, b_pct = tl(summary[0]), pct(summary[0]), tl(block[k]), pct(block[k])
+                s_tl, s_pct, b_tl, b_pct = tl(summary[s_k]), pct(summary[s_k]), tl(block[k]), pct(block[k])
+                # Values are taken by position. A row that lost or gained a token still votes on values (a
+                # shifted value loses the vote), but its minus signs count only when the row is whole: one "-1.11%"
+                # read without its % sign shifted the 20-day slot onto the 10-day amount, and that minus decided
+                # the sign (2026-12-02: TRALT +329.9 came out as -329.9).
+                s_whole = (len(s_tl), len(s_pct)) == (len(PERIODS), len(PERIODS))
+                b_whole = (len(b_tl), len(b_pct)) == (3, 3)
                 if len(s_tl) > p:
                     t_sum[s_tl[p][2]] += 1
-                    seen('t', s_tl[p])
+                    if s_whole:
+                        seen('t', s_tl[p])
                 if len(s_pct) > p:
                     tp_sum[s_pct[p][2]] += 1
-                    seen('t', s_pct[p])
+                    if s_whole:
+                        seen('t', s_pct[p])
                 if len(b_tl) >= 3:
                     y_c[b_tl[0][2]] += 1
                     f_c[b_tl[1][2]] += 1
                     t_blk[b_tl[2][2]] += 1
-                    for cell, token in zip('yft', b_tl[:3]):
-                        seen(cell, token)
+                    if b_whole:
+                        for cell, token in zip('yft', b_tl[:3]):
+                            seen(cell, token)
                 if len(b_pct) >= 3:
                     tp_blk[b_pct[2][2]] += 1
-                    for cell, token in zip('yft', b_pct[:3]):
-                        seen(cell, token)
+                    yp_c[b_pct[0][2]] += 1
+                    fp_c[b_pct[1][2]] += 1
+                    if b_whole:
+                        for cell, token in zip('yft', b_pct[:3]):
+                            seen(cell, token)
             if not (t_sum and t_blk and y_c and f_c):
                 continue
             value = solve(t_sum, t_blk, y_c, f_c, minus, section[code] if period == 'd' else None)
             if value:
-                agree = set(best(tp_sum, 2)) & set(best(tp_blk, 2))
-                if len(agree) == 1 and next(iter(agree)) <= 25:   # "1.41%" read as "141%" is dropped
-                    value['tp'] = round(agree.pop() * (1 if value['t'] >= 0 else -1), 2)
+                tp = share_change(value, tp_sum, tp_blk, yp_c, fp_c)
+                if tp is not None:
+                    value['tp'] = tp
                 out[period] = value
         if out:
             result[code] = out
@@ -206,24 +271,37 @@ def main():
     reports = json.loads((DATA / 'foreks-reports.json').read_text())['items']
     old = json.loads(OUT.read_text()) if OUT.exists() else {'days': {}}
     days = old['days']
-    for doc_id, item in sorted(reports.items(), key=lambda kv: kv[1].get('date') or ''):
-        day = (item.get('date') or '')[:10]
-        if not TITLE.search(item['title']) or not day or day in days:
+    work = {(item.get('date') or '')[:10]: (doc_id, item['url']) for doc_id, item in reports.items()
+            if TITLE.search(item['title']) and item.get('date')}
+    for day, stored in days.items():   # an older reading whose report has left the listing: its link has the id
+        if day not in work and (m := re.search(r'/detay/([0-9a-f]{16,})/', stored.get('url') or '')):
+            work[day] = (m[1], stored['url'])
+    for day, (doc_id, url) in sorted(work.items()):
+        if days.get(day, {}).get('method') == METHOD:
             continue
-        page = get(CONTENT.format(doc_id))
-        urls = re.findall(r'https://news-files\.foreks\.com/content-images/[0-9a-f]+\.(?:jpe?g|png)', page)
-        urls = list(dict.fromkeys(urls))
-        if len(urls) < 4:
+        try:   # one unreachable report keeps the others (and the stored reading of its day)
+            page = get(CONTENT.format(doc_id))
+            urls = list(dict.fromkeys(re.findall(r'https://news-files\.foreks\.com/content-images/[0-9a-f]+\.(?:jpe?g|png)', page)))
+            if len(urls) >= 4:
+                layout, images = LAYOUTS[4], [get(u, binary=True) for u in urls[1:4]]   # the first image is the written summary
+            elif len(urls) == 3:
+                layout, images = LAYOUTS[3], [get(u, binary=True) for u in urls]
+                images[0] = table_part(images[0])
+            else:
+                images = None
+        except OSError as error:
+            print(f'{day}: okunamadı ({error})')
+            continue
+        if not images or images[0] is None:
             print(f'{day}: beklenen görseller yok ({len(urls)})')
             continue
-        images = [get(u, binary=True) for u in urls[1:4]]   # the first image is the written summary
-        rows = parse(images)
-        days[day] = {'url': item['url'], 'rows': rows}
+        rows = parse(images, layout=layout)
+        days[day] = {'url': url, 'rows': rows, 'method': METHOD}
         checked = sum(len(v) for v in rows.values())
         print(f'{day}: {len(rows)} hisse, {checked} dönem değeri doğrulandı')
     cutoff = (datetime.now(ISTANBUL) - timedelta(days=60)).strftime('%Y-%m-%d')
     days = {k: v for k, v in sorted(days.items()) if k >= cutoff}
-    meta = contract.envelope('BIST', as_of=max(days) if days else datetime.now(ISTANBUL).date(), sources=['QNB Invest kurumsal takas değişimleri (Foreks)'], coverage={'days': len(days)}, validation='passed', methodology='takas@1', limitations=['Görüntüden okunur (OCR); okunamayan satır boş kalır.'])
+    meta = contract.envelope('BIST', as_of=max(days) if days else datetime.now(ISTANBUL).date(), sources=['QNB Invest kurumsal takas değişimleri (Foreks)'], coverage={'days': len(days)}, validation='passed', methodology=METHOD, limitations=['Görüntüden okunur (OCR); okunamayan satır boş kalır.'])
     OUT.write_text(json.dumps({**meta, 'source': 'QNB Invest, Kurumsal Takas Değişimleri (Foreks)', 'days': days},
                               ensure_ascii=False, indent=1) + '\n')
 
