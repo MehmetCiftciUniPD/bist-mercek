@@ -511,6 +511,9 @@ Noted, not changed:
 ## Round 2026-12-07 06:17 UTC (scheduled; health only, no release)
 - No failed runs; BIST data health 29/29; both sites answer with Friday's close (correct before Monday's close). Monday's 02:23 UTC BIST trigger had not fired by 06:17 (GitHub lateness). The weekend's changes (SMC catch-up, session date of the İş Yatırım table, delayed BIST 100 level; ABD unfinished-bar guard) wait for their first real runs, which are this round's checks for the next rounds.
 
+## Round 2026-12-07 09:17 UTC (scheduled; health only, no release)
+- No failed runs in either repo; BIST data health 29/29. Neither of Monday's BIST triggers (02:23, 08:37 UTC) had fired by 09:18; Sunday's 02:23 trigger ran at 10:36, so this is the usual lateness, not a failure. The live `live.json` is still Sunday's (13:53 +03), from before the BIST 100 level change, so `index` is not there yet. Every open item is blocked on the owner or a free source, so no new work was taken.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
