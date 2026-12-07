@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-06T13:53+03:00",
+ "generatedAt": "2026-12-07T15:06+03:00",
  "asOf": "2026-12-04",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,8 +68,8 @@
    }
   ],
   "buybacks": {
-   "notices": 156,
-   "companies": 64
+   "notices": 162,
+   "companies": 65
   },
   "fundPurchases": [],
   "insiderBuyers": [
@@ -79,8 +79,8 @@
    "IZMDC",
    "RUZYE",
    "AZTEK",
-   "BIOEN",
-   "KMPUR"
+   "ENTRA",
+   "BIOEN"
   ],
   "insiderSellers": [
    "MAGEN",
@@ -96,6 +96,6 @@
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \n4 Aralık 2026 tarihinde Borsa İstanbul’da satış baskısı hakim oldu. 190 hisse yükselirken 397’si düştü, 42’si ise değişmedi. Medyan getiri -0,84% seviyesinde gerçekleşerek geniş çaplı bir gerilemeyi işaret etti.\n\n**Öne Çıkan Hareketler**  \nÜst sınırda MAKTK, INTEK, ACSEL, VERTU ve PRKAB %10 civarında kazançla öne çıktı. Alt sınırda ise GÜNDG, DSTKF, DÜNYH, HEDEF ve PASEU yaklaşık %10 kayıp vererek günün en çok düşenleri arasında yer aldı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \n64 şirket toplam 156 geri alma bildirimi yayınladı. Tasfiyedeki fonlardan alım bildirimi bulunmamaktadır. Yönetici/hakim ortak alımları HEKTS, MHRGY, KRPLS, IZMDC, RUZYE, AZTEK, BIOEN ve KMPUR hisselerinde tespit edildi; satış ise MAGEN ve KRSTL’de gerçekleşti.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nTeknik yapı değişimi sinyalleri KNFRT ve TKNSA hisselerinde yukarı yönlü, RYSAS hissesinde ise aşağı yönlü olarak gözlemlendi.",
+ "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul’da 4 Aralık 2026 oturumu negatif ayrışma ile sona erdi. 190 hisse yükselirken 397’si düştü, 42’si değişmedi. Medyan getiri -0,84% seviyesinde gerçekleşerek geniş piyasada satış baskısının hakim olduğunu gösterdi.\n\n**Öne Çıkan Hareketler**  \nÜst sınırda MAKTK, INTEK, ACSEL, VERTU ve PRKAB %10 civarında artışla öne çıktı. Alt sınırda ise GUNDG, DSTKF, DUNYH, HEDEF ve PASEU %10’e yakın kayıp ile günün en çok düşenleri arasında yer aldı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım ilan sayısı 162, bunu yapan şirket sayısı 65 olarak bildirildi. Tasfiyedeki fonlardan alım kaydedilmedi. Yönetici/hakim ortak alımı HEKTS, MHRGY, KRPLS, IZMDC, RUZYE, AZTEK, ENTRA ve BIOEN’da (8 şirket) gerçekleşirken, satış sadece MAGEN ve KRSTL’da (2 şirket) görüldü.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYükseliş yapı değişimi sinyali KNFRT ve TKNSA’da; düşüş yapı değişimi sinyali ise RYSAS hissesinde tespit edildi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
