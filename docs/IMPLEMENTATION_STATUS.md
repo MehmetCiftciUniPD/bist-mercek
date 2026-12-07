@@ -521,6 +521,9 @@ Noted, not changed:
   - `live.json` (15:06 +03) carries `index.XU100` = 10792.94 at 11:51 UTC, 1.2% under Friday's weekly close 10922.46, inside the 15% check.
 - Publish guard ok (data.json rows 607->607); the live feed loads with no console errors. The top bar keeps the weekly close by design (labelled "haftalık"). ABD's unfinished-bar guard waits for tonight's 22:17 UTC run. BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-07 15:18 UTC (scheduled; health only, no release)
+- No new CI run since the 11:48 UTC BIST run (successful); no failures in either repo; BIST data health 29/29. Today's close is collected by the 16:40 UTC trigger (late as usual), and ABD's unfinished-bar guard by the 22:17 UTC run. Every open item is still blocked on the owner or a free source.
+
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
 
