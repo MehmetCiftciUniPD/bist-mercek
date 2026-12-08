@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-08T16:44+03:00",
+ "generatedAt": "2026-12-09T00:16+03:00",
  "asOf": "2026-12-08",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 974
+  "records": 977
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -24706,6 +24706,87 @@
    "text": "08/12/2026 - 08/12/2026 tarihinde LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 4,290 - 4,290 TL fiyat aralığından 20.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 08/12/2026 tarihi itibariyle %10,98 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "price": 4.29,
    "offExchange": false
+  },
+  "1708909": {
+   "codes": [
+    "ECZYT"
+   ],
+   "published": "2026-12-08T18:37",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708909",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-08",
+     "buy": 112500.0,
+     "sell": 0.0,
+     "start": 210770460.39,
+     "end": 210882960.39,
+     "startPct": 30.76,
+     "endPct": 30.77
+    }
+   ],
+   "text": "08.12.2026 tarihinde EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. (ECILC) payları ile ilgili olarak 44,16-44,60 TL fiyat aralığından 112.500 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir. Bu işlemle birlikte EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. sermayesindeki payımız 08.12.2026 tarihi itibarıyla %30,77 olmuştur. Alım işlemine ilişkin detaylı bilgilere aşağıdaki tabloda yer verilmiştir. On 08.12.2026, our Company executed a purchase transaction regarding the shares of our affiliate, EİS Eczacıbaşı İlaç, Sı",
+   "price": -44.6,
+   "targets": [
+    "ECILC"
+   ]
+  },
+  "1708929": {
+   "codes": [
+    "QUICK"
+   ],
+   "published": "2026-12-08T19:04",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708929",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-08",
+     "buy": 2449059.0,
+     "sell": 0.0,
+     "start": 1230894379.75,
+     "end": 1233343438.75,
+     "startPct": 66.15,
+     "endPct": 66.28
+    }
+   ],
+   "text": "08.12.2026 tarihinde bağlı ortaklığımız MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 2,04 TL - 2,21 TL fiyat aralığından 2.449.059 TL nominal tutarlı pay alış işlemi Şirketimiz tarafından gerçekleştirilmiştir. MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.'ndeki pay oranımız, bu işlemlerle birlikte %66,15'den %66,28'e ulaşmıştır.",
+   "price": 2.21,
+   "targets": [
+    "MHRGY"
+   ]
+  },
+  "1708963": {
+   "codes": [
+    "IZENR"
+   ],
+   "published": "2026-12-08T19:48",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708963",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-08",
+     "buy": 127303.0,
+     "sell": 0.0,
+     "start": 88537091.0,
+     "end": 88664394.0,
+     "startPct": 5.9,
+     "endPct": 5.91
+    },
+    {
+     "date": "2026-12-08",
+     "buy": 700000.0,
+     "sell": 0.0,
+     "start": 88537091.0,
+     "end": 88664394.0,
+     "startPct": 5.9,
+     "endPct": 5.91
+    }
+   ],
+   "text": "08.12.2026 tarihinde, İzmir Demir Çelik Sanayi A.Ş. paylarında Borsa İstanbul'da 5,95 TL - 5,99 TL fiyat aralığından toplam 127.303 TL nominal değerli pay alış işlemi gerçekleştirilmiştir. Söz konusu alış işlemi sonucunda, ortaklığımızın İzmir Demir Çelik Sanayi A.Ş. sermayesindeki pay oranı % 5,91'e yükselmiştir. İşlem detaylarına ilişkin bilgiler aşağıda verilmektedir. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama esas kabul edilecektir. On December 8, 2026, shares of İzmir Demir Çelik Sanayi A.Ş. were purchased on Borsa Istanbul at",
+   "price": 5.99,
+   "targets": [
+    "IZMDC"
+   ]
   }
  }
 }

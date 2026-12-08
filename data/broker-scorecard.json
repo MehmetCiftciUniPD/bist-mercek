@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-08T16:47+03:00",
- "asOf": "2026-12-08",
+ "generatedAt": "2026-12-09T00:19+03:00",
+ "asOf": "2026-12-09",
  "sources": [
   "Aracı kurum fikirleri (Paratic, CNBC-e, Foreks)",
   "Yahoo Finance günlük fiyat"
@@ -1913,7 +1913,7 @@
    "url": "https://www.foreks.com/haber/detay/6b17965402cc4f6e7349e959/FRKS/tr/analiz-teknik-bulten-kuveyt-turk-08-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": -0.67
   },
   "Şeker Yatırım|MPARK|2026-12-07|430.0": {
@@ -1976,7 +1976,7 @@
    "url": "https://www.foreks.com/haber/detay/6b179f0c02cc4f6e7349e997/FRKS/tr/analiz-teknik-bulten-seker-yatirim-08-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": -0.8
   },
   "Şeker Yatırım|TOASO|2026-12-08|247.4": {
@@ -2007,7 +2007,7 @@
    "url": "https://www.foreks.com/haber/detay/6b179fa75623134edb2d8171/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-isdmr-al-yapi-kredi-yatirim-08-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": -1.06
   },
   "Phillip Capital|CCOLA|2026-12-08|81.6": {

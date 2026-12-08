@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-08T16:47+03:00",
+ "generatedAt": "2026-12-09T00:19+03:00",
  "asOf": "2026-12-08",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 1083,
+  "records": 1096,
   "ideas": 43
  },
  "validationStatus": "passed",
@@ -15,7 +15,7 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-08T16:47+03:00",
+ "fetchedAt": "2026-12-09T00:19+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
   "6af40abb5f5f43016edfe605": {
@@ -8742,6 +8742,110 @@
    "url": "https://www.foreks.com/haber/detay/6b1806191bb94f11f8c5cdac/FRKS/tr/analiz-forex-endeks-bulteni-integral-yatirim-08-12-26/",
    "codes": [],
    "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/MI9PR05MB02586781864AB4387C66A876C490562%40MI9PR05MB025867.eurprd05.prod.outlook.com/Forex_Endeks_bulten_08122026.pdf"
+  },
+  "6b180a1c02cc4f6e7349edb9": {
+   "title": "ANALİZ- ABD Mega Cap Hisse Bülteni (Aktif Yatırım)",
+   "broker": "Aktif Yatırım",
+   "date": "2026-12-08T16:46",
+   "url": "https://www.foreks.com/haber/detay/6b180a1c02cc4f6e7349edb9/FRKS/tr/analiz-abd-mega-cap-hisse-bulteni-aktif-yatirim-08-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b180c495623134edb2d859e": {
+   "title": "ANALİZ- Forex Bülteni (NCM Investment)",
+   "broker": "NCM Investment",
+   "date": "2026-12-08T16:55",
+   "url": "https://www.foreks.com/haber/detay/6b180c495623134edb2d859e/FRKS/tr/analiz-forex-bulteni-ncm-investment-08-12-26/",
+   "codes": [],
+   "file": "https://bulten.ncminvest.com.tr/uploads/files/forex-bulten2026-12-08.pdf"
+  },
+  "6b180c6c1bb94f11f8c5ce34": {
+   "title": "ANALİZ- Global Piyasalar Bülteni (NCM Investment)",
+   "broker": "NCM Investment",
+   "date": "2026-12-08T16:55",
+   "url": "https://www.foreks.com/haber/detay/6b180c6c1bb94f11f8c5ce34/FRKS/tr/analiz-global-piyasalar-bulteni-ncm-investment-08-12-26/",
+   "codes": [],
+   "file": "https://bulten.ncminvest.com.tr/uploads/files/global-bulten2026-12-08.pdf"
+  },
+  "6b180d9c5623134edb2d85af": {
+   "title": "ANALİZ- Yurt Dışı Günlük Bülten (Global Menkul)",
+   "broker": "Global Menkul",
+   "date": "2026-12-08T17:01",
+   "url": "https://www.foreks.com/haber/detay/6b180d9c5623134edb2d85af/FRKS/tr/analiz-yurt-disi-gunluk-bulten-global-menkul-08-12-26/",
+   "codes": [],
+   "file": "https://www.global.com.tr/docs/research/0eda353c07094c89ab751a954c0c1fce.pdf"
+  },
+  "6b180f4a1bb94f11f8c5ce52": {
+   "title": "ANALİZ- Günlük Altın Analizi (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-08T17:08",
+   "url": "https://www.foreks.com/haber/detay/6b180f4a1bb94f11f8c5ce52/FRKS/tr/analiz-gunluk-altin-analizi-ahlatci-yatirim-08-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b18129e02cc4f6e7349ee31": {
+   "title": "ANALİZ- THY Kasım 2026 Trafik Sonuçları Değerlendirmesi (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-08T17:22",
+   "url": "https://www.foreks.com/haber/detay/6b18129e02cc4f6e7349ee31/FRKS/tr/analiz-thy-kasim-2026-trafik-sonuclari-degerlendirmesi-ahlatci-yatirim-08-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b181a721bb94f11f8c5cef4": {
+   "title": "ANALİZ- Global Piyasalar Bülten (NCM Investment)",
+   "broker": "NCM Investment",
+   "date": "2026-12-08T17:55",
+   "url": "https://www.foreks.com/haber/detay/6b181a721bb94f11f8c5cef4/FRKS/tr/analiz-global-piyasalar-bulten-ncm-investment-08-12-26/",
+   "codes": [],
+   "file": "https://bulten.ncminvest.com.tr/uploads/files/global-bulten2026-12-08.pdf"
+  },
+  "6b181a761bb94f11f8c5cef5": {
+   "title": "ANALİZ- Forex Bülten (NCM Investment)",
+   "broker": "NCM Investment",
+   "date": "2026-12-08T17:55",
+   "url": "https://www.foreks.com/haber/detay/6b181a761bb94f11f8c5cef5/FRKS/tr/analiz-forex-bulten-ncm-investment-08-12-26/",
+   "codes": [],
+   "file": "https://bulten.ncminvest.com.tr/uploads/files/forex-bulten2026-12-08.pdf"
+  },
+  "6b18203002cc4f6e7349ef3b": {
+   "title": "ANALİZ- Günlük Basın Bülteni (TÜRİB)",
+   "broker": "TÜRİB",
+   "date": "2026-12-08T18:20",
+   "url": "https://www.foreks.com/haber/detay/6b18203002cc4f6e7349ef3b/FRKS/tr/analiz-gunluk-basin-bulteni-turib-08-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-08/91d4d99b34f74efeb367b85e53daf359_TURISGunlukBasinBulteni.xlsx"
+  },
+  "6b18208602cc4f6e7349ef3f": {
+   "title": "ANALİZ- Yurt Dışı Akşam Bülteni (IKON Menkul)",
+   "broker": "İkon Menkul",
+   "date": "2026-12-08T18:21",
+   "url": "https://www.foreks.com/haber/detay/6b18208602cc4f6e7349ef3f/FRKS/tr/analiz-yurt-disi-aksam-bulteni-ikon-menkul-08-12-26/",
+   "codes": [],
+   "file": "https://www.ikonmenkul.com.tr/storage/documents/research/0812-aksam-bulteni.pdf"
+  },
+  "6b1820e35623134edb2d8723": {
+   "title": "ANALİZ- İş Varant Raporu (İş Yatırım)",
+   "broker": "İş Yatırım",
+   "date": "2026-12-08T18:23",
+   "url": "https://www.foreks.com/haber/detay/6b1820e35623134edb2d8723/FRKS/tr/analiz-is-varant-raporu-is-yatirim-08-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-08/f2d0141b46bd453a92dac7117f301722_08.12.2026-Varant-Raporu.pdf"
+  },
+  "6b18242f5623134edb2d8765": {
+   "title": "ANALİZ- Açığa Satış Raporu (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-08T18:37",
+   "url": "https://www.foreks.com/haber/detay/6b18242f5623134edb2d8765/FRKS/tr/analiz-aciga-satis-raporu-ahlatci-yatirim-08-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179674380170.1667598.11025755375466266573%40ahlatciyatirim.com.tr/Aciga%2520Satis%2520Raporu%2520-%252008.12.2026.pdf"
+  },
+  "6b18243e5623134edb2d8766": {
+   "title": "ANALİZ- Yurt Dışı Akşam Teknik Analiz Bülteni (IKON Menkul)",
+   "broker": "İkon Menkul",
+   "date": "2026-12-08T18:37",
+   "url": "https://www.foreks.com/haber/detay/6b18243e5623134edb2d8766/FRKS/tr/analiz-yurt-disi-aksam-teknik-analiz-bulteni-ikon-menkul-08-12-26/",
+   "codes": [],
+   "file": "https://www.ikonmenkul.com.tr/storage/documents/research/ydatb-08122026.pdf"
   }
  },
  "ideas": {
