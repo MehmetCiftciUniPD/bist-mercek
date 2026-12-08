@@ -527,6 +527,20 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-08 15:17 UTC (scheduled; failed BIST publish; deployed 20261208-152120)
+- Health: the 13:28 UTC BIST run (Monday's 16:40 trigger, late) collected, committed and tested. Its publish step failed: the build had 0 SMC files and the publish guard kept the live site (smc/ 603 → 0). ABD: no new run.
+- Cause: SMC does not run when it is current. In that case `publish-site.sh` carries the files over from the live site, but its gh-pages fetch or `git archive` failed this time. The error went to `/dev/null`, and `tar` accepts empty input silently, so the merge never ran. The same path had copied 603 files in 7 runs since 12-04. Locally (fresh shallow clone) it still works, and the guard's later fetch in the same run read 603 files, so the failure was transient.
+- Fix (`publish-site.sh`):
+  - the live site is fetched once, retried up to 3 times, and pinned to its commit, so the SMC merge, live.json and the guard read the same tree;
+  - a read error is logged;
+  - when the live site cannot be read at all, nothing is published (before, the guard was then skipped).
+- Tested on a fresh clone with the push replaced by an echo:
+  - normal path: 603 SMC carried, guard ok;
+  - failing remote: 3 tries, then publication refused;
+  - unreadable archive: logged, guard refuses (603 → 0).
+  - BIST pytest 263 passed, 3 skipped; node tests pass.
+- The release also published the 13:28 run's committed data; SMC files on the live site are unchanged (last bar 2026-12-07).
+
 ## Round 2026-12-08 12:17 UTC (scheduled; ABD EPS and diluted shares held from the store; deployed ABD 20261208-122321)
 - Health: no failed or new scheduled run since the last round (BIST 05:25, ABD 07:45); the push tests are green. Yahoo's `info` valuation fields (P/E, EV/EBITDA, market cap) and the earnings feed still arrive; only the statement rows are gone.
 - Item (the previous round's follow-up): Yahoo no longer returns Diluted EPS or Diluted Average Shares, and no sum rebuilds them.
