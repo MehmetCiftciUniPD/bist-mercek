@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-08T08:46+03:00",
+ "generatedAt": "2026-12-08T16:47+03:00",
  "asOf": "2026-12-08",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1408
+  "records": 1417
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -14134,6 +14134,97 @@
    "summary": "07.12.2026 tarihli pay geri alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1708103",
    "ratio": 0.099
+  },
+  "1708122": {
+   "codes": [
+    "METEN"
+   ],
+   "kind": "islem",
+   "date": "2026-12-08T09:06",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708122",
+   "ratio": null
+  },
+  "1708125": {
+   "codes": [
+    "BLUME"
+   ],
+   "kind": "islem",
+   "date": "2026-12-08T09:10",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708125",
+   "ratio": 1.95
+  },
+  "1708126": {
+   "codes": [
+    "GUBRF"
+   ],
+   "kind": "islem",
+   "date": "2026-12-08T09:15",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708126",
+   "ratio": 1.5855
+  },
+  "1708127": {
+   "codes": [
+    "ARDYZ"
+   ],
+   "kind": "islem",
+   "date": "2026-12-08T09:16",
+   "summary": "07.12.2026 Tarihli Hisse Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708127",
+   "ratio": 0.107
+  },
+  "1708131": {
+   "codes": [
+    "MEYSU"
+   ],
+   "kind": "islem",
+   "date": "2026-12-08T09:29",
+   "summary": "07.12.2026 Tarihli Pay Alım İşlemleri hk",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708131",
+   "ratio": 0.69
+  },
+  "1708133": {
+   "codes": [
+    "TEZOL"
+   ],
+   "kind": "islem",
+   "date": "2026-12-08T09:31",
+   "summary": "Şirket paylarının geri alımına ilişkin programın başlatılması hakkında",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708133",
+   "ratio": null,
+   "cap": 10000000.0
+  },
+  "1708156": {
+   "codes": [
+    "DGATE"
+   ],
+   "kind": "islem",
+   "date": "2026-12-08T09:44",
+   "summary": "Geri Alım Kararı Kapsamında Pay Alımı.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708156",
+   "ratio": 0.56
+  },
+  "1708189": {
+   "codes": [
+    "HUNER"
+   ],
+   "kind": "islem",
+   "date": "2026-12-08T10:07",
+   "summary": "Şirket Paylarının Geri Alınmasına İlişkin Yeni Geri Alım Programının Başlatılması",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708189",
+   "ratio": null
+  },
+  "1708224": {
+   "codes": [
+    "OZGYO"
+   ],
+   "kind": "islem",
+   "date": "2026-12-08T10:33",
+   "summary": "07.12.2026 Tarihli Pay Geri Alım İşlemleri - Revize",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708224",
+   "ratio": 1.37
   }
  }
 }

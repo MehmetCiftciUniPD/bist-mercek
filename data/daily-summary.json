@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-08T08:46+03:00",
+ "generatedAt": "2026-12-08T16:49+03:00",
  "asOf": "2026-12-07",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,15 +68,15 @@
    }
   ],
   "buybacks": {
-   "notices": 165,
-   "companies": 68
+   "notices": 174,
+   "companies": 69
   },
   "fundPurchases": [],
   "insiderBuyers": [
    "HEKTS",
    "MHRGY",
-   "IZMDC",
    "RUZYE",
+   "IZMDC",
    "ENTRA",
    "KRPLS",
    "KMPUR",
@@ -107,6 +107,6 @@
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \n7 Aralık 2026 oturumunda Borsa İstanbul’a satış baskısı hâkim oldu. Genişlik verileri 69 yükselen, 548 düşen ve 12 değişmez hisse ile net olarak olumsuz ayrıştı; ortanca getiri -3,01% seviyesinde gerçekleşti.\n\n**Öne Çıkan Hareketler**  \nÜst tavanı gören SARAE, EPLAS, INTEK, BAHKM ve ANELE %9,97-%9,98 aralığında öne çıktı. Alt tabanına çeken SKYLP, SMRTG, PRZMA, SKYMD ve PRKAB ise tam %10 kayıp ile günün en çok düşenleri oldu.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alma ilan sayısı 165, bunu yapan şirket sayısı 68 olarak yüksek seyretti. Tasfiyedeki fonlardan alım bildirimi yokken; yönetici/hakim ortak alımı HEKTS, MHRGY, IZMDC, RUZYE, ENTRA, KRPLS, KMPUR ve EKSUN hisselerinde tespit edildi, satış yok.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı (CHoCH Up) AKENR, BIENY, DMSAS, EUKYO, HKTM, KNFRT, KTLEV, MHRGY, QUAGR, SMART, TKNSA ve VERTU’da; aşağı yönlü kırılım (CHoCH Down) ise BEGYO, ETILR, ISCTR, METEN ve RYSAS’ta gözlendi.",
+ "text": "**Piyasa Genel Görünümü**  \n7 Aralık 2026 tarihli seansda Borsa İstanbul’a baskın satışlar hâkim oldu. Genişlik verileri piyasanın zayıflığını teyit ediyor: Yükselen 69, düşen 548, değişmeyen 12 hisse senedi ile ortanca getiri -3,01 seviyesinde gerçekleşti. Satış baskısı geniş bir yelpazede yaygınlaştı.\n\n**Öne Çıkan Hareketler**  \nÜst tavan yaparak öne çıkan hisseler SARAE, EPLAS, INTEK, BAHKM ve ANELE olarak listelendi; hepsi %9,97-%9,98 aralığında işlem gördü. Ters yönde alt taban çeken SKYLP, SMRTG, PRZMA, SKYMD ve PRKAB hisseleri %9,97-%10,00 kayıpla günü kapattı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım ilan sayısı 174, bunu yapan şirket sayısı 69 olarak bildirildi. Tasfiyedeki fonlardan alım kaydı bulunmamaktadır. Yönetici/hakim ortak alımı HEKTS, MHRGY, RUZYE, IZMDC, ENTRA, KRPLS, KMPUR ve EKSUN kodlu 8 hisseyde gerçekleşmiş, satış bildirimi yoktur.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nTeknik yapı değişim sinyalleri arasında yukarı yönlü kırılım AKENR, BIENY, DMSAS, EUKYO, HKTM, KNFRT, KTLEV, MHRGY, QUAGR, SMART, TKNSA ve VERTU’da (12 hisse) gözlemlendi. Aşağı yönlü sinyal ise BEGYO, ETILR, ISCTR, METEN ve RYSAS’da (5 hisse) tespit edildi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
