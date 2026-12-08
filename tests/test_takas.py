@@ -98,3 +98,31 @@ def test_three_image_layout(monkeypatch):
     # the old mapping on the new layout finds no consistent block for the 10-day period
     monkeypatch.setattr(takas, 'ocr', fake_ocr(pages))
     assert 'w10' not in takas.parse([b'0', b'1', b'2'], KNOWN, takas.LAYOUTS[4]).get('TRALT', {})
+
+
+def test_turkish_numbers_keep_their_format_when_the_comma_is_lost():
+    # 2026-12-08 design: two decimals for a percentage, one for an amount; the OCR often drops the comma.
+    assert takas.turkish('%051 205 -%2,78 -2.461,9') == [('pct', False, 0.51), ('tl', False, 20.5),
+                                                       ('pct', True, 2.78), ('tl', True, 2461.9)]
+    assert takas.turkish('%O017 -48') == [('pct', False, 0.17), ('tl', True, 4.8)]
+
+
+def test_six_image_side_by_side_layout(monkeypatch):
+    # From 2026-12-08 (values from that day's SAHOL and EKGYO rows): ARTAN left, AZALAN right in every
+    # image; the summary is split over two images (daily + 5 days, 10 + 20 days), then one block per period.
+    known = {'SAHOL', 'EKGYO'}
+    left = {0: 'SAHOL %0,17 147,8 -%2,78 -2.461,9', 1: 'SAHOL -%4,00 -3.504,3 -%4,15 -3.803,2',
+            2: 'SAHOL %0,08 68,2 %0,09 79,6 %0,17 147,8', 3: 'SAHOL -%4,75 -4.206,0 %1,97 1.744,1 -%2,78 -2.461,9',
+            4: 'SAHOL -%5,43 -4.763,0 %1,44 1.258,7 -%4,00 -3.504,3', 5: 'SAHOL -%6,15 -5.635,0 %2,00 1.831,7 -%4,15 -3.803,2'}
+    right = {0: 'EKGYO -%1,04 -302,3 -%3,44 -1.032,4', 1: 'EKGYO -%3,26 -1.007,5 -%2,34 -769,6',
+             2: 'EKGYO -%0,18 -53,3 -%0,86 -249,0 -%1,04 -302,3', 3: 'EKGYO -%1,92 -574,4 -%1,53 -458,0 -%3,44 -1.032,4',
+             4: 'EKGYO -%1,53 -474,2 -%1,72 -533,3 -%3,26 -1.007,5', 5: 'EKGYO -%0,54 -178,0 -%1,80 -591,6 -%2,34 -769,6'}
+    pages = {f'{i}L'.encode(): [t] for i, t in left.items()} | {f'{i}R'.encode(): [t] for i, t in right.items()}
+    monkeypatch.setattr(takas, 'ocr', fake_ocr(pages))
+    monkeypatch.setattr(takas, 'halves', lambda image: [image + b'L', image + b'R'])
+    rows = takas.parse([str(i).encode() for i in range(6)], known, takas.LAYOUTS[6])
+    # all parts positive and no ARTAN/AZALAN vote (only two codes here): the sign is not settled, left out
+    assert 'd' not in rows['SAHOL']
+    assert rows['SAHOL']['w10'] == {'t': -3504.3, 'y': -4763.0, 'f': 1258.7, 'tp': -4.0}
+    assert rows['EKGYO']['w20'] == {'t': -769.6, 'y': -178.0, 'f': -591.6, 'tp': -2.34}
+    assert set(rows['EKGYO']) == set(takas.PERIODS)

@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-08 · Claude Code · QNB takas report, new design (takas@3)
+
+- From 2026-12-08 the report has a spacer image and six tables, ARTAN and AZALAN side by side, Turkish numbers. `takas.py` reads each image as two halves, joins the summary split over two images and places the decimal point by the source's fixed format (OCR drops the comma). The 3- and 4-image layouts are read as before. Checked by eye on 12-08: 70/80 values, 0 wrong.
+- If the layout changes again, health's `takas` check fails with 0 rows. Download that day's images, look at them, add a `LAYOUTS` entry and a test with that day's values.
+
 ## 2026-12-05 · Claude Code · 15-minute schedule removed (owner's choice)
 
 - The owner chose option (b) of 2026-12-04: `analyses.yml` no longer has the `*/15 7-15 * * 1-5` schedule. GitHub fired 1–5 of its ~36 daily triggers, so it delivered almost nothing and crowded the other schedules. The four remaining schedules (02:23 nightly, 08:37 noon, 16:40 after close, Saturday 05:07) all run `live.py`, so delayed prices refresh a few times a day.

@@ -5,11 +5,10 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
-- [ ] Indicator lab, next: per-indicator chart of monthly excess; show the
-      look-ahead verdict and today's marks in the stock file ("Bugün işaret
-      veren indikatörler"); test the contrarian reading of the 26 negative
-      indicators out of sample (2025–2026 only) before showing it as a rule;
-      costs (0.4% round trip) on the 21-day figure.
+- [ ] Indicator lab, next: per-indicator chart of monthly excess.
+- [x] (2026-12-08) Indicator lab: today's marks with the look-ahead verdict in
+      the stock file (Quant tab); contrarian reading tested out of sample
+      (2025–2026, does not persist); net of 0.4% round trip on the 21-day figure.
 - [ ] Literature screens, next: more rules with daily OHLC (store high/low in
       the daily cache): ADX trend, Darvas box, NR7/inside day, gap-and-go;
       Mohanram G-score; dividend yield (Dogs). For each screen show a small

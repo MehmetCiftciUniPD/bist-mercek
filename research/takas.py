@@ -42,16 +42,23 @@ CONFIGS = [(4, 'L', 150), (4, 'max', 170), (3, 'L', 150), (3, 'max', 170), (5, '
 WHITELIST = ['-c', 'tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,%- ']
 PERIODS = ['d', 'w5', 'w10', 'w20']
 # Stored days read with an older method are read again while their report is still listed (takas@2,
-# 2026-12-07: three-image layout, minus signs only from whole rows, rounded parts, share-change identity).
-METHOD = 'takas@2'
+# 2026-12-07: three-image layout, minus signs only from whole rows, rounded parts, share-change identity;
+# takas@3, 2026-12-08: the new side-by-side design).
+METHOD = 'takas@3'
+CURRENT = {'takas@2', METHOD}   # takas@3 changed only the new layout; takas@2 readings stay
 # Where each table sits: (image, nth appearance of a code in that image). 'sum' is the period summary
 # table (ARTAN first, then AZALAN), each period block lists foreign, funds and total.
 # Four images until 2026-12-03: written summary (skipped), summary + daily, 5 + 10 days, 20 days.
 # Three from 2026-12-04: written summary + summary table (cut at the table's banner), daily + 5 days, 10 + 20 days.
+# Six from 2026-12-08 (new design): ARTAN and AZALAN side by side in every image (read as two halves), Turkish
+# numbers ("-%1,04", "-1.032,4"), the summary split over two images (daily + 5 days, 10 + 20 days; its two
+# halves of a row are joined), then one block per period. A tiny spacer image comes first and is skipped.
 LAYOUTS = {
     4: {'sum': (0, 0), 'd': (0, 1), 'w5': (1, 0), 'w10': (1, 1), 'w20': (2, 0)},
     3: {'sum': (0, 0), 'd': (1, 0), 'w5': (1, 1), 'w10': (2, 0), 'w20': (2, 1)},
+    6: {'sum': [(0, 0), (1, 0)], 'd': (2, 0), 'w5': (3, 0), 'w10': (4, 0), 'w20': (5, 0), 'halves': True, 'tr': True},
 }
+SPACER = 10_000   # bytes; the 2026-12-08 report starts with a 1 KB blank image
 
 
 def get(url, binary=False):
@@ -97,8 +104,35 @@ def table_part(image_bytes):
     return None
 
 
-def tokens(rest):
+def halves(image_bytes):
+    """Left (ARTAN) and right (AZALAN) half of a side-by-side image, as PNG bytes."""
+    from PIL import Image
+    import io
+    im = Image.open(io.BytesIO(image_bytes)).convert('RGB')
+    out = []
+    for box in ((0, 0, im.width // 2, im.height), (im.width // 2, 0, im.width, im.height)):
+        buf = io.BytesIO()
+        im.crop(box).save(buf, format='PNG')
+        out.append(buf.getvalue())
+    return out
+
+
+def turkish(rest):
+    """Tokens of the 2026-12-08 design ('-%1,04', '-1.032,4'). The OCR often drops the thin decimal comma
+    ('%051', '3309'), but the source always prints two decimals for a percentage and one for an amount, so the
+    separators are ignored and the decimal point is placed by that format. 'O' next to a digit is a zero."""
+    rest = re.sub(r'(?<=[%\d,.])O|O(?=[\d,.])', '0', rest)
+    out = []
+    for minus, sign, num in re.findall(r'(-?)\s*(%?)\s*(\d[\d.,]*)', rest):
+        digits = re.sub(r'\D', '', num)
+        out.append(('pct', bool(minus), int(digits) / 100) if sign else ('tl', bool(minus), int(digits) / 10))
+    return out
+
+
+def tokens(rest, tr=False):
     rest = rest.replace('--', '-').replace('—', '-')
+    if tr:
+        return turkish(rest)
     rest = re.sub(r'(-?\d{1,3})[.,](\d{3})\s+(\d)\b', r'\1\2.\3', rest)      # "2.275 4" -> "2275.4"
     rest = re.sub(r'(-?\d{1,3}),(\d{3}\.\d)', r'\1\2', rest)                 # "2,323.0" -> "2323.0"
     out = []
@@ -107,14 +141,30 @@ def tokens(rest):
     return out
 
 
-def appearances(text, known=None):
+def appearances(text, known=None, tr=False, out=None):
     """code -> list of token lists, one per table row the code appears in.
     Only listed share codes count, so headings like ARTAN do not shift rows."""
-    out = {}
+    out = {} if out is None else out
     for line in text.splitlines():
         if (m := re.match(r'\s*([A-Z]{4,6})\b(.*)', line)) and (known is None or m[1] in known):
-            out.setdefault(m[1], []).append(tokens(m[2]))
+            out.setdefault(m[1], []).append(tokens(m[2], tr))
     return out
+
+
+def read(img, config, known, layout):
+    """One OCR reading of one image; a side-by-side image is read as two halves, left (ARTAN) first."""
+    if not layout.get('halves'):
+        return appearances(ocr(img, *config), known, layout.get('tr', False))
+    out = {}
+    for part in halves(img):
+        appearances(ocr(part, *config), known, layout.get('tr', False), out)
+    return out
+
+
+def joined(first, second, k):
+    """A summary split over two images: row k of each code, the second image's columns after the first's."""
+    return {code: [rows[k] + second[code][k]] for code, rows in first.items()
+            if len(rows) > k and len(second.get(code, [])) > k}
 
 
 def tl(row):
@@ -194,8 +244,14 @@ def parse(images, known=None, layout=LAYOUTS[4]):
     """images: the three table images as bytes, placed as `layout` says."""
     if known is None:
         known = {c for i in json.loads((DATA / 'kap-universe.json').read_text())['companies'] for c in i['codes']}
-    reads = [[appearances(ocr(img, *c), known) for c in CONFIGS] for img in images]
-    s_img, s_k = layout['sum']
+    reads = [[read(img, c, known, layout) for c in CONFIGS] for img in images]
+    if isinstance(layout['sum'], list):
+        (a, ka), (b, kb) = layout['sum']
+        assert ka == kb
+        reads.append([joined(ra, rb, ka) for ra, rb in zip(reads[a], reads[b])])
+        s_img, s_k = len(reads) - 1, 0
+    else:
+        s_img, s_k = layout['sum']
     codes = Counter(code for r in reads[s_img] for code in r)
     # ARTAN (first ten rows) or AZALAN (next ten) in the summary table, voted over reads
     section = Counter()
@@ -277,12 +333,16 @@ def main():
         if day not in work and (m := re.search(r'/detay/([0-9a-f]{16,})/', stored.get('url') or '')):
             work[day] = (m[1], stored['url'])
     for day, (doc_id, url) in sorted(work.items()):
-        if days.get(day, {}).get('method') == METHOD:
+        stored = days.get(day, {})
+        if stored.get('method') == METHOD or (stored.get('method') in CURRENT and stored.get('rows')):   # an empty older reading is read once more
             continue
         try:   # one unreachable report keeps the others (and the stored reading of its day)
             page = get(CONTENT.format(doc_id))
             urls = list(dict.fromkeys(re.findall(r'https://news-files\.foreks\.com/content-images/[0-9a-f]+\.(?:jpe?g|png)', page)))
-            if len(urls) >= 4:
+            if len(urls) > 4:   # 2026-12-08 design: a spacer, then six tables
+                tables = [f for f in (get(u, binary=True) for u in urls) if len(f) > SPACER]
+                layout, images = LAYOUTS[6], (tables if len(tables) == 6 else None)
+            elif len(urls) == 4:
                 layout, images = LAYOUTS[4], [get(u, binary=True) for u in urls[1:4]]   # the first image is the written summary
             elif len(urls) == 3:
                 layout, images = LAYOUTS[3], [get(u, binary=True) for u in urls]

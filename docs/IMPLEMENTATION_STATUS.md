@@ -527,6 +527,20 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-08 21:17 UTC (scheduled; QNB takas report in a new design; indicator marks in the stock file; deployed STAMP)
+- Health: the first run with the run plan (20:50 UTC trigger) did close+night at once and committed `data/run-plan.json` as it started; 28/29 checks pass. Correction to the entry below: the AI analyses were not missing. `ai-analyses.py` only writes companies whose latest period is newer than their analysis, and none was, so the 12-05 date is simply the last time one was needed.
+- Item (the failing check): `takas` read 0 rows on 2026-12-08. QNB Invest changed the report's design again. It now has a 1 KB spacer and six tables: two summary images (daily + 5 days, 10 + 20 days), then one block per period. ARTAN and AZALAN sit side by side, and numbers are Turkish ("-%1,04", "-1.032,4"). OCR drops the thin decimal comma ("%051", "3309").
+- Fix (`research/takas.py`, takas@3; layouts 3 and 4 unchanged):
+  - each image is read as two halves;
+  - the split summary rows are joined;
+  - Turkish numbers are read by the source's fixed format (two decimals for %, one for amounts), with separators ignored;
+  - an empty takas@2 day is read once more, so the next CI run re-reads 12-08.
+  - All other checks are unchanged (summary = block, foreign + funds = total, sign evidence).
+- Verified by eye against the 12-08 images: 70 of 80 period values kept, 0 wrong. Ten were left out: all-positive rows outside the daily period have no sign evidence, the same conservative rule as before.
+- Also: the stock file's Quant tab lists the indicator-lab buy marks of the last 3 sessions on that share. Each row shows the indicator's BIST-wide 21-day excess, the net of 0.4% figure, NW t and the BH verdict. A delayed indicator says so; look-ahead indicators are never listed; identical files are shown once and same-named ones get their id. The contrarian holdout and the cost column already existed (holdout: 22 months, −0.12 pts, t −0.83, does not persist).
+- Tests: `tests/test_takas.py` +2 (Turkish numbers without the comma; the six-image side-by-side layout, failing without the fix); BIST pytest 271 passed, 3 skipped; node tests; smoke test (55 screens); Playwright 1440 dark/light, 1024, 390: no console errors, no sideways scroll, axe 0 violations on the new box.
+- Next: the indicator lab's per-indicator chart of monthly excess (needs the monthly series in `signal-lab.json`), then the literature screens with daily high/low.
+
 ## Owner request 2026-12-08 ~19:30 UTC (more scheduled triggers; deployed BIST 20261208-194937, ABD 20261208-194818)
 - Why: GitHub fired 7 of 11 BIST triggers 12-05..12-08, each 5-21 h late. Nothing took over a dropped one: the nightly AI analyses were last made on 12-05. ABD triggers ran 5.5-9.5 h late.
 - Change (owner approved the extra triggers):

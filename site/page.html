@@ -2180,7 +2180,7 @@ function renderFile(r) {
   const riskPanel = (h?.w ? `<div class="warn"><b>Veri uyarısı</b>${h.w.map(esc).join('<br>')}</div>` : '') + riskHtml(r) + spkHtml(r);
   const kapPanel = eventsHtml(r) + insiderHtml(r) + buybackHtml(r);
   const instPanel = brokerHtml(r) + foreignHtml(r) + fundHtml(r) + holdingHtml(r);
-  const quantPanel = quantHtml(r);
+  const quantBody = quantHtml(r), quantPanel = quantBody && quantBody + '<div id="sigBox"></div>';
   const TABS = [['ozet', 'Özet'], ['file', 'Mali tablolar'], ['score', 'Skor kartı'], ['deger', 'Değerleme'], ['quant', 'Quant', quantPanel], ['kap', 'KAP olayları', kapPanel],
     ['inst', 'Kurumlar', instPanel], ['smc', 'Smart money'], ['risk', 'Risk', riskPanel]].filter(t => t.length < 3 || t[2]);
   if (!TABS.some(t => t[0] === state.tab)) state.tab = 'ozet';
@@ -2224,6 +2224,7 @@ function renderFile(r) {
   showTab();
   loadPrice(r);
   loadSmc(r);
+  loadSigBox(r);
   renderAlarmBox(r);
   if (ANALYSES[r.c] && $('aiOut')) {
     const code = r.c;
@@ -2366,6 +2367,38 @@ function renderLiveStamp() {
 // --- Smart money ---------------------------------------------------------------
 const smcCache = {};
 const D = d => new Date(d * 864e5).toLocaleDateString('tr-TR');
+// Indicator-lab buy marks on this share in the last 3 sessions, with each indicator's BIST-wide result.
+function loadSigBox(r) {
+  if (!$('sigBox')) return;
+  sigGet().then(L => {
+    const box = $('sigBox'); if (selected !== r || !box) return;
+    if (!L?.indicators) { box.innerHTML = ''; return; }
+    if (!L.mapped) { for (const x of L.indicators) x.today = rowCodes(x.today); L.mapped = true; }
+    const tested = L.indicators.filter(x => x.ok && has(x.t21));
+    const seen = new Map();   // identical files (same marks, same result) are shown once
+    for (const x of tested.filter(x => x.today.includes(r.c))) {
+      const k = [x.n, x.ex21, x.t21, x.q21].join('|');
+      if (seen.has(k)) seen.get(k).alias.push(x.name); else seen.set(k, { x, alias: [] });
+    }
+    const hits = [...seen.values()].sort((a, b) => (b.x.tNW21 ?? b.x.t21) - (a.x.tNW21 ?? a.x.t21));
+    const sig = x => has(x.q21) && x.q21 <= SIG_Q;
+    const ex = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPct(v, 2)}</span>` : DASH;
+    const verdict = x => `<span title="q ${has(x.q21) ? N2.format(x.q21) : '—'}">${sig(x) ? (x.ex21 > 0 ? '<b class="up">üstünde</b>' : '<b class="down">altında</b>') : 'şans'}</span>`;
+    const dup = new Set(tested.map(x => x.name).filter((n, i, a) => a.indexOf(n) !== i));
+    const label = x => esc(x.name) + (dup.has(x.name) ? ` <small class="dash">#${esc(x.id)}</small>` : '');
+    const at = esc(new Date(L.todayAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }));
+    const link = `<a href="#/${VIEW_SLUG.signals}">İndikatör lab</a>`;
+    if (!hits.length) { box.innerHTML = `<h3>İndikatör işaretleri</h3><p class="note">Son 3 işlem gününde ${link}'ın sınadığı ${tested.length} indikatörden hiçbiri bu hissede al işareti vermedi (${at} itibarıyla).</p>`; return; }
+    const row = ({ x, alias }) => `<tr><td class="l">${label(x)}${x.delay ? `<br><small class="dash">${x.delay} gün gecikmeli</small>` : ''}${alias.length ? `<br><small class="dash">aynısı: ${alias.map(esc).join(', ')}</small>` : ''}</td><td>${ex(x.ex21)}</td><td>${ex(x.ex21Net)}</td><td class="num">${has(x.tNW21 ?? x.t21) ? N2.format(x.tNW21 ?? x.t21).replace('-', '−') : DASH}</td><td class="l">${verdict(x)}</td></tr>`;
+    const head = '<thead><tr><th class="l">İndikatör</th><th>21 gün</th><th>Net</th><th>t</th><th class="l">Sonuç</th></tr></thead>';
+    const first = hits.slice(0, 10), rest = hits.slice(10);
+    box.innerHTML = `<h3>İndikatör işaretleri: son 3 işlem günü (${hits.length})</h3>
+    <p class="note">${link}'ın sınadığı ${tested.length} indikatörden bu hissede al işareti verenler (${at} itibarıyla). Rakamlar bu hissenin değil, işaretin ${L.stocks ? N0.format(L.stocks) + ' hissedeki' : 'tüm hisselerdeki'} geçmişidir: sonraki 21 işlem gününde likit ortalamaya göre fark, %${N1.format((L.roundTrip ?? 0.004) * 100)} maliyet sonrası (Net) ve Newey-West t. Sonuç: çoklu sınama düzeltmesinden (q ≤ ${N2.format(SIG_Q)}) sonra ortalamanın üstünde ya da altında; değilse şans. Gecikmeli işaretler kesinleştiği günden ölçülür; geleceği gören indikatörler listeye alınmaz.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Tablo: bu hissedeki indikatör işaretleri"><table class="ledger">${head}<tbody>${first.map(row).join('')}</tbody></table></div>
+    ${rest.length ? `<details class="foot"><summary>Diğer ${rest.length} indikatör</summary><div class="scroll" tabindex="0" role="region" aria-label="Tablo: diğer indikatör işaretleri"><table class="ledger">${head}<tbody>${rest.map(row).join('')}</tbody></table></div></details>` : ''}
+    <p class="note">Geçmiş ortalama, bu hissenin bundan sonra ne yapacağını söylemez; yatırım tavsiyesi değildir.</p>`;
+  });
+}
 function loadSmc(r) {
   const get = smcCache[r.c] || (smcCache[r.c] = fetch(`smc/${r.c}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
   get.then(x => { if (selected === r && $('tabSmc')) $('tabSmc').innerHTML = smcHtml(r, x); });
