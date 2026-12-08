@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'research'))
 import takas  # noqa: E402
+import pytest  # noqa: E402
 
 KNOWN = {'TRALT', 'BIMAS'}
 
@@ -17,6 +18,7 @@ def test_title_covers_both_report_names():
 
 
 def png(height, banner_at=None):
+    pytest.importorskip('PIL')   # the push test job has no Pillow; the analyses job installs it
     from PIL import Image, ImageDraw
     im = Image.new('RGB', (200, height), (27, 18, 73))               # frame
     draw = ImageDraw.Draw(im)

@@ -6,7 +6,8 @@ data/smc is rebuilt by CI and not committed. Rules, per published file:
 - the build ran but this share is missing:
   - rejected on purpose (e.g. too little daily data): leave it out, do not bring an analysis back;
   - rejected for a transient reason (TRANSIENT: Yahoo's last daily close did not match the
-    official close, which happens when a run falls into market hours): keep the last published
+    official close, which happens when a run falls into market hours, or Yahoo has no bar for the
+    session yet): keep the last published
     analysis, whose bars end earlier but were consistent when it was made.
 Usage: python research/smc_merge.py <build smc dir> <published smc dir> [smc-summary.json]
 """
@@ -15,7 +16,7 @@ import shutil
 import sys
 from pathlib import Path
 
-TRANSIENT = ('tutmuyor',)        # smc.py: 'Son günlük kapanış İş Yatırım ile tutmuyor'
+TRANSIENT = ('tutmuyor', 'çubuğu yok')   # smc.py: 'Son günlük kapanış İş Yatırım ile tutmuyor', smc.STALE
 
 
 def last_bar(p):

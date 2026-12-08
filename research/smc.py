@@ -60,11 +60,33 @@ def fetch(code):
             time.sleep(2 * (attempt + 1))
 
 
+STALE = 'Yahoo\'da son seansın çubuğu yok'   # transient (smc_merge.TRANSIENT): the last published analysis stays
+SETTLED = 0.005   # the close taken from Yahoo's meta must be this close to İş Yatırım's official close
+FLOAT32 = 1e-6    # Yahoo stores bars as float32: a low of 3.71 comes back as 3.7100000381
+
+
+def settled_close(meta, day, high, low, reference):
+    """Yahoo's own last price for `day` when that day's bar came without a close, else None.
+    After the close Yahoo's daily bar for the session often carries open, high and low but no close for
+    hours (2026-12-07: every share at 01:06 the next day), while meta.regularMarketPrice holds the last
+    price (equal to İş Yatırım's official close in a 25-share sample, stamped 17:59-18:15). The reading is
+    dated only after the session has closed (prices.last_close), so a price stamped that day is its last
+    trade. It is used only when stamped that day, inside the bar's range and within 0.5% of the official
+    close."""
+    price, stamp = meta.get('regularMarketPrice'), meta.get('regularMarketTime')
+    if None in (price, stamp, high, low) or not reference or stamp // 86400 != day:
+        return None
+    if not low * (1 - FLOAT32) <= price <= high * (1 + FLOAT32) or abs(price / reference - 1) > SETTLED:
+        return None
+    return price
+
+
 def bars(code, reference, reference_day):
     payload = fetch(code)
     result = (((payload or {}).get('chart') or {}).get('result') or [None])[0]
     if not result or (result.get('meta') or {}).get('currency') != 'TRY':
         return None, 'Yahoo günlük veri döndürmedi'
+    meta = result.get('meta') or {}
     q = (result.get('indicators', {}).get('quote') or [{}])[0]
     rows = []
     for stamp, o, h, l, c in zip(result.get('timestamp') or [], q.get('open') or [], q.get('high') or [],
@@ -72,7 +94,9 @@ def bars(code, reference, reference_day):
         day = stamp // 86400
         if day > reference_day:
             break
-        if None in (o, h, l, c) or min(o, h, l, c) <= 0 or h < max(o, c) - 1e-9 or l > min(o, c) + 1e-9:
+        if c is None and day == reference_day:
+            c = settled_close(meta, day, h, l, reference)
+        if None in (o, h, l, c) or min(o, h, l, c) <= 0 or h < max(o, c) * (1 - FLOAT32) or l > min(o, c) * (1 + FLOAT32):
             continue
         if rows and day <= rows[-1][0]:
             continue
@@ -84,6 +108,10 @@ def bars(code, reference, reference_day):
             break
     if len(rows) < 60:
         return None, 'Yeterli günlük veri yok'
+    # An earlier bar is not the close of the session the reading is dated by (2026-12-07: 254 shares were
+    # analysed on Friday's bars under Monday's date, because Monday's move happened to be under 3%).
+    if rows[-1][0] != reference_day:
+        return None, STALE
     if not reference or abs(rows[-1][4] / reference - 1) > 0.03:
         return None, 'Son günlük kapanış İş Yatırım ile tutmuyor'
     return rows, None

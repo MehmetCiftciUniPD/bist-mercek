@@ -527,6 +527,17 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-08 00:17 UTC (scheduled; Smart Money read Friday's bars under Monday's date; deployed STAMP)
+- Health: the 22:06 UTC BIST run (Monday's 16:40 trigger, 5.5 h late) collected Monday's close (date 2026-12-07) and the takas fix worked in production (6 days, same counts as locally). The push test run of the takas round failed: `tests/test_takas.py` needs Pillow, which `tests.yml` does not install (the analyses job does); that test now skips without Pillow.
+- Item: BIST data health 28/29, Smart Money 254 readings (minimum 400). Yahoo's daily bar for Monday had open, high and low but no close at 01:06 the next day (still so at 03:20), while `meta.regularMarketPrice` held the closing price. `smc.py` skipped that bar, so Friday's bar was taken as the last close: 351 shares failed the 3% check against İş Yatırım, and the other 254 were analysed on Friday's bars under Monday's date.
+- Fix (`research/smc.py`):
+  - the reading's own session must be the last bar, otherwise the share waits (transient: the last published analysis stays and the next run tries again);
+  - when that bar has no close, Yahoo's meta price is used only if stamped that day, inside the bar's range and within 0.5% of İş Yatırım's official close (25-share sample: all equal);
+  - the bar check allows float32 rounding (a close of 22.84 against a stored low of 22.84000015 was rejected).
+  - `smc_due.py` also reruns when more than 10% of shares wait for a transient reason, so a reading dated today but mostly waiting is retried.
+- Verified: end-to-end run on the published data: 596 shares analysed (was 254), 8 waiting (no bar or no settled close), 3 rejected on purpose; every file's last bar is 2026-12-07 and equals the official close. Tests: `tests/test_smc_bars.py` (new, 8), `tests/test_smc_due.py` (+1); BIST pytest 261 passed, 3 skipped. The published reading is corrected by the next CI run (the current summary is due under the new rule).
+- Follow-up: the daily price series (`daily-prices.py`) skip the same close-less bar, so they lack the last session until Yahoo fills it (missing, not wrong).
+
 ## Round 2026-12-07 21:17 UTC (scheduled; takas OCR: new report layout and three wrong-value paths; deployed 20261207-213536)
 - Health: no CI run since 11:48 UTC (Monday's close not collected yet, usual lateness; ABD's 22:17 run still ahead). BIST data health was 28/29: the takas source had not been updated for 5 days. That is this round's item.
 - Cause: QNB Invest's report changed layout on 2026-12-04, from four images to three (written summary + summary table, daily + 5 days, 10 + 20 days). `takas.py` needed four images and skipped the day. The 2026-12-02 report was titled "Kurumsal Takas Oranları Değişimi" and did not match the title pattern.

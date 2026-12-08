@@ -31,3 +31,20 @@ def test_missing_reading_is_due_but_missing_closes_are_not(smc_due, tmp_path):
     (tmp_path / 'market-latest.json').unlink()
     write(tmp_path, 'smc-summary.json', {'date': '2026-12-04'})
     assert not smc_due.due(tmp_path)
+
+
+def summary(date, companies, gaps):
+    return {'date': date, 'companies': {f'C{i}': {} for i in range(companies)},
+            'gaps': {f'G{i}': reason for i, reason in enumerate(gaps)}}
+
+
+def test_current_reading_mostly_waiting_for_yahoo_is_due(smc_due, tmp_path):
+    # 2026-12-07: dated by the latest close, but Yahoo had no bar for it yet
+    write(tmp_path, 'market-latest.json', {'date': '2026-12-07'})
+    write(tmp_path, 'smc-summary.json', summary('2026-12-07', 254, ["Yahoo'da son seansın çubuğu yok"] * 353))
+    assert smc_due.due(tmp_path)
+    # a few transient gaps, or gaps on purpose, do not repeat the run
+    write(tmp_path, 'smc-summary.json', summary('2026-12-07', 590, ['Son günlük kapanış İş Yatırım ile tutmuyor'] * 15))
+    assert not smc_due.due(tmp_path)
+    write(tmp_path, 'smc-summary.json', summary('2026-12-07', 400, ['Yeterli günlük veri yok'] * 200))
+    assert not smc_due.due(tmp_path)
