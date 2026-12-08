@@ -1,12 +1,12 @@
 {
- "fetchedAt": "2026-12-08T01:27+03:00",
+ "fetchedAt": "2026-12-08T16:46+03:00",
  "sources": {
   "targets": "https://www.cnbce.com/borsa/borsada-hedef-fiyat-g40478",
   "ideas": "https://paratic.com"
  },
  "checked": {
   "targets": {
-   "at": "2026-12-08T01:27+03:00",
+   "at": "2026-12-08T16:45+03:00",
    "url": "https://www.cnbce.com/borsa/borsada-100-hisseye-403-hedef-fiyat-iste-borsa-istanbulda-en-potansiyelli-hisseler-g40478",
    "sourceLatest": "2026-11-10",
    "rows": 401

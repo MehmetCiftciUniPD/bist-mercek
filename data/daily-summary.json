@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-07T15:06+03:00",
- "asOf": "2026-12-04",
+ "generatedAt": "2026-12-08T16:49+03:00",
+ "asOf": "2026-12-07",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,86 +16,97 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-04",
+  "date": "2026-12-07",
   "breadth": {
-   "up": 190,
-   "down": 397,
-   "flat": 42,
-   "median": -0.84
+   "up": 69,
+   "down": 548,
+   "flat": 12,
+   "median": -3.01
   },
   "gainers": [
    {
-    "c": "MAKTK",
-    "r": 10.0
+    "c": "SARAE",
+    "r": 9.98
+   },
+   {
+    "c": "EPLAS",
+    "r": 9.98
    },
    {
     "c": "INTEK",
-    "r": 10.0
+    "r": 9.97
    },
    {
-    "c": "ACSEL",
-    "r": 10.0
+    "c": "BAHKM",
+    "r": 9.97
    },
    {
-    "c": "VERTU",
-    "r": 9.99
-   },
-   {
-    "c": "PRKAB",
-    "r": 9.99
+    "c": "ANELE",
+    "r": 9.97
    }
   ],
   "losers": [
    {
-    "c": "GUNDG",
+    "c": "SKYLP",
     "r": -10.0
    },
    {
-    "c": "DSTKF",
-    "r": -9.99
+    "c": "SMRTG",
+    "r": -10.0
    },
    {
-    "c": "DUNYH",
-    "r": -9.99
-   },
-   {
-    "c": "HEDEF",
+    "c": "PRZMA",
     "r": -9.98
    },
    {
-    "c": "PASEU",
+    "c": "SKYMD",
     "r": -9.98
+   },
+   {
+    "c": "PRKAB",
+    "r": -9.97
    }
   ],
   "buybacks": {
-   "notices": 162,
-   "companies": 65
+   "notices": 174,
+   "companies": 69
   },
   "fundPurchases": [],
   "insiderBuyers": [
    "HEKTS",
    "MHRGY",
-   "KRPLS",
-   "IZMDC",
    "RUZYE",
-   "AZTEK",
+   "IZMDC",
    "ENTRA",
-   "BIOEN"
+   "KRPLS",
+   "KMPUR",
+   "EKSUN"
   ],
-  "insiderSellers": [
-   "MAGEN",
-   "KRSTL"
-  ],
+  "insiderSellers": [],
   "choch": {
    "up": [
+    "AKENR",
+    "BIENY",
+    "DMSAS",
+    "EUKYO",
+    "HKTM",
     "KNFRT",
-    "TKNSA"
+    "KTLEV",
+    "MHRGY",
+    "QUAGR",
+    "SMART",
+    "TKNSA",
+    "VERTU"
    ],
    "down": [
+    "BEGYO",
+    "ETILR",
+    "ISCTR",
+    "METEN",
     "RYSAS"
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul’da 4 Aralık 2026 oturumu negatif ayrışma ile sona erdi. 190 hisse yükselirken 397’si düştü, 42’si değişmedi. Medyan getiri -0,84% seviyesinde gerçekleşerek geniş piyasada satış baskısının hakim olduğunu gösterdi.\n\n**Öne Çıkan Hareketler**  \nÜst sınırda MAKTK, INTEK, ACSEL, VERTU ve PRKAB %10 civarında artışla öne çıktı. Alt sınırda ise GUNDG, DSTKF, DUNYH, HEDEF ve PASEU %10’e yakın kayıp ile günün en çok düşenleri arasında yer aldı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım ilan sayısı 162, bunu yapan şirket sayısı 65 olarak bildirildi. Tasfiyedeki fonlardan alım kaydedilmedi. Yönetici/hakim ortak alımı HEKTS, MHRGY, KRPLS, IZMDC, RUZYE, AZTEK, ENTRA ve BIOEN’da (8 şirket) gerçekleşirken, satış sadece MAGEN ve KRSTL’da (2 şirket) görüldü.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYükseliş yapı değişimi sinyali KNFRT ve TKNSA’da; düşüş yapı değişimi sinyali ise RYSAS hissesinde tespit edildi.",
+ "text": "**Piyasa Genel Görünümü**  \n7 Aralık 2026 tarihli seansda Borsa İstanbul’a baskın satışlar hâkim oldu. Genişlik verileri piyasanın zayıflığını teyit ediyor: Yükselen 69, düşen 548, değişmeyen 12 hisse senedi ile ortanca getiri -3,01 seviyesinde gerçekleşti. Satış baskısı geniş bir yelpazede yaygınlaştı.\n\n**Öne Çıkan Hareketler**  \nÜst tavan yaparak öne çıkan hisseler SARAE, EPLAS, INTEK, BAHKM ve ANELE olarak listelendi; hepsi %9,97-%9,98 aralığında işlem gördü. Ters yönde alt taban çeken SKYLP, SMRTG, PRZMA, SKYMD ve PRKAB hisseleri %9,97-%10,00 kayıpla günü kapattı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım ilan sayısı 174, bunu yapan şirket sayısı 69 olarak bildirildi. Tasfiyedeki fonlardan alım kaydı bulunmamaktadır. Yönetici/hakim ortak alımı HEKTS, MHRGY, RUZYE, IZMDC, ENTRA, KRPLS, KMPUR ve EKSUN kodlu 8 hisseyde gerçekleşmiş, satış bildirimi yoktur.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nTeknik yapı değişim sinyalleri arasında yukarı yönlü kırılım AKENR, BIENY, DMSAS, EUKYO, HKTM, KNFRT, KTLEV, MHRGY, QUAGR, SMART, TKNSA ve VERTU’da (12 hisse) gözlemlendi. Aşağı yönlü sinyal ise BEGYO, ETILR, ISCTR, METEN ve RYSAS’da (5 hisse) tespit edildi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
