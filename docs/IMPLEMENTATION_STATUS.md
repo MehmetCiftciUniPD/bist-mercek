@@ -527,6 +527,17 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-08 18:17 UTC (scheduled; ABD health check for rows the source stopped sending; deployed ABD 20261208-182142)
+- Health: no failed or new scheduled run since the 15:21 release. The cancelled BIST push test was replaced by the release's own push run on the same commit, which passed. ABD's Monday 22:17 trigger has still not fired (20 h).
+- Item: Yahoo's loss of EPS and average shares (2026-12-05) went unnoticed for three days.
+  - `health.py` now has "Kaynak satırları" (S&P and Nasdaq). For each retrieval day of the last 7 days it counts figures the version store knows for the same period that came back empty: null, `held`, or a period dropped from the record. A period older than the record keeps has only aged out and is not counted.
+  - A field losing more than 10% of at least 20 known values on a day gives a warning; with nothing to compare the check says `doğrulanmadı`.
+  - On the published data: S&P eps/shares 46% (2026-12-05), Nasdaq 100% (2026-12-08).
+  - Limit: a substituted line with a value (the old revenue/EBITDA fallbacks) is a definition change, which this check does not see.
+- Tests: `tests/test_health.py` (+2: per-day judgement, held, vanished period, aged-out period, not verified without data). ABD pytest 141 passed, 1 skipped.
+  - `dogrulayici` asked for the not-verified state, per-day shares, vanished periods and more tests; all done.
+- The check appears on the site after the next ABD run.
+
 ## Round 2026-12-08 15:17 UTC (scheduled; failed BIST publish; deployed 20261208-152120)
 - Health: the 13:28 UTC BIST run (Monday's 16:40 trigger, late) collected, committed and tested. Its publish step failed: the build had 0 SMC files and the publish guard kept the live site (smc/ 603 → 0). ABD: no new run.
 - Cause: SMC does not run when it is current. In that case `publish-site.sh` carries the files over from the live site, but its gh-pages fetch or `git archive` failed this time. The error went to `/dev/null`, and `tar` accepts empty input silently, so the merge never ran. The same path had copied 603 files in 7 runs since 12-04. Locally (fresh shallow clone) it still works, and the guard's later fetch in the same run read 603 files, so the failure was transient.
