@@ -527,6 +527,10 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-08 06:17 UTC (scheduled; last night's fixes verified in a real run; no release)
+- The 05:25 UTC BIST run (Monday's 16:40 trigger again, or a late one; ran SMC unconditionally) confirms both fixes in production: Smart Money 596 readings dated 2026-12-07 (11 gaps; health check passes), daily series 628 with 0 rejected, liquidity and screens dated 2026-12-07; BIST data health 29/29; tests and publish passed. `quant.json` stays at 2026-12-04 by design (weekly grid labelled by Fridays).
+- ABD's Monday 22:17 UTC run has not started yet (8 h late; Friday's ran 17.5 h late). Every open item is still blocked on the owner or a free source.
+
 ## Round 2026-12-08 03:17 UTC (scheduled; daily series also take the session's settled close; deployed 20261208-032013)
 - Health: no new scheduled run since 22:06 UTC (Tuesday's 02:23 BIST and Monday's 22:17 ABD triggers not fired yet, usual lateness); the push test runs are green again after the Pillow skip. Yahoo's 2026-12-07 bars still had no close at 03:20 UTC.
 - Item (the previous round's follow-up): `daily-prices.py` skipped the same close-less bar, so in the after-close run of 2026-12-07 screens, quant, signal lab and event study were dated 2026-12-04 (a session behind; missing, not wrong). It now uses `smc.settled_close` for the market date's bar (Yahoo's own last price, stamped that day, inside the bar's range, within 0.5% of İş Yatırım's official close); otherwise the bar stays out as before.
