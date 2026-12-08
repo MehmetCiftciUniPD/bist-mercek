@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-08T01:27+03:00",
+ "fetchedAt": "2026-12-08T08:45+03:00",
  "sources": {
   "isy": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "model": "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -1216,10 +1216,10 @@
   "AKBNK": {
    "strongBuy": 2,
    "buy": 9,
-   "hold": 4,
+   "hold": 3,
    "sell": 0,
-   "strongSell": 0,
-   "mean": 89.71786,
+   "strongSell": 1,
+   "mean": 89.575,
    "median": 89.445,
    "low": 77.0,
    "high": 103.6,
@@ -1579,10 +1579,10 @@
    "hold": 5,
    "sell": 0,
    "strongSell": 0,
-   "mean": 117.64704,
-   "median": 114.254364,
-   "low": 98.51537,
-   "high": 143.92122,
+   "mean": 117.686935,
+   "median": 114.293106,
+   "low": 98.548775,
+   "high": 143.97002,
    "price": 77.15
   },
   "ENTRA": {
@@ -1699,10 +1699,10 @@
    "hold": 1,
    "sell": 0,
    "strongSell": 0,
-   "mean": 63.34715,
-   "median": 62.088543,
-   "low": 59.588673,
-   "high": 68.36372,
+   "mean": 63.377197,
+   "median": 62.117992,
+   "low": 59.61694,
+   "high": 68.39615,
    "price": 23.68
   },
   "ISCTR": {
@@ -1783,10 +1783,10 @@
    "hold": 4,
    "sell": 0,
    "strongSell": 0,
-   "mean": 52.045296,
-   "median": 51.8923,
-   "low": 45.083824,
-   "high": 61.96476,
+   "mean": 52.0756,
+   "median": 51.922516,
+   "low": 45.110077,
+   "high": 62.000843,
    "price": 34.76
   },
   "LILAK": {
@@ -1999,10 +1999,10 @@
    "hold": 0,
    "sell": 0,
    "strongSell": 0,
-   "mean": 427.87677,
-   "median": 428.27008,
-   "low": 371.29684,
-   "high": 504.21588,
+   "mean": 428.06827,
+   "median": 428.46176,
+   "low": 371.463,
+   "high": 504.44156,
    "price": 286.0
   },
   "TCELL": {

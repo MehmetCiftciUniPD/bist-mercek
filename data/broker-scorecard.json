@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-08T01:30+03:00",
+ "generatedAt": "2026-12-08T08:46+03:00",
  "asOf": "2026-12-08",
  "sources": [
   "Aracı kurum fikirleri (Paratic, CNBC-e, Foreks)",
@@ -9,7 +9,7 @@
  ],
  "coverage": {
   "brokers": 8,
-  "ideas": 111
+  "ideas": 112
  },
  "validationStatus": "passed",
  "methodologyVersion": "broker-scorecard@1",
@@ -73,6 +73,17 @@
    "avg": -2.15,
    "avgDays": 2.9
   },
+  "Kuveyt Türk Yatırım": {
+   "n": 8,
+   "hedef": 4,
+   "stop": 3,
+   "süre": 0,
+   "açık": 1,
+   "belirsiz": 0,
+   "hit": 57.1,
+   "avg": -0.78,
+   "avgDays": 2.6
+  },
   "Phillip Capital": {
    "n": 8,
    "hedef": 2,
@@ -83,17 +94,6 @@
    "hit": 25.0,
    "avg": -0.46,
    "avgDays": 2.0
-  },
-  "Kuveyt Türk Yatırım": {
-   "n": 7,
-   "hedef": 4,
-   "stop": 3,
-   "süre": 0,
-   "açık": 0,
-   "belirsiz": 0,
-   "hit": 57.1,
-   "avg": -0.78,
-   "avgDays": 2.6
   },
   "İkon Menkul": {
    "n": 4,
@@ -1896,6 +1896,20 @@
    "days": 1,
    "end": "2026-12-07",
    "result": -4.6
+  },
+  "Kuveyt Türk Yatırım|ASELS|2026-12-08|333.75": {
+   "broker": "Kuveyt Türk Yatırım",
+   "code": "ASELS",
+   "date": "2026-12-08",
+   "entry": 333.75,
+   "target": 343.75,
+   "stop": 325.5,
+   "side": "AL",
+   "horizon": "kısa",
+   "url": "https://www.foreks.com/haber/detay/6b17965402cc4f6e7349e959/FRKS/tr/analiz-teknik-bulten-kuveyt-turk-08-12-26/",
+   "via": "Foreks",
+   "outcome": "açık",
+   "days": 0
   }
  }
 }
