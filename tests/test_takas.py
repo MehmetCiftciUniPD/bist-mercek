@@ -18,7 +18,6 @@ def test_title_covers_both_report_names():
 
 
 def png(height, banner_at=None):
-    pytest.importorskip('PIL')   # the push test job has no Pillow; the analyses job installs it
     from PIL import Image, ImageDraw
     im = Image.new('RGB', (200, height), (27, 18, 73))               # frame
     draw = ImageDraw.Draw(im)
@@ -32,7 +31,7 @@ def png(height, banner_at=None):
 
 
 def test_table_part_cuts_at_the_first_banner_below_the_text():
-    from PIL import Image
+    Image = pytest.importorskip('PIL.Image')   # the push test job has no Pillow; the analyses job installs it
     cut = takas.table_part(png(200, banner_at=120))
     assert Image.open(io.BytesIO(cut)).height == 80   # the purple frame above the page is not the banner
     assert takas.table_part(png(200)) is None
