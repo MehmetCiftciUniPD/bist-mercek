@@ -528,7 +528,7 @@ Noted, not changed:
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
 ## Round 2026-12-08 18:17 UTC (scheduled; ABD health check for rows the source stopped sending; deployed ABD 20261208-182142)
-- Health: no failed or new scheduled run since the 15:21 release. The cancelled BIST push test was replaced by the release's own push run on the same commit, which passed. ABD's Monday 22:17 trigger has still not fired (20 h).
+- Health: no failed or new scheduled run since the 15:21 release. The cancelled BIST push test was replaced by the release's own push run on the same commit, which passed. (Correction: ABD's Monday 22:17 trigger is the 07:45 UTC run of 12-08, 9.5 h late; Tuesday's is due at 22:17.)
 - Item: Yahoo's loss of EPS and average shares (2026-12-05) went unnoticed for three days.
   - `health.py` now has "Kaynak satırları" (S&P and Nasdaq). For each retrieval day of the last 7 days it counts figures the version store knows for the same period that came back empty: null, `held`, or a period dropped from the record. A period older than the record keeps has only aged out and is not counted.
   - A field losing more than 10% of at least 20 known values on a day gives a warning; with nothing to compare the check says `doğrulanmadı`.
