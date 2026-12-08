@@ -527,6 +527,20 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-08 12:17 UTC (scheduled; ABD EPS and diluted shares held from the store; deployed ABD 20261208-122321)
+- Health: no failed or new scheduled run since the last round (BIST 05:25, ABD 07:45); the push tests are green. Yahoo's `info` valuation fields (P/E, EV/EBITDA, market cap) and the earnings feed still arrive; only the statement rows are gone.
+- Item (the previous round's follow-up): Yahoo no longer returns Diluted EPS or Diluted Average Shares, and no sum rebuilds them.
+  - A period the version store already holds now keeps the figure Yahoo gave for that same period earlier (`fundamentals.hold`, marked under `held` with the day it was seen).
+  - TTM is recomputed (`trailing`); a figure Yahoo returns is never replaced; a new period stays null.
+  - On the site the cells carry a star with the date, plus a note under the table (`site.py` passes `held` to `co/<SYM>.json`).
+- Verified: local `--offline` run on the published records.
+  - Annual EPS gaps in the 12-05 records: S&P 485 → 10, Nasdaq 595 → 10; Nasdaq 12-08: 514 → 8.
+  - TTM EPS: S&P 324 → 432 companies, Nasdaq 441 → 670. Store +0 versions.
+  - AAOI: −0.64 and 60.18 equal the store; TTM −0.43 is the sum of four quarters.
+  - Browser (HII): starred cells, the tooltip date and the note appear. ABD pytest 139 passed, 1 skipped; smoke passed.
+  - `dogrulayici` asked for the mark to reach the site and for marks of carried-over records to be merged; both done.
+- The live data change comes with the next ABD run. Then check the 12-09 store versions (revenue and EBITDA return to the old definitions) and the `held` counts.
+
 ## Round 2026-12-08 09:17 UTC (scheduled; ABD statements after Yahoo dropped rows; deployed ABD 20261208-092641)
 - Health: ABD run 07:45 UTC passed (prices 503/503 and Nasdaq 865 as of 2026-12-07, publish guard ok). BIST: no new run since 05:25.
 - Found in that run: the Nasdaq statement store recorded 681 "revised" periods from 100 companies. They were not restatements. Since 2026-12-05 Yahoo's timeseries API returns no Total Revenue, EBITDA, Basic/Diluted EPS or average shares for any symbol (checked live: AAPL, MSFT, JPM, KO, AMLX). The old fallbacks therefore swapped in other lines: Operating Revenue (DOX 2,904.9 against a total of 5,005) and Normalized EBITDA (AAOI −17.5 against −15.5). About 530 S&P and Nasdaq records refetched since 12-05 carry these values, with EPS and diluted shares empty.
