@@ -527,6 +527,23 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Owner request 2026-12-08 ~19:30 UTC (more scheduled triggers; deployed BIST 20261208-194937, ABD 20261208-194818)
+- Why: GitHub fired 7 of 11 BIST triggers 12-05..12-08, each 5-21 h late. Nothing took over a dropped one: the nightly AI analyses were last made on 12-05. ABD triggers ran 5.5-9.5 h late.
+- Change (owner approved the extra triggers):
+  - extra triggers every two hours (BIST `47 1-23/2 * * *`, ABD `29 */2 * * *`);
+  - a trigger no longer fixes the job: a short `plan` job (`research/run_plan.py`) picks the duties whose slot has passed since they last ran (BIST: night 02:23, close 16:40, saturday 05:07, noon 08:37; ABD: close 22:17, saturday 06:41);
+  - with nothing due, the main job is skipped and no OpenRouter quota is spent;
+  - duties are marked as a run starts and saved at once: BIST commits `data/run-plan.json` to main, ABD saves it to the Actions cache and later to the data branch. A failing duty therefore waits for its next slot instead of repeating on every trigger;
+  - a dispatch does every duty (ABD with the daily limits);
+  - a failing plan fails the run (pipefail).
+- Tests: `tests/test_run_plan.py` in both repos (slots and weekdays, the 12-08 state, marks win and stop retries, early marks, slots match the cron lines). BIST pytest 269, ABD 147.
+  - `dogrulayici` found three issues, all fixed: marks were saved only at the end of a run; the plan step had no pipefail; ABD dispatch used the weekly limits.
+  - `actionlint` could not be installed (permission refused); the workflows are checked by YAML parsing and the tests.
+- Check in the next rounds:
+  - the first runs: BIST should do night+close at once and make the AI analyses missing since 12-05;
+  - triggers with nothing due should be skipped;
+  - `run-plan.json` should be written.
+
 ## Round 2026-12-08 18:17 UTC (scheduled; ABD health check for rows the source stopped sending; deployed ABD 20261208-182142)
 - Health: no failed or new scheduled run since the 15:21 release. The cancelled BIST push test was replaced by the release's own push run on the same commit, which passed. (Correction: ABD's Monday 22:17 trigger is the 07:45 UTC run of 12-08, 9.5 h late; Tuesday's is due at 22:17.)
 - Item: Yahoo's loss of EPS and average shares (2026-12-05) went unnoticed for three days.
