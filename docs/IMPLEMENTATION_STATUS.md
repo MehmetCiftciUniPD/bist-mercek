@@ -527,7 +527,7 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
-## Round 2026-12-08 21:17 UTC (scheduled; QNB takas report in a new design; indicator marks in the stock file; deployed STAMP)
+## Round 2026-12-08 21:17 UTC (scheduled; QNB takas report in a new design; indicator marks in the stock file; deployed 20261208-213406)
 - Health: the first run with the run plan (20:50 UTC trigger) did close+night at once and committed `data/run-plan.json` as it started; 28/29 checks pass. Correction to the entry below: the AI analyses were not missing. `ai-analyses.py` only writes companies whose latest period is newer than their analysis, and none was, so the 12-05 date is simply the last time one was needed.
 - Item (the failing check): `takas` read 0 rows on 2026-12-08. QNB Invest changed the report's design again. It now has a 1 KB spacer and six tables: two summary images (daily + 5 days, 10 + 20 days), then one block per period. ARTAN and AZALAN sit side by side, and numbers are Turkish ("-%1,04", "-1.032,4"). OCR drops the thin decimal comma ("%051", "3309").
 - Fix (`research/takas.py`, takas@3; layouts 3 and 4 unchanged):
