@@ -20,6 +20,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 import contract
+from smc import settled_close
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -44,19 +45,25 @@ def drop_unfinished(series, now=None):
     return {key: (v[:k] if isinstance(v, list) and key not in ('splits', 'divs') else v) for key, v in series.items()}
 
 
-def fetch(code):
+def fetch(code, reference=None, ref_day=None):
+    """reference, ref_day: İş Yatırım's official close and its day. Yahoo's bar for that session often has no
+    close for hours after the session (2026-12-07); its own last price then stands in, under smc.settled_close's
+    conditions (stamped that day, inside the bar's range, within 0.5% of the official close)."""
     request = Request(CHART.format(code), headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'})
     for attempt in range(3):
         try:
             with urlopen(request, timeout=30) as r:
                 res = json.load(r)['chart']['result'][0]
             q = res['indicators']['quote'][0]
+            meta = res.get('meta') or {}
             days, close, volume, opens, highs, lows = [], [], [], [], [], []
             for t, o, h, l, c, v in zip(res['timestamp'], q['open'], q['high'], q['low'], q['close'], q['volume']):
+                d = (datetime.fromtimestamp(t, ISTANBUL).date() - datetime(1970, 1, 1).date()).days
+                if c is None and ref_day is not None and d == ref_day:
+                    c = settled_close(meta, t // 86400, h, l, reference)
                 if c is None or v is None:
                     continue
                 o, h, l = (o if o is not None else c), (h if h is not None else c), (l if l is not None else c)
-                d = (datetime.fromtimestamp(t, ISTANBUL).date() - datetime(1970, 1, 1).date()).days
                 if days and d == days[-1]:
                     close[-1], volume[-1], highs[-1], lows[-1] = round(c, 4), v, round(max(h, highs[-1]), 4), round(min(l, lows[-1]), 4)
                     continue
@@ -116,7 +123,7 @@ def main():
     series, rejected = {}, []
     ref_day = (datetime.fromisoformat(market['date']).date() - datetime(1970, 1, 1).date()).days
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for code, s in pool.map(fetch, codes):
+        for code, s in pool.map(lambda code: fetch(code, quotes[code].get('price'), ref_day), codes):
             if not s or len(s['d']) < 30:
                 continue
             price = quotes[code].get('price')

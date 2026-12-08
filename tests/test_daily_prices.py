@@ -18,3 +18,46 @@ def test_drops_todays_bar_during_the_session():
 def test_keeps_it_after_the_close_and_on_other_days():
     assert dp.drop_unfinished(S, datetime(2026, 12, 1, 18, 45, tzinfo=IST)) is S
     assert dp.drop_unfinished(S, datetime(2026, 12, 2, 9, 0, tzinfo=IST)) is S   # yesterday's bar is final
+
+
+def chart(last_close, meta_price, meta_time):
+    """Yahoo response: 40 sessions at 10.0, then 2026-12-07 (day 20794) with open, high, low and volume."""
+    day = 20794
+    stamps = [(day - 40 + i) * 86400 + 6 * 3600 + 1800 for i in range(41)]
+    return {'chart': {'result': [{
+        'meta': {'regularMarketPrice': meta_price, 'regularMarketTime': meta_time},
+        'timestamp': stamps,
+        'indicators': {'quote': [{'open': [10.0] * 40 + [10.2], 'high': [10.1] * 40 + [10.4],
+                                  'low': [9.9] * 40 + [9.7], 'close': [10.0] * 40 + [last_close],
+                                  'volume': [1000] * 41}]}}]}}
+
+
+def serve(monkeypatch, body):
+    import io
+    import json
+
+    class Response(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+    monkeypatch.setattr(dp, 'urlopen', lambda request, timeout=None: Response(json.dumps(body).encode()))
+
+
+def test_session_bar_without_a_close_takes_yahoos_settled_price(monkeypatch):
+    # 2026-12-07: every share's bar for the session had no close at 01:06 the next day
+    serve(monkeypatch, chart(None, 9.8, 20794 * 86400 + 15 * 3600 + 540))
+    _, s = dp.fetch('X', reference=9.8, ref_day=20794)
+    assert s['d'][-1] == 20794 and s['c'][-1] == 9.8 and s['v'][-1] == 1000
+
+
+def test_unsettled_bar_is_still_left_out(monkeypatch):
+    serve(monkeypatch, chart(None, 9.8, 20794 * 86400 + 15 * 3600 + 540))
+    _, s = dp.fetch('X', reference=9.0, ref_day=20794)          # 9% from the official close
+    assert s['d'][-1] == 20793
+    serve(monkeypatch, chart(None, 9.8, 20793 * 86400 + 15 * 3600))   # stamped the day before
+    _, s = dp.fetch('X', reference=9.8, ref_day=20794)
+    assert s['d'][-1] == 20793
+    _, s = dp.fetch('X')                                        # no official close given
+    assert s['d'][-1] == 20793
