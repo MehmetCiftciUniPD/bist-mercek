@@ -527,7 +527,7 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
-## Round 2026-12-08 03:17 UTC (scheduled; daily series also take the session's settled close; deployed STAMP)
+## Round 2026-12-08 03:17 UTC (scheduled; daily series also take the session's settled close; deployed 20261208-032013)
 - Health: no new scheduled run since 22:06 UTC (Tuesday's 02:23 BIST and Monday's 22:17 ABD triggers not fired yet, usual lateness); the push test runs are green again after the Pillow skip. Yahoo's 2026-12-07 bars still had no close at 03:20 UTC.
 - Item (the previous round's follow-up): `daily-prices.py` skipped the same close-less bar, so in the after-close run of 2026-12-07 screens, quant, signal lab and event study were dated 2026-12-04 (a session behind; missing, not wrong). It now uses `smc.settled_close` for the market date's bar (Yahoo's own last price, stamped that day, inside the bar's range, within 0.5% of İş Yatırım's official close); otherwise the bar stays out as before.
 - Verified: end-to-end run on the published data: 620 of 628 series end on 2026-12-07 (8 still on 2026-12-04), none more than 0.5% from the official close, 0 rejected; liquidity as of 2026-12-07. Tests: `tests/test_daily_prices.py` (+2: settled price used; unsettled, other-day and no-reference cases left out); BIST pytest 263 passed, 3 skipped; node tests pass.
