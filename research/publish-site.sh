@@ -12,21 +12,31 @@ fi
 python3 "$root/research/site.py"
 work="$(mktemp -d)"
 cp -a "$root/site/dist/." "$work/"
+# The live site, fetched once and pinned to its commit: the SMC merge, live.json and the guard below all
+# compare against the same tree. A failed fetch is retried and reported instead of being skipped silently
+# (2026-12-08 13:28 UTC: the SMC carry-over saw nothing and only the guard kept the live site).
+live=""
+for try in 1 2 3; do
+  if git -C "$root" fetch -q --depth 1 origin gh-pages; then live="$(git -C "$root" rev-parse FETCH_HEAD)"; break; fi
+  echo "publish: gh-pages could not be fetched (try $try of 3)" >&2
+  sleep $((10 * try))
+done
 # Smart Money files (data/smc) are rebuilt once a day by CI and not committed.
 # Between rebuilds, and when a hand publish runs from a checkout with an older
 # copy, keep the published file wherever its last bar is newer.
-if git -C "$root" fetch -q --depth 1 origin gh-pages 2>/dev/null; then
+if [ -n "$live" ]; then
   pub="$(mktemp -d)"
-  git -C "$root" archive FETCH_HEAD smc 2>/dev/null | tar -x -C "$pub" || true
-  if [ -d "$pub/smc" ]; then
+  if git -C "$root" archive "$live" smc > "$pub/smc.tar" && tar -x -C "$pub" -f "$pub/smc.tar"; then
     mkdir -p "$work/smc"
     python3 "$root/research/smc_merge.py" "$work/smc" "$pub/smc" "$root/data/smc-summary.json"
+  else
+    echo "publish: smc/ could not be read from the live site; the guard decides" >&2
   fi
   rm -rf "$pub"
 fi
 # Delayed prices (live.json) are not committed: a hand publish from a checkout
 # with an old copy must not replace the newer one CI already published.
-if git -C "$root" fetch -q --depth 1 origin gh-pages 2>/dev/null && git -C "$root" show FETCH_HEAD:live.json > "$work/.published-live.json" 2>/dev/null; then
+if [ -n "$live" ] && git -C "$root" show "$live:live.json" > "$work/.published-live.json" 2>/dev/null; then
   python3 - "$work/live.json" "$work/.published-live.json" <<'PY'
 import json, shutil, sys
 mine, published = sys.argv[1], sys.argv[2]
@@ -42,9 +52,12 @@ PY
 fi
 rm -f "$work/.published-live.json"
 # Keep the live site (last known good) when the new build is clearly smaller (partial or failed collection).
-if git -C "$root" fetch -q --depth 1 origin gh-pages 2>/dev/null; then
-  python3 "$root/research/publish_guard.py" "$work" "git:$root:FETCH_HEAD" || { rm -rf "$work"; exit 1; }
+# Without the live tree nothing can be compared, so nothing is published (the live site stays).
+if [ -z "$live" ]; then
+  echo "publish: the live site could not be read; keeping it" >&2
+  rm -rf "$work"; exit 1
 fi
+python3 "$root/research/publish_guard.py" "$work" "git:$root:$live" || { rm -rf "$work"; exit 1; }
 cd "$work"
 git init -q -b gh-pages
 git add -A
