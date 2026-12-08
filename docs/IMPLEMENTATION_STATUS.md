@@ -527,6 +527,18 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-08 09:17 UTC (scheduled; ABD statements after Yahoo dropped rows; deployed ABD 20261208-092641)
+- Health: ABD run 07:45 UTC passed (prices 503/503 and Nasdaq 865 as of 2026-12-07, publish guard ok). BIST: no new run since 05:25.
+- Found in that run: the Nasdaq statement store recorded 681 "revised" periods from 100 companies. They were not restatements. Since 2026-12-05 Yahoo's timeseries API returns no Total Revenue, EBITDA, Basic/Diluted EPS or average shares for any symbol (checked live: AAPL, MSFT, JPM, KO, AMLX). The old fallbacks therefore swapped in other lines: Operating Revenue (DOX 2,904.9 against a total of 5,005) and Normalized EBITDA (AAOI −17.5 against −15.5). About 530 S&P and Nasdaq records refetched since 12-05 carry these values, with EPS and diluted shares empty.
+- Fix (`fundamentals.py`, methodology `fundamentals@2`):
+  - revenue = Total Revenue, else Gross Profit + Cost Of Revenue (1,678 of 1,685 S&P periods equal the old total to 0.1 m), else Operating Revenue for financials only (Yahoo sector; 180 of 180 match, against 22 of 34 for other companies);
+  - EBITDA = EBITDA, else EBIT + Reconciled Depreciation, used only where Yahoo shows an EBITDA (10,178 of 10,340 stored periods match);
+  - EPS and diluted shares stay null (there is no sum to rebuild them from).
+  - Live check: AAOI, DOX, JPM, AAPL, LAUR and AMLX, two years each, all equal the stored pre-12-05 values. The CI cache is re-normalized every run, so the next ABD run corrects the records already written.
+  - The store's limitation text explains the 12-05…12-08 versions; the next run adds versions that return to the old definition (append-only, nothing removed).
+- Tests: `tests/test_fundamentals_rows.py` (6). ABD pytest 136 passed, 1 skipped. `dogrulayici` asked for the sector source to be documented and for more tests; both done.
+- Next: once the next ABD run has finished, check the store's 12-09 versions. Optional follow-up: fill EPS and diluted shares for periods the store already holds (the source dropped them, so they are not stale). SEC_USER_AGENT would give a second source.
+
 ## Round 2026-12-08 06:17 UTC (scheduled; last night's fixes verified in a real run; no release)
 - The 05:25 UTC BIST run (Monday's 16:40 trigger again, or a late one; ran SMC unconditionally) confirms both fixes in production: Smart Money 596 readings dated 2026-12-07 (11 gaps; health check passes), daily series 628 with 0 rejected, liquidity and screens dated 2026-12-07; BIST data health 29/29; tests and publish passed. `quant.json` stays at 2026-12-04 by design (weekly grid labelled by Fridays).
 - ABD's Monday 22:17 UTC run has not started yet (8 h late; Friday's ran 17.5 h late). Every open item is still blocked on the owner or a free source.
