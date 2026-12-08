@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-07T15:05+03:00",
+ "generatedAt": "2026-12-08T01:31+03:00",
  "asOf": "2026-12-07",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1375
+  "records": 1405
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -13804,6 +13804,294 @@
    "summary": "04.12.2026 Tarihli Pay Alım İşlemleri hk (Düzeltme)",
    "url": "https://www.kap.org.tr/tr/Bildirim/1707280",
    "ratio": 0.61
+  },
+  "1708018": {
+   "codes": [
+    "BESTE"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:11",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708018"
+  },
+  "1708022": {
+   "codes": [
+    "UNLU"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:12",
+   "summary": "07.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708022"
+  },
+  "1708026": {
+   "codes": [
+    "LMKDC"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:18",
+   "summary": "07.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708026"
+  },
+  "1708028": {
+   "codes": [
+    "GEDIK"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:20",
+   "summary": "07.12.2026 tarihli pay geri alım işlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708028"
+  },
+  "1708029": {
+   "codes": [
+    "KZGYO"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:21",
+   "summary": "07.12.2026 tarihli pay geri alım işlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708029"
+  },
+  "1708030": {
+   "codes": [
+    "OZGYO"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:22",
+   "summary": "07.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708030"
+  },
+  "1708034": {
+   "codes": [
+    "ARSAN"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:25",
+   "summary": "07 Aralık 2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708034"
+  },
+  "1708035": {
+   "codes": [
+    "AKFIS"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:25",
+   "summary": "07.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708035"
+  },
+  "1708037": {
+   "codes": [
+    "ENERY"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:30",
+   "summary": "7.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708037"
+  },
+  "1708038": {
+   "codes": [
+    "AHGAZ"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:30",
+   "summary": "7.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708038"
+  },
+  "1708039": {
+   "codes": [
+    "ULUFA"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:30",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708039"
+  },
+  "1708043": {
+   "codes": [
+    "PRKME"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:39",
+   "summary": "7 Aralık 2026 tarihli pay geri alım işlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708043"
+  },
+  "1708045": {
+   "codes": [
+    "PCILT"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:42",
+   "summary": "07.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708045",
+   "ratio": null
+  },
+  "1708048": {
+   "codes": [
+    "GLYHO"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:45",
+   "summary": "07.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708048",
+   "ratio": 2.2883
+  },
+  "1708052": {
+   "codes": [
+    "OFSYM"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T18:51",
+   "summary": "07.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708052",
+   "ratio": 0.2427
+  },
+  "1708056": {
+   "codes": [
+    "DOFER"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T19:04",
+   "summary": "Payların Geri Alınması İşlemi hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708056",
+   "ratio": 0.532
+  },
+  "1708061": {
+   "codes": [
+    "ATATP"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T19:08",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708061",
+   "ratio": 0.5643
+  },
+  "1708062": {
+   "codes": [
+    "GARAN"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T19:12",
+   "summary": "Günlük Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708062",
+   "ratio": 0.9436
+  },
+  "1708072": {
+   "codes": [
+    "TTKOM"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T19:31",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708072",
+   "ratio": 0.0719
+  },
+  "1708073": {
+   "codes": [
+    "PGSUS"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T19:32",
+   "summary": "Günlük Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708073",
+   "ratio": 0.09
+  },
+  "1708074": {
+   "codes": [
+    "TABGD"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T19:42",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708074",
+   "ratio": 0.3027
+  },
+  "1708076": {
+   "codes": [
+    "AAGYO"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T19:52",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708076",
+   "ratio": 1.82
+  },
+  "1708077": {
+   "codes": [
+    "ULUUN"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T19:57",
+   "summary": "07.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708077",
+   "ratio": null
+  },
+  "1708080": {
+   "codes": [
+    "SOKE"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T20:01",
+   "summary": "07.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708080",
+   "ratio": null
+  },
+  "1708082": {
+   "codes": [
+    "MERKO"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T20:07",
+   "summary": "Pay Geri Alım Hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708082",
+   "ratio": 0.68
+  },
+  "1708083": {
+   "codes": [
+    "EKDMR"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T20:09",
+   "summary": "07.12.2026 tarihli geri alım işlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708083",
+   "ratio": 1.0916
+  },
+  "1708089": {
+   "codes": [
+    "DAGI"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T20:48",
+   "summary": "07 Aralık 2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708089",
+   "ratio": null
+  },
+  "1708091": {
+   "codes": [
+    "AZTEK"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T21:14",
+   "summary": "07.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708091",
+   "ratio": 1.15134
+  },
+  "1708094": {
+   "codes": [
+    "EKIM"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T21:55",
+   "summary": "7 Aralık 2026 tarihli pay geri alım işlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708094",
+   "ratio": 3.92
+  },
+  "1708099": {
+   "codes": [
+    "KLYPV"
+   ],
+   "kind": "islem",
+   "date": "2026-12-07T22:49",
+   "summary": "Payların Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1708099",
+   "ratio": 1.272
   }
  }
 }
