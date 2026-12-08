@@ -18,7 +18,8 @@ Two things live in this repository. Edit the right one.
 - Release: `bash research/release.sh` only. It pushes `rollback/main-<stamp>` and
   `rollback/pages-<stamp>` branches, merges, runs the tests, fast-forwards `main` (never a force
   push) and publishes. Undo: `bash research/rollback.sh <stamp>` (`docs/ROLLBACK.md`).
-- Automation: `.github/workflows/analyses.yml` (scheduled collection; data is committed to
+- Automation: `.github/workflows/analyses.yml` (scheduled collection, gated by `research/run_plan.py`: a run does
+  only the duties whose slot passed since they last ran, so extra triggers cover dropped ones; data is committed to
   `main`, then tests, then publish) and `tests.yml` (push/PR). Do not trigger
   `workflow_dispatch` without the owner.
 - Publish safeguards (`research/publish-site.sh`, `research/publish_guard.py`):

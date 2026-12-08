@@ -13,6 +13,10 @@ on:
     - cron: '37 8 * * 1-5'
     # The 15-minute intraday schedule was removed on 2026-12-05 (owner's choice): GitHub fired 1-5 of its
     # ~36 daily triggers. Delayed prices (live.py) now refresh on each of the runs above.
+    # Extra triggers (owner's choice, 2026-12-08): GitHub starts the ones above hours late or drops them, and
+    # nothing took over a dropped one (no AI analyses 12-05..12-08). A trigger no longer fixes the job: the plan
+    # job runs whichever duty's slot has passed since it last ran (research/run_plan.py); nothing due, no run.
+    - cron: '47 1-23/2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,7 +28,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.plan.outputs.run }}
+      duties: ${{ steps.plan.outputs.duties }}
+      night: ${{ steps.plan.outputs.night }}
+      close: ${{ steps.plan.outputs.close }}
+      saturday: ${{ steps.plan.outputs.saturday }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            research/run_plan.py
+            data/run-plan.json
+            data/ai-analyses.meta.json
+            data/smc-summary.json
+            data/price-history.json
+            data/health.json
+          sparse-checkout-cone-mode: false
+      - name: Sırada ne var
+        id: plan
+        run: python3 research/run_plan.py plan --event "${{ github.event_name }}" | tee -a "$GITHUB_OUTPUT"
+
   analyses:
+    needs: plan
+    if: needs.plan.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -34,6 +65,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Görevleri işaretle (${{ needs.plan.outputs.duties }})
+        run: python research/run_plan.py mark ${{ needs.plan.outputs.duties }}
       - name: Mali tabloları güncelle (KAP kaydı, yeni dönemler, skor kartı)
         continue-on-error: true
         run: |
@@ -50,10 +83,10 @@ jobs:
         run: python research/prices.py && python research/scorecard.py
       - name: Smart Money okumasını yenile
         continue-on-error: true
-        # After the close and on dispatch; any other run catches up when GitHub skipped the after-close
-        # trigger and the reading is older than the latest close (research/smc_due.py).
+        # With the after-close duty (and on dispatch); any other run catches up when the reading is older than
+        # the latest close (research/smc_due.py).
         run: |
-          if [ "${{ github.event.schedule }}" = '40 16 * * 1-5' ] || [ "${{ github.event_name }}" = 'workflow_dispatch' ]; then
+          if [ "${{ needs.plan.outputs.close }}" = 'true' ]; then
             python research/smc.py
           elif python research/smc_due.py; then
             echo "Smart Money okuması son kapanışın gerisinde; yetişiyor."
@@ -62,7 +95,7 @@ jobs:
             echo "Smart Money okuması güncel."
           fi
       - name: Fiyat geçmişini yenile
-        if: github.event.schedule == '7 5 * * 6' || github.event_name == 'workflow_dispatch'
+        if: needs.plan.outputs.saturday == 'true'
         continue-on-error: true
         run: python research/price-history.py
       - name: TÜFE ve TCMB fonlama maliyeti (EVDS)
@@ -76,7 +109,7 @@ jobs:
             python research/evds.py
           fi
       - name: Analizleri üret
-        if: github.event.schedule == '23 2 * * *' || github.event_name == 'workflow_dispatch'
+        if: needs.plan.outputs.night == 'true'
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
@@ -102,7 +135,7 @@ jobs:
         run: |
           pip install -q numpy pandas || true
           # Full look-ahead test and event study weekly; daily only today's marks.
-          if [ "${{ github.event.schedule }}" = '7 5 * * 6' ] || [ "${{ github.event_name }}" = 'workflow_dispatch' ] || [ ! -f data/signal-lab.json ]; then
+          if [ "${{ needs.plan.outputs.saturday }}" = 'true' ] || [ ! -f data/signal-lab.json ]; then
             python -W ignore research/signal-lab.py --mode full
           else
             python -W ignore research/signal-lab.py --mode today
@@ -128,13 +161,13 @@ jobs:
         continue-on-error: true
         run: python research/market-events.py --days 7
       - name: SPK bültenlerini oku
-        if: github.event.schedule == '7 5 * * 6' || github.event.schedule == '23 2 * * *' || github.event_name == 'workflow_dispatch'
+        if: needs.plan.outputs.saturday == 'true' || needs.plan.outputs.night == 'true'
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq poppler-utils >/dev/null || true
           python research/spk-bulletins.py
       - name: Aracı kurum raporlarını topla
-        if: github.event.schedule != '7 5 * * 6'
+        if: needs.plan.outputs.duties != 'saturday'
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq poppler-utils tesseract-ocr >/dev/null || true
@@ -147,7 +180,7 @@ jobs:
         continue-on-error: true
         run: python research/buybacks.py --days 35
       - name: Günlük özeti yaz
-        if: github.event.schedule == '40 16 * * 1-5' || github.event.schedule == '23 2 * * *' || github.event_name == 'workflow_dispatch'
+        if: needs.plan.outputs.close == 'true' || needs.plan.outputs.night == 'true'
         continue-on-error: true
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -176,7 +209,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Add each file that exists: one missing path (notify-state.json before Telegram is set up)
           # makes a single `git add` fail and nothing gets committed.
-          for f in data/ai-analyses.json data/ai-analyses.meta.json data/market-latest.json data/scorecard.json data/price-history.json data/price-history-gaps.json data/price-history-gaps.meta.json data/smc-summary.json data/benchmarks.json data/buybacks.json data/fund-transfers.json data/fund-holdings.json data/insider-trades.json data/daily-summary.json data/market-events.json data/spk-actions.json data/broker-reports.json data/broker-reports.meta.json data/broker-calls.json data/broker-calls.meta.json data/foreks-reports.json data/foreign-ratios.json data/broker-scorecard.json data/health.json data/takas.json data/foreign-flows.json data/quant.json data/liquidity.json data/screens.json data/signal-lab.json data/event-study.json data/event-study-events.csv data/event-study-codebook.json data/panel.json data/panel-observations.csv data/macro-lp.json data/tr-macro.json data/price-anomalies.json data/statement-registry.json data/history.json data/statement-updates.json data/validation-report.json data/data-confidence.json data/share-history.json data/splits.json data/notify-state.json; do
+          for f in data/ai-analyses.json data/ai-analyses.meta.json data/market-latest.json data/scorecard.json data/price-history.json data/price-history-gaps.json data/price-history-gaps.meta.json data/smc-summary.json data/benchmarks.json data/buybacks.json data/fund-transfers.json data/fund-holdings.json data/insider-trades.json data/daily-summary.json data/market-events.json data/spk-actions.json data/broker-reports.json data/broker-reports.meta.json data/broker-calls.json data/broker-calls.meta.json data/foreks-reports.json data/foreign-ratios.json data/broker-scorecard.json data/health.json data/takas.json data/foreign-flows.json data/quant.json data/liquidity.json data/screens.json data/signal-lab.json data/event-study.json data/event-study-events.csv data/event-study-codebook.json data/panel.json data/panel-observations.csv data/macro-lp.json data/tr-macro.json data/price-anomalies.json data/statement-registry.json data/history.json data/statement-updates.json data/validation-report.json data/data-confidence.json data/share-history.json data/splits.json data/notify-state.json data/run-plan.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then

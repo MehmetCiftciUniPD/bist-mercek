@@ -1,0 +1,66 @@
+"""run_plan.py: which duties a scheduled run takes (GitHub fires triggers late or not at all)."""
+import json
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'research'))
+import run_plan as rp  # noqa: E402
+
+
+def at(text):
+    return datetime.fromisoformat(text).replace(tzinfo=timezone.utc)
+
+
+def write(data, name, doc):
+    (data / name).write_text(json.dumps(doc))
+
+
+def test_last_slot_respects_weekdays():
+    # Tuesday 2026-12-08 13:28 UTC: Monday's 16:40, today's 02:23, last Saturday's 05:07
+    now = at('2026-12-08T13:28:00')
+    assert rp.last_slot(now, *rp.SLOTS['close']) == at('2026-12-07T16:40:00')
+    assert rp.last_slot(now, *rp.SLOTS['night']) == at('2026-12-08T02:23:00')
+    assert rp.last_slot(now, *rp.SLOTS['saturday']) == at('2026-12-05T05:07:00')
+    assert rp.last_slot(at('2026-12-07T08:00:00'), *rp.SLOTS['close']) == at('2026-12-04T16:40:00')   # Monday morning
+
+
+def test_a_missed_duty_is_taken_by_the_next_run(tmp_path):
+    # the state of 2026-12-08: AI analyses last made on 12-05, everything else recent
+    write(tmp_path, 'ai-analyses.meta.json', {'generatedAt': '2026-12-05T14:30+03:00'})
+    write(tmp_path, 'smc-summary.json', {'generatedAt': '2026-12-08T08:26+03:00'})
+    write(tmp_path, 'price-history.json', {'generatedAt': '2026-12-05T17:15+03:00'})
+    write(tmp_path, 'health.json', {'generatedAt': '2026-12-08T16:49+03:00'})
+    assert rp.plan('schedule', at('2026-12-08T15:00:00'), tmp_path) == ['night']
+    assert rp.plan('schedule', at('2026-12-08T19:00:00'), tmp_path) == ['close', 'night']   # after today's 16:40
+    assert rp.plan('workflow_dispatch', at('2026-12-08T15:00:00'), tmp_path) == sorted(rp.SLOTS)
+
+
+def test_marks_win_over_products_and_stop_retries(tmp_path, monkeypatch):
+    write(tmp_path, 'ai-analyses.meta.json', {'generatedAt': '2026-12-05T14:30+03:00'})
+    now = at('2026-12-08T15:00:00')
+    assert 'night' in rp.plan('schedule', now, tmp_path)
+    rp.mark(['night', 'close', 'saturday', 'noon'], now, tmp_path)
+    doc = json.loads((tmp_path / rp.FILE).read_text())
+    assert doc['lastRun']['night'] == '2026-12-08T15:00:00+00:00' and doc['methodologyVersion'] == 'run-plan@1'
+    # the AI step may have failed: not retried before the next 02:23
+    assert rp.plan('schedule', at('2026-12-08T23:00:00'), tmp_path) == ['close']
+    assert rp.plan('schedule', at('2026-12-09T02:30:00'), tmp_path) == ['close', 'night']
+    rp.mark(['close'], at('2026-12-09T03:00:00'), tmp_path)        # other marks are kept
+    assert json.loads((tmp_path / rp.FILE).read_text())['lastRun']['night'] == '2026-12-08T15:00:00+00:00'
+
+
+def test_nothing_known_means_due(tmp_path):
+    assert rp.plan('schedule', at('2026-12-08T15:00:00'), tmp_path) == sorted(rp.SLOTS)
+
+
+def test_slots_match_the_workflow_triggers():
+    text = (ROOT / '.github' / 'workflows' / 'analyses.yml').read_text()
+    crons = set(re.findall(r"cron: '([^']+)'", text))
+    for hour, minute, days in rp.SLOTS.values():
+        dow = '*' if list(days) == list(range(7)) else ('1-5' if list(days) == list(range(5)) else '6')
+        assert f'{minute} {hour} * * {dow}' in crons
+    for duty in rp.SLOTS:
+        assert f'needs.plan.outputs.{duty}' in text or duty == 'noon'
