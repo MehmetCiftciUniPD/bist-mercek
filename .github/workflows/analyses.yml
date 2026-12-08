@@ -51,6 +51,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Sırada ne var
         id: plan
+        shell: bash   # pipefail: a failing plan fails the run instead of skipping it silently
         run: python3 research/run_plan.py plan --event "${{ github.event_name }}" | tee -a "$GITHUB_OUTPUT"
 
   analyses:
@@ -65,8 +66,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Görevleri işaretle (${{ needs.plan.outputs.duties }})
-        run: python research/run_plan.py mark ${{ needs.plan.outputs.duties }}
+      - name: Görevleri işaretle (hemen kaydedilir)
+        shell: bash
+        # Saved now, not with the data at the end: a run that times out or fails after the AI step must not
+        # leave the duty due for every extra trigger (the free OpenRouter quota).
+        run: |
+          python research/run_plan.py mark ${{ needs.plan.outputs.duties }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/run-plan.json
+          git commit -q -m "Görevler: ${{ needs.plan.outputs.duties }}"
+          if ! { git pull -q --rebase origin main && git push -q origin HEAD:main; }; then
+            echo "::warning::Görev işareti hemen gönderilemedi; çalışmanın sonundaki kayıtla yazılacak."
+          fi
       - name: Mali tabloları güncelle (KAP kaydı, yeni dönemler, skor kartı)
         continue-on-error: true
         run: |

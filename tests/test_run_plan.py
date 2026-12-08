@@ -64,3 +64,12 @@ def test_slots_match_the_workflow_triggers():
         assert f'{minute} {hour} * * {dow}' in crons
     for duty in rp.SLOTS:
         assert f'needs.plan.outputs.{duty}' in text or duty == 'noon'
+
+
+def test_the_latest_mark_wins(tmp_path):
+    rp.mark(['night'], at('2026-12-07T03:00:00'), tmp_path)
+    other = tmp_path / 'other.json'
+    other.write_text(json.dumps({'lastRun': {'night': '2026-12-08T03:00:00+00:00'}}))
+    now = at('2026-12-08T10:00:00')
+    assert 'night' in rp.plan('schedule', now, tmp_path)
+    assert 'night' not in rp.plan('schedule', now, tmp_path, [other])
