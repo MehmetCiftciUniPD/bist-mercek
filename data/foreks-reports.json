@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-09T18:24+03:00",
+ "generatedAt": "2026-12-10T02:11+03:00",
  "asOf": "2026-12-09",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 1219,
+  "records": 1224,
   "ideas": 45
  },
  "validationStatus": "passed",
@@ -15,7 +15,7 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-09T18:24+03:00",
+ "fetchedAt": "2026-12-10T02:11+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
   "6af40abb5f5f43016edfe605": {
@@ -9838,6 +9838,46 @@
    "url": "https://www.foreks.com/haber/detay/6b1968f75623134edb2d932c/FRKS/tr/analiz-yurt-disi-aksam-bulteni-ikon-menkul-09-12-26/",
    "codes": [],
    "file": "https://www.ikonmenkul.com.tr/storage/documents/research/ydab-09122026.pdf"
+  },
+  "6b19782302cc4f6e7349fc68": {
+   "title": "ANALİZ- Açığa Satış Raporu (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-09T18:47",
+   "url": "https://www.foreks.com/haber/detay/6b19782302cc4f6e7349fc68/FRKS/tr/analiz-aciga-satis-raporu-ahlatci-yatirim-09-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179683020176.1726269.9720822967381208000%40ahlatciyatirim.com.tr/Aciga%2520Satis%2520Raporu%2520-%252009.12.2026.pdf"
+  },
+  "6b1978645623134edb2d9489": {
+   "title": "ANALİZ- Günlük Basın Bülteni (TÜRİB)",
+   "broker": "TÜRİB",
+   "date": "2026-12-09T18:48",
+   "url": "https://www.foreks.com/haber/detay/6b1978645623134edb2d9489/FRKS/tr/analiz-gunluk-basin-bulteni-turib-09-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-09/2c9f4de0ec6f4c77b677c8a6aea9d7f2_TURISGunlukBasinBulteni.xlsx"
+  },
+  "6b1978a85623134edb2d948d": {
+   "title": "ANALİZ- İş Varant Raporu (İş Yatırım)",
+   "broker": "İş Yatırım",
+   "date": "2026-12-09T18:50",
+   "url": "https://www.foreks.com/haber/detay/6b1978a85623134edb2d948d/FRKS/tr/analiz-is-varant-raporu-is-yatirim-09-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-09/4a304a4985cc478f8c6bf9694486d789_09.12.2026-Varant-Raporu.pdf"
+  },
+  "6b1978bc5623134edb2d948f": {
+   "title": "ANALİZ- Yurt Dışı Akşam Teknik Analiz Bülteni (IKON Menkul)",
+   "broker": "İkon Menkul",
+   "date": "2026-12-09T18:50",
+   "url": "https://www.foreks.com/haber/detay/6b1978bc5623134edb2d948f/FRKS/tr/analiz-yurt-disi-aksam-teknik-analiz-bulteni-ikon-menkul-09-12-26/",
+   "codes": [],
+   "file": "https://www.ikonmenkul.com.tr/storage/documents/research/ydatb-09122026.pdf"
+  },
+  "6b19b4cd5623134edb2d9831": {
+   "title": "ANALİZ- Fed Yılın Son Faiz Kararını Açıkladı (IKON Menkul)",
+   "broker": "İkon Menkul",
+   "date": "2026-12-09T23:06",
+   "url": "https://www.foreks.com/haber/detay/6b19b4cd5623134edb2d9831/FRKS/tr/analiz-fed-yilin-son-faiz-kararini-acikladi-ikon-menkul-09-12-26/",
+   "codes": [],
+   "file": "https://www.ikonmenkul.com.tr/storage/documents/research/0912fed.pdf"
   }
  },
  "ideas": {
