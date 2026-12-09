@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-09T00:19+03:00",
+ "fetchedAt": "2026-12-09T09:30+03:00",
  "sources": {
   "isy": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "model": "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -113,7 +113,7 @@
    },
    "m1": {
     "rec": "AL",
-    "target": 385.0
+    "target": 450.0
    },
    "m3": {
     "rec": "AL",
@@ -266,7 +266,7 @@
    },
    "m1": {
     "rec": "AL",
-    "target": 127.0
+    "target": 120.0
    },
    "m3": {
     "rec": "AL",
@@ -571,7 +571,7 @@
    },
    "m1": {
     "rec": "AL",
-    "target": 209.26
+    "target": 160.7
    },
    "m3": {
     "rec": "AL",
@@ -932,7 +932,7 @@
     "target": 16.6
    },
    "m1": {
-    "rec": "SAT",
+    "rec": "AL",
     "target": 16.6
    },
    "m3": {
@@ -1028,7 +1028,7 @@
    },
    "m1": {
     "rec": "AL",
-    "target": 365.25
+    "target": 477.0
    },
    "m3": {
     "rec": "AL",
@@ -1579,10 +1579,10 @@
    "hold": 5,
    "sell": 0,
    "strongSell": 0,
-   "mean": 117.705154,
-   "median": 114.3108,
-   "low": 98.56403,
-   "high": 143.99231,
+   "mean": 117.74229,
+   "median": 114.34686,
+   "low": 98.59512,
+   "high": 144.03773,
    "price": 77.15
   },
   "ENTRA": {
@@ -1699,10 +1699,10 @@
    "hold": 1,
    "sell": 0,
    "strongSell": 0,
-   "mean": 63.3762,
-   "median": 62.11702,
-   "low": 59.616005,
-   "high": 68.39507,
+   "mean": 63.410725,
+   "median": 62.150852,
+   "low": 59.648476,
+   "high": 68.43233,
    "price": 23.26
   },
   "ISCTR": {
@@ -1783,10 +1783,10 @@
    "hold": 4,
    "sell": 0,
    "strongSell": 0,
-   "mean": 52.08744,
-   "median": 51.934322,
-   "low": 45.12033,
-   "high": 62.01494,
+   "mean": 52.106728,
+   "median": 51.953552,
+   "low": 45.137043,
+   "high": 62.037903,
    "price": 34.12
   },
   "LILAK": {
@@ -1999,10 +1999,10 @@
    "hold": 0,
    "sell": 0,
    "strongSell": 0,
-   "mean": 427.94193,
-   "median": 428.3353,
-   "low": 371.3534,
-   "high": 504.2927,
+   "mean": 428.04236,
+   "median": 428.43582,
+   "low": 371.44052,
+   "high": 504.411,
    "price": 282.25
   },
   "TCELL": {
