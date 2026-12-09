@@ -78,6 +78,8 @@ SCREENS = [
      S('Ang, Hodrick, Xing, Zhang', 2006, 'The Cross-Section of Volatility and Expected Returns (Journal of Finance)', 'Yüksek oynaklıklı hisseler beklenenin tersine düşük getirdi; düşük oynaklık riske göre daha iyi.')),
     ('max', 'Teknik', 'Piyango hisseleri (MAX)', 'Son 21 işlem gününün en yüksek günlük getirisi en yüksek %20 (bu bir kaçınma listesidir; BIST\'te günlük getiri ±%10 ile sınırlıdır).',
      S('Bali, Cakici, Whitelaw', 2011, 'Maxing Out: Stocks as Lotteries and the Cross-Section of Expected Returns (Journal of Financial Economics)', 'Son ayda en yüksek günlük getirisi büyük olan hisseler sonraki ay belirgin düşük getirdi; yatırımcıların piyango benzeri getiriye fazla ödediği yorumlanır.')),
+    ('dogs', 'Temel', 'Temettü köpekleri', 'Piyasa değeri en büyük 30 likit hisse içinde son 12 ayın temettü verimi en yüksek 10 hisse (hak düşüm günündeki tutarlar / bugünkü kapanış).',
+     S('O\'Higgins, Downes', 1991, 'Beating the Dow (HarperCollins)', 'Dow Jones\'un en yüksek temettü verimli 10 hissesi 1973–1989\'da endeksi geçti; sonraki dönemlerde sonuç zayıfladı (uygulayıcı kitabı).')),
     ('piotroski', 'Temel', 'Piotroski F-skoru 8+', 'Son iki yıllık bilançodan 9 sağlık testinin en az 8\'i geçiyor (kârlılık, nakit, borçluluk, likidite, marj, devir).',
      S('Piotroski', 2000, 'Value Investing: The Use of Historical Financial Statement Information (Journal of Accounting Research)', 'Ucuz hisseler içinde F-skoru yüksekler düşüklerden yılda ~%23 fazla getirdi.')),
     ('magic', 'Temel', 'Sihirli formül', 'Faaliyet kârı / şirket değeri ve sermaye getirisi sıralamalarının toplamı ilk %20 (finans şirketleri hariç).',
@@ -187,14 +189,16 @@ def indicators(s):
     sd20 = rolling(c, 20, np.std)
     bw = np.where(sma(c, 20) > 0, 4 * sd20 / sma(c, 20), np.nan)
     up, down = execution.limit_locks(c, s['h'], s['l']) if 'h' in s and 'l' in s else (np.zeros(len(c), bool),) * 2
-    if 'h' in s and 'l' in s:   # Yahoo's high/low are not dividend-adjusted: scale them like the close
-        f = np.where(raw > 0, c / np.where(raw > 0, raw, 1), np.nan)
-        hi, lo = np.array(s['h'], float) * f, np.array(s['l'], float) * f
+    if 'h' in s and 'l' in s:   # high/low come scaled for dividends like the close (dividends.adjust)
+        hi, lo = np.array(s['h'], float), np.array(s['l'], float)
         rng = np.where(up | down | (v <= 0), np.nan, hi - lo)   # a locked or untraded day has no real range
         ax, pdi, mdi = adx(hi, lo, c)
     else:
         rng = ax = pdi = mdi = np.full(len(c), np.nan)
-    return {'d': np.array(s['d']), 'c': c, 'craw': raw, 'v': v, 'tv': tv, 'r': r, 'up': up, 'down': down,
+    applied = s.get('divYield') or {}   # ex-date bars of the dividends dividends.adjust applied (implausible ones are not)
+    divs = [(int(day), amt) for day, amt in (s.get('divs') or []) if int(np.searchsorted(s['d'], day)) < len(s['d'])
+            and int(s['d'][int(np.searchsorted(s['d'], day))]) in applied]
+    return {'divs': divs, 'd': np.array(s['d']), 'c': c, 'craw': raw, 'v': v, 'tv': tv, 'r': r, 'up': up, 'down': down,
             'sma10': sma(c, 10), 'sma50': sma(c, 50), 'sma150': sma(c, 150), 'sma200': sma(c, 200),
             'max252': rolling(c, 252, np.max), 'min252': rolling(c, 252, np.min), 'max20': rolling(c, 20, np.max),
             'vol252': rolling(r, 252, np.std), 'max21': rolling(r, 21, np.max), 'rsi2': rsi(c, 2), 'bw': bw,
@@ -487,6 +491,12 @@ def members_at(day, ind, rows_of, shares, fin, buy_days=None, insider_days=None)
     for c, q in pct_rank(both).items():
         if q >= 0.8:
             m['magic'][c] = both[c]
+    caps = {c: ind[c]['craw'][at[c]] * ((SHARES.value(c, when) if SHARES else None) or shares.get(c) or 0) for c in liquid}
+    big = sorted((c for c in liquid if caps.get(c)), key=lambda c: -caps[c])[:30]
+    yld = {c: sum(a for t, a in ind[c]['divs'] if day - 365 < t <= day) / ind[c]['craw'][at[c]] for c in big
+           if ind[c]['craw'][at[c]] > 0}
+    for c in sorted((c for c in yld if yld[c] > 0), key=lambda c: -yld[c])[:10]:
+        m['dogs'][c] = yld[c]
     pbr = pct_rank({c: funds[c].get('pb') for c in liquid if funds.get(c, {}).get('pb')})
     if buy_days is not None:
         for c in liquid:

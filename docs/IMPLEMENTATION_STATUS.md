@@ -527,6 +527,19 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-09 09:17 UTC (scheduled; Dogs screen; high/low were scaled twice; deployed STAMP)
+- Health:
+  - BIST 29/29. The night run read QNB takas with takas@3: 12-08 and 12-09 have 20 shares each, and the 70 values for 12-08 equal the hand-checked ones.
+  - ABD: the 06:49 trigger found nothing due and skipped, as intended.
+- Fix: last round's NR7/ADX scaled the high and low by close/raw close, but `dividends.adjust` already scales o/h/l with the close. Before each ex-date the high and low were therefore scaled twice. They are now used as they come. On TUPRS, low ≤ close ≤ high holds across the ex-date. Local: ADX +0.41 pts/month (t 0.98, was 0.87); NR7 −0.02. Neither is significant, before or after.
+- Item: dividend-yield screen 'Temettü köpekleri' (O'Higgins & Downes 1991, Beating the Dow).
+  - Rule: the 30 largest liquid shares by market cap (point-in-time shares), then the 10 with the highest trailing 12-month dividend per share over today's traded close.
+  - Dividends count from their ex-date and only if `dividends.adjust` applied them.
+  - Local result (cache of 12-04): +1.02 pts/month against the liquid universe (t 0.95, net +0.97, +0.58 against XU100); 0.66 before 2025 and 1.39 from 2025; not significant.
+  - Today's list is led by FROTO at 18.5%: three dividends in 365 days (6.05 + 3.64 + 3.07 TL) against a close of 68.85 TL, with the 2025-05 split outside the window.
+- Tests: `tests/test_screens_ohlc.py` +1 (applied dividends only; high/low not scaled twice); BIST pytest 275 passed, 3 skipped.
+- Next: Mohanram G-score only if KAP statements carry R&D and advertising; otherwise the Design review 1 naming/copy items.
+
 ## Round 2026-12-09 06:17 UTC (scheduled; ABD revenue lost for companies without gross profit; deployed ABD 20261209-062834)
 - Health:
   - ABD got its first scheduled run in 21 h (04:57 UTC). The plan picked `close`, the mark reached the data branch, and prices are as of the 12-08 close.

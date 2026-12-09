@@ -11,7 +11,8 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       (2025–2026, does not persist); net of 0.4% round trip on the 21-day figure.
 - [ ] Literature screens, next: Darvas box (needs the box rule written out
       from the book first); gap-and-go only with a citable source; Mohanram
-      G-score; dividend yield (Dogs).
+      G-score (needs R&D and advertising lines, check KAP statements first).
+- [x] (2026-12-09) Literature screens: dividend yield (Dogs, O'Higgins 1991).
 - [x] (2026-12-09) Literature screens: NR7 (Crabel 1990) and ADX (Wilder 1978)
       on daily high/low; per-card cumulative chart and net-of-cost figure were
       already there.

@@ -22,3 +22,18 @@ def test_nr7_range_skips_locked_days(research):
     s['h'][-1] = s['l'][-1] = s['c'][-1] = c[-2] * 1.1   # a day locked at the upper limit: no real range
     x = sc.indicators(s)
     assert np.isnan(x['rng'][-1])
+
+
+def test_dividends_for_the_yield_screen_are_the_applied_ones(research):
+    sc, dv = research('screens'), research('dividends')
+    n = 300
+    c = [10.0] * n
+    s = {'d': list(range(n)), 'c': c, 'v': [1e6] * n, 'h': [10.5] * n, 'l': [9.5] * n,
+         'divs': [[100, 0.5], [200, 9.0]]}            # a 90% "dividend" is implausible and not applied
+    adj, applied, skipped = dv.adjust(s)
+    assert (applied, skipped) == (1, 1)
+    x = sc.indicators(adj)
+    assert x['divs'] == [(100, 0.5)]
+    # high/low arrive scaled with the close: no second scaling
+    assert abs(x['c'][50] / adj['c'][50] - 1) < 1e-12 and np.isfinite(x['rng'][50])
+    assert abs(x['rng'][50] - (adj['h'][50] - adj['l'][50])) < 1e-12
