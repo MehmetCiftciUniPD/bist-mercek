@@ -11,7 +11,9 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       (2025–2026, does not persist); net of 0.4% round trip on the 21-day figure.
 - [ ] Literature screens, next: Darvas box (needs the box rule written out
       from the book first); gap-and-go only with a citable source; Mohanram
-      G-score (needs R&D and advertising lines, check KAP statements first).
+      G-score blocked (2026-12-09): the statements carry marketingExpense
+      (sales, marketing and distribution together) but no R&D line, so the
+      score's R&D and advertising inputs are missing.
 - [x] (2026-12-09) Literature screens: dividend yield (Dogs, O'Higgins 1991).
 - [x] (2026-12-09) Literature screens: NR7 (Crabel 1990) and ADX (Wilder 1978)
       on daily high/low; per-card cumulative chart and net-of-cost figure were
@@ -23,13 +25,16 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       ("-23%", not "%-23"); selected list row = 2px amber left line, not an
       amber fill (it competes with the menu); "Yapı" column → "Eğilim" with
       plain ▲/▼ coloured text instead of filled pills.
-- [ ] Design review 1, naming and copy: one name per concept (Eğilim, Geri
-      alım, Portföy Lab); move "Haftalık rapor" into the Analiz group (a
-      one-item group wastes space); top bar: "Haftalık" label before the
-      figures and a space after ▲/▼; shorten long screen labels so counts stay
-      aligned; notes max 70ch, one shared "yatırım tavsiyesi değildir" footer
-      instead of three; AI summary headings in sentence case, model id only in
-      a title attribute; stock file price note to one line.
+- [x] (2026-12-09) Design review 1, naming and copy, part 1: one shared
+      "yatırım tavsiyesi değildir" footer (13 repeats in notes removed; the AI
+      boxes keep theirs); AI model id only in a title attribute; the weekly
+      report joins the Piyasa menu group (the one-item group is gone); buyback
+      box titled "Geri alım" like the rest of the site.
+- [ ] Design review 1, naming and copy, part 2: shorten long screen labels so
+      counts stay aligned; notes max 70ch; AI summary headings in sentence case
+      (keep acronyms such as KAP, FAVÖK); stock file price note to one line.
+      (The top-bar "Haftalık" figures item is obsolete: the strip no longer
+      shows weekly figures.)
 - [ ] Design review 1, views: factors chart y axis at round values
       (50/100/200/400) and spacing under the description; Portföy Lab empty
       state in one sentence, Turkish decimal comma in inputs, aligned labels;

@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-09 · Claude Code · one disclaimer, menu groups
+
+- "Bu sayfa bilgi amaçlıdır; yatırım tavsiyesi değildir." lives once, in the page footer (`#foot`, shown under every view). Do not add the sentence back to view notes; only the two AI boxes keep their own (generated text).
+- The menu has two groups, Piyasa and Analiz; the weekly/broker report is in Piyasa. Avoid one-item groups.
+
 ## 2026-12-08 · Claude Code · QNB takas report, new design (takas@3)
 
 - From 2026-12-08 the report has a spacer image and six tables, ARTAN and AZALAN side by side, Turkish numbers. `takas.py` reads each image as two halves, joins the summary split over two images and places the decimal point by the source's fixed format (OCR drops the comma). The 3- and 4-image layouts are read as before. Checked by eye on 12-08: 70/80 values, 0 wrong.
