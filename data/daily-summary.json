@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-09T00:21+03:00",
+ "generatedAt": "2026-12-09T09:35+03:00",
  "asOf": "2026-12-08",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,7 +68,7 @@
    }
   ],
   "buybacks": {
-   "notices": 195,
+   "notices": 198,
    "companies": 75
   },
   "fundPurchases": [],
@@ -77,9 +77,9 @@
    "IZMDC",
    "RUZYE",
    "ENTRA",
-   "KRPLS",
    "EKSUN",
-   "AKSA",
+   "KRPLS",
+   "HKTM",
    "KMPUR"
   ],
   "insiderSellers": [],
@@ -107,6 +107,6 @@
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \n8 Aralık 2026 oturumunda Borsa İstanbul’da satıcı baskısı hâkim oldu. 316 hisse düşerken 278 hisse yükseldi, 35 hisse ise değişimsiz kaldı. Medyan getiri -0,09 seviyesinde gerçekleşerek geniş piyasanın zayıf yönünü yansıttı.\n\n**Öne Çıkan Hareketler**  \nTavan yaparak öne çıkan hisseler NETGL, GZNMI, BRKVY, PKENT ve ETILR (%10 civarında artış) oldu. Taban çekerek en çok değer kaybedenler ARMGD, PRZMA, GUNDG, AKENR ve SKYMD (%-9,9 ile -%10 arası düşüş) listelendi.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım bildirimi veren şirket sayısı 75, toplam bildirim adedi 195 olarak kaydedildi. Tasfiyedeki fonlardan alım verisi bulunmamaktadır. Yönetici/hakim ortak alımı MHRGY, IZMDC, RUZYE, ENTRA, KRPLS, EKSUN, AKSA ve KMPUR hisselerinde gerçekleşmiş, satış bildirimi yoktur.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı (CHoCH Up) AKENR, BIENY, DMSAS, EUKYO, HKTM, KNFRT, KTLEV, MHRGY, QUAGR, SMART ve VERTU (11 hisse) için geçerli. Aşağı yönlü sinyal (CHoCH Down) ise BEGYO, ETILR, ISCTR, KRGYO, METEN ve RYSAS (6 hisse) üzerinde oluştu.",
+ "text": "**Piyasa Genel Görünümü**  \n8 Aralık 2026 oturumunda Borsa İstanbul’da satıcı baskısı hâkim oldu. Düşen hisse sayısı 316, yükselen 278, değişmeyen 35 olarak gerçekleşti. Medyan getiri -0,09 seviyesinde negatif kapandı.\n\n**Öne Çıkan Hareketler**  \nÜst limitte NETGL, GZNMI, BRKVY, PKENT ve ETILR %10 civarında değer kazandırken; alt limitte ARMGD, PRZMA, GUNDG, AKENR ve SKYMD hisseleri %10 civarında kayıp verdi.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım ilan sayısı 198, bunu yapan şirket sayısı 75 olarak bildirildi. Tasfiyedeki fonlardan alım kaydı bulunmamaktadır. Yönetici/hakim ortak alımı MHRGY, IZMDC, RUZYE, ENTRA, EKSUN, KRPLS, HKTM ve KMPUR hisselerinde tespit edildi; satış bildirimi yok.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı AKENR, BIENY, DMSAS, EUKYO, HKTM, KNFRT, KTLEV, MHRGY, QUAGR, SMART ve VERTU’da; aşağı yönlü kırılım ise BEGYO, ETILR, ISCTR, KRGYO, METEN ve RYSAS hisselerinde gözlendi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
