@@ -527,7 +527,7 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
-## Round 2026-12-09 09:17 UTC (scheduled; Dogs screen; high/low were scaled twice; deployed STAMP)
+## Round 2026-12-09 09:17 UTC (scheduled; Dogs screen; high/low were scaled twice; deployed 20261209-092127)
 - Health:
   - BIST 29/29. The night run read QNB takas with takas@3: 12-08 and 12-09 have 20 shares each, and the 70 values for 12-08 equal the hand-checked ones.
   - ABD: the 06:49 trigger found nothing due and skipped, as intended.
