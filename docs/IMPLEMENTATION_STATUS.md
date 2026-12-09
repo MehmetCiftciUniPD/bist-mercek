@@ -527,7 +527,7 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
-## Round 2026-12-09 03:17 UTC (scheduled; NR7 and ADX literature screens; deployed STAMP)
+## Round 2026-12-09 03:17 UTC (scheduled; NR7 and ADX literature screens; deployed 20261209-032515)
 - Health: BIST's 02:07 trigger ran. Nothing was due, so the plan skipped the main job, as intended; the night duty becomes due at 02:23. ABD still has no scheduled run since 2026-12-08 07:45. The workflow file is valid. ABD also missed its 12-06 Saturday trigger before the change, so this is GitHub dropping triggers, not the change. A manual run or a plan-obeying external trigger waits for the owner.
 - Item (backlog: literature screens on daily high/low):
   - `screens.py` adds NR7 (Crabel 1990): today's high-low range is the narrowest of 7. Locked or untraded days have no range and void the window.
