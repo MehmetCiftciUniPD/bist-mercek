@@ -527,6 +527,13 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-09 18:17 UTC (scheduled; sectors view stayed without live prices; views part 1; deployed 20261209-182707)
+- Health: BIST's last scheduled run is 15:07; GitHub dropped 15:47, the 16:40 close slot and 17:47, so the 12-09 close is ~1.5 h late (the next trigger to fire catches it up). ABD: no scheduled run since 06:49; nothing is due before 22:17. No githubstatus incident.
+- Fix: the sectors view did not re-render when `live.json` arrived, so opened directly (`#/sektorler`) its "Günlük" and "Günün en iyileri" columns stayed empty during sessions. `loadLive` now re-renders it; when no sector has a delayed price both columns are hidden. Checked with the published live.json (11 columns) and without it (9).
+- Item: Design review 1, views, part 1: factors chart y axis at round log values (100/200/400 on today's data; two significant figures on narrow ranges); breadth as "127 yükselen, 471 düşen"; sector names as plain links.
+- Tests: BIST pytest 275 passed, 3 skipped; Node tests; smoke test; Playwright at four viewports (no console errors, no overflow, sector link filters the list); axe 0 violations on home, sectors, factors and weekly in dark, light and phone.
+- Next: Design review 1, views, part 2 (Portföy Lab inputs, weekly units, stock file risk grid, tablet column, dark-theme contrast). Check the ABD 22:17 close run for the held revenue marks.
+
 ## Round 2026-12-09 15:17 UTC (scheduled; stock file error on first load; naming and copy, part 2; deployed 20261209-152847)
 - Health:
   - BIST: the 15:07 trigger ran the missed noon duty (`run_plan`: "due: noon") and succeeded; 29/29.
