@@ -527,6 +527,25 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-09 06:17 UTC (scheduled; ABD revenue lost for companies without gross profit; deployed ABD 20261209-062834)
+- Health:
+  - ABD got its first scheduled run in 21 h (04:57 UTC). The plan picked `close`, the mark reached the data branch, and prices are as of the 12-08 close.
+  - BIST: the night run started at 06:10 and the takas@3 re-read of 12-08 is in it.
+  - ABD health warned 'Kaynak satırları (Nasdaq)': revenue was null in 10% of the 12-09 retrievals although stored. These were 110 values (47 annual, 63 quarterly) in 13 companies without gross profit rows (BEAM, CLDX, …, PAYO). Yahoo still sends no Total Revenue.
+- Fix (ABD `fundamentals.py`, fundamentals@3):
+  - revenue joins the held figures. A stored period keeps the revenue seen before 2026-12-05; versions stored from 12-05 on can be another line or a filled value, so they are never held or used as evidence.
+  - A new period without any revenue row takes Operating Revenue only if that line equalled the stored Total Revenue (0.1 mn, rounded) in at least two periods of ≥ 1 mn, and differed in none. Such periods are listed under `basis` and shown with † on the statements table. Measured on 12-09: 12 of 13 companies matched 103/103 periods; PAYO matched 0/9 and stays held or null.
+  - Re-fetched all 13 companies: no null revenue left; all of it is held from the store.
+- dogrulayici found no blocker and six notes; all fixed:
+  - the check could feed on its own filled values;
+  - revisions stored 12-05..08 could be held;
+  - 0.0 quarters counted as matches;
+  - `basis` did not reach the site;
+  - the tolerance had a float edge;
+  - a docstring was inaccurate.
+- Tests: ABD `tests/test_fundamentals_rows.py` +5 (matched, other line, two periods needed, post-12-05 versions neither held nor evidence, zero quarters); ABD pytest 152 passed, 1 skipped. Smoke test passed. The † and * marks were checked in the browser on an injected copy at 1440 and 390: axe 0 violations, no errors.
+- Next: BIST Mohanram G-score or dividend-yield screen. Check that the BIST night run read the 12-08 takas report.
+
 ## Round 2026-12-09 03:17 UTC (scheduled; NR7 and ADX literature screens; deployed 20261209-032515)
 - Health: BIST's 02:07 trigger ran. Nothing was due, so the plan skipped the main job, as intended; the night duty becomes due at 02:23. ABD still has no scheduled run since 2026-12-08 07:45. The workflow file is valid. ABD also missed its 12-06 Saturday trigger before the change, so this is GitHub dropping triggers, not the change. A manual run or a plan-obeying external trigger waits for the owner.
 - Item (backlog: literature screens on daily high/low):
