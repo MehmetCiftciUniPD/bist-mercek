@@ -34,15 +34,18 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       label that wrapped is shorter ("Geri alım, zirveden %30+ aşağı"); notes
       max 70ch; AI headings shown in the prompt's sentence case (older outputs
       had title case); stock file price note on one line on desktop.
-- [ ] Design review 1, views: factors chart y axis at round values
-      (50/100/200/400) and spacing under the description; Portföy Lab empty
-      state in one sentence, Turkish decimal comma in inputs, aligned labels;
-      weekly report: keep units with numbers (&nbsp;), equal card heights,
-      "127 yükselen, 471 düşen"; sectors: hide empty "Günlük" and "Günün en
-      iyileri" columns, sector names as plain links; stock file: quant risk
-      figures as a label/value grid, sentence-case labels instead of ALL CAPS,
-      "Karşılaştır" and "← Listeye dön" on one line on phones; tablet 1024:
-      hide one more list column so nothing is cut; dark theme: lighter
+- [x] (2026-12-09) Design review 1, views, part 1: factors chart y axis at
+      round log values (…/50/100/200/400); weekly and feed breadth as
+      "127 yükselen, 471 düşen"; sectors: the day's columns ("Günlük",
+      "Günün en iyileri") hidden when no sector has a delayed price, and the
+      view now re-renders when live.json arrives (it stayed empty when opened
+      directly); sector names as plain links.
+- [ ] Design review 1, views, part 2: Portföy Lab empty state in one
+      sentence, Turkish decimal comma in inputs, aligned labels; weekly report:
+      keep units with numbers (&nbsp;), equal card heights; stock file: quant
+      risk figures as a label/value grid, sentence-case labels instead of ALL
+      CAPS, "Karşılaştır" and "← Listeye dön" on one line on phones; tablet
+      1024: hide one more list column so nothing is cut; dark theme: lighter
       --bad text on pills and lighter menu counts (≥4.5:1).
 - [ ] Stock file as tabs that fit the terminal: Özet (price, key figures,
       quant profile), Olaylar (KAP boxes), Kurumlar (broker views, ideas,
