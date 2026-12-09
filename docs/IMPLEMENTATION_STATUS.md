@@ -527,6 +527,21 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-09 03:17 UTC (scheduled; NR7 and ADX literature screens; deployed STAMP)
+- Health: BIST's 02:07 trigger ran. Nothing was due, so the plan skipped the main job, as intended; the night duty becomes due at 02:23. ABD still has no scheduled run since 2026-12-08 07:45. The workflow file is valid. ABD also missed its 12-06 Saturday trigger before the change, so this is GitHub dropping triggers, not the change. A manual run or a plan-obeying external trigger waits for the owner.
+- Item (backlog: literature screens on daily high/low):
+  - `screens.py` adds NR7 (Crabel 1990): today's high-low range is the narrowest of 7. Locked or untraded days have no range and void the window.
+  - It also adds ADX (Wilder 1978): ADX(14) > 25 and +DI > −DI.
+  - Yahoo's high/low are scaled by close/raw close, so they match the dividend-adjusted close.
+  - ADX was checked against an independent pandas implementation; it is identical on THYAO, ASELS and GARAN.
+  - Darvas box and gap-and-go were left out: no rule written from the source yet, and no citable source for gap-and-go.
+- Local results (daily cache of 12-04; the CI run will recompute):
+  - NR7: −0.03 pts/month, t −0.04, net −0.37.
+  - ADX: +0.36 pts/month, t 0.87, net +0.12; −0.19 before 2025, +0.94 from 2025.
+  - Neither is significant. The two extra hypotheses raise the other screens' BH q slightly (e.g. 52-week high 0.22 → 0.25); no class changes to significant.
+- Tests: `tests/test_screens_ohlc.py` (ADX in up and down trends, warm-up length; NR7 skips a locked day); BIST pytest 274 passed, 3 skipped.
+- Next: Mohanram G-score or dividend yield (Dogs) screens; Darvas box once its rule is written out from the book.
+
 ## Round 2026-12-09 00:17 UTC (scheduled; indicator chart of monthly excess; deployed 20261209-002044)
 - Health: GitHub fired no scheduled run after 20:50 UTC in either repo; githubstatus reported all systems operational. BIST's 21:47 and 23:47 triggers were dropped. ABD has had no scheduled run since 2026-12-08 07:45, although it has 8 extra triggers and its 22:17 close slot passed. The cron lines are on main, the workflows are active and the default branch is main. BIST data are current (12-08 close, 28/29 checks; takas is fixed on the next run). ABD lacks the 12-08 close. Nothing in the repository can make GitHub fire; options for the owner are in the round summary.
 - Item (backlog: indicator lab, per-indicator chart of monthly excess):

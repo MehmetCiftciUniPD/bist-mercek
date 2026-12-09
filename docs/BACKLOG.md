@@ -9,11 +9,12 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 - [x] (2026-12-08) Indicator lab: today's marks with the look-ahead verdict in
       the stock file (Quant tab); contrarian reading tested out of sample
       (2025–2026, does not persist); net of 0.4% round trip on the 21-day figure.
-- [ ] Literature screens, next: more rules with daily OHLC (store high/low in
-      the daily cache): ADX trend, Darvas box, NR7/inside day, gap-and-go;
-      Mohanram G-score; dividend yield (Dogs). For each screen show a small
-      chart of cumulative excess return by month on its card, and a "net of
-      0.2% costs" figure.
+- [ ] Literature screens, next: Darvas box (needs the box rule written out
+      from the book first); gap-and-go only with a citable source; Mohanram
+      G-score; dividend yield (Dogs).
+- [x] (2026-12-09) Literature screens: NR7 (Crabel 1990) and ADX (Wilder 1978)
+      on daily high/low; per-card cumulative chart and net-of-cost figure were
+      already there.
 - [x] (2026-11-29) Design review 1, quick fixes:
       phone pulse strip shows a cut half item: show 3 items on phones or fade
       the edge; drop the repeated "kapanış" under every list price (show the

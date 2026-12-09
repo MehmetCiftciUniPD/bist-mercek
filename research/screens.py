@@ -70,6 +70,10 @@ SCREENS = [
      S('Gervais, Kaniel, Mingelgrin', 2001, 'The High-Volume Return Premium (Journal of Finance)', 'Olağandışı yüksek hacim gören hisseler sonraki ay piyasadan fazla getirdi (dikkat çekme etkisi).')),
     ('squeeze', 'Teknik', 'Bollinger sıkışması', '20 günlük Bollinger bant genişliği son 120 günün en dar %10\'unda.',
      S('Bollinger', 2001, 'Bollinger on Bollinger Bands (McGraw-Hill)', 'Düşük oynaklık dönemlerini genellikle sert bir hareket izler; yönü söylemez.')),
+    ('nr7', 'Teknik', 'NR7 dar gün', 'Bugünkü gün içi fark (yüksek − düşük) son 7 günün en darı; tavan, taban ve işlemsiz günler sayılmaz.',
+     S('Crabel', 1990, 'Day Trading with Short Term Price Patterns and Opening Range Breakout (Traders Press)', 'Çok dar bir günü çoğunlukla geniş bir gün izler; yönü söylemez (uygulayıcı kitabı, akademik test değil).')),
+    ('adx', 'Teknik', 'ADX güçlü yükseliş', '14 günlük ADX 25\'in üstünde ve +DI, −DI\'nin üstünde.',
+     S('Wilder', 1978, 'New Concepts in Technical Trading Systems (Trend Research)', 'ADX trendin gücünü, +DI/−DI yönünü ölçer; 25 üstü güçlü trend sayılır (uygulayıcı kitabı, akademik test değil).')),
     ('lowvol', 'Teknik', 'Düşük oynaklık', 'Son 252 günün günlük getiri oynaklığı en düşük %20.',
      S('Ang, Hodrick, Xing, Zhang', 2006, 'The Cross-Section of Volatility and Expected Returns (Journal of Finance)', 'Yüksek oynaklıklı hisseler beklenenin tersine düşük getirdi; düşük oynaklık riske göre daha iyi.')),
     ('max', 'Teknik', 'Piyango hisseleri (MAX)', 'Son 21 işlem gününün en yüksek günlük getirisi en yüksek %20 (bu bir kaçınma listesidir; BIST\'te günlük getiri ±%10 ile sınırlıdır).',
@@ -143,6 +147,36 @@ def rsi(x, n):
     return out
 
 
+def wilder(x, n):
+    """Wilder's smoothing (an EMA with alpha 1/n), seeded with the mean of the first n values."""
+    out = np.full(len(x), np.nan)
+    if len(x) > n:
+        out[n] = np.mean(x[1:n + 1])
+        for i in range(n + 1, len(x)):
+            out[i] = out[i - 1] + (x[i] - out[i - 1]) / n
+    return out
+
+
+def adx(h, l, c, n=14):
+    """Wilder's ADX, +DI and -DI (New Concepts in Technical Trading Systems, 1978)."""
+    hp, lp, cp = np.roll(h, 1), np.roll(l, 1), np.roll(c, 1)
+    up, dn = h - hp, lp - l
+    pdm = np.where((up > dn) & (up > 0), up, 0.0)
+    mdm = np.where((dn > up) & (dn > 0), dn, 0.0)
+    tr = np.maximum(h - l, np.maximum(abs(h - cp), abs(l - cp)))
+    pdm[0] = mdm[0] = tr[0] = 0.0
+    atr = wilder(tr, n)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        pdi = 100 * wilder(pdm, n) / atr
+        mdi = 100 * wilder(mdm, n) / atr
+        dx = 100 * abs(pdi - mdi) / (pdi + mdi)
+    a = np.full(len(c), np.nan)
+    ok = np.where(np.isfinite(dx))[0]
+    if len(ok) > n:
+        a[ok] = wilder(np.concatenate([[0.0], dx[ok]]), n)[1:]
+    return a, pdi, mdi
+
+
 def indicators(s):
     c = np.array(s['c'], float)
     v = np.array(s['v'], float)
@@ -153,12 +187,19 @@ def indicators(s):
     sd20 = rolling(c, 20, np.std)
     bw = np.where(sma(c, 20) > 0, 4 * sd20 / sma(c, 20), np.nan)
     up, down = execution.limit_locks(c, s['h'], s['l']) if 'h' in s and 'l' in s else (np.zeros(len(c), bool),) * 2
+    if 'h' in s and 'l' in s:   # Yahoo's high/low are not dividend-adjusted: scale them like the close
+        f = np.where(raw > 0, c / np.where(raw > 0, raw, 1), np.nan)
+        hi, lo = np.array(s['h'], float) * f, np.array(s['l'], float) * f
+        rng = np.where(up | down | (v <= 0), np.nan, hi - lo)   # a locked or untraded day has no real range
+        ax, pdi, mdi = adx(hi, lo, c)
+    else:
+        rng = ax = pdi = mdi = np.full(len(c), np.nan)
     return {'d': np.array(s['d']), 'c': c, 'craw': raw, 'v': v, 'tv': tv, 'r': r, 'up': up, 'down': down,
             'sma10': sma(c, 10), 'sma50': sma(c, 50), 'sma150': sma(c, 150), 'sma200': sma(c, 200),
             'max252': rolling(c, 252, np.max), 'min252': rolling(c, 252, np.min), 'max20': rolling(c, 20, np.max),
             'vol252': rolling(r, 252, np.std), 'max21': rolling(r, 21, np.max), 'rsi2': rsi(c, 2), 'bw': bw,
             'bwq': rolling(bw, 120, lambda w, axis: np.nanpercentile(w, 10, axis=axis)),
-            'v50': sma(v, 50), 'v5': sma(v, 5), 'tv60': sma(tv, 60)}
+            'v50': sma(v, 50), 'v5': sma(v, 5), 'tv60': sma(tv, 60), 'rng': rng, 'adx': ax, 'pdi': pdi, 'mdi': mdi}
 
 
 def statements(hist):
@@ -406,6 +447,11 @@ def members_at(day, ind, rows_of, shares, fin, buy_days=None, insider_days=None)
             m['hivol'][c] = x['v5'][j] / x['v50'][j]
         if np.isfinite(x['bwq'][j]) and x['bw'][j] <= x['bwq'][j]:
             m['squeeze'][c] = x['bw'][j]
+        last7 = x['rng'][j - 6:j + 1]
+        if j >= 6 and np.isfinite(last7).all() and x['rng'][j] > 0 and x['rng'][j] <= last7.min():
+            m['nr7'][c] = x['rng'][j] / p
+        if np.isfinite(x['adx'][j]) and x['adx'][j] > 25 and x['pdi'][j] > x['mdi'][j]:
+            m['adx'][c] = x['adx'][j]
         f = funds.get(c, {})
         if f.get('f', -1) >= 8:
             m['piotroski'][c] = f['f']

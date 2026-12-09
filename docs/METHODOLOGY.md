@@ -162,9 +162,10 @@ signal; nothing is estimated silently; results that use estimates say how many.
   - Tradeable indicators are measured from the bar where the mark could first be seen. The 10-
     and 21-day excess return over the equal-weighted return of liquid shares is shown with
     NW t, BH q, net of costs and per holdout half.
-- **Literature screens** (`screens.py`). 20 screens, among them the 52-week high, 12-1
-  momentum, Minervini trend template, 200-day average, RSI(2), Donchian breakout, low
-  volatility, Piotroski F, Greenblatt's magic formula, Altman Z, Beneish M, gross
+- **Literature screens** (`screens.py`). 23 screens, among them the 52-week high, 12-1
+  momentum, Minervini trend template, 200-day average, RSI(2), Donchian breakout, NR7 and
+  Wilder's ADX (daily high/low, scaled like the dividend-adjusted close; a locked or untraded
+  day has no range), low volatility, Piotroski F, Greenblatt's magic formula, Altman Z, Beneish M, gross
   profitability, accruals, Graham, buybacks and insider buys. Each is re-tested on BIST with point-in-time statements and share
   counts, next-session fills, three cost scenarios, capacity, both halves and BH q.
 - **Factors** (`quant.py`). Risk metrics and factor scores. Quintile portfolios use the
