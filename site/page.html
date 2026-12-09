@@ -144,6 +144,7 @@ table { border-collapse: collapse; width: 100%; }
 .file-head { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
 .file-head h2 { font: 700 34px/1 var(--display); margin: 0; }
 .file-head p { margin: 6px 0 0; color: var(--ink2); }
+.file-act { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .back { display: none; background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
 .quote { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; padding: 10px 0; border-block: 1px solid var(--line); }
 .quote div { display: flex; flex-direction: column; }
@@ -305,8 +306,10 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   body.open { overflow: hidden; }
   .back { display: block; }
 }
-@media (min-width: 1180px) and (max-width: 1699px) { .hide-m { display: none; } }
-@media (max-width: 760px) { .hide-s { display: none; } .file-head h2 { font-size: 28px; } .co span { max-width: 15ch; } .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 4px 0 0; } }
+@media (min-width: 761px) and (max-width: 1699px) { .hide-m { display: none; } }
+/* List beside the open file on small laptops: wrap the company cell as on phones so the visible columns fit. */
+@media (min-width: 1180px) and (max-width: 1399px) { .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 4px 0 0; } }
+@media (max-width: 760px) { .hide-s { display: none; } .file-head { flex-direction: column-reverse; align-items: stretch; gap: 10px; } .file-act { justify-content: space-between; } .file-act .back { order: -1; } .file-head h2 { font-size: 28px; } .co span { max-width: 15ch; } .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 4px 0 0; } }
 @media (prefers-reduced-motion: no-preference) { .register tbody tr, .chip { transition: background .12s; } }
 </style>
 
@@ -2041,7 +2044,7 @@ const COLS = [
   ['pb', 'PD/DD', 'hide-s hide-m', r => r.pb],
   ['f', 'F-Skor', 'hide-s hide-m', r => r.sc?.f?.n === 9 ? r.sc.f.score : null],
   ['rev', '2026/9 hasılat', 'hide-s hide-m', r => r.d.rev],
-  ['ni', '2026/9 net kâr', 'hide-s', r => r.d.ni],
+  ['ni', '2026/9 net kâr', 'hide-s hide-m', r => r.d.ni],
   ['spark', 'Net kâr 2020–25', 'hide-s hide-m', null],
   ['last', 'Son dönem', 'hide-s hide-m', r => r.d.last || ''],
 ];
@@ -2109,7 +2112,7 @@ function renderRegister() {
     <td class="co">${starBtn(r.c)}<b>${esc(r.c)}</b>${recentBuyback(r) ? '<span class="flag bb" title="Son bir ayda pay geri alımı">geri alım</span>' : ''}${fundBuy(r) ? '<span class="flag bb" title="Fon tasfiyesinden borsa dışı alım">fondan alım</span>' : ''}${fundCandidate(r) ? '<span class="flag" title="Tasfiyedeki fonlarda payı var, alım bildirimi yok">aday</span>' : ''}${insiderBuy(r) ? '<span class="flag bb" title="Son 30 günde yönetici/hakim ortak net alımı">patron alımı</span>' : ''}${isHigh(r) ? '<span class="flag bad" title="Yüksek risk işareti">risk</span>' : ''}${r.h?.w ? '<span class="flag" title="Veri uyarısı">uyarı</span>' : ''}<span>${esc(r.sn || r.n)}</span></td>
     <td class="l sec hide-s hide-m">${esc(r.s || '')}</td>
     <td class="live">${priceCell(r)}</td><td>${chgCell(r)}</td><td class="hide-s hide-m">${cell(r.mc)}</td><td class="hide-s hide-m">${recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH}</td><td class="hide-s hide-m">${has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH}</td><td class="hide-s">${has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">${sPct(drawdown(r), 0).replace('+', '')}</span>` : DASH}</td><td class="hide-s hide-m">${has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">${sPct(r.perf.usd * 100, 0)}</span>` : DASH}</td><td class="hide-s">${trendPill(r.smc)}</td><td class="hide-s hide-m">${ratio(r.pe)}</td><td class="hide-s hide-m">${ratio(r.pb)}</td><td class="hide-s hide-m">${r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH}</td>
-    <td class="hide-s hide-m">${cell(r.d.rev)}</td><td class="hide-s">${cell(r.d.ni)}</td>
+    <td class="hide-s hide-m">${cell(r.d.rev)}</td><td class="hide-s hide-m">${cell(r.d.ni)}</td>
     <td class="hide-s hide-m">${spark(r)}</td><td class="num hide-s hide-m">${r.d.last ? esc(r.d.last) : DASH}</td></tr>`;
   $('register').innerHTML = list.length
     ? `<table><thead><tr>${head}</tr></thead><tbody>${list.slice(0, REG_FIRST).map(rowHtml).join('')}</tbody></table>`
@@ -2208,7 +2211,7 @@ function renderFile(r) {
   const lp = livePrice(r);
   const quote = [[lp && !lp.closed ? 'Fiyat · gecikmeli' : 'Fiyat · son kapanış', lp ? `${N2.format(lp.p)} TL <small class="${lp.chg >= 0 ? 'up' : 'down'}">${lp.chg >= 0 ? '▲' : '▼'} %${N2.format(Math.abs(lp.chg))} · ${esc(lp.time)}</small>` : has(r.px) ? N2.format(r.px) + ' TL' : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? pct(r.ytd) : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
-  let html = `<div class="file-head"><div><h2>${starBtn(r.c)}${esc(r.c)}</h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
+  let html = `<div class="file-head"><div><h2>${starBtn(r.c)}${esc(r.c)}</h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
     <div class="quote">${quote}</div><p class="note">${lp ? `Gecikmeli fiyat Yahoo Finance; değişim son kapanışa (${N2.format(r.px)} TL) göre. ` : ''}Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla${m.priceFetchedAt ? ` (alındı ${new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })})` : ''}${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
   // Grouped panels (tabs) instead of one long column of boxes.
   const riskPanel = (h?.w ? `<div class="warn"><b>Veri uyarısı</b>${h.w.map(esc).join('<br>')}</div>` : '') + riskHtml(r) + spkHtml(r);

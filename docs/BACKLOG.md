@@ -40,13 +40,18 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       "Günün en iyileri") hidden when no sector has a delayed price, and the
       view now re-renders when live.json arrives (it stayed empty when opened
       directly); sector names as plain links.
-- [ ] Design review 1, views, part 2: Portföy Lab empty state in one
+- [x] (2026-12-09) Design review 1, views, part 2: the list fits its box at
+      every width from 761 to 1699 px (medium columns hidden from 761, not
+      1180; "2026/9 net kâr" hidden too; company cell wraps at 1180–1399);
+      phone stock file: "← Listeye dön" and "Karşılaştır" on one row above the
+      name. Dark-theme contrast already met 4.5:1 (counts 5.7, losses 5.9).
+- [ ] List at ≥1700 px: all 17 columns show and the table (1688 px) scrolls
+      in a 736–851 px box; choose a wide-screen column set.
+- [ ] Design review 1, views, part 3: Portföy Lab empty state in one
       sentence, Turkish decimal comma in inputs, aligned labels; weekly report:
-      keep units with numbers (&nbsp;), equal card heights; stock file: quant
+      units kept with numbers (&nbsp;), equal card heights; stock file: quant
       risk figures as a label/value grid, sentence-case labels instead of ALL
-      CAPS, "Karşılaştır" and "← Listeye dön" on one line on phones; tablet
-      1024: hide one more list column so nothing is cut; dark theme: lighter
-      --bad text on pills and lighter menu counts (≥4.5:1).
+      CAPS.
 - [ ] Stock file as tabs that fit the terminal: Özet (price, key figures,
       quant profile), Olaylar (KAP boxes), Kurumlar (broker views, ideas,
       takas), Mali tablolar, Skor kartı, Smart money. Today the boxes stack.
