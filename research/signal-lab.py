@@ -43,7 +43,7 @@ the reference share are its on/off display switches (signals, labels…) on.
    duplicate of another file) with the reason, so none disappears silently.
 
 `--mode full` (weekly) does everything; `--mode today` (daily) refreshes only
-the "today" lists of the tradeable indicators of the last full run; `--mode study` redoes only the event study
+the "today" lists of the tradeable indicators of the last full run (`m21`, the monthly 21-day excess series, comes from the full run); `--mode study` redoes only the event study
 from the marks cached by the last full run; `--mode coverage` only re-derives
 the coverage statuses. Output: data/signal-lab.json. Costs are not
 deducted; today's listed companies only. Not investment advice.
@@ -336,6 +336,16 @@ def rank(items):
     return sorted(items, key=lambda x: (not x['ok'], -(x.get('t21') if x.get('t21') is not None else -99)))
 
 
+def monthly_series(per_month):
+    """The monthly series for the site's chart: {year*12+month: [excess, ...]} -> the mean excess of each
+    calendar month's marks in percentage points, from the first month with a mark to the last; a month
+    without one is null (not zero)."""
+    keys = sorted(per_month)
+    return {'from': f'{(keys[0] - 1) // 12}-{(keys[0] - 1) % 12 + 1:02d}',
+            'v': [round(float(np.mean(per_month[k])) * 100, 2) if k in per_month else None
+                  for k in range(keys[0], keys[-1] + 1)]}
+
+
 def research_class(x, q_max=0.05, min_months=24):
     """Research classification of an indicator (master prompt §14). Look-ahead marks make it invalid. The
     holdout is chronological: chosen on the earlier months (BH q over all indicators), confirmed when the
@@ -547,6 +557,7 @@ def main():
                     item[f't{h}'] = round(m / (sd / math.sqrt(len(months))), 2) if sd > 0 else None
                     item[f'months{h}'] = len(months)
                     if h == 21:
+                        item['m21'] = monthly_series(per_month[h])
                         split = SPLIT[0] * 12 + SPLIT[1]
                         # Embargo: the last month before the split is left out of the training part, because its
                         # 21-day returns run into the test period.

@@ -527,6 +527,15 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-09 00:17 UTC (scheduled; indicator chart of monthly excess; deployed STAMP)
+- Health: GitHub fired no scheduled run after 20:50 UTC in either repo; githubstatus reported all systems operational. BIST's 21:47 and 23:47 triggers were dropped. ABD has had no scheduled run since 2026-12-08 07:45, although it has 8 extra triggers and its 22:17 close slot passed. The cron lines are on main, the workflows are active and the default branch is main. BIST data are current (12-08 close, 28/29 checks; takas is fixed on the next run). ABD lacks the 12-08 close. Nothing in the repository can make GitHub fire; options for the owner are in the round summary.
+- Item (backlog: indicator lab, per-indicator chart of monthly excess):
+  - `signal-lab.py` writes `m21`, the monthly mean 21-day excess per tradeable indicator (`monthly_series`). It spans the first to the last month with a mark; a month without marks is null, not zero.
+  - The indicator lab's cards show the running sum, with the holdout split (2025-01) as a dashed line.
+  - The series arrives with the next full run (Saturday); until then the cards show no chart.
+- Tests: `tests/test_signal_class.py` +1 (calendar, gaps); BIST pytest 272 passed, 3 skipped. Playwright with a synthetic `m21` injected into the built copy only (data unchanged), at 1440 dark/light, 1024 and 390: 12 charts on 12 cards, no console errors, no sideways scroll, axe 0 violations.
+- Next: literature screens with daily high/low (store high/low in the daily cache first).
+
 ## Round 2026-12-08 21:17 UTC (scheduled; QNB takas report in a new design; indicator marks in the stock file; deployed 20261208-213406)
 - Health: the first run with the run plan (20:50 UTC trigger) did close+night at once and committed `data/run-plan.json` as it started; 28/29 checks pass. Correction to the entry below: the AI analyses were not missing. `ai-analyses.py` only writes companies whose latest period is newer than their analysis, and none was, so the 12-05 date is simply the last time one was needed.
 - Item (the failing check): `takas` read 0 rows on 2026-12-08. QNB Invest changed the report's design again. It now has a 1 KB spacer and six tables: two summary images (daily + 5 days, 10 + 20 days), then one block per period. ARTAN and AZALAN sit side by side, and numbers are Turkish ("-%1,04", "-1.032,4"). OCR drops the thin decimal comma ("%051", "3309").

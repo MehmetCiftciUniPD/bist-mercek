@@ -1706,6 +1706,21 @@ async function stRunAll() {
   ${stCaveats()}`;
 }
 
+// Running sum of an indicator's monthly 21-day excess (signal-lab m21), the holdout split as a dashed line.
+function sigChart(x, split) {
+  const m = x.m21; if (!m?.v?.length) return '';
+  let c = 0; const cum = m.v.map(v => (c += v ?? 0));
+  const [y0, m0] = m.from.split('-').map(Number), label = i => { const k = y0 * 12 + m0 - 1 + i; return [Math.floor(k / 12), k % 12 + 1]; };
+  const W = 320, H = 110, L = 34, R = 6, T = 8, B = 16, n = cum.length;
+  const hi = Math.max(0, ...cum), lo = Math.min(0, ...cum), X = i => L + i / ((n - 1) || 1) * (W - L - R), Y = v => T + (hi - v) / ((hi - lo) || 1) * (H - T - B);
+  const fmt = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${N0.format(Math.abs(v))}`;
+  let g = `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"></line><text x="${L - 4}" y="${Y(hi) + 4}" text-anchor="end">${fmt(hi)}</text><text x="${L - 4}" y="${Y(lo)}" text-anchor="end">${fmt(lo)}</text>`;
+  let si = -1;
+  cum.forEach((_, i) => { const [y, mo] = label(i); if (i && mo === 1) g += `<text x="${X(i)}" y="${H - 3}" text-anchor="middle">${y}</text>`; if (split && `${y}-${String(mo).padStart(2, '0')}` === split) si = i; });
+  if (si > 0) g += `<line x1="${X(si)}" x2="${X(si)}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3"></line>`;
+  g += `<path class="line" style="stroke:var(--accent)" d="M${cum.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('L')}"></path>`;
+  return `<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(x.name)}: aylık 21 günlük farkların birikimli toplamı, ${fmt(cum[n - 1])} puan">${g}</svg></div>`;
+}
 async function renderSignals() {
   const el = $('viewSignals');
   el.innerHTML = '<h2>İndikatör lab</h2><p class="note">Yükleniyor…</p>';
@@ -1749,10 +1764,11 @@ async function renderSignals() {
   const FAMOUS = /alpha ?trend|supertrend|pmax|profit maximizer|tillson|qqe|half ?trend|ut bot|ott|parabolic sar|ssl|hull|cdc|turtle|squeeze/i;
   const top = (strongToday.length ? strongToday : list.filter(x => FAMOUS.test(x.name) && x.today.length)).slice(0, 12);
   const verdict = x => sig(x) ? (x.ex21 > 0 ? '<span class="pill good">anlamlı biçimde ortalamayı geçmiş</span>' : '<span class="pill bad">anlamlı biçimde ortalamanın gerisinde</span>') : '<span class="dash">(fark şanstan ayrışmıyor)</span>';
-  html += `<h3>Bugün işaret verenler</h3><p class="note">${strongToday.length ? 't ≥ 2 olan indikatörlerden' : 'Anlamlı biçimde ortalamayı geçen indikatör yok; aşağıda en çok izlenen indikatörlerden'} son 3 işlem gününde al işareti verenler ve bu işaretlerin BIST'teki geçmişi. Sinyaller ${esc(new Date(L.todayAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }))} itibarıyla.</p>`;
+  html += `<h3>Bugün işaret verenler</h3><p class="note">${strongToday.length ? 't ≥ 2 olan indikatörlerden' : 'Anlamlı biçimde ortalamayı geçen indikatör yok; aşağıda en çok izlenen indikatörlerden'} son 3 işlem gününde al işareti verenler ve bu işaretlerin BIST'teki geçmişi.${top.some(x => x.m21) ? ` Grafik: her ayın işaretlerinin 21 günlük ortalama farkının birikimli toplamı (puan); kesikli çizgi ${esc((L.holdout?.split || '').replace('-', '/'))}, sonrası ters okuma sınamasının örneklem dışı dönemi.` : ''} Sinyaller ${esc(new Date(L.todayAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }))} itibarıyla.</p>`;
   html += top.length ? '<div class="litgrid">' + top.map(x => `<article class="lit" id="sig-${x.id}"><h4>${esc(x.name)} <span class="n">${x.today.length} hisse</span></h4>
     ${x.desc ? `<p class="rule">${esc(x.desc)}</p>` : ''}
     <p class="bt"><b>BIST'te:</b> ${N0.format(x.n)} işaret, ${x.months21} ay · 21 günde ortalamaya göre ${ex(x.ex21)} (maliyet sonrası ${ex(x.ex21Net)}) · isabet %${x.hit21} · t ${fmtT(x.tNW21 ?? x.t21)} · q ${has(x.q21) ? fq(x.q21) : '—'} ${verdict(x)}</p>
+    ${sigChart(x, L.holdout?.split)}
     ${codeBtns(x.today.slice(0, 18))}${x.today.length > 18 ? `<span class="note"> +${x.today.length - 18}</span>` : ''}
     <p style="margin:8px 0 0"><button type="button" class="chip" data-siggo="${x.id}">Listede göster</button></p></article>`).join('') + '</div>' : '<p class="note">Son 3 günde işaret yok.</p>';
   if (ahead.length) html += `<h3>Geleceği gören indikatörler (${ahead.length})</h3><p class="note">Bu indikatörlerin işaretleri, yalnız o güne kadarki veriyle hesaplandığında aynı günde çıkmıyor. Aşağıdaki "fark" sütunu bu yüzden gerçekçi değildir ve sıralamaya alınmadı.</p>

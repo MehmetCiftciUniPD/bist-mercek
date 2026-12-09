@@ -5,7 +5,7 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
-- [ ] Indicator lab, next: per-indicator chart of monthly excess.
+- [x] (2026-12-09) Indicator lab: per-indicator chart of monthly excess (cards; data from the next full run).
 - [x] (2026-12-08) Indicator lab: today's marks with the look-ahead verdict in
       the stock file (Quant tab); contrarian reading tested out of sample
       (2025–2026, does not persist); net of 0.4% round trip on the 21-day figure.

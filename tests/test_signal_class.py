@@ -26,3 +26,10 @@ def test_holdout_q_only_for_indicators_chosen_on_the_earlier_months(research):
              {'train21': {'q': 0.5}, 'test21': {'t': -5.0}}]
     sl.holdout_q(items)
     assert items[0]['test21']['q'] < 0.05 and items[1]['test21']['q'] > 0.5 and 'q' not in items[2]['test21']
+
+
+def test_monthly_series_keeps_gaps_and_calendar(research):
+    sl = research('signal-lab')
+    # December 2024 and February 2025 have marks, January 2025 has none
+    out = sl.monthly_series({2024 * 12 + 12: [0.01, 0.03], 2025 * 12 + 2: [-0.005]})
+    assert out == {'from': '2024-12', 'v': [2.0, None, -0.5]}
