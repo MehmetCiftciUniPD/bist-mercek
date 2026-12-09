@@ -527,7 +527,7 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
-## Round 2026-12-09 00:17 UTC (scheduled; indicator chart of monthly excess; deployed STAMP)
+## Round 2026-12-09 00:17 UTC (scheduled; indicator chart of monthly excess; deployed 20261209-002044)
 - Health: GitHub fired no scheduled run after 20:50 UTC in either repo; githubstatus reported all systems operational. BIST's 21:47 and 23:47 triggers were dropped. ABD has had no scheduled run since 2026-12-08 07:45, although it has 8 extra triggers and its 22:17 close slot passed. The cron lines are on main, the workflows are active and the default branch is main. BIST data are current (12-08 close, 28/29 checks; takas is fixed on the next run). ABD lacks the 12-08 close. Nothing in the repository can make GitHub fire; options for the owner are in the round summary.
 - Item (backlog: indicator lab, per-indicator chart of monthly excess):
   - `signal-lab.py` writes `m21`, the monthly mean 21-day excess per tradeable indicator (`monthly_series`). It spans the first to the last month with a mark; a month without marks is null, not zero.
