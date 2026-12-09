@@ -527,6 +527,20 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-09 15:17 UTC (scheduled; stock file error on first load; naming and copy, part 2; deployed 20261209-152847)
+- Health:
+  - BIST: the 15:07 trigger ran the missed noon duty (`run_plan`: "due: noon") and succeeded; 29/29.
+  - CI produced the new screens: 24 screens with nr7, adx and dogs. Dogs today: FROTO 10.5% (the local 18.5% of 12-02 included the 2025-12-03 dividend of 6.05 TL, which has now left the 365-day window; correct).
+  - ABD: no scheduled run since 06:49 (08:29–14:29 dropped). Nothing was due; the 22:17 close is next.
+- Fix (software reliability): opening a stock file whose fund-liquidation notes are not purchases threw `x.text.slice` on undefined (live: A1YEN). `data.json` strips notice texts (`site.py` TEXT_ONLY), and the file renders once before `co/<CODE>.json` arrives. The excerpt and the purchase "Bildirim metni" box now appear only when the text is there. A sweep of 130 stock files with notices found no other page error.
+- Item: Design review 1, naming and copy, part 2:
+  - the only wrapping screen label shortened ("Geri alım, zirveden %30+ aşağı");
+  - `.note` max 70ch;
+  - AI headings shown in the prompt's sentence case (84 of 593 stored outputs used title case; the stored text is unchanged);
+  - stock file price note on one line on desktop: "Çarpanlar <date> kapanışıyla (alındı …) · KAP şirket sayfası ↗".
+- Tests: BIST pytest 275 passed, 3 skipped; Node tests; smoke test; Playwright at four viewports with no console errors or overflow; axe 0 violations in dark, light and phone; live page checked after release.
+- Next: Design review 1, views (factors chart y axis, Portföy Lab empty state and decimal comma, weekly report units, sectors' empty columns, stock file risk grid, tablet column, dark-theme contrast). Check that the ABD 22:17 close run writes the held revenue marks.
+
 ## Round 2026-12-09 12:17 UTC (scheduled; naming and copy, part 1; deployed 20261209-122501)
 - Health:
   - BIST 29/29 on main's data.
