@@ -527,6 +527,20 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-09 12:17 UTC (scheduled; naming and copy, part 1; deployed 20261209-122501)
+- Health:
+  - BIST 29/29 on main's data.
+  - GitHub fired no scheduled run in either repo after 06:10 (BIST) and 06:49 (ABD): BIST dropped 07:47, 08:37 (noon), 09:47 and 11:47; ABD dropped 08:29 and 10:29. githubstatus shows no open incident. Same pattern as 12-08, when 07:47–11:47 were dropped and 13:28 ran.
+  - The noon duty has not run yet; the next trigger to fire catches it up (`run_plan.py`). The owner's decision on an external trigger is still open.
+- Mohanram G-score is blocked: `history.json` has `marketingExpense` (sales, marketing and distribution together) but no R&D line. Recorded in BACKLOG; no score from missing inputs.
+- Item: Design review 1, naming and copy, part 1 (`site/page.html`):
+  - "Yatırım tavsiyesi değildir" once, in the page footer: 13 repeats in view notes removed; the two AI boxes keep theirs.
+  - AI model id only in a title attribute.
+  - Weekly and broker reports moved into the Piyasa menu group; the one-item group is gone.
+  - Buyback box titled "Geri alım" like the rest of the site.
+- Tests: BIST pytest 275 passed, 3 skipped; Node valuation, strategy and scenario tests; smoke test (in release too); Playwright at 1440 dark and light, 1024 and 390: no console errors, no horizontal overflow, two menu groups, weekly tab selected on `#/haftalik`, model id in the title; axe 0 violations in dark, light and phone.
+- Next: naming and copy, part 2 (screen labels, 70ch notes, AI heading case, price note), then Design review 1 views. Check that CI produced nr7/adx/dogs and the ABD revenue marks.
+
 ## Round 2026-12-09 09:17 UTC (scheduled; Dogs screen; high/low were scaled twice; deployed 20261209-092127)
 - Health:
   - BIST 29/29. The night run read QNB takas with takas@3: 12-08 and 12-09 have 20 shares each, and the 70 values for 12-08 equal the hand-checked ones.
