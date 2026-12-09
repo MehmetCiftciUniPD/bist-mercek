@@ -30,11 +30,10 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       boxes keep theirs); AI model id only in a title attribute; the weekly
       report joins the Piyasa menu group (the one-item group is gone); buyback
       box titled "Geri alım" like the rest of the site.
-- [ ] Design review 1, naming and copy, part 2: shorten long screen labels so
-      counts stay aligned; notes max 70ch; AI summary headings in sentence case
-      (keep acronyms such as KAP, FAVÖK); stock file price note to one line.
-      (The top-bar "Haftalık" figures item is obsolete: the strip no longer
-      shows weekly figures.)
+- [x] (2026-12-09) Design review 1, naming and copy, part 2: the one screen
+      label that wrapped is shorter ("Geri alım, zirveden %30+ aşağı"); notes
+      max 70ch; AI headings shown in the prompt's sentence case (older outputs
+      had title case); stock file price note on one line on desktop.
 - [ ] Design review 1, views: factors chart y axis at round values
       (50/100/200/400) and spacing under the description; Portföy Lab empty
       state in one sentence, Turkish decimal comma in inputs, aligned labels;

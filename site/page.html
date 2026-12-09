@@ -150,7 +150,7 @@ table { border-collapse: collapse; width: 100%; }
 .quote span { font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .quote b { font: 500 16px var(--mono); }
 .file h3 { font: 600 17px var(--display); letter-spacing: .01em; margin: 24px 0 8px; }
-.note { color: var(--ink2); font-size: 13px; margin: 6px 0 0; max-width: 75ch; }
+.note { color: var(--ink2); font-size: 13px; margin: 6px 0 0; max-width: 70ch; }
 .warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); border-radius: 6px; padding: 10px 12px; margin-top: 14px; font-size: 13px; }
 .warn b { display: block; margin-bottom: 2px; }
 .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
@@ -490,9 +490,9 @@ function fundHtml(r) {
     if (has(x.shares)) parts.push(`${N0.format(x.shares)} adet`);
     if (has(x.amount)) parts.push(`tutar ${money2(x.amount)}${x.amountCalc ? ' (fiyat × adet)' : ''}`);
     if (has(x.ratio)) parts.push(`metinde geçen sermaye oranı %${N2.format(x.ratio)}`);
-    return `<li><span class="num">${esc(new Date(x.date + ':00+03:00').toLocaleDateString('tr-TR'))}</span> · ${parts.join(' · ')} <a href="${esc(x.url)}" target="_blank" rel="noreferrer">KAP ↗</a><details><summary class="dash">Bildirim metni</summary><small style="display:block;margin-top:4px">${esc(x.text)}…</small></details></li>`;
+    return `<li><span class="num">${esc(new Date(x.date + ':00+03:00').toLocaleDateString('tr-TR'))}</span> · ${parts.join(' · ')} <a href="${esc(x.url)}" target="_blank" rel="noreferrer">KAP ↗</a>${x.text ? `<details><summary class="dash">Bildirim metni</summary><small style="display:block;margin-top:4px">${esc(x.text)}…</small></details>` : ''}</li>`;
   };
-  return `${buys.length ? `<div class="risk soft" style="border-color:var(--good)"><b style="color:var(--good)">Fon tasfiyesinden borsa dışı alım</b><ul>${buys.map(line).join('')}</ul><small>SPK'nın Eylül 2026'da tasfiyeye aldığı fonların elindeki paylar, şirketin kendisi ya da hakim ortakları tarafından borsa dışında satın alınıyor. Fiyat, adet, tutar ve oran bildirim metninden okunur; metinde yoksa yazılmaz. Sermaye oranı bazen alınan payın, bazen alıcının toplam payının oranıdır; ayrıntı için bildirim metnine bakın.</small></div>` : ''}${notes.length ? `<div class="risk soft"><b>Fon tasfiyesiyle ilgili şirket açıklamaları</b><ul>${notes.map(x => `<li><span class="num">${esc(new Date(x.date + ':00+03:00').toLocaleDateString('tr-TR'))}</span> · ${esc(x.text.slice(0, 220))}… <a href="${esc(x.url)}" target="_blank" rel="noreferrer">KAP ↗</a></li>`).join('')}</ul></div>` : ''}`;
+  return `${buys.length ? `<div class="risk soft" style="border-color:var(--good)"><b style="color:var(--good)">Fon tasfiyesinden borsa dışı alım</b><ul>${buys.map(line).join('')}</ul><small>SPK'nın Eylül 2026'da tasfiyeye aldığı fonların elindeki paylar, şirketin kendisi ya da hakim ortakları tarafından borsa dışında satın alınıyor. Fiyat, adet, tutar ve oran bildirim metninden okunur; metinde yoksa yazılmaz. Sermaye oranı bazen alınan payın, bazen alıcının toplam payının oranıdır; ayrıntı için bildirim metnine bakın.</small></div>` : ''}${notes.length ? `<div class="risk soft"><b>Fon tasfiyesiyle ilgili şirket açıklamaları</b><ul>${notes.map(x => `<li><span class="num">${esc(new Date(x.date + ':00+03:00').toLocaleDateString('tr-TR'))}</span> ${x.text ? `· ${esc(x.text.slice(0, 220))}… ` : ''}<a href="${esc(x.url)}" target="_blank" rel="noreferrer">KAP ↗</a></li>`).join('')}</ul></div>` : ''}`;
 }
 // One reference time for every time-window screen, fixed when the page loads: a badge and its list are
 // computed moments apart, and a record crossing the window edge in between made them disagree (109 vs 108).
@@ -1991,7 +1991,7 @@ const SCREENS = [
   ['qlb', 'Düşük beta (< 0,7)', r => has(r.q?.r?.beta1) && r.q.r.beta1 < 0.7],
   ['tk', 'Kurumsal takas girişi (gün)', r => (r.tk?.d?.t ?? 0) > 0],
   ['fr', 'Yabancı payı artıyor (hafta)', r => (r.fr?.w ?? 0) >= 0.5 || (r.fr?.streak ?? 0) >= 5],
-  ['bbdd', 'Geri alım + zirveden %30+ düşmüş', r => recentBuyback(r) && has(drawdown(r)) && drawdown(r) <= -30],
+  ['bbdd', 'Geri alım, zirveden %30+ aşağı', r => recentBuyback(r) && has(drawdown(r)) && drawdown(r) <= -30],
   ['beat', '1 yılda BIST 100\'ü geçen', r => has(r.perf?.rel) && r.perf.rel > 0],
   ['streak', '5 yıl üst üste kârlı', r => r.d.streak],
   ['netcash', 'Net nakitte', r => r.d.netCash === true],
@@ -2188,7 +2188,7 @@ function renderFile(r) {
   const quote = [[lp && !lp.closed ? 'Fiyat · gecikmeli' : 'Fiyat · son kapanış', lp ? `${N2.format(lp.p)} TL <small class="${lp.chg >= 0 ? 'up' : 'down'}">${lp.chg >= 0 ? '▲' : '▼'} %${N2.format(Math.abs(lp.chg))} · ${esc(lp.time)}</small>` : has(r.px) ? N2.format(r.px) + ' TL' : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? pct(r.ytd) : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2>${starBtn(r.c)}${esc(r.c)}</h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
-    <div class="quote">${quote}</div><p class="note">${lp ? `Gecikmeli fiyat Yahoo Finance'ten alınır ve son resmî kapanışa (${N2.format(r.px)} TL) göre değişimi gösterir. ` : ''}Piyasa değeri ve çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışı${m.priceFetchedAt ? ` (${new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })} itibarıyla alındı; her iş günü kapanıştan sonra yenilenir)` : ''}.${r.kap ? ` <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
+    <div class="quote">${quote}</div><p class="note">${lp ? `Gecikmeli fiyat Yahoo Finance; değişim son kapanışa (${N2.format(r.px)} TL) göre. ` : ''}Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla${m.priceFetchedAt ? ` (alındı ${new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })})` : ''}${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
   // Grouped panels (tabs) instead of one long column of boxes.
   const riskPanel = (h?.w ? `<div class="warn"><b>Veri uyarısı</b>${h.w.map(esc).join('<br>')}</div>` : '') + riskHtml(r) + spkHtml(r);
   const kapPanel = eventsHtml(r) + insiderHtml(r) + buybackHtml(r);
@@ -2693,6 +2693,8 @@ function buildPrompt(r) {
     '', '--- VERİ ---', ...L,
   ].join('\n');
 }
+// The AI prompt asks for these headings in sentence case; older outputs used title case ("Nakit Üretimi").
+const AI_HEADS = new Map(['Özet', 'Büyüme', 'Kârlılık', 'Borç ve likidite', 'Nakit üretimi', 'Riskler', 'Sırada neye bakmalı'].map(h => [h.toLocaleLowerCase('tr-TR'), h]));
 function renderMd(el, text) {
   el.textContent = '';
   let ul = null;
@@ -2704,7 +2706,7 @@ function renderMd(el, text) {
     const line = raw.trim();
     if (!line) { ul = null; continue; }
     const head = line.match(/^#{1,4}\s+(.*)$/), item = line.match(/^[-*•]\s+(.*)$/);
-    if (head) { ul = null; const e = document.createElement('h4'); inline(e, head[1]); el.append(e); }
+    if (head) { ul = null; const e = document.createElement('h4'); inline(e, AI_HEADS.get(head[1].replace(/[*:]/g, '').trim().toLocaleLowerCase('tr-TR')) || head[1]); el.append(e); }
     else if (item) { if (!ul) { ul = document.createElement('ul'); el.append(ul); } const li = document.createElement('li'); inline(li, item[1]); ul.append(li); }
     else { ul = null; const p = document.createElement('p'); inline(p, line); el.append(p); }
   }
