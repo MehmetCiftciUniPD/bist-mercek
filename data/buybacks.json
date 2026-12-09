@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-09T09:34+03:00",
+ "generatedAt": "2026-12-09T18:24+03:00",
  "asOf": "2026-12-09",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1463
+  "records": 1470
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -14685,6 +14685,76 @@
    "summary": "08.12.2026 Tarihli Hisse Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1709016",
    "ratio": 0.107
+  },
+  "1709469": {
+   "codes": [
+    "TABGD"
+   ],
+   "kind": "islem",
+   "date": "2026-12-09T17:42",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709469",
+   "ratio": 0.318
+  },
+  "1709496": {
+   "codes": [
+    "BNTAS"
+   ],
+   "kind": "islem",
+   "date": "2026-12-09T18:10",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709496",
+   "ratio": 0.55026
+  },
+  "1709507": {
+   "codes": [
+    "LMKDC"
+   ],
+   "kind": "islem",
+   "date": "2026-12-09T18:15",
+   "summary": "09.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709507",
+   "ratio": 0.735
+  },
+  "1709508": {
+   "codes": [
+    "GOLDA"
+   ],
+   "kind": "islem",
+   "date": "2026-12-09T18:15",
+   "summary": "Pay Geri Alım Programı Kapsamında Gerçekleştirilen İşlem Hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709508",
+   "ratio": 2.0684
+  },
+  "1709509": {
+   "codes": [
+    "KONKA"
+   ],
+   "kind": "islem",
+   "date": "2026-12-09T18:16",
+   "summary": "Pay Geri Alım Programı Kapsamında Gerçekleştirilen İşlem Hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709509",
+   "ratio": 1.7114
+  },
+  "1709511": {
+   "codes": [
+    "GEDIK"
+   ],
+   "kind": "islem",
+   "date": "2026-12-09T18:16",
+   "summary": "09.12.2026 tarihli pay geri alım işlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709511",
+   "ratio": 5.3526
+  },
+  "1709512": {
+   "codes": [
+    "OFSYM"
+   ],
+   "kind": "islem",
+   "date": "2026-12-09T18:17",
+   "summary": "09.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709512",
+   "ratio": 0.2577
   }
  }
 }

@@ -1,14 +1,14 @@
 {
  "schemaVersion": 1,
  "market": "Eşit ağırlıklı piyasa getirisi: o gün getirisi olan tüm hisselerin ortalaması; ±%25 üstü günlük hareketler veri hatası sayılır.",
- "generatedAt": "2026-12-09T09:28+03:00",
+ "generatedAt": "2026-12-09T18:20+03:00",
  "asOf": "2026-12-08",
  "sources": [
   "KAP Finansal Rapor bildirimleri",
   "Yahoo Finance günlük kapanış"
  ],
  "coverage": {
-  "rows": 10552
+  "rows": 10532
  },
  "validationStatus": "passed",
  "methodologyVersion": "event-study@2",
