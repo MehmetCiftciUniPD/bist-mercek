@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-09T09:10+03:00",
- "asOf": "2026-12-09T06:10+00:00",
+ "generatedAt": "2026-12-09T18:07+03:00",
+ "asOf": "2026-12-09T15:07+00:00",
  "sources": [
   "GitHub Actions planlı çalışmaları"
  ],
  "coverage": {
-  "duties": 2
+  "duties": 3
  },
  "validationStatus": "not_validated",
  "methodologyVersion": "run-plan@1",
@@ -16,6 +16,7 @@
  ],
  "lastRun": {
   "close": "2026-12-08T20:50:24+00:00",
-  "night": "2026-12-09T06:10:58+00:00"
+  "night": "2026-12-09T06:10:58+00:00",
+  "noon": "2026-12-09T15:07:24+00:00"
  }
 }
