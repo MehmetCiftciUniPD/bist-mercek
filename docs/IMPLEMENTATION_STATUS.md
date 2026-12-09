@@ -527,6 +527,14 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-09 21:17 UTC (scheduled; list cut at tablet and laptop widths; views part 2; deployed 20261209-212739)
+- Health: GitHub has fired no BIST scheduled run since 15:07 (15:47, the 16:40 close, 17:47 and 19:47 dropped; the 12-09 close is ~4.5 h late) and no ABD run since 06:49 (eight extra triggers dropped; its 22:17 close is next). Both workflows are active; githubstatus: all systems operational. The data on the site is the 12-08 close plus the 12-09 noon duty. Only an external trigger (owner's decision, open since 12-08) would cover this; no dispatch was sent.
+- Fix and item (Design review 1, views, part 2): the list table overflowed its box at every width from 761 to 1699 px (1024: 1688 px of columns in a 746 px box; 1440: "2026/9 net kâr" cut). Medium columns are now hidden from 761 px (was 1180), "2026/9 net kâr" is a medium column, and the company cell wraps at 1180–1399 as on phones. Measured: table width = box width at 800, 900, 1024, 1180, 1280 and 1440. At ≥1700 all 17 columns still show and scroll (new backlog item).
+- Phone stock file: "← Listeye dön" and "Karşılaştır" on one row above the name (they were stacked beside it and squeezed the sector line).
+- Dark-theme contrast item already met: menu counts 5.7:1, losses 5.9:1.
+- Tests: BIST pytest 275 passed, 3 skipped; Node tests; smoke test; four viewports with no console errors or overflow; axe 0 violations on home and a stock file in dark, light and phone.
+- Next: views part 3 (Portföy Lab inputs, weekly units and card heights, stock file risk grid and label case), then the ≥1700 px column set. Check that the ABD 22:17 close run (if GitHub fires it) writes the held revenue marks.
+
 ## Round 2026-12-09 18:17 UTC (scheduled; sectors view stayed without live prices; views part 1; deployed 20261209-182707)
 - Health: BIST's last scheduled run is 15:07; GitHub dropped 15:47, the 16:40 close slot and 17:47, so the 12-09 close is ~1.5 h late (the next trigger to fire catches it up). ABD: no scheduled run since 06:49; nothing is due before 22:17. No githubstatus incident.
 - Fix: the sectors view did not re-render when `live.json` arrived, so opened directly (`#/sektorler`) its "Günlük" and "Günün en iyileri" columns stayed empty during sessions. `loadLive` now re-renders it; when no sector has a delayed price both columns are hidden. Checked with the published live.json (11 columns) and without it (9).
