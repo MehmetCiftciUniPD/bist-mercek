@@ -527,10 +527,10 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
-## Round 2026-12-10 18:17 UTC (scheduled; keyboard navigation; deployed STAMP)
+## Round 2026-12-10 18:17 UTC (scheduled; keyboard navigation; deployed 20261210-182304)
 - Health: no failed runs; BIST close duty ran at 16:59 UTC (success), data health 29/29. ABD close (22:17) not due yet. This round ran in a new container (repository at /home/user/bist-mercek; feature branch checked out from origin; axe fetched again into the scratchpad).
 - Item: keyboard navigation (backlog). ↑/↓ and Home/End move focus between list rows; ↓ from the search box enters the list and ↑ from the first row returns to it; Enter opens (as before); Esc closes the file and the menu and returns focus to the company's row. "?" (key, or a top-bar button from 900 px) opens a native dialog listing the shortcuts, including the existing "/" and the file's ←/→ tabs. The `tasarim-elestirmeni` agent reviewed it (1440 dark/light, 1024) and its five fixes were applied: button size matches the theme button, even key boxes, darker backdrop in dark theme, shorter copy, dialog spacing with Kapat on the right.
-- Tests: BIST pytest 276 passed, 3 skipped; Node tests; smoke test (its own axe step skipped: axe-core is not a repository dependency here); scripted keyboard walk at 1440 dark and light, 1024 and 390 ("/" → search, ↓ → first row, End → TERA, the 607th row, Enter opens #TUPRS, → moves tabs, Esc closes and focuses TUPRS, "?" opens and Esc closes the dialog); no console errors, scrollWidth = viewport, axe 0 violations with and without the dialog open.
+- Tests: BIST pytest 276 passed, 3 skipped; Node tests; smoke test (its own axe step skipped: axe-core is not a repository dependency here); scripted keyboard walk at 1440 dark and light, 1024 and 390 ("/" → search, ↓ → first row, End → TERA, the 607th row, Enter opens #TUPRS, → moves tabs, Esc closes and focuses TUPRS, "?" opens and Esc closes the dialog); no console errors, scrollWidth = viewport, axe 0 violations with and without the dialog open. The same walk passed on the live site after release.
 - Next: sectors view as a heat map (backlog).
 
 ## Round 2026-12-10 15:17 UTC (scheduled; phone bottom navigation; deployed 20261210-152535)
