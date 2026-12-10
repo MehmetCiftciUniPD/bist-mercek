@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-09T18:24+03:00",
- "asOf": "2026-12-09",
+ "generatedAt": "2026-12-10T02:11+03:00",
+ "asOf": "2026-12-10",
  "sources": [
   "Aracı kurum fikirleri (Paratic, CNBC-e, Foreks)",
   "Yahoo Finance günlük fiyat"
@@ -2012,8 +2012,8 @@
    "url": "https://www.foreks.com/haber/detay/6b179fa75623134edb2d8171/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-isdmr-al-yapi-kredi-yatirim-08-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 2,
-   "result": 8.19
+   "days": 1,
+   "result": -1.65
   },
   "Phillip Capital|CCOLA|2026-12-08|81.6": {
    "broker": "Phillip Capital",
@@ -2059,7 +2059,7 @@
    "url": "https://www.foreks.com/haber/detay/6b18f065c4d49c5a24d4d08b/FRKS/tr/analiz-teknik-bulten-seker-yatirim-09-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": 1.34
   },
   "Şeker Yatırım|CIMSA|2026-12-09|38.64": {
@@ -2090,7 +2090,7 @@
    "url": "https://www.foreks.com/haber/detay/6b18f54b5623134edb2d8e8c/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-bimas-al-yapi-kredi-yatirim-09-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": 1.34
   }
  }

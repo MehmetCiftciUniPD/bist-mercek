@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-09T18:20+03:00",
+ "generatedAt": "2026-12-10T02:09+03:00",
  "asOf": "2026-12-09",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 993
+  "records": 995
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -25187,6 +25187,81 @@
    "text": "09/12/2026 - 09/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 28,38 - 28,76 TL fiyat aralığından 52.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 09/12/2026 tarihi itibariyle %38,42 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "price": 28.76,
    "offExchange": false
+  },
+  "1709585": {
+   "codes": [
+    "ATLAS"
+   ],
+   "published": "2026-12-09T20:11",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709585",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-09",
+     "buy": 0.0,
+     "sell": 600000.0,
+     "start": 5265000.73,
+     "end": 4665000.73,
+     "startPct": 0.98,
+     "endPct": 0.86
+    }
+   ],
+   "text": "09.12.2026 tarihinde Metro Ticari ve Mali Yatırımlar Holding A.Ş. (METRO) payları ile ilgili olarak 7,38-7,42 TL fiyat aralığından 600.000-TL toplam nominal tutarlı Satım işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte Metro Ticari ve Mali Yatırımlar Holding A.Ş. (METRO) sermayesindeki paylarımız 09.12.2026 tarihi itibariyle % 0,86 olmuştur. Kamuoyuna duyurulur. Saygılarımızla. Bu açıklamamızın İngilizce çevirisi eş anlı kamuya açıklanmış olup, açıklama metinlerinde herhangi bir farklılık olması durumunda Türkçe açıklama esas kabul edilecektir. On 09.12.2026, our Company sold s",
+   "price": -7.42,
+   "targets": [
+    "METRO"
+   ]
+  },
+  "1709589": {
+   "codes": [
+    "MTRYO"
+   ],
+   "published": "2026-12-09T20:30",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709589",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-08",
+     "buy": 0.0,
+     "sell": 125000.0,
+     "start": 5443592.2,
+     "end": 5318592.2,
+     "startPct": 1.01,
+     "endPct": 0.98
+    },
+    {
+     "date": "2026-12-08",
+     "buy": 0.0,
+     "sell": 125000.0,
+     "start": 5443592.2,
+     "end": 5318592.2,
+     "startPct": 1.01,
+     "endPct": 0.98
+    },
+    {
+     "date": "2026-12-09",
+     "buy": 0.0,
+     "sell": 600000.0,
+     "start": 5318592.2,
+     "end": 4718592.2,
+     "startPct": 0.98,
+     "endPct": 0.87
+    },
+    {
+     "date": "2026-12-09",
+     "buy": 0.0,
+     "sell": 600000.0,
+     "start": 5318592.2,
+     "end": 4718592.2,
+     "startPct": 0.98,
+     "endPct": 0.87
+    }
+   ],
+   "text": "08.12.2026 tarihinde Metro Ticari ve Mali Yatırımlar Holding A.Ş. (METRO) payları ile ilgili olarak 7,54-7,80 TL fiyat aralığından 125.000-TL ve 09.12.2026 tarihinde Metro Ticari ve Mali Yatırımlar Holding A.Ş. (METRO) payları ile ilgili olarak 7,34-7,51 TL fiyat aralığından 600.000-TL toplam nominal tutarlı Satım işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte Metro Ticari ve Mali Yatırımlar Holding A.Ş. (METRO) sermayesindeki paylarımız 09.12.2026 tarihi itibariyle % 0,87 olmuştur. Kamuoyuna duyurulur. Saygılarımızla. Bu açıklamamızın İngilizce çevirisi eş anlı kamuya açıklan",
+   "price": -7.8,
+   "targets": [
+    "METRO"
+   ]
   }
  }
 }
