@@ -311,6 +311,18 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   .back { display: block; }
 }
 @media (min-width: 761px) and (max-width: 1699px) { .hide-m { display: none; } }
+/* Wide screens: the list box is 736-1186 px while all columns need ~1680 px. Columns drop by priority as the box
+   narrows (container query; .register is a container only from 1700 px, so the rules above keep working below). */
+@media (min-width: 1700px) { .register { container: reg / inline-size; } }
+@container reg (max-width: 1679px) { .cq9 { display: none; } }
+@container reg (max-width: 1483px) { .cq8 { display: none; } }
+@container reg (max-width: 1277px) { .cq7 { display: none; } }
+@container reg (max-width: 1148px) { .cq6 { display: none; } }
+@container reg (max-width: 1046px) { .cq5 { display: none; } }
+@container reg (max-width: 989px) { .cq4 { display: none; } }
+@container reg (max-width: 838px) { .cq3 { display: none; } }
+@container reg (max-width: 777px) { .cq2 { display: none; } }
+@container reg (max-width: 668px) { .cq1 { display: none; } }
 /* List beside the open file on small laptops: wrap the company cell as on phones so the visible columns fit. */
 @media (min-width: 1180px) and (max-width: 1399px) { .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 4px 0 0; } }
 @media (max-width: 760px) { .hide-s { display: none; } .file-head { flex-direction: column-reverse; align-items: stretch; gap: 10px; } .file-act { justify-content: space-between; } .file-act .back { order: -1; } .file-head h2 { font-size: 28px; } .co span { max-width: 15ch; } .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 4px 0 0; } }
@@ -2035,22 +2047,22 @@ const SCREENS = [
 ];
 const COLS = [
   ['c', 'Şirket', 'l', r => r.c],
-  ['s', 'Sektör', 'l hide-s hide-m', r => r.s || ''],
+  ['s', 'Sektör', 'l hide-s hide-m cq4', r => r.s || ''],
   ['px', 'Fiyat', '', r => livePrice(r)?.p ?? r.px],
   ['chg', 'Günlük', '', r => livePrice(r)?.chg ?? null],
-  ['mc', 'Piyasa değeri', 'hide-s hide-m', r => r.mc],
-  ['bbr', 'Geri alım / sermaye', 'hide-s hide-m', r => recentBuyback(r) ? r.bbr ?? null : null],
-  ['fhc', 'Fonlardaki pay', 'hide-s hide-m', r => r.fh ? r.fh.capital : null],
+  ['mc', 'Piyasa değeri', 'hide-s hide-m cq1', r => r.mc],
+  ['bbr', 'Geri alım / sermaye', 'hide-s hide-m cq7', r => recentBuyback(r) ? r.bbr ?? null : null],
+  ['fhc', 'Fonlardaki pay', 'hide-s hide-m cq6', r => r.fh ? r.fh.capital : null],
   ['dd', 'Zirveden', 'hide-s', r => drawdown(r)],
-  ['usd', '1 yıl ($)', 'hide-s hide-m', r => r.perf?.usd ?? null],
+  ['usd', '1 yıl ($)', 'hide-s hide-m cq3', r => r.perf?.usd ?? null],
   ['smcT', 'Eğilim', 'hide-s', r => r.smc ? r.smc.trend : null],
-  ['pe', 'F/K', 'hide-s hide-m', r => r.pe],
-  ['pb', 'PD/DD', 'hide-s hide-m', r => r.pb],
-  ['f', 'F-Skor', 'hide-s hide-m', r => r.sc?.f?.n === 9 ? r.sc.f.score : null],
-  ['rev', '2026/9 hasılat', 'hide-s hide-m', r => r.d.rev],
-  ['ni', '2026/9 net kâr', 'hide-s hide-m', r => r.d.ni],
-  ['spark', 'Net kâr 2020–25', 'hide-s hide-m', null],
-  ['last', 'Son dönem', 'hide-s hide-m', r => r.d.last || ''],
+  ['pe', 'F/K', 'hide-s hide-m cq2', r => r.pe],
+  ['pb', 'PD/DD', 'hide-s hide-m cq2', r => r.pb],
+  ['f', 'F-Skor', 'hide-s hide-m cq5', r => r.sc?.f?.n === 9 ? r.sc.f.score : null],
+  ['rev', '2026/9 hasılat', 'hide-s hide-m cq8', r => r.d.rev],
+  ['ni', '2026/9 net kâr', 'hide-s hide-m cq8', r => r.d.ni],
+  ['spark', 'Net kâr 2020–25', 'hide-s hide-m cq9', null],
+  ['last', 'Son dönem', 'hide-s hide-m cq9', r => r.d.last || ''],
 ];
 
 function at(r, field, period) {
@@ -2114,10 +2126,10 @@ function renderRegister() {
     `<th class="${cls}" data-k="${k}"${get ? ' tabindex="0"' : ''}${state.sort === k ? ` aria-sort="${state.dir < 0 ? 'descending' : 'ascending'}"` : ''}>${label}${state.sort === k ? (state.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('');
   const rowHtml = r => `<tr data-c="${esc(r.c)}" tabindex="0" aria-selected="${selected === r}">
     <td class="co">${starBtn(r.c)}<b>${esc(r.c)}</b>${recentBuyback(r) ? '<span class="flag bb" title="Son bir ayda pay geri alımı">geri alım</span>' : ''}${fundBuy(r) ? '<span class="flag bb" title="Fon tasfiyesinden borsa dışı alım">fondan alım</span>' : ''}${fundCandidate(r) ? '<span class="flag" title="Tasfiyedeki fonlarda payı var, alım bildirimi yok">aday</span>' : ''}${insiderBuy(r) ? '<span class="flag bb" title="Son 30 günde yönetici/hakim ortak net alımı">patron alımı</span>' : ''}${isHigh(r) ? '<span class="flag bad" title="Yüksek risk işareti">risk</span>' : ''}${r.h?.w ? '<span class="flag" title="Veri uyarısı">uyarı</span>' : ''}<span>${esc(r.sn || r.n)}</span></td>
-    <td class="l sec hide-s hide-m">${esc(r.s || '')}</td>
-    <td class="live">${priceCell(r)}</td><td>${chgCell(r)}</td><td class="hide-s hide-m">${cell(r.mc)}</td><td class="hide-s hide-m">${recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH}</td><td class="hide-s hide-m">${has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH}</td><td class="hide-s">${has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">${sPct(drawdown(r), 0).replace('+', '')}</span>` : DASH}</td><td class="hide-s hide-m">${has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">${sPct(r.perf.usd * 100, 0)}</span>` : DASH}</td><td class="hide-s">${trendPill(r.smc)}</td><td class="hide-s hide-m">${ratio(r.pe)}</td><td class="hide-s hide-m">${ratio(r.pb)}</td><td class="hide-s hide-m">${r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH}</td>
-    <td class="hide-s hide-m">${cell(r.d.rev)}</td><td class="hide-s hide-m">${cell(r.d.ni)}</td>
-    <td class="hide-s hide-m">${spark(r)}</td><td class="num hide-s hide-m">${r.d.last ? esc(r.d.last) : DASH}</td></tr>`;
+    <td class="cq4 l sec hide-s hide-m">${esc(r.s || '')}</td>
+    <td class="live">${priceCell(r)}</td><td>${chgCell(r)}</td><td class="cq1 hide-s hide-m">${cell(r.mc)}</td><td class="cq7 hide-s hide-m">${recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH}</td><td class="cq6 hide-s hide-m">${has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH}</td><td class="hide-s">${has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">${sPct(drawdown(r), 0).replace('+', '')}</span>` : DASH}</td><td class="cq3 hide-s hide-m">${has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">${sPct(r.perf.usd * 100, 0)}</span>` : DASH}</td><td class="hide-s">${trendPill(r.smc)}</td><td class="cq2 hide-s hide-m">${ratio(r.pe)}</td><td class="cq2 hide-s hide-m">${ratio(r.pb)}</td><td class="cq5 hide-s hide-m">${r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH}</td>
+    <td class="cq8 hide-s hide-m">${cell(r.d.rev)}</td><td class="cq8 hide-s hide-m">${cell(r.d.ni)}</td>
+    <td class="cq9 hide-s hide-m">${spark(r)}</td><td class="cq9 num hide-s hide-m">${r.d.last ? esc(r.d.last) : DASH}</td></tr>`;
   $('register').innerHTML = list.length
     ? `<table><thead><tr>${head}</tr></thead><tbody>${list.slice(0, REG_FIRST).map(rowHtml).join('')}</tbody></table>`
     : '<div class="empty">Bu aramaya uyan şirket yok. Filtreleri gevşetin.</div>';

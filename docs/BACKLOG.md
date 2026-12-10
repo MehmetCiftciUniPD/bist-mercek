@@ -45,8 +45,10 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       1180; "2026/9 net kâr" hidden too; company cell wraps at 1180–1399);
       phone stock file: "← Listeye dön" and "Karşılaştır" on one row above the
       name. Dark-theme contrast already met 4.5:1 (counts 5.7, losses 5.9).
-- [ ] List at ≥1700 px: all 17 columns show and the table (1688 px) scrolls
-      in a 736–851 px box; choose a wide-screen column set.
+- [x] (2026-12-10) List at ≥1700 px: columns drop by priority as the list box
+      narrows (container query on `.register`, only from 1700 px): market cap,
+      F/K and PD/DD, 1 yıl ($), sector, F-Skor, funds, buyback, 2026/9
+      figures, then the sparkline and last period. Fits at 1700–3200 px.
 - [x] (2026-12-10) Design review 1, views, part 3: quant risk figures as a
       label/value grid; sentence-case labels (the quote, tile and filter labels
       were uppercased by CSS); Portföy Lab risk-free rate and scenario shocks
