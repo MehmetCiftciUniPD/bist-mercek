@@ -2,7 +2,7 @@
 // fresh first and falls back to the last copy only when offline.
 // Bump on every change of the data layout: old caches are deleted on activate,
 // so files from different releases are never mixed offline.
-const CACHE = 'bilanco-v9';   // v9: live.json carries the delayed BIST 100 level; v8: buyback start wording and index start; v7: the official close supersedes a same-day delayed quote; v6: rows carry the latest split day (spl); v5: older buybacks/insider trades and fund/SPK texts moved to co/; v4: delayed-price wording (no 15-minute schedule); v3: insider texts, Piotroski items and the report feed moved out of data.json
+const CACHE = 'bilanco-v10';   // v10: the full score card moved to co/ (data.json keeps list_card); v9: live.json carries the delayed BIST 100 level; v8: buyback start wording and index start; v7: the official close supersedes a same-day delayed quote; v6: rows carry the latest split day (spl); v5: older buybacks/insider trades and fund/SPK texts moved to co/; v4: delayed-price wording (no 15-minute schedule); v3: insider texts, Piotroski items and the report feed moved out of data.json
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './icon-192.png']))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
