@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-10T14:35+03:00",
- "asOf": "2026-12-10T11:35+00:00",
+ "generatedAt": "2026-12-10T19:59+03:00",
+ "asOf": "2026-12-10T16:59+00:00",
  "sources": [
   "GitHub Actions planlı çalışmaları"
  ],
@@ -15,7 +15,7 @@
   "Görevin başladığı zamandır, başarıyla bittiği değil."
  ],
  "lastRun": {
-  "close": "2026-12-09T22:45:53+00:00",
+  "close": "2026-12-10T16:59:56+00:00",
   "night": "2026-12-10T06:26:14+00:00",
   "noon": "2026-12-10T11:35:01+00:00"
  }
