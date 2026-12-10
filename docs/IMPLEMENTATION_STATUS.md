@@ -527,6 +527,12 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-10 03:17 UTC (scheduled; wide-screen list columns; deployed 20261210-032700)
+- Health: GitHub fired no run since BIST 23:41 and ABD 21:30. BIST's night duty (02:23) is ~1 h late; ABD's 12-09 close (22:17) ~5 h late. Workflows active; nothing in the repository to fix.
+- Item: list at ≥1700 px. All 17 columns (~1680 px) showed in a 736–1186 px box and scrolled. `.register` is a size container from 1700 px; columns drop by priority as the box narrows (`cq1`–`cq9`: market cap; F/K and PD/DD; 1 yıl ($); sector; F-Skor; funds; buyback; 2026/9 revenue and net income; sparkline and last period). Thresholds are the measured cumulative widths. Below 1700 px nothing changes (no container, so the rules do not apply).
+- Tests: BIST pytest 275 passed, 3 skipped; Node tests; smoke test; table width equals box width at 800–3200 px; sorting by a visible column keeps header and cells aligned (9 at 1920, 12 at 2560); axe 0 violations at 1920 dark and light, 2560, and the standard viewports.
+- Next: stock file as tabs is done already (the file has tabs); next backlog items are the daily price chart in the stock file and splitting `data.json`. Check the ABD 12-09 close run (held revenue marks) once GitHub fires it.
+
 ## Round 2026-12-10 00:17 UTC (scheduled; views part 3; deployed 20261210-002505)
 - Health:
   - BIST: GitHub resumed. The 22:45 run did the 12-09 close (6 h late) and 23:41 found nothing due; 29/29.
