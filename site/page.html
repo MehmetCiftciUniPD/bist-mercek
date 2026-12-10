@@ -327,6 +327,17 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 @media (min-width: 1180px) and (max-width: 1399px) { .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 4px 0 0; } }
 @media (max-width: 760px) { .hide-s { display: none; } .file-head { flex-direction: column-reverse; align-items: stretch; gap: 10px; } .file-act { justify-content: space-between; } .file-act .back { order: -1; } .file-head h2 { font-size: 28px; } .co span { max-width: 15ch; } .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 4px 0 0; } }
 @media (prefers-reduced-motion: no-preference) { .register tbody tr, .chip { transition: background .12s; } }
+.feed-ev td.nowrap { white-space: nowrap; }
+/* Akış notices: one card per row on phones instead of a tall, narrow table. */
+@media (max-width: 760px) {
+  .feed-ev { overflow: visible; }
+  .feed-ev table, .feed-ev tbody { display: block; min-width: 0; }
+  .feed-ev thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .feed-ev tbody tr { display: grid; grid-template-columns: auto auto 1fr auto; gap: 4px 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .feed-ev tbody td { display: block; padding: 0; border: 0; }
+  .feed-ev tbody td:nth-child(4) { grid-column: 1 / -1; grid-row: 2; }
+  .feed-ev tbody td:nth-child(5) { grid-column: 4; grid-row: 1; }
+}
 </style>
 
 <div class="app">
@@ -583,6 +594,42 @@ const codeBtnsAll = list => list.length ? `<div class="codes">${list.map(c => `<
 const codeBtns = codeBtnsAll;
 const pctCell = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPct(v, 1)}</span>` : DASH;
 
+// --- Akış: one time-ordered table of the collected notices -------------------
+const FEED_TYPES = [['bb', 'Geri alım'], ['fund', 'Fondan alım'], ['ins', 'Patron işlemi'], ['div', 'Temettü'], ['cap', 'Sermaye'],
+  ['rep', 'Finansal rapor'], ['cb', 'Devre kesici'], ['spk', 'SPK']];
+let feedType = '', feedDays = 7;
+function feedEvents(days) {
+  const from = daysAgo(days), ev = [], add = (t, c, k, tag, detail, url) => { if (t && t.slice(0, 10) >= from) ev.push({ t, c, k, tag, detail, url }); };
+  const num4 = v => v.toLocaleString('tr-TR', { maximumFractionDigits: 4 });
+  for (const r of rows) {
+    for (const x of r.bb || []) add(x.d, r.c, 'bb', pill('', 'Geri alım'), `${esc(x.s)}${has(x.r) ? ` · toplam %${N2.format(x.r)}` : ''}`, x.u);
+    for (const x of r.ft || []) if (x.kind === 'purchase') add(x.date, r.c, 'fund', pill('good', 'Fondan alım'), has(x.price) ? `${N2.format(x.price)} TL` : '', x.url);
+    for (const x of r.ins || []) { const buy = (x.buy || 0) >= (x.sell || 0); add(x.date, r.c, 'ins', pill(buy ? 'good' : 'bad', buy ? 'Patron alışı' : 'Patron satışı'), `${esc(x.who || '')} ${N0.format(Math.max(x.buy || 0, x.sell || 0))} adet`, x.url); }
+    for (const x of r.ev_dividends || []) add(x.date, r.c, 'div', pill(x.decision === 'dağıtım' ? 'good' : '', 'Temettü'), `${esc(x.summary || '')}${has(x.grossPerShare) ? ` · pay başı brüt ${num4(x.grossPerShare)} TL` : ''}`, x.url);
+    for (const x of r.ev_capital || []) add(x.date, r.c, 'cap', pill('', x.type === 'bedelsiz' ? 'Bedelsiz' : x.type === 'bedelli' ? 'Bedelli' : 'Sermaye'), `${esc(x.summary || '')}${has(x.bonusPct) ? ` · bedelsiz %${N2.format(x.bonusPct)}` : ''}${has(x.rightsPct) ? ` · bedelli %${N2.format(x.rightsPct)}` : ''}`, x.url);
+    for (const d of r.rep?.recent || []) add(d, r.c, 'rep', pill('', 'Finansal rapor'), d === r.rep.date ? `${r.rep.year} ${esc(r.rep.rule || '')}` : '', d === r.rep.date ? r.rep.url : null);
+    if (r.cb?.last) add(r.cb.last, r.c, 'cb', pill('bad', 'Devre kesici'), `son tetiklenme; 30 günde ${r.cb.n30} kez`, null);
+    for (const x of r.spk || []) add(x.date, r.c, 'spk', pill('bad', 'SPK'), `Bülten ${esc(x.bulletin)}: ${esc(x.type)}${x.persons ? `, ${x.persons} kişi` : ''}${x.ban ? `, ${esc(x.ban)}` : ''}`, x.url);
+    for (const x of r.ev_spk || []) add(x.date, r.c, 'spk', pill('bad', 'SPK'), esc(x.summary || 'SPK tedbir kararı'), x.url);
+  }
+  return ev.sort((a, b) => b.t.localeCompare(a.t) || a.c.localeCompare(b.c));
+}
+function drawFeedEvents() {
+  const box = $('feedEv'); if (!box) return;
+  const all = feedEvents(feedDays), count = k => all.filter(e => e.k === k).length;
+  if (feedType && !count(feedType)) feedType = '';
+  // Circuit breakers are not notices and only the last one per share is kept: listed on their own button only.
+  const notices = all.filter(e => e.k !== 'cb'), ev = feedType ? all.filter(e => e.k === feedType) : notices;
+  const when = t => `${t.slice(8, 10)}.${t.slice(5, 7)}${t.length > 10 ? ' ' + t.slice(11, 16) : ''}`;   // a seven-day window: no year
+  const link = u => u ? `<a href="${esc(u)}" target="_blank" rel="noreferrer">${/spk\.gov\.tr/.test(u) ? 'Bülten' : 'KAP'} ↗</a>` : '';
+  box.innerHTML = `<h3>Bildirimler <span class="dash" style="font-size:13px">(${ev.length})</span></h3>
+    <div class="seg" role="group" aria-label="Dönem">${[[2, 'Son 2 gün'], [7, 'Son 7 gün']].map(([d, t]) => `<button type="button" data-fdays="${d}" aria-pressed="${feedDays === d}">${t}</button>`).join('')}</div>
+    <div class="chips" role="group" aria-label="Olay türü"><button class="chip" type="button" data-ftype="" aria-pressed="${!feedType}">Tüm bildirimler ${notices.length}</button>${FEED_TYPES.filter(([k]) => count(k)).map(([k, t]) => `<button class="chip" type="button" data-ftype="${k}" aria-pressed="${feedType === k}">${t} ${count(k)}</button>`).join('')}</div>
+    <div class="scroll feed-ev"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">Hisse</th><th class="l">Olay</th><th class="l">Ayrıntı</th><th><span class="sr">Bağlantı</span></th></tr></thead><tbody>${ev.slice(0, 300).map(e => `<tr><td class="l num nowrap">${esc(when(e.t))}</td><td class="l"><button class="cmp-add" type="button" data-open="${esc(e.c)}">${esc(e.c)}</button></td><td class="l">${e.tag}</td><td class="l wrap">${e.detail}</td><td>${link(e.url)}</td></tr>`).join('') || '<tr><td class="l" colspan="5">Bu dönemde bu türde bildirim yok.</td></tr>'}</tbody></table></div>
+    <p class="note">${ev.length > 300 ? 'İlk 300 bildirim gösteriliyor. ' : ''}Toplanan KAP bildirimleri (geri alım, fon alımı, yönetici işlemi, temettü, sermaye, finansal rapor, SPK tedbiri) ve SPK bültenleri; saat varsa bildirim saatidir. Devre kesiciler bildirim değildir ve "Tüm bildirimler"e girmez; her hisse için yalnızca son tetiklenme günü tutulur.</p>`;
+  box.querySelectorAll('[data-fdays]').forEach(b => b.onclick = () => { feedDays = +b.dataset.fdays; drawFeedEvents(); });
+  box.querySelectorAll('[data-ftype]').forEach(b => b.onclick = () => { feedType = b.dataset.ftype; drawFeedEvents(); });
+}
 function renderFeed() {
   const S = DATA.meta.summary, f = S?.facts;
   let html = '<h2>Akış</h2>';
@@ -605,15 +652,7 @@ function renderFeed() {
       <div class="card"><h4>Temettü ve bedelsiz kararları (30 gün)</h4>${codeBtns(rows.filter(r => [...(r.ev_dividends || []).filter(x => x.decision === 'dağıtım'), ...(r.ev_capital || []).filter(x => x.type === 'bedelsiz')].some(x => x.date.slice(0, 10) >= daysAgo(30))).map(r => r.c))}</div>
     </div>`;
   }
-  // Event list from the company data
-  const from = daysAgo(7), ev = [];
-  for (const r of rows) {
-    for (const x of r.bb || []) if (x.d.slice(0, 10) >= from) ev.push([x.d.slice(0, 10), r.c, pill('', 'Geri alım'), `${esc(x.s)}${has(x.r) ? ` · toplam %${N2.format(x.r)}` : ''}`, x.u]);
-    for (const x of r.ft || []) if (x.kind === 'purchase' && x.date.slice(0, 10) >= from) ev.push([x.date.slice(0, 10), r.c, pill('good', 'Fondan alım'), has(x.price) ? `${N2.format(x.price)} TL` : '', x.url]);
-    for (const x of r.ins || []) if (x.date >= from) ev.push([x.date, r.c, pill((x.buy || 0) >= (x.sell || 0) ? 'good' : 'bad', (x.buy || 0) >= (x.sell || 0) ? 'Patron alışı' : 'Patron satışı'), `${esc(x.who || '')} ${N0.format(Math.max(x.buy || 0, x.sell || 0))} adet`, x.url]);
-  }
-  ev.sort((a, b) => b[0].localeCompare(a[0]) || a[1].localeCompare(b[1]));
-  html += `<h3>Son 7 günün bildirimleri <span class="dash" style="font-size:13px">(${ev.length})</span></h3><div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">Hisse</th><th class="l">Olay</th><th class="l">Ayrıntı</th><th><span class="sr">Bağlantı</span></th></tr></thead><tbody>${ev.slice(0, 300).map(e => `<tr><td class="l num">${esc(new Date(e[0]).toLocaleDateString('tr-TR'))}</td><td class="l"><button class="cmp-add" type="button" data-open="${esc(e[1])}">${esc(e[1])}</button></td><td class="l">${e[2]}</td><td class="l wrap">${e[3]}</td><td><a href="${esc(e[4])}" target="_blank" rel="noreferrer">KAP ↗</a></td></tr>`).join('')}</tbody></table></div>`;
+  html += '<div id="feedEv"></div>';
   // Performance after events
   const perf = [];
   for (const r of rows) {
@@ -627,6 +666,7 @@ function renderFeed() {
     <div class="scroll" style="margin-top:10px"><table class="ledger"><thead><tr><th class="l">Olay</th><th class="l">Hisse</th><th class="l">Tarih</th><th>O günkü fiyat</th><th>Son fiyat</th><th>Değişim</th></tr></thead><tbody>${perf.sort((a, b) => (b[4] / b[3]) - (a[4] / a[3])).map(x => `<tr><td class="l">${x[0]}</td><td class="l"><button class="cmp-add" type="button" data-open="${esc(x[1])}">${esc(x[1])}</button></td><td class="l num">${esc(new Date(x[2]).toLocaleDateString('tr-TR'))}</td><td class="num">${N2.format(x[3])}</td><td class="num">${N2.format(x[4])}</td><td>${pctCell((x[4] / x[3] - 1) * 100)}</td></tr>`).join('')}</tbody></table></div>
     <p class="note">Fondan alımda alım fiyatı bildirimden, geri alımda başlangıç fiyatı ilk bildirim gününe kadarki son haftalık kapanıştır (bildirim hafta içindeyse önceki cuma). Temettü ve enflasyon etkisi dahil değil; geçmiş fiyat hareketi gelecek için bir gösterge değildir.</p>`;
   $('viewFeed').innerHTML = html;
+  drawFeedEvents();
   // The market over the same windows: a rising index lifts every average above. BIST 100 weekly closes from the
   // event's week; it ends at the delayed index level in live.json when that is newer than the last weekly close (the
   // weekly series is refreshed on Saturdays, the share prices above are today's), else at the last weekly close.

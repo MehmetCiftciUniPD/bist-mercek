@@ -72,9 +72,12 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       figures it reads (`site.list_card`). 1.75 MB → 1.47 MB (gzip 460 → 382 KB).
       The Skor kartı and Değerleme tabs show "Yükleniyor…" until the file
       arrives, and the AI analysis waits for it.
-- [ ] "Canlı KAP" view: last 2 days of all collected KAP events in one
-      time-ordered table with type filters (buyback, insider, fund, dividend,
-      capital, report, circuit breaker, SPK).
+- [x] (2026-12-10) "Canlı KAP": the Akış view's notice table (it had buybacks,
+      fund purchases and insider trades) now also lists dividends, capital,
+      financial reports and SPK (bulletins and KAP measures), ordered by notice
+      time, with Son 2 gün / Son 7 gün and type buttons with counts. Circuit
+      breakers have their own button only (not notices; one last day per share).
+      On phones each notice is a two-line card.
 - [ ] Phone: bottom navigation bar (Hisseler, Akış, Haftalık, Faktörler,
       Menü) instead of only the drawer.
 - [ ] Keyboard: ↑/↓ moves through the list, Enter opens, Esc closes; show the
