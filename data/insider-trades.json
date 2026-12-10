@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-10T09:45+03:00",
+ "generatedAt": "2026-12-10T14:56+03:00",
  "asOf": "2026-12-10",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1011
+  "records": 1015
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -25672,6 +25672,100 @@
    "role": "YÖNETİM KURULU BAŞKAN VEKİLİ",
    "text": "08/12/2026 ve 09/12/2026 tarihlerinde BLUME METAL KİMYA A.Ş. payları ile ilgili olarak 29.72 TL fiyat ortalamasından 6.970.000 TL değeri olan 234.497 LOT hisse senedi alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte şirket sermayesindeki paylarım/oy haklarım 09/12/2026 tarihi itibari ile 18.740.000 lot ile %10.726 sınırına ulaşmıştır.",
    "price": 29.72,
+   "offExchange": false
+  },
+  "1709742": {
+   "codes": [
+    "RUZYE"
+   ],
+   "published": "2026-12-10T12:02",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709742",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-10",
+     "buy": 750000.0,
+     "sell": 0.0,
+     "start": 94880940.0,
+     "end": 95630940.0,
+     "startPct": 34.5,
+     "endPct": 34.77
+    }
+   ],
+   "who": "MEHMED NUREDDİN ÇEVİK",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "10/12/2026 - 10/12/2026 tarihinde RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 3,99 - 4,13 TL fiyat aralığından 750.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 10/12/2026 tarihi itibariyle %34,77 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 4.13,
+   "offExchange": false
+  },
+  "1709749": {
+   "codes": [
+    "DOFRB"
+   ],
+   "published": "2026-12-10T12:19",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709749",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-10",
+     "buy": 200000.0,
+     "sell": 0.0,
+     "start": 88396500.0,
+     "end": 88596500.0,
+     "startPct": 57.03,
+     "endPct": 57.16
+    }
+   ],
+   "text": "Şirket ortağımız ve Yönetim Kurulu Başkanımız Sayın Mustafa Mertcan, 10.12.2026 tarihinde DOF Robotik Sanayi A.Ş. (DOFRB) paylarından 47,22 TL – 47,28 TL fiyat aralığında (ağırlıklı ortalama 47,2500 TL) toplam 200.000 TL nominal değerli payı, 9.450.000,00 TL işlem bedeli karşılığında satın aldığını Şirketimize bildirmiştir. Sayın Mustafa Mertcan tarafından daha önce 09.10.2026 tarihinde 50.000 TL, 23.10.2026 tarihinde 100.000 TL, 20.11.2026 tarihinde 191.500 TL ve 04.12.2026 tarihinde 55.000 TL nominal değerli pay alımı gerçekleştirildiği dikkate alındığında, söz konusu beş farklı tarihte gerç",
+   "price": 47.25,
+   "amount": 9450000.0
+  },
+  "1709757": {
+   "codes": [
+    "LXGYO"
+   ],
+   "published": "2026-12-10T12:43",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709757",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-08",
+     "buy": 87500.0,
+     "sell": 0.0,
+     "start": 62232531.0,
+     "end": 62320031.0,
+     "startPct": 18.86,
+     "endPct": 18.88
+    }
+   ],
+   "who": "CEMAL SÜLEYMAN",
+   "role": "Yönetim Kurulu Başkan Vekili",
+   "text": "08/12/2026 - 08/12/2026 tarihinde LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 4,28 - 4,29 TL fiyat aralığından 87.500 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 08/12/2026 tarihi itibariyle %18,88 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 4.29,
+   "offExchange": false
+  },
+  "1709759": {
+   "codes": [
+    "DOFRB"
+   ],
+   "published": "2026-12-10T12:48",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709759",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-10",
+     "buy": 200000.0,
+     "sell": 0.0,
+     "start": 88396500.0,
+     "end": 88596500.0,
+     "startPct": 57.03,
+     "endPct": 57.16
+    }
+   ],
+   "who": "MUSTAFA MERTCAN",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "10.12.2026 tarihinde DOF ROBOTİK SANAYİ A.Ş. (DOFRB) paylarında 47,22 TL – 47,28 TL fiyat aralığından, toplam 200.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Söz konusu işlemin toplam alış bedeli 9.450.000,00 TL’dir. Bu işlemle birlikte DOF ROBOTİK SANAYİ A.Ş. sermayesindeki pay oranım %57,16’ya, oy hakkı oranım ise %59,77’ye ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 47.28,
    "offExchange": false
   }
  }
