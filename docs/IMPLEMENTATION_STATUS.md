@@ -527,6 +527,19 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-10 00:17 UTC (scheduled; views part 3; deployed 20261210-002505)
+- Health:
+  - BIST: GitHub resumed. The 22:45 run did the 12-09 close (6 h late) and 23:41 found nothing due; 29/29.
+  - ABD: the 21:30 run found nothing due (before the 22:17 slot); the 12-09 close has not run yet (no trigger since).
+- Item: Design review 1, views, part 3 (`site/page.html`):
+  - quant risk figures as a label/value grid (`.kv`, two columns on desktop, one on phones);
+  - sentence-case labels: the quote, tile and filter labels were uppercased by CSS;
+  - Portföy Lab risk-free rate and scenario shocks are text inputs with a decimal comma (parsers already accepted a comma);
+  - amounts keep their unit on the same line (no-break space in `money`, the fund amounts, TCMB flows and the portfolio ledger).
+  - Already met, no change: the lab's empty state is one sentence; cards in a row share a height.
+- Tests: BIST pytest 275 passed, 3 skipped; Node tests; smoke test; four viewports with no console errors (the only local 404 is the ABD lab file, served on the live origin only); axe 0 violations on a stock file and Portföy Lab in dark, light and phone.
+- Next: the ≥1700 px list column set; then the backlog's stock file tabs item. Check the ABD 12-09 close run (held revenue marks) once GitHub fires it.
+
 ## Round 2026-12-09 21:17 UTC (scheduled; list cut at tablet and laptop widths; views part 2; deployed 20261209-212739)
 - Health: GitHub has fired no BIST scheduled run since 15:07 (15:47, the 16:40 close, 17:47 and 19:47 dropped; the 12-09 close is ~4.5 h late) and no ABD run since 06:49 (eight extra triggers dropped; its 22:17 close is next). Both workflows are active; githubstatus: all systems operational. The data on the site is the 12-08 close plus the 12-09 noon duty. Only an external trigger (owner's decision, open since 12-08) would cover this; no dispatch was sent.
 - Fix and item (Design review 1, views, part 2): the list table overflowed its box at every width from 761 to 1699 px (1024: 1688 px of columns in a 746 px box; 1440: "2026/9 net kâr" cut). Medium columns are now hidden from 761 px (was 1180), "2026/9 net kâr" is a medium column, and the company cell wraps at 1180–1399 as on phones. Measured: table width = box width at 800, 900, 1024, 1180, 1280 and 1440. At ≥1700 all 17 columns still show and scroll (new backlog item).
