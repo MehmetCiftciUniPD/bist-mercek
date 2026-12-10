@@ -50,3 +50,13 @@ def test_last_split_is_the_latest_real_share_change(site):
     # 20137 = 2025-02-17; 20400 = 2025-11-07. A ratio of 1 (or none) is no share change.
     assert site.last_split([[20137, 5.0], [20400, 1.0], [20300, 0.5]]) == '2025-07-31'
     assert site.last_split([[20400, 1.0]]) is None and site.last_split(None) is None
+
+
+def test_list_card_keeps_only_what_the_list_reads(site):
+    card = {'t': 'industrial', 'year': '2026/9', 'f': {'n': 9, 'score': 7, 'items': [{'k': 'roa'}]},
+            'z': {'z': 2.9, 'zone': 'safe', 'parts': [1, 2]}, 'lev': {'ratio': 1.2, 'netDebt': 5}, 'magic': {'yield': 0.1},
+            'dupont': {'roe': 0.2, 'margin': 0.1}, 'val': {'pe': 9}}
+    assert site.list_card(card) == {'f': {'n': 9, 'score': 7}, 'z': {'z': 2.9, 'zone': 'safe'}, 'lev': {'ratio': 1.2},
+                                    'dupont': {'roe': 0.2}}
+    assert site.list_card({'t': 'bank', 'bank': {'roe': 0.18, 'roa': 0.01}}) == {'bank': {'roe': 0.18}}
+    assert site.list_card({'reason': 'geçmiş yok'}) == {}

@@ -427,6 +427,20 @@ WINDOW_DAYS = 35
 TEXT_ONLY = ('ins', 'ft', 'spk')     # records the list views need in full, but without the notice text
 
 
+def list_card(card):
+    """The score-card figures page.html reads outside the stock file: the F-Skor column and screens (f.n, f.score),
+    the Altman screen and compare view (z.zone, z.z), and the compare view's net debt/EBITDA and ROE."""
+    keep = {'f': ('n', 'score'), 'z': ('z', 'zone'), 'lev': ('ratio',), 'dupont': ('roe',), 'bank': ('roe',), 'fin': ('roe',)}
+    out = {}
+    for key, fields in keep.items():
+        part = card.get(key)
+        if isinstance(part, dict):
+            sub = {k: part[k] for k in fields if k in part}
+            if sub:
+                out[key] = sub
+    return out
+
+
 def split_windowed(row, detail, today):
     """Move old buyback / insider records and the notice texts from `row` to `detail`."""
     since = (today - timedelta(days=WINDOW_DAYS)).isoformat()
@@ -456,6 +470,11 @@ def main():
         detail = row.pop('_detail', {})
         if 'snap' in row:
             detail['snap'] = row.pop('snap')
+        if row.get('sc'):
+            # The full score card is read only by the stock file's Skor kartı tab; the list, screens and the
+            # compare view need the few figures in list_card().
+            detail['sc'] = row['sc']
+            row['sc'] = list_card(row['sc'])
         if detail:
             # Fields only the stock file reads move to co/<CODE>.json (loaded on open): older buyback and
             # insider records, notice texts and the Piotroski item table. The list keeps everything it filters on.
@@ -464,10 +483,6 @@ def main():
             for k in ('fs', 'kap'):
                 if row.get(k) is not None:
                     detail[k] = row.pop(k)
-            f = (row.get('sc') or {}).get('f')
-            if f and 'items' in f:
-                detail['fItems'] = f['items']
-                row['sc'] = {**row['sc'], 'f': {k: v for k, v in f.items() if k != 'items'}}
             (co_dir / f"{row['c']}.json").write_text(json.dumps(detail, **compact))
             row['co'] = 1
     # The brokerage report feed is read only by the weekly view: its own file, loaded there.

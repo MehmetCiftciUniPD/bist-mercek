@@ -61,9 +61,12 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 - [ ] Daily price chart in the stock file: `daily-prices.py` writes
       `site/dist/daily/<code>.json` (last 2 years, close and volume, compact)
       at publish time; chart with volume bars and the user's alarm levels.
-- [ ] Split `data.json` (3.9 MB, 1.1 MB gzip): keep list fields in the first
-      load, move per-company history (`h`), score card (`sc`) and long event
-      lists into `site/dist/co/<code>.json` fetched when a file opens.
+- [x] (2026-12-10) Split `data.json`: the list already kept only seven
+      statement lines (`h`, LIST_FIELDS) and windowed event lists; now the full
+      score card (`sc`) moves to `co/<code>.json` too and the list keeps the
+      figures it reads (`site.list_card`). 1.75 MB → 1.47 MB (gzip 460 → 382 KB).
+      The Skor kartı and Değerleme tabs show "Yükleniyor…" until the file
+      arrives, and the AI analysis waits for it.
 - [ ] "Canlı KAP" view: last 2 days of all collected KAP events in one
       time-ordered table with type filters (buyback, insider, fund, dividend,
       capital, report, circuit breaker, SPK).

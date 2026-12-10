@@ -1891,6 +1891,8 @@ function valuationInputs(r) {
   return { ...base, ocf, capex, fcfReported: ocf + capex, netDebt: sd + ld - cash, sd, ld, cash };
 }
 function valuationHtml(r) {
+  // The list keeps only a few statement lines; the inputs come with the stock file.
+  if (r.co && !r.full) return `<p class="note">${r.detailFailed ? 'Mali tablolar yüklenemedi; değer hesaplanmaz.' : 'Yükleniyor…'}</p>`;
   const x = valuationInputs(r);
   if (x.why) return `<p class="note">${esc(x.why)} Eksik girdiden hedef fiyat üretilmez.</p>`;
   const mn = v => `${N1.format(v)} mn TL`;
@@ -2207,6 +2209,7 @@ function loadDetail(r) {
       if (d.spk) r.spk = d.spk;                                  // SPK bulletin items with their texts
       if (d.fs) r.fs = d.fs;                                     // statement status note
       if (d.kap) r.kap = d.kap;                                  // KAP profile link
+      if (d.sc) r.sc = d.sc;                                     // the full score card (the list keeps a few figures)
       if (d.fItems && r.sc?.f) r.sc = { ...r.sc, f: { ...r.sc.f, items: d.fItems } };
       r.full = true; return true;
     })
@@ -2663,6 +2666,7 @@ function dupontBlock(d, months) {
   return `<h3>Özkaynak kârlılığının ayrışımı (DuPont${months === 9 ? ', yıllığa çevrilmiş' : ''})</h3><div class="snap"><div><span>Net kâr marjı</span><b>${pct100(d.margin)}</b></div><div><span>× Varlık devir hızı</span><b>${x2(d.turnover)}</b></div><div><span>× Özkaynak çarpanı</span><b>${x2(d.multiplier)}</b></div><div><span>= Özkaynak kârlılığı</span><b class="${d.roe < 0 ? 'neg' : ''}">${pct100(d.roe)}</b></div></div>`;
 }
 function scoreHtml(r) {
+  if (r.co && !r.full) return `<p class="note">${r.detailFailed ? 'Skor kartı yüklenemedi; bağlantıyı kontrol edip dosyayı yeniden açın.' : 'Yükleniyor…'}</p>`;
   const sc = r.sc;
   const foot = `<p class="note">Skorlar ${esc(DATA.meta.priceDate.split('-').reverse().join('.'))} fiyatı ve ${sc && sc.year ? (sc.months === 9 ? '2026 yılının ilk dokuz ayının (2026/9) tablolarıyla, bir önceki yılın aynı dönemine (2025/9) karşı' : '2025 yıl sonu tablolarıyla (bu şirketin 2026/9 veya 2025/9 tablosu yok)') : ''} hesaplandı.${sc && sc.months === 9 ? ' Dokuz aylık kâr ve nakit akışı, bilanço ya da piyasa değeriyle oranlanırken 12/9 ile yıllığa çevrildi; mevsimsellik bu çevirmeyi yanıltabilir.' : ''} Yöntem, kaynaklar ve doğrulanamayan noktalar: <a href="${REPORT_URL}" target="_blank" rel="noreferrer">yöntem raporu ↗</a>. Bir ölçüt, tüm girdileri varsa hesaplanır; yoksa boş bırakılır. Skorlar geçmiş mali tabloları özetler.</p>`;
   if (!sc) return `<p class="note">Bu şirket için skor kartı hesaplanamadı: geçmiş mali tablo yok.</p>`;
@@ -2760,6 +2764,7 @@ async function analyze(r) {
     const sample = await window.claude?.use?.('sample');
     if (!sample) { out.textContent = 'Bu görünümde Claude analizi kullanılamıyor. Sayfayı claude.ai hesabınızla açıp yeniden deneyin.'; return done('Bu şirketi analiz et'); }
     aiAbort = new AbortController();
+    if (!(await loadDetail(r))) { out.textContent = 'Mali tablolar yüklenemedi; analiz yapılmadı.'; return done('Bu şirketi analiz et'); }
     const res = await sample(buildPrompt(r), { signal: aiAbort.signal, onText: ({ text }) => { if (selected === r && text) renderMd(out, text); } });
     if (selected !== r) return;
     renderMd(out, res.text || '');
