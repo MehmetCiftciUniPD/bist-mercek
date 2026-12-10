@@ -540,7 +540,7 @@ function checkAlarms() {
   store.set('mercek.alarms', ALARMS);
   toast('Fiyat alarmı · ' + fired.join(' · '));
   try { if ('Notification' in window && Notification.permission === 'granted') new Notification('Fiyat alarmı', { body: fired.join('\n') }); } catch {}
-  if (selected && state.tab === 'ozet') renderAlarmBox(selected);
+  if (selected && state.tab === 'ozet') { renderAlarmBox(selected); loadPrice(selected); }
 }
 function renderAlarmBox(r) {
   const box = $('alarmBox'); if (!box) return;
@@ -2455,9 +2455,9 @@ function loadSigBox(r) {
     <p class="note">Geçmiş ortalama, bu hissenin bundan sonra ne yapacağını söylemez.</p>`;
   });
 }
+const smcGet = r => smcCache[r.c] || (smcCache[r.c] = fetch(`smc/${r.c}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
 function loadSmc(r) {
-  const get = smcCache[r.c] || (smcCache[r.c] = fetch(`smc/${r.c}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
-  get.then(x => { if (selected === r && $('tabSmc')) $('tabSmc').innerHTML = smcHtml(r, x); });
+  smcGet(r).then(x => { if (selected === r && $('tabSmc')) $('tabSmc').innerHTML = smcHtml(r, x); });
 }
 function smcHtml(r, x) {
   if (!x) return `<p class="note">Bu şirket için günlük fiyat verisi doğrulanamadığından Smart Money okuması yapılmadı.</p>`;
@@ -2520,7 +2520,7 @@ function smcChart(x, px) {
 
 // --- Price history ----------------------------------------------------------
 const priceCache = {};
-let BENCH = null, priceMode = 'tl';
+let BENCH = null, priceMode = 'tl', priceSpan = 'w';
 const benchGet = () => BENCH || (BENCH = fetch('benchmarks.json').then(x => x.ok ? x.json() : null).then(x => x?.series || null).catch(() => null));
 function lookup(series, day) {
   let lo = 0, hi = series.d.length - 1, best = null;
@@ -2569,29 +2569,51 @@ function perfTable(p, b) {
 }
 function loadPrice(r) {
   const get = priceCache[r.c] || (priceCache[r.c] = fetch(`prices/${r.c}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
-  Promise.all([get, benchGet()]).then(([p, b]) => {
-    if (selected !== r || !p || !(p.d?.length > 1) || !$('priceBox')) return;
-    drawPrice(inMode(p, b, priceMode), b ? priceMode : 'tl', !!b);
-    if ($('perfBox')) $('perfBox').innerHTML = perfTable(p, b);
-    $('priceBox').querySelectorAll('.seg button').forEach(btn => btn.onclick = () => { priceMode = btn.dataset.m; loadPrice(r); });
+  Promise.all([get, benchGet(), smcGet(r)]).then(([p, b, s]) => {
+    const weekly = p?.d?.length > 1, daily = s?.bars?.d?.length > 1;
+    if (selected !== r || !(weekly || daily) || !$('priceBox')) return;
+    // Daily bars come from the Smart Money file (about six months, checked against İş Yatırım's close).
+    const spans = weekly && daily ? [['w', 'Haftalık'], ['d', 'Günlük']] : null;
+    const alarms = ALARMS.filter(a => a.c === r.c);
+    if (daily && (priceSpan === 'd' || !weekly)) drawPrice({ d: s.bars.d, c: s.bars.c }, 'tl', false, { daily: true, spans, alarms });
+    else {
+      const mode = b ? priceMode : 'tl';
+      drawPrice(inMode(p, b, priceMode), mode, !!b, { spans, alarms: mode === 'tl' ? alarms : [] });
+    }
+    if (weekly && $('perfBox')) $('perfBox').innerHTML = perfTable(p, b);
+    $('priceBox').querySelectorAll('.seg button').forEach(btn => btn.onclick = () => {
+      if (btn.dataset.span) priceSpan = btn.dataset.span; else priceMode = btn.dataset.m;
+      loadPrice(r);
+    });
   });
 }
-function drawPrice(p, mode = 'tl', modes = false) {
+function drawPrice(p, mode = 'tl', modes = false, o = {}) {
   const box = $('priceBox'), W = 640, H = 200, L = 52, R = 10, T = 10, B = 22;
-  const n = p.d.length, d0 = p.d[0], d1 = p.d[n - 1], max = Math.max(...p.c), min = Math.min(...p.c);
+  const n = p.d.length, d0 = p.d[0], d1 = p.d[n - 1], pmax = Math.max(...p.c), pmin = Math.min(...p.c);
+  // The user's alarm levels widen the axis when they sit within 30% of the drawn prices.
+  const alarms = (o.alarms || []).filter(a => a.p <= pmax * 1.3 && a.p >= pmin * 0.7), away = (o.alarms || []).length - alarms.length;
+  const max = Math.max(pmax, ...alarms.map(a => a.p)), min = Math.min(pmin, ...alarms.map(a => a.p));
   const lo = min - (max - min) * 0.05 > 0 ? min - (max - min) * 0.05 : 0, hi = max + (max - min) * 0.05 || max * 1.05;
   const x = d => L + (d - d0) / (d1 - d0) * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
   const pts = p.d.map((d, i) => `${x(d).toFixed(1)},${y(p.c[i]).toFixed(1)}`);
   const date = d => new Date(d * 864e5);
   let ticks = '';
   for (const v of [hi - (hi - lo) * 0.08, (hi + lo) / 2, lo + (hi - lo) * 0.08]) ticks += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"></line><text x="${L - 6}" y="${y(v) + 3.5}" text-anchor="end">${N1.format(v)}</text>`;
-  for (let yr = date(d0).getUTCFullYear() + 1; yr <= date(d1).getUTCFullYear(); yr++) { const dd = Date.UTC(yr, 0, 1) / 864e5; if (dd > d0 && dd < d1) ticks += `<text x="${x(dd)}" y="${H - 6}" text-anchor="middle">${yr}</text>`; }
+  if (o.daily) {
+    for (let m = new Date(Date.UTC(date(d0).getUTCFullYear(), date(d0).getUTCMonth() + 1, 1)); m / 864e5 < d1; m.setUTCMonth(m.getUTCMonth() + 1)) ticks += `<text x="${x(m / 864e5)}" y="${H - 6}" text-anchor="middle">${m.toLocaleDateString('tr-TR', { month: 'short', timeZone: 'UTC' })}</text>`;
+  } else for (let yr = date(d0).getUTCFullYear() + 1; yr <= date(d1).getUTCFullYear(); yr++) { const dd = Date.UTC(yr, 0, 1) / 864e5; if (dd > d0 && dd < d1) ticks += `<text x="${x(dd)}" y="${H - 6}" text-anchor="middle">${yr}</text>`; }
+  for (const a of alarms) ticks += `<line x1="${L}" x2="${W - R}" y1="${y(a.p)}" y2="${y(a.p)}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="5 4"></line><text x="${W - R - 4}" y="${y(a.p) - 4}" text-anchor="end" style="fill:var(--accent)">Alarm ${N2.format(a.p)}</text>`;
   const k0 = p.brk && p.brk.d > d0 ? Math.max(0, p.d.findIndex(d => d >= p.brk.d)) : 0;   // no change across a break
   const change = (p.c[n - 1] / p.c[k0] - 1) * 100;
   if (k0) ticks += `<line x1="${x(p.d[k0])}" x2="${x(p.d[k0])}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3"></line>`;
-  const seg = modes ? `<div class="seg" role="group" aria-label="Grafik birimi">${[['tl', 'TL'], ['usd', 'Dolar'], ['rel', "BIST 100'e göre"]].map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${mode === k}">${t}</button>`).join('')}</div>` : '';
+  const seg = (o.spans ? `<div class="seg" role="group" aria-label="Grafik aralığı">${o.spans.map(([k, t]) => `<button type="button" data-span="${k}" aria-pressed="${(o.daily ? 'd' : 'w') === k}">${t}</button>`).join('')}</div> ` : '')
+    + (modes ? `<div class="seg" role="group" aria-label="Grafik birimi">${[['tl', 'TL'], ['usd', 'Dolar'], ['rel', "BIST 100'e göre"]].map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${mode === k}">${t}</button>`).join('')}</div>` : '');
+  const alarmNote = alarms.length ? ` Kesikli turuncu ${alarms.length > 1 ? 'çizgiler' : 'çizgi'} bu tarayıcıda kurduğunuz fiyat ${alarms.length > 1 ? 'alarmlarıdır' : 'alarmıdır'}.` : '';
+  const awayNote = away ? ` ${away} alarm grafiğin aralığından uzak olduğu için çizilmedi.` : '';
+  const months = Math.max(1, Math.round((d1 - d0) / 30.4));
   const unit = mode === 'usd' ? 'Dolar cinsinden haftalık kapanış.' : mode === 'rel' ? "BIST 100'e göre, başlangıç = 100. 100'ün üstü endeksten iyi, altı kötü." : 'Haftalık kapanış, TL.';
-  box.innerHTML = `<h3>Fiyat, son ${Math.max(1, Math.round((d1 - d0) / 365))} yıl</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Haftalık kapanış fiyatı grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(d1)},${H - B}L${x(d0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${unit} Bölünmelere göre düzeltilmiş; temettü ve enflasyon düzeltmesi yok. ${k0 ? esc(brkText(p.brk)) + ' Kesikli çizgi o haftayı gösterir. ' + date(p.d[k0]).toLocaleDateString('tr-TR') + ' kapanışından' : 'İlk noktadan'} son kapanışa değişim <span class="num">${sPct(change, Math.abs(change) < 10 ? 1 : 0)}</span>${mode === 'tl' ? ' (nominal)' : ''}. ${p.adj?.length ? ` ${p.adj.map(x => `${date(x.day).toLocaleDateString('tr-TR')} öncesi fiyatlar KAP'ta açıklanan bedelsiz artırım oranına göre düzeltildi`).join('; ')}.` : ''}${p.cut ? ` ${date(p.cut).toLocaleDateString('tr-TR')} öncesi gösterilmiyor: o hafta kaynakta düzeltilmemiş bir bölünme ya da bedelsiz artırım izi var.` : ''} Kaynak: Yahoo Finance; son fiyat İş Yatırım kapanışıyla karşılaştırılarak doğrulanır.</p>`;
+  if (o.daily) box.innerHTML = `<h3>Fiyat, son ${months} ay</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Günlük kapanış fiyatı grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(d1)},${H - B}L${x(d0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">Günlük kapanış, TL: son ${n} seans, son çubuk ${date(d1).toLocaleDateString('tr-TR')}. Temettü ve enflasyon düzeltmesi yok. Bir günde %25'ten büyük bir hareket (düzeltilmemiş bölünme izi) varsa seri o günden başlar; son kapanış İş Yatırım kapanışıyla en çok %3 farkla doğrulanır. İlk noktadan son kapanışa değişim <span class="num">${sPct(change, Math.abs(change) < 10 ? 1 : 0)}</span> (nominal).${alarmNote}${awayNote} Kaynak: Yahoo Finance günlük çubukları (Smart money sekmesiyle aynı).</p>`;
+  else box.innerHTML = `<h3>Fiyat, son ${Math.max(1, Math.round((d1 - d0) / 365))} yıl</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Haftalık kapanış fiyatı grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(d1)},${H - B}L${x(d0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${unit} Bölünmelere göre düzeltilmiş; temettü ve enflasyon düzeltmesi yok. ${k0 ? esc(brkText(p.brk)) + ' Kesikli çizgi o haftayı gösterir. ' + date(p.d[k0]).toLocaleDateString('tr-TR') + ' kapanışından' : 'İlk noktadan'} son kapanışa değişim <span class="num">${sPct(change, Math.abs(change) < 10 ? 1 : 0)}</span>${mode === 'tl' ? ' (nominal)' : ''}. ${p.adj?.length ? ` ${p.adj.map(x => `${date(x.day).toLocaleDateString('tr-TR')} öncesi fiyatlar KAP'ta açıklanan bedelsiz artırım oranına göre düzeltildi`).join('; ')}.` : ''}${p.cut ? ` ${date(p.cut).toLocaleDateString('tr-TR')} öncesi gösterilmiyor: o hafta kaynakta düzeltilmemiş bir bölünme ya da bedelsiz artırım izi var.` : ''} Kaynak: Yahoo Finance; son fiyat İş Yatırım kapanışıyla karşılaştırılarak doğrulanır.${alarmNote}${awayNote}</p>`;
   const wrap = box.querySelector('.price'), svg = wrap.querySelector('svg'), cross = svg.querySelector('.cross'), dot = svg.querySelector('.dot');
   let tipEl = null;
   const hide = () => { cross.setAttribute('hidden', ''); dot.setAttribute('hidden', ''); tipEl?.remove(); tipEl = null; };
@@ -2832,9 +2854,10 @@ $('file').addEventListener('submit', e => {
   store.set('mercek.alarms', ALARMS);
   try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch {}
   renderAlarmBox(selected);
+  loadPrice(selected);
 });
 $('file').addEventListener('click', e => {
-  if (e.target.dataset?.del) { ALARMS = ALARMS.filter(a => a.id !== e.target.dataset.del); store.set('mercek.alarms', ALARMS); renderAlarmBox(selected); return; }
+  if (e.target.dataset?.del) { ALARMS = ALARMS.filter(a => a.id !== e.target.dataset.del); store.set('mercek.alarms', ALARMS); renderAlarmBox(selected); loadPrice(selected); return; }
   if (e.target.id === 'back') closeFile();
   if (e.target.id === 'aiBtn' && selected) analyze(selected);
   const tab = e.target.closest('.tab');

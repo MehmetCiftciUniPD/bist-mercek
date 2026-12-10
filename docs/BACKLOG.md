@@ -58,9 +58,14 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 - [x] (seen 2026-12-10; built in an earlier round) Stock file as tabs that fit the terminal: Özet (price, key figures,
       quant profile), Olaylar (KAP boxes), Kurumlar (broker views, ideas,
       takas), Mali tablolar, Skor kartı, Smart money. Today the boxes stack.
-- [ ] Daily price chart in the stock file: `daily-prices.py` writes
-      `site/dist/daily/<code>.json` (last 2 years, close and volume, compact)
-      at publish time; chart with volume bars and the user's alarm levels.
+- [x] (2026-12-10) Daily price chart in the stock file: the price box has a
+      Haftalık / Günlük switch. Günlük draws the last 130 sessions from the
+      published `smc/<code>.json` bars (no new pipeline; the publish guard
+      already keeps the newer SMC files), names the last bar's date, and draws
+      the user's alarm levels (both views, TL only) as dashed lines.
+- [ ] Follow-up: volume bars and two years of daily bars. Needs volume in
+      `smc.py`'s bars (Yahoo gives it) or a `daily/<code>.json` written at
+      publish time with the same keep-newer rule as SMC files.
 - [x] (2026-12-10) Split `data.json`: the list already kept only seven
       statement lines (`h`, LIST_FIELDS) and windowed event lists; now the full
       score card (`sc`) moves to `co/<code>.json` too and the list keeps the

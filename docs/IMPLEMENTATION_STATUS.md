@@ -527,6 +527,12 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-10 09:17 UTC (scheduled; daily price chart; deployed STAMP)
+- Health: BIST night duty ran at 06:26 (success); the noon duty (08:37) has not fired yet. ABD has had no run since 12-09 21:30, so its 12-09 close (22:17) is ~11 h late and the held revenue marks are still unverified. Workflows active; a manual start waits for the owner's answer.
+- Item: daily price chart in the stock file (backlog). The price box gets a Haftalık / Günlük switch. Günlük draws the last 130 sessions from the already published `smc/<code>.json` bars (Yahoo daily, cut after a >25% one-day move, last close within 3% of İş Yatırım's), so no new pipeline and no stale local cache can be published; the note names the last bar's date. The user's alarm levels (localStorage) are drawn as dashed lines in TL views when within 30% of the drawn prices, otherwise counted in the note; adding, deleting or firing an alarm redraws the chart. Volume and two years of daily bars stay a follow-up.
+- Tests: BIST pytest 276 passed, 3 skipped; Node tests; smoke test; THYAO at 1440 dark and light, 1024 and 390: switch, month ticks, alarm line added and removed, back to weekly keeps the alarm, no console errors, scrollWidth = viewport, axe 0 violations.
+- Next: "Canlı KAP" view (backlog). Check the ABD 12-09 close run once GitHub fires it.
+
 ## Round 2026-12-10 06:17 UTC (scheduled; first load without the full score card; deployed 20261210-065957)
 - Health: GitHub fired no run between BIST 23:41 / ABD 21:30 and 06:26, when the BIST night duty started (4 h late). ABD's 12-09 close (22:17) had not run by 06:30 (8 h late). githubstatus: all operational; workflows active.
 - Item: split `data.json` (backlog B10 follow-up). The list already kept seven statement lines and windowed event lists; the full score card (`sc`, 21% of the rows) still came on first load. `site.list_card` keeps only what the list, screens and compare view read (f.n/score, z.z/zone, lev.ratio, dupont/bank/fin roe); the full card is in `co/<code>.json`. data.json 1.75 → 1.47 MB, gzip 460 → 382 KB. Service worker cache v10.
