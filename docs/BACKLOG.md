@@ -55,7 +55,7 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       take and show a decimal comma; amounts keep their unit on the same line
       (no-break space in the money helpers). Already met: the lab's empty state
       is one sentence, cards in a row share a height (grid).
-- [ ] Stock file as tabs that fit the terminal: Özet (price, key figures,
+- [x] (seen 2026-12-10; built in an earlier round) Stock file as tabs that fit the terminal: Özet (price, key figures,
       quant profile), Olaylar (KAP boxes), Kurumlar (broker views, ideas,
       takas), Mali tablolar, Skor kartı, Smart money. Today the boxes stack.
 - [ ] Daily price chart in the stock file: `daily-prices.py` writes
