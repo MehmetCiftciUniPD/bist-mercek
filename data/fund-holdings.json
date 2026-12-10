@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-10T02:09+03:00",
+ "generatedAt": "2026-12-10T09:44+03:00",
  "asOf": "2026-12-10",
  "sources": [
   "fonoloji.com SPK tasfiye listesi (fon portföy raporları)"
@@ -15,9 +15,9 @@
   "Fonların portföy raporlarına dayanan tahmini lotlar; rapor dönemi reports alanındadır."
  ],
  "source": "https://fonoloji.com/spk-tasfiye",
- "sourceUpdated": "10 Aralık 2026 01:47",
+ "sourceUpdated": "10 Aralık 2026 09:44",
  "reports": "Eyl 2026 – 4 Eki 2026",
- "fetchedAt": "2026-12-10T02:09+03:00",
+ "fetchedAt": "2026-12-10T09:44+03:00",
  "note": "Fonların portföy raporlarına dayanan tahmini lotlar. 'capital' şirket sermayesindeki pay (%), 'floatRatio' fonların lotunun fiili dolaşımdaki paylara oranı (%, 100'ü geçebilir).",
  "companies": {
   "TEHOL": {
@@ -169,7 +169,7 @@
    "lots": 6000000,
    "funds": 1,
    "capital": 0.95,
-   "floatRatio": 7.4,
+   "floatRatio": 7.5,
    "value": 121200000
   },
   "SARAE": {
@@ -209,8 +209,9 @@
    "lots": 13600000,
    "funds": 1,
    "capital": 0.45,
-   "floatRatio": 2.4,
-   "value": 64500000
+   "floatRatio": 2.3,
+   "value": 64500000,
+   "floatShareBefore": 19.0
   },
   "EKGYO": {
    "name": "Emlak Konut Gayrimenkul Yatırım Ortaklığı A.Ş.",

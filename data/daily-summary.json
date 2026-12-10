@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-10T02:11+03:00",
+ "generatedAt": "2026-12-10T09:51+03:00",
  "asOf": "2026-12-09",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -18,72 +18,32 @@
  "facts": {
   "date": "2026-12-09",
   "breadth": {
-   "up": 357,
-   "down": 225,
-   "flat": 47,
-   "median": 0.44
+   "up": 0,
+   "down": 0,
+   "flat": 0,
+   "median": null
   },
-  "gainers": [
-   {
-    "c": "PATEK",
-    "r": 10.0
-   },
-   {
-    "c": "LYDYE",
-    "r": 10.0
-   },
-   {
-    "c": "ISDMR",
-    "r": 10.0
-   },
-   {
-    "c": "HEDEF",
-    "r": 10.0
-   },
-   {
-    "c": "SMART",
-    "r": 9.99
-   }
-  ],
-  "losers": [
-   {
-    "c": "ARMGD",
-    "r": -10.0
-   },
-   {
-    "c": "KERVN",
-    "r": -10.0
-   },
-   {
-    "c": "PEKGY",
-    "r": -10.0
-   },
-   {
-    "c": "GUNDG",
-    "r": -9.97
-   },
-   {
-    "c": "CRDFA",
-    "r": -9.95
-   }
-  ],
+  "gainers": [],
+  "losers": [],
   "buybacks": {
-   "notices": 197,
+   "notices": 201,
    "companies": 74
   },
   "fundPurchases": [],
   "insiderBuyers": [
+   "KGYO",
    "ENTRA",
    "RUZYE",
    "MHRGY",
    "IZMDC",
    "AKSA",
    "HKTM",
-   "EKSUN",
-   "KMPUR"
+   "KRPLS"
   ],
   "insiderSellers": [
-   "METRO"
+   "CWENE",
+   "METRO",
+   "DUNYH"
   ],
   "choch": {
    "up": [
@@ -107,6 +67,6 @@
    ]
   }
  },
- "text": "**Piyasa Geneli ve Genişlik**\nBorsa İstanbul’da 9 Aralık 2026 oturumu, 357 hissenin yükseldiği, 225’inin düştüğü ve 47’sinin değişmediği pozitif bir genişlikle (medyan %0,44) kapanışa doğru seyretti. Alıcı baskısı satıcıyı belirgin üstünde tuttu.\n\n**Öne Çıkan Hareketler**\nYükseliş liderlerinde PATEK, LYDYE, ISDMR, HEDEF ve SMART %10 tavan yaparak dikkat çekti. Düşüş tarafında ise ARMGD, KERVN, PEKGY, GÜNDG ve CRDFA %10 taban çekerek satış baskısına uğradı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**\n74 şirket toplam 197 geri alma bildirimiyle piyasa destekleyici adımlar attı. Yönetici/hakim ortak alımları ENTRA, RUZYE, MHRGY, IZMDC, AKSA, HKTM, EKSUN ve KMPUR’da gerçekleşirken, METRO’da satış bildirimi yer aldı. Tasfiyedeki fonlardan alım verisi bulunmamaktadır.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**\nTeknik yapı kırılımı gösteren CHoCH sinyalleri; yukarı yönlü AKENR, DMSAS, EUKYO, FZLGY, HKTM, KNFRT, KTLEV, MHRGY, POLHO ve VERTU’da; aşağı yönlü ise BEGYO, ISCTR, KRGYO, METEN ve RYSAS’da tespit edildi.",
+ "text": "**Borsa İstanbul Günlük Özeti – 09.12.2026**\n\nPiyasa genişliği verilerine göre oturumda yükselen, düşen veya değişmeyen hisse sayısı sıfır olarak raporlanmış; öne çıkan kazanan veya kaybeden hisse listesi boş kalmıştır. Bu tablo, endekslerde belirgin bir yönün hakim olmadığını veya verinin henüz işlenmediğini göstermektedir.\n\nŞirket geri alımlında yoğunluk gözlenmiştir; toplam 201 bildirimle 74 şirket kendi hisselerini geri alım sürecine dahil etmiş. Tasfiyedeki fonlardan gelen alım bildirimi ise bu dönemde bulunmamaktadır.\n\nYönetici ve hakim ortak işlemlerinde alım baskısı satıma göre ağırlıkta çıkmıştır. KGYO, ENTRA, RUZYE, MHRGY, IZMDC, AKSA, HKTM ve KRPLS kodlu 8 hisse alım yaparken; CWENE, METRO ve DUNYH hisselerinde satış gerçekleşmiştir.\n\nYapı değişimi (CHoCH) sinyalleri yönlü hareket beklentisi uyandırıyor. AKENR, DMSAS, EUKYO, FZLGY, HKTM, KNFRT, KTLEV, MHRGY, POLHO ve VERTU hisselerinde yukarı yönlü; BEGYO, ISCTR, KRGYO, METEN ve RYSAS hisselerinde ise aşağı yönlü yapı kırılmaları tespit edilmiştir.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
