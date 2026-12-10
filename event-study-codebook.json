@@ -1,0 +1,44 @@
+{
+ "schemaVersion": 1,
+ "market": "Eşit ağırlıklı piyasa getirisi: o gün getirisi olan tüm hisselerin ortalaması; ±%25 üstü günlük hareketler veri hatası sayılır.",
+ "generatedAt": "2026-12-10T14:56+03:00",
+ "asOf": "2026-12-09",
+ "sources": [
+  "KAP Finansal Rapor bildirimleri",
+  "Yahoo Finance günlük kapanış"
+ ],
+ "coverage": {
+  "rows": 10475
+ },
+ "validationStatus": "passed",
+ "methodologyVersion": "event-study@2",
+ "limitations": [
+  "Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).",
+  "Fiyat sınırını açıklanamayan biçimde aşan hisselerin serisi sıçramadan sonra başlar (price_checks.py).",
+  "Getiriler brüt; işlem maliyeti, vergi ve temettü yok."
+ ],
+ "file": "event-study-events.csv",
+ "encoding": "UTF-8, virgülle ayrılmış, ondalık nokta",
+ "variables": {
+  "code": "Borsa İstanbul işlem kodu (hisse); kod değişebilir, kalıcı anahtar için kap_id",
+  "kap_id": "KAP üye numarası: şirketin kalıcı kimliği (kod değişse de aynı kalır)",
+  "period": "Mali tablo dönemi (YYYY/A, A = çeyrek sonu ayı)",
+  "published": "KAP ilk yayım zamanı (Europe/Istanbul, ISO 8601)",
+  "day0": "Olay günü: 18:00 öncesi yayımlandıysa o işlem günü, değilse sonraki işlem günü (YYYY-MM-DD)",
+  "car_pre": "Birikimli fazla getiri [-20,-1], piyasaya göre düzeltilmiş (ondalık)",
+  "car_ear": "Birikimli fazla getiri [0,+1] (açıklama tepkisi)",
+  "car_h21": "Birikimli fazla getiri [+2,+21]",
+  "car_h61": "Birikimli fazla getiri [+2,+61]",
+  "car_ear_mm": "car_ear, piyasa modeliyle (alfa, beta [-250,-31] işlem gününde)",
+  "car_h21_mm": "car_h21, piyasa modeliyle",
+  "car_h61_mm": "car_h61, piyasa modeliyle",
+  "ear_quintile": "car_ear beşliği (1 en kötü, 5 en iyi), bir önceki dönemin eşikleriyle; ilk dönemde boş"
+ },
+ "missing": "Boş hücre: pencerede eksik işlem günü, örneklem dışı ya da piyasa modeli için yetersiz tahmin verisi. Sıfır değildir.",
+ "inclusion": "KAP'ta ilk yayımlanan her şirket-dönem mali tablosu; fiyatı olmayan ya da olay günü örneklemin ilk günü olanlar dışarıda.",
+ "read": {
+  "python": "pandas.read_csv('event-study-events.csv')",
+  "r": "read.csv('event-study-events.csv')",
+  "stata": "import delimited event-study-events.csv, clear"
+ }
+}
