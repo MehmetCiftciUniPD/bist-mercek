@@ -14,7 +14,7 @@
   --display: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --bar-h: 46px; --tape-h: 30px; --side-w: 244px;
+  --bar-h: 46px; --tape-h: 30px; --side-w: 244px; --bnav-h: calc(52px + env(safe-area-inset-bottom, 0px));
 }
 :root[data-theme="dark"] {
   --bg: #0f1620; --surface: #151e2a; --sunk: #1b2633; --raised: #202d3c;
@@ -63,14 +63,19 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--body); mar
 @keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .tape { overflow-x: auto; } }
 .up { color: var(--pos); } .down { color: var(--neg); }
+/* Phone: bottom bar with the most used views and the menu (shown below 900 px). */
+.bnav { grid-area: bnav; display: none; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.bnav button { flex: 1 1 0; min-width: 0; min-height: 44px; background: none; border: 0; border-top: 2px solid transparent; padding: 4px 2px; font: 500 12.5px var(--body); color: var(--ink2); cursor: pointer; }
+.bnav button[aria-current=page], .bnav button[aria-expanded=true] { color: var(--ink); border-top-color: var(--accent); }
 @media (max-width: 899px) {
-  .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "main" "tape"; }
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--bar-h) minmax(0, 1fr) var(--tape-h) var(--bnav-h); grid-template-areas: "bar" "main" "tape" "bnav"; }
+  .bnav { display: flex; }
   #menuBtn { display: inline-block; }
   .idx { display: none; }
   .bar input[type=search] { flex: 1 1 auto; width: auto; }
-  .side { position: fixed; z-index: 30; top: var(--bar-h); bottom: 0; left: 0; width: min(86vw, 320px); transform: translateX(-102%); transition: transform .18s ease; box-shadow: none; border-right: 1px solid var(--line); }
+  .side { position: fixed; z-index: 30; top: var(--bar-h); bottom: var(--bnav-h); left: 0; width: min(86vw, 320px); transform: translateX(-102%); transition: transform .18s ease; box-shadow: none; border-right: 1px solid var(--line); }
   body.menu .side { transform: none; }
-  body.menu::after { content: ''; position: fixed; inset: var(--bar-h) 0 0 0; background: rgba(0,0,0,.45); z-index: 25; }
+  body.menu::after { content: ''; position: fixed; inset: var(--bar-h) 0 var(--bnav-h) 0; background: rgba(0,0,0,.45); z-index: 25; }
 }
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -310,6 +315,8 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   body.open { overflow: hidden; }
   .back { display: block; }
 }
+/* Phones keep the bottom bar under an open stock file. */
+@media (max-width: 899px) { body.open .file { bottom: var(--bnav-h); padding-bottom: 24px; } }
 @media (min-width: 761px) and (max-width: 1699px) { .hide-m { display: none; } }
 /* Wide screens: the list box is 736-1186 px while all columns need ~1680 px. Columns drop by priority as the box
    narrows (container query; .register is a container only from 1700 px, so the rules above keep working below). */
@@ -399,6 +406,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   <p class="foot" id="foot"></p>
 </main>
 <footer class="tape" id="tape" aria-label="Fiyat ve KAP şeridi"></footer>
+<nav class="bnav" id="bnav" aria-label="Hızlı gezinme"><button type="button" data-bview="list" aria-current="page">Hisseler</button><button type="button" data-bview="feed">Akış</button><button type="button" data-bview="weekly">Haftalık</button><button type="button" data-bview="factors">Faktörler</button><button type="button" id="bnavMenu" aria-expanded="false" aria-controls="side">Menü</button></nav>
 </div>
 
 <script src="valuation.js"></script>
@@ -1881,6 +1889,7 @@ function showView(v, fromLink) {
   if (!fromLink && v === 'list' && location.hash.startsWith('#/')) history.pushState(null, '', location.pathname + location.search);
   state.view = v;
   document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
+  document.querySelectorAll('.bnav [data-bview]').forEach(b => b.dataset.bview === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $('viewList').hidden = v !== 'list'; $('viewFeed').hidden = v !== 'feed'; $('viewSectors').hidden = v !== 'sectors'; $('viewCompare').hidden = v !== 'compare'; $('viewWeekly').hidden = v !== 'weekly'; $('viewLab').hidden = v !== 'lab'; $('viewFactors').hidden = v !== 'factors'; $('viewLit').hidden = v !== 'lit'; $('viewSignals').hidden = v !== 'signals'; $('viewStrategy').hidden = v !== 'strategy'; $('viewEvents').hidden = v !== 'events';
   if (v === 'lab') renderLabView();
   if (v === 'factors') renderFactors();
@@ -2925,8 +2934,16 @@ $('file').addEventListener('pointermove', e => {
 });
 $('file').addEventListener('pointerleave', () => { if (tip) { tip.remove(); tip = null; } });
 $('q').addEventListener('input', e => { state.q = e.target.value; if (state.view !== 'list') showView('list'); renderRegister(); });
-$('menuBtn').addEventListener('click', () => { const on = document.body.classList.toggle('menu'); $('menuBtn').setAttribute('aria-expanded', on); });
-$('side').addEventListener('click', e => { if (e.target.closest('.views button')) document.body.classList.remove('menu'); });
+const setMenu = on => { document.body.classList.toggle('menu', on); $('menuBtn').setAttribute('aria-expanded', on); $('bnavMenu').setAttribute('aria-expanded', on); };
+$('menuBtn').addEventListener('click', () => setMenu(!document.body.classList.contains('menu')));
+$('side').addEventListener('click', e => { if (e.target.closest('.views button')) setMenu(false); });
+$('bnav').addEventListener('click', e => {
+  if (e.target.closest('#bnavMenu')) { setMenu(!document.body.classList.contains('menu')); return; }
+  const b = e.target.closest('[data-bview]'); if (!b) return;
+  setMenu(false); closeFile();
+  showView(b.dataset.bview);
+  $('main').scrollTop = 0;
+});
 $('themeBtn').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('mercek.theme', t); });
 $('home').addEventListener('click', e => { e.preventDefault(); showView('list'); });
 $('sector').addEventListener('change', e => { state.sector = e.target.value; renderRegister(); });
@@ -2934,7 +2951,7 @@ $('chips').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   const k = b.dataset.k;
   if (state.view !== 'list') showView('list');
-  document.body.classList.remove('menu');
+  setMenu(false);
   // "Tümü" clears; any other filter is added to or removed from the combination.
   if (k === 'all') state.screens.clear(); else state.screens.has(k) ? state.screens.delete(k) : state.screens.add(k);
   if (state.screens.has(k) && ['bb', 'bbdd'].includes(k)) { state.sort = 'bbr'; state.dir = -1; }
@@ -2957,7 +2974,7 @@ window.addEventListener('keydown', e => {
   e.preventDefault(); if (state.view !== 'list') showView('list'); $('q').focus(); $('q').select();
 });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-window.addEventListener('keydown', e => { if (e.key === 'Escape') closeFile(); });
+window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeFile(); setMenu(false); } });
 
 fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   // Index of pre-written analyses (code -> model, date); each text is fetched when its company opens.

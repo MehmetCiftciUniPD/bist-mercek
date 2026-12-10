@@ -78,8 +78,10 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       time, with Son 2 gün / Son 7 gün and type buttons with counts. Circuit
       breakers have their own button only (not notices; one last day per share).
       On phones each notice is a two-line card.
-- [ ] Phone: bottom navigation bar (Hisseler, Akış, Haftalık, Faktörler,
-      Menü) instead of only the drawer.
+- [x] (2026-12-10) Phone: bottom navigation bar (Hisseler, Akış, Haftalık,
+      Faktörler, Menü) below 900 px, under the ticker tape; an open stock file
+      stops above it, so Hisseler closes the file; Menü opens the drawer (also
+      ☰, Escape closes both).
 - [ ] Keyboard: ↑/↓ moves through the list, Enter opens, Esc closes; show the
       shortcuts in a small "?" panel.
 - [ ] Sectors view as a heat map (sector × day/week/month median change).
