@@ -148,7 +148,7 @@ table { border-collapse: collapse; width: 100%; }
 .back { display: none; background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
 .quote { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; padding: 10px 0; border-block: 1px solid var(--line); }
 .quote div { display: flex; flex-direction: column; }
-.quote span { font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.quote span { font-size: 12px; color: var(--muted); }
 .quote b { font: 500 16px var(--mono); }
 .file h3 { font: 600 17px var(--display); letter-spacing: .01em; margin: 24px 0 8px; }
 .note { color: var(--ink2); font-size: 13px; margin: 6px 0 0; max-width: 70ch; }
@@ -192,7 +192,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .filters summary::before { content: '▸ '; }
 .filters[open] summary::before { content: '▾ '; }
 .fgroup { display: grid; grid-template-columns: 120px 1fr; gap: 6px 10px; align-items: start; margin: 8px 0; }
-.fgroup > span { font-size: 12px; color: var(--muted); padding-top: 7px; text-transform: uppercase; letter-spacing: .04em; }
+.fgroup > span { font-size: 12px; color: var(--muted); padding-top: 7px; }
 @media (max-width: 640px) { .fgroup { grid-template-columns: 1fr; } .fgroup > span { padding-top: 0; } }
 .view { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin-top: 16px; }
 .view h2 { font: 700 22px var(--display); margin: 0 0 6px; }
@@ -282,7 +282,11 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .tab[aria-selected=true] { color: var(--accent); border-bottom-color: var(--accent); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 16px; }
 .tile { border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; }
-.tile > span:first-child { display: block; font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 20px; margin: 8px 0 6px; font-size: 13px; }
+.kv div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+.kv dt { color: var(--ink2); }
+.kv dd { margin: 0; color: var(--ink); white-space: nowrap; }
+.tile > span:first-child { display: block; font-size: 12px; color: var(--muted); }
 .tile b { display: block; font: 500 22px var(--mono); margin: 4px 0 6px; }
 .tile small { display: block; color: var(--ink2); font-size: 12px; margin-top: 6px; }
 .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--sunk); color: var(--ink2); }
@@ -422,9 +426,9 @@ const DASH = '<span class="dash">—</span>';
 const money = v => {
   if (!has(v)) return null;
   const a = Math.abs(v);
-  if (a >= 1e6) return N2.format(v / 1e6) + ' trn';
-  if (a >= 1e3) return N1.format(v / 1e3) + ' mlr';
-  return N1.format(v) + ' mn';
+  if (a >= 1e6) return N2.format(v / 1e6) + '\u00a0trn';
+  if (a >= 1e3) return N1.format(v / 1e3) + '\u00a0mlr';
+  return N1.format(v) + '\u00a0mn';
 };
 const cell = (v, f = money) => has(v) ? `<span class="num${v < 0 ? ' neg' : ''}">${f(v)}</span>` : DASH;
 const ratio = v => has(v) ? `<span class="num">${N1.format(v)}</span>` : DASH;
@@ -488,7 +492,7 @@ function holdingHtml(r) {
 function fundHtml(r) {
   if (!r.ft?.length) return '';
   const buys = r.ft.filter(x => x.kind === 'purchase'), notes = r.ft.filter(x => x.kind !== 'purchase');
-  const p = livePrice(r)?.p ?? r.px, money2 = v => has(v) ? (v >= 1e6 ? N1.format(v / 1e6) + ' mn TL' : N0.format(v) + ' TL') : null;
+  const p = livePrice(r)?.p ?? r.px, money2 = v => has(v) ? (v >= 1e6 ? N1.format(v / 1e6) + '\u00a0mn TL' : N0.format(v) + '\u00a0TL') : null;
   const line = x => {
     const parts = [x.via ? `${esc(x.via)} bu şirketin paylarını aldı` : x.targets?.length ? `Bu şirket ${esc(x.targets.join(', '))} paylarını aldı` : x.buyer === 'company' ? 'Şirket kendi payını aldı' : 'Ortak / yönetici alımı'];
     if (has(x.price)) parts.push(`fiyat ${N2.format(x.price)} TL${has(p) && comparable(r, x.date.slice(0, 10)) ? ` (bugün ${N2.format(p)} TL, <span class="${p >= x.price ? 'up' : 'down'}">${p >= x.price ? '+' : ''}${N1.format((p / x.price - 1) * 100)}%</span>)` : ''}`);
@@ -798,7 +802,7 @@ function renderWeekly() {
     <div class="card"><h4>Haftanın en çok yükselenleri</h4>${codeBtns(by('wk', 10).map(r => r.c))}</div>
     <div class="card"><h4>Haftanın en çok düşenleri</h4>${codeBtns(by('wk', 10, false).map(r => r.c))}</div>`;
   const FL = DATA.meta.flows || [];
-  if (FL.length) { const w = FL[FL.length - 1]; const usd = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${N1.format(v)} mn $</span>` : DASH;
+  if (FL.length) { const w = FL[FL.length - 1]; const usd = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${N1.format(v)}&nbsp;mn $</span>` : DASH;
     html += `<div class="card"><h4>Yabancılar (TCMB, ${esc(new Date(w.week).toLocaleDateString('tr-TR'))} haftası)</h4><ul class="plain"><li>Hisse ${usd(w.shares)}</li><li>Devlet tahvili ${usd(w.bonds)}</li>${has(w.corporate) ? `<li>Özel sektör tahvili ${usd(w.corporate)}</li>` : ''}<li>Yıl başından beri hisse ${usd(w.sharesYtd)}</li>${has(w.foreignShare) ? `<li>BIST'te yabancı payı %${N2.format(w.foreignShare)}</li>` : ''}</ul><p class="note" style="margin:0">Fiyat ve kur etkisinden arındırılmış; Şeker Yatırım ve Bizim Menkul raporları.</p></div>`; }
   const sec = {}; for (const r of wk) if (r.s) (sec[r.s] ||= []).push(r.wk);
   const secs = Object.entries(sec).filter(([, v]) => v.length >= 4).map(([s, v]) => [s, med(v)]).sort((a, b) => b[1] - a[1]);
@@ -931,7 +935,7 @@ async function pfRender() {
   const last = [...s].reverse().find(x => x.value) || null;
   const nowV = last ? Portfolio.value(st, last.day, priceAt, fxAt) : null;
   const missing = keys.filter(k => !ser[k]);
-  const money = (v, c) => has(v) ? `${N0.format(v)} ${c === 'USD' ? '$' : c === 'EUR' ? '€' : 'TL'}` : '—';
+  const money = (v, c) => has(v) ? `${N0.format(v)}\u00a0${c === 'USD' ? '$' : c === 'EUR' ? '€' : 'TL'}` : '—';
   const twr = { TRY: Portfolio.twr(s, 'TRY'), USD: Portfolio.twr(s, 'USD'), EUR: eurAt ? Portfolio.twr(s, 'EUR') : null };
   const irr = c => {
     if (!last?.value || !has(last.value[c]) || s.some(x => x.flow.TRY && !has(x.flow[c]))) return null;   // a flow without a rate: no IRR
@@ -1093,7 +1097,7 @@ function plScenario(box, D, idx, X0, w, methodName) {
     box.innerHTML = `<h3>Senaryo: piyasa, kur ve küresel şoklar</h3>
       <p class="note" style="margin-top:0">"${esc(methodName)}" karışımının ${ccy} bazında haftalık getirileri, aynı haftalardaki ${use.map(([, t]) => t).join(', ')} değişimlerine göre bağlanır (${N0.format(fit?.n || 0)} hafta, en küçük kareler, haftalık değişimler: düzeylerle sahte ilişki kurulmaz). Şok bir haftalık hareket olarak uygulanır. Bu geçmişteki birlikte hareketin özetidir; tahmin ya da nedensel etki değildir.</p>
       <div class="chips" style="margin-bottom:8px">${PL_SHOCKS.map((s, i) => [s, i]).filter(([[, x]]) => Object.keys(x).every(k => use.some(([u]) => u === k))).map(([[t, x], i]) => `<button type="button" class="chip" data-pls="${i}" aria-pressed="${same(x, PL_SHOCK)}">${esc(t)}</button>`).join('')}</div>
-      <form class="vform" id="plShockForm" onsubmit="return false">${use.map(([k, t, u]) => `<label class="vf"><span>${esc(t)} (${u === '%' ? '%' : 'puan'}${k === 'mkt' ? ', ' + ccy : ''})</span><input type="number" step="any" data-plk="${k}" value="${Math.round((PL_SHOCK[k] || 0) * unitIn(k, u) * 100) / 100}"></label>`).join('')}</form>
+      <form class="vform" id="plShockForm" onsubmit="return false">${use.map(([k, t, u]) => `<label class="vf"><span>${esc(t)} (${u === '%' ? '%' : 'puan'}${k === 'mkt' ? ', ' + ccy : ''})</span><input type="text" inputmode="decimal" data-plk="${k}" value="${String(Math.round((PL_SHOCK[k] || 0) * unitIn(k, u) * 100) / 100).replace('.', ',')}"></label>`).join('')}</form>
       ${sc ? `<p style="font-size:15px">Geçmiş ilişkiye göre bu karışımın tahmini hareketi <b class="num">${pp(sc.move)}</b> <span class="dash">(ortalama tepki için %95 güven aralığı ${pp(lo)} ile ${pp(hi)})</span>. Açıklanan pay R² = ${N2.format(fit.r2)}; kalan haftalık oynaklık ±%${N1.format(fit.residSd * 100)}, yani gerçek hareket bu tahminden kolayca sapabilir.</p>` : '<p class="note">Bu sepet için regresyon kurulamadı (ortak geçmiş çok kısa ya da seriler birebir aynı).</p>'}
       ${fit ? `<details><summary>Model ayrıntısı: duyarlılıklar, t değerleri, zaman içinde kararlılık</summary><div class="scroll" tabindex="0" role="region" aria-label="Tablo: model katsayıları"><table class="ledger"><thead><tr><th class="l">Etken</th><th>Duyarlılık</th><th>t</th><th>İlk yarı</th><th>İkinci yarı</th></tr></thead><tbody>
         ${use.map(([k, t, u], j) => `<tr><td class="l">${esc(t)}${u === 'puan' ? ' (1 puan)' : ' (%1)'}</td><td class="num">${N2.format(fit.beta[j + 1] * (u === '%' ? 1 : 100))}${u === '%' ? '' : ' %'}</td><td class="num">${N2.format(fit.beta[j + 1] / fit.se[j + 1])}</td><td class="num">${f1 ? N2.format(f1.beta[j + 1] * (u === '%' ? 1 : 100)) : '—'}</td><td class="num">${f2 ? N2.format(f2.beta[j + 1] * (u === '%' ? 1 : 100)) : '—'}</td></tr>`).join('')}
@@ -1107,7 +1111,7 @@ function plScenario(box, D, idx, X0, w, methodName) {
       <p class="note">Kaynaklar: BIST 100 ve dolar/TL Yahoo Finance; ${use.filter(([k]) => D.macroSources?.[k]).map(([k]) => esc(D.macroSources[k])).join(', ')}. Doğrusal ve geçmişe dayalıdır: büyük şoklarda ilişkiler bozulabilir, bir politika değişikliği bu tahmini geçersiz kılar. Politika faizi ve enflasyon şoku yok: sitede bunları haftalık ve dönemine uygun (gerçek zamanlı) veren bir seri yok.</p>`;
     box.querySelectorAll('[data-pls]').forEach(b => b.addEventListener('click', () => { PL_SHOCK = { ...PL_SHOCKS[+b.dataset.pls][1] }; store.set('mercek.plShock2', PL_SHOCK); draw(); }));
     box.querySelectorAll('[data-plk]').forEach(inp => inp.addEventListener('change', () => {
-      const k = inp.dataset.plk, u = PL_FACTORS.find(f => f[0] === k)[2], x = parseFloat(inp.value);
+      const k = inp.dataset.plk, u = PL_FACTORS.find(f => f[0] === k)[2], x = parseFloat(String(inp.value).replace(',', '.'));
       if (Number.isFinite(x) && Math.abs(x) <= (u === '%' ? 100 : 50)) { PL_SHOCK = { ...PL_SHOCK, [k]: x / unitIn(k, u) }; store.set('mercek.plShock2', PL_SHOCK); draw(); }
     }));
   };
@@ -1234,7 +1238,7 @@ async function renderLabView() {
   <form class="alarm" id="plForm"><label for="plInput">Hisse ekle</label><input id="plInput" list="plCodes" placeholder="Kod" autocomplete="off"><datalist id="plCodes">${top.map(r => `<option value="${esc(r.c)}">`).join('')}${Object.keys(R).filter(c => c.startsWith('US:')).map(c => `<option value="${esc(c.slice(3))} ABD">`).join('')}</datalist><button class="primary" type="submit">Ekle</button>
    <label>Para birimi <select id="plBasis"><option value="usd"${PL.basis === 'usd' ? ' selected' : ''}>Dolar</option><option value="tl"${PL.basis === 'tl' ? ' selected' : ''}>TL</option></select></label>
    <label>En fazla ağırlık <select id="plCap">${[[0.2, '%20'], [0.35, '%35'], [0.5, '%50'], [1, 'sınırsız']].map(([v, t]) => `<option value="${v}"${v === PL.cap ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
-   <label>Risksiz faiz % <input id="plRf" type="number" step="0.25" style="width:80px" value="${N2.format(rf * 100).replace(',', '.')}"></label></form>
+   <label>Risksiz faiz % <input id="plRf" type="text" inputmode="decimal" style="width:80px" value="${N2.format(rf * 100)}"></label></form>
   <p class="note" style="margin:4px 0 8px">${rfAuto !== null ? `Varsayılan risksiz faiz: ${PL.basis === 'usd' ? 'ABD 3 aylık hazine' : 'Türkiye gecelik bankalararası faiz (OECD)'} %${N2.format(rfAuto * 100)}, ${esc(D.rf[PL.basis].date)} (FRED ${esc(D.rf[PL.basis].series)}).` : 'Risksiz faiz alınamadı; kendiniz girin.'}</p>
   <div class="chips" style="margin-bottom:8px">${presets.filter(p => p[1].length >= 2).map(([t], i) => `<button type="button" class="chip" data-plp="${i}">${esc(t)}</button>`).join('')}</div>
   <div class="chips">${PL_BASKET.map(c => `<button type="button" class="chip" aria-pressed="true" data-plx="${esc(c)}" title="Çıkar">${esc(plLab(c))} ×</button>`).join('') || '<span class="note">Sepet boş.</span>'}</div>${PL_HIDDEN.length ? `<p class="note">ABD getirileri yüklenemedi: ${PL_HIDDEN.map(c => esc(plLab(c))).join(', ')} sepette saklı ama hesaba katılmadı.</p>` : ''}`;
@@ -1345,7 +1349,7 @@ function quantHtml(r) {
   const l = q.l || {};
   const risk = [['Beta (1 yıl)', k.beta1, v => N2.format(v)], ['Beta (3 yıl)', k.beta3, v => N2.format(v)], ['Düşüş betası', k.downBeta, v => N2.format(v)],
     ['Yıllık oynaklık (1 yıl)', k.vol1, v => '%' + N0.format(v * 100)], ['En büyük düşüş (3 yıl)', k.maxDD3, v => sPct(v * 100, 0)], ['XU100 ile korelasyon', k.corr1, v => N2.format(v)], ['Günlük ortalama işlem (20 gün)', l.adv20, v => N1.format(v) + ' mn TL'], ['Fiyat etkisi (Amihud)', l.amihud, v => v.toFixed(3).replace('.', ',')]].filter(x => has(x[1]));
-  return `<div class="risk soft"><b>Quant profili</b>${facts.length ? `<table class="ledger" style="margin-top:6px"><tbody>${facts.map(f => `<tr><td class="l">${FACTOR_LABEL[f]}</td><td class="l">${scoreBar(s[f])}</td></tr>`).join('')}</tbody></table>` : ''}${risk.length ? `<p style="margin:8px 0 2px">${risk.map(([l, v, fmt]) => `${l}: <b class="num" style="display:inline;color:inherit">${fmt(v)}</b>`).join(' · ')}</p>` : ''}<small>Puanlar 0–100, bugün işlem gören tüm hisseler arasındaki sıra (100 en iyi). Beta 1'in üstündeyse hisse endeksten daha sert hareket etmiş demektir. Fiyat etkisi: 1 milyon TL'lik işlemin fiyatı ortalama ne kadar oynattığı (binde); yüksekse hisse sığdır. Haftalık kapanışlardan ve Yahoo günlük işlem hacminden hesaplanır. Faktörlerin geçmişte nasıl çalıştığı "Faktörler" sekmesinde.</small></div>`;
+  return `<div class="risk soft"><b>Quant profili</b>${facts.length ? `<table class="ledger" style="margin-top:6px"><tbody>${facts.map(f => `<tr><td class="l">${FACTOR_LABEL[f]}</td><td class="l">${scoreBar(s[f])}</td></tr>`).join('')}</tbody></table>` : ''}${risk.length ? `<dl class="kv">${risk.map(([l, v, fmt]) => `<div><dt>${l}</dt><dd class="num">${fmt(v)}</dd></div>`).join('')}</dl>` : ''}<small>Puanlar 0–100, bugün işlem gören tüm hisseler arasındaki sıra (100 en iyi). Beta 1'in üstündeyse hisse endeksten daha sert hareket etmiş demektir. Fiyat etkisi: 1 milyon TL'lik işlemin fiyatı ortalama ne kadar oynattığı (binde); yüksekse hisse sığdır. Haftalık kapanışlardan ve Yahoo günlük işlem hacminden hesaplanır. Faktörlerin geçmişte nasıl çalıştığı "Faktörler" sekmesinde.</small></div>`;
 }
 function qChart(series, labels, colors) {
   const all = series.flat().filter(has), hi = Math.max(...all) * 1.05, lo = Math.min(...all) * 0.95;

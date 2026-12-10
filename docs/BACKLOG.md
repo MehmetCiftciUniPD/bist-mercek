@@ -47,11 +47,12 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       name. Dark-theme contrast already met 4.5:1 (counts 5.7, losses 5.9).
 - [ ] List at ≥1700 px: all 17 columns show and the table (1688 px) scrolls
       in a 736–851 px box; choose a wide-screen column set.
-- [ ] Design review 1, views, part 3: Portföy Lab empty state in one
-      sentence, Turkish decimal comma in inputs, aligned labels; weekly report:
-      units kept with numbers (&nbsp;), equal card heights; stock file: quant
-      risk figures as a label/value grid, sentence-case labels instead of ALL
-      CAPS.
+- [x] (2026-12-10) Design review 1, views, part 3: quant risk figures as a
+      label/value grid; sentence-case labels (the quote, tile and filter labels
+      were uppercased by CSS); Portföy Lab risk-free rate and scenario shocks
+      take and show a decimal comma; amounts keep their unit on the same line
+      (no-break space in the money helpers). Already met: the lab's empty state
+      is one sentence, cards in a row share a height (grid).
 - [ ] Stock file as tabs that fit the terminal: Özet (price, key figures,
       quant profile), Olaylar (KAP boxes), Kurumlar (broker views, ideas,
       takas), Mali tablolar, Skor kartı, Smart money. Today the boxes stack.
