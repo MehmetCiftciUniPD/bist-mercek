@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-10T02:11+03:00",
+ "generatedAt": "2026-12-10T09:50+03:00",
  "asOf": "2026-12-10",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1492
+  "records": 1496
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -14975,6 +14975,46 @@
    "summary": "09.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1709604",
    "ratio": 2.3362
+  },
+  "1709605": {
+   "codes": [
+    "SUNTK"
+   ],
+   "kind": "islem",
+   "date": "2026-12-10T07:45",
+   "summary": "09.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709605",
+   "ratio": 0.12
+  },
+  "1709606": {
+   "codes": [
+    "DGATE"
+   ],
+   "kind": "islem",
+   "date": "2026-12-10T08:34",
+   "summary": "Geri Alım Kararı Kapsamında Pay Alımı.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709606",
+   "ratio": 0.66
+  },
+  "1709628": {
+   "codes": [
+    "ARDYZ"
+   ],
+   "kind": "islem",
+   "date": "2026-12-10T09:15",
+   "summary": "09.12.2026 Tarihli Hisse Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709628",
+   "ratio": 0.108
+  },
+  "1709638": {
+   "codes": [
+    "BLUME"
+   ],
+   "kind": "islem",
+   "date": "2026-12-10T09:49",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709638",
+   "ratio": 2.08
   }
  }
 }
