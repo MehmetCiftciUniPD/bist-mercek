@@ -82,8 +82,10 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       Faktörler, Menü) below 900 px, under the ticker tape; an open stock file
       stops above it, so Hisseler closes the file; Menü opens the drawer (also
       ☰, Escape closes both).
-- [ ] Keyboard: ↑/↓ moves through the list, Enter opens, Esc closes; show the
-      shortcuts in a small "?" panel.
+- [x] (2026-12-10) Keyboard: ↑/↓ and Home/End move through the list (↓ from
+      the search box enters it, ↑ from the first row returns), Enter opens, Esc
+      closes and puts focus back on the company's row; "?" (key or top-bar
+      button, desktop only) opens a shortcuts dialog.
 - [ ] Sectors view as a heat map (sector × day/week/month median change).
 - [ ] Watchlist view with each stock's latest events and prices on one screen.
 - [ ] Copy review: run `ux-microcopy-reviewer` over `site/page.html` and fix

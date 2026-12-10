@@ -345,6 +345,19 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   .feed-ev tbody td:nth-child(4) { grid-column: 1 / -1; grid-row: 2; }
   .feed-ev tbody td:nth-child(5) { grid-column: 4; grid-row: 1; }
 }
+/* Keyboard shortcuts: "?" opens a small dialog; hidden on phones, which have no keyboard. */
+#keysBtn { min-width: 36px; height: 34px; padding: 0; }
+@media (max-width: 899px) { #keysBtn { display: none; } }
+dialog.keys { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 16px 20px; width: min(420px, calc(100vw - 32px)); }
+dialog.keys::backdrop { background: rgba(0, 0, 0, .6); }
+html[data-theme=light] dialog.keys::backdrop { background: rgba(0, 0, 0, .35); }
+dialog.keys h2 { font: 600 16px var(--display); margin: 0 0 12px; }
+dialog.keys dl { margin: 0 0 16px; display: grid; gap: 8px; }
+dialog.keys form { display: flex; justify-content: flex-end; }
+dialog.keys dl div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: baseline; }
+dialog.keys dt { display: flex; gap: 4px; white-space: nowrap; }
+dialog.keys dd { margin: 0; color: var(--ink2); font-size: 13.5px; }
+kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1.5; font: 12px var(--mono); background: var(--sunk); border: 1px solid var(--line); border-radius: 3px; padding: 0 6px; color: var(--ink); }
 </style>
 
 <div class="app">
@@ -354,6 +367,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   <nav class="mkt" aria-label="Piyasa"><a aria-current="page">BIST</a><a href="../abd-mercek/" title="ABD Mercek: S&amp;P 500 ve Nasdaq">ABD</a></nav>
   <div class="idx" id="idx" aria-label="Endeks, dolar ve altın, haftalık"></div>
   <input type="search" id="q" placeholder="Hisse ara  /" aria-label="Şirket ara" aria-keyshortcuts="/">
+  <button type="button" class="iconbtn" id="keysBtn" aria-label="Klavye kısayolları" aria-haspopup="dialog" aria-keyshortcuts="?" title="Klavye kısayolları (?)">?</button>
   <button type="button" class="iconbtn" id="themeBtn" aria-label="Açık ya da koyu tema" title="Tema"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
 </header>
 <aside class="side" id="side" aria-label="Menü ve taramalar">
@@ -406,6 +420,9 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
   <p class="foot" id="foot"></p>
 </main>
 <footer class="tape" id="tape" aria-label="Fiyat ve KAP şeridi"></footer>
+<dialog class="keys" id="keys" aria-labelledby="keysTitle"><h2 id="keysTitle">Klavye kısayolları</h2>
+  <dl><div><dt><kbd>/</kbd></dt><dd>Hisse arama kutusuna git</dd></div><div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Satırlar arasında gez; aramadan listeye geç</dd></div><div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Listenin ilk ya da son satırı</dd></div><div><dt><kbd>Enter</kbd></dt><dd>Hisseyi aç; başlıkta sırala</dd></div><div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Hisse dosyasında sekmeler arasında gez</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Dosyayı, menüyü ya da bu pencereyi kapat</dd></div><div><dt><kbd>?</kbd></dt><dd>Kısayolları göster</dd></div></dl>
+  <form method="dialog"><button class="primary" type="submit">Kapat</button></form></dialog>
 <nav class="bnav" id="bnav" aria-label="Hızlı gezinme"><button type="button" data-bview="list" aria-current="page">Hisseler</button><button type="button" data-bview="feed">Akış</button><button type="button" data-bview="weekly">Haftalık</button><button type="button" data-bview="factors">Faktörler</button><button type="button" id="bnavMenu" aria-expanded="false" aria-controls="side">Menü</button></nav>
 </div>
 
@@ -2878,7 +2895,22 @@ $('register').addEventListener('click', e => {
     renderRegister();
   } else if (tr) select(rows.find(r => r.c === tr.dataset.c));
 });
-$('register').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const t = e.target.closest('tr[data-c], th[data-k]'); if (t) { e.preventDefault(); t.click(); } } });
+$('register').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { const t = e.target.closest('tr[data-c], th[data-k]'); if (t) { e.preventDefault(); t.click(); } return; }
+  // ↑/↓ move between rows, Home/End to the ends (rows are focusable; Enter opens).
+  const tr = e.target.closest?.('tr[data-c]'); if (!tr || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+  const all = tr.parentElement.querySelectorAll('tr[data-c]');
+  const next = e.key === 'Home' ? all[0] : e.key === 'End' ? all[all.length - 1] : e.key === 'ArrowDown' ? tr.nextElementSibling : tr.previousElementSibling;
+  e.preventDefault();
+  if (next?.matches('tr[data-c]')) { next.focus(); next.scrollIntoView({ block: 'nearest' }); }
+  else if (e.key === 'ArrowUp') $('q').focus();
+});
+$('q').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowDown') return;
+  const tr = $('register').querySelector('tbody tr[data-c]'); if (!tr) return;
+  e.preventDefault(); if (state.view !== 'list') showView('list'); tr.focus(); tr.scrollIntoView({ block: 'nearest' });
+});
+$('keysBtn').addEventListener('click', () => $('keys').showModal());
 document.addEventListener('click', e => {
   const vb = e.target.closest('.views button'); if (vb) { showView(vb.dataset.view); return; }
   const op = e.target.closest('[data-open]'); if (op) { openCode(op.dataset.open); return; }
@@ -2974,7 +3006,14 @@ window.addEventListener('keydown', e => {
   e.preventDefault(); if (state.view !== 'list') showView('list'); $('q').focus(); $('q').select();
 });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeFile(); setMenu(false); } });
+window.addEventListener('keydown', e => {
+  if (e.key === '?' && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) && !$('keys').open) { e.preventDefault(); $('keys').showModal(); return; }
+  if (e.key !== 'Escape' || $('keys').open) return;   // the dialog closes itself
+  // Back to the company's row when the file closes, so the list keeps the place.
+  const inFile = $('file').contains(document.activeElement);
+  closeFile(); setMenu(false);
+  if (inFile && selected) $('register').querySelector(`tr[data-c="${CSS.escape(selected.c)}"]`)?.focus();
+});
 
 fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   // Index of pre-written analyses (code -> model, date); each text is fetched when its company opens.
