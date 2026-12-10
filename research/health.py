@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import contract
+from run_plan import SLOTS, last_slot
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -109,7 +110,27 @@ def run():
             # publisher has not issued a new list. Stated, not counted as a failure (no issue is opened).
             result.update(ok=True, problem=None, note=idle)
         results.append(result)
+    for r in results:
+        if r['name'] == 'prices' and r.get('latest'):
+            late = close_missed(json.loads((DATA / r['file']).read_text()).get('fetchedAt'), today)
+            if late:
+                r.update(ok=False, problem=', '.join(filter(None, [r.get('problem'), late])))
     return results
+
+
+def close_missed(fetched_at, now):
+    """A problem when the İş Yatırım table was last read before the latest weekday close slot (run_plan 'close').
+
+    The date of market-latest.json alone cannot show it: on 2026-12-10 the close run's prices.py failed, the
+    previous session's prices stayed and the 4-day limit passed them. A holiday is not a miss: prices.py still
+    runs and stamps fetchedAt (the session date stays, prices.session_date)."""
+    if not fetched_at:
+        return None
+    slot = last_slot(now.astimezone(timezone.utc), *SLOTS['close'])
+    at = datetime.fromisoformat(fetched_at)
+    if at >= slot:
+        return None
+    return f"son kapanıştan sonra okunmadı (son okuma {at.astimezone(ISTANBUL):%d.%m %H:%M})"
 
 
 def source_idle(seen, stamp, today, within=3):

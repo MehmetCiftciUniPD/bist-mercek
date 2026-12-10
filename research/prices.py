@@ -11,6 +11,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
+from http.client import HTTPException
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -117,7 +118,7 @@ WAITS = (30, 90)   # seconds before the 2nd and 3rd attempt
 
 
 def fetch(url, opener=urlopen, sleep=time.sleep):
-    """The page's HTML. A timeout or connection error is retried after WAITS (2026-12-04: one read timeout
+    """The page's HTML. A timeout, connection error or cut-off body is retried after WAITS (2026-12-04: one read timeout
     lost the day's prices and score card); the last error is raised when every attempt fails."""
     request = Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'tr-TR,tr;q=0.9'})
     for attempt, wait in enumerate((0,) + WAITS):
@@ -127,7 +128,9 @@ def fetch(url, opener=urlopen, sleep=time.sleep):
         try:
             with opener(request, timeout=90) as response:
                 return response.read().decode('utf-8', 'replace')
-        except (TimeoutError, OSError) as error:   # URLError and socket timeouts are OSError
+        # URLError and socket timeouts are OSError; a connection cut mid-body is http.client.IncompleteRead,
+        # an HTTPException (2026-12-10: the close run lost the day's prices to one after 1.36 of 1.70 MB).
+        except (TimeoutError, OSError, HTTPException) as error:
             last = error
     raise last
 

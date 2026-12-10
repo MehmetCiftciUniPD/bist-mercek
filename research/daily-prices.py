@@ -17,6 +17,7 @@ import statistics
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from http.client import HTTPException
 from pathlib import Path
 from urllib.request import Request, urlopen
 import contract
@@ -95,7 +96,7 @@ def fetch(code, reference=None, ref_day=None):
                     divs.append([(datetime.fromtimestamp(ev['date'], ISTANBUL).date() - datetime(1970, 1, 1).date()).days, round(amount, 6)])
             return code, drop_unfinished({'d': days, 'c': close, 'v': volume, 'o': opens, 'h': highs, 'l': lows,
                                           'splits': sorted(splits), 'divs': sorted(divs)})
-        except (OSError, KeyError, IndexError, TypeError, ValueError):
+        except (OSError, HTTPException, KeyError, IndexError, TypeError, ValueError):   # HTTPException: a cut-off body
             time.sleep(1.5 * (attempt + 1))
     return code, None
 
