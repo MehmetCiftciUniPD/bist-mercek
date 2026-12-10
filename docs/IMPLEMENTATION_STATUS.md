@@ -527,10 +527,10 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
-## Round 2026-12-10 15:17 UTC (scheduled; phone bottom navigation; deployed STAMP)
+## Round 2026-12-10 15:17 UTC (scheduled; phone bottom navigation; deployed 20261210-152535)
 - Health: no failed runs in either repo; BIST data health 29/29. Today's BIST close duty (16:40 local slot) and ABD close (22:17) are not due yet.
 - Item: phone bottom navigation (backlog). Below 900 px a bar under the ticker tape holds Hisseler, Akış, Haftalık, Faktörler and Menü (44 px targets, safe-area padding). The current view is marked with `aria-current`; Menü toggles the drawer with `aria-expanded` kept in step with ☰ (one `setMenu`); the drawer and its dimmer stop above the bar; an open stock file (full-screen below 1180 px) now stops above it too, so Hisseler closes the file. Escape closes the menu as well as the file. Desktop unchanged (bar hidden).
-- Tests: BIST pytest 276 passed, 3 skipped; Node tests; smoke test; 390 dark and light and 768: each button opens its view and hash, Menü opens and a drawer link closes it, Hisseler from an open THYAO file returns to the list, main ends above the tape; 1024 and 1440 without the bar; no console errors, scrollWidth = viewport, axe 0 violations. The `tasarim-elestirmeni` agent is not available to this session; screenshots were checked by hand.
+- Tests: BIST pytest 276 passed, 3 skipped; Node tests; smoke test; 390 dark and light and 768: each button opens its view and hash, Menü opens and a drawer link closes it, Hisseler from an open THYAO file returns to the list, main ends above the tape; 1024 and 1440 without the bar; no console errors, scrollWidth = viewport, axe 0 violations. The `tasarim-elestirmeni` agent is not available to this session; screenshots were checked by hand. The same check passed on the live site after release.
 - Next: keyboard navigation in the list (backlog).
 
 ## Round 2026-12-10 12:17 UTC (scheduled; Akış notice table; deployed 20261210-122815)
