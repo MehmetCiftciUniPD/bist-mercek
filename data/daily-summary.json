@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-10T09:51+03:00",
+ "generatedAt": "2026-12-10T20:20+03:00",
  "asOf": "2026-12-09",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -18,16 +18,58 @@
  "facts": {
   "date": "2026-12-09",
   "breadth": {
-   "up": 0,
-   "down": 0,
-   "flat": 0,
-   "median": null
+   "up": 357,
+   "down": 225,
+   "flat": 47,
+   "median": 0.44
   },
-  "gainers": [],
-  "losers": [],
+  "gainers": [
+   {
+    "c": "PATEK",
+    "r": 10.0
+   },
+   {
+    "c": "LYDYE",
+    "r": 10.0
+   },
+   {
+    "c": "ISDMR",
+    "r": 10.0
+   },
+   {
+    "c": "HEDEF",
+    "r": 10.0
+   },
+   {
+    "c": "SMART",
+    "r": 9.99
+   }
+  ],
+  "losers": [
+   {
+    "c": "ARMGD",
+    "r": -10.0
+   },
+   {
+    "c": "KERVN",
+    "r": -10.0
+   },
+   {
+    "c": "PEKGY",
+    "r": -10.0
+   },
+   {
+    "c": "GUNDG",
+    "r": -9.97
+   },
+   {
+    "c": "CRDFA",
+    "r": -9.95
+   }
+  ],
   "buybacks": {
-   "notices": 201,
-   "companies": 74
+   "notices": 229,
+   "companies": 77
   },
   "fundPurchases": [],
   "insiderBuyers": [
@@ -43,7 +85,8 @@
   "insiderSellers": [
    "CWENE",
    "METRO",
-   "DUNYH"
+   "DUNYH",
+   "AVGYO"
   ],
   "choch": {
    "up": [
@@ -67,6 +110,6 @@
    ]
   }
  },
- "text": "**Borsa İstanbul Günlük Özeti – 09.12.2026**\n\nPiyasa genişliği verilerine göre oturumda yükselen, düşen veya değişmeyen hisse sayısı sıfır olarak raporlanmış; öne çıkan kazanan veya kaybeden hisse listesi boş kalmıştır. Bu tablo, endekslerde belirgin bir yönün hakim olmadığını veya verinin henüz işlenmediğini göstermektedir.\n\nŞirket geri alımlında yoğunluk gözlenmiştir; toplam 201 bildirimle 74 şirket kendi hisselerini geri alım sürecine dahil etmiş. Tasfiyedeki fonlardan gelen alım bildirimi ise bu dönemde bulunmamaktadır.\n\nYönetici ve hakim ortak işlemlerinde alım baskısı satıma göre ağırlıkta çıkmıştır. KGYO, ENTRA, RUZYE, MHRGY, IZMDC, AKSA, HKTM ve KRPLS kodlu 8 hisse alım yaparken; CWENE, METRO ve DUNYH hisselerinde satış gerçekleşmiştir.\n\nYapı değişimi (CHoCH) sinyalleri yönlü hareket beklentisi uyandırıyor. AKENR, DMSAS, EUKYO, FZLGY, HKTM, KNFRT, KTLEV, MHRGY, POLHO ve VERTU hisselerinde yukarı yönlü; BEGYO, ISCTR, KRGYO, METEN ve RYSAS hisselerinde ise aşağı yönlü yapı kırılmaları tespit edilmiştir.",
+ "text": "**Genel Piyasa Yapısı:** 9 Aralık 2026 oturumunda Borsa İstanbul genişliği olumlu seyretti. 357 hisse yükselirken 225'i düştü, 47'si ise değişmedi. Medyan getiri %0,44 ile pozitif yönde gerçekleşerek piyasanın genel eğiliminin yukarı yönlü olduğunu gösterdi.\n\n**Öne Çıkan Hareketler ve Geri Alımlar:** PATEK, LYDYE, ISDMR, HEDEF ve SMART %10 civarında artışla tavan yaparken; ARMGD, KERVN, PEKGY, GUNDG ve CRDFA benzer oranlarda düşüşle taban çekti. Şirket geri alımlarında 77 şirketten 229 bildirim yer aldı; tasfiyedeki fonlardan alım kaydı bulunmamaktadır.\n\n**İçeriden İşlemler ve Yapı Değişimi (CHoCH):** Yönetici/hakim ortak alımları KGYO, ENTRA, RUZYE, MHRGY, IZMDC, AKSA, HKTM ve KRPLS'te görüldü; satışlar ise CWENE, METRO, DUNYH ve AVGYO'da gerçekleşti. CHoCH sinyalleri yukarı yönlüde AKENR, DMSAS, EUKYO, FZLGY, HKTM, KNFRT, KTLEV, MHRGY, POLHO, VERTU (10 hisse); aşağı yönlüde BEGYO, ISCTR, KRGYO, METEN, RYSAS (5 hisse) için oluştu.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }

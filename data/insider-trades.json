@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-10T14:56+03:00",
+ "generatedAt": "2026-12-10T20:15+03:00",
  "asOf": "2026-12-10",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1015
+  "records": 1018
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -25767,6 +25767,92 @@
    "text": "10.12.2026 tarihinde DOF ROBOTİK SANAYİ A.Ş. (DOFRB) paylarında 47,22 TL – 47,28 TL fiyat aralığından, toplam 200.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Söz konusu işlemin toplam alış bedeli 9.450.000,00 TL’dir. Bu işlemle birlikte DOF ROBOTİK SANAYİ A.Ş. sermayesindeki pay oranım %57,16’ya, oy hakkı oranım ise %59,77’ye ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "price": 47.28,
    "offExchange": false
+  },
+  "1709880": {
+   "codes": [
+    "ENTRA"
+   ],
+   "published": "2026-12-10T15:04",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1709880",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-09",
+     "buy": 686933.0,
+     "sell": 0.0,
+     "start": 353815976.0,
+     "end": 354502909.0,
+     "startPct": 8.76,
+     "endPct": 8.77
+    }
+   ],
+   "who": "IC İÇTAŞ İNŞAAT SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+   "role": "FİNANS MÜDÜRÜ",
+   "text": "09.12.2026 tarihinde IC Enterra Yenilenebilir Enerji A.Ş. payları ile ilgili olarak 4,52 ortalama fiyattan 686.933 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte IC Enterra Yenilenebilir Enerji A.Ş. sermayesindeki payımız %8,77’ye ulaşmıştır. IC grubu olarak IC Enterra Yenilenebilir A.Ş.’ye desteğimizi tam olarak sürdürmekteyiz.",
+   "offExchange": false
+  },
+  "1710144": {
+   "codes": [
+    "KRSTL"
+   ],
+   "published": "2026-12-10T18:36",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710144",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-10",
+     "buy": 525000.0,
+     "sell": 0.0,
+     "start": 14290698.0,
+     "end": 14815698.0,
+     "startPct": 7.44,
+     "endPct": 7.72
+    }
+   ],
+   "text": "Kristal Kola ve Meşrubat San.Tic.A.Ş. ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş. olarak kendi nam ve hesabıma gerçekleştirmiş olduğum Kristal Kola ve Meşrubat San.Tic.A.Ş. pay alım işlemlerim ile ilgili olarak; 10/12/2026 tarihinde Kristal Kola ve Meşrubat San.Tic. A.Ş. payları ile ilgili olarak 5,23-5,33 TL fiyat aralığından 525.000 adet alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Kristal Kola ve Meşrubat San.Tic. A.Ş. sermayesindeki paylarım/oy haklarım 10/12/2026 tarihi itibariyle %7,72 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda veril",
+   "price": -5.33
+  },
+  "1710163": {
+   "codes": [
+    "ATLAS"
+   ],
+   "published": "2026-12-10T19:23",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710163",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-08",
+     "buy": 0.0,
+     "sell": 30000.0,
+     "start": 1860000.0,
+     "end": 1830000.0,
+     "startPct": 1.67,
+     "endPct": 1.64
+    },
+    {
+     "date": "2026-12-09",
+     "buy": 0.0,
+     "sell": 26000.0,
+     "start": 1830000.0,
+     "end": 1804000.0,
+     "startPct": 1.64,
+     "endPct": 1.62
+    },
+    {
+     "date": "2026-12-10",
+     "buy": 0.0,
+     "sell": 70894.0,
+     "start": 1804000.0,
+     "end": 1733106.0,
+     "startPct": 1.62,
+     "endPct": 1.55
+    }
+   ],
+   "text": "08.12.2026 tarihinde Avrasya Gayrimenkul Yatırım Ortaklığı A.Ş. ( AVGYO) payları ile ilgili olarak 13,80-14,35 TL fiyat aralığından 30.000-TL, 09.12.2026 tarihinde Avrasya Gayrimenkul Yatırım Ortaklığı A.Ş. ( AVGYO) payları ile ilgili olarak 13,44-13,77 TL fiyat aralığından 26.000-TL ve 10 .12.2026 tarihinde Avrasya Gayrimenkul Yatırım Ortaklığı A.Ş. ( AVGYO) payları ile ilgili olarak 13,38-13,46 TL fiyat aralığından 70.894-TL toplam nominal tutarlı Satım işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte Avrasya Gayrimenkul Yatırım Ortaklığı A.Ş. ( AVGYO) sermayesindeki paylarımı",
+   "price": -14.35,
+   "targets": [
+    "AVGYO"
+   ]
   }
  }
 }

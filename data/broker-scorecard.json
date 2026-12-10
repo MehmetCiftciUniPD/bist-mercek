@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-10T15:00+03:00",
+ "generatedAt": "2026-12-10T20:18+03:00",
  "asOf": "2026-12-10",
  "sources": [
   "Aracı kurum fikirleri (Paratic, CNBC-e, Foreks)",
@@ -2063,7 +2063,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 2,
-   "result": 0.27
+   "result": 1.01
   },
   "Şeker Yatırım|CIMSA|2026-12-09|38.64": {
    "broker": "Şeker Yatırım",
@@ -2095,7 +2095,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 2,
-   "result": 0.27
+   "result": 1.01
   },
   "Şeker Yatırım|TCELL|2026-12-07|81.02": {
    "broker": "Şeker Yatırım",
@@ -2126,7 +2126,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": 0.6
+   "result": 0.77
   },
   "Şeker Yatırım|AKSEN|2026-12-10|62.4": {
    "broker": "Şeker Yatırım",
@@ -2141,7 +2141,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": 0.0
+   "result": 1.28
   },
   "Şeker Yatırım|OYAKC|2026-12-10|16.97": {
    "broker": "Şeker Yatırım",
@@ -2156,7 +2156,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": -0.94
+   "result": -0.18
   },
   "Şeker Yatırım|TOASO|2026-12-10|255.25": {
    "broker": "Şeker Yatırım",
@@ -2187,7 +2187,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": 1.65
+   "result": 1.96
   }
  }
 }

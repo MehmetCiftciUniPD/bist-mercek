@@ -361,18 +361,34 @@
 "kapPublished": "2026-12-09T18:12",
 "result": "failed",
 "reason": "İş Yatırım okunamadı: TimeoutError"
+},
+{
+"code": "ALVES",
+"period": "2026/9",
+"at": "2026-12-10T20:00+03:00",
+"kapPublished": "2026-12-09T20:24",
+"result": "skipped",
+"reason": "İş Yatırım tablosunda dönem yok ya da bilanço tutmuyor"
+},
+{
+"code": "MAVI",
+"period": "2026/9",
+"at": "2026-12-10T20:00+03:00",
+"kapPublished": "2026-12-09T18:12",
+"result": "failed",
+"reason": "İş Yatırım okunamadı: URLError"
 }
 ],
 "schemaVersion": 1,
 "market": "BIST",
-"generatedAt": "2026-12-10T14:36+03:00",
+"generatedAt": "2026-12-10T20:00+03:00",
 "asOf": "2026-12-10",
 "sources": [
 "KAP Finansal Rapor kaydı",
 "İş Yatırım mali tablolar"
 ],
 "coverage": {
-"entries": 39
+"entries": 41
 },
 "validationStatus": "passed",
 "methodologyVersion": "statement-update@1",
