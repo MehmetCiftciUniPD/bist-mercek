@@ -94,8 +94,14 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       close), week/month/YTD, its alarms and the last 30 days' collected
       notices (runs of one kind on one row); sortable by latest notice, day
       change or code.
-- [ ] Copy review: run `ux-microcopy-reviewer` over `site/page.html` and fix
-      inconsistent names and long notes.
+- [x] (2026-12-11) Copy review (`ux-microcopy-reviewer`): the watchlist
+      filter is "★ İzlediklerim" (the tab keeps "İzleme listem"); KAP and SPK
+      links carry an accessible name ("KAP bildirimi (yeni sekmede)"); alarm
+      delete button named; code inputs show an example; shorter Akış note.
+- [ ] Copy review follow-ups (not applied): one term per concept across
+      filters and tables (Patron alımı/işlemi, Fondan alım, Geri alım), "Lab"
+      spelling, "Karşılaştır" tab vs button, shorter notes in Portföy Lab,
+      makro and İndikatör lab (keep every number and caveat).
 
 ## Bekleyen (sahibinden onay gerekiyor)
 
