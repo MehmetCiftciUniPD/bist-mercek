@@ -527,10 +527,11 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
-## Round 2026-12-11 09:17 UTC (scheduled; daily volume bars; deployed STAMP)
+## Round 2026-12-11 09:17 UTC (scheduled; daily volume bars; deployed 20261211-092317)
 - Health: no failed runs. BIST 08:13 UTC run had nothing due (night ran 04:47; noon slot 08:37 not yet passed); data health has no failures. ABD's 06:02 UTC run did the missed close duty.
 - Item: volume on the daily chart (BACKLOG follow-up). `research/smc.py` reads Yahoo's daily volume into each bar and writes `bars.v` (shares; null when missing or negative, never 0; null for the session bar completed from `regularMarketPrice`, whose volume may be partial; the key is left out when no bar has volume). `drawPrice` draws them in the bottom fifth of the daily chart (axis extended by 30%, lowest tick above the band), the tooltip adds the day's volume and the note says what the bars are. The SMC note now says the signals themselves use no volume. Published SMC files gain `v` at the next CI SMC run (close duty); until then the chart has no bars.
 - Tests: `tests/test_smc_bars.py` +2 (volume kept, missing and unfinished bars null; no `v` without volume); pytest 280, node valuation/strategy/scenario, smoke. Real Yahoo bars for GARAN, THYAO, ASELS, KCHOL (last close equals İş Yatırım's): Playwright at 1440 dark and light, 1024, 390: 130 bars, tooltip, axe 0, no horizontal scroll. tasarim-elestirmeni: three fixes applied (tick out of the band, shorter note, SMC note).
+- Release: the first attempt (20261211-092152) fast-forwarded main but the publish guard refused the pages build (smc/ 601 -> 11): four SMC test files written into `site/dist/smc` for the browser check stayed in the build, so the publish restored only the 7 transient ones. The live site stayed. With the test files removed the second release published (smc/ 601 -> 601). Lesson: test SMC files go in a copy of `site/dist`, never in it.
 
 ## Round 2026-12-11 06:17 UTC (scheduled; copy review; deployed 20261211-062255)
 - Health: the BIST night run (fired 04:47 UTC, duty night) recorded the 12-10 close (market-latest date 2026-12-10, read 07:47 Istanbul); data health has no failures. ABD's scheduled run started 06:02 UTC (first since 12-10 10:37).
