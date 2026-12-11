@@ -237,6 +237,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .price text { font: 10.5px var(--mono); fill: var(--muted); }
 .price .line { fill: none; stroke: var(--pos); stroke-width: 2; stroke-linejoin: round; }
 .price .area { fill: var(--pos); opacity: .1; }
+.price .vol rect { fill: var(--muted); opacity: .45; }
 .price .cross { stroke: var(--muted); stroke-width: 1; }
 .price .dot { fill: var(--pos); stroke: var(--surface); stroke-width: 2; }
 .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 12px var(--mono); padding: 4px 7px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -100%); z-index: 2; }
@@ -2650,7 +2651,7 @@ function smcHtml(r, x) {
   return `${smcChart(x, px)}<div class="legend"><span><i style="background:var(--good);opacity:.35"></i>Talep emir bloğu</span><span><i style="background:var(--bad);opacity:.35"></i>Arz emir bloğu</span><span><i style="background:var(--pos);opacity:.25"></i>Açık değer boşluğu</span><span><i style="background:none;border-top:2px dashed var(--muted);height:0"></i>Likidite / denge</span></div>
     <h3>Okuma</h3><ul class="read">${read.map(t => `<li>${t}</li>`).join('')}</ul>
     <h3>Son kırılımlar</h3><div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">Olay</th><th>Seviye</th></tr></thead><tbody>${x.events.slice().reverse().map(e => `<tr><td class="l">${D(e.d)}</td><td class="l">${e.k === 'CHoCH' ? pill(e.dir === 1 ? 'good' : 'bad', 'CHoCH ' + (e.dir === 1 ? '▲' : '▼')) : pill('', 'BOS ' + (e.dir === 1 ? '▲' : '▼'))}</td><td><span class="num">${fmt(e.level)}</span></td></tr>`).join('') || '<tr><td colspan="3">Kırılım yok</td></tr>'}</tbody></table></div>
-    <p class="note">Günlük mumlarla, son bir yıl. Salınım noktası her yanda 10 gün; tanımlar LuxAlgo'nun açık kaynak "Smart Money Concepts" uygulamasını izler: kapanışla geçilen son tepe ya da dip kırılım, kırılımdan önceki en uç mum emir bloğu, üç mumluk boşluk değer boşluğu sayılır. Bu, fiyat hareketinin mekanik bir okumasıdır; aynı kavramlar farklı ayarlarla farklı sonuç verir. Hacim ve emir defteri verisi kullanılmaz.</p>`;
+    <p class="note">Günlük mumlarla, son bir yıl. Salınım noktası her yanda 10 gün; tanımlar LuxAlgo'nun açık kaynak "Smart Money Concepts" uygulamasını izler: kapanışla geçilen son tepe ya da dip kırılım, kırılımdan önceki en uç mum emir bloğu, üç mumluk boşluk değer boşluğu sayılır. Bu, fiyat hareketinin mekanik bir okumasıdır; aynı kavramlar farklı ayarlarla farklı sonuç verir. Bu işaretler hacim ve emir defteri verisi kullanmaz.</p>`;
 }
 function smcChart(x, px) {
   const b = x.bars, n = b.d.length, W = 720, H = 300, L = 8, R = 62, T = 10, B = 22, cw = (W - L - R) / n;
@@ -2747,7 +2748,7 @@ function loadPrice(r) {
     // Daily bars come from the Smart Money file (about six months, checked against İş Yatırım's close).
     const spans = weekly && daily ? [['w', 'Haftalık'], ['d', 'Günlük']] : null;
     const alarms = ALARMS.filter(a => a.c === r.c);
-    if (daily && (priceSpan === 'd' || !weekly)) drawPrice({ d: s.bars.d, c: s.bars.c }, 'tl', false, { daily: true, spans, alarms });
+    if (daily && (priceSpan === 'd' || !weekly)) drawPrice({ d: s.bars.d, c: s.bars.c }, 'tl', false, { daily: true, spans, alarms, vol: s.bars.v });
     else {
       const mode = b ? priceMode : 'tl';
       drawPrice(inMode(p, b, priceMode), mode, !!b, { spans, alarms: mode === 'tl' ? alarms : [] });
@@ -2759,22 +2760,31 @@ function loadPrice(r) {
     });
   });
 }
+const volFmt = v => v >= 1e6 ? N1.format(v / 1e6) + ' mn' : v >= 1e3 ? N0.format(v / 1e3) + ' bin' : N0.format(v);
 function drawPrice(p, mode = 'tl', modes = false, o = {}) {
   const box = $('priceBox'), W = 640, H = 200, L = 52, R = 10, T = 10, B = 22;
   const n = p.d.length, d0 = p.d[0], d1 = p.d[n - 1], pmax = Math.max(...p.c), pmin = Math.min(...p.c);
   // The user's alarm levels widen the axis when they sit within 30% of the drawn prices.
   const alarms = (o.alarms || []).filter(a => a.p <= pmax * 1.3 && a.p >= pmin * 0.7), away = (o.alarms || []).length - alarms.length;
   const max = Math.max(pmax, ...alarms.map(a => a.p)), min = Math.min(pmin, ...alarms.map(a => a.p));
-  const lo = min - (max - min) * 0.05 > 0 ? min - (max - min) * 0.05 : 0, hi = max + (max - min) * 0.05 || max * 1.05;
+  const vol = o.daily && o.vol?.length === n && o.vol.some(v => v > 0) ? o.vol : null, vmax = vol ? Math.max(...vol.filter(has)) : 0;
+  let lo = min - (max - min) * 0.05 > 0 ? min - (max - min) * 0.05 : 0;
+  const hi = max + (max - min) * 0.05 || max * 1.05;
+  if (vol) lo = Math.max(0, lo - (hi - lo) * 0.3);   // room under the line for the volume bars (bottom fifth)
   const x = d => L + (d - d0) / (d1 - d0) * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
   const pts = p.d.map((d, i) => `${x(d).toFixed(1)},${y(p.c[i]).toFixed(1)}`);
   const date = d => new Date(d * 864e5);
   let ticks = '';
-  for (const v of [hi - (hi - lo) * 0.08, (hi + lo) / 2, lo + (hi - lo) * 0.08]) ticks += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"></line><text x="${L - 6}" y="${y(v) + 3.5}" text-anchor="end">${N1.format(v)}</text>`;
+  for (const v of [hi - (hi - lo) * 0.08, (hi + lo) / 2, lo + (hi - lo) * (vol ? 0.3 : 0.08)]) ticks += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"></line><text x="${L - 6}" y="${y(v) + 3.5}" text-anchor="end">${N1.format(v)}</text>`;
   if (o.daily) {
     for (let m = new Date(Date.UTC(date(d0).getUTCFullYear(), date(d0).getUTCMonth() + 1, 1)); m / 864e5 < d1; m.setUTCMonth(m.getUTCMonth() + 1)) ticks += `<text x="${x(m / 864e5)}" y="${H - 6}" text-anchor="middle">${m.toLocaleDateString('tr-TR', { month: 'short', timeZone: 'UTC' })}</text>`;
   } else for (let yr = date(d0).getUTCFullYear() + 1; yr <= date(d1).getUTCFullYear(); yr++) { const dd = Date.UTC(yr, 0, 1) / 864e5; if (dd > d0 && dd < d1) ticks += `<text x="${x(dd)}" y="${H - 6}" text-anchor="middle">${yr}</text>`; }
   for (const a of alarms) ticks += `<line x1="${L}" x2="${W - R}" y1="${y(a.p)}" y2="${y(a.p)}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="5 4"></line><text x="${W - R - 4}" y="${y(a.p) - 4}" text-anchor="end" style="fill:var(--accent)">Alarm ${N2.format(a.p)}</text>`;
+  if (vol) {
+    const band = (H - T - B) * 0.2, bw = Math.max(1, (W - L - R) / n * 0.7);
+    // Missing volume is drawn as no bar (never a zero-height stand-in).
+    ticks += `<g class="vol">${vol.map((v, i) => has(v) && v > 0 ? `<rect x="${(x(p.d[i]) - bw / 2).toFixed(1)}" y="${(H - B - v / vmax * band).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v / vmax * band).toFixed(1)}"></rect>` : '').join('')}</g>`;
+  }
   const k0 = p.brk && p.brk.d > d0 ? Math.max(0, p.d.findIndex(d => d >= p.brk.d)) : 0;   // no change across a break
   const change = (p.c[n - 1] / p.c[k0] - 1) * 100;
   if (k0) ticks += `<line x1="${x(p.d[k0])}" x2="${x(p.d[k0])}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3"></line>`;
@@ -2784,7 +2794,7 @@ function drawPrice(p, mode = 'tl', modes = false, o = {}) {
   const awayNote = away ? ` ${away} alarm grafiğin aralığından uzak olduğu için çizilmedi.` : '';
   const months = Math.max(1, Math.round((d1 - d0) / 30.4));
   const unit = mode === 'usd' ? 'Dolar cinsinden haftalık kapanış.' : mode === 'rel' ? "BIST 100'e göre, başlangıç = 100. 100'ün üstü endeksten iyi, altı kötü." : 'Haftalık kapanış, TL.';
-  if (o.daily) box.innerHTML = `<h3>Fiyat, son ${months} ay</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Günlük kapanış fiyatı grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(d1)},${H - B}L${x(d0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">Günlük kapanış, TL: son ${n} seans, son çubuk ${date(d1).toLocaleDateString('tr-TR')}. Temettü ve enflasyon düzeltmesi yok. Bir günde %25'ten büyük bir hareket (düzeltilmemiş bölünme izi) varsa seri o günden başlar; son kapanış İş Yatırım kapanışıyla en çok %3 farkla doğrulanır. İlk noktadan son kapanışa değişim <span class="num">${sPct(change, Math.abs(change) < 10 ? 1 : 0)}</span> (nominal).${alarmNote}${awayNote} Kaynak: Yahoo Finance günlük çubukları (Smart money sekmesiyle aynı).</p>`;
+  if (o.daily) box.innerHTML = `<h3>Fiyat, son ${months} ay</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Günlük kapanış fiyatı grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(d1)},${H - B}L${x(d0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">Günlük kapanış, TL: son ${n} seans, son çubuk ${date(d1).toLocaleDateString('tr-TR')}. Temettü ve enflasyon düzeltmesi yok.${vol ? ` Gri çubuklar günlük hacim (adet); en yüksek ${volFmt(vmax)}${vol.some(v => !has(v)) ? ', hacmi gelmeyen günlerde çubuk yok' : ''}.` : ''} Bir günde %25'ten büyük bir hareket (düzeltilmemiş bölünme izi) varsa seri o günden başlar; son kapanış İş Yatırım kapanışıyla en çok %3 farkla doğrulanır. İlk noktadan son kapanışa değişim <span class="num">${sPct(change, Math.abs(change) < 10 ? 1 : 0)}</span> (nominal).${alarmNote}${awayNote} Kaynak: Yahoo Finance günlük çubukları (Smart money sekmesiyle aynı).</p>`;
   else box.innerHTML = `<h3>Fiyat, son ${Math.max(1, Math.round((d1 - d0) / 365))} yıl</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Haftalık kapanış fiyatı grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(d1)},${H - B}L${x(d0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${unit} Bölünmelere göre düzeltilmiş; temettü ve enflasyon düzeltmesi yok. ${k0 ? esc(brkText(p.brk)) + ' Kesikli çizgi o haftayı gösterir. ' + date(p.d[k0]).toLocaleDateString('tr-TR') + ' kapanışından' : 'İlk noktadan'} son kapanışa değişim <span class="num">${sPct(change, Math.abs(change) < 10 ? 1 : 0)}</span>${mode === 'tl' ? ' (nominal)' : ''}. ${p.adj?.length ? ` ${p.adj.map(x => `${date(x.day).toLocaleDateString('tr-TR')} öncesi fiyatlar KAP'ta açıklanan bedelsiz artırım oranına göre düzeltildi`).join('; ')}.` : ''}${p.cut ? ` ${date(p.cut).toLocaleDateString('tr-TR')} öncesi gösterilmiyor: o hafta kaynakta düzeltilmemiş bir bölünme ya da bedelsiz artırım izi var.` : ''} Kaynak: Yahoo Finance; son fiyat İş Yatırım kapanışıyla karşılaştırılarak doğrulanır.${alarmNote}${awayNote}</p>`;
   const wrap = box.querySelector('.price'), svg = wrap.querySelector('svg'), cross = svg.querySelector('.cross'), dot = svg.querySelector('.dot');
   let tipEl = null;
@@ -2796,7 +2806,7 @@ function drawPrice(p, mode = 'tl', modes = false, o = {}) {
     cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.removeAttribute('hidden');
     dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.removeAttribute('hidden');
     if (!tipEl) { tipEl = document.createElement('div'); tipEl.className = 'tip'; wrap.append(tipEl); }
-    tipEl.textContent = `${date(p.d[i]).toLocaleDateString('tr-TR')} · ${N2.format(p.c[i])} TL`;
+    tipEl.textContent = `${date(p.d[i]).toLocaleDateString('tr-TR')} · ${N2.format(p.c[i])} TL${vol && has(vol[i]) ? ` · ${volFmt(vol[i])} adet` : ''}`;
     tipEl.style.left = Math.min(Math.max(cx / W * rect.width, 70), rect.width - 70) + 'px'; tipEl.style.top = (cy / H * rect.height - 8) + 'px';
   });
   svg.addEventListener('pointerleave', hide);

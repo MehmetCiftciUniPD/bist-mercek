@@ -63,9 +63,12 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       published `smc/<code>.json` bars (no new pipeline; the publish guard
       already keeps the newer SMC files), names the last bar's date, and draws
       the user's alarm levels (both views, TL only) as dashed lines.
-- [ ] Follow-up: volume bars and two years of daily bars. Needs volume in
-      `smc.py`'s bars (Yahoo gives it) or a `daily/<code>.json` written at
-      publish time with the same keep-newer rule as SMC files.
+- [x] (2026-12-11) Volume bars on the daily chart: `smc.py` keeps Yahoo's
+      daily volume (shares) as `bars.v`; missing stays null, and the session
+      bar whose close came from Yahoo's meta has none (may be partial). The
+      chart draws them in the bottom fifth; the tooltip adds the day's volume.
+- [ ] Follow-up: two years of daily bars (a `daily/<code>.json` written at
+      publish time with the same keep-newer rule as SMC files).
 - [x] (2026-12-10) Split `data.json`: the list already kept only seven
       statement lines (`h`, LIST_FIELDS) and windowed event lists; now the full
       score card (`sc`) moves to `co/<code>.json` too and the list keeps the

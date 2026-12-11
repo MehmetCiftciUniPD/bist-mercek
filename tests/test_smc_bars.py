@@ -59,3 +59,22 @@ def test_close_on_the_bar_low_is_kept(smc, monkeypatch):
 def test_stale_reason_is_transient_for_the_merge(smc, research):
     merge = research('smc_merge')
     assert any(t in smc.STALE for t in merge.TRANSIENT)
+
+
+def test_volume_is_kept_and_the_unfinished_bar_has_none(smc, monkeypatch):
+    p = payload([317.0] * 80)
+    p['chart']['result'][0]['indicators']['quote'][0]['volume'] = [1000 + i for i in range(80)] + [5]
+    p['chart']['result'][0]['indicators']['quote'][0]['volume'][10] = None
+    monkeypatch.setattr(smc, 'fetch', lambda code: p)
+    rows, reason = smc.bars('THYAO', 310.5, DAY)
+    assert reason is None
+    assert rows[0][5] == 1000 and rows[10][5] is None   # missing stays missing, never 0
+    assert rows[-1][5] is None                          # close taken from meta: the bar's volume may be partial
+    code, result, _ = smc.run('THYAO', 310.5, DAY)
+    assert result['bars']['v'][-1] is None and len(result['bars']['v']) == len(result['bars']['c'])
+
+
+def test_without_volume_there_is_no_volume_series(smc, monkeypatch):
+    monkeypatch.setattr(smc, 'fetch', lambda code: payload([317.0] * 80))
+    code, result, _ = smc.run('THYAO', 310.5, DAY)
+    assert 'v' not in result['bars']

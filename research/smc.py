@@ -89,18 +89,22 @@ def bars(code, reference, reference_day):
     meta = result.get('meta') or {}
     q = (result.get('indicators', {}).get('quote') or [{}])[0]
     rows = []
-    for stamp, o, h, l, c in zip(result.get('timestamp') or [], q.get('open') or [], q.get('high') or [],
-                                 q.get('low') or [], q.get('close') or []):
+    stamps = result.get('timestamp') or []
+    volumes = q.get('volume') or [None] * len(stamps)
+    for stamp, o, h, l, c, v in zip(stamps, q.get('open') or [], q.get('high') or [], q.get('low') or [],
+                                    q.get('close') or [], volumes):
         day = stamp // 86400
         if day > reference_day:
             break
         if c is None and day == reference_day:
             c = settled_close(meta, day, h, l, reference)
+            v = None   # the bar was still being written (no close yet): its volume may be partial
         if None in (o, h, l, c) or min(o, h, l, c) <= 0 or h < max(o, c) * (1 - FLOAT32) or l > min(o, c) * (1 + FLOAT32):
             continue
         if rows and day <= rows[-1][0]:
             continue
-        rows.append((day, o, h, l, c))
+        # Volume in shares as Yahoo gives it; a missing or negative one stays None (never 0).
+        rows.append((day, o, h, l, c, int(v) if isinstance(v, (int, float)) and v >= 0 else None))
     for i in range(len(rows) - 1, 0, -1):
         move = rows[i][4] / rows[i - 1][4]
         if move > 1.25 or move < 0.75:
@@ -233,6 +237,8 @@ def run(code, reference, reference_day):
     keep = rows[-130:]
     result['bars'] = {'d': [r[0] for r in keep], 'o': [rnd(r[1]) for r in keep], 'h': [rnd(r[2]) for r in keep],
                       'l': [rnd(r[3]) for r in keep], 'c': [rnd(r[4]) for r in keep]}
+    if any(r[5] is not None for r in keep):
+        result['bars']['v'] = [r[5] for r in keep]
     return code, tidy(result), None
 
 
