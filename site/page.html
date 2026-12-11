@@ -87,6 +87,7 @@ a { color: var(--accent); }
 .facts .pulse { background: none; border: 0; padding: 2px 0; cursor: pointer; color: inherit; font: inherit; text-align: left; }
 .facts .pulse:hover span { color: var(--accent); text-decoration: underline; }
 .facts .pulse.warn b, .facts .pulse.warn span { color: var(--accent); }
+@media (max-width: 640px) { .facts .pulse.warn { flex: 0 0 calc(100vw - 72px); white-space: normal; } .facts .pulse.warn b { align-self: flex-start; } }
 @media (max-width: 640px) { .facts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 18px; -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 40px; } .facts::-webkit-scrollbar { display: none; } .facts .pulse { flex: 0 0 auto; } .facts .pulse span { white-space: nowrap; } .facts.still { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; padding-right: 0; gap: 6px 18px; } }
 .facts b { font: 500 15px var(--mono); }
 .facts span { color: var(--ink2); font-size: 13px; }
@@ -2586,13 +2587,14 @@ function renderPulse() {
   items.push([rows.filter(r => (r.q?.s?.compositeSN ?? 0) >= 80 && liquid(r)).length, 'likit hisse faktör skoru 80+', 'factors']);
   const H = DATA.meta.health, dm = d => `${d.slice(8, 10)}.${d.slice(5, 7)}`;
   // A later session has closed (trades in the delayed prices) but the data are still from an earlier close (freshness.js).
-  const missed = typeof Freshness !== 'undefined' && LIVE_PX?.prices
-    ? Freshness.missedClose(DATA.meta.priceDate, Object.values(LIVE_PX.prices).map(x => x.t), Date.now()) : null;
-  if (missed) items.unshift(['⚠', `${dm(missed)} kapanışı henüz işlenmedi; fiyat ve oranlar ${dm(DATA.meta.priceDate)} kapanışından`, 'health', 'warn']);
+  const missed = typeof Freshness !== 'undefined'
+    ? Freshness.missedClose(DATA.meta.priceDate, LIVE_PX?.prices ? Object.values(LIVE_PX.prices).map(x => x.t) : [], Date.now()) : null;
+  if (missed) items.unshift(['⚠', missed.sure ? `${dm(missed.day)} kapanışı işlenmedi; veriler ${dm(DATA.meta.priceDate)}'den`
+    : `${dm(missed.day)} kapanışı yok (tatil olabilir); veriler ${dm(DATA.meta.priceDate)}'den`, 'health', 'warn']);
   if (H) {
     const bad = H.checks.filter(c => !c.ok).length;
-    const when = H.checkedAt || H.generatedAt ? ` (${new Date(H.checkedAt || H.generatedAt).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' })} denetimi)` : '';
-    items.push([bad ? `${bad} ⚠` : '✓', (bad ? 'kaynak gecikmede' : `${H.checks.length} veri kaynağı güncel`) + when, 'health']);
+    const at = new Date(H.checkedAt || H.generatedAt), when = isNaN(at) ? '' : ` (${dm(IST_DAY.format(at))} ${IST_TIME.format(at)} denetimi)`;
+    items.push([bad ? `${bad} ⚠` : '✓', (bad ? 'kaynak gecikmede' : missed ? `${H.checks.length} kaynak denetlendi` : `${H.checks.length} veri kaynağı güncel`) + when, 'health']);
   }
   $('facts').innerHTML = items.map(([n, t, go, cls]) => `<button type="button" class="pulse${cls ? ' ' + cls : ''}" data-go="${go}"><b>${typeof n === 'number' ? N0.format(n) : n}</b><span>${t}</span></button>`).join('');
 }
