@@ -89,7 +89,11 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 - [x] (2026-12-11) Sectors view as a heat map: sector × Gün, Hafta, Ay, Yılbaşı,
       1 yıl $ medians, tinted by size over a fixed span per column, sortable by
       header; the sector table stays below.
-- [ ] Watchlist view with each stock's latest events and prices on one screen.
+- [x] (2026-12-11) Watchlist view (İzleme listem, `#/izleme`): one card per
+      starred share with price and day change (delayed in a session, else the
+      close), week/month/YTD, its alarms and the last 30 days' collected
+      notices (runs of one kind on one row); sortable by latest notice, day
+      change or code.
 - [ ] Copy review: run `ux-microcopy-reviewer` over `site/page.html` and fix
       inconsistent names and long notes.
 

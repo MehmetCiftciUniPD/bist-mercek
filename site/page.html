@@ -334,6 +334,30 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 @media (min-width: 1180px) and (max-width: 1399px) { .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 4px 0 0; } }
 @media (max-width: 760px) { .hide-s { display: none; } .file-head { flex-direction: column-reverse; align-items: stretch; gap: 10px; } .file-act { justify-content: space-between; } .file-act .back { order: -1; } .file-head h2 { font-size: 28px; } .co span { max-width: 15ch; } .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 4px 0 0; } }
 @media (prefers-reduced-motion: no-preference) { .register tbody tr, .chip { transition: background .12s; } }
+/* İzleme listem: one card per watched share. */
+.wcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+.wcard { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; display: flex; flex-direction: column; gap: 8px; background: var(--surface); }
+.wc-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; min-width: 0; }
+.wc-head h3 { margin: 0; font: 600 18px var(--display); }
+.wc-code { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; }
+.wc-code:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.wc-name { flex-basis: 100%; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.wc-px { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.wc-px b { font-size: 20px; }
+.wc-px small { color: var(--muted); font-size: 12px; }
+.wc-perf { display: flex; gap: 20px; margin: 0; }
+.wc-perf div { display: flex; flex-direction: column; gap: 1px; }
+.wc-perf dt { color: var(--muted); font-size: 11px; }
+.wc-perf dd { margin: 0; font-size: 13px; }
+.wc-al { margin: 2px 0; font-size: 13px; color: var(--accent); }
+.wc-ev { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.wc-ev li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 3px 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.wc-ev li > .pill { justify-self: start; }
+.wc-ev .wx { grid-column: 1 / -1; color: var(--ink2); overflow-wrap: anywhere; }
+.wc-none, .wc-more { margin: 0; font-size: 12px; color: var(--muted); }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.wc-code:focus-visible, .linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) { .wcards { grid-template-columns: 1fr; } }
 .feed-ev td.nowrap { white-space: nowrap; }
 /* Akış notices: one card per row on phones instead of a tall, narrow table. */
 @media (max-width: 760px) {
@@ -392,6 +416,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
     <h2 id="navMarket">Piyasa</h2>
     <div role="tablist" aria-orientation="vertical" aria-labelledby="navMarket">
       <button type="button" role="tab" data-view="list" aria-selected="true">Hisseler</button>
+      <button type="button" role="tab" data-view="watch" aria-selected="false">İzleme listem <span class="num" id="watchCount"></span></button>
       <button type="button" role="tab" data-view="feed" aria-selected="false">Akış</button>
       <button type="button" role="tab" data-view="sectors" aria-selected="false">Sektörler</button>
       <button type="button" role="tab" data-view="weekly" aria-selected="false">Haftalık ve kurum raporları</button>
@@ -411,6 +436,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 </aside>
 <main class="wrap" id="main">
   <div class="facts" id="facts"></div>
+  <section id="viewWatch" class="view" hidden></section>
   <section id="viewFeed" class="view" hidden></section>
   <section id="viewSectors" class="view" hidden></section>
   <section id="viewCompare" class="view" hidden></section>
@@ -529,8 +555,10 @@ function toggleWatch(code) {
   document.querySelectorAll(`.star[data-w="${code}"]`).forEach(b => b.setAttribute('aria-pressed', WATCHLIST.has(code)));
   if (state.screens.has('watch')) renderRegister();
   if (typeof renderSaved === 'function') renderSaved();
-  renderTape();
+  renderTape(); watchCount();
+  if (state.view === 'watch') renderWatch();
 }
+function watchCount() { const el = $('watchCount'), n = rows.filter(watched).length; if (el) el.textContent = n || ''; }
 const starBtn = code => `<button class="star" type="button" data-w="${esc(code)}" aria-pressed="${WATCHLIST.has(code)}" aria-label="İzleme listesine ekle veya çıkar" title="İzleme listesi">★</button>`;
 function drawdown(r) {
   const p = livePrice(r)?.p ?? r.px;
@@ -640,10 +668,10 @@ const pctCell = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPc
 const FEED_TYPES = [['bb', 'Geri alım'], ['fund', 'Fondan alım'], ['ins', 'Patron işlemi'], ['div', 'Temettü'], ['cap', 'Sermaye'],
   ['rep', 'Finansal rapor'], ['cb', 'Devre kesici'], ['spk', 'SPK']];
 let feedType = '', feedDays = 7;
-function feedEvents(days) {
+function feedEvents(days, list = rows) {
   const from = daysAgo(days), ev = [], add = (t, c, k, tag, detail, url) => { if (t && t.slice(0, 10) >= from) ev.push({ t, c, k, tag, detail, url }); };
   const num4 = v => v.toLocaleString('tr-TR', { maximumFractionDigits: 4 });
-  for (const r of rows) {
+  for (const r of list) {
     for (const x of r.bb || []) add(x.d, r.c, 'bb', pill('', 'Geri alım'), `${esc(x.s)}${has(x.r) ? ` · toplam %${N2.format(x.r)}` : ''}`, x.u);
     for (const x of r.ft || []) if (x.kind === 'purchase') add(x.date, r.c, 'fund', pill('good', 'Fondan alım'), has(x.price) ? `${N2.format(x.price)} TL` : '', x.url);
     for (const x of r.ins || []) { const buy = (x.buy || 0) >= (x.sell || 0); add(x.date, r.c, 'ins', pill(buy ? 'good' : 'bad', buy ? 'Patron alışı' : 'Patron satışı'), `${esc(x.who || '')} ${N0.format(Math.max(x.buy || 0, x.sell || 0))} adet`, x.url); }
@@ -671,6 +699,46 @@ function drawFeedEvents() {
     <p class="note">${ev.length > 300 ? 'İlk 300 bildirim gösteriliyor. ' : ''}Toplanan KAP bildirimleri (geri alım, fon alımı, yönetici işlemi, temettü, sermaye, finansal rapor, SPK tedbiri) ve SPK bültenleri; saat varsa bildirim saatidir. Devre kesiciler bildirim değildir ve "Tüm bildirimler"e girmez; her hisse için yalnızca son tetiklenme günü tutulur.</p>`;
   box.querySelectorAll('[data-fdays]').forEach(b => b.onclick = () => { feedDays = +b.dataset.fdays; drawFeedEvents(); });
   box.querySelectorAll('[data-ftype]').forEach(b => b.onclick = () => { feedType = b.dataset.ftype; drawFeedEvents(); });
+}
+// --- İzleme listem: each watched share's price, changes, alarms and latest notices on one screen -----------------
+let watchSort = 'event';
+const WATCH_DAYS = 30, WATCH_EV = 4;
+function renderWatch() {
+  const box = $('viewWatch'), list = rows.filter(watched);
+  let html = `<h2>İzleme listem</h2>`;
+  if (!list.length) {
+    box.innerHTML = html + `<p class="note">Listeniz boş. Hisseler listesinde ya da şirket dosyasında ★ işaretine basarak hisse ekleyin. Liste yalnızca bu tarayıcıda saklanır.</p>`;
+    return;
+  }
+  const by = {};
+  for (const e of feedEvents(WATCH_DAYS, list)) (by[e.c] ||= []).push(e);
+  // Delayed price in a session, else the official close and its change (as in the list).
+  const quote = r => livePrice(r) || (has(r.px) ? { p: r.px, chg: has(r.rt) ? r.rt : null, closed: true } : null);
+  const when = t => `${t.slice(8, 10)}.${t.slice(5, 7)}`;
+  const key = { event: r => by[r.c]?.[0]?.t || '', chg: r => quote(r)?.chg ?? -Infinity };
+  list.sort(watchSort === 'code' ? (a, b) => a.c.localeCompare(b.c, 'tr')
+    : watchSort === 'chg' ? (a, b) => key.chg(b) - key.chg(a) || a.c.localeCompare(b.c, 'tr')
+    : (a, b) => key.event(b).localeCompare(key.event(a)) || a.c.localeCompare(b.c, 'tr'));
+  const closeDay = DATA.meta.priceDate ? `${DATA.meta.priceDate.slice(8, 10)}.${DATA.meta.priceDate.slice(5, 7)} kapanışı` : 'son kapanış';
+  const card = r => {
+    const q = quote(r), al = ALARMS.filter(a => a.c === r.c);
+    // Runs of the same kind (daily buyback notices) become one row: count, date span, the latest detail and link.
+    const ev = [];
+    for (const e of by[r.c] || []) { const g = ev.at(-1); g && g.k === e.k ? (g.n++, g.from = e.t) : ev.push({ ...e, n: 1, from: e.t }); }
+    const perf = [['Hafta', r.wk], ['Ay', r.mo], ['Yılbaşı', r.ytd]].map(([k, v]) => `<div><dt>${k}</dt><dd>${pctCell(v)}</dd></div>`).join('');
+    return `<article class="wcard" aria-labelledby="wc-${esc(r.c)}">
+      <div class="wc-head">${starBtn(r.c)}<h3 id="wc-${esc(r.c)}"><button type="button" class="wc-code" data-open="${esc(r.c)}">${esc(r.c)}</button></h3><span class="wc-name">${esc(r.n || '')}</span></div>
+      <div class="wc-px">${q ? `<b class="num">${N2.format(q.p)} TL</b>${has(q.chg) ? pctCell(q.chg) : ''}<small>${q.closed ? closeDay : `gecikmeli · ${esc(q.time)}`}</small>` : `<span class="dash">Fiyat yok</span>`}</div>
+      <dl class="wc-perf">${perf}</dl>
+      ${al.length ? `<p class="wc-al">Alarm: ${al.map(a => `${N2.format(a.p)} TL ${a.dir === 'below' ? 'altına inerse' : 'üstüne çıkarsa'}`).join('; ')}</p>` : ''}
+      ${ev.length ? `<ul class="wc-ev">${ev.slice(0, WATCH_EV).map(e => `<li><span class="num dash">${e.n > 1 ? `${esc(when(e.from))}–${esc(when(e.t))}` : esc(when(e.t))}</span>${e.tag}${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noreferrer">${/spk\.gov\.tr/.test(e.url) ? 'Bülten' : 'KAP'} ↗</a>` : '<span></span>'}${e.detail || e.n > 1 ? `<span class="wx">${e.n > 1 ? `${e.n} bildirim${e.detail ? ' · en yenisi: ' : ''}` : ''}${e.detail}</span>` : ''}</li>`).join('')}</ul>${ev.length > WATCH_EV ? `<p class="wc-more"><button type="button" class="linkbtn" data-open="${esc(r.c)}">Daha eskiler şirket dosyasında</button></p>` : ''}` : `<p class="wc-none">Son ${WATCH_DAYS} günde toplanan bildirim yok.</p>`}
+    </article>`;
+  };
+  html += `<p class="note">${list.length} hisse. Fiyat seans içinde gecikmeli, seans dışında son kapanış. Bildirimler: son ${WATCH_DAYS} günün toplanan KAP ve SPK kayıtları.</p>
+    <div class="seg" role="group" aria-label="Sıralama">${[['event', 'Son bildirim'], ['chg', 'Günlük değişim'], ['code', 'Kod']].map(([k, t]) => `<button type="button" data-wsort="${k}" aria-pressed="${watchSort === k}">${t}</button>`).join('')}</div>
+    <div class="wcards">${list.map(card).join('')}</div>`;
+  box.innerHTML = html;
+  box.querySelectorAll('[data-wsort]').forEach(b => b.onclick = () => { watchSort = b.dataset.wsort; renderWatch(); box.querySelector(`[data-wsort="${watchSort}"]`)?.focus(); });
 }
 function renderFeed() {
   const S = DATA.meta.summary, f = S?.facts;
@@ -1526,7 +1594,7 @@ async function renderFactors() {
   el.querySelectorAll('[data-qwatch]').forEach(b => b.addEventListener('click', () => { for (const c of READY[b.dataset.qwatch]) if (!WATCHLIST.has(c)) toggleWatch(c); b.textContent = 'İzleme listesine eklendi ✓'; }));
   el.querySelectorAll('[data-qlab]').forEach(b => b.addEventListener('click', () => { PL_BASKET = READY[b.dataset.qlab].slice(0, 15); plSave(); showView('lab'); }));
 }
-const VIEW_SLUG = { list: '', feed: 'akis', sectors: 'sektorler', compare: 'karsilastir', weekly: 'haftalik', lab: 'portfoy-lab', factors: 'faktorler', lit: 'literatur', signals: 'indikator-lab', strategy: 'strateji', events: 'olay-calismasi' };
+const VIEW_SLUG = { list: '', watch: 'izleme', feed: 'akis', sectors: 'sektorler', compare: 'karsilastir', weekly: 'haftalik', lab: 'portfoy-lab', factors: 'faktorler', lit: 'literatur', signals: 'indikator-lab', strategy: 'strateji', events: 'olay-calismasi' };
 // --- Literature screens -----------------------------------------------------------
 let LIT = null;
 const litGet = () => LIT || (LIT = fetch('screens.json').then(x => x.ok ? x.json() : null).catch(() => null));
@@ -1944,7 +2012,7 @@ function showView(v, fromLink) {
   state.view = v;
   document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
   document.querySelectorAll('.bnav [data-bview]').forEach(b => b.dataset.bview === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  $('viewList').hidden = v !== 'list'; $('viewFeed').hidden = v !== 'feed'; $('viewSectors').hidden = v !== 'sectors'; $('viewCompare').hidden = v !== 'compare'; $('viewWeekly').hidden = v !== 'weekly'; $('viewLab').hidden = v !== 'lab'; $('viewFactors').hidden = v !== 'factors'; $('viewLit').hidden = v !== 'lit'; $('viewSignals').hidden = v !== 'signals'; $('viewStrategy').hidden = v !== 'strategy'; $('viewEvents').hidden = v !== 'events';
+  $('viewList').hidden = v !== 'list'; $('viewWatch').hidden = v !== 'watch'; $('viewFeed').hidden = v !== 'feed'; $('viewSectors').hidden = v !== 'sectors'; $('viewCompare').hidden = v !== 'compare'; $('viewWeekly').hidden = v !== 'weekly'; $('viewLab').hidden = v !== 'lab'; $('viewFactors').hidden = v !== 'factors'; $('viewLit').hidden = v !== 'lit'; $('viewSignals').hidden = v !== 'signals'; $('viewStrategy').hidden = v !== 'strategy'; $('viewEvents').hidden = v !== 'events';
   if (v === 'lab') renderLabView();
   if (v === 'factors') renderFactors();
   if (v === 'lit') renderLit();
@@ -1952,6 +2020,7 @@ function showView(v, fromLink) {
   if (v === 'strategy') renderStrategy();
   if (v === 'events') renderEvents();
   if (v === 'weekly') renderWeekly();
+  if (v === 'watch') renderWatch();
   if (v === 'feed') renderFeed(); if (v === 'sectors') renderSectors(); if (v === 'compare') renderCompare();
 }
 // Statement period of the figures shown, from KAP's own publication record (statement-registry.py).
@@ -2473,7 +2542,7 @@ function loadLive() {
     LIVE_PX = d;
     checkAlarms();
     // Screens that use the price (e.g. distance from the 52-week high) recount with the live price, like the list.
-    if (changed && rows.length) { renderScreens(); syncChips(); renderRegister(); renderLiveStamp(); renderTape(); if (state.view === 'sectors') renderSectors(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); } }
+    if (changed && rows.length) { renderScreens(); syncChips(); renderRegister(); renderLiveStamp(); renderTape(); if (state.view === 'sectors') renderSectors(); if (state.view === 'watch') renderWatch(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); } }
   }).catch(() => {});
 }
 // Top bar: XU100, USD/TRY and gold, last weekly close and weekly change.
@@ -3063,7 +3132,7 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
   for (const r of rows) { r.d = derive(r); r.key = fold(`${r.c} ${r.alt?.join(' ') || ''} ${r.n} ${r.sn || ''}`); }
   renderPulse();
   renderBar();
-  renderTape();
+  renderTape(); watchCount();
   const sectors = [...new Set(rows.map(r => r.s).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
   $('sector').innerHTML = '<option value="">Tüm sektörler</option>' + sectors.map(s => `<option>${esc(s)}</option>`).join('');
   // Literature screens join the left column as filters (membership from data).
