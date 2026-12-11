@@ -527,7 +527,7 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
-## Round 2026-12-11 03:17 UTC (scheduled; watchlist view; deployed STAMP)
+## Round 2026-12-11 03:17 UTC (scheduled; watchlist view; deployed 20261211-032449)
 - Health: no run since 01:58 UTC (plan only, "due: nothing"); the night slot (02:23) passed without a trigger, so BIST market-latest is still the 12-09 close and the 12-10 close is missing. ABD: no run since 12-10 10:37 UTC, so its 12-10 close did not run. Both wait on GitHub's schedule; manual dispatch is the owner's decision (open).
 - Item: watchlist view (BACKLOG). New Piyasa tab "İzleme listem" (`#/izleme`, count in the tab): a card per starred share with price, day change, week/month/YTD, its alarms and up to four rows of the last 30 days' collected notices; runs of the same kind (daily buybacks) collapse into one row with count and date span. `feedEvents` takes a row subset. Live-price reloads and starring re-render the view.
 - Tests: pytest 278, node valuation/strategy/scenario, smoke (58 screens); Playwright at 1440 dark and light, 1024, 390 and the empty state: no horizontal scroll, axe 0 violations, only console error the local build's missing `smc/` file. tasarim-elestirmeni: four of five fixes applied (top-aligned cards, name on its own line, grouped notices, shorter note, larger alarm line); the sidebar filter "★ İzleme listem" kept for the copy review.
