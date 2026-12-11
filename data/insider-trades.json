@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-11T08:05+03:00",
- "asOf": "2026-12-10",
+ "generatedAt": "2026-12-11T21:45+03:00",
+ "asOf": "2026-12-11",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1018
+  "records": 1028
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -25853,6 +25853,241 @@
    "targets": [
     "AVGYO"
    ]
+  },
+  "1710208": {
+   "codes": [
+    "KRSTL"
+   ],
+   "published": "2026-12-11T08:48",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710208",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-10",
+     "buy": 525000.0,
+     "sell": 0.0,
+     "start": 14290698.0,
+     "end": 14815698.0,
+     "startPct": 7.44,
+     "endPct": 7.72
+    }
+   ],
+   "who": "KRİSTAL GIDA DAĞITIM VE PAZARLAMA SAN.VE TİC.A.Ş.",
+   "role": "Yönetim kurulu Üyesi",
+   "text": "10/12/2026 - 10/12/2026 tarihinde KRİSTAL KOLA VE MEŞRUBAT SANAYİ TİCARET A.Ş. payları ile ilgili olarak 5,23 - 5,33 TL fiyat aralığından 525.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KRİSTAL KOLA VE MEŞRUBAT SANAYİ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 10/12 /2026 tarihi itibariyle %7,72 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 5.33,
+   "offExchange": false
+  },
+  "1710209": {
+   "codes": [
+    "KMPUR"
+   ],
+   "published": "2026-12-11T08:48",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710209",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-10",
+     "buy": 37907.0,
+     "sell": 0.0,
+     "start": 173724477.0,
+     "end": 173762384.0,
+     "startPct": 35.73,
+     "endPct": 35.74
+    }
+   ],
+   "who": "YUDA LEON MİZRAHİ",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "10.12.2026 tarihinde Kimteks Poliüretan Sanayi ve Ticaret A.Ş. payları ile ilgili olarak ortalama 10,6489 TL fiyattan 37.907 adet hisse alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Kimteks Poliüretan Sanayi ve Ticaret A.Ş. sermayesindeki paylarım 10.12.2026 tarihi itibarıyla %35,74 sınırına ulaşmıştır.",
+   "price": 10.6489,
+   "offExchange": false
+  },
+  "1710210": {
+   "codes": [
+    "KRPLS"
+   ],
+   "published": "2026-12-11T08:49",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710210",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-10",
+     "buy": 323939.0,
+     "sell": 0.0,
+     "start": 6615535.0,
+     "end": 6939474.0,
+     "startPct": 3.79,
+     "endPct": 3.97
+    }
+   ],
+   "who": "KOROZO DIŞ TİCARET ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "10/12/2026 - 10/12/2026 tarihinde KOROPLAST TEMİZLİK AMBALAJ ÜRÜNLERİ SANAYİ VE DIŞ TİCARET A.Ş. payları ile ilgili olarak 10,64 - 10,95 TL fiyat aralığından 323.939 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca /ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KOROPLAST TEMİZLİK AMBALAJ ÜRÜNLERİ SANAYİ VE DIŞ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 10/12/2026 tarihi itibariyle %3,97 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 10.95,
+   "offExchange": false
+  },
+  "1710211": {
+   "codes": [
+    "LXGYO"
+   ],
+   "published": "2026-12-11T08:49",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710211",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-10",
+     "buy": 336064.0,
+     "sell": 0.0,
+     "start": 36446495.0,
+     "end": 36782559.0,
+     "startPct": 11.04,
+     "endPct": 11.15
+    }
+   ],
+   "who": "ALİ KHALIL",
+   "role": "Yönetim Kurulu Üyesi",
+   "text": "10/12/2026 - 10/12/2026 tarihinde LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 4,790 - 4,990 TL fiyat aralığından 336.064 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 10/12/2026 tarihi itibariyle %11,15 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 4.99,
+   "offExchange": false
+  },
+  "1710212": {
+   "codes": [
+    "OZKGY"
+   ],
+   "published": "2026-12-11T08:49",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710212",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-10",
+     "buy": 195000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 53.51,
+     "endPct": 53.53
+    }
+   ],
+   "who": "AHMET AKBALIK",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "10/12/2026 - 10/12/2026 tarihinde ÖZAK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 10,57 - 10,62 TL fiyat aralığından 195.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ÖZAK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 10/12/2026 tarihi itibariyle %53,5305 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 10.62,
+   "offExchange": false
+  },
+  "1710213": {
+   "codes": [
+    "TKFEN"
+   ],
+   "published": "2026-12-11T08:49",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710213",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-10",
+     "buy": 50000.0,
+     "sell": 0.0,
+     "start": 140992821.0,
+     "end": 141042821.0,
+     "startPct": 38.106,
+     "endPct": 38.12
+    }
+   ],
+   "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
+   "role": "Yönetim Kurulu Ofisi Direktörü",
+   "text": "Cevahir Taahhüt İnşaat ve Ticaret Anonim Şirketi olarak, 10.12.2026 tarihinde Tekfen Holding Anonim Şirketi payları ile ilgili olarak 181,70 TL - 184,50 TL fiyat aralığından toplam 50.000 adet pay karşılığı 9.200.000 TL tutarında alış işlemi gerçekleştirilmiştir. Bu işlemle birlikte, Tekfen Holding A.Ş. sermayesindeki paylarımız 10.12.2026 tarihi itibarıyla %2,119'a ulaşmıştır. Libco İnşaat Sanayi ve Ticaret Anonim Şirketi'nin sahip olduğu %32,077 oranındaki paylar ve CDC Taahhüt İnşaat Sanayi ve Ticaret Anonim Şirketi'nin sahip olduğu % 3,924 oranındaki paylar ortaklığımızla birlikte hareket ",
+   "price": 184.5,
+   "offExchange": false
+  },
+  "1710220": {
+   "codes": [
+    "EKSUN"
+   ],
+   "published": "2026-12-11T09:33",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710220",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-10",
+     "buy": 173507.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 75.33,
+     "endPct": 75.35
+    }
+   ],
+   "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "10/12/2026 tarihinde EKSUN GIDA TARIM SANAYİ VE TİCARET ANONİM ŞİRKETİ payları ile ilgili olarak 3,74 - 3,80 TL fiyat aralığından toplam 173.507 adet pay karşılığı 652.394,94 TL tutarında alış işlemi ortaklığımızca gerçekleştirilmiştir. Ayrıca 07/12/2026 ve 08/12/2026 tarihlerinde ortaklığımızca alımı gerçekleştirilen EKSUN GIDA TARIM SANAYİ VE TİCARET ANONİM ŞİRKETİ toplam pay adedi 514.312 iken, sehven 499.621 olarak bildirilmiştir. Bu düzeltmeler ve 10/12/2026 tarihli işlemimiz sonrası 2026 takvim yılı içerisinde ortaklığımızca gerçekleştirilen alış işlemi toplamı 15.676.528 adete ulaşırken",
+   "price": 3.8,
+   "offExchange": false
+  },
+  "1710344": {
+   "codes": [
+    "DOFRB"
+   ],
+   "published": "2026-12-11T12:50",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710344",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-11",
+     "buy": 40000.0,
+     "sell": 0.0,
+     "start": 88596500.0,
+     "end": 88636500.0,
+     "startPct": 57.16,
+     "endPct": 57.18
+    }
+   ],
+   "text": "Şirket ortağımız ve Yönetim Kurulu Başkanımız Sayın Mustafa Mertcan, 11.12.2026 tarihinde sabah seansında DOF Robotik Sanayi A.Ş. (DOFRB) paylarından 47,86 TL – 47,90 TL fiyat aralığında (ağırlıklı ortalama 47,8947 TL) toplam 40.000 TL nominal değerli payı, 1.915.787,56 TL işlem bedeli karşılığında satın aldığını Şirketimize bildirmiştir.Sayın Mustafa Mertcan tarafından daha önce 09.10.2026 tarihinde 50.000 TL, 23.10.2026 tarihinde 100.000 TL, 20.11.2026 tarihinde 191.500 TL, 04.12.2026 tarihinde 55.000 TL ve 10.12.2026 tarihinde 200.000 TL nominal değerli pay alımı gerçekleştirildiği dikkate ",
+   "price": 47.8947,
+   "amount": 1915787.56
+  },
+  "1710401": {
+   "codes": [
+    "AVPGY"
+   ],
+   "published": "2026-12-11T14:55",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710401",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-11",
+     "buy": 15000.0,
+     "sell": 0.0,
+     "start": 98289514.0,
+     "end": 98304514.0,
+     "startPct": 24.57,
+     "endPct": 24.57
+    }
+   ],
+   "who": "SÜLEYMAN ÇETİNSAYA",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "11/12/2026 - 11/12/2026 tarihinde AVRUPAKENT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 47,74 - 47,94 TL fiyat aralığından 15.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte AVRUPAKENT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 11/12 /2026 tarihi itibariyle %24,576 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 47.94,
+   "offExchange": false
+  },
+  "1710683": {
+   "codes": [
+    "KRSTL"
+   ],
+   "published": "2026-12-11T18:35",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710683",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-11",
+     "buy": 419500.0,
+     "sell": 0.0,
+     "start": 14815698.0,
+     "end": 15235198.0,
+     "startPct": 7.72,
+     "endPct": 7.93
+    }
+   ],
+   "text": "Kristal Kola ve Meşrubat San.Tic.A.Ş. ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş. olarak kendi nam ve hesabıma gerçekleştirmiş olduğum Kristal Kola ve Meşrubat San.Tic.A.Ş. pay alım işlemlerim ile ilgili olarak; 11/12/2026 tarihinde Kristal Kola ve Meşrubat San.Tic. A.Ş. payları ile ilgili olarak 5,31-5,38 TL fiyat aralığından 419.500 adet alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Kristal Kola ve Meşrubat San.Tic. A.Ş. sermayesindeki paylarım/oy haklarım 11/12/2026 tarihi itibariyle %7,93 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda veril",
+   "price": -5.38
   }
  }
 }

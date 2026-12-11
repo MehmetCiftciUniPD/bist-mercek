@@ -393,18 +393,36 @@
 "kapPublished": "2026-12-09T18:12",
 "result": "skipped",
 "reason": "İş Yatırım tablosunda dönem yok ya da bilanço tutmuyor"
+},
+{
+"code": "ALVES",
+"period": "2026/9",
+"at": "2026-12-11T21:25+03:00",
+"kapPublished": "2026-12-09T20:24",
+"result": "skipped",
+"reason": "İş Yatırım tablosunda dönem yok ya da bilanço tutmuyor"
+},
+{
+"code": "MAVI",
+"period": "2026/9",
+"at": "2026-12-11T21:25+03:00",
+"kapPublished": "2026-12-09T18:12",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=MAVI&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=9&year3=2026&period3=6&year4=2026&period4=9",
+"documentHash": "7427f2fae955d10341fa1a1452b1fabc2bbb4e35acf2b407888de02aa1772c8d",
+"restated": 2
 }
 ],
 "schemaVersion": 1,
 "market": "BIST",
-"generatedAt": "2026-12-11T07:47+03:00",
+"generatedAt": "2026-12-11T21:25+03:00",
 "asOf": "2026-12-11",
 "sources": [
 "KAP Finansal Rapor kaydı",
 "İş Yatırım mali tablolar"
 ],
 "coverage": {
-"entries": 43
+"entries": 45
 },
 "validationStatus": "passed",
 "methodologyVersion": "statement-update@1",

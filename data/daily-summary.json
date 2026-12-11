@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-11T08:08+03:00",
- "asOf": "2026-12-10",
+ "generatedAt": "2026-12-11T21:52+03:00",
+ "asOf": "2026-12-11",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,60 +16,60 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "breadth": {
-   "up": 242,
-   "down": 347,
-   "flat": 40,
-   "median": -0.37
+   "up": 199,
+   "down": 397,
+   "flat": 33,
+   "median": -0.81
   },
   "gainers": [
    {
-    "c": "BMSTL",
+    "c": "VERUS",
     "r": 10.0
    },
    {
-    "c": "KAPLM",
-    "r": 9.99
+    "c": "PRZMA",
+    "r": 10.0
    },
    {
     "c": "MANAS",
-    "r": 9.97
+    "r": 10.0
    },
    {
-    "c": "NETGL",
-    "r": 9.96
+    "c": "LIDER",
+    "r": 10.0
    },
    {
-    "c": "IEYHO",
-    "r": 9.96
+    "c": "INVES",
+    "r": 10.0
    }
   ],
   "losers": [
    {
-    "c": "ARMGD",
-    "r": -10.0
+    "c": "DURDO",
+    "r": -9.98
    },
    {
-    "c": "BAHKM",
-    "r": -10.0
-   },
-   {
-    "c": "ETYAT",
-    "r": -9.99
-   },
-   {
-    "c": "ODINE",
-    "r": -9.99
-   },
-   {
-    "c": "POLHO",
+    "c": "ANELE",
     "r": -9.97
+   },
+   {
+    "c": "BIGEN",
+    "r": -9.93
+   },
+   {
+    "c": "IZMDC",
+    "r": -8.24
+   },
+   {
+    "c": "SMART",
+    "r": -7.93
    }
   ],
   "buybacks": {
-   "notices": 204,
-   "companies": 76
+   "notices": 199,
+   "companies": 70
   },
   "fundPurchases": [],
   "insiderBuyers": [
@@ -78,9 +78,9 @@
    "RUZYE",
    "MHRGY",
    "IZMDC",
+   "KRSTL",
    "AKSA",
-   "HKTM",
-   "KRSTL"
+   "KRPLS"
   ],
   "insiderSellers": [
    "CWENE",
@@ -91,26 +91,25 @@
   "choch": {
    "up": [
     "AKENR",
+    "ALCAR",
     "ANELE",
     "DMSAS",
-    "EUKYO",
     "FZLGY",
     "HKTM",
     "IZMDC",
-    "KTLEV",
-    "MHRGY",
-    "SARAE",
-    "VERTU"
+    "KRONT",
+    "RUZYE",
+    "SARAE"
    ],
    "down": [
     "BEGYO",
     "DURDO",
-    "ISCTR",
     "KRGYO",
-    "METEN"
+    "METEN",
+    "OTKAR"
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \n10 Aralık 2026 tarihinde Borsa İstanbul’da satış baskısı hâkim oldu. 347 hisse düştü, 242 hisse yükseldi, 40 hisse ise değişmez kaldı. Medyan getiri -0,37% seviyesinde gerçekleşerek geniş piyasanın negatif ayrışmasını onayladı.\n\n**Öne Çıkan Hareketler**  \nEn çok kazananlarda BMSTL (%10,00), KAPLM (%9,99), MANAS (%9,97), NETGL ve IEYHO (%9,96) yer aldı. En çok kaybedenler listesinde ARMGD ve BAHKM (%10,00), ETYAT ve ODINE (%9,99) ile POLHO (%9,97) başta geldi.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım bildirimi veren şirket sayısı 76, toplam bildirim sayısı 204 olarak kaydedildi. Tasfiyedeki fonlardan alım verisi bulunmamaktadır. Yönetici/hakim ortak alımı KGYO, ENTRA, RUZYE, MHRGY, IZMDC, AKSA, HKTM ve KRSTL hisselerinde gerçekleşirken; CWENE, METRO, DUNYH ve AVGYO’da satış yapıldı.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı (CHoCH Up) AKENR, ANELE, DMSAS, EUKYO, FZLGY, HKTM, IZMDC, KTLEV, MHRGY, SARAE ve VERTU’da (11 hisse) gözlemlendi. Aşağı yönlü sinyal (CHoCH Down) ise BEGYO, DURDO, ISCTR, KRGYO ve METEN’da (5 hisse) tespit edildi.",
+ "text": "**11 Aralık 2026 Borsa İstanbul Günlük Özeti**\n\nPiyasa genişliği satıcılar lehine ayrıldı; 199 hisse yükselirken 397’si düştü, 33’ü ise düz seyretti. Medyan getiri -0,81% ile negatif bölgede kapandı.\n\nGünün öne çıkan hareketlerde tavan sınırına tırmanan VERUS, PRZMA, MANAS, LIDER ve INVES (%10 kazanç) yer alırken; en çok değer kaybedenlerde DURDO, ANELE, BIGEN, IZMDC ve SMART (%8-%10 arası kayıp) listelendi.\n\nŞirket geri alımlarında 70 şirketten toplam 199 bildirim yapıldı. Tasfiyedeki fonlardan alım kaydedilmedi. Yönetici/hakim ortak işlemlerinde KGYO, ENTRA, RUZYE, MHRGY, IZMDC, KRSTL, AKSA ve KRPLS (8 hisse) alım yaparken; CWENE, METRO, DUNYH ve AVGYO (4 hisse) satış gerçekleştirdi.\n\nCHoCH (yapı değişimi) sinyalleri incelendiğinde; AKENR, ALCAR, ANELE, DMSAS, FZLGY, HKTM, IZMDC, KRONT, RUZYE ve SARAE (10 hisse) yukarı yönlü; BEGYO, DURDO, KRGYO, METEN ve OTKAR (5 hisse) ise aşağı yönlü sinyal verdi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
