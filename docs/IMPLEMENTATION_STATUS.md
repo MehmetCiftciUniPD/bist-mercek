@@ -527,6 +527,11 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-11 12:17 UTC (scheduled; copy follow-ups; deployed STAMP)
+- Health: no failed runs; data health has no failures. No BIST scheduled run since 08:13 UTC (nothing due then): GitHub dropped the 09:47 and 11:47 extra triggers, so the noon duty (slot 08:37, brokers' morning reports) has not run yet; the next trigger that fires will do it. ABD ran at 11:37 UTC. Volume in the published SMC files waits for the close duty (16:40 UTC).
+- Item: copy review follow-ups (BACKLOG). "İndikatör Lab" (5 places) now matches "Portföy Lab"; the makro scenario note is shorter with the same caveats. The other suggestions were kept on purpose (see BACKLOG).
+- Tests: pytest 280, node valuation/strategy/scenario, smoke; İndikatör Lab, Portföy Lab and Faktörler at 1440 dark and light, 1024 and 390: axe 0 violations, no horizontal scroll, no page errors.
+
 ## Round 2026-12-11 09:17 UTC (scheduled; daily volume bars; deployed 20261211-092317)
 - Health: no failed runs. BIST 08:13 UTC run had nothing due (night ran 04:47; noon slot 08:37 not yet passed); data health has no failures. ABD's 06:02 UTC run did the missed close duty.
 - Item: volume on the daily chart (BACKLOG follow-up). `research/smc.py` reads Yahoo's daily volume into each bar and writes `bars.v` (shares; null when missing or negative, never 0; null for the session bar completed from `regularMarketPrice`, whose volume may be partial; the key is left out when no bar has volume). `drawPrice` draws them in the bottom fifth of the daily chart (axis extended by 30%, lowest tick above the band), the tooltip adds the day's volume and the note says what the bars are. The SMC note now says the signals themselves use no volume. Published SMC files gain `v` at the next CI SMC run (close duty); until then the chart has no bars.

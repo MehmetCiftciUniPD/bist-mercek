@@ -425,7 +425,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
     <h2 id="navAnalysis">Analiz</h2>
     <div role="tablist" aria-orientation="vertical" aria-labelledby="navAnalysis">
       <button type="button" role="tab" data-view="lit" aria-selected="false">Literatür taramaları</button>
-      <button type="button" role="tab" data-view="signals" aria-selected="false">İndikatör lab</button>
+      <button type="button" role="tab" data-view="signals" aria-selected="false">İndikatör Lab</button>
       <button type="button" role="tab" data-view="strategy" aria-selected="false">Strateji kurucu</button>
       <button type="button" role="tab" data-view="events" aria-selected="false">Olay çalışması</button>
       <button type="button" role="tab" data-view="factors" aria-selected="false">Faktörler</button>
@@ -1291,7 +1291,7 @@ function plScenario(box, D, idx, X0, w, methodName) {
       ${sectors.length ? `<details><summary>BIST sektörleri bu senaryoda (eşit ağırlıklı sektör sepetleri)</summary><div class="scroll" tabindex="0" role="region" aria-label="Tablo: sektör duyarlılıkları"><table class="ledger"><thead><tr><th class="l">Sektör</th><th>Hisse</th><th>BIST 100</th><th>Dolar/TL</th><th>R²</th><th>Bu senaryoda</th></tr></thead><tbody>
         ${sectors.map(([sec, f, n]) => [sec, f, n, Scenario.scenario(f, v)]).sort((a, b) => (b[3]?.move ?? -9) - (a[3]?.move ?? -9)).map(([sec, f, n, s1]) => `<tr><td class="l">${esc(sec)}</td><td class="num">${n}</td><td class="num">${N2.format(f.beta[bi('mkt')])}</td><td class="num">${bi('fx') ? N2.format(f.beta[bi('fx')]) : '—'}</td><td class="num">${has(f.r2) ? N2.format(f.r2) : '—'}</td><td>${s1 ? pctCell(s1.move * 100) : DASH} <span class="dash">±${s1 ? N1.format(1.96 * s1.se * 100) : '—'}</span></td></tr>`).join('')}
       </tbody></table></div></details>` : ''}
-      <p class="note">Kaynaklar: BIST 100 ve dolar/TL Yahoo Finance; ${use.filter(([k]) => D.macroSources?.[k]).map(([k]) => esc(D.macroSources[k])).join(', ')}. Doğrusal ve geçmişe dayalıdır: büyük şoklarda ilişkiler bozulabilir, bir politika değişikliği bu tahmini geçersiz kılar. Politika faizi ve enflasyon şoku yok: sitede bunları haftalık ve dönemine uygun (gerçek zamanlı) veren bir seri yok.</p>`;
+      <p class="note">Kaynaklar: BIST 100 ve dolar/TL Yahoo Finance; ${use.filter(([k]) => D.macroSources?.[k]).map(([k]) => esc(D.macroSources[k])).join(', ')}. Doğrusal ve geçmişe dayalıdır; büyük şoklarda ya da bir politika değişikliğinde ilişkiler bozulur. Politika faizi ve enflasyon şoku yok, çünkü sitede bunların haftalık ve dönemine uygun (gerçek zamanlı) serisi yok.</p>`;
     box.querySelectorAll('[data-pls]').forEach(b => b.addEventListener('click', () => { PL_SHOCK = { ...PL_SHOCKS[+b.dataset.pls][1] }; store.set('mercek.plShock2', PL_SHOCK); draw(); }));
     box.querySelectorAll('[data-plk]').forEach(inp => inp.addEventListener('change', () => {
       const k = inp.dataset.plk, u = PL_FACTORS.find(f => f[0] === k)[2], x = parseFloat(String(inp.value).replace(',', '.'));
@@ -1931,9 +1931,9 @@ function sigChart(x, split) {
 }
 async function renderSignals() {
   const el = $('viewSignals');
-  el.innerHTML = '<h2>İndikatör lab</h2><p class="note">Yükleniyor…</p>';
+  el.innerHTML = '<h2>İndikatör Lab</h2><p class="note">Yükleniyor…</p>';
   const L = await sigGet();
-  if (!L?.indicators) { el.innerHTML = '<h2>İndikatör lab</h2><p class="note">Sınama verisi yok.</p>'; return; }
+  if (!L?.indicators) { el.innerHTML = '<h2>İndikatör Lab</h2><p class="note">Sınama verisi yok.</p>'; return; }
   if (!L.mapped) { for (const x of L.indicators) x.today = rowCodes(x.today); L.mapped = true; }
   const tested = L.indicators.filter(x => x.ok && has(x.t21));
   const ahead = L.indicators.filter(x => !x.ok);
@@ -1947,7 +1947,7 @@ async function renderSignals() {
   const fmtT = t => !has(t) ? DASH : t >= 2 ? `<b>${N2.format(t)}</b>` : t <= -2 ? `<span class="down">${N2.format(t)}</span>` : N2.format(t);
   const fmtQ = x => !has(x.q21) ? DASH : sig(x) ? `<b class="${x.ex21 > 0 ? 'up' : 'down'}">${fq(x.q21)}</b>` : fq(x.q21);
   const ex = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPct(v, 2)}</span>` : DASH;
-  let html = `<h2>İndikatör lab</h2>
+  let html = `<h2>İndikatör Lab</h2>
   <p class="lead">${pos ? `${pos} indikatörün al işareti sonraki 21 günde likit ortalamayı tutarlı biçimde geçmiş${strong ? '' : `, ama hiçbiri ${tested.length} indikatör birlikte denendiğinde şanstan ayrışmıyor (yanlış keşif oranı %5, q ≤ 0,05)`}.` : 'Hiçbir indikatörün al işareti sonraki 21 günde likit ortalamayı tutarlı biçimde geçmemiş.'} ${neg ? `${neg} indikatörün al işaretinden sonra hisse ortalamanın gerisinde kalmış: çoğu trend takipçisi, yükselişten sonra işaret veriyor ve BIST'te kısa vadeli geri dönüş etkisi güçlü (Faktörler'deki "kısa vadeli dönüş" ile aynı bulgu).` : ''}</p>
   <div class="facts still">
     <div class="fact"><span>İşlem yapılabilir</span><b class="num">${tested.length}</b></div>
@@ -2616,7 +2616,7 @@ function loadSigBox(r) {
     const dup = new Set(tested.map(x => x.name).filter((n, i, a) => a.indexOf(n) !== i));
     const label = x => esc(x.name) + (dup.has(x.name) ? ` <small class="dash">#${esc(x.id)}</small>` : '');
     const at = esc(new Date(L.todayAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }));
-    const link = `<a href="#/${VIEW_SLUG.signals}">İndikatör lab</a>`;
+    const link = `<a href="#/${VIEW_SLUG.signals}">İndikatör Lab</a>`;
     if (!hits.length) { box.innerHTML = `<h3>İndikatör işaretleri</h3><p class="note">Son 3 işlem gününde ${link}'ın sınadığı ${tested.length} indikatörden hiçbiri bu hissede al işareti vermedi (${at} itibarıyla).</p>`; return; }
     const row = ({ x, alias }) => `<tr><td class="l">${label(x)}${x.delay ? `<br><small class="dash">${x.delay} gün gecikmeli</small>` : ''}${alias.length ? `<br><small class="dash">aynısı: ${alias.map(esc).join(', ')}</small>` : ''}</td><td>${ex(x.ex21)}</td><td>${ex(x.ex21Net)}</td><td class="num">${has(x.tNW21 ?? x.t21) ? N2.format(x.tNW21 ?? x.t21).replace('-', '−') : DASH}</td><td class="l">${verdict(x)}</td></tr>`;
     const head = '<thead><tr><th class="l">İndikatör</th><th>21 gün</th><th>Net</th><th>t</th><th class="l">Sonuç</th></tr></thead>';

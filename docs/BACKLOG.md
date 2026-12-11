@@ -101,10 +101,12 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       filter is "★ İzlediklerim" (the tab keeps "İzleme listem"); KAP and SPK
       links carry an accessible name ("KAP bildirimi (yeni sekmede)"); alarm
       delete button named; code inputs show an example; shorter Akış note.
-- [ ] Copy review follow-ups (not applied): one term per concept across
-      filters and tables (Patron alımı/işlemi, Fondan alım, Geri alım), "Lab"
-      spelling, "Karşılaştır" tab vs button, shorter notes in Portföy Lab,
-      makro and İndikatör lab (keep every number and caveat).
+- [x] (2026-12-11) Copy review follow-ups: "İndikatör Lab" spelled like
+      "Portföy Lab"; the makro scenario note shortened (same caveats). Kept on
+      purpose: filter names that say more than the feed's type names ("Patron
+      net alımı (30 gün)" is a net-buy rule, "Fondan borsa dışı alım" the
+      off-exchange purchase), the "Karşılaştır" toggle (aria-pressed), and the
+      Portföy Lab and İndikatör Lab notes, already short for what they carry.
 
 ## Bekleyen (sahibinden onay gerekiyor)
 
