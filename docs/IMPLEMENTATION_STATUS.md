@@ -527,7 +527,7 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
-## Round 2026-12-11 06:17 UTC (scheduled; copy review; deployed STAMP)
+## Round 2026-12-11 06:17 UTC (scheduled; copy review; deployed 20261211-062255)
 - Health: the BIST night run (fired 04:47 UTC, duty night) recorded the 12-10 close (market-latest date 2026-12-10, read 07:47 Istanbul); data health has no failures. ABD's scheduled run started 06:02 UTC (first since 12-10 10:37).
 - Item: copy review with `ux-microcopy-reviewer` (14 findings). Applied: the watchlist filter chip is "★ İzlediklerim" so it no longer shares the tab's name; every "KAP ↗" link (10 templates, plus the Akış and watchlist links) has `aria-label` "KAP bildirimi (yeni sekmede)" or "Bülten (SPK, yeni sekmede)"; the alarm "Sil" button is "Alarmı sil" to screen readers; the Karşılaştır and Portföy Lab code inputs show "Kod, örn. THYAO"; the Akış note drops the type list the chips already show. The rest (term unification, Lab spelling, long notes in Portföy Lab, makro and İndikatör lab) is a BACKLOG follow-up.
 - Tests: pytest 278, node valuation/strategy/scenario, smoke; Playwright on Akış, İzleme, Karşılaştır, Portföy Lab and a stock file at 1440 dark and light, 1024 and 390: axe 0 violations, no horizontal scroll, no page errors.
