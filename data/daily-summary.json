@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-10T20:20+03:00",
- "asOf": "2026-12-09",
+ "generatedAt": "2026-12-11T08:08+03:00",
+ "asOf": "2026-12-10",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,33 +16,33 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "breadth": {
-   "up": 357,
-   "down": 225,
-   "flat": 47,
-   "median": 0.44
+   "up": 242,
+   "down": 347,
+   "flat": 40,
+   "median": -0.37
   },
   "gainers": [
    {
-    "c": "PATEK",
+    "c": "BMSTL",
     "r": 10.0
    },
    {
-    "c": "LYDYE",
-    "r": 10.0
-   },
-   {
-    "c": "ISDMR",
-    "r": 10.0
-   },
-   {
-    "c": "HEDEF",
-    "r": 10.0
-   },
-   {
-    "c": "SMART",
+    "c": "KAPLM",
     "r": 9.99
+   },
+   {
+    "c": "MANAS",
+    "r": 9.97
+   },
+   {
+    "c": "NETGL",
+    "r": 9.96
+   },
+   {
+    "c": "IEYHO",
+    "r": 9.96
    }
   ],
   "losers": [
@@ -51,25 +51,25 @@
     "r": -10.0
    },
    {
-    "c": "KERVN",
+    "c": "BAHKM",
     "r": -10.0
    },
    {
-    "c": "PEKGY",
-    "r": -10.0
+    "c": "ETYAT",
+    "r": -9.99
    },
    {
-    "c": "GUNDG",
+    "c": "ODINE",
+    "r": -9.99
+   },
+   {
+    "c": "POLHO",
     "r": -9.97
-   },
-   {
-    "c": "CRDFA",
-    "r": -9.95
    }
   ],
   "buybacks": {
-   "notices": 229,
-   "companies": 77
+   "notices": 204,
+   "companies": 76
   },
   "fundPurchases": [],
   "insiderBuyers": [
@@ -80,7 +80,7 @@
    "IZMDC",
    "AKSA",
    "HKTM",
-   "KRPLS"
+   "KRSTL"
   ],
   "insiderSellers": [
    "CWENE",
@@ -91,25 +91,26 @@
   "choch": {
    "up": [
     "AKENR",
+    "ANELE",
     "DMSAS",
     "EUKYO",
     "FZLGY",
     "HKTM",
-    "KNFRT",
+    "IZMDC",
     "KTLEV",
     "MHRGY",
-    "POLHO",
+    "SARAE",
     "VERTU"
    ],
    "down": [
     "BEGYO",
+    "DURDO",
     "ISCTR",
     "KRGYO",
-    "METEN",
-    "RYSAS"
+    "METEN"
    ]
   }
  },
- "text": "**Genel Piyasa Yapısı:** 9 Aralık 2026 oturumunda Borsa İstanbul genişliği olumlu seyretti. 357 hisse yükselirken 225'i düştü, 47'si ise değişmedi. Medyan getiri %0,44 ile pozitif yönde gerçekleşerek piyasanın genel eğiliminin yukarı yönlü olduğunu gösterdi.\n\n**Öne Çıkan Hareketler ve Geri Alımlar:** PATEK, LYDYE, ISDMR, HEDEF ve SMART %10 civarında artışla tavan yaparken; ARMGD, KERVN, PEKGY, GUNDG ve CRDFA benzer oranlarda düşüşle taban çekti. Şirket geri alımlarında 77 şirketten 229 bildirim yer aldı; tasfiyedeki fonlardan alım kaydı bulunmamaktadır.\n\n**İçeriden İşlemler ve Yapı Değişimi (CHoCH):** Yönetici/hakim ortak alımları KGYO, ENTRA, RUZYE, MHRGY, IZMDC, AKSA, HKTM ve KRPLS'te görüldü; satışlar ise CWENE, METRO, DUNYH ve AVGYO'da gerçekleşti. CHoCH sinyalleri yukarı yönlüde AKENR, DMSAS, EUKYO, FZLGY, HKTM, KNFRT, KTLEV, MHRGY, POLHO, VERTU (10 hisse); aşağı yönlüde BEGYO, ISCTR, KRGYO, METEN, RYSAS (5 hisse) için oluştu.",
+ "text": "**Piyasa Genel Görünümü**  \n10 Aralık 2026 tarihinde Borsa İstanbul’da satış baskısı hâkim oldu. 347 hisse düştü, 242 hisse yükseldi, 40 hisse ise değişmez kaldı. Medyan getiri -0,37% seviyesinde gerçekleşerek geniş piyasanın negatif ayrışmasını onayladı.\n\n**Öne Çıkan Hareketler**  \nEn çok kazananlarda BMSTL (%10,00), KAPLM (%9,99), MANAS (%9,97), NETGL ve IEYHO (%9,96) yer aldı. En çok kaybedenler listesinde ARMGD ve BAHKM (%10,00), ETYAT ve ODINE (%9,99) ile POLHO (%9,97) başta geldi.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım bildirimi veren şirket sayısı 76, toplam bildirim sayısı 204 olarak kaydedildi. Tasfiyedeki fonlardan alım verisi bulunmamaktadır. Yönetici/hakim ortak alımı KGYO, ENTRA, RUZYE, MHRGY, IZMDC, AKSA, HKTM ve KRSTL hisselerinde gerçekleşirken; CWENE, METRO, DUNYH ve AVGYO’da satış yapıldı.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı (CHoCH Up) AKENR, ANELE, DMSAS, EUKYO, FZLGY, HKTM, IZMDC, KTLEV, MHRGY, SARAE ve VERTU’da (11 hisse) gözlemlendi. Aşağı yönlü sinyal (CHoCH Down) ise BEGYO, DURDO, ISCTR, KRGYO ve METEN’da (5 hisse) tespit edildi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
