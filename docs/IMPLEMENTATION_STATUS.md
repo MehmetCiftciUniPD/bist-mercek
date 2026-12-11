@@ -527,6 +527,11 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-11 03:17 UTC (scheduled; watchlist view; deployed STAMP)
+- Health: no run since 01:58 UTC (plan only, "due: nothing"); the night slot (02:23) passed without a trigger, so BIST market-latest is still the 12-09 close and the 12-10 close is missing. ABD: no run since 12-10 10:37 UTC, so its 12-10 close did not run. Both wait on GitHub's schedule; manual dispatch is the owner's decision (open).
+- Item: watchlist view (BACKLOG). New Piyasa tab "İzleme listem" (`#/izleme`, count in the tab): a card per starred share with price, day change, week/month/YTD, its alarms and up to four rows of the last 30 days' collected notices; runs of the same kind (daily buybacks) collapse into one row with count and date span. `feedEvents` takes a row subset. Live-price reloads and starring re-render the view.
+- Tests: pytest 278, node valuation/strategy/scenario, smoke (58 screens); Playwright at 1440 dark and light, 1024, 390 and the empty state: no horizontal scroll, axe 0 violations, only console error the local build's missing `smc/` file. tasarim-elestirmeni: four of five fixes applied (top-aligned cards, name on its own line, grouped notices, shorter note, larger alarm line); the sidebar filter "★ İzleme listem" kept for the copy review.
+
 ## Round 2026-12-11 00:17 UTC (scheduled; sectors heat map; deployed 20261211-002303)
 - Health: GitHub started no scheduled run after BIST 16:59 UTC (the 17:47–23:47 extra triggers too) or ABD 10:37 UTC, so BIST's 12-10 close is still not recorded (market-latest 12-09, read 14:38) and ABD's 12-10 close (22:17) has not run. Nothing in the repositories to fix; a manual start waits for the owner. BIST's price step runs on every run, so the next one records the 12-10 close while İş Yatırım shows it (until the 10:00 open).
 - Item: sectors view as a heat map (backlog). A table above the sector table: one row per sector, medians of Gün (delayed price in the session, else the close's change `rt`), Hafta (`wk`), Ay (`mo`), Yılbaşı (`ytd`; all three from İş Yatırım's table) and 1 yıl $ (`perf.usd`). Each cell is tinted toward --pos/--neg by |median| over a fixed span per column (3, 6, 12, 50, 60 %; up to 42 %, 32 % in light theme), numbers stay in ink colour. Header buttons sort descending; sector names filter the list. On phones the count moves next to the name and cells are compact. The `tasarim-elestirmeni` agent's five fixes are applied (sort affordance and focus ring, shorter note with spans in header titles, one decimal below 10 %, count on phones, lighter tint in light theme).
@@ -810,11 +815,6 @@ Noted, not changed:
 
 ## Round 2026-12-07 21:17 UTC (scheduled; health only, no release)
 - No CI run since 11:48 UTC: Monday's close (16:40 UTC trigger) is not collected yet and ABD's 22:17 UTC run is still ahead. Lateness of 8–10 h has been usual this week, so no action (workflow_dispatch stays with the owner). No failures; BIST data health 29/29.
-
-## Round 2026-12-11 03:17 UTC (scheduled; deployed STAMP)
-- Health: no run since 01:58 UTC (plan only, "due: nothing"); the night slot (02:23) passed without a trigger, so BIST market-latest is still the 12-09 close and the 12-10 close is missing. ABD: no run since 12-10 10:37 UTC, so its 12-10 close did not run. Both wait on GitHub's schedule; manual dispatch is the owner's decision (open).
-- Item: watchlist view (BACKLOG). New Piyasa tab "İzleme listem" (`#/izleme`, count in the tab): a card per starred share with price, day change, week/month/YTD, its alarms and up to four rows of the last 30 days' collected notices; runs of the same kind (daily buybacks) collapse into one row with count and date span. `feedEvents` takes a row subset. Live-price reloads and starring re-render the view.
-- Tests: pytest 278, node valuation/strategy/scenario, smoke (58 screens); Playwright at 1440 dark and light, 1024, 390 and the empty state: no horizontal scroll, axe 0 violations, only console error the local build's missing `smc/` file. tasarim-elestirmeni: four of five fixes applied (top-aligned cards, name on its own line, grouped notices, shorter note, larger alarm line); the sidebar filter "★ İzleme listem" kept for the copy review.
 
 ## Next actions (in order; reconciled with the master prompt on 2026-11-30)
 Financial and statistical correctness first (master prompt §27); states use §29's terms.
