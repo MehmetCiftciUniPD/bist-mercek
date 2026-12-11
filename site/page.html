@@ -358,6 +358,23 @@ dialog.keys dl div { display: grid; grid-template-columns: 110px 1fr; gap: 10px;
 dialog.keys dt { display: flex; gap: 4px; white-space: nowrap; }
 dialog.keys dd { margin: 0; color: var(--ink2); font-size: 13.5px; }
 kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1.5; font: 12px var(--mono); background: var(--sunk); border: 1px solid var(--line); border-radius: 3px; padding: 0 6px; color: var(--ink); }
+/* Sector heat map: a tinted cell per median; the number stays in the ink colour for contrast. */
+.heatmap td.heat { text-align: right; color: var(--ink); min-width: 74px; --heat-max: 42%; }
+:root[data-theme=light] .heatmap td.heat { --heat-max: 32%; }
+.heatmap td.hp { background: color-mix(in srgb, var(--pos) calc(var(--a) * var(--heat-max)), var(--surface)); }
+.heatmap td.hn { background: color-mix(in srgb, var(--neg) calc(var(--a) * var(--heat-max)), var(--surface)); }
+.heat-sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.heat-sort:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.heat-sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.heatmap .hm-c { display: none; color: var(--muted); font-size: 11px; }
+@media (max-width: 760px) {
+  .heatmap th, .heatmap td { padding: 6px 4px; font-size: 12px; }
+  .heatmap th .heat-sort { min-height: 32px; }
+  .heatmap .hm-c { display: inline; }
+  .heatmap td.heat { min-width: 0; }
+  .heatmap td.l { max-width: 104px; white-space: normal; }
+  .heatmap .hm-n { display: none; }
+}
 </style>
 
 <div class="app">
@@ -710,6 +727,24 @@ function renderFeed() {
   });
 }
 
+// Sector heat map: median change per sector over the day, week, month, year to date and one year in dollars.
+const HEAT_COLS = [['d', 'Gün', 3], ['wk', 'Hafta', 6], ['mo', 'Ay', 12], ['ytd', 'Yılbaşı', 50], ['usd', '1 yıl $', 60]];
+let heatSort = 'n';
+function sectorHeat(groups, med) {
+  const list = Object.entries(groups).map(([s, g]) => ({ s, n: g.length,
+    d: med(g.map(r => LIVE_PX ? livePrice(r)?.chg ?? null : r.rt)), wk: med(g.map(r => r.wk)), mo: med(g.map(r => r.mo)), ytd: med(g.map(r => r.ytd)),
+    usd: med(g.map(r => has(r.perf?.usd) ? r.perf.usd * 100 : null)) }));
+  list.sort(heatSort === 'n' ? (a, b) => b.n - a.n : (a, b) => (has(b[heatSort]) ? b[heatSort] : -Infinity) - (has(a[heatSort]) ? a[heatSort] : -Infinity));
+  // Colour depth: the value over a fixed per-column span (a day's 3% is as strong as a year's 50%), capped.
+  const cell = (v, cap) => {
+    if (!has(v)) return `<td class="heat">${DASH}</td>`;
+    const txt = Math.abs(v) < 9.95 ? `${v > 0 ? '+' : v < 0 ? '−' : ''}%${Math.abs(v).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}` : sPct(v, 0);
+    return `<td class="heat ${v >= 0 ? 'hp' : 'hn'}" style="--a:${Math.min(1, Math.abs(v) / cap).toFixed(2)}"><span class="num">${txt}</span></td>`;
+  };
+  const th = (k, label, cap) => `<th${heatSort === k ? ' aria-sort="descending"' : ''}><button type="button" class="heat-sort" data-heat="${k}"${cap ? ` title="Tam renk: ±%${cap}"` : ''}>${label}${heatSort === k ? ' ↓' : ''}</button></th>`;
+  return `<h3>Isı haritası</h3><div class="scroll"><table class="ledger heatmap"><thead><tr><th class="l">Sektör</th>${th('n', 'Şirket').replace('<th', '<th class="hm-n"')}${HEAT_COLS.map(([k, l, cap]) => th(k, l, cap)).join('')}</tr></thead><tbody>${list.map(x => `<tr><td class="l"><button class="sec-link" type="button" data-sector="${esc(x.s)}">${esc(x.s)}</button><span class="hm-c"> · ${x.n}</span></td><td class="num hm-n">${x.n}</td>${HEAT_COLS.map(([k, , cap]) => cell(x[k], cap)).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="note">Her hücre sektördeki hisselerin ortanca değişimidir; renk, değişim büyüdükçe koyulaşır. Gün: seans içinde gecikmeli fiyat, sonra son kapanış. Hafta, ay, yılbaşı: İş Yatırım ${esc(new Date(DATA.meta.priceDate).toLocaleDateString('tr-TR'))} kapanışı. 1 yıl $: haftalık seriden dolar getirisi. Az şirketli sektörlerde ortanca birkaç hisseye dayanır.</p>`;
+}
 function renderSectors() {
   const groups = {};
   for (const r of rows) if (r.s) (groups[r.s] ||= []).push(r);
@@ -738,7 +773,9 @@ function renderSectors() {
     live && ['Günün en iyileri', x => `<td class="l">${codeBtns(x.best)}</td>`, 'l'],
   ].filter(Boolean);
   $('viewSectors').innerHTML = `<h2>Sektörler</h2><p class="note">Ortanca değerler; çarpanlarda yalnızca pozitif değerler sayılır. Sektör adına tıklayınca liste o sektöre süzülür.</p>
+    ${sectorHeat(groups, med)}<h3>Sektör tablosu</h3>
     <div class="scroll"><table class="ledger"><thead><tr>${cols.map(([h, , l]) => `<th${l ? ' class="l"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${list.map(x => `<tr>${cols.map(([, td]) => td(x)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  $('viewSectors').querySelectorAll('[data-heat]').forEach(b => b.onclick = () => { heatSort = b.dataset.heat; renderSectors(); });
 }
 
 const CMP_COLORS = ['var(--pos)', 'var(--neg)', '#7a5cd6'];
