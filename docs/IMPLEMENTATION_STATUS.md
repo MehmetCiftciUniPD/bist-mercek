@@ -527,7 +527,7 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
-## Round 2026-12-11 12:17 UTC (scheduled; copy follow-ups; deployed STAMP)
+## Round 2026-12-11 12:17 UTC (scheduled; copy follow-ups; deployed 20261211-122113)
 - Health: no failed runs; data health has no failures. No BIST scheduled run since 08:13 UTC (nothing due then): GitHub dropped the 09:47 and 11:47 extra triggers, so the noon duty (slot 08:37, brokers' morning reports) has not run yet; the next trigger that fires will do it. ABD ran at 11:37 UTC. Volume in the published SMC files waits for the close duty (16:40 UTC).
 - Item: copy review follow-ups (BACKLOG). "İndikatör Lab" (5 places) now matches "Portföy Lab"; the makro scenario note is shorter with the same caveats. The other suggestions were kept on purpose (see BACKLOG).
 - Tests: pytest 280, node valuation/strategy/scenario, smoke; İndikatör Lab, Portföy Lab and Faktörler at 1440 dark and light, 1024 and 390: axe 0 violations, no horizontal scroll, no page errors.
