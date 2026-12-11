@@ -9,8 +9,10 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 - [x] (2026-12-08) Indicator lab: today's marks with the look-ahead verdict in
       the stock file (Quant tab); contrarian reading tested out of sample
       (2025–2026, does not persist); net of 0.4% round trip on the 21-day figure.
-- [ ] Literature screens, next: Darvas box (needs the box rule written out
-      from the book first); gap-and-go only with a citable source; Mohanram
+- [x] (2026-12-11) Literature screens: Darvas box breakout (Darvas 1960;
+      three-day confirmation of top and bottom, the common reading of the
+      book; `screens.darvas_break`, screens@7).
+- [ ] Literature screens, next: gap-and-go only with a citable source; Mohanram
       G-score blocked (2026-12-09): the statements carry marketingExpense
       (sales, marketing and distribution together) but no R&D line, so the
       score's R&D and advertising inputs are missing.
@@ -67,8 +69,10 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       daily volume (shares) as `bars.v`; missing stays null, and the session
       bar whose close came from Yahoo's meta has none (may be partial). The
       chart draws them in the bottom fifth; the tooltip adds the day's volume.
-- [ ] Follow-up: two years of daily bars (a `daily/<code>.json` written at
-      publish time with the same keep-newer rule as SMC files).
+- [~] Deferred (2026-12-11): two years of daily bars. BIST commits `data/`
+      to main, so ~600 files of 500 bars rewritten every run would add several
+      MB of history a day; needs a publish-time file (not committed) with the
+      keep-newer rule, i.e. a change to `publish-site.sh` and its guard.
 - [x] (2026-12-10) Split `data.json`: the list already kept only seven
       statement lines (`h`, LIST_FIELDS) and windowed event lists; now the full
       score card (`sc`) moves to `co/<code>.json` too and the list keeps the

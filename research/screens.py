@@ -72,6 +72,8 @@ SCREENS = [
      S('Bollinger', 2001, 'Bollinger on Bollinger Bands (McGraw-Hill)', 'Düşük oynaklık dönemlerini genellikle sert bir hareket izler; yönü söylemez.')),
     ('nr7', 'Teknik', 'NR7 dar gün', 'Bugünkü gün içi fark (yüksek − düşük) son 7 günün en darı; tavan, taban ve işlemsiz günler sayılmaz.',
      S('Crabel', 1990, 'Day Trading with Short Term Price Patterns and Opening Range Breakout (Traders Press)', 'Çok dar bir günü çoğunlukla geniş bir gün izler; yönü söylemez (uygulayıcı kitabı, akademik test değil).')),
+    ('darvas', 'Teknik', 'Darvas kutu kırılımı', 'Kutunun tepesi 52 haftanın en yüksek günlük tepesi ve sonraki 3 gün aşılmadı; dibi, tepeden sonraki en düşük dip ve sonraki 3 gün kırılmadı; kapanış son 5 işlem gününde kutunun tepesini aştı ve hâlâ üstünde.',
+     S('Darvas', 1960, 'How I Made $2,000,000 in the Stock Market (American Research Council)', 'Yeni zirve yapan hisseyi bir "kutu" içinde izleyip kutunun üstüne çıkınca almayı anlatır; üç günlük teyit yaygın yorumdur (uygulayıcı kitabı, akademik test değil).')),
     ('adx', 'Teknik', 'ADX güçlü yükseliş', '14 günlük ADX 25\'in üstünde ve +DI, −DI\'nin üstünde.',
      S('Wilder', 1978, 'New Concepts in Technical Trading Systems (Trend Research)', 'ADX trendin gücünü, +DI/−DI yönünü ölçer; 25 üstü güçlü trend sayılır (uygulayıcı kitabı, akademik test değil).')),
     ('lowvol', 'Teknik', 'Düşük oynaklık', 'Son 252 günün günlük getiri oynaklığı en düşük %20.',
@@ -195,6 +197,7 @@ def indicators(s):
         ax, pdi, mdi = adx(hi, lo, c)
     else:
         rng = ax = pdi = mdi = np.full(len(c), np.nan)
+        hi = lo = None
     applied = s.get('divYield') or {}   # ex-date bars of the dividends dividends.adjust applied (implausible ones are not)
     divs = [(int(day), amt) for day, amt in (s.get('divs') or []) if int(np.searchsorted(s['d'], day)) < len(s['d'])
             and int(s['d'][int(np.searchsorted(s['d'], day))]) in applied]
@@ -203,7 +206,44 @@ def indicators(s):
             'max252': rolling(c, 252, np.max), 'min252': rolling(c, 252, np.min), 'max20': rolling(c, 20, np.max),
             'vol252': rolling(r, 252, np.std), 'max21': rolling(r, 21, np.max), 'rsi2': rsi(c, 2), 'bw': bw,
             'bwq': rolling(bw, 120, lambda w, axis: np.nanpercentile(w, 10, axis=axis)),
-            'v50': sma(v, 50), 'v5': sma(v, 5), 'tv60': sma(tv, 60), 'rng': rng, 'adx': ax, 'pdi': pdi, 'mdi': mdi}
+            'v50': sma(v, 50), 'v5': sma(v, 5), 'tv60': sma(tv, 60), 'rng': rng, 'adx': ax, 'pdi': pdi, 'mdi': mdi,
+            'hi': hi, 'lo': lo, 'hmax252': rolling(hi, 252, np.max) if hi is not None else None}
+
+
+DARVAS_DAYS, DARVAS_SPAN = 3, 60
+
+
+def darvas_break(hi, lo, c, hmax, j, n=DARVAS_DAYS, span=DARVAS_SPAN):
+    """Top of the Darvas box that close j breaks out of, else None; reads bars up to j only.
+    Box: a top at a 52-week daily high not exceeded on the next n days; then a bottom at the lowest low since
+    the top, not undercut on the next n days. The box is complete once both stand; a close above the top is the
+    breakout, a close below the bottom ends the box. A new high above the top before the box completes moves the
+    top. Built over the last `span` sessions before j."""
+    state, t, b = 'seek', None, None
+    for k in range(max(1, j - span), j):
+        if not (np.isfinite(hi[k]) and np.isfinite(lo[k]) and np.isfinite(c[k])):
+            continue
+        if state == 'box':
+            if c[k] > hi[t]:
+                state = 'seek'          # an earlier breakout used this box
+            elif c[k] < lo[b]:
+                state = 'seek'
+        if state in ('top', 'bottom') and hi[k] > hi[t]:
+            state = 'seek'              # a higher high before the box completed: a new top
+        if state == 'seek':
+            if np.isfinite(hmax[k]) and hi[k] >= hmax[k]:
+                state, t = 'top', k
+            continue
+        if state == 'top' and k - t >= n:
+            state, b = 'bottom', min(range(t + 1, k + 1), key=lambda i: lo[i])
+        elif state == 'bottom':
+            if lo[k] < lo[b]:
+                b = k
+            elif k - b >= n:
+                state = 'box'
+    if state == 'box' and np.isfinite(c[j]) and c[j] > hi[t]:
+        return hi[t]
+    return None
 
 
 def statements(hist):
@@ -454,6 +494,11 @@ def members_at(day, ind, rows_of, shares, fin, buy_days=None, insider_days=None)
         last7 = x['rng'][j - 6:j + 1]
         if j >= 6 and np.isfinite(last7).all() and x['rng'][j] > 0 and x['rng'][j] <= last7.min():
             m['nr7'][c] = x['rng'][j] / p
+        if x['hi'] is not None:
+            tops = [darvas_break(x['hi'], x['lo'], x['c'], x['hmax252'], k) for k in range(j - 4, j + 1)]
+            top = next((t for t in reversed(tops) if t), None)
+            if top and p > top:
+                m['darvas'][c] = p / top - 1
         if np.isfinite(x['adx'][j]) and x['adx'][j] > 25 and x['pdi'][j] > x['mdi'][j]:
             m['adx'][c] = x['adx'][j]
         f = funds.get(c, {})
@@ -652,7 +697,7 @@ def main():
     meta = contract.envelope('BIST', as_of=(EPOCH + timedelta(days=last_day)), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'screens': len(out), 'tested': len(tested), 'universe': len(liquid or [])},
                              validation='passed' if len(tested) == sum(1 for x in out if x['bt']) and tested else 'partial',
-                             methodology='screens@6',
+                             methodology='screens@7',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Mali tablolar KAP ilk yayımından bir gün sonra kullanılır; 2021 öncesi tarih tahminidir.',
                                           'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).',

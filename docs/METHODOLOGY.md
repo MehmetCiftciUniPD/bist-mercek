@@ -162,10 +162,13 @@ signal; nothing is estimated silently; results that use estimates say how many.
   - Tradeable indicators are measured from the bar where the mark could first be seen. The 10-
     and 21-day excess return over the equal-weighted return of liquid shares is shown with
     NW t, BH q, net of costs and per holdout half.
-- **Literature screens** (`screens.py`). 24 screens, among them the 52-week high, 12-1
-  momentum, Minervini trend template, 200-day average, RSI(2), Donchian breakout, NR7 and
+- **Literature screens** (`screens.py`). 25 screens, among them the 52-week high, 12-1
+  momentum, Minervini trend template, 200-day average, RSI(2), Donchian breakout, NR7,
   Wilder's ADX (daily high/low, which `dividends.adjust` scales like the close; a locked or
-  untraded day has no range), low volatility, Piotroski F, Greenblatt's magic formula, O'Higgins' Dogs (the 10 highest trailing dividend yields among the
+  untraded day has no range), the Darvas box breakout (`darvas_break`: top at a 52-week daily
+  high not exceeded for 3 days, bottom at the lowest low since, not undercut for 3 days; a close
+  above the top within the last 5 sessions and still above it; built from bars up to the day;
+  the three-day confirmation is the common reading of Darvas 1960, a practitioner book), low volatility, Piotroski F, Greenblatt's magic formula, O'Higgins' Dogs (the 10 highest trailing dividend yields among the
   30 largest liquid shares; dividends from their ex-dates, only those `dividends.adjust` applied), Altman Z, Beneish M, gross
   profitability, accruals, Graham, buybacks and insider buys. Each is re-tested on BIST with point-in-time statements and share
   counts, next-session fills, three cost scenarios, capacity, both halves and BH q.
