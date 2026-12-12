@@ -9,6 +9,9 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 - [x] (2026-12-08) Indicator lab: today's marks with the look-ahead verdict in
       the stock file (Quant tab); contrarian reading tested out of sample
       (2025–2026, does not persist); net of 0.4% round trip on the 21-day figure.
+- [ ] Freshness: add the 2027 religious holidays (Ramazan and Kurban Bayramı) to
+      `freshness.js` once Borsa İstanbul publishes its 2027 holiday notice; extend
+      ABD `NYSE_CLOSED` each year (2028 on).
 - [x] (2026-12-11) Literature screens: Darvas box breakout (Darvas 1960;
       three-day confirmation of top and bottom, the common reading of the
       book; `screens.darvas_break`, screens@7).
