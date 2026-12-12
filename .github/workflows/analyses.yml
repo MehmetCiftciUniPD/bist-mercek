@@ -147,10 +147,12 @@ jobs:
         run: |
           pip install -q numpy pandas || true
           # Full look-ahead test and event study weekly; daily only today's marks.
+          # A failure here no longer skips the studies below; the step still fails at the end (rc).
+          rc=0
           if [ "${{ needs.plan.outputs.saturday }}" = 'true' ] || [ ! -f data/signal-lab.json ]; then
-            python -W ignore research/signal-lab.py --mode full
+            python -W ignore research/signal-lab.py --mode full || rc=$?
           else
-            python -W ignore research/signal-lab.py --mode today
+            python -W ignore research/signal-lab.py --mode today || rc=$?
           fi
           # Event study around KAP statement announcements (needs the daily cache of this run).
           [ -f /tmp/mercek-daily.json.gz ] && python research/event-study.py || echo "event study skipped"
@@ -158,6 +160,8 @@ jobs:
           [ -f /tmp/mercek-daily.json.gz ] && python research/panel.py || echo "panel skipped"
           # Local projections: how macro shocks pass into BIST 100 over the next weeks (benchmarks.json + FRED).
           python research/macro-lp.py || echo "macro local projections skipped"
+          [ "$rc" = 0 ] || echo "::warning::İndikatör laboratuvarı başarısız oldu (çıkış $rc); önceki sonuçlar yerinde kaldı."
+          exit $rc
       - name: Tasfiyedeki fonların hisselerini al
         continue-on-error: true
         run: python research/fund-holdings.py

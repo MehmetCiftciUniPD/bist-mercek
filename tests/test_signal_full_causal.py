@@ -46,3 +46,12 @@ def test_full_failure_makes_class_invalid():
     assert sl.research_class(x) == 'Methodologically invalid'
     x['fullCausal']['ok'] = True
     assert sl.research_class(x) == 'Robustness tested'
+
+
+def test_tail_cuts_only_per_day_lists():
+    # dividends.adjust_all adds divYield (a dict) since 2026-12-08; slicing it broke the weekly run on 12-12.
+    s = {**S, 'craw': [1.0] * N, 'splits': [[5, 2.0]], 'divs': [[7, 0.1], [90, 0.2]], 'divYield': {'2026': 0.03}}
+    t = sl.tail(s, 50)
+    assert t['d'] == list(range(150, 200)) and len(t['c']) == len(t['craw']) == 50
+    assert t['splits'] == s['splits'] and t['divs'] == s['divs'] and t['divYield'] == {'2026': 0.03}
+    assert sl.tail(s, 500)['d'] == S['d']

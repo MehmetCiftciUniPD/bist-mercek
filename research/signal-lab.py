@@ -293,9 +293,16 @@ def full_summary(delays, realtime, vanished, lag):
             'ok': share is not None and share >= CAUSAL_MIN and gone <= MAX_VANISHED}
 
 
+def tail(s, n):
+    """The last n bars of a daily series: per-day lists are cut, other fields (event lists such as splits and
+    divs, the divYield map) are kept whole. A dict field (divYield, 2026-12-08) broke the weekly run on 12-12."""
+    days = len(s['d'])
+    return {k: (v[-n:] if isinstance(v, list) and len(v) == days and k not in ('splits', 'divs') else v) for k, v in s.items()}
+
+
 def full_causality(daily, items, workers, liquid_codes):
     """{id: summary} of the full prefix test for the given indicator rows, pooled over FULL_STOCKS liquid shares."""
-    jobs = [(c, {k: v[-FULL_BARS:] for k, v in daily[c].items()}, x['id'], x.get('switches', False))
+    jobs = [(c, tail(daily[c], FULL_BARS), x['id'], x.get('switches', False))
             for x in items for c in liquid_codes[:FULL_STOCKS]]
     acc = {x['id']: ([], 0, 0) for x in items}
     with ProcessPoolExecutor(max_workers=workers, initializer=_init) as pool:
@@ -308,7 +315,7 @@ def full_causality(daily, items, workers, liquid_codes):
 
 
 def causality(daily, plan, workers, liquid_codes):
-    jobs = [(c, {k: v[-700:] for k, v in daily[c].items()}, plan, n) for n, c in enumerate(liquid_codes[:CAUSAL_STOCKS])]
+    jobs = [(c, tail(daily[c], 700), plan, n) for n, c in enumerate(liquid_codes[:CAUSAL_STOCKS])]
     acc = {k: ([], 0, 0) for k in plan}
     with ProcessPoolExecutor(max_workers=workers, initializer=_init) as pool:
         for out in pool.map(causal_stock, jobs):

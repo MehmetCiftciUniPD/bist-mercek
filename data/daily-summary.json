@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-11T21:52+03:00",
+ "generatedAt": "2026-12-12T11:31+03:00",
  "asOf": "2026-12-11",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -110,6 +110,6 @@
    ]
   }
  },
- "text": "**11 Aralık 2026 Borsa İstanbul Günlük Özeti**\n\nPiyasa genişliği satıcılar lehine ayrıldı; 199 hisse yükselirken 397’si düştü, 33’ü ise düz seyretti. Medyan getiri -0,81% ile negatif bölgede kapandı.\n\nGünün öne çıkan hareketlerde tavan sınırına tırmanan VERUS, PRZMA, MANAS, LIDER ve INVES (%10 kazanç) yer alırken; en çok değer kaybedenlerde DURDO, ANELE, BIGEN, IZMDC ve SMART (%8-%10 arası kayıp) listelendi.\n\nŞirket geri alımlarında 70 şirketten toplam 199 bildirim yapıldı. Tasfiyedeki fonlardan alım kaydedilmedi. Yönetici/hakim ortak işlemlerinde KGYO, ENTRA, RUZYE, MHRGY, IZMDC, KRSTL, AKSA ve KRPLS (8 hisse) alım yaparken; CWENE, METRO, DUNYH ve AVGYO (4 hisse) satış gerçekleştirdi.\n\nCHoCH (yapı değişimi) sinyalleri incelendiğinde; AKENR, ALCAR, ANELE, DMSAS, FZLGY, HKTM, IZMDC, KRONT, RUZYE ve SARAE (10 hisse) yukarı yönlü; BEGYO, DURDO, KRGYO, METEN ve OTKAR (5 hisse) ise aşağı yönlü sinyal verdi.",
+ "text": "**Piyasa Genel Görünümü**  \n11 Aralık 2026 oturumunda Borsa İstanbul’da satış baskısı hâkim oldu. Genişlik verilerine göre 199 hisse yükselirken 397’si düştü, 33’ü değişmedi. Medyan getiri -0,81% seviyesinde gerçekleşerek geniş tabanlı bir gerilemeyi işaret etti.\n\n**Öne Çıkan Hareketler**  \nTavan yaparak öne çıkan hisseler VERUS, PRZMA, MANAS, LIDER ve INVES oldu; tümü %10 kazançla kapanışa çekildi. Taban yönünde DURDO (%9,98), ANELE (%9,97), BIGEN (%9,93), IZMDC (%8,24) ve SMART (%7,93) en çok değer kaybedenler arasında yer aldı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım ilan sayısı 199, bunu yapan şirket sayısı 70 olarak bildirildi. Tasfiyedeki fonlardan alım kaydı bulunmamaktadır. Yönetici/hakim ortak alımları KGYO, ENTRA, RUZYE, MHRGY, IZMDC, KRSTL, AKSA ve KRPLS hisselerinde tespit edildi; satış ise CWENE, METRO, DUNYH ve AVGYO’da gerçekleşti.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı (CHoCH Up) sinyali AKENR, ALCAR, ANELE, DMSAS, FZLGY, HKTM, IZMDC, KRONT, RUZYE ve SARAE’da oluştu. Aşağı yönlü sinyal (CHoCH Down) ise BEGYO, DURDO, KRGYO, METEN ve OTKAR hisseleri için geçerliydi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
