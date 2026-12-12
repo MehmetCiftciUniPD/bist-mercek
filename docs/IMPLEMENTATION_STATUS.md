@@ -527,6 +527,12 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-12 18:17 UTC (scheduled; İndikatör lab tested period; deployed 20261212-182149)
+- Health: no failed runs; the BIST run at 17:02 UTC had nothing due. The 15:17 fix (an outdated study triggers a full run) waits for the night slot.
+- Finding (data honesty): the İndikatör Lab intro said marks were tested "<from> – <asOf> arası", but `--mode today` moves `asOf` on every run while the statistics come from the last full study. The 12-05 study was shown as tested up to 12-11.
+- Fix: the full run writes `studyAsOf` (the study's last data day), today mode keeps it, and the page shows `studyAsOf || asOf`. `outdated()` also requires `studyAsOf`, so the next daily run writes it. "Sinyaller … itibarıyla" (`todayAt`) stays the date of today's marks.
+- Tests: pytest 286 (`outdated` cases updated). On a copy of dist whose `signal-lab.json` carries `studyAsOf` 2026-12-05 and `asOf` 2026-12-11, the intro reads "Temmuz 2022 – 05.12.2026 arası" at 1440 dark and light, 1024 and 390. axe 0, no overflow; the only errors were the local SMC 404s. All Node tests, smoke and the publish guard passed.
+
 ## Round 2026-12-12 15:17 UTC (scheduled; outdated İndikatör lab study; deployed 20261212-154601)
 - Health: no failed runs. BIST had nothing due at 12:29. The ABD Saturday duty ran at 11:53 (late), and its log shows no error inside any step (only Node deprecation notices and Yahoo's expected "Failed downloads" for departed members); a second run at 14:58 had nothing due.
 - Finding (statistical results; the cause of the 13% mark-count gap noted at 09:17): the full İndikatör lab study on the site has no `execution` or `fullCausality`. It was made before the 2026-12-03 fill rules (next-session fill; no buy at a limit-up close or on a session without a trade; limit-down sells wait) and before the full prefix test. Every data commit since 12-07 carries the same study (from 2022-07-19, 123 indicators). The 12-12 Saturday run that would have replaced it failed (09:17 fix). So for over a week the page's fill-rule and full-test notes stayed hidden, and the ranked results did not follow the stated rules.
