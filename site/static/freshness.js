@@ -3,7 +3,9 @@
 // a day. The delayed prices (live.json) carry each share's last trade time: trades on a day after
 // the data's close date, once that session's closing auction is over, show that a newer close
 // exists (`sure`). When the delayed prices are as old as the data (no run at all), the latest weekday
-// whose session has ended stands in; holidays are not known here, so that answer is not sure.
+// whose session has ended stands in, skipping the national holidays fixed by law (Law 2429: 1 Jan, 23 Apr,
+// 1 May, 19 May, 15 Jul, 30 Aug, 29 Oct); religious holidays move every year and are not known here,
+// so that answer is not sure.
 (function (root) {
   'use strict';
 
@@ -12,15 +14,17 @@
   const GRACE = 6 * 3600e3;        // a weekday close without trade evidence is flagged only this long after the auction
   const MIN_SHARES = 20;           // trades of at least this many shares mark a real session, not a stray stamp
 
+  const FIXED_HOLIDAYS = new Set(['01-01', '04-23', '05-01', '05-19', '07-15', '08-30', '10-29']);
+
   const istDay = ms => new Date(ms + IST).toISOString().slice(0, 10);
 
-  // The latest Istanbul weekday whose session has ended by `now`.
+  // The latest Istanbul weekday, not a fixed national holiday, whose session has ended by `now`.
   function lastWeekdayClose(now) {
     const minutes = ((now + IST) % 864e5) / 6e4;
     let t = now - (minutes < DONE ? 864e5 : 0);
-    for (let i = 0; i < 7; i++, t -= 864e5) {
+    for (let i = 0; i < 10; i++, t -= 864e5) {
       const wd = new Date(t + IST).getUTCDay();
-      if (wd !== 0 && wd !== 6) return istDay(t);
+      if (wd !== 0 && wd !== 6 && !FIXED_HOLIDAYS.has(istDay(t).slice(5))) return istDay(t);
     }
     return null;
   }

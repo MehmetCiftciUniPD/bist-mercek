@@ -34,6 +34,11 @@ eq(F.missedClose('2026-12-10', null, at('2026-12-13T12:00:00+03:00')), guess('20
 eq(F.missedClose('2026-12-11', old, at('2026-12-14T12:00:00+03:00')), null);              // Monday morning: Friday is in
 eq(F.missedClose('2026-12-11', old, at('2026-12-15T01:00:00+03:00')), guess('2026-12-14'));
 eq(F.lastWeekdayClose(at('2026-12-14T09:00:00+03:00')), '2026-12-11');                   // Monday before the close
+// fixed national holidays are skipped: 1 Jan 2027 is a Friday, so Thursday's close is the latest
+eq(F.missedClose('2026-12-31', null, at('2027-01-02T12:00:00+03:00')), null);
+eq(F.lastWeekdayClose(at('2027-01-02T12:00:00+03:00')), '2026-12-31');
+eq(F.missedClose('2026-12-31', null, at('2027-01-05T01:00:00+03:00')), guess('2027-01-04'));
+eq(F.lastWeekdayClose(at('2027-04-23T20:00:00+03:00')), '2027-04-22');                   // 23 Apr 2027, Friday
 // Istanbul day boundary: 23:30 UTC is the next day in Istanbul
 assert.strictEqual(F.istDay(at('2026-12-10T23:30:00Z')), '2026-12-11');
 console.log('freshness tests passed');
