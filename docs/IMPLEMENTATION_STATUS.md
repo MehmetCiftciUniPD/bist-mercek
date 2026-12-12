@@ -527,6 +527,14 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-12 12:17 UTC (scheduled; independent scripts in a workflow step; deployed 20261212-121900)
+- Health: no BIST scheduled run since 08:26 UTC, and none is due until the night slot (02:23). The ABD Saturday run started late, at 11:53 UTC. At 12:30 every step up to the AI analyses had succeeded, and the AI step was still running.
+- Item (data reliability; the same class of bug as the 09:17 İndikatör lab finding): `analyses.yml` steps with several scripts under `bash -e` stopped at the first failure. Two steps now run each independent script and fail at the end with a warning:
+  - the statement step (registry, update, offline registry, share history, source validation; each reads the stored files);
+  - quant and screens.
+  `daily-prices` and `price_checks` stay gates: the factor test and screens must not run on untrimmed series. `prices.py && scorecard.py` stays chained on purpose. The İndikatör lab step got the same treatment at 09:17.
+- Tests: YAML parse; the `rc` pattern under `bash -e` (a failure in the middle still runs the rest and exits 1; all-success exits 0); pytest 285; all Node tests; smoke; publish guard ok. The real check is the next scheduled run (night slot).
+
 ## Round 2026-12-12 09:17 UTC (scheduled; weekly İndikatör lab run fixed; deployed 20261212-093050)
 - Health: the BIST run at 08:26 UTC did the night and Saturday duties (the 02:23 and 05:07 slots had been dropped). Every job was green, but one step had failed inside it. ABD: no scheduled run since 23:49 UTC. The Saturday slot (06:41) and the 00:29–08:29 extra triggers were all dropped, so the weekly ABD duty waits for the next trigger that fires.
 - Bug (statistical results): the Saturday full look-ahead run of `signal-lab.py` stopped with `KeyError: slice(-700, None)`. `dividends.adjust_all` has added `divYield` (a dict) since 2026-12-08, and the look-ahead job sliced every series field with `v[-n:]`. The step is `continue-on-error`, so the run stayed green. Under `bash -e` the event study, panel and macro projections of that run were skipped too; they had run on 12-11, so nothing older than a day is shown. The weekly study on the site is still the 2026-12-05 one.
