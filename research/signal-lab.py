@@ -293,6 +293,14 @@ def full_summary(delays, realtime, vanished, lag):
             'ok': share is not None and share >= CAUSAL_MIN and gone <= MAX_VANISHED}
 
 
+def outdated(doc):
+    """True when the stored full study lacks what the current full run writes: the fill rules (`execution`,
+    2026-12-03: next-session fill, no buy at a limit-up close or on a session without a trade) and the full
+    prefix test (`fullCausality`, also null when no indicator earned a class, so only the key is required).
+    The 2026-12-05 study had neither and stayed on the site for a week, the Saturday run of 12-12 having failed."""
+    return not doc.get('execution') or 'fullCausality' not in doc
+
+
 def tail(s, n):
     """The last n bars of a daily series: per-day lists are cut, other fields (event lists such as splits and
     divs, the divYield map) are kept whole. A dict field (divYield, 2026-12-08) broke the weekly run on 12-12."""
@@ -418,6 +426,10 @@ def main():
         OUT.write_text(json.dumps(old, ensure_ascii=False, separators=(',', ':')) + '\n')
         print(old['coverage']['byStatus'])
         return
+    if args.mode == 'today' and old and 'maxDelay' in old and outdated(old):
+        # The stored study predates the current method; the daily run redoes it instead of waiting for Saturday.
+        print('Kayıtlı çalışma eski yöntemle üretilmiş; tam çalışma yapılıyor.')
+        args.mode = 'full'
     if args.mode == 'today':
         if not old or 'maxDelay' not in old:
             raise SystemExit('Önce --mode full çalıştırılmalı.')

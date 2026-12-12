@@ -55,3 +55,11 @@ def test_tail_cuts_only_per_day_lists():
     assert t['d'] == list(range(150, 200)) and len(t['c']) == len(t['craw']) == 50
     assert t['splits'] == s['splits'] and t['divs'] == s['divs'] and t['divYield'] == {'2026': 0.03}
     assert sl.tail(s, 500)['d'] == S['d']
+
+
+def test_outdated_study_triggers_full_run():
+    # The study on the site from 2026-12-05 had neither field; a current full run writes both.
+    assert sl.outdated({'maxDelay': 3, 'indicators': []})
+    assert sl.outdated({'execution': None, 'fullCausality': None})
+    assert not sl.outdated({'execution': {'entryLag': 1}, 'fullCausality': None})
+    assert not sl.outdated({'execution': {'entryLag': 1}, 'fullCausality': {'016': {}}})
