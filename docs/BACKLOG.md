@@ -9,6 +9,8 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 - [x] (2026-12-08) Indicator lab: today's marks with the look-ahead verdict in
       the stock file (Quant tab); contrarian reading tested out of sample
       (2025–2026, does not persist); net of 0.4% round trip on the 21-day figure.
+- [ ] 2026-12-19: check the first weekly İndikatör lab run after the divYield fix
+      (step green, studyAt/generatedAt fresh, mark counts vs the local 12-12 run).
 - [ ] Freshness: add the 2027 religious holidays (Ramazan and Kurban Bayramı) to
       `freshness.js` once Borsa İstanbul publishes its 2027 holiday notice; extend
       ABD `NYSE_CLOSED` each year (2028 on).
