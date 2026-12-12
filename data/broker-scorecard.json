@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-11T21:50+03:00",
- "asOf": "2026-12-11",
+ "generatedAt": "2026-12-12T11:30+03:00",
+ "asOf": "2026-12-12",
  "sources": [
   "Aracı kurum fikirleri (Paratic, CNBC-e, Foreks)",
   "Yahoo Finance günlük fiyat"
@@ -2062,8 +2062,8 @@
    "url": "https://www.foreks.com/haber/detay/6b18f065c4d49c5a24d4d08b/FRKS/tr/analiz-teknik-bulten-seker-yatirim-09-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 3,
-   "result": 0.94
+   "days": 2,
+   "result": 1.01
   },
   "Şeker Yatırım|CIMSA|2026-12-09|38.64": {
    "broker": "Şeker Yatırım",
@@ -2094,8 +2094,8 @@
    "url": "https://www.foreks.com/haber/detay/6b18f54b5623134edb2d8e8c/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-bimas-al-yapi-kredi-yatirim-09-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 3,
-   "result": 0.94
+   "days": 2,
+   "result": 1.01
   },
   "Şeker Yatırım|TCELL|2026-12-07|81.02": {
    "broker": "Şeker Yatırım",
@@ -2125,8 +2125,8 @@
    "url": "https://www.foreks.com/haber/detay/6b1a38785623134edb2d9b08/FRKS/tr/analiz-teknik-bulten-kuveyt-turk-10-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 2,
-   "result": -0.09
+   "days": 1,
+   "result": 0.77
   },
   "Şeker Yatırım|AKSEN|2026-12-10|62.4": {
    "broker": "Şeker Yatırım",
@@ -2189,8 +2189,8 @@
    "url": "https://www.foreks.com/haber/detay/6b1a45445623134edb2d9b65/FRKS/tr/analiz-hisse-onerileri-ve-gunluk-bulten-phillipcapital-10-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 2,
-   "result": 2.09
+   "days": 1,
+   "result": 1.96
   },
   "Şeker Yatırım|HALKB|2026-12-11|36.58": {
    "broker": "Şeker Yatırım",
@@ -2204,7 +2204,7 @@
    "url": "https://www.foreks.com/haber/detay/6b1b960e229a0d740f7afca8/FRKS/tr/analiz-teknik-bulten-seker-yatirim-11-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": 1.09
   },
   "Şeker Yatırım|PGSUS|2026-12-11|149.4": {
@@ -2251,7 +2251,7 @@
    "url": "https://www.foreks.com/haber/detay/6b1b969602cc4f6e734a0fbe/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-ansgr-alyapi-kredi-yatirim-11-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": -3.74
   },
   "Yapı Kredi Yatırım|MGROS|2026-12-11|402.25": {
@@ -2266,7 +2266,7 @@
    "url": "https://www.foreks.com/haber/detay/6b1b96ce02cc4f6e734a0fbf/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-mgros-al-yapi-kredi-yatirim-11-12-26/",
    "via": "Foreks",
    "outcome": "açık",
-   "days": 1,
+   "days": 0,
    "result": 0.12
   }
  }
