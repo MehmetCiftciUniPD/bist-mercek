@@ -527,6 +527,16 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-12 15:17 UTC (scheduled; outdated İndikatör lab study; deployed 20261212-154601)
+- Health: no failed runs. BIST had nothing due at 12:29. The ABD Saturday duty ran at 11:53 (late), and its log shows no error inside any step (only Node deprecation notices and Yahoo's expected "Failed downloads" for departed members); a second run at 14:58 had nothing due.
+- Finding (statistical results; the cause of the 13% mark-count gap noted at 09:17): the full İndikatör lab study on the site has no `execution` or `fullCausality`. It was made before the 2026-12-03 fill rules (next-session fill; no buy at a limit-up close or on a session without a trade; limit-down sells wait) and before the full prefix test. Every data commit since 12-07 carries the same study (from 2022-07-19, 123 indicators). The 12-12 Saturday run that would have replaced it failed (09:17 fix). So for over a week the page's fill-rule and full-test notes stayed hidden, and the ranked results did not follow the stated rules.
+- Fix: `signal-lab.outdated(doc)`: a stored study without `execution` or the `fullCausality` key counts as outdated, and the daily `--mode today` run then does the full study instead of waiting for Saturday. No dispatch is needed: the next scheduled run (night slot 02:23 UTC) will do it. Tests +1.
+- Verified end to end on main's data (restored, not committed afterwards):
+  - The daily run noticed the old study and ran in full: 888 s, under the step's 40-minute limit. It wrote `execution` (entry lag 1, 2.7% of liquid share-days rejected as buys, 1.3% of sells delayed, dividends applied on 307 shares) and `fullCausality` (14 tested, 14 passed). 121 indicators, 109 tradeable.
+  - A second daily run stayed in today mode: 459 s, 3,860 marks.
+  - On the İndikatör Lab view built from that data, both notes render at 1440 dark and light, 1024 and 390. axe 0; no overflow. The only errors were local 404s for SMC files, which the publish step restores.
+  - pytest 286, all Node tests, smoke test and publish guard passed. The live `signal-lab.json` stays the CI one until the next run.
+
 ## Round 2026-12-12 12:17 UTC (scheduled; independent scripts in a workflow step; deployed 20261212-121900)
 - Health: no BIST scheduled run since 08:26 UTC, and none is due until the night slot (02:23). The ABD Saturday run started late, at 11:53 UTC. At 12:30 every step up to the AI analyses had succeeded, and the AI step was still running.
 - Item (data reliability; the same class of bug as the 09:17 İndikatör lab finding): `analyses.yml` steps with several scripts under `bash -e` stopped at the first failure. Two steps now run each independent script and fail at the end with a warning:
