@@ -61,5 +61,6 @@ def test_outdated_study_triggers_full_run():
     # The study on the site from 2026-12-05 had neither field; a current full run writes both.
     assert sl.outdated({'maxDelay': 3, 'indicators': []})
     assert sl.outdated({'execution': None, 'fullCausality': None})
-    assert not sl.outdated({'execution': {'entryLag': 1}, 'fullCausality': None})
-    assert not sl.outdated({'execution': {'entryLag': 1}, 'fullCausality': {'016': {}}})
+    assert sl.outdated({'execution': {'entryLag': 1}, 'fullCausality': None})                 # no studyAsOf
+    assert not sl.outdated({'execution': {'entryLag': 1}, 'fullCausality': None, 'studyAsOf': '2026-12-11'})
+    assert not sl.outdated({'execution': {'entryLag': 1}, 'fullCausality': {'016': {}}, 'studyAsOf': '2026-12-11'})

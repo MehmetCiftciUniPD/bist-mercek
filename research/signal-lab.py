@@ -296,9 +296,11 @@ def full_summary(delays, realtime, vanished, lag):
 def outdated(doc):
     """True when the stored full study lacks what the current full run writes: the fill rules (`execution`,
     2026-12-03: next-session fill, no buy at a limit-up close or on a session without a trade) and the full
-    prefix test (`fullCausality`, also null when no indicator earned a class, so only the key is required).
+    prefix test (`fullCausality`, also null when no indicator earned a class, so only the key is required),
+    and the study's last data day (`studyAsOf`, 2026-12-12: --mode today moves asOf, which the page showed as
+    the end of the tested period).
     The 2026-12-05 study had neither and stayed on the site for a week, the Saturday run of 12-12 having failed."""
-    return not doc.get('execution') or 'fullCausality' not in doc
+    return not doc.get('execution') or 'fullCausality' not in doc or not doc.get('studyAsOf')
 
 
 def tail(s, n):
@@ -674,6 +676,8 @@ def main():
     meta = lab_meta(cover, as_of, len(unique), len(tested), len(codes))
     OUT.write_text(json.dumps({
         **meta, 'generatedAt': now, 'todayAt': now, 'asOf': as_of,
+        # The study's last data day; --mode today moves asOf and todayAt (marks) but keeps this.
+        'studyAsOf': as_of,
         'from': (EPOCH + timedelta(days=int(cal[min(first + WARMUP, T - 1)]))).isoformat(),
         'horizons': list(HORIZONS), 'liquidityCut': LIQ_CUT, 'clip': CLIP, 'stocks': len(codes),
         'causalMin': CAUSAL_MIN, 'maxDelay': MAX_DELAY, 'roundTrip': ROUND_TRIP,
