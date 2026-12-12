@@ -25,3 +25,19 @@ def test_close_missed(research):
     assert h.close_missed('2026-12-11T20:01+03:00', datetime(2026, 12, 13, 12, 0, tzinfo=IST)) is None   # weekend: Friday's
     assert h.close_missed('2026-12-11T14:00+03:00', datetime(2026, 12, 13, 12, 0, tzinfo=IST)) is not None
     assert h.close_missed(None, evening) is None
+
+
+def test_foreign_source_checked(research):
+    # İş Yatırım's daily foreign-ratio table stopped appearing on Foreks after 2026-12-08.
+    f, h = research('foreign-ratios'), research('health')
+    feed = {'fetchedAt': '2026-12-14T21:49+03:00', 'items': {
+        'a': {'title': 'ANALİZ- Günlük Yabancı Oranları Tablosu (İş Yatırım)', 'date': '2026-12-08T09:17', 'file': 'x'},
+        'b': {'title': 'ANALİZ- Kredi ve Mevduat Faiz Oranları (Bizim Menkul)', 'date': '2026-12-11T10:29', 'file': 'y'}}}
+    seen = f.source_checked(feed)
+    assert seen == {'at': '2026-12-14T21:49+03:00', 'sourceLatest': '2026-12-08'}
+    now = datetime(2026, 12, 14, 22, 0, tzinfo=IST)
+    assert 'yayımlamadı' in h.source_idle(seen, '2026-12-08', now)
+    # a newer table on the source, even one without a link, keeps it a failure
+    feed['items']['c'] = {'title': 'ANALİZ- Günlük Yabancı Oranları Tablosu (İş Yatırım)', 'date': '2026-12-14T09:10'}
+    assert h.source_idle(f.source_checked(feed), '2026-12-08', now) is None
+    assert f.source_checked({'items': {}})['sourceLatest'] is None

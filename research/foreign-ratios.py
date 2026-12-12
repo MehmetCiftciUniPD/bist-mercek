@@ -68,11 +68,22 @@ def parse(text, known):
     return movers, current, streaks
 
 
+def source_checked(feed):
+    """When the Foreks listing was last read and the date of its newest daily table (health.source_idle).
+
+    Every listed table counts, also one without a download link or one this run could not read, so a table
+    we missed keeps the health check failing; only when the source has nothing newer is the age stated."""
+    dates = [(item.get('date') or '')[:10] for item in feed.get('items', {}).values() if TITLE.search(item.get('title', ''))]
+    dates = [d for d in dates if d]
+    return {'at': feed.get('fetchedAt'), 'sourceLatest': max(dates, default=None)}
+
+
 def main():
     if not shutil.which('pdftotext'):
         raise SystemExit('pdftotext gerekli.')
     known = {c for i in json.loads((DATA / 'kap-universe.json').read_text())['companies'] for c in i['codes']}
-    reports = json.loads((DATA / 'foreks-reports.json').read_text())['items']
+    feed = json.loads((DATA / 'foreks-reports.json').read_text())
+    reports = feed['items']
     old = json.loads(OUT.read_text()) if OUT.exists() else {'days': {}, 'movers': {}, 'read': []}
     days, read = old['days'], set(old.get('read', []))
     latest = (old.get('date'), old.get('movers', {}))
@@ -101,7 +112,7 @@ def main():
     days = {k: v for k, v in sorted(days.items()) if k >= cutoff}
     meta = contract.envelope('BIST', as_of=latest[0], sources=['İş Yatırım günlük yabancı oranları tablosu (Foreks)'], coverage={'days': len(days)}, validation='passed', methodology='foreign-ratios@1', limitations=['Tablo görüntüden okunur (OCR); okunamayan satır boş kalır.'])
     OUT.write_text(json.dumps({**meta, 'source': 'İş Yatırım, Günlük Yabancı Oranları Tablosu (Foreks)', 'date': latest[0], 'movers': latest[1],
-                               'days': days, 'read': sorted(read)[-200:]}, ensure_ascii=False, separators=(',', ':')) + '\n')
+                               'days': days, 'read': sorted(read)[-200:], 'checked': source_checked(feed)}, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f'{len(days)} gün · son {latest[0]}')
 
 
