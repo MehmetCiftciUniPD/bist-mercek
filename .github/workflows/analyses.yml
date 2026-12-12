@@ -82,14 +82,18 @@ jobs:
       - name: Mali tabloları güncelle (KAP kaydı, yeni dönemler, skor kartı)
         continue-on-error: true
         run: |
-          python research/statement-registry.py --days 20
+          # Each script still runs when an earlier one fails (they read the stored files); the step fails at the end.
+          rc=0
+          python research/statement-registry.py --days 20 || rc=$?
           # New periods for 'pending' companies; stored values are kept (versions on change).
-          python research/statement-update.py
-          python research/statement-registry.py --offline
+          python research/statement-update.py || rc=$?
+          python research/statement-registry.py --offline || rc=$?
           # Share count (paid-in capital) for newly added periods; point-in-time market value.
-          python research/share-history.py --only-missing
+          python research/share-history.py --only-missing || rc=$?
           # KAP vs İş Yatırım and the per-company data-confidence score (offline).
-          python research/validate-sources.py
+          python research/validate-sources.py || rc=$?
+          [ "$rc" = 0 ] || echo "::warning::Mali tablo adımında bir betik başarısız oldu (çıkış $rc)."
+          exit $rc
       - name: Fiyatları yenile
         continue-on-error: true
         run: python research/prices.py && python research/scorecard.py
@@ -139,8 +143,12 @@ jobs:
           python research/daily-prices.py
           # Moves beyond the ±10% limit: flagged series start after the jump in every backtest.
           python research/price_checks.py
-          python research/quant.py
-          python research/screens.py
+          # The factor test and the screens are independent: one failing does not skip the other.
+          rc=0
+          python research/quant.py || rc=$?
+          python research/screens.py || rc=$?
+          [ "$rc" = 0 ] || echo "::warning::Quant ya da tarama betiği başarısız oldu (çıkış $rc)."
+          exit $rc
       - name: İndikatör laboratuvarı (QuantDinger kütüphanesi)
         continue-on-error: true
         timeout-minutes: 40
