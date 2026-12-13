@@ -527,6 +527,10 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-13 18:17 UTC (scheduled; health and BIST all-tabs check; no release)
+- Health: both repos green. BIST's 16:15 UTC run had no duty due; data health 30/30 (09:04 +03:00). The four checks added at 09:17 appear after Monday's night run. ABD's 15:49 deploy is live, and `meta.lab` is in its `data.json`.
+- The live all-tabs check that found the ABD issues was run on BIST: all 12 views (stock list, watch list, feed, sectors, weekly reports, literature screens, İndikatör Lab, strategy builder, event study, factors, portfolio lab, compare) at 1440 light and dark, 1024 dark, and 390 dark and light. Result: axe 0, no overflow, no console errors (the expected `smc/` 404s excluded). Nothing to fix, so no release; the last deploys stay BIST 20261213-091857 and ABD 20261213-154908.
+
 ## Round 2026-12-13 15:17 UTC (scheduled; ABD contrast and Lab 404; deployed ABD 20261213-154908)
 - Health first: both repos green.
   - BIST has had no scheduled run since 05:23 UTC (GitHub drops Sunday triggers); nothing is due until Monday's night duty.
