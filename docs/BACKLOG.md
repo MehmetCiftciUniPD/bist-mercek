@@ -19,6 +19,10 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 - [x] (2026-12-11) Literature screens: Darvas box breakout (Darvas 1960;
       three-day confirmation of top and bottom, the common reading of the
       book; `screens.darvas_break`, screens@7).
+- [ ] ABD (2026-12-13): Yahoo stopped sending diluted EPS and diluted average
+      shares about 2026-12-03; new periods have them null. Check whether Yahoo
+      restores them; otherwise SEC Company Facts once `SEC_USER_AGENT` is set
+      (before the February 2027 annual reports).
 - [ ] Literature screens, next: gap-and-go only with a citable source; Mohanram
       G-score blocked (2026-12-09): the statements carry marketingExpense
       (sales, marketing and distribution together) but no R&D line, so the

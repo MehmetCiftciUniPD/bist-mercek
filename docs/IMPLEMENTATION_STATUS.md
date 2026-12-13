@@ -527,6 +527,17 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-13 21:17 UTC (scheduled; ABD source change recorded; no release)
+- Health: both repos green. BIST's 20:23 UTC run ran green; GitHub dropped ABD's Sunday triggers, but nothing was due.
+- Investigated ABD's daily 'Kaynak satırları' warning. It is a source change, not a bug in the code:
+  - Since about 2026-12-03, Yahoo's statement timeseries has carried neither `DilutedEPS` nor `DilutedAverageShares` for any company (AAPL quarterly: 27 rows, no per-share row).
+  - Periods seen before keep their values (`held`). A period first seen after that has `eps` and `shares` null: 7 of 503 latest annuals today.
+  - Effects: the statement table's diluted EPS cell is blank for those periods, and `epsCagr3` is null for them (not shown on the site, not in the composite score).
+  - Nothing is estimated. `sharesOut` (period-end count) is not the diluted weighted average.
+  - If Yahoo does not restore the rows, most companies lose them when December fiscal years are reported in February 2027. The fix is SEC Company Facts, which needs `SEC_USER_AGENT` (owner).
+  - Recorded in `abd-mercek/docs/IMPLEMENTATION_STATUS.md`.
+- No code change, no release.
+
 ## Round 2026-12-13 18:17 UTC (scheduled; health and BIST all-tabs check; no release)
 - Health: both repos green. BIST's 16:15 UTC run had no duty due; data health 30/30 (09:04 +03:00). The four checks added at 09:17 appear after Monday's night run. ABD's 15:49 deploy is live, and `meta.lab` is in its `data.json`.
 - The live all-tabs check that found the ABD issues was run on BIST: all 12 views (stock list, watch list, feed, sectors, weekly reports, literature screens, İndikatör Lab, strategy builder, event study, factors, portfolio lab, compare) at 1440 light and dark, 1024 dark, and 390 dark and light. Result: axe 0, no overflow, no console errors (the expected `smc/` 404s excluded). Nothing to fix, so no release; the last deploys stay BIST 20261213-091857 and ABD 20261213-154908.
