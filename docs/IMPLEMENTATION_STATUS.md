@@ -527,6 +527,14 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-13 06:17 UTC (scheduled; verification of the 12-12/12-13 fixes; no release)
+- The BIST night duty ran at 05:23 UTC (green, no failed step) and exercised every pending fix:
+  - İndikatör lab: the daily step logged "Kayıtlı çalışma eski yöntemle üretilmiş; tam çalışma yapılıyor". The published `signal-lab.json` has `studyAsOf` 2026-12-11, `execution` and `fullCausality` (14 of 14 passed), with 121 indicators.
+  - Foreign flows: the 12-04 week was read from both reports (Şeker and Bizim agree).
+  - Health 30/30 (09:04 +03:00): `flows` latest 12-04; `signalstudy` 12-11; `signals` 12-13 08:54. `foreign` is ok at 12-08 and now carries `checked` {at 12-13 09:04, sourceLatest 12-08}, so from Monday the source-side gap shows as a note, not a failure.
+- Live İndikatör Lab view at 1440 dark and light, 1024 and 390: the intro reads "Ağustos 2022 – 11.12.2026 arası 601 hissenin…", and the fill-rule and full-test notes render. axe 0, no overflow, no console errors.
+- ABD: no run since 12-12 22:40 (nothing due until Monday's close). No code change this round, so no release; the last deploy stays 20261213-031859.
+
 ## Round 2026-12-13 03:17 UTC (scheduled; foreign ratios retry; deployed 20261213-031859)
 - Health: no failed runs, but GitHub has started no BIST scheduled run since 2026-12-12 20:39 UTC. The extra triggers at 21:47, 23:47 and 01:47 and the night slot (02:23) were dropped, so the 00:17 fix (foreign flows), the 15:17 and 18:17 İndikatör lab fixes and the new health check are still not exercised. ABD's 00:29 and 02:29 extra triggers were dropped too; it has nothing due before Monday's close. Manual dispatch remains the owner's decision.
 - Item (data reliability; the same class as the 00:17 foreign-flows bug): `foreign-ratios.py` marked a table read even when its reading came out short (under 100 shares), so it was never tried again. The read mark now comes after the length check. No day has been lost so far (6 tables read, 6 days stored). The other collectors that keep a read list were checked; only these two had the pattern.
