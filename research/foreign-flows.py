@@ -38,11 +38,19 @@ def flat(text):
     return ' '.join(text.split())
 
 
+# Month names as Şeker's PDF prints them too ("N san", "Ek m": the font drops "i").
+MONTH = [m.replace('i', '[i ]?') for m in MONTHS]
+WEEK = re.compile(r'(\d{1,2})(?:\s+(?:' + '|'.join(MONTH) + r')(?:\s+\d{4})?)?\s*-\s*(\d{1,2})\s+(' + '|'.join(MONTH) + r')\s+(\d{4})\s+(?:haftas|tar)', re.I)
+
+
 def week_end(text):
-    m = re.search(r'(\d{1,2})\s*-\s*(\d{1,2})\s+(\w+)\s+(\d{4})\s+(?:haftas|tar)', text)
-    if not m or m[3].lower() not in MONTHS:
+    """Last day of the reported week: "23 - 27 Kasım 2026 haftası", also across months or years
+    ("30 Kasım - 4 Aralık 2026", "27 Kasım-4 Aralık 2026", "29 Aralık 2025 - 2 Ocak 2026")."""
+    m = WEEK.search(text)
+    if not m:
         return None
-    return f'{m[4]}-{MONTHS.index(m[3].lower()) + 1:02d}-{int(m[2]):02d}'
+    month = next(i for i, pat in enumerate(MONTH) if re.fullmatch(pat, m[3], re.I))
+    return f'{m[4]}-{month + 1:02d}-{int(m[2]):02d}'
 
 
 def seker(text):
@@ -86,8 +94,10 @@ def main():
     reports = json.loads((DATA / 'foreks-reports.json').read_text())['items']
     old = json.loads(OUT.read_text()) if OUT.exists() else {'weeks': {}, 'read': []}
     weeks, read = old['weeks'], set(old['read'])
+    # A report whose week could not be read is tried again (until 2026-12-13 it was marked read and dropped).
+    stored = {src.get('url') for entry in weeks.values() for src in entry['sources'].values()}
     for doc_id, item in sorted(reports.items(), key=lambda kv: kv[1].get('date') or ''):
-        if doc_id in read or not TITLES.search(item['title']) or not item.get('file'):
+        if (doc_id in read and item.get('url') in stored) or not TITLES.search(item['title']) or not item.get('file'):
             continue
         try:
             with urlopen(Request(item['file'], headers={'User-Agent': 'Mozilla/5.0 (mercek research)'}), timeout=60) as r:
@@ -98,11 +108,11 @@ def main():
         mode = ['-layout'] if 'Stoku' in item['title'] else []
         text = subprocess.run(['pdftotext', *mode, '-', '-'], input=pdf, capture_output=True).stdout.decode('utf-8', 'replace')
         got = seker(text) if 'Stoku' in item['title'] else bizim(text)
-        read.add(doc_id)
         week = got.pop('week')
         if not week:
             print('hafta okunamadı:', item['title'])
             continue
+        read.add(doc_id)
         entry = weeks.setdefault(week, {'sources': {}})
         entry['sources'][item['broker'] or '?'] = {'url': item['url'], **got}
         print(week, item['broker'], got)

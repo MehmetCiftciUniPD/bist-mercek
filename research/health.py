@@ -66,7 +66,10 @@ CHECKS = [
     ('validation', 'KAP ile İş Yatırım uyumu (2026/9 özet tablolar)', 'validation-report.json',
      lambda d: (d.get('generatedAt'), d.get('counts', {}).get('agree', 0)), 3, 450),
     ('screens', 'Literatür taramaları', 'screens.json', lambda d: (d.get('generatedAt'), len(d.get('screens', []))), 3, 15),
-    ('signals', 'İndikatör laboratuvarı', 'signal-lab.json', lambda d: (d.get('todayAt'), sum(1 for x in d.get('indicators', []) if x.get('ok'))), 4, 50),
+    ('signals', 'İndikatör laboratuvarı (bugünkü işaretler)', 'signal-lab.json', lambda d: (d.get('todayAt'), sum(1 for x in d.get('indicators', []) if x.get('ok'))), 4, 50),
+    # The statistics come from the weekly full study; today's marks alone kept the 2026-12-05 study looking fresh for a week.
+    ('signalstudy', 'İndikatör laboratuvarı tam çalışması (haftalık)', 'signal-lab.json',
+     lambda d: (d.get('studyAsOf'), sum(1 for x in d.get('indicators', []) if x.get('ok'))), 9, 50),
     ('anomalies', 'Fiyat serisi denetimi (±%10 sınır dışı hareketler)', 'price-anomalies.json', lambda d: (d.get('generatedAt'), d.get('coverage', {}).get('shares', 0)), 3, 400),
     ('eventstudy', 'Olay çalışması (mali tablo açıklamaları)', 'event-study.json', lambda d: (d.get('generatedAt'), d.get('sample', {}).get('statements', 0)), 3, 5000),
     # Analyses are rewritten only when a company reports a new period, so the count that rests on each

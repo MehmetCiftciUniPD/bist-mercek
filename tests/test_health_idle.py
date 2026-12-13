@@ -41,3 +41,14 @@ def test_foreign_source_checked(research):
     feed['items']['c'] = {'title': 'ANALİZ- Günlük Yabancı Oranları Tablosu (İş Yatırım)', 'date': '2026-12-14T09:10'}
     assert h.source_idle(f.source_checked(feed), '2026-12-08', now) is None
     assert f.source_checked({'items': {}})['sourceLatest'] is None
+
+
+def test_signal_study_age(research):
+    # The full study's day (studyAsOf) is checked apart from today's marks (todayAt).
+    h = research('health')
+    check = {c[0]: c for c in h.CHECKS}
+    get = check['signalstudy'][3]
+    doc = {'todayAt': '2026-12-12T21:43+03:00', 'indicators': [{'ok': True}] * 60}
+    assert get(doc) == (None, 60)                                   # no study date: "tarih yok", a failure
+    assert get({**doc, 'studyAsOf': '2026-12-11'}) == ('2026-12-11', 60)
+    assert check['signalstudy'][4] == 9 and check['signals'][3](doc)[0] == doc['todayAt']
