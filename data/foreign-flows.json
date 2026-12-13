@@ -1,14 +1,14 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-12T11:30+03:00",
- "asOf": "2026-11-27",
+ "generatedAt": "2026-12-13T09:04+03:00",
+ "asOf": "2026-12-04",
  "sources": [
   "TCMB haftalık menkul kıymet istatistikleri",
   "Şeker Yatırım ve Bizim Menkul raporları (Foreks)"
  ],
  "coverage": {
-  "weeks": 2
+  "weeks": 3
  },
  "validationStatus": "passed",
  "methodologyVersion": "foreign-flows@1",
@@ -80,6 +80,39 @@
     "foreignShare": 38.17,
     "corporate": -101.4,
     "foreignShareFloat": 38.5
+   },
+   "conflicts": null
+  },
+  "2026-12-04": {
+   "sources": {
+    "Şeker Yatırım": {
+     "url": "https://www.foreks.com/haber/detay/6b1a92a46e0b5121d857949d/FRKS/tr/analiz-yabanci-menkul-kiymet-stoku-verileri-ve-bist-yabanci-payi-seker-yatirim-10-12-26/",
+     "stockShares": 30063.0,
+     "stockBonds": 13292.0,
+     "shares": -457.0,
+     "bonds": -635.0,
+     "sharesExact": -456.6,
+     "sharesYtd": 921.0,
+     "foreignShare": 38.29
+    },
+    "Bizim Menkul": {
+     "url": "https://www.foreks.com/haber/detay/6b1aaabf6e0b5121d85795b1/FRKS/tr/analiz-yabancilarin-hisse-dibs-islemleri-bizim-menkul-10-12-26/",
+     "sharesExact": -456.6,
+     "bonds": -634.6,
+     "corporate": -61.6,
+     "sharesYtd": 920.2,
+     "foreignShareFloat": 38.4
+    }
+   },
+   "values": {
+    "stockShares": 30063.0,
+    "stockBonds": 13292.0,
+    "shares": -456.6,
+    "bonds": -634.6,
+    "sharesYtd": 920.2,
+    "foreignShare": 38.29,
+    "corporate": -61.6,
+    "foreignShareFloat": 38.4
    },
    "conflicts": null
   }
