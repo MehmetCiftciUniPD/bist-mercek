@@ -527,6 +527,27 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-13 15:17 UTC (scheduled; ABD contrast and Lab 404; deployed ABD 20261213-154908)
+- Health first: both repos green.
+  - BIST has had no scheduled run since 05:23 UTC (GitHub drops Sunday triggers); nothing is due until Monday's night duty.
+  - Borsa İstanbul's 2027 holiday notice is not out yet (the 2026 one was dated 04.12.2025), so the freshness item stays open.
+  - Every Next-actions item is done or blocked on the owner or a free source.
+- A live regression check (every tab, 1440 light and dark, 1024, 390 dark and light) found ABD issues that were already on the live site:
+  - 51 low-contrast labels on the light-theme map, which depend on the day's data: tile labels turned white at t > 0.45, so mid tiles were 2.6–4.4:1.
+  - 9 issues in the Lab tab: white on the light brand colour (3.6:1), and brand text on brand-soft (3.1:1).
+  - On every Lab visit, a 404 console error for `lab/insiders.json`, which needs `SEC_USER_AGENT`.
+- Fix (`site/page.html`, `research/site.py`):
+  - On a light-to-dark ramp only black text reaches 4.5:1 where white stops. Light tiles now use #000 up to t 0.86 (up) / 0.84 (down) and white above; the worst case is 4.57:1, computed in oklab over t.
+  - The score scale uses ink in light, and white/black switching at 46 in dark.
+  - Missing-value tiles use `--ink2`; the tile's change line keeps full opacity; hover no longer brightens a tile.
+  - Light `--brand-ink` is #1a1203 (5.1:1). A new `--brand-t` #8f5d12 carries brand-coloured text: links, labels and sort arrows (4.7–5.6:1).
+  - `data.json` → `meta.lab` lists the Lab files the build wrote. `labGet` skips one that is not listed, and fetches as before when the list is absent.
+- Tests:
+  - Local and live: every tab at 5 viewport/theme combinations, axe 0, no console errors, no overflow; all 7 map metrics in both themes.
+  - Python tests 155 passed; freshness test, release smoke test and publish guard passed.
+  - Reviews: `tasarim-elestirmeni` approved the look; its hover finding was fixed. `dogrulayici` found no bugs; the sort arrows it flagged were fixed.
+- Rollback: `bash research/rollback.sh 20261213-154908` (in abd-mercek).
+
 ## Round 2026-12-13 12:17 UTC (scheduled; ABD step-output freshness; deployed ABD 20261213-122140)
 - Health first: both repos green; no CI failure (ABD's 22:40 and 06:33 runs had no duty due; the Saturday duty ran at 11:53 on 12-12).
 - Finding: most ABD steps in `update.yml` run with `continue-on-error`, so a failing step kept its previous data file and `health.py`'s size checks still passed. Nothing showed it until the counts fell.
