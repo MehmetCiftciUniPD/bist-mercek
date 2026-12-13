@@ -9,6 +9,7 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 - [x] (2026-12-08) Indicator lab: today's marks with the look-ahead verdict in
       the stock file (Quant tab); contrarian reading tested out of sample
       (2025–2026, does not persist); net of 0.4% round trip on the 21-day figure.
+- [ ] Next BIST run: health `flows` back within 14 days (week 12-04 added) and `signalstudy` ok.
 - [ ] Next BIST run (night slot 2026-12-13 02:23 UTC): the daily İndikatör lab step should
       run the full study (outdated() true) and publish `execution` and `fullCausality`; then
       check 2026-12-19's weekly run (step green).
