@@ -100,10 +100,11 @@ def main():
         day = f'{stamp[3]}-{stamp[2]}-{stamp[1]}' if stamp else (item.get('date') or '')[:10]
         movers, current, streaks = parse(text, known)
         movers['streaks'] = streaks
-        read.add(doc_id)
         if len(current) < 100:
+            # Not marked read: a short reading is tried again on the next run (foreign-flows lost a week this way).
             print(f'{day}: tablo beklenenden kısa ({len(current)}), atlandı')
             continue
+        read.add(doc_id)
         days[day] = current
         if day >= (latest[0] or ''):
             latest = (day, movers)
