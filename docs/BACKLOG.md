@@ -15,7 +15,8 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       check 2026-12-19's weekly run (step green).
 - [ ] Freshness: add the 2027 religious holidays (Ramazan and Kurban Bayramı) to
       `freshness.js` once Borsa İstanbul publishes its 2027 holiday notice; extend
-      ABD `NYSE_CLOSED` each year (2028 on).
+      ABD `NYSE_CLOSED` each year (2028 added 2026-12-13; 2029 once NYSE
+      publishes it, usually in December).
 - [x] (2026-12-11) Literature screens: Darvas box breakout (Darvas 1960;
       three-day confirmation of top and bottom, the common reading of the
       book; `screens.darvas_break`, screens@7).

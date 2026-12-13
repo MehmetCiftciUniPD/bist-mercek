@@ -527,6 +527,14 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## 2026-12-13 22:10 UTC (owner: "devam et"; ABD NYSE 2028 closures; deployed ABD 20261213-221132)
+- Checked the unblocked candidates:
+  - BIST load is already small: 16 requests, 472 KB transferred, `data.json` 384 KB gzip, about 1.4 s on mobile. `signal-lab.json` loads with the first stock detail by design. B10 stays as recorded.
+  - ABD P/E is market cap / TTM net income, so Yahoo's missing EPS rows do not affect it (P/E 478 of 503).
+- Done: ABD `NYSE_CLOSED` gains the 2028 full closures from NYSE's calendar of 2025-12-23. Each date was recomputed from its rule. New Year's Day 2028 falls on a Saturday and is not observed, so 2027-12-31 trades.
+- Tests: three new freshness cases (31 Dec 2027, MLK 2028, Good Friday 2028); pytest 155 passed; release smoke test and publish guard passed. `dogrulayici` confirmed every date.
+- Rollback: `bash research/rollback.sh 20261213-221132` (in abd-mercek).
+
 ## Round 2026-12-13 21:17 UTC (scheduled; ABD source change recorded; no release)
 - Health: both repos green. BIST's 20:23 UTC run ran green; GitHub dropped ABD's Sunday triggers, but nothing was due.
 - Investigated ABD's daily 'Kaynak satırları' warning. It is a source change, not a bug in the code:
