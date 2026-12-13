@@ -527,6 +527,13 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-13 09:17 UTC (scheduled; health checks for unwatched published files; deployed 20261213-091857)
+- Health first: both repos green; BIST data health 30/30; no CI failure since the 05:23 UTC night run.
+- Found four published inputs with no freshness check, so they could go stale unseen (as the İndikatör lab study did before 12-13): `benchmarks.json` (the BIST 100, USD/TRY, gold and EUR/TRY series behind every "BIST 100'e göre" figure; weekly, 9 days), `panel.json` (behavioural panel regression; 4 days), `data-confidence.json` (per-company data confidence; 3 days) and `splits.json` (split and bonus records; 3 days). Each has a minimum count (4 series, 10 000 observations, 500 companies, 400 shares).
+- On main's data, 34 of 34 checks pass: benchmarks 12-11 (4 series), panel 12-13 09:00 (15 612), confidence 12-13 08:24 (593), splits 12-13 08:24 (627). The live page shows them after the next CI health step.
+- Left unchecked on purpose: hand-curated `risk-flags`, the dated snapshots (`*-2026-09`, `market-2026-11-09`), the codebook, run-plan, history-gaps, share-history and statement-updates.
+- Tests: `test_new_freshness_checks` (getters, missing inputs give no date); pytest 290 passed; release.sh tests, smoke and publish guard passed (594/605/607/604/604 unchanged). Rollback: `bash research/rollback.sh 20261213-091857`.
+
 ## Round 2026-12-13 06:17 UTC (scheduled; verification of the 12-12/12-13 fixes; no release)
 - The BIST night duty ran at 05:23 UTC (green, no failed step) and exercised every pending fix:
   - İndikatör lab: the daily step logged "Kayıtlı çalışma eski yöntemle üretilmiş; tam çalışma yapılıyor". The published `signal-lab.json` has `studyAsOf` 2026-12-11, `execution` and `fullCausality` (14 of 14 passed), with 121 indicators.
