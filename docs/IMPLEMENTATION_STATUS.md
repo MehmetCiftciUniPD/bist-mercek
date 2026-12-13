@@ -527,6 +527,11 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-13 03:17 UTC (scheduled; foreign ratios retry; deployed 20261213-031859)
+- Health: no failed runs, but GitHub has started no BIST scheduled run since 2026-12-12 20:39 UTC. The extra triggers at 21:47, 23:47 and 01:47 and the night slot (02:23) were dropped, so the 00:17 fix (foreign flows), the 15:17 and 18:17 İndikatör lab fixes and the new health check are still not exercised. ABD's 00:29 and 02:29 extra triggers were dropped too; it has nothing due before Monday's close. Manual dispatch remains the owner's decision.
+- Item (data reliability; the same class as the 00:17 foreign-flows bug): `foreign-ratios.py` marked a table read even when its reading came out short (under 100 shares), so it was never tried again. The read mark now comes after the length check. No day has been lost so far (6 tables read, 6 days stored). The other collectors that keep a read list were checked; only these two had the pattern.
+- Tests: `test_foreign_ratios_short_table_is_retried` with a stubbed download and pdftotext (the stored day relative to today, so the 120-day window never breaks it); pytest 289; all Node tests; smoke; publish guard ok.
+
 ## Round 2026-12-13 00:17 UTC (scheduled; foreign flows across months, lab study health; deployed 20261213-001929)
 - Health: no failed runs. The ABD scheduled run at 22:40 UTC used the new actions: cache v5 restored the run-plan cache written by v4, and nothing was due. BIST: GitHub dropped the 21:47 and 23:47 extra triggers; the night slot (02:23) is next.
 - A health run on main's data found a real gap: `flows` (weekly foreign flows) at 16 days, over its 14-day limit. Both 2026-12-10 reports cover a week that spans two months ("30 Kasım - 4 Aralık 2026" from Şeker, "27 Kasım-4 Aralık 2026" from Bizim). `week_end` matched only "23 - 27 Kasım 2026", so both reports were dropped as unreadable, and because they were already marked read they were never tried again.
