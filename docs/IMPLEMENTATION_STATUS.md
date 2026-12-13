@@ -527,6 +527,17 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-13 12:17 UTC (scheduled; ABD step-output freshness; deployed ABD 20261213-122140)
+- Health first: both repos green; no CI failure (ABD's 22:40 and 06:33 runs had no duty due; the Saturday duty ran at 11:53 on 12-12).
+- Finding: most ABD steps in `update.yml` run with `continue-on-error`, so a failing step kept its previous data file and `health.py`'s size checks still passed. Nothing showed it until the counts fell.
+- Fix (`research/health.py`, check "Adım çıktılarının tazeliği"):
+  - Covers 24 S&P 500 and Nasdaq outputs (fundamentals, price-history, macro, factors, risk, returns, regime, sector-macro, membership, backtest, pairs, earnings, options, extras, scorecard and confidence, plus the Nasdaq ones).
+  - A warning when an output was not rewritten in this run (its `generatedAt` is older than this run's `prices.json`).
+  - An error, which opens the health issue, when an output is older than 5 days, missing or undated.
+  - Limits: `nasdaq-universe.json` (Saturday duty) 9 days; `universe.json`, written before prices, is checked for age only. A malformed date is reported, never a crash.
+- Validation: `dogrulayici` confirmed every listed file is saved unconditionally on every run after `prices.json`, and that 5 days cannot pass on a normal schedule (longest gap about 2.7 days). Its points were fixed: the date parse, the age format, `universe.json`. Not added: `insiders.json` and `institutions.json`, which need `SEC_USER_AGENT` (owner).
+- Tests: three new health tests; pytest 155 passed; freshness test, release.sh smoke test and publish guard (503/840 rows, co 1343) passed. On the 12-12 data the check is ok (25 outputs). Live, it shows after Monday's close run. Rollback: `bash research/rollback.sh 20261213-122140` (in abd-mercek).
+
 ## Round 2026-12-13 09:17 UTC (scheduled; health checks for unwatched published files; deployed 20261213-091857)
 - Health first: both repos green; BIST data health 30/30; no CI failure since the 05:23 UTC night run.
 - Found four published inputs with no freshness check, so they could go stale unseen (as the İndikatör lab study did before 12-13): `benchmarks.json` (the BIST 100, USD/TRY, gold and EUR/TRY series behind every "BIST 100'e göre" figure; weekly, 9 days), `panel.json` (behavioural panel regression; 4 days), `data-confidence.json` (per-company data confidence; 3 days) and `splits.json` (split and bonus records; 3 days). Each has a minimum count (4 series, 10 000 observations, 500 companies, 400 shares).
