@@ -76,3 +76,15 @@ def test_foreign_ratios_short_table_is_retried(research, tmp_path, monkeypatch):
     f.main()
     out = json.loads((tmp_path / 'foreign-ratios.json').read_text())
     assert out['read'] == ['old'] and list(out['days']) == [day] and out['date'] == day
+
+
+def test_new_freshness_checks(research):
+    # benchmarks, panel, data confidence and splits had no freshness check before 2026-12-13.
+    check = {c[0]: c for c in research('health').CHECKS}
+    get = lambda name, doc: check[name][3](doc)
+    assert get('benchmarks', {'asOf': '2026-12-11', 'series': {'XU100': [], 'USDTRY': [], 'GOLD': [], 'EURTRY': []}}) == ('2026-12-11', 4)
+    assert get('panel', {'generatedAt': '2026-12-13T09:00+03:00', 'coverage': {'observations': 15612}}) == ('2026-12-13T09:00+03:00', 15612)
+    assert get('confidence', {'generatedAt': 'x', 'companies': {'A': {}, 'B': {}}}) == ('x', 2)
+    assert get('splits', {'generatedAt': 'x', 'coverage': {'shares': 627}}) == ('x', 627)
+    assert get('panel', {}) == (None, 0) and get('benchmarks', {}) == (None, 0)          # missing: "tarih yok"
+    assert check['benchmarks'][4] == 9                                                 # weekly (Saturday duty)

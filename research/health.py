@@ -79,6 +79,13 @@ CHECKS = [
     ('macrolp', 'Makro şokların haftalık etkisi (yerel projeksiyon)', 'macro-lp.json', lambda d: (d.get('generatedAt'), len(d.get('results', {}))), 9, 1),
     ('quant', 'Quant ölçüleri ve faktör testi', 'quant.json', lambda d: (d.get('generatedAt'), len(d.get('scores', {}))), 3, 300),
     ('karne', 'Kurum karnesi', 'broker-scorecard.json', lambda d: (d.get('generatedAt'), len(d['ideas'])), 3, 1),
+    # Published inputs that had no freshness check (2026-12-13): the index series behind every "BIST 100'e göre" figure,
+    # the panel regression, the per-company data-confidence score and the split records.
+    ('benchmarks', 'Endeks ve kur serileri (BIST 100, USD/TRY, altın, EUR/TRY)', 'benchmarks.json',
+     lambda d: (d.get('asOf'), len(d.get('series', {}))), 9, 4),
+    ('panel', 'Davranışsal panel regresyonu', 'panel.json', lambda d: (d.get('generatedAt'), d.get('coverage', {}).get('observations', 0)), 4, 10000),
+    ('confidence', 'Şirket başına veri güveni', 'data-confidence.json', lambda d: (d.get('generatedAt'), len(d.get('companies', {}))), 3, 500),
+    ('splits', 'Bölünme ve bedelsiz kayıtları', 'splits.json', lambda d: (d.get('generatedAt'), d.get('coverage', {}).get('shares', 0)), 3, 400),
     ('summary', 'Günlük özet', 'daily-summary.json', lambda d: (d.get('generatedAt'), 1 if d.get('facts') else 0), 3, 1),
 ]
 
