@@ -534,6 +534,8 @@ Noted, not changed:
 - Done: ABD `NYSE_CLOSED` gains the 2028 full closures from NYSE's calendar of 2025-12-23. Each date was recomputed from its rule. New Year's Day 2028 falls on a Saturday and is not observed, so 2027-12-31 trades.
 - Tests: three new freshness cases (31 Dec 2027, MLK 2028, Good Friday 2028); pytest 155 passed; release smoke test and publish guard passed. `dogrulayici` confirmed every date.
 - Rollback: `bash research/rollback.sh 20261213-221132` (in abd-mercek).
+- 22:25 UTC spot check: the live BIST `data.json` (prices of 2026-12-11) was compared with a second quote service for THYAO, ASELS, KCHOL, BIMAS, TUPRS, GARAN, AKBNK, EREGL, SISE and FROTO. Price, market cap, P/E and P/B agree; FROTO's P/E differs only in rounding (6.5 vs 6.6). That service seems to draw on the same İş Yatırım figures, so this confirms the publishing step, not the source.
+- Open GitHub issues and PRs: none in either repo.
 
 ## Round 2026-12-13 21:17 UTC (scheduled; ABD source change recorded; no release)
 - Health: both repos green. BIST's 20:23 UTC run ran green; GitHub dropped ABD's Sunday triggers, but nothing was due.
