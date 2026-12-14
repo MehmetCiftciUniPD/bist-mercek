@@ -527,6 +527,9 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-14 09:17 UTC (scheduled; health only, no release)
+- No scheduled run in either repo: BIST since 2026-12-13 20:23 UTC (about 13 h; the 02:23 night and 08:37 noon duties and every extra trigger since 21:47 dropped), ABD since 23:59 UTC (four extra triggers dropped). githubstatus.com: Actions operational, no open incident. The workflows are active and unchanged; the last runs and every push test run succeeded. Nothing dispatched by hand (owner rule); asked the owner whether a hand-started run may be used after a gap of more than 12 h.
+
 ## Round 2026-12-14 06:17 UTC (scheduled; health only, no release)
 - BIST: no scheduled run since 2026-12-13 20:23 UTC (about 10 h). GitHub has not started the 02:23 night duty or the 01:47, 03:47 and 05:47 extra triggers. The workflow is `active`, and the cron lines are unchanged. An 11-hour gap happened on 12-13 too. `run_plan` makes up every passed duty when a trigger starts, so the night duty runs with the next one (at the latest the 08:37 noon slot). Not dispatched by hand (owner rule). ABD: no duty due until 22:17 UTC. No failures, no release.
 
