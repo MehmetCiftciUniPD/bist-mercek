@@ -527,6 +527,9 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-14 00:17 UTC (scheduled; health only, no release)
+- Both repos green; ABD's 23:59 UTC run (no duty due) succeeded; both sites respond. Every open item is still blocked (owner decisions, Borsa İstanbul's 2027 notice, a free delisted-price source); the next checks are the BIST night duty (02:23 UTC, first run of the four new health checks) and the ABD close duty (22:17 UTC, first run of the step-output check).
+
 ## 2026-12-13 22:10 UTC (owner: "devam et"; ABD NYSE 2028 closures; deployed ABD 20261213-221132)
 - Checked the unblocked candidates:
   - BIST load is already small: 16 requests, 472 KB transferred, `data.json` 384 KB gzip, about 1.4 s on mobile. `signal-lab.json` loads with the first stock detail by design. B10 stays as recorded.
