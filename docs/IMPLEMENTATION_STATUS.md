@@ -527,6 +527,9 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-14 15:17 UTC (scheduled; health only, no release)
+- Both repos green. ABD's scheduled runs resumed at 14:41 UTC (no duty due before the 22:17 close). BIST's next duty is the 16:40 UTC close. Nothing changed, so no release.
+
 ## Round 2026-12-14 12:17 UTC (scheduled; verification, no release)
 - BIST scheduled runs resumed: the 09:42 UTC run did `night, noon` together, every step succeeded. GitHub's gap was about 13 h 20 min.
 - Health 34/34 (13:10 +03:00). The four checks added on 12-13 passed on their first CI run: benchmarks 12-11 (4 series), panel 13:02 (15,612), confidence 12:42 (593), splits 12:43 (627). foreign 12-14, flows 12-04, signalstudy 12-11.
