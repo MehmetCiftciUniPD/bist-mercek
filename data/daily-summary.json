@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-14T13:10+03:00",
+ "generatedAt": "2026-12-14T21:15+03:00",
  "asOf": "2026-12-11",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,8 +68,8 @@
    }
   ],
   "buybacks": {
-   "notices": 204,
-   "companies": 70
+   "notices": 223,
+   "companies": 71
   },
   "fundPurchases": [],
   "insiderBuyers": [
@@ -110,6 +110,6 @@
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul’da 11 Aralık 2026 oturumu satış baskısıyla geçti. Genişlik verilerine göre 199 hisse yükselirken 397 hisse düştü, 33 hisse ise değişmedi. Medyan getiri -0,81% seviyesinde gerçekleşerek geniş bir zayıflama sinyali verdi.\n\n**Öne Çıkan Hareketler**  \nYükselenler listesinde VERUS, PRZMA, MANAS, LIDER ve INVES %10 tavan yaparak öne çıktı. Düşenler tarafında DURDO (%9,98), ANELE (%9,97), BIGEN (%9,93), IZMDC (%8,24) ve SMART (%7,93) en büyük kayıpları kaydetti.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alma ilan sayısı 204, bunu yapan şirket sayısı 70 olarak raporlandı. Tasfiyedeki fonlardan alım verisi bulunmamaktadır. Yönetici/hakim ortak alımları KGYO, ENTRA, RUZYE, KRSTL, MHRGY, IZMDC, AKSA ve KRPLS hisselerinde tespit edildi; satışlar ise CWENE, METRO, DUNYH ve AVGYO’da gerçekleşti.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı (CHoCH Up) AKENR, ALCAR, ANELE, DMSAS, FZLGY, HKTM, IZMDC, KRONT, RUZYE ve SARAE hisselerinde gözlemlendi. Aşağı yönlü sinyal (CHoCH Down) ise BEGYO, DURDO, KRGYO, METEN ve OTKAR’da oluştu.",
+ "text": "**Piyasa Genel Görünümü**  \n11 Aralık 2026 oturumunda Borsa İstanbul’a satış baskısı hâkim oldu. Genişlik verilerine göre 199 hisse yükselirken 397’si düştü, 33’ü değişmedi. Medyan getiri -0,81% seviyesinde gerçekleşerek geniş tabanlı bir gerilemeyi işaret etti.\n\n**Öne Çıkan Hareketler**  \nTavan yaparak öne çıkan hisseler VERUS, PRZMA, MANAS, LIDER ve INVES oldu; tümü %10 kazançla kapanışa çekildi. Taban yönünde DURDO (%9,98), ANELE (%9,97), BIGEN (%9,93), IZMDC (%8,24) ve SMART (%7,93) en çok değer kaybedenler arasında yer aldı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım ilan sayısı 223, bunu yapan şirket sayısı 71 olarak bildirildi. Tasfiyedeki fonlardan alım verisi yok. Yönetici/hakim ortak alımı KGYO, ENTRA, RUZYE, KRSTL, MHRGY, IZMDC, AKSA ve KRPLS’te; satışı ise CWENE, METRO, DUNYH ve AVGYO’da gözlendi.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı (CHoCH Up) AKENR, ALCAR, ANELE, DMSAS, FZLGY, HKTM, IZMDC, KRONT, RUZYE ve SARAE’da; aşağı yönlü kırılım (CHoCH Down) ise BEGYO, DURDO, KRGYO, METEN ve OTKAR’da tespit edildi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }

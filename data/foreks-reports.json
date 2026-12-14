@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-14T13:07+03:00",
+ "generatedAt": "2026-12-14T21:14+03:00",
  "asOf": "2026-12-14",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 1601,
+  "records": 1621,
   "ideas": 57
  },
  "validationStatus": "passed",
@@ -15,7 +15,7 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-14T13:07+03:00",
+ "fetchedAt": "2026-12-14T21:14+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
   "6afaada095131d72027dde44": {
@@ -12930,6 +12930,168 @@
    "url": "https://www.foreks.com/haber/detay/6b1fb70f686af24533398e8e/FRKS/tr/analiz-sektorel-guncel-gelismeler-is-bankasi-14-12-26/",
    "codes": [],
    "file": "https://news-files.foreks.com/attachment/2026-12-14/e921b3cc18284965b867b1fe33fef2e8_2026-iii-ceyrek.2.pdf"
+  },
+  "6b1fd1c102cc4f6e734a22f4": {
+   "title": "ANALİZ- Haftalık Strateji Bülten (Vakıf Yatırım)",
+   "broker": "Vakıf Yatırım",
+   "date": "2026-12-14T14:23",
+   "url": "https://www.foreks.com/haber/detay/6b1fd1c102cc4f6e734a22f4/FRKS/tr/analiz-haftalik-strateji-bulten-vakif-yatirim-14-12-26/",
+   "codes": [],
+   "file": "http://vkyanaliz.com/Files/docs/haftalik-strateji-bulteni-1797246592.pdf"
+  },
+  "6b1fdb7e686af24533398f8d": {
+   "title": "ANALİZ- Gün İçi Endeks Değerlendirme ve Teknik Analiz Raporu (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-14T15:05",
+   "url": "https://www.foreks.com/haber/detay/6b1fdb7e686af24533398f8d/FRKS/tr/analiz-gun-ici-endeks-degerlendirme-ve-teknik-analiz-raporu-ahlatci-yatirim-14-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179724960507.3672.11194880478427378054%40ahlatciyatirim.com.tr/Gun%2520Ici%2520Endeks%2520Degerlendirme%2520Raporu%2520-%252014.12.2026.pdf"
+  },
+  "6b1fe1e3686af24533398fd1": {
+   "title": "ANALİZ- THY Kasım 2026 Trafik Verileri Değerlendirmesi (IKON Menkul)",
+   "broker": "İkon Menkul",
+   "date": "2026-12-14T15:32",
+   "url": "https://www.foreks.com/haber/detay/6b1fe1e3686af24533398fd1/FRKS/tr/analiz-thy-kasim-2026-trafik-verileri-degerlendirmesi-ikon-menkul-14-12-26/",
+   "codes": [],
+   "file": "https://www.ikonmenkul.com.tr/storage/documents/research/bilgi-notu-thy-trafik-verileri.pdf"
+  },
+  "6b1fe2cc686af24533398fe3": {
+   "title": "ANALİZ- Açılış Öncesi Küresel Piyasalar Bülteni (İnfo Yatırım)",
+   "broker": "İnfo Yatırım",
+   "date": "2026-12-14T15:36",
+   "url": "https://www.foreks.com/haber/detay/6b1fe2cc686af24533398fe3/FRKS/tr/analiz-acilis-oncesi-kuresel-piyasalar-bulteni-info-yatirim-14-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b1fe7c1686af24533399018": {
+   "title": "ANALİZ-Kasım 2026 Pegasus Trafik Verileri Değerlendirmesi (IKON Menkul)",
+   "broker": "İkon Menkul",
+   "date": "2026-12-14T15:57",
+   "url": "https://www.foreks.com/haber/detay/6b1fe7c1686af24533399018/FRKS/tr/analiz-kasim-2026-pegasus-trafik-verileri-degerlendirmesi-ikon-menkul-14-12-26/",
+   "codes": [
+    "PGSUS"
+   ],
+   "file": "https://www.ikonmenkul.com.tr/storage/documents/research/bilgi-notu-pgsus-trafik-verileri-1.pdf"
+  },
+  "6b1fe7d85623134edb2dbc01": {
+   "title": "ANALİZ- Yurt Dışı Günlük Bülten (PhillipCapital)",
+   "broker": "Phillip Capital",
+   "date": "2026-12-14T15:58",
+   "url": "https://www.foreks.com/haber/detay/6b1fe7d85623134edb2dbc01/FRKS/tr/analiz-yurt-disi-gunluk-bulten-phillipcapital-14-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/95dd715a7f47452e919adace47141c8b%40phillip.com.tr/PhillipCapital%2520Yurt%2520D%25C4%25B1%25C5%259F%25C4%25B1%2520G%25C3%25BCnl%25C3%25BCk%2520B%25C3%25BClten%252014.12.26.pdf"
+  },
+  "6b1fee4102cc4f6e734a23f1": {
+   "title": "ANALİZ- Global Piyasalar Bülteni (NCM Investment)",
+   "broker": "NCM Investment",
+   "date": "2026-12-14T16:25",
+   "url": "https://www.foreks.com/haber/detay/6b1fee4102cc4f6e734a23f1/FRKS/tr/analiz-global-piyasalar-bulteni-ncm-investment-14-12-26/",
+   "codes": [],
+   "file": "https://bulten.ncminvest.com.tr/uploads/files/global-bulten2026-12-14.pdf"
+  },
+  "6b1fee4702cc4f6e734a23f2": {
+   "title": "ANALİZ- Forex Bülteni (NCM Investment)",
+   "broker": "NCM Investment",
+   "date": "2026-12-14T16:25",
+   "url": "https://www.foreks.com/haber/detay/6b1fee4702cc4f6e734a23f2/FRKS/tr/analiz-forex-bulteni-ncm-investment-14-12-26/",
+   "codes": [],
+   "file": "https://bulten.ncminvest.com.tr/uploads/files/forex-bulten2026-12-14-14692.pdf"
+  },
+  "6b1feea8686af24533399051": {
+   "title": "ANALİZ- Petrokimya Marjı Değerlendirmesi (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-14T16:27",
+   "url": "https://www.foreks.com/haber/detay/6b1feea8686af24533399051/FRKS/tr/analiz-petrokimya-marji-degerlendirmesi-ahlatci-yatirim-14-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179725442578.3672.1311870591536248231%40ahlatciyatirim.com.tr/Petrokimya%2520Marji%2520Degerlendirmesi%2520-%252014.12.2026.pdf"
+  },
+  "6b1ff10f5623134edb2dbc6e": {
+   "title": "ANALİZ- Haftalık Yatırım Bülteni (Albaraka Türk)",
+   "broker": "Albaraka Türk",
+   "date": "2026-12-14T16:37",
+   "url": "https://www.foreks.com/haber/detay/6b1ff10f5623134edb2dbc6e/FRKS/tr/analiz-haftalik-yatirim-bulteni-albaraka-turk-14-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-14/eb0d9b9f9ca04f1495a7da54054e82a5_pdf0YatrmBlteni14Aralk2026.pdf"
+  },
+  "6b1ff2d802cc4f6e734a2440": {
+   "title": "ANALİZ- Günlük Yurt Dışı Hisse Haberleri (Meksa Yatırım)",
+   "broker": "Meksa Yatırım",
+   "date": "2026-12-14T16:44",
+   "url": "https://www.foreks.com/haber/detay/6b1ff2d802cc4f6e734a2440/FRKS/tr/analiz-gunluk-yurt-disi-hisse-haberleri-meksa-yatirim-14-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/DB3PR10MB68334E64AB1BFB098E5DA62AE8502%40DB3PR10MB6833.EURPRD10.PROD.OUTLOOK.COM/14.12.2026.pdf"
+  },
+  "6b1ff5c85623134edb2dbc98": {
+   "title": "ANALİZ- Yurt Dışı Günlük Bülten (Global Menkul)",
+   "broker": "Global Menkul",
+   "date": "2026-12-14T16:57",
+   "url": "https://www.foreks.com/haber/detay/6b1ff5c85623134edb2dbc98/FRKS/tr/analiz-yurt-disi-gunluk-bulten-global-menkul-14-12-26/",
+   "codes": [],
+   "file": "https://www.global.com.tr/docs/research/c67f552cfbd04fb4bb500a1a7df56ee2.pdf"
+  },
+  "6b1ff91a5623134edb2dbcb7": {
+   "title": "ANALİZ- Günlük Altın Analizi (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-14T17:11",
+   "url": "https://www.foreks.com/haber/detay/6b1ff91a5623134edb2dbcb7/FRKS/tr/analiz-gunluk-altin-analizi-ahlatci-yatirim-14-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b1ffa58686af245333990e0": {
+   "title": "ANALİZ- Yurt Dışı Akşam Bülteni (IKON Menkul)",
+   "broker": "İkon Menkul",
+   "date": "2026-12-14T17:16",
+   "url": "https://www.foreks.com/haber/detay/6b1ffa58686af245333990e0/FRKS/tr/analiz-yurt-disi-aksam-bulteni-ikon-menkul-14-12-26/",
+   "codes": [],
+   "file": "https://www.ikonmenkul.com.tr/storage/documents/research/1412-aksam-bulteni.pdf"
+  },
+  "6b1ffd9402cc4f6e734a2499": {
+   "title": "ANALİZ- 5 konu 5 cevap (A1 Capital)",
+   "broker": "A1 Capital",
+   "date": "2026-12-14T17:30",
+   "url": "https://www.foreks.com/haber/detay/6b1ffd9402cc4f6e734a2499/FRKS/tr/analiz-5-konu-5-cevap-a1-capital-14-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/VI0P192MB28892C2771F87534B5F93419C0502%40VI0P192MB2889.EURP192.PROD.OUTLOOK.COM/5%2520Konu%2520%25205%2520Cevap-%252014%2520ARALIK.pdf"
+  },
+  "6b1ffdaa02cc4f6e734a249a": {
+   "title": "ANALİZ- Yurt Dışı Akşam Teknik Analiz Bülteni (IKON Menkul)",
+   "broker": "İkon Menkul",
+   "date": "2026-12-14T17:31",
+   "url": "https://www.foreks.com/haber/detay/6b1ffdaa02cc4f6e734a249a/FRKS/tr/analiz-yurt-disi-aksam-teknik-analiz-bulteni-ikon-menkul-14-12-26/",
+   "codes": [],
+   "file": "https://www.ikonmenkul.com.tr/storage/documents/research/ydatb-14122026.pdf"
+  },
+  "6b1fffc95623134edb2dbcf5": {
+   "title": "ANALİZ- PC İletişim Analist Toplantı Notu (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-14T17:40",
+   "url": "https://www.foreks.com/haber/detay/6b1fffc95623134edb2dbcf5/FRKS/tr/analiz-pc-iletisim-analist-toplanti-notu-ahlatci-yatirim-14-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179725899286.3622.2501968000364914151%40ahlatciyatirim.com.tr/PCILT%2520Analist%2520Toplanti%2520Notu.pdf"
+  },
+  "6b200a2a02cc4f6e734a25bf": {
+   "title": "ANALİZ- Günlük Basın Bülteni (TÜRİB)",
+   "broker": "TÜRİB",
+   "date": "2026-12-14T18:24",
+   "url": "https://www.foreks.com/haber/detay/6b200a2a02cc4f6e734a25bf/FRKS/tr/analiz-gunluk-basin-bulteni-turib-14-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-14/7d843650d0e141259ee5e4a83717c6b5_TURISGunlukBasinBulteni.xlsx"
+  },
+  "6b200ad802cc4f6e734a25c6": {
+   "title": "ANALİZ- İş Varant Raporu (İş Yatırım)",
+   "broker": "İş Yatırım",
+   "date": "2026-12-14T18:27",
+   "url": "https://www.foreks.com/haber/detay/6b200ad802cc4f6e734a25c6/FRKS/tr/analiz-is-varant-raporu-is-yatirim-14-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-14/299d7b60d447452a97c233a539b214ea_14.12.2026-Varant-Raporu.pdf"
+  },
+  "6b200c3e5623134edb2dbe1e": {
+   "title": "ANALİZ- Açığa Satış Raporu (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-14T18:33",
+   "url": "https://www.foreks.com/haber/detay/6b200c3e5623134edb2dbe1e/FRKS/tr/analiz-aciga-satis-raporu-ahlatci-yatirim-14-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179726220174.3725.7230295978671400563%40ahlatciyatirim.com.tr/Aciga%2520Satis%2520Raporu%2520-%252014.12.2026.pdf"
   }
  },
  "ideas": {

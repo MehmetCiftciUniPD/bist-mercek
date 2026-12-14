@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-14T13:04+03:00",
+ "generatedAt": "2026-12-14T21:12+03:00",
  "asOf": "2026-12-14",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1045
+  "records": 1047
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -26493,6 +26493,63 @@
    "role": "YÖNETİM KURULU BAŞKANI",
    "text": "11.12.2026 tarihinde BALSU GIDA SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 5,42 - 5,49 TL fiyat aralığından 510.000 TL toplam nominal tutarlı borsadan alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BALSU GIDA SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım /oy haklarım 11.12.2026 tarihi itibariyle %49,3547 / %70,5452 sınırına ulaşmıştır.",
    "price": 5.49,
+   "offExchange": false
+  },
+  "1711288": {
+   "codes": [
+    "BLUME"
+   ],
+   "published": "2026-12-14T18:09",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711288",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-10",
+     "buy": 20000.0,
+     "sell": 0.0,
+     "start": 18740000.0,
+     "end": 18760000.0,
+     "startPct": 10.72,
+     "endPct": 10.73
+    },
+    {
+     "date": "2026-12-11",
+     "buy": 125000.0,
+     "sell": 0.0,
+     "start": 18760000.0,
+     "end": 18885000.0,
+     "startPct": 10.73,
+     "endPct": 10.81
+    }
+   ],
+   "who": "VURAL BULUT",
+   "role": "YÖNETİM KURULU BAŞKAN VEKİLİ",
+   "text": "10/12/2026 ve 11/12/2026 tarihlerinde BLUME METAL KİMYA A.Ş. payları ile ilgili olarak 30.78 TL fiyat ortalamasından 4.463.000 TL değeri olan 145.000 LOT hisse senedi alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte şirket sermayesindeki paylarım/oy haklarım 14/12/2026 tarihi itibari ile 18.885.000 lot ile %10.81sınırına ulaşmıştır.",
+   "price": 30.78,
+   "offExchange": false
+  },
+  "1711306": {
+   "codes": [
+    "NTHOL"
+   ],
+   "published": "2026-12-14T18:13",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711306",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 84000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 38.42,
+     "endPct": 38.44
+    }
+   ],
+   "who": "BESİM TİBUK",
+   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "text": "14/12/2026 - 14/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 29,10 - 29,98 TL fiyat aralığından 84.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 14/12/2026 tarihi itibariyle %38,44 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 29.98,
    "offExchange": false
   }
  }

@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-14T13:09+03:00",
+ "generatedAt": "2026-12-14T21:14+03:00",
  "asOf": "2026-12-14",
  "sources": [
   "Aracı kurum fikirleri (Paratic, CNBC-e, Foreks)",
@@ -20,13 +20,13 @@
  "brokers": {
   "Şeker Yatırım": {
    "n": 45,
-   "hedef": 14,
+   "hedef": 15,
    "stop": 15,
    "süre": 14,
-   "açık": 2,
+   "açık": 1,
    "belirsiz": 0,
-   "hit": 32.6,
-   "avg": -0.05,
+   "hit": 34.1,
+   "avg": 0.01,
    "avgDays": 1.7
   },
   "Anadolu Yatırım": {
@@ -53,14 +53,14 @@
   },
   "Yapı Kredi Yatırım": {
    "n": 17,
-   "hedef": 4,
+   "hedef": 5,
    "stop": 8,
    "süre": 0,
-   "açık": 5,
+   "açık": 4,
    "belirsiz": 0,
-   "hit": 33.3,
-   "avg": -1.62,
-   "avgDays": 2.9
+   "hit": 38.5,
+   "avg": -1.26,
+   "avgDays": 3.0
   },
   "A1 Capital": {
    "n": 14,
@@ -76,24 +76,24 @@
   "Phillip Capital": {
    "n": 11,
    "hedef": 3,
-   "stop": 7,
+   "stop": 8,
    "süre": 0,
-   "açık": 1,
+   "açık": 0,
    "belirsiz": 0,
-   "hit": 30.0,
-   "avg": -0.19,
-   "avgDays": 2.0
+   "hit": 27.3,
+   "avg": -0.34,
+   "avgDays": 1.9
   },
   "Kuveyt Türk Yatırım": {
    "n": 10,
    "hedef": 5,
-   "stop": 3,
+   "stop": 4,
    "süre": 0,
-   "açık": 2,
+   "açık": 1,
    "belirsiz": 0,
-   "hit": 62.5,
-   "avg": -0.31,
-   "avgDays": 2.5
+   "hit": 55.6,
+   "avg": -0.55,
+   "avgDays": 2.3
   },
   "İkon Menkul": {
    "n": 4,
@@ -2094,9 +2094,10 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b18f54b5623134edb2d8e8c/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-bimas-al-yapi-kredi-yatirim-09-12-26/",
    "via": "Foreks",
-   "outcome": "açık",
+   "outcome": "hedef",
    "days": 4,
-   "result": 2.01
+   "result": 3.16,
+   "end": "2026-12-14"
   },
   "Şeker Yatırım|TCELL|2026-12-07|81.02": {
    "broker": "Şeker Yatırım",
@@ -2127,7 +2128,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 3,
-   "result": 1.36
+   "result": 1.62
   },
   "Şeker Yatırım|AKSEN|2026-12-10|62.4": {
    "broker": "Şeker Yatırım",
@@ -2259,7 +2260,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 2,
-   "result": -3.55
+   "result": -4.17
   },
   "Yapı Kredi Yatırım|MGROS|2026-12-11|402.25": {
    "broker": "Yapı Kredi Yatırım",
@@ -2274,7 +2275,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 2,
-   "result": 2.24
+   "result": 3.29
   },
   "Kuveyt Türk Yatırım|CVKMD|2026-12-14|11.68": {
    "broker": "Kuveyt Türk Yatırım",
@@ -2287,9 +2288,10 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b1f82d15623134edb2db8c6/FRKS/tr/analiz-teknik-bulten-kuveyt-turk-14-12-26/",
    "via": "Foreks",
-   "outcome": "açık",
+   "outcome": "stop",
    "days": 1,
-   "result": -1.28
+   "result": -2.48,
+   "end": "2026-12-14"
   },
   "Phillip Capital|TAVHL|2026-12-14|291.25": {
    "broker": "Phillip Capital",
@@ -2302,9 +2304,10 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b1f871f02cc4f6e734a2082/FRKS/tr/analiz-hisse-onerileri-ve-gunluk-bulten-phillipcapital-14-12-26/",
    "via": "Foreks",
-   "outcome": "açık",
+   "outcome": "stop",
    "days": 1,
-   "result": -1.2
+   "result": -1.8,
+   "end": "2026-12-14"
   },
   "Şeker Yatırım|ASELS|2026-12-14|349.0": {
    "broker": "Şeker Yatırım",
@@ -2333,9 +2336,10 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b1f891c5623134edb2db8f7/FRKS/tr/analiz-teknik-bulten-seker-yatirim-14-12-26/",
    "via": "Foreks",
-   "outcome": "açık",
+   "outcome": "hedef",
    "days": 1,
-   "result": 1.54
+   "result": 2.61,
+   "end": "2026-12-14"
   },
   "Şeker Yatırım|TTKOM|2026-12-14|40.86": {
    "broker": "Şeker Yatırım",
@@ -2350,7 +2354,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": 1.66
+   "result": 1.32
   },
   "Yapı Kredi Yatırım|KRDMD|2026-12-14|35.16": {
    "broker": "Yapı Kredi Yatırım",
@@ -2365,7 +2369,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": 2.56
+   "result": 2.1
   },
   "Yapı Kredi Yatırım|EKGYO|2026-12-14|15.2": {
    "broker": "Yapı Kredi Yatırım",
@@ -2380,7 +2384,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": 1.18
+   "result": 0.07
   },
   "Anadolu Yatırım|GARAN|2026-12-14|137.9": {
    "broker": "Anadolu Yatırım",
