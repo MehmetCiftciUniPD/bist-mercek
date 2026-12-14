@@ -427,18 +427,26 @@
 "kapPublished": "2026-12-09T20:24",
 "result": "skipped",
 "reason": "İş Yatırım tablosunda dönem yok ya da bilanço tutmuyor"
+},
+{
+"code": "ALVES",
+"period": "2026/9",
+"at": "2026-12-14T12:42+03:00",
+"kapPublished": "2026-12-09T20:24",
+"result": "skipped",
+"reason": "İş Yatırım tablosunda dönem yok ya da bilanço tutmuyor"
 }
 ],
 "schemaVersion": 1,
 "market": "BIST",
-"generatedAt": "2026-12-13T08:24+03:00",
-"asOf": "2026-12-13",
+"generatedAt": "2026-12-14T12:42+03:00",
+"asOf": "2026-12-14",
 "sources": [
 "KAP Finansal Rapor kaydı",
 "İş Yatırım mali tablolar"
 ],
 "coverage": {
-"entries": 47
+"entries": 48
 },
 "validationStatus": "passed",
 "methodologyVersion": "statement-update@1",

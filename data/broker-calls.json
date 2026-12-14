@@ -1,12 +1,12 @@
 {
- "fetchedAt": "2026-12-13T09:03+03:00",
+ "fetchedAt": "2026-12-14T13:06+03:00",
  "sources": {
   "targets": "https://www.cnbce.com/borsa/borsada-hedef-fiyat-g40478",
   "ideas": "https://paratic.com"
  },
  "checked": {
   "targets": {
-   "at": "2026-12-13T09:03+03:00",
+   "at": "2026-12-14T13:06+03:00",
    "url": "https://www.cnbce.com/borsa/borsada-100-hisseye-403-hedef-fiyat-iste-borsa-istanbulda-en-potansiyelli-hisseler-g40478",
    "sourceLatest": "2026-11-10",
    "rows": 401
@@ -3226,6 +3226,75 @@
   },
   "https://paratic.com/pegasus-pgsus-hissesinde-dip-olusumu-sinyali-kritik-seviyeler-belirlendi/": {
    "date": "2026-12-04",
+   "rows": []
+  },
+  "https://paratic.com/altinda-yeni-haftanin-destek-ve-direnc-seviyeleri-belli-oldu/": {
+   "date": "2026-12-13",
+   "rows": []
+  },
+  "https://paratic.com/bimas-binho-ve-gubrf-dahil-5-hisse-icin-kritik-seviyeler/": {
+   "date": "2026-12-14",
+   "rows": [
+    {
+     "code": "BINHO",
+     "broker": "Kuveyt Türk Yatırım",
+     "entry": 2.94,
+     "stop": null,
+     "targets": [
+      3.03,
+      3.13
+     ],
+     "supports": [
+      2.82,
+      2.71
+     ]
+    },
+    {
+     "code": "EKGYO",
+     "broker": "Kuveyt Türk Yatırım",
+     "entry": 15.2,
+     "stop": null,
+     "targets": [
+      15.48,
+      15.75
+     ],
+     "supports": [
+      14.78,
+      14.35
+     ]
+    },
+    {
+     "code": "GUBRF",
+     "broker": "Kuveyt Türk Yatırım",
+     "entry": 277.5,
+     "stop": null,
+     "targets": [
+      283.75,
+      290.0
+     ],
+     "supports": [
+      271.25,
+      265.0
+     ]
+    },
+    {
+     "code": "ISDMR",
+     "broker": "Kuveyt Türk Yatırım",
+     "entry": 51.45,
+     "stop": null,
+     "targets": [
+      53.4,
+      55.35
+     ],
+     "supports": [
+      49.65,
+      47.85
+     ]
+    }
+   ]
+  },
+  "https://paratic.com/gumuste-sert-dusus-sonrasi-kritik-destek-ve-direncler-aciklandi/": {
+   "date": "2026-12-13",
    "rows": []
   }
  }
