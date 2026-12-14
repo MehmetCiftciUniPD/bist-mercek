@@ -527,6 +527,17 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-14 21:17 UTC (scheduled; ABD duty retry; ABD deployed 20261214-212301)
+- Health: BIST 33/34 (the known 12-14 close gap). No BIST scheduled run since 17:43 and no ABD scheduled run since 14:41: GitHub dropped the extra triggers again. ABD's next duty is the 22:17 UTC close.
+- ABD had the same gap as BIST. A failed `prices.py` stops the job before any quota step, but the close duty was already marked, so it waited for the next weekday.
+- Fix (ABD `run_plan.py`, `update.yml`):
+  - `unmark` and `previous` ported from BIST. The price step gets an id and a 20-minute timeout; it normally takes about a minute.
+  - On failure, every duty of the run is unmarked, within 12 h of its slot and not for a slot that already ran. The copy is saved under a new cache key, `run-plan-<run>-<attempt>-retry`, which the next plan job restores.
+  - `dogrulayici` found one gap: `mark` started from the data branch only, so a newer mark saved in the cache by a failed run could be lost. The update job now restores that cache and `mark --marks` starts from the newer mark.
+- Tests: six new; ABD pytest 161 passed; release tests, smoke test and publish guard ok. Both live sites are clean at 4 viewports (axe 0, no overflow, no errors).
+- Not covered: a run that succeeds while Yahoo has not yet posted the day's bar. That is a stale close, not a failure; it is in the backlog.
+- Rollback: `bash research/rollback.sh 20261214-212301` (ABD).
+
 ## Round 2026-12-14 18:17 UTC (scheduled; close-duty retry; deployed 20261214-182908)
 - The BIST close run (17:43 UTC, `due: close`) succeeded, but `prices.py` timed out three times at İş Yatırım. The step is continue-on-error, so health went 33/34: `prices` failed at 12-11, and the live site still shows 12-11's closes.
 - Because the close duty is marked when a run starts, no extra trigger would retry it, and the 12-14 close snapshot was lost until the next weekday. The daily series fetched later in the same run (`daily-prices.py`, 627 series) is not affected.

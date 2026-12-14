@@ -24,6 +24,10 @@ Worked by the `site-gelistir` skill, one item per round, top first.
       shares about 2026-12-03; new periods have them null. Check whether Yahoo
       restores them; otherwise SEC Company Facts once `SEC_USER_AGENT` is set
       (before the February 2027 annual reports).
+- [ ] ABD (2026-12-14): a close run that succeeds while Yahoo has not yet posted
+      the session's bar marks the duty with a stale close. Consider unmarking when
+      `prices.json` asOf is older than the last NYSE session (failure case done:
+      ABD 20261214-212301).
 - [ ] Literature screens, next: gap-and-go only with a citable source; Mohanram
       G-score blocked (2026-12-09): the statements carry marketingExpense
       (sales, marketing and distribution together) but no R&D line, so the
