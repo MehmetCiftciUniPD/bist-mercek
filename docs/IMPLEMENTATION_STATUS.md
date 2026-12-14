@@ -527,6 +527,17 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-14 18:17 UTC (scheduled; close-duty retry; deployed 20261214-182908)
+- The BIST close run (17:43 UTC, `due: close`) succeeded, but `prices.py` timed out three times at İş Yatırım. The step is continue-on-error, so health went 33/34: `prices` failed at 12-11, and the live site still shows 12-11's closes.
+- Because the close duty is marked when a run starts, no extra trigger would retry it, and the 12-14 close snapshot was lost until the next weekday. The daily series fetched later in the same run (`daily-prices.py`, 627 series) is not affected.
+- Fix:
+  - `run_plan.py unmark` puts a duty's previous mark back; `mark` now also stores `previous`.
+  - `analyses.yml`: the price step has an id. When it fails in a run with the close duty, a new step unmarks close and pushes `run-plan.json`, so the next extra trigger (every 2 h) retries.
+  - Limits: only within 12 h of the 16:40 UTC slot (about six runs if the source stays down); not after a re-run that marked the same slot twice. A conflicting push aborts its rebase.
+- Tests: four in `tests/test_run_plan.py`; pytest 294 passed; release tests, smoke test and publish guard passed. `dogrulayici`: no blocking defect; its re-run and rebase points were fixed.
+- Today's missed close is not re-collected (the run already finished; `run-plan.json` is not edited by hand). The 12-15 close run brings current prices.
+- Rollback: `bash research/rollback.sh 20261214-182908`.
+
 ## Round 2026-12-14 15:17 UTC (scheduled; health only, no release)
 - Both repos green. ABD's scheduled runs resumed at 14:41 UTC (no duty due before the 22:17 close). BIST's next duty is the 16:40 UTC close. Nothing changed, so no release.
 
