@@ -14,10 +14,14 @@ Nothing due: the run stops after this check (no collection, no quota). A dispatc
 steps (prices, KAP, brokers, delayed prices) run whenever any duty runs. `mark` records the duties a run takes
 in data/run-plan.json when it starts (committed with the data), so a duty whose step fails is not retried on
 every extra trigger (the AI step spends the free OpenRouter quota); it is retried at its next slot. Before the
-first mark, the product of each duty dates its last run (FALLBACK).
+first mark, the product of each duty dates its last run (FALLBACK). The exception is `unmark`: when the close run's
+price step fails (2026-12-14: İş Yatırım timed out three times, and the day's close was otherwise lost until the next
+weekday), the workflow puts the close mark back, so the next extra trigger retries it. Only within RETRY_HOURS of the
+slot, so a source that stays down costs a few runs, not one every two hours until the next slot.
 
   python research/run_plan.py plan [--event schedule|workflow_dispatch] [--now ISO]   # key=value lines for GITHUB_OUTPUT
   python research/run_plan.py mark night close
+  python research/run_plan.py unmark close
 """
 import argparse
 import json
@@ -34,6 +38,7 @@ SLOTS = {
     'saturday': (5, 7, (5,)),
     'noon': (8, 37, range(5)),
 }
+RETRY_HOURS = 12
 FALLBACK = {'night': 'ai-analyses.meta.json', 'close': 'smc-summary.json', 'saturday': 'price-history.json',
             'noon': 'health.json'}
 
@@ -87,18 +92,47 @@ def mark(duties, now, data):
         doc = json.loads(path.read_text())
     except (OSError, ValueError):
         doc = {}
-    runs = {**(doc.get('lastRun') or {}), **{d: now.isoformat(timespec='seconds') for d in duties}}
+    before = doc.get('lastRun') or {}
+    runs = {**before, **{d: now.isoformat(timespec='seconds') for d in duties}}
+    # The marks these duties replace, for unmark (a duty never marked before has none).
+    previous = {**(doc.get('previous') or {}), **{d: before.get(d) for d in duties}}
     sys.path.insert(0, str(ROOT / 'research'))
     import contract
     meta = contract.envelope('BIST', as_of=now, sources=['GitHub Actions planlı çalışmaları'],
                              coverage={'duties': len(runs)}, validation='not_validated', methodology='run-plan@1',
                              limitations=['Görevin başladığı zamandır, başarıyla bittiği değil.'])
-    path.write_text(json.dumps({**meta, 'lastRun': dict(sorted(runs.items()))}, ensure_ascii=False, indent=1) + '\n')
+    path.write_text(json.dumps({**meta, 'lastRun': dict(sorted(runs.items())), 'previous': dict(sorted(previous.items()))},
+                               ensure_ascii=False, indent=1) + '\n')
+
+
+def unmark(duties, now, data):
+    """Put back the marks these duties had before this run, so the next trigger takes them again; only within
+    RETRY_HOURS of the duty's slot. Returns the duties put back."""
+    path = data / FILE
+    try:
+        doc = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return []
+    runs, previous, done = dict(doc.get('lastRun') or {}), doc.get('previous') or {}, []
+    for d in duties:
+        slot = last_slot(now, *SLOTS[d])
+        if d not in runs or now - slot > timedelta(hours=RETRY_HOURS):
+            continue
+        if (stamp(previous.get(d)) or slot) >= slot and previous.get(d):
+            continue                    # marked twice for this slot (a re-run): the earlier mark is this slot's too
+        if previous.get(d):
+            runs[d] = previous[d]
+        else:
+            runs.pop(d)
+        done.append(d)
+    if done:
+        path.write_text(json.dumps({**doc, 'lastRun': dict(sorted(runs.items()))}, ensure_ascii=False, indent=1) + '\n')
+    return done
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('action', choices=('plan', 'mark'))
+    ap.add_argument('action', choices=('plan', 'mark', 'unmark'))
     ap.add_argument('duties', nargs='*')
     ap.add_argument('--event', default='schedule')
     ap.add_argument('--now')
@@ -107,11 +141,15 @@ def main(argv=None):
     args = ap.parse_args(argv)
     now = stamp(args.now) if args.now else datetime.now(timezone.utc)
     data = Path(args.data)
-    if args.action == 'mark':
+    if args.action in ('mark', 'unmark'):
         unknown = set(args.duties) - set(SLOTS)
         if unknown:
             raise SystemExit(f'unknown duties: {sorted(unknown)}')
-        mark(args.duties, now, data)
+        if args.action == 'mark':
+            mark(args.duties, now, data)
+        else:
+            back = unmark(args.duties, now, data)
+            print(f"retry at the next trigger: {' '.join(back) or 'none (past the retry window)'}")
         return
     due = plan(args.event, now, data, args.marks)
     print(f"duties={' '.join(due)}")

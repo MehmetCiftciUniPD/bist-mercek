@@ -95,8 +95,26 @@ jobs:
           [ "$rc" = 0 ] || echo "::warning::Mali tablo adımında bir betik başarısız oldu (çıkış $rc)."
           exit $rc
       - name: Fiyatları yenile
+        id: prices
         continue-on-error: true
         run: python research/prices.py && python research/scorecard.py
+      - name: Kapanış fiyatı alınamadı, görevi sonraki tetiklemeye bırak
+        # The close duty was marked when the run started; without this the day's close is lost until the next
+        # weekday (2026-12-14). run_plan.py unmark only acts within 12 h of the 16:40 UTC slot.
+        if: steps.prices.outcome == 'failure' && needs.plan.outputs.close == 'true'
+        continue-on-error: true
+        shell: bash
+        run: |
+          python research/run_plan.py unmark close
+          echo "::warning::Kapanış fiyatları alınamadı; kapanış görevi bir sonraki tetiklemede yeniden denenecek."
+          git add data/run-plan.json
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Görev geri alındı: close (fiyat adımı başarısız)"
+            if ! { git pull -q --rebase origin main && git push -q origin HEAD:main; }; then
+              git rebase --abort 2>/dev/null || true
+              echo "::warning::Görev geri alması hemen gönderilemedi; çalışmanın sonundaki kayıtla yazılacak."
+            fi
+          fi
       - name: Smart Money okumasını yenile
         continue-on-error: true
         # With the after-close duty (and on dispatch); any other run catches up when the reading is older than

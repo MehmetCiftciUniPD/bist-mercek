@@ -73,3 +73,40 @@ def test_the_latest_mark_wins(tmp_path):
     now = at('2026-12-08T10:00:00')
     assert 'night' in rp.plan('schedule', now, tmp_path)
     assert 'night' not in rp.plan('schedule', now, tmp_path, [other])
+
+
+def test_unmark_puts_the_close_back_after_a_failed_price_step(tmp_path):
+    # 2026-12-14: the close run started 17:43 UTC, İş Yatırım timed out; the mark must not hide the missed close.
+    write(tmp_path, 'smc-summary.json', {'generatedAt': '2026-12-14T20:50+03:00'})
+    rp.mark(['saturday'], at('2026-12-12T08:26:00'), tmp_path)
+    rp.mark(['night', 'noon'], at('2026-12-14T09:42:00'), tmp_path)
+    rp.mark(['close'], at('2026-12-11T18:24:00'), tmp_path)          # Friday's close run
+    rp.mark(['close'], at('2026-12-14T17:43:00'), tmp_path)          # today's, whose price step fails
+    assert 'close' not in rp.plan('schedule', at('2026-12-14T19:47:00'), tmp_path)
+    assert rp.unmark(['close'], at('2026-12-14T17:53:00'), tmp_path) == ['close']
+    assert json.loads((tmp_path / 'run-plan.json').read_text())['lastRun']['close'] == '2026-12-11T18:24:00+00:00'
+    assert json.loads((tmp_path / 'run-plan.json').read_text())['lastRun']['night'] == '2026-12-14T09:42:00+00:00'
+    assert rp.plan('schedule', at('2026-12-14T19:47:00'), tmp_path) == ['close']    # the next extra trigger retries
+
+
+def test_unmark_stops_after_the_retry_window(tmp_path):
+    rp.mark(['close'], at('2026-12-11T18:24:00'), tmp_path)
+    rp.mark(['close'], at('2026-12-14T17:43:00'), tmp_path)
+    assert rp.unmark(['close'], at('2026-12-15T05:00:00'), tmp_path) == []           # 12 h 20 min after 16:40
+    assert json.loads((tmp_path / 'run-plan.json').read_text())['lastRun']['close'] == '2026-12-14T17:43:00+00:00'
+    assert rp.unmark(['close'], at('2026-12-14T17:53:00'), tmp_path / 'missing') == []   # no file: nothing to do
+
+
+def test_unmark_command_line(tmp_path, capsys):
+    rp.mark(['close'], at('2026-12-11T18:24:00'), tmp_path)
+    rp.mark(['close'], at('2026-12-14T17:43:00'), tmp_path)
+    rp.main(['unmark', 'close', '--now', '2026-12-14T17:53:00+00:00', '--data', str(tmp_path)])
+    assert 'retry at the next trigger: close' in capsys.readouterr().out
+
+
+def test_unmark_after_a_rerun_does_nothing(tmp_path):
+    # "Re-run failed jobs" marks close twice for the same slot; putting back the first mark would not retry anything.
+    rp.mark(['close'], at('2026-12-11T18:24:00'), tmp_path)
+    rp.mark(['close'], at('2026-12-14T17:43:00'), tmp_path)
+    rp.mark(['close'], at('2026-12-14T18:30:00'), tmp_path)
+    assert rp.unmark(['close'], at('2026-12-14T18:40:00'), tmp_path) == []
