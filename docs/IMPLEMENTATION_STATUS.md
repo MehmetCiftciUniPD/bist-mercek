@@ -527,6 +527,11 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-15 12:17 UTC (scheduled; health only, no release)
+- ABD: no scheduled run for 21.5 h (since 12-14 14:41). BIST: none since 07:05, so the 08:37 noon duty waits.
+- githubstatus lists no open incident (the latest Actions incident was 12-07) and shows Actions operational. Both workflows are active.
+- The sites stay on their last good state: BIST has 12-14 closes, ABD 12-11's. No dispatch without the owner.
+
 ## Round 2026-12-15 09:17 UTC (scheduled; health only, no release)
 - BIST: one more scheduled run at 07:05 UTC; health 34/34 after the 05:38 run.
 - ABD: no scheduled run since 12-14 14:41, now 18.5 h, the longest gap since the extra triggers were added on 12-08 (the previous longest was 17.5 h, on 12-13). The 12-14 close duty is still due.
