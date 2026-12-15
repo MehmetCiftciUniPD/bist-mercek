@@ -527,6 +527,12 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-15 00:17 UTC (scheduled; health only, no release)
+- GitHub ran no scheduled run in either repo: BIST none since 12-14 17:43 (19:47, 21:47 and 23:47 dropped), ABD none since 14:41 (the 22:17 close duty and five extra triggers dropped).
+- Both workflows are `active` and githubstatus shows Actions operational with no open incident. Over the last week GitHub started only 2–5 of BIST's roughly 13 daily triggers and 1–3 of ABD's roughly 14, so gaps of 8–13 h are its normal pattern.
+- So the ABD site still shows 12-11 closes and BIST 12-11 closes; the next trigger GitHub starts takes the due duties (run_plan).
+- No dispatch: the owner has not yet answered whether rounds may dispatch after a gap of more than 12 h. No other item fit in one round: Borsa İstanbul's 2027 holiday notice is not out yet (the 2026 one was published 2025-12-04).
+
 ## Round 2026-12-14 21:17 UTC (scheduled; ABD duty retry; ABD deployed 20261214-212301)
 - Health: BIST 33/34 (the known 12-14 close gap). No BIST scheduled run since 17:43 and no ABD scheduled run since 14:41: GitHub dropped the extra triggers again. ABD's next duty is the 22:17 UTC close.
 - ABD had the same gap as BIST. A failed `prices.py` stops the job before any quota step, but the close duty was already marked, so it waited for the next weekday.
