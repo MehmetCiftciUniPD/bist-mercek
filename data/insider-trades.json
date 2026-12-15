@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-15T08:58+03:00",
- "asOf": "2026-12-14",
+ "generatedAt": "2026-12-15T16:16+03:00",
+ "asOf": "2026-12-15",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1047
+  "records": 1059
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -26550,6 +26550,292 @@
    "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
    "text": "14/12/2026 - 14/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 29,10 - 29,98 TL fiyat aralığından 84.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 14/12/2026 tarihi itibariyle %38,44 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "price": 29.98,
+   "offExchange": false
+  },
+  "1711391": {
+   "codes": [
+    "KMPUR"
+   ],
+   "published": "2026-12-15T09:04",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711391",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 8339346.0,
+     "sell": 0.0,
+     "start": 174005872.0,
+     "end": 182345218.0,
+     "startPct": 35.79,
+     "endPct": 37.5
+    }
+   ],
+   "who": "YUDA LEON MİZRAHİ",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "14.12.2026 tarihinde Kimteks Poliüretan Sanayi ve Ticaret A.Ş. payları ile ilgili olarak ortalama 10,45 TL fiyattan 8.339.346 adet hisse alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Kimteks Poliüretan Sanayi ve Ticaret A.Ş. sermayesindeki paylarım 14.12.2026 tarihi itibarıyla %37,50 sınırına ulaşmıştır.",
+   "price": 10.45,
+   "offExchange": false
+  },
+  "1711392": {
+   "codes": [
+    "DAGI"
+   ],
+   "published": "2026-12-15T09:04",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711392",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 195902.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 51.02,
+     "endPct": 51.07
+    }
+   ],
+   "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "14.12.2026 tarihinde DAGI payları ile ilgili olarak 4,66 - 4,72 TL fiyat aralığından 195.902 TL toplam nominal tutarlı alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte DAGI sermayesindeki paylarım/oy haklarım 14.12.2026 tarihi itibariyle %51,07 sınırına ulaşmıştır.",
+   "price": 4.72,
+   "offExchange": false
+  },
+  "1711394": {
+   "codes": [
+    "AZTEK"
+   ],
+   "published": "2026-12-15T09:04",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711394",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 1274378.0,
+     "sell": 0.0,
+     "start": 379352270.0,
+     "end": 380626648.0,
+     "startPct": 37.94,
+     "endPct": 38.06
+    }
+   ],
+   "who": "MAZLUM HÜSEYİN ÜTEBAY",
+   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "text": "14/12/2026 tarihinde AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. payları ile ilgili olarak 2,07 – 2,11 TL fiyat aralığından 1.274.378 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. sermayesindeki paylarım 14/12/2026 tarihi itibariyle %38,06 oy haklarım da %39,88 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 2.11,
+   "offExchange": false
+  },
+  "1711395": {
+   "codes": [
+    "EKSUN"
+   ],
+   "published": "2026-12-15T09:04",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711395",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 252934.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 75.38,
+     "endPct": 75.42
+    }
+   ],
+   "who": "EKSİM YATIRIM HOLDİNG ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "14/12/2026 tarihinde EKSUN GIDA TARIM SANAYİ VE TİCARET ANONİM ŞİRKETİ payları ile ilgili olarak 3,78 - 3,88 TL fiyat aralığından toplam 252.934 adet pay karşılığı 965.430,48 TL tutarında alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte 2026 takvim yılı içerisinde ortaklığımızca gerçekleştirilen alış işlemi toplamı 16.098.715 adete ulaşırken, EKSUN GIDA TARIM SANAYİ VE TİCARET ANONİM ŞİRKETİ sermayesindeki paylarımız 14/12/2026 tarihi itibarıyla %75,42, oy haklarımız ise %85,66 olmuştur. 14/12/2026 tarihli işlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadı",
+   "price": 3.88,
+   "offExchange": false
+  },
+  "1711396": {
+   "codes": [
+    "HKTM"
+   ],
+   "published": "2026-12-15T09:04",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711396",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 92533.0,
+     "sell": 0.0,
+     "start": 2835245.0,
+     "end": 2927778.0,
+     "startPct": 2.7,
+     "endPct": 2.79
+    }
+   ],
+   "who": "DİYADDİN KASIMOĞLU",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "14/12/2026 - 14/12/2026 tarihinde HİDROPAR HAREKET KONTROL TEKNOLOJİLERİ MERKEZİ SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 12,80 - 13,02 TL fiyat aralığından 92.533 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte HİDROPAR HAREKET KONTROL TEKNOLOJİLERİ MERKEZİ SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 14/12/2026 tarihi itibariyle %2,79 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 13.02,
+   "offExchange": false
+  },
+  "1711397": {
+   "codes": [
+    "LXGYO"
+   ],
+   "published": "2026-12-15T09:05",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711397",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 239000.0,
+     "sell": 0.0,
+     "start": 36807559.0,
+     "end": 37046559.0,
+     "startPct": 11.15,
+     "endPct": 11.23
+    }
+   ],
+   "who": "ALİ KHALIL",
+   "role": "Yönetim Kurulu Üyesi",
+   "text": "14/12/2026 - 14/12/2026 tarihinde LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 4,970 - 4,990 TL fiyat aralığından 239.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 14/12/2026 tarihi itibariyle %11,23 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 4.99,
+   "offExchange": false
+  },
+  "1711427": {
+   "codes": [
+    "LXGYO"
+   ],
+   "published": "2026-12-15T09:24",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711427",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 89000.0,
+     "sell": 0.0,
+     "start": 62323526.0,
+     "end": 62412526.0,
+     "startPct": 18.89,
+     "endPct": 18.91
+    }
+   ],
+   "who": "CEMAL SÜLEYMAN",
+   "role": "Yönetim Kurulu Başkan Vekili",
+   "text": "14/12/2026 - 14/12/2026 tarihinde LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 4,94 - 5,01 TL fiyat aralığından 89.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 14/12/2026 tarihi itibariyle %18,91 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 5.01,
+   "offExchange": false
+  },
+  "1711434": {
+   "codes": [
+    "EFOR"
+   ],
+   "published": "2026-12-15T09:41",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711434",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 7554587.0,
+     "sell": 0.0,
+     "start": 423420286.0,
+     "end": 430974873.0,
+     "startPct": 19.44,
+     "endPct": 19.79
+    }
+   ],
+   "who": "EFOR HOLDİNG ANONİM ŞİRKETİ",
+   "role": "MALİ İŞLER DİREKTÖRÜ",
+   "text": "14/12/2026 - 14/12/2026 tarihinde EFOR YATIRIM SANAYİ TİCARET A.Ş. payları ile ilgili olarak 12,80 - 12,80 TL fiyat aralığından 7.554.587 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte EFOR YATIRIM SANAYİ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 14/12/2026 tarihi itibariyle %19,79 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 12.8,
+   "offExchange": false
+  },
+  "1711435": {
+   "codes": [
+    "ALTNY"
+   ],
+   "published": "2026-12-15T09:51",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711435",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 425.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 63.37,
+     "endPct": 63.37
+    }
+   ],
+   "who": "HAKAN ALTINAY",
+   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "text": "14.12.2026 tarihinde ALTINAY SAVUNMA TEKNOLOJİLERİ A.Ş. payları ile ilgili olarak 10,23 TL fiyat aralığından 425 TL toplam nominal tutarlı B tipi hisseyi borsa dışında pay devri yoluyla alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ALTINAY SAVUNMA TEKNOLOJİLERİ A.Ş. sermayesindeki paylarım 14.12.2026 tarihi itibariyle %63,37 sınırına ulaşmıştır.",
+   "price": 10.23,
+   "offExchange": true
+  },
+  "1711438": {
+   "codes": [
+    "BALSU"
+   ],
+   "published": "2026-12-15T09:57",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711438",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 1767217.0,
+     "sell": 0.0,
+     "start": 548824611.0,
+     "end": 550591828.0,
+     "startPct": 49.35,
+     "endPct": 49.51
+    }
+   ],
+   "who": "BG HOLDİNG A.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "14.12.2026 tarihinde BALSU GIDA SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 5,58 - 5,80 TL fiyat aralığından 1.767.217,000 TL toplam nominal tutarlı borsadan alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BALSU GIDA SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım /oy haklarım 14.12.2026 tarihi itibariyle %49,5137 / %70,6376 sınırına ulaşmıştır",
+   "price": 5.8,
+   "offExchange": false
+  },
+  "1711705": {
+   "codes": [
+    "MOGAN"
+   ],
+   "published": "2026-12-15T15:03",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711705",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-15",
+     "buy": 128776.0,
+     "sell": 0.0,
+     "start": 6801414.0,
+     "end": 6930190.0,
+     "startPct": 0.28,
+     "endPct": 0.28
+    }
+   ],
+   "who": "GÜRİŞ HOLDING AŞ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "GÜRİŞ HOLDİNG A.Ş. olarak ; MOGAN Enerji Yatırım Holding A.Ş.’nin paylarından 15.12.2026 tarihinde ortalama 7,77- TL fiyatından toplam 128.776- TL nominal değerli (128.776 adet) hisse alış işlemi gerçekleştirmiştir. İşleme konu toplam tutar 1.000.032,-TL. (Birmilyonotuziki Türk Lirası) olup bu işlemle birlikte MOGAN Enerji Yatırım Holding A.Ş. sermayesindeki payı 15.12.2026 tarihi itibarıyla %0,2840 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false
+  },
+  "1711710": {
+   "codes": [
+    "ENTRA"
+   ],
+   "published": "2026-12-15T15:06",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1711710",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 729507.0,
+     "sell": 0.0,
+     "start": 356160161.0,
+     "end": 356889668.0,
+     "startPct": 8.81,
+     "endPct": 8.83
+    }
+   ],
+   "who": "IC İÇTAŞ İNŞAAT SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+   "role": "FİNANS MÜDÜRÜ",
+   "text": "14.12.2026 tarihinde IC Enterra Yenilenebilir Enerji A.Ş. payları ile ilgili olarak 4,54 ortalama fiyattan 729.507 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte IC Enterra Yenilenebilir Enerji A.Ş. sermayesindeki payımız %8,83’e ulaşmıştır. IC grubu olarak IC Enterra Yenilenebilir A.Ş.’ye desteğimizi tam olarak sürdürmekteyiz.",
    "offExchange": false
   }
  }
