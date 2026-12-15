@@ -527,6 +527,15 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-15 09:17 UTC (scheduled; health only, no release)
+- BIST: one more scheduled run at 07:05 UTC; health 34/34 after the 05:38 run.
+- ABD: no scheduled run since 12-14 14:41, now 18.5 h, the longest gap since the extra triggers were added on 12-08 (the previous longest was 17.5 h, on 12-13). The 12-14 close duty is still due.
+- Checked that the 12-14 21:23 change to `update.yml` (the price step's unmark steps) is not the cause:
+  - the gap started seven hours before it;
+  - the diff is valid YAML using only standard contexts (`steps.*.outcome`, `github.run_attempt`);
+  - the workflow is `active`.
+- No dispatch without the owner. No other open item fits a round: every remaining next action waits for an owner decision or an outside source.
+
 ## Round 2026-12-15 06:17 UTC (scheduled; health only, no release)
 - BIST: GitHub started a run at 05:38 UTC (`due: night`) after an 11.9 h gap. Its price step read the 12-14 close (629 shares), so the close missed on 12-14 is recovered and health is 34/34; the site was republished at 06:11.
 - ABD: no scheduled run since 12-14 14:41 (15.5 h); the 12-14 close duty is still due. The workflow is active and Actions is operational. No dispatch without the owner.
