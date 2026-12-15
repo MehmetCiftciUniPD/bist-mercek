@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-14T21:15+03:00",
- "asOf": "2026-12-11",
+ "generatedAt": "2026-12-15T09:02+03:00",
+ "asOf": "2026-12-14",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,71 +16,71 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "breadth": {
-   "up": 199,
-   "down": 397,
-   "flat": 33,
-   "median": -0.81
+   "up": 478,
+   "down": 129,
+   "flat": 22,
+   "median": 1.5
   },
   "gainers": [
    {
-    "c": "VERUS",
+    "c": "MMCAS",
     "r": 10.0
    },
    {
-    "c": "PRZMA",
+    "c": "MERKO",
     "r": 10.0
    },
    {
-    "c": "MANAS",
+    "c": "INFO",
     "r": 10.0
    },
    {
-    "c": "LIDER",
+    "c": "DGNMO",
     "r": 10.0
    },
    {
-    "c": "INVES",
+    "c": "BANVT",
     "r": 10.0
    }
   ],
   "losers": [
    {
-    "c": "DURDO",
-    "r": -9.98
+    "c": "EUHOL",
+    "r": -10.0
    },
    {
-    "c": "ANELE",
-    "r": -9.97
+    "c": "ARMGD",
+    "r": -8.42
    },
    {
-    "c": "BIGEN",
-    "r": -9.93
+    "c": "DITAS",
+    "r": -7.07
    },
    {
-    "c": "IZMDC",
-    "r": -8.24
+    "c": "INTEK",
+    "r": -6.67
    },
    {
-    "c": "SMART",
-    "r": -7.93
+    "c": "KGYO",
+    "r": -6.56
    }
   ],
   "buybacks": {
-   "notices": 223,
-   "companies": 71
+   "notices": 189,
+   "companies": 69
   },
   "fundPurchases": [],
   "insiderBuyers": [
    "KGYO",
    "ENTRA",
    "RUZYE",
-   "KRSTL",
    "MHRGY",
-   "IZMDC",
    "AKSA",
-   "KRPLS"
+   "KRSTL",
+   "KRPLS",
+   "EKSUN"
   ],
   "insiderSellers": [
    "CWENE",
@@ -90,26 +90,24 @@
   ],
   "choch": {
    "up": [
-    "AKENR",
     "ALCAR",
     "ANELE",
-    "DMSAS",
+    "DSTKF",
     "FZLGY",
-    "HKTM",
+    "IMASM",
+    "INVES",
     "IZMDC",
     "KRONT",
     "RUZYE",
     "SARAE"
    ],
    "down": [
-    "BEGYO",
     "DURDO",
     "KRGYO",
-    "METEN",
     "OTKAR"
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \n11 Aralık 2026 oturumunda Borsa İstanbul’a satış baskısı hâkim oldu. Genişlik verilerine göre 199 hisse yükselirken 397’si düştü, 33’ü değişmedi. Medyan getiri -0,81% seviyesinde gerçekleşerek geniş tabanlı bir gerilemeyi işaret etti.\n\n**Öne Çıkan Hareketler**  \nTavan yaparak öne çıkan hisseler VERUS, PRZMA, MANAS, LIDER ve INVES oldu; tümü %10 kazançla kapanışa çekildi. Taban yönünde DURDO (%9,98), ANELE (%9,97), BIGEN (%9,93), IZMDC (%8,24) ve SMART (%7,93) en çok değer kaybedenler arasında yer aldı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım ilan sayısı 223, bunu yapan şirket sayısı 71 olarak bildirildi. Tasfiyedeki fonlardan alım verisi yok. Yönetici/hakim ortak alımı KGYO, ENTRA, RUZYE, KRSTL, MHRGY, IZMDC, AKSA ve KRPLS’te; satışı ise CWENE, METRO, DUNYH ve AVGYO’da gözlendi.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı (CHoCH Up) AKENR, ALCAR, ANELE, DMSAS, FZLGY, HKTM, IZMDC, KRONT, RUZYE ve SARAE’da; aşağı yönlü kırılım (CHoCH Down) ise BEGYO, DURDO, KRGYO, METEN ve OTKAR’da tespit edildi.",
+ "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul 14 Aralık 2026 oturumunda güçlü bir genişleme yakaladı; 478 hisse yükselirken 129 hisse düştü, 22 hisse ise düzleşti. Medyan getiri %1,5 seviyesinde gerçekleşerek geniş tabanlı bir iyimserliği yansıttı.\n\n**Öne Çıkan Hareketler**  \nYükseliş tarafında MMCAS, MERKO, INFO, DGNMO ve BANVT %10 tavan yaparak gündemi belirledi. Düşüşlerde EUHOL %10 ile taban çekerken ARMGD, DITAS, INTEK ve KGYO %6-8 aralığında geriledi. KGYO’nun fiyat düşüşüne rağmen içeriden alım alması dikkat çekici bir ayrıntı oluşturdu.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nŞirketler kendi hisselerini geri alma konusunda aktif oldu; 69 şirketten 189 bildirim kaydedildi. Tasfiyedeki fonlardan alım bildirimi bulunmamasına karşın, yönetici/hakim ortak alımları satışlardan öndeydi. KGYO, ENTRA, RUZYE, MHRGY, AKSA, KRSTL, KRPLS ve EKSUN alım yaparken; CWENE, METRO, DUNYH ve AVGYO satış gerçekleştirdi.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nTeknik yapı bozulum sinyalleri yükseliş tarafında ağır bastı. ALCAR, ANELE, DSTKF, FZLGY, IMASM, INVES, IZMDC, KRONT, RUZYE ve SARAE için yükseliş trendi başlangıcı (CHoCH Up) işaretlendi. DURDO, KRGYO ve OTKAR ise düşüş trendi sinyali (CHoCH Down) verdi. RUZYE hem içeri alım hem de CHoCH Up sinyali ile çift onay aldı.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
