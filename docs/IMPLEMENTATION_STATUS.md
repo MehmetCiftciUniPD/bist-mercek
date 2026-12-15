@@ -527,6 +527,10 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-15 18:17 UTC (scheduled; health only, no release)
+- BIST: no scheduled run since 13:00 UTC, so today's 16:40 close duty has not started yet; the next trigger GitHub starts takes it. ABD: one run at 16:04 with nothing due (the next close slot is 22:17).
+- Nothing failed; the sites stay as published at 13:28 (BIST) and 13:49 (ABD).
+
 ## Round 2026-12-15 15:17 UTC (scheduled; health only, no release)
 - ABD: GitHub started a run at 12:55 UTC (`due: close`) after a 22.2 h gap; every step succeeded.
   - S&P 500: 503 priced, 0 gaps, as of 12-14. Nasdaq: 840 priced, 4 gaps.
