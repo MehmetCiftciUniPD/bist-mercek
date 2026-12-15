@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-15T09:02+03:00",
- "asOf": "2026-12-14",
+ "generatedAt": "2026-12-16T01:13+03:00",
+ "asOf": "2026-12-15",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,71 +16,71 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "breadth": {
-   "up": 478,
-   "down": 129,
-   "flat": 22,
-   "median": 1.5
+   "up": 255,
+   "down": 336,
+   "flat": 38,
+   "median": -0.2
   },
   "gainers": [
    {
-    "c": "MMCAS",
+    "c": "SKYLP",
     "r": 10.0
    },
    {
-    "c": "MERKO",
+    "c": "SANEL",
     "r": 10.0
    },
    {
-    "c": "INFO",
+    "c": "EMKEL",
     "r": 10.0
    },
    {
-    "c": "DGNMO",
-    "r": 10.0
+    "c": "POLHO",
+    "r": 9.99
    },
    {
-    "c": "BANVT",
-    "r": 10.0
+    "c": "SUNTK",
+    "r": 9.98
    }
   ],
   "losers": [
    {
-    "c": "EUHOL",
+    "c": "FZLGY",
     "r": -10.0
    },
    {
-    "c": "ARMGD",
-    "r": -8.42
+    "c": "ODINE",
+    "r": -10.0
    },
    {
-    "c": "DITAS",
-    "r": -7.07
+    "c": "LYDHO",
+    "r": -9.98
    },
    {
-    "c": "INTEK",
-    "r": -6.67
+    "c": "UFUK",
+    "r": -9.97
    },
    {
-    "c": "KGYO",
-    "r": -6.56
+    "c": "GUNDG",
+    "r": -9.96
    }
   ],
   "buybacks": {
-   "notices": 189,
-   "companies": 69
+   "notices": 161,
+   "companies": 59
   },
   "fundPurchases": [],
   "insiderBuyers": [
+   "KMPUR",
    "KGYO",
+   "EFOR",
    "ENTRA",
-   "RUZYE",
-   "MHRGY",
-   "AKSA",
    "KRSTL",
-   "KRPLS",
-   "EKSUN"
+   "BALSU",
+   "RUZYE",
+   "AZTEK"
   ],
   "insiderSellers": [
    "CWENE",
@@ -92,22 +92,24 @@
    "up": [
     "ALCAR",
     "ANELE",
+    "ANGEN",
     "DSTKF",
+    "DZGYO",
     "FZLGY",
     "IMASM",
     "INVES",
     "IZMDC",
     "KRONT",
+    "PGSUS",
     "RUZYE",
     "SARAE"
    ],
    "down": [
     "DURDO",
-    "KRGYO",
     "OTKAR"
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul 14 Aralık 2026 oturumunda güçlü bir genişleme yakaladı; 478 hisse yükselirken 129 hisse düştü, 22 hisse ise düzleşti. Medyan getiri %1,5 seviyesinde gerçekleşerek geniş tabanlı bir iyimserliği yansıttı.\n\n**Öne Çıkan Hareketler**  \nYükseliş tarafında MMCAS, MERKO, INFO, DGNMO ve BANVT %10 tavan yaparak gündemi belirledi. Düşüşlerde EUHOL %10 ile taban çekerken ARMGD, DITAS, INTEK ve KGYO %6-8 aralığında geriledi. KGYO’nun fiyat düşüşüne rağmen içeriden alım alması dikkat çekici bir ayrıntı oluşturdu.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nŞirketler kendi hisselerini geri alma konusunda aktif oldu; 69 şirketten 189 bildirim kaydedildi. Tasfiyedeki fonlardan alım bildirimi bulunmamasına karşın, yönetici/hakim ortak alımları satışlardan öndeydi. KGYO, ENTRA, RUZYE, MHRGY, AKSA, KRSTL, KRPLS ve EKSUN alım yaparken; CWENE, METRO, DUNYH ve AVGYO satış gerçekleştirdi.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nTeknik yapı bozulum sinyalleri yükseliş tarafında ağır bastı. ALCAR, ANELE, DSTKF, FZLGY, IMASM, INVES, IZMDC, KRONT, RUZYE ve SARAE için yükseliş trendi başlangıcı (CHoCH Up) işaretlendi. DURDO, KRGYO ve OTKAR ise düşüş trendi sinyali (CHoCH Down) verdi. RUZYE hem içeri alım hem de CHoCH Up sinyali ile çift onay aldı.",
+ "text": "**15 Aralık 2026 Borsa İstanbul Günlük Özeti**\n\nPiyasada satıcılar ağırlıkta; 336 hisse düştü, 255 yükseldi, 38 değişmedi. Medyan getiri -0,2% seviyesinde gerçekleşerek geniş bir düşüş eğilimi sinyali verdi.\n\nGünün öne çıkan hareketlerde tavan yaparak SKYLP, SANEL, EMKEL, POLHO ve SUNTK %10 civarında kazanç sağlarken; taban çeken FZLGY, ODINE, LYDHO, UFUK ve GUNDG hisseleri de benzer oranda kayıp kaydetti.\n\nŞirket geri alımlarında 59 şirketten 161 bildirim yer aldı. Tasfiyedeki fonlardan alım bulunmamakla birlikte, yönetici/hakim ortak alımları 8 hisse (KMPUR, KGYO, EFOR, ENTRA, KRSTL, BALSU, RUZYE, AZTEK) için bildirildi; satış ise CWENE, METRO, DUNYH ve AVGYO’da gerçekleşti.\n\nYapı değişimi (CHoCH) sinyalleri al yönünde yoğunlaştı. ALCAR, ANELE, ANGEN, DSTKF, DZGYO, FZLGY, IMASM, INVES, IZMDC, KRONT, PGSUS, RUZYE ve SARAE yükseliş yapısı bozdu; DURDO ve OTKAR ise düşüş yapısı bozularak teknik al sinyali verdi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }

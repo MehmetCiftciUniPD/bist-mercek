@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-15T16:16+03:00",
+ "generatedAt": "2026-12-16T01:08+03:00",
  "asOf": "2026-12-15",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1059
+  "records": 1061
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -26837,6 +26837,49 @@
    "role": "FİNANS MÜDÜRÜ",
    "text": "14.12.2026 tarihinde IC Enterra Yenilenebilir Enerji A.Ş. payları ile ilgili olarak 4,54 ortalama fiyattan 729.507 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte IC Enterra Yenilenebilir Enerji A.Ş. sermayesindeki payımız %8,83’e ulaşmıştır. IC grubu olarak IC Enterra Yenilenebilir A.Ş.’ye desteğimizi tam olarak sürdürmekteyiz.",
    "offExchange": false
+  },
+  "1712009": {
+   "codes": [
+    "KRSTL"
+   ],
+   "published": "2026-12-15T18:57",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712009",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-15",
+     "buy": 912700.0,
+     "sell": 0.0,
+     "start": 15235198.0,
+     "end": 16147898.0,
+     "startPct": 7.93,
+     "endPct": 8.41
+    }
+   ],
+   "text": "Kristal Kola ve Meşrubat San.Tic.A.Ş. ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş. olarak kendi nam ve hesabıma gerçekleştirmiş olduğum Kristal Kola ve Meşrubat San.Tic.A.Ş. pay alım işlemlerim ile ilgili olarak; 15/12/2026 tarihinde Kristal Kola ve Meşrubat San.Tic. A.Ş. payları ile ilgili olarak 5,43-5,50 TL fiyat aralığından 912.700 adet alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Kristal Kola ve Meşrubat San.Tic. A.Ş. sermayesindeki paylarım/oy haklarım 15/12/2026 tarihi itibariyle %8,41 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda veril",
+   "price": -5.5
+  },
+  "1712027": {
+   "codes": [
+    "DOFRB"
+   ],
+   "published": "2026-12-15T20:23",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712027",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-15",
+     "buy": 53890.0,
+     "sell": 0.0,
+     "start": 88636500.0,
+     "end": 88690390.0,
+     "startPct": 57.18,
+     "endPct": 57.22
+    }
+   ],
+   "text": "Şirket ortağımız ve Yönetim Kurulu Başkanımız Sayın Mustafa Mertcan, 15.12.2026 tarihinde DOF Robotik Sanayi A.Ş. (DOFRB) paylarından 50,00 TL fiyattan toplam 53.890 TL nominal değerli payı, 2.694.500,00 TL işlem bedeli karşılığında satın aldığını Şirketimize bildirmiştir. Sayın Mustafa Mertcan tarafından daha önce 09.10.2026 tarihinde 50.000 TL, 23.10.2026 tarihinde 100.000 TL, 20.11.2026 tarihinde 191.500 TL, 04.12.2026 tarihinde 55.000 TL, 10.12.2026 tarihinde 200.000 TL ve 11.12.2026 tarihinde 40.000 TL nominal değerli pay alımı gerçekleştirildiği dikkate alındığında, söz konusu yedi farkl",
+   "price": 50.0,
+   "amount": 2694500.0
   }
  }
 }
