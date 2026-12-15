@@ -527,6 +527,15 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-15 15:17 UTC (scheduled; health only, no release)
+- ABD: GitHub started a run at 12:55 UTC (`due: close`) after a 22.2 h gap; every step succeeded.
+  - S&P 500: 503 priced, 0 gaps, as of 12-14. Nasdaq: 840 priced, 4 gaps.
+  - The first real result of "Adım çıktılarının tazeliği" is ok: 25 step outputs rewritten in this run.
+  - Publish guard ok (co/ 1343 → 1343); published at 13:49.
+  - Health warnings are only the known ones: SEC key, Yahoo EPS/shares rows, the second price source, Nasdaq price flags.
+- BIST: run at 13:00 UTC (`due: noon`); republished at 13:28. Today's close duty is at 16:40 UTC.
+- Both live sites are clean at 4 viewports (axe 0, no overflow, no console errors).
+
 ## Round 2026-12-15 12:17 UTC (scheduled; health only, no release)
 - ABD: no scheduled run for 21.5 h (since 12-14 14:41). BIST: none since 07:05, so the 08:37 noon duty waits.
 - githubstatus lists no open incident (the latest Actions incident was 12-07) and shows Actions operational. Both workflows are active.
