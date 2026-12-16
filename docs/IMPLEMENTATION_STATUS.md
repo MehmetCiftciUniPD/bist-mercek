@@ -527,6 +527,20 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-16 09:21 UTC (scheduled; ABD unpriced Yahoo bars; ABD deployed 20261216-092532)
+- ABD's 12-15 close run started at 07:05 UTC and succeeded, but prices stayed as of 12-14.
+  - yfinance returns a 12-15 daily row with volume (SPY 74.8 M) and NaN open, high, low and close for every ticker; hourly bars for 12-15 exist. A Yahoo-side gap.
+  - Nothing was filled. Every downstream `pct_change` uses `fill_method=None`, so the NaN row gives no zero return.
+  - The page already shows "15.12 kapanışı henüz yok", but health said ok.
+- Fix (ABD `prices.py`, `health.py`):
+  - `unpricedBars` in `prices.json` (both universes) lists sessions, among the last 10, where fewer than half the members priced in that window have a close. Benchmarks are not counted.
+  - A partial bar is listed too, and a hole stays listed after the next day is priced.
+  - Health gives the warn-only "Fiyatsız seans çubuğu" for S&P 500 and Nasdaq, so the run summary shows the gap. No GitHub issue is opened for it.
+- `dogrulayici`: no blocking defect. Its points were fixed: partial bars, benchmark counts, a hole disappearing, Nasdaq coverage.
+- Tests: ABD pytest 162 passed; release tests, smoke test and publish guard ok; ABD live clean at 4 viewports.
+- BIST: runs at 07:46 (nothing due); health 34/34.
+- Rollback: `bash research/rollback.sh 20261216-092532` (ABD).
+
 ## Round 2026-12-16 06:21 UTC (scheduled; health only, no release)
 - BIST: the 03:13 UTC night run finished green and was republished at 03:39; another run at 03:55 had nothing due.
 - ABD: no scheduled run since 12-15 16:04 (14.3 h); the 12-15 close duty still waits. No failures in either repo.
