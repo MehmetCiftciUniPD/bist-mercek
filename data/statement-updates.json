@@ -483,18 +483,28 @@
 "kapPublished": "2026-12-09T20:24",
 "result": "skipped",
 "reason": "İş Yatırım tablosunda dönem yok ya da bilanço tutmuyor"
+},
+{
+"code": "ALVES",
+"period": "2026/9",
+"at": "2026-12-16T22:07+03:00",
+"kapPublished": "2026-12-09T20:24",
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=ALVES&exchange=TRY&financialGroup=XI_29&year1=2026&period1=9&year2=2025&period2=9&year3=2026&period3=6&year4=2026&period4=9",
+"documentHash": "14418f671b02bf048ce8e3c24c99ee14f2b7b2a84d54cd52cc71f4e003372ff9",
+"restated": 0
 }
 ],
 "schemaVersion": 1,
 "market": "BIST",
-"generatedAt": "2026-12-16T16:36+03:00",
+"generatedAt": "2026-12-16T22:07+03:00",
 "asOf": "2026-12-16",
 "sources": [
 "KAP Finansal Rapor kaydı",
 "İş Yatırım mali tablolar"
 ],
 "coverage": {
-"entries": 54
+"entries": 55
 },
 "validationStatus": "passed",
 "methodologyVersion": "statement-update@1",
