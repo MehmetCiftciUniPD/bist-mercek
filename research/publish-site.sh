@@ -41,6 +41,7 @@ if [ -n "$live" ]; then
     python3 "$root/research/madp_merge.py" "$work" "$pub/madp"
   else
     echo "publish: madp/ is not on the live site yet"
+    python3 "$root/research/madp_merge.py" "$work" "$pub/none"
   fi
   rm -rf "$pub"
 fi

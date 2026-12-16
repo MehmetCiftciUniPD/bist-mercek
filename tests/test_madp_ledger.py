@@ -130,6 +130,28 @@ class TestLedger(unittest.TestCase):
             with self.assertRaises(ValueError):
                 L.load(tmp, 'stock-BIST')
 
+    def test_halted_stock_is_void_and_a_partial_save_still_loads(self):
+        led = ledger()
+        add(led, '2026-12-01', 'X')
+        dates = [f'2026-12-{d:02d}' for d in range(1, 4)]   # still listed, no bars since
+        led.settle(lambda c: (dates, [100, 101, 102]), '2027-01-06')
+        self.assertEqual(outcomes(led, '2026-12-01', 'X')[:3], [-2, -2, None])
+        with tempfile.TemporaryDirectory() as tmp:
+            led = ledger()
+            add(led, '2026-11-02', 'A')
+            add(led, '2026-12-01', 'A')
+            L.save(tmp, led)
+            # A run stopped after the November file: its runs table is one run longer than December's.
+            f = Path(tmp) / 'stock-BIST-2026-11.json'
+            doc = json.loads(f.read_text())
+            doc['runs'].append(['madp@4', 'def', '2026-12-02T19:00:00+00:00'])
+            f.write_text(json.dumps(doc))
+            self.assertEqual(len(L.load(tmp, 'stock-BIST').runs), 2)
+            doc['runs'][0][1] = 'zzz'
+            f.write_text(json.dumps(doc))
+            with self.assertRaises(ValueError):
+                L.load(tmp, 'stock-BIST')
+
     def test_kinds_and_legacy_files_stay_apart(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / 'stock-2026-12.json').write_text('{"version":"madp-ledger@1"}')

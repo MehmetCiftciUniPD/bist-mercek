@@ -32,7 +32,7 @@ function toIndex(data) {
 function ledgerRows(summaries,prefix) {
   if (!summaries || typeof summaries!=='object') return [];
   return Object.entries(summaries).filter(([k,s])=>k.startsWith(prefix)&&Array.isArray(s?.horizons))
-    .flatMap(([k,s])=>s.horizons.map(r=>({kind:k,market:k.slice(prefix.length),first:s.first,last:s.last,count:s.count,minimum:s.minimum,confirm:s.confirm,...r})));
+    .flatMap(([k,s])=>s.horizons.map(r=>({kind:k,market:k.split('-').at(-1),first:s.first,last:s.last,count:s.count,minimum:s.minimum,confirm:s.confirm,...r})));
 }
 function ledgerTable(summaries,prefix) {
   const rows = ledgerRows(summaries,prefix);
@@ -127,7 +127,7 @@ function boot(raw) {
     code=k; el('ticker').value=k;
     detail=null;
     drawStock();
-    load(k).then(d=>{ if(code===k){ detail=d?.horizons?d:false; drawStock(); } });
+    load(k).then(d=>{ if(code===k){ detail=d?.horizons&&(data.legacy||d.date===companies[k].d)?d:false; drawStock(); } });
   }
   const counts=['BIST','ABD'].map(m=>[m,codes.filter(k=>companies[k].m===m).length]).filter(x=>x[1]);
   function drawStatus() {

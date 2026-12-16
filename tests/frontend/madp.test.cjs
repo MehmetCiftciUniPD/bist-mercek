@@ -21,6 +21,7 @@ const {ledgerRows,ranked,ledgerTable,toIndex,listing,rowProbs,rowSignificant,poo
 assert.equal(ledgerRows(null,'stock-').length,0);
 const summary={count:3,first:'2026-12-16',last:'2026-12-17',minimum:60,confirm:5,horizons:[{h:1,n:0,pending:3,void:0,brier:null,hit:null,t:null,q:null}]};
 assert.equal(JSON.stringify(ledgerRows({'stock-BIST':summary,'panel-BIST':summary},'stock-').map(r=>[r.market,r.h])),'[["BIST",1]]');
+assert.equal(JSON.stringify(ledgerRows({'stock-ABD':summary,'panel-ABD':summary},'panel-ABD').map(r=>r.market)),'["ABD"]');
 assert.match(ledgerTable(null,'stock-'),/henüz başlamadı/);
 assert.match(ledgerTable({'stock-BIST':{...summary,count:0}},'stock-'),/henüz başlamadı/);
 assert.doesNotMatch(ledgerTable({'stock-BIST':summary},'stock-'),/undefined|NaN/);

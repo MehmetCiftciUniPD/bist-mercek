@@ -181,14 +181,17 @@ class TestMadp(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             build,pub=Path(tmp)/'build',Path(tmp)/'pub'
             (build/'madp').mkdir(parents=True); pub.mkdir()
-            (build/'madp.json').write_text(json.dumps(dict(version='madp@4',companies={'A':{},'B':{},'C':{}})))
+            day=dict(d='2026-12-16')
+            (build/'madp.json').write_text(json.dumps(dict(version='madp@4',companies={k:day for k in 'ABCE'})))
             put=lambda p,v,d: p.write_text(json.dumps(dict(version=v,date=d)))
             put(build/'madp'/'A.json','madp@4','2026-12-16')
-            put(pub/'A.json','madp@4','2026-12-15')     # older: build keeps its own
-            put(pub/'B.json','madp@4','2026-12-15')     # missing in the build: restored
+            put(pub/'A.json','madp@4','2026-12-15')     # build matches the index: kept
+            put(pub/'B.json','madp@4','2026-12-16')     # missing in the build: restored
             put(pub/'C.json','madp@3','2026-12-16')     # other version: not restored
             put(pub/'D.json','madp@4','2026-12-16')     # left the index: not restored
-            self.assertEqual(merge(build,pub),(1,0))
+            put(build/'madp'/'E.json','madp@4','2026-12-17')  # matches neither: removed
+            put(pub/'E.json','madp@4','2026-12-15')
+            self.assertEqual(merge(build,pub),(1,1))
             self.assertEqual(sorted(p.name for p in (build/'madp').iterdir()),['A.json','B.json'])
             self.assertEqual(json.loads((build/'madp'/'A.json').read_text())['date'],'2026-12-16')
 
@@ -212,6 +215,26 @@ class TestMadp(unittest.TestCase):
         self.assertEqual(seen,['AAPL'])
         self.assertEqual(sorted((q[0],q[2]) for q in queue),[('AAPL','ABD'),('LILAK','BIST'),('THYAO','BIST')])
         self.assertEqual(skipped,{'LILAK.US':'same code as a BIST stock'})
+
+    def test_partial_download_keeps_the_previous_market(self):
+        import argparse,tempfile
+        import madp,madp_market
+        b=bars(800)
+        bar=dict(d=(b.index.values.astype('datetime64[D]').astype(int)).tolist(),**{k:b[k].tolist() for k in 'ohlcv'})
+        us=[f'U{i}' for i in range(10)]
+        saved=(madp.cached,madp_market.collect,madp_market.us_universe)
+        madp.cached=lambda path:{}
+        madp_market.us_universe=lambda:(us,'test')
+        madp_market.collect=lambda bist,codes,workers=3:({c:dict(bar) for c in codes},{},None)
+        try:
+            with tempfile.NamedTemporaryFile() as f:
+                args=argparse.Namespace(csv=None,cache=Path(f.name),live=True,symbols=None,workers=1,cutoff=None,archive=None)
+                fresh=lambda last:madp.inputs(args,argparse.ArgumentParser(),
+                    dict(version=madp.VERSION,markets={'ABD':dict(stocks=last)},companies={'LILAK':dict(m='BIST')}))[3]
+                self.assertEqual(fresh(11),{'ABD'})
+                self.assertEqual(fresh(12),set())          # 10 of 12 is below 90%
+        finally:
+            madp.cached,madp_market.collect,madp_market.us_universe=saved
 
     @unittest.skipUnless(importlib.util.find_spec('sklearn'),'optional ML dependencies')
     def test_future_changes_do_not_change_forecasts(self):

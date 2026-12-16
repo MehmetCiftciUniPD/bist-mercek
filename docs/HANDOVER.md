@@ -9,6 +9,7 @@ Newest entry first. Each agent adds an entry when it finishes a piece of work.
 - Storage: `data/madp.json` is a compact index and is committed. Per-stock detail `data/madp/<code>.json` is gitignored. `publish-site.sh` restores published detail files with `madp_merge.py` (same version, code still in the index; newer published dates win), as it does for SMC. `madp` is in the publish guard's directory list.
 - Ledger `madp-ledger@2`: kinds `stock-BIST`, `stock-ABD`, `panel-BIST`, `panel-ABD`, monthly files, compact rows, with a `runs` table. A market is recorded only when its input is fresh. The ledger rules from v3 still apply (append only, never edit, restore from git). No v1 entries were ever written.
 - The workflow step runs on night and close duties, `--jobs $(nproc)`, 45 minutes. A local run of about 1,600 stocks took 12 minutes on 4 cores.
+- Safeguards from review: a live market below 90% of its last run's stock count keeps the previous results (so a partial download cannot shrink `madp/` past the publish guard). Detail files are staged and moved in after the index is written. `madp_merge.py` keeps only detail files whose version and date match the index. Primary BH always covers every market in the index. See docs/MADP.md, Version 4, Safeguards.
 
 ## 2026-12-16 · Claude Code · MADP v3: forecast ledger, base-anchored blend, pooled model
 

@@ -12,9 +12,13 @@ and the Nasdaq universe published by ABD Mercek. A market whose input fails keep
 entries (their own dates show the age) and records nothing in the ledger.
 """
 import argparse
+import atexit
 import gzip
 import json
+import os
 import re
+import shutil
+import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -36,6 +40,7 @@ BIST = 'THYAO GARAN AKBNK KCHOL BIMAS PGSUS TCELL ASELS TUPRS EREGL'.split()
 US = 'NVDA AAPL MSFT AMD AMZN META GOOGL TSLA PLTR AVGO'.split()
 MARKETS = ('BIST', 'ABD')
 MIN_MARKET = 8
+COVERAGE = .9          # a live market with fewer stocks than this share of its last run keeps that run
 ARCHIVE = 'https://github.com/elfakb/Historical-Stock-Data-Analysis/blob/9df9aadadadb89aaa9cbaf9ea8a6f31eee79a9ee/data/'
 PEGASUS = 'https://github.com/megecr/bist-pairs-trading/blob/f4a353bf9cf1ac3621c294fb397b812c5691e099/data/PGSUS.csv'
 CODE = re.compile('[A-Z0-9.-]{1,14}')
@@ -78,8 +83,11 @@ def write_json(path, doc, digits):
 
 def work(item):
     code, df, market, source, calendar = item
-    with threadpool_limits(limits=1):
-        return code, analyze(df, market, source, calendar)
+    try:
+        with threadpool_limits(limits=1):
+            return code, analyze(df, market, source, calendar)
+    except (ValueError, ArithmeticError, IndexError, KeyError, np.linalg.LinAlgError) as e:
+        return code, 'model error ' + type(e).__name__ + ' ' + str(e)[:60]
 
 
 def index_row(c):
@@ -93,10 +101,11 @@ def index_row(c):
     return dict(m=c['market'], d=c['date'], n=c['rows'], q=c.get('quote'), h=rows)
 
 
-def adjust_pairs(index):
-    """BH over every stock and horizon (exploratory: thousands of overlapping tests)."""
+def adjust_pairs(index, carried=()):
+    """BH over every stock and horizon of this run (exploratory: thousands of overlapping tests).
+    Carried entries already hold their q and are left out."""
     from stats import benjamini_hochberg
-    cells = [r for c in index.values() for r in c['h']]
+    cells = [r for k, c in index.items() if k not in carried for r in c['h']]
     for r, q in zip(cells, benjamini_hochberg([r[7] for r in cells])):
         r[7] = q
 
@@ -119,7 +128,8 @@ def inputs(args, parser, prior):
                 note += f'; previous list used ({len(symbols)})'
             symbols = [s for s in symbols if CODE.fullmatch(s)]
             # Codes key the index and the detail files, so a US ticker that is also a BIST code is left out.
-            clash = sorted(set(symbols) & {c for c, _ in plan})
+            bist = {c for c, _ in plan} | {k for k, v in (prior.get('companies') or {}).items() if v.get('m') == 'BIST'}
+            clash = sorted(set(symbols) & bist)
             symbols = [s for s in symbols if s not in clash]
             us, quotes, _ = collect([], symbols, workers=args.workers)
             series.update(us)
@@ -146,13 +156,20 @@ def inputs(args, parser, prior):
         except (ValueError, KeyError, FileNotFoundError) as e:
             skipped[code] = (type(e).__name__ + ' ' + str(e)[:60]) if isinstance(e, ValueError) else 'missing series'
     fresh = {m for m in MARKETS if sum(q[2] == m for q in queue) >= (1 if args.symbols else MIN_MARKET)}
+    if args.live and prior.get('version') == VERSION:
+        # A partial download must not shrink the published set (the publish guard would refuse the site).
+        for m in sorted(fresh):
+            last = ((prior.get('markets') or {}).get(m) or {}).get('stocks') or 0
+            have = sum(q[2] == m for q in queue)
+            if have < COVERAGE * last:
+                print(f'{m}: {have} stocks against {last} in the last run, previous results kept', flush=True)
+                fresh.discard(m)
     return queue, skipped, quotes, fresh, note, series
 
 
 def update_ledgers(root, prior, frames, details, panels, fresh, now):
     """Settle and extend the stock and panel ledgers of the fresh markets; summaries of all kinds."""
-    known = prior.get('ledger') if prior.get('version') == VERSION else {}
-    known = known or {}
+    known = {k: v for k, v in (prior.get('ledger') or {}).items() if isinstance(v, dict) and 'count' in v}
     engine = madp_ledger.fingerprint(*(ROOT/'research'/f for f in SOURCES))
     at = now.isoformat(timespec='seconds')
     today = now.date().isoformat()
@@ -210,8 +227,12 @@ def panels_for(series, fresh):
         if len(data) < top:
             print(f'panel {market}: only {len(data)} series, skipped', flush=True)
             continue
-        with threadpool_limits(limits=4):
-            doc = madp_panel.run(data, top)
+        try:
+            with threadpool_limits(limits=4):
+                doc = madp_panel.run(data, top)
+        except (ValueError, ArithmeticError, IndexError, KeyError, np.linalg.LinAlgError) as e:
+            print(f'panel {market} failed, previous block kept:', type(e).__name__, e, flush=True)
+            continue
         doc['_data'] = data
         out[market] = doc
     return out
@@ -248,15 +269,25 @@ def main():
                  for _, d, k, _ in queue if k == m])) for m in fresh}
     queue = [(*q, calendars[q[2]]) for q in queue]
     folder = args.out.with_name('madp')
-    folder.mkdir(exist_ok=True)
+    # Detail files are staged and moved in only after the index is written, so a failed run never
+    # leaves new detail next to the old index.
+    staging = Path(tempfile.mkdtemp(prefix='.madp-', dir=args.out.parent))
+    atexit.register(shutil.rmtree, staging, True)
     index, details, acc = {}, {}, {(m, h): {} for m in fresh for h in HORIZONS}
+    carried = set()
     frames = {q[0]: q[1] for q in queue}
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
         for code, c in pool.map(work, queue, chunksize=4):
+            if isinstance(c, str):
+                print(code, c, flush=True)
+                skipped[code] = c
+                frames.pop(code, None)
+                continue
             previous = prior_index.get(code, {})
             if args.live and c['date'] < previous.get('d', ''):
                 print('data regression, previous entry kept:', code, c['date'], previous.get('d'), flush=True)
                 index[code] = previous
+                carried.add(code)
                 frames.pop(code, None)
                 continue
             c['quote'] = quotes.get(code)
@@ -272,8 +303,8 @@ def main():
             index[code] = index_row(c)
             details[code] = (c['market'], c['date'], [h['band'] for h in c['horizons']],
                              [h['forecasts'][-1] for h in c['horizons']], [h['forecasts'][0] for h in c['horizons']])
-            write_json(folder/(code+'.json'), dict(version=VERSION, code=code, **c), 5)
-    adjust_pairs(index)
+            write_json(staging/(code+'.json'), dict(version=VERSION, code=code, **c), 5)
+    adjust_pairs(index, carried)
     markets = {}
     for m in MARKETS:
         if m in fresh:
@@ -284,7 +315,8 @@ def main():
         elif m in (prior.get('markets') or {}):
             markets[m] = dict(prior['markets'][m], fresh=False)
             index.update({k: v for k, v in prior_index.items() if v.get('m') == m and k not in index})
-    adjust_pooled({m: v['pooled'] for m, v in markets.items() if v.get('fresh')})
+    # The primary family is every market's horizons, carried ones included (their p is from their run).
+    adjust_pooled({m: v['pooled'] for m, v in markets.items() if v.get('pooled')})
     panel_doc = None
     if args.live:
         tagged = {code: (m, series[code]) for code, _, m, _, _ in queue if code in series}
@@ -301,13 +333,17 @@ def main():
         panel_doc = dict(version='madp-panel@2', fetchedAt=now.isoformat(timespec='seconds'), markets=blocks)
     else:
         # A research run must not erase the counts that guard the ledger against a silent restart.
-        ledger = prior.get('ledger') if prior.get('version') == VERSION else None
+        ledger = prior.get('ledger')
     doc = dict(version=VERSION, fetchedAt=now.isoformat(timespec='seconds') if args.live else None,
                models=NAMES, split=SPLIT, archive=bool(args.csv), markets=markets, ledger=ledger,
                skipped=skipped, companies=dict(sorted(index.items())))
     if panel_doc:
         write_json(args.out.with_name('madp-panel.json'), panel_doc, 5)
     write_json(args.out, doc, 4)
+    folder.mkdir(exist_ok=True)
+    for f in staging.glob('*.json'):
+        os.replace(f, folder/f.name)
+    staging.rmdir()
     print(len(index), 'stocks', {m: v['stocks'] for m, v in markets.items()}, 'skipped', len(skipped), args.out, flush=True)
 
 

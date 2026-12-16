@@ -250,7 +250,8 @@ def pooled(acc, h, minimum=60):
     """Cross-stock test for one market and horizon. acc: {date: [sum of per-model Brier, stocks]}.
     Each date's losses are averaged over the stocks that have a test row that day; the date series of
     base minus model (and v1 minus final) differences gets a Newey-West t with max(5, 2h) lags.
-    Equal weight per stock-date; overlapping labels and the shared dates are what the lags absorb."""
+    Each date weighs the same in the reported Brier and in the test, so the shown gap and t agree;
+    overlapping labels and the shared dates are what the lags absorb."""
     days = sorted(acc)
     if not days:
         return None
@@ -261,9 +262,8 @@ def pooled(acc, h, minimum=60):
         t = newey_west_t((mean[:, 0] - mean[:, k]).tolist(), max(5, 2*h)) if k and len(days) >= minimum else None
         tests.append(t)
     vs_old = newey_west_t((mean[:, 9] - mean[:, -1]).tolist(), max(5, 2*h)) if len(days) >= minimum else None
-    weights = stocks / stocks.sum()
     return dict(h=h, days=len(days), first=days[0], last=days[-1], stocks=int(stocks.max()), rows=int(stocks.sum()),
-                brier=(weights @ mean).tolist(), t=tests, p=[p_two_sided(t) for t in tests],
+                brier=mean.mean(0).tolist(), t=tests, p=[p_two_sided(t) for t in tests],
                 tOld=vs_old, pOld=p_two_sided(vs_old))
 
 

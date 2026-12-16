@@ -117,6 +117,10 @@ class Ledger:
                     where, c = cache[code]
                     i = where[day]
                     if i + h + CONFIRM >= len(c):
+                        # A stock that stays in the series without new bars (a long halt) is void too.
+                        if (today - date.fromisoformat(day)).days > 1.5 * h + 30:
+                            row[FROZEN + k] = MISSING
+                            filled += 1
                         continue
                     window = c[i:i + h + 1]
                     if not (window > 0).all() or (np.abs(np.diff(window) / window[:-1]) >= JUMP).any():
@@ -143,9 +147,13 @@ def load(root, kind):
         doc = json.loads(f.read_text())
         if doc.get('version') != VERSION or doc.get('kind') != kind:
             raise ValueError('unexpected ledger file ' + f.name)
-        if doc['runs'][:len(led.runs)] != led.runs:
+        # Every file carries the whole runs table. A run stopped between two files leaves one table a
+        # run longer than another, so tables must agree on their common prefix and the longest wins.
+        n = min(len(doc['runs']), len(led.runs))
+        if doc['runs'][:n] != led.runs[:n]:
             raise ValueError('ledger runs table rewritten in ' + f.name)
-        led.runs = doc['runs']
+        if len(doc['runs']) > len(led.runs):
+            led.runs = doc['runs']
         month = f.stem[len(kind) + 1:]
         for day, rows in doc['entries'].items():
             if day[:7] != month or day in led.days:
@@ -158,6 +166,8 @@ def load(root, kind):
         y, m = map(int, a.split('-'))
         if b != f'{y + m // 12}-{m % 12 + 1:02d}':
             raise ValueError(f'ledger month missing between {a} and {b}')
+    if any(not 0 <= row[0] < len(led.runs) for rows in led.days.values() for row in rows.values()):
+        raise ValueError('ledger entry refers to an unknown run')
     return led
 
 
