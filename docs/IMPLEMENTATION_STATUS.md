@@ -527,6 +527,15 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-16 21:21 UTC (scheduled; health only, no release)
+- MADP v3 was released at 20:43 UTC (20261216-204318). Its follow-up checks need the next scheduled BIST run, so no new item this round. Those checks: does it write `madp@3`, the first ledger entries and `madp-panel.json`, and does the MADP step stay under 12 minutes?
+- Health:
+  - BIST data health 34/34 (12-16 close included). The analyses run at 19:07 succeeded.
+  - The `tests` runs after the release and the pages deploy were green. No local changes.
+- ABD:
+  - The 19:03 run had no duty due. The last close run was 12-16 07:06; it predates the `unpricedBars` release, and `asOf` is still 12-14.
+  - The 22:17 close slot should write 12-15/12-16 and the new field. Check it next round.
+
 ## Round 2026-12-16 20:43 UTC (owner: "ikisini de yap"; MADP v3; deployed 20261216-204318, verified live)
 - Owner request after the MADP review: (A) a forecast ledger and a base-rate fallback in the blend; (B) a pooled model over a wider BIST universe. Details are in docs/MADP.md "Version 3" and the HANDOVER entry.
 - (A) `research/madp_ledger.py`: append-only `data/madp-ledger/<kind>-YYYY-MM.json`.
