@@ -27,7 +27,7 @@ HEAD = ('<!doctype html><html lang="tr"><head><meta charset="utf-8">'
 
 
 def load(name):
-    return json.loads((DATA / name).read_text())
+    return json.loads((DATA / name).read_text(encoding='utf-8'))
 
 
 def at_or_before(series, day):
@@ -120,6 +120,8 @@ def companies():
     smc = load('smc-summary.json')['companies'] if (DATA / 'smc-summary.json').exists() else {}
     weekly = load('price-history.json')['companies'] if (DATA / 'price-history.json').exists() else {}
     breaks = price_breaks(weekly)
+    # Why a priced issuer has no weekly series (a failed check, not missing data): shown in its price box.
+    gaps = load('price-history-gaps.json') if (DATA / 'price-history-gaps.json').exists() else {}
     splits = load('splits.json').get('companies', {}) if (DATA / 'splits.json').exists() else {}
     marks = load('benchmarks.json')['series'] if (DATA / 'benchmarks.json').exists() else None
     buybacks = load('buybacks.json') if (DATA / 'buybacks.json').exists() else {'items': {}, 'since': None}
@@ -285,6 +287,8 @@ def companies():
         if trust:
             row['dc'] = {'s': trust['score'], 'r': trust['reasons'][:3]}
         series = weekly.get(code)
+        if not series and isinstance(gaps.get(code), str):
+            row['pxg'] = gaps[code]
         brk = breaks.get(code)
         if brk:
             row['pxb'] = (datetime(1970, 1, 1) + timedelta(days=brk['d'])).date().isoformat()
@@ -483,34 +487,34 @@ def main():
             for k in ('fs', 'kap'):
                 if row.get(k) is not None:
                     detail[k] = row.pop(k)
-            (co_dir / f"{row['c']}.json").write_text(json.dumps(detail, **compact))
+            (co_dir / f"{row['c']}.json").write_text(json.dumps(detail, **compact), encoding='utf-8')
             row['co'] = 1
     # The brokerage report feed is read only by the weekly view: its own file, loaded there.
     reports = data['meta'].pop('reports', None) or []
-    (OUT / 'reports.json').write_text(json.dumps(reports, **compact))
+    (OUT / 'reports.json').write_text(json.dumps(reports, **compact), encoding='utf-8')
     data['meta']['reportsN'] = len(reports)
     data['meta']['version'] = data['meta'].get('collectedAt')
     # TMS 29 restatement factors in the companies' own reports (statement-update.py versions): one year's
     # CPI change as the companies applied it. The valuation tab uses it to carry last year's cash flow to today.
-    hist = json.loads((DATA / 'history.json').read_text())['companies']
+    hist = json.loads((DATA / 'history.json').read_text(encoding='utf-8'))['companies']
     factors = sorted({(c, v['period']): v['factor'] for c, h in hist.items() for v in h.get('versions', [])
                       if v.get('reason') == 'tms29' and v.get('factor')}.values())
     if factors:
         data['meta']['cpi12'] = {'factor': factors[len(factors) // 2], 'n': len(factors),
                                  'source': "şirketlerin son raporlarındaki TMS 29 yeniden ifade katsayısı (ortanca, 12 ay)"}
-    (OUT / 'data.json').write_text(json.dumps(data, **compact))
+    (OUT / 'data.json').write_text(json.dumps(data, **compact), encoding='utf-8')
     # AI analyses: a small index for the first load, the text of each company on demand.
-    analyses = json.loads((DATA / 'ai-analyses.json').read_text()) if (DATA / 'ai-analyses.json').exists() else {}
+    analyses = json.loads((DATA / 'ai-analyses.json').read_text(encoding='utf-8')) if (DATA / 'ai-analyses.json').exists() else {}
     (OUT / 'analyses.json').unlink(missing_ok=True)
     ai_dir = OUT / 'ai'
     ai_dir.mkdir(exist_ok=True)
     for old in ai_dir.glob('*.json'):
         old.unlink()
     for code, a in analyses.items():
-        (ai_dir / f'{code}.json').write_text(json.dumps(a, ensure_ascii=False, separators=(',', ':')))
+        (ai_dir / f'{code}.json').write_text(json.dumps(a, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     (ai_dir / 'index.json').write_text(json.dumps({c: {'model': a.get('model'), 'generatedAt': a.get('generatedAt')} for c, a in analyses.items()},
-                                                  ensure_ascii=False, separators=(',', ':')))
-    page = (ROOT / 'site' / 'page.html').read_text()
+                                                  ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    page = (ROOT / 'site' / 'page.html').read_text(encoding='utf-8')
     pilot = DATA / 'madp.json'
     link = ''
     if pilot.exists():
@@ -525,7 +529,7 @@ def main():
     for old in detail_out.glob('*.json'):
         old.unlink()
     if pilot.exists():
-        codes = json.loads(pilot.read_text()).get('companies') or {}
+        codes = json.loads(pilot.read_text(encoding='utf-8')).get('companies') or {}
         for code in codes:
             f = DATA / 'madp' / f'{code}.json'
             if f.exists():
@@ -543,8 +547,8 @@ def main():
     for f in sorted((DATA / 'madp-ledger').glob('*.json')):
         (ledger_out / f.name).write_bytes(f.read_bytes())
     page = page.replace('<!-- MADP_NAV -->', '<a class="madp-nav" href="madp.html">Markov yön araştırması</a>' if link else '')
-    (OUT / 'index.html').write_text(HEAD + page.replace('<!-- MADP_LINK -->', link) + '</body></html>')
-    (OUT / '.nojekyll').write_text('')
+    (OUT / 'index.html').write_text(HEAD + page.replace('<!-- MADP_LINK -->', link) + '</body></html>', encoding='utf-8')
+    (OUT / '.nojekyll').write_text('', encoding='utf-8')
     # One small file per issuer, fetched only when its file is opened.
     prices = load('price-history.json')['companies'] if (DATA / 'price-history.json').exists() else {}
     (OUT / 'prices').mkdir(exist_ok=True)
@@ -560,7 +564,7 @@ def main():
         spl = price_checks.adjusted_splits(series, splits.get(code), price_checks.weekly_breaks(series, (flags.get(code) or {}).get('moves', [])))
         if spl:
             series = {**series, 'spl': spl}
-        (OUT / 'prices' / f'{code}.json').write_text(json.dumps(series, separators=(',', ':')))
+        (OUT / 'prices' / f'{code}.json').write_text(json.dumps(series, separators=(',', ':')), encoding='utf-8')
     # Daily Smart Money files and the (uncommitted) delayed prices.
     # data/smc is not committed: when it is absent, publish-site.sh carries the
     # files over from the previously published site.
@@ -569,26 +573,26 @@ def main():
         for old in (OUT / 'smc').glob('*.json'):
             old.unlink()
         for path in (DATA / 'smc').glob('*.json'):
-            (OUT / 'smc' / path.name).write_text(path.read_text())
+            (OUT / 'smc' / path.name).write_text(path.read_text(encoding='utf-8'))
     for path in (ROOT / 'site' / 'static').glob('*'):
         (OUT / path.name).write_bytes(path.read_bytes())
     if (DATA / 'signal-lab.json').exists():
-        lab = json.loads((DATA / 'signal-lab.json').read_text())
+        lab = json.loads((DATA / 'signal-lab.json').read_text(encoding='utf-8'))
         for x in lab['indicators']:
             x.pop('switches', None)
-        (OUT / 'signal-lab.json').write_text(json.dumps(lab, ensure_ascii=False, separators=(',', ':')))
+        (OUT / 'signal-lab.json').write_text(json.dumps(lab, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     if (DATA / 'event-study.json').exists():
-        (OUT / 'event-study.json').write_text((DATA / 'event-study.json').read_text())
+        (OUT / 'event-study.json').write_text((DATA / 'event-study.json').read_text(encoding='utf-8'))
     for name in ('event-study-events.csv', 'event-study-codebook.json', 'panel.json', 'panel-observations.csv', 'macro-lp.json'):
         if (DATA / name).exists():
-            (OUT / name).write_text((DATA / name).read_text())
+            (OUT / name).write_text((DATA / name).read_text(encoding='utf-8'))
     if (DATA / 'screens.json').exists():
-        (OUT / 'screens.json').write_text((DATA / 'screens.json').read_text())
+        (OUT / 'screens.json').write_text((DATA / 'screens.json').read_text(encoding='utf-8'))
     if (DATA / 'quant.json').exists():
-        q = json.loads((DATA / 'quant.json').read_text())
-        (OUT / 'quant.json').write_text(json.dumps({k: q[k] for k in ('generatedAt', 'asOf', 'method', 'backtest')}, separators=(',', ':')))
+        q = json.loads((DATA / 'quant.json').read_text(encoding='utf-8'))
+        (OUT / 'quant.json').write_text(json.dumps({k: q[k] for k in ('generatedAt', 'asOf', 'method', 'backtest')}, separators=(',', ':')), encoding='utf-8')
     if (DATA / 'benchmarks.json').exists():
-        (OUT / 'benchmarks.json').write_text((DATA / 'benchmarks.json').read_text())
+        (OUT / 'benchmarks.json').write_text((DATA / 'benchmarks.json').read_text(encoding='utf-8'))
     # Portfolio lab: weekly returns (TL and USD) and risk-free rates.
     import importlib.util
     spec = importlib.util.spec_from_file_location('lab_data', ROOT / 'research' / 'lab_data.py')
@@ -597,7 +601,7 @@ def main():
     bench = load('benchmarks.json')['series'] if (DATA / 'benchmarks.json').exists() else {}
     n_lab = lab.write(OUT, prices, bench)
     live = DATA / 'live.json'
-    (OUT / 'live.json').write_text(live.read_text() if live.exists() else '{}')
+    (OUT / 'live.json').write_text(live.read_text(encoding='utf-8') if live.exists() else '{}')
     print(f"{len(data['companies'])} şirket · {len(prices)} fiyat serisi · {n_lab} portföy lab serisi · {len(list((OUT / 'smc').glob('*.json')))} SMC · site/dist yazıldı")
 
 

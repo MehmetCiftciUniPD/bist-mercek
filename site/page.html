@@ -877,8 +877,9 @@ function renderCompare() {
   Promise.all(list.map(r => priceCache[r.c] || (priceCache[r.c] = fetch(`prices/${r.c}.json`).then(x => x.ok ? x.json() : null).catch(() => null)))).then(series => {
     const cut = series.filter(p => p?.brk && p.d[0] < p.brk.d).length;
     const ok = series.map((p, i) => [afterBreak(p), i]).filter(([p]) => p && p.d.length > 1);
-    if (!ok.length || !$('cmpChart')) return;
-    const start = Math.max(...ok.map(([p]) => p.d[0])), end = Math.min(...ok.map(([p]) => p.d[p.d.length - 1]));
+    if (!$('cmpChart')) return;
+    const start = ok.length ? Math.max(...ok.map(([p]) => p.d[0])) : 0, end = ok.length ? Math.min(...ok.map(([p]) => p.d[p.d.length - 1])) : 0;
+    if (!ok.length || start >= end) { $('cmpChart').innerHTML = `<p class="note">${ok.length ? 'Seçilen hisselerin ortak fiyat dönemi yok.' : 'Seçilen hisselerin fiyat serisi yok.'}</p>`; return; }
     const lines = ok.map(([p, i]) => { const pts = []; const base = lookup(p, start); p.d.forEach((d, k) => { if (d >= start && d <= end && base) pts.push([d, p.c[k] / base * 100]); }); return [pts, i]; });
     const all = lines.flatMap(([pts]) => pts.map(x => x[1])), hi = Math.max(...all) * 1.05, lo = Math.min(...all) * 0.95;
     const W = 720, H = 240, L = 46, R = 10, T = 10, B = 22, X = d => L + (d - start) / ((end - start) || 1) * (W - L - R), Y = v => T + (hi - v) / ((hi - lo) || 1) * (H - T - B);
@@ -1767,7 +1768,7 @@ function stRead() {
   ST.code = $('stCode').value.trim().toUpperCase();
   ST.cost = $('stCost').value;
 }
-function stDefaultOperand(k) { return k === 'value' ? stX(0) : Strategy.KINDS[k] ? I(k, k === 'rsi' ? 14 : 10) : P(k); }
+function stDefaultOperand(k) { return k === 'value' ? stX(0) : Strategy.KINDS[k] ? stI(k, k === 'rsi' ? 14 : 10) : stP(k); }
 
 function renderStrategy() {
   const el = $('viewStrategy');
@@ -2000,8 +2001,9 @@ async function renderSignals() {
     ${other.length ? `<ul class="plain">${other.map(i => `<li>${esc(TR[i.status] || i.status)} · <b>${esc(i.name)}</b>${i.reason ? ' · ' + esc(i.reason) : ''}</li>`).join('')}</ul>` : ''}
     <p class="note">Hiçbir dosya sessizce çıkarılmaz: değerlendirilemeyenler nedenleriyle burada listelenir.</p></details>`;
   }
-  const rest = list.filter(x => !top.includes(x));
-  html += `<details class="foot"><summary>Diğer indikatörlerin açıklamaları (${rest.length})</summary><ul class="plain">${rest.map(x => `<li id="sig-${x.id}"><b>${esc(x.name)}</b>${x.desc ? ' · ' + esc(x.desc) : ''}${x.today.length ? ` · bugün: ${x.today.slice(0, 8).map(esc).join(', ')}${x.today.length > 8 ? '…' : ''}` : ''}</li>`).join('')}</ul></details>
+  // Indicators without a 21-day test (too few signalled months) are listed too, never dropped.
+  const rest = [...list.filter(x => !top.includes(x)), ...L.indicators.filter(x => x.ok && !has(x.t21))];
+  html += `<details class="foot"><summary>Diğer indikatörlerin açıklamaları (${rest.length})</summary><ul class="plain">${rest.map(x => `<li id="sig-${x.id}"><b>${esc(x.name)}</b>${has(x.t21) ? '' : ' · sınanmadı: geçmiş yetersiz'}${x.desc ? ' · ' + esc(x.desc) : ''}${x.today.length ? ` · bugün: ${x.today.slice(0, 8).map(esc).join(', ')}${x.today.length > 8 ? '…' : ''}` : ''}</li>`).join('')}</ul></details>
   <p class="note">İndikatör kodları <a href="https://github.com/MrRakun35/NovaTrade" rel="noopener">NovaTrade</a> deposundaki QuantDinger kütüphanesinden (Apache 2.0) değiştirilmeden alındı; sınama bu sitenindir.</p>`;
   el.innerHTML = html;
   el.querySelectorAll('[data-sigsort]').forEach(b => b.addEventListener('click', () => { sigSort = b.dataset.sigsort; renderSignals(); }));
@@ -2049,7 +2051,8 @@ function trustNote(r) {
 const periodEndDate = p => { const [y, m] = p.split('/').map(Number); return new Date(Date.UTC(y + (m === 12), m === 12 ? 0 : m, 0)); };
 function valuationInputs(r) {
   const h = r.h, m = DATA.meta;
-  if (!h?.p || !has(r.px) || !has(r.mc) || r.px <= 0) return { why: 'Fiyat ya da piyasa değeri yok.' };
+  if (!h?.p) return { why: 'Mali tablo geçmişi yok.' };
+  if (!has(r.px) || !has(r.mc) || r.px <= 0) return { why: 'Fiyat ya da piyasa değeri yok.' };
   const shares = r.mc / r.px;                                     // million shares (market value in million TL)
   const annual = [...h.p].reverse().find(p => p.endsWith('/12'));
   const last = h.p[h.p.length - 1];
@@ -2427,7 +2430,8 @@ function renderFile(r) {
     const yearsHere = YEARS.filter(y => h.p.includes(y));
     const labs = yearsHere.map(y => y.slice(0, 4));
     const series = f => yearsHere.map(y => at(r, f, y));
-    ozet += `<h3>Altı yılın görünümü</h3><div class="charts">${barChart(fin ? 'Toplam varlıklar' : 'Hasılat', labs, series(fin ? 'assets' : 'revenue'))}${barChart('Net kâr (ana ortaklık)', labs, series('netIncome'))}${barChart('Özkaynaklar', labs, series('equity'))}</div>
+    if (!yearsHere.length) ozet += '<h3>Altı yılın görünümü</h3><p class="note">Yıl sonu tablosu yok; yalnızca ara dönem tabloları var.</p>';
+    else ozet += `<h3>Altı yılın görünümü</h3><div class="charts">${barChart(fin ? 'Toplam varlıklar' : 'Hasılat', labs, series(fin ? 'assets' : 'revenue'))}${barChart('Net kâr (ana ortaklık)', labs, series('netIncome'))}${barChart('Özkaynaklar', labs, series('equity'))}</div>
       <p class="note">Yıl sonu tutarları, TL. Her grafiğin ekseni ayrıdır. Tutarlar yayımlandığı yılın parasıyladır; 2023'ten itibaren enflasyon muhasebesi (TMS 29) uygulandığı için yıllar arası artışın bir kısmı fiyat etkisidir.</p>`;
 
     const stored = ANALYSES[r.c];
@@ -2759,7 +2763,8 @@ function loadPrice(r) {
   const get = priceCache[r.c] || (priceCache[r.c] = fetch(`prices/${r.c}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
   Promise.all([get, benchGet(), smcGet(r)]).then(([p, b, s]) => {
     const weekly = p?.d?.length > 1, daily = s?.bars?.d?.length > 1;
-    if (selected !== r || !(weekly || daily) || !$('priceBox')) return;
+    if (selected !== r || !$('priceBox')) return;
+    if (!(weekly || daily)) { $('priceBox').innerHTML = `<p class="note">Bu hissenin fiyat serisi yok${r.pxg ? ': ' + esc(r.pxg) : ''}.</p>`; return; }
     // Daily bars come from the Smart Money file (about six months, checked against İş Yatırım's close).
     const spans = weekly && daily ? [['w', 'Haftalık'], ['d', 'Günlük']] : null;
     const alarms = ALARMS.filter(a => a.c === r.c);
@@ -3177,7 +3182,7 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
     const bad = H.checks.filter(c => !c.ok);
     $('liveStamp').insertAdjacentHTML('beforebegin', `<details class="foot" id="health"><summary>Veri durumu: ${bad.length ? `<b style="color:var(--bad)">${bad.length} kaynak gecikmede</b>` : `${H.checks.length} kaynağın hepsi güncel`} · kontrol ${esc(new Date(H.checkedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }))}</summary><ul class="plain">${H.checks.map(c => `<li>${c.ok ? '✓' : '⚠'} ${esc(c.label)}${c.latest ? ` · son veri ${esc(new Date(c.latest.slice(0, 10)).toLocaleDateString('tr-TR'))}` : ''}${has(c.n) ? ` · ${N0.format(c.n)} kayıt` : ''}${c.problem ? ` · <b style="color:var(--bad)">${esc(c.problem)}</b>` : ''}${c.note ? ` · <span class="dash">${esc(c.note)}</span>` : ''}</li>`).join('')}</ul></details>`);
   }
-  $('foot').textContent = `Kaynaklar: ihraççı listesi KAP (${m.universeDate}); 2026/9 özetleri KAP; geçmiş tablolar ve fiyatlar İş Yatırım (toplama ${new Date(m.collectedAt).toLocaleDateString('tr-TR')}). KAP ile İş Yatırım ayrıştığında şirket "uyarı" ile işaretlenir. Eksik veri boş bırakılır, tahmin edilmez. Bu sayfa bilgi amaçlıdır; yatırım tavsiyesi değildir.`;
+  $('foot').textContent = `Kaynaklar: ihraççı listesi KAP (${m.universeDate}); 2026/9 özetleri KAP; geçmiş tablolar İş Yatırım (ilk toplama ${new Date(m.collectedAt).toLocaleDateString('tr-TR')}); kapanış fiyatları İş Yatırım (${m.priceDate ? new Date(m.priceDate).toLocaleDateString('tr-TR') : '—'}). KAP ile İş Yatırım ayrıştığında şirket "uyarı" ile işaretlenir. Eksik veri boş bırakılır, tahmin edilmez. Bu sayfa bilgi amaçlıdır; yatırım tavsiyesi değildir.`;
   renderRegister();
   $('cmpCount').textContent = CMP.length ? `(${CMP.length})` : '';
   loadLive();

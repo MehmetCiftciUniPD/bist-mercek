@@ -99,6 +99,7 @@ function boot(raw) {
   if (!codes.length) throw Error('missing data');
   const v4=data.version==='madp@4';
   document.querySelector('h1').textContent='Markov yön araştırması · '+(v4?'V4':data.version==='madp@3'?'V3':'V2');
+  if (data.version==='madp@2' && el('blend')) el('blend').insertAdjacentText('afterbegin','Gösterilen sonuçlar V2 ile hesaplandı; bu birleşim bir sonraki planlı çalışmadan itibaren kullanılır. ');
   let idx=2, live={}, panel=null, shown=PAGE, detail=null, code=null;
   const cache={};
   const requested=(window.location.hash||'').slice(1).toUpperCase();
