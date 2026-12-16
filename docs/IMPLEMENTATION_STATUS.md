@@ -527,6 +527,26 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-16 22:41 UTC (owner: review findings list; deployed 20261216-224114, verified live)
+- Fixed:
+  - Strategy builder: changing an operand's kind threw a ReferenceError (`I`/`P` instead of `stI`/`stP`).
+  - Indicator Lab: an indicator with too little history (304 Momentum Acceleration) is now listed as untested instead of disappearing.
+  - The price box gives the price-history-gaps reason (DUNYH, PKART, TERA).
+  - Compare chart: no series or no common period shows a note.
+  - Valuation says "Mali tablo geçmişi yok" when only statements are missing.
+  - QUICK and other stocks with no year-end statement: the six-year section says so.
+  - Footer: statement collection date and price date are kept apart.
+  - The MADP page notes when the results are still V2.
+  - `site.py` text IO is UTF-8 (Windows).
+- Not changed: these are local-checkout effects or data limits, not site bugs.
+  - `site/dist`, `data/smc`, `live.json` and the MADP panel/ledger are built by CI and not committed. The live site has them.
+  - The `../abd-mercek` links need the sibling site on the same origin.
+  - Holdings' empty `sc` is right: F, Z and ROE are not computed for them.
+  - 14 finance firms have no İş Yatırım statements.
+  - The foreign-flows week of 12-04 is TCMB's newest; the next is due 12-17.
+  - `meta.sig` is empty because no indicator has t ≥ 2.
+- Tests: pytest 319, Node tests, main and MADP smoke, browser checks of each fix locally and live, live regression clean.
+
 ## Round 2026-12-16 22:19 UTC (owner: significance, every BIST stock, wider US; MADP v4; deployed 20261216-221909, verified live)
 - Owner request: "istatistiksel anlamlılığı nasıl artırırız ona bak bir de bist için tüm hisselere ekle bunu abdde de kapsamı genişlet". Details are in docs/MADP.md "Version 4" and the HANDOVER entry.
 - Coverage:
