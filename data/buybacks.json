@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-16T06:31+03:00",
+ "generatedAt": "2026-12-16T17:01+03:00",
  "asOf": "2026-12-16",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1622
+  "records": 1627
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -16278,6 +16278,56 @@
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1712040",
    "ratio": 0.6817
+  },
+  "1712044": {
+   "codes": [
+    "GUBRF"
+   ],
+   "kind": "islem",
+   "date": "2026-12-16T08:51",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712044",
+   "ratio": 1.6401
+  },
+  "1712066": {
+   "codes": [
+    "BLUME"
+   ],
+   "kind": "islem",
+   "date": "2026-12-16T09:15",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712066",
+   "ratio": 2.18
+  },
+  "1712068": {
+   "codes": [
+    "ARDYZ"
+   ],
+   "kind": "islem",
+   "date": "2026-12-16T09:19",
+   "summary": "15.12.2026 Tarihli Hisse Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712068",
+   "ratio": 0.111
+  },
+  "1712079": {
+   "codes": [
+    "MNDRS"
+   ],
+   "kind": "islem",
+   "date": "2026-12-16T09:33",
+   "summary": "15 Aralık 2026 Tarihli Pay Geri Alım İşlemleri Hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712079",
+   "ratio": 0.41545
+  },
+  "1712081": {
+   "codes": [
+    "AKHAN"
+   ],
+   "kind": "islem",
+   "date": "2026-12-16T09:40",
+   "summary": "15.12.2026 Tarihinde Gerçekleştirilen Pay Geri Alım İşlemleri Hakkında.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712081",
+   "ratio": 0.03658
   }
  }
 }
