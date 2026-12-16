@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercek • Markov yön araştırması</title>
+<link rel="stylesheet" href="madp.css">
+</head>
+<body>
+<header><div class="top"><a href="./#/indikator-lab" id="home">Mercek</a><h1>Markov yön araştırması · V3</h1><button id="theme">Açık tema</button></div></header>
+<main>
+<p id="status" role="status">Sonuçlar yükleniyor…</p>
+<div id="desk" hidden>
+<section class="toolbar">
+<label>Hisse <select id="ticker"></select></label>
+<div id="periods" aria-label="İşlem günü" role="group"></div>
+<span id="stamp"></span>
+</section>
+<div class="grid">
+<section>
+<h2 id="symbol"></h2>
+<div id="price"></div>
+<div id="chart"></div>
+<div class="line" id="quote"></div>
+</section>
+<section>
+<h2 id="oddsTitle">Yön olasılıkları</h2>
+<div id="odds"></div>
+<div id="context"></div>
+</section>
+</div>
+<div class="grid">
+<section><h2 id="matchTitle">Geçmişteki benzer hareketler</h2>
+<div id="matches" class="scroll"></div>
+<p>Son 20 seansın hareketini geçmiş dönemlerle karşılaştırıyoruz. KNN aynı günleri, DTW ise iki seansa kadar kayabilen hareketleri eşleştirir. Her yöntem 100 örnek seçer. Dönemler örtüşebilir. Tablodaki yükseliş oranı gözlenen sıklıktır. Model, bu 100 örneğe 30 gözlem ağırlığında genel sınıf oranlarını ekler.</p>
+<details><summary>En yakın beş örneği incele</summary><div id="closest" class="scroll"></div></details>
+</section>
+<section><h2 id="expertTitle">Yeni modellerin tahminleri</h2><div id="experts" class="scroll"></div>
+<p id="volatility"></p></section>
+</div>
+<div class="grid">
+<section><h2>Bir günlük geçiş matrisi</h2><div id="matrix"></div></section>
+<section><h2>Örneklem dışı sonuçlar</h2><div id="quality"></div></section>
+</div>
+<section><h2 id="listTitle">Hisse karşılaştırması</h2>
+<div class="filters">
+<label>Piyasa <select id="market"><option>Tümü</option><option>BIST</option><option>ABD</option></select></label>
+<label>Sıralama <select id="sort"><option value="up">Yükseliş olasılığı</option><option value="skill">Hata azalması</option><option value="code">Hisse kodu</option></select></label>
+<label><input type="checkbox" id="only"> Anlamlı iyileşmeler (q ≤ 0,05)</label>
+</div><div class="scroll" id="list"></div></section>
+<section><h2 id="historyTitle">Geçmiş tahminler</h2><div class="scroll" id="history"></div></section>
+<section><h2>Tahmin defteri · ileriye dönük kayıt</h2><div class="scroll" id="ledger" tabindex="0" role="region" aria-label="Tahmin defteri tablosu"></div>
+<p>Her planlı çalışma o günün tahminlerini, seans kapandıktan sonra ve sonraki seans kapanmadan önce bir kez dondurur. Kayıtlar değiştirilmez, kaçan günler geriye dönük doldurulmaz. Geliştirme sırasında görülmemiş tek sınama budur; dosyalar sitede ve deponun geçmişinde açıktır.</p></section>
+<section id="panelBox" hidden><h2 id="panelTitle">Havuz modeli · likit BIST</h2>
+<div class="scroll" id="panelStats" tabindex="0" role="region" aria-label="Havuz modeli sonuçları"></div>
+<div class="grid flat"><div class="scroll" id="panelTop" tabindex="0" role="region" aria-label="En yüksek skorlu hisseler"></div><div class="scroll" id="panelBottom" tabindex="0" role="region" aria-label="En düşük skorlu hisseler"></div></div>
+<details><summary>Sıralama tanısı ve kalibrasyon</summary><div class="scroll" id="panelMore" tabindex="0" role="region" aria-label="Sıralama tanısı ve kalibrasyon"></div></details>
+<h3>Havuz modelinin tahmin defteri</h3><div class="scroll" id="panelLedger" tabindex="0" role="region" aria-label="Havuz modeli tahmin defteri"></div>
+<p>Tek bir çok sınıflı lojistik model, her vadede likit hisselerin tümüyle birlikte eğitilir; az gözlenen durumlar başka hisselerin sonuçlarından da öğrenir. Girdiler teknik göstergeler, beş durum ve hissenin kendi geçmiş oranlarıdır. Her seansta son 60 seansın ortanca işlem hacmine göre ilk 150 hisse alınır. Model 126 seansta bir, yalnızca sonucu belli olmuş gözlemlerle yeniden eğitilir. Ayarlar ilk çalıştırmadan önce sabitlendi. Günlük önbellek yalnızca bugün işlem gören hisseleri içerir; borsadan ayrılan şirketler yoktur (hayatta kalanlar yanlılığı). Toplamda 400 seanstan kısa, %65’ten büyük günlük hareketi olan seriler alınmaz; işaretli fiyat kırılmasından önceki kısım atılır. Bu süzgeçler sonraki veriyi de kullanır.</p></section>
+<details><summary>İşlem maliyeti ve benzetim</summary><div id="costs"></div></details>
+<details><summary>Kalibrasyon ve model karşılaştırması</summary><div id="calibration"></div></details>
+<details open><summary>Yöntem ve veri sınırları</summary>
+<p>Her kapanışta son 60 gözlemin oynaklığına göre yatay bandı belirliyoruz. Sınır, günlük log getiri standart sapmasının 0,35 katı ile vadenin karekökünün çarpımıdır. Yön, vade sonundaki toplam log getiriye göre belirlenir. Olasılıklar bir işlem talimatı değildir.</p>
+<p>Geçiş matrisi, önceki 60 gözleme göre standartlaştırılmış günlük hareketlerin beş sınıfını kullanır. Eşikler −1,5, −0,5, 0,5 ve 1,5’tir. Doğrudan vade tahminleri en çok 756 sonuçlanmış gözlemi kullanır. Az gözlenen dizilerin tahminleri kısa dizilerin oranlarına yaklaştırılır.</p>
+<p>İlk sürüm geçmiş oranları, Markov geçişlerini, üç günlük dizileri, oynaklık rejimini, iki lojistik regresyonu ve gradyan artırmalı ağaçları içerir. İlk 252 getiriden öğrenilen üç rejimli gizli Markov modeli yalnızca ileri filtreleme yapar. Öğrenen sınıflandırıcılar 126 gözlem arayla tekrar eğitilir. Ağırlıklar son 252 gözlemde sonucu belli olan tahminlerin logaritmik kaybına göre değişir.</p>
+<p>V3 son birleşimi geçmiş oranlar, ilk sürüm ve KNN, DTW, GARCH, EGARCH grubu arasında sonuçlanmış tahminlerin kaybına göre tartar. %15 taban ağırlık her zaman geçmiş oranlardadır; birleşim kaybettikçe geçmiş oranlara döner. Vadeler örtüştüğü için kayıp toplamı vadeye bölünür, böylece 20 günlük sonuçlar ağırlıkları daha yavaş değiştirir. Grubun içindeki ağırlıklar geçmiş kayıplarla güncellenir. DTW, KNN mesafesinde en yakın 200 aday arasından seçim yapar. Oynaklık tahminleri yön tahmini için lojistik regresyona girer.</p>
+<p>2025 ve sonrası, modelin her tahmini o gün bilinen verilerle yaptığı ileriye dönük sınamadır. Dönem içinde sonuçlanan örnekler sonraki eğitime katılır. Aynı tarihler ve örtüşen vadeler bağımsız değildir. Newey–West testi, birleşik modelle referansın Brier farkını ölçer. q, tüm hisse ve vade çiftleri için Benjamini–Hochberg düzeltmesi içerir. İlk sürümle karşılaştırmaya ayrı düzeltme uygulanır. Günlük güncellemelerde beş yıllık pencere değiştiğinde geçmiş sonuçlar yeniden hesaplanır.</p>
+<p>2025 sonrası dönem modeller geliştirilirken incelendi; bu dönemdeki karşılaştırmalar keşif niteliğindedir. Hisseler bugün işlem gören, seçilmiş büyük şirketlerdir (hayatta kalanlar örneklemi); sonuçlar piyasanın tamamına genellenemez.</p>
+<p id="source"></p>
+</details>
+<footer>Araştırma amaçlıdır. Geçmiş başarı gelecekteki getiriyi garanti etmez.</footer>
+</div>
+</main>
+<script src="madp.js"></script>
+</body></html>
