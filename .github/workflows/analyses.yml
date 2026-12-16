@@ -167,17 +167,15 @@ jobs:
           python research/screens.py || rc=$?
           [ "$rc" = 0 ] || echo "::warning::Quant ya da tarama betiği başarısız oldu (çıkış $rc)."
           exit $rc
-      - name: Markov yön araştırması (10 BIST hissesi)
-        if: needs.plan.outputs.night == 'true' || needs.plan.outputs.close == 'true'
+      - name: Markov yön araştırması (BIST ve ABD)
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 12
         env:
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
         run: |
-          test -s /tmp/mercek-daily.json.gz
           python -m pip install -q -r research/madp-requirements.txt
-          python research/madp.py
+          python research/madp.py --live
       - name: İndikatör laboratuvarı (QuantDinger kütüphanesi)
         continue-on-error: true
         timeout-minutes: 40

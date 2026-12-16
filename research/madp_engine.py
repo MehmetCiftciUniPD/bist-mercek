@@ -1,5 +1,6 @@
 """MADP research pilot. Every row t represents a decision AFTER close t."""
 import numpy as np
+from madp_patterns import matches, volatility, analogue_prob, vol_models
 from madp_scenario import scenario, simulate
 from stats import benjamini_hochberg, newey_west_t, p_two_sided
 
@@ -7,7 +8,7 @@ HORIZONS = (1, 3, 5, 10, 20)
 SPLIT = '2025-01-01'
 START, FIRST, STEP = 252, 630, 126
 NAMES = ('base', 'momentum', 'reverse', 'markov', 'sequence', 'regime',
-         'technical', 'hybrid', 'boost', 'mix')
+         'technical', 'hybrid', 'boost', 'v1', 'knn', 'dtw', 'garch', 'egarch', 'mix')
 
 
 def states(z):
@@ -66,7 +67,9 @@ def features(df):
     tech = np.column_stack([*(np.log(c/c.shift(k))/vol/k**.5 for k in (1,3,5,10,20,60)),
                             r.rolling(10).std()/vol, (c/c.rolling(60).max()-1)/vol,
                             np.log(df.v / df.v.rolling(20).mean()), (df.h-df.l)/c/vol])
-    return s, reg, np.clip(tech, -8, 8), vol.to_numpy()
+    ret = r.to_numpy()
+    return (s, reg, np.clip(tech, -8, 8), vol.to_numpy(), ret,
+            matches(ret, FIRST), volatility(ret, START, STEP))
 
 
 def targets(c, vol, h):
@@ -133,7 +136,7 @@ def combine(pred, y, h):
 
 
 def predict(df, x, h):
-    s, reg, tech, vol = x
+    s, reg, tech, vol, ret, match, sig = x
     c = df.c.to_numpy()
     f, y, band = targets(c, vol, h)
     base, _ = conditional(s*0, y, h, np.ones((len(s),3))/3, 3)
@@ -144,9 +147,13 @@ def predict(df, x, h):
     pr, _ = conditional(s + 5*reg.argmax(1), y, h, p, 35)
     full = np.column_stack([tech, reg, p, p2, p3, pr, np.eye(5)[s]])
     simple, hybrid, boost = ml(tech, full, y, h, base)
-    mix, w = combine([base,p,p3,pr,simple,hybrid,boost], y, h)
+    old, _ = combine([base,p,p3,pr,simple,hybrid,boost], y, h)
+    knn, dtw = [analogue_prob(ix, y, base, FIRST) for ix in match]
+    garch, egarch = vol_models(sig,ret,vol,y,h,base,START,FIRST,STEP)
+    extra, w = combine([knn,dtw,garch,egarch],y,h)
+    mix = .5*old + .5*extra
     trend = np.eye(3)[np.nan_to_num(np.sign(tech[:,0])).astype(int)+1]
-    pred = np.stack([base,.8*base+.2*trend,.8*base+.2*trend[:,::-1],p,p3,pr,simple,hybrid,boost,mix],1)
+    pred = np.stack([base,.8*base+.2*trend,.8*base+.2*trend[:,::-1],p,p3,pr,simple,hybrid,boost,old,knn,dtw,garch,egarch,mix],1)
     if not (np.isfinite(pred[FIRST:]).all() and np.allclose(pred[FIRST:].sum(2),1)):
         raise ValueError('invalid probabilities')
     return pred, f, y, band, n, count, w
@@ -161,7 +168,9 @@ def report(y, p, ix, h):
     log = -np.log(probs[np.arange(len(t)), :, t].clip(1e-10)).mean(0)
     skill = brier[:,0]-brier[:,-1]
     nw = newey_west_t(skill, max(5, 2*h)) if len(ix)>=60 else None
-    return dict(n=len(ix), hit=hit.tolist(), brier=brier.mean(0).tolist(),
+    delta = brier[:,9]-brier[:,-1]
+    vs_old = newey_west_t(delta, max(5,2*h)) if len(ix)>=60 else None
+    return dict(tOld=vs_old,pOld=p_two_sided(vs_old),n=len(ix), hit=hit.tolist(), brier=brier.mean(0).tolist(),
                 log=log.tolist(), t=nw, p=p_two_sided(nw))
 
 
@@ -183,7 +192,12 @@ def summarize(df, h, x, dates, market, calendar):
     quant = None if len(sample)<20 else [sample.mean(),*np.quantile(sample,[.05,.5,.95])]
     p = pred[-1,-1]
     last = [[dates[j], *pred[j,-1], int(y[j])] for j in i[-60:]]
-    return dict(h=h, scenario=scenario(df,dates,test,pred[:,-1],h,market=='BIST',calendar),
+    examples = []
+    for idx in x[5][:,-1]:
+        payoffs = np.expm1(f[idx])
+        examples.append(dict(n=len(idx),mean=payoffs.mean(),median=np.median(payoffs),
+                             up=(y[idx]==2).mean(),first=[[dates[j],dates[j+h],np.expm1(f[j])] for j in idx[:5]]))
+    return dict(h=h, neighbours=examples, scenario=scenario(df,dates,test,pred[:,-1],h,market=='BIST',calendar),
                 forecasts=pred[-1].tolist(), score=50+50*(p[2]-p[0]),
                 support=int(n[-1]), triples=int(count[-1]), band=band[-1],
                 distribution=quant, weights=w[-1].tolist(), bins=bins, recent=last,
@@ -199,7 +213,7 @@ def analyze(df, market, source, calendar):
     s, reg = x[:2]
     cnt, mat = transition(s[max(61,len(s)-757):])
     return dict(market=market, source=source, date=dates[-1], start=dates[0], rows=len(df),
-                state=int(s[-1]), regime=reg[-1].tolist(), counts=cnt.tolist(), matrix=mat.tolist(),
+                sigma=x[6][-1].tolist(),state=int(s[-1]), regime=reg[-1].tolist(), counts=cnt.tolist(), matrix=mat.tolist(),
                 bars=[[d,*v] for d,v in zip(dates[-90:],df[['o','h','l','c']].values[-90:])],
                 simulation=simulate(s[-757:],df.c.to_numpy()[-757:],mat),
                 horizons=[summarize(df,h,x,dates,market,calendar) for h in HORIZONS])
@@ -209,3 +223,5 @@ def adjust_tests(companies):
     items = [h['test'] for c in companies.values() for h in c['horizons'] if h['test']]
     for row,q in zip(items,benjamini_hochberg([r['p'] for r in items])):
         row['q'] = q
+    for row,q in zip(items,benjamini_hochberg([r['pOld'] for r in items])):
+        row['qOld'] = q

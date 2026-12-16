@@ -11,14 +11,25 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8799';
       p.on('pageerror', e => errors.push(e.message));
       await p.goto(base+'/madp.html');
       await p.waitForSelector('#chart svg', {timeout: 10000});
-      assert.equal(await p.locator('#list button').count(),2);
+      const live = process.env.MADP_LIVE === 'yes';
+      const count = await p.locator('#list button').count();
+      assert.ok(live ? count>=16 : count===2);
+      assert.equal(await p.locator('#matches tbody tr').count(),2);
+      assert.equal(await p.locator('#experts tbody tr').count(),6);
+      assert.match(await p.locator('#volatility').innerText(),/EGARCH/);
+      if (live) {
+        assert.match(await p.locator('#status').innerText(),/Veri çekimi/);
+        assert.match(await p.locator('#price').innerText(),/TSİ|kapanış/);
+      }
       assert.equal(await p.locator('#matrix tbody tr').count(),5);
-      await p.selectOption('#ticker','NVDA');
+      const tickers=await p.locator('#ticker option').allTextContents();
+      await p.selectOption('#ticker',tickers.includes('NVDA')?'NVDA':tickers.at(-1));
       await p.click('[data-idx="4"]');
       assert.match(await p.locator('#oddsTitle').innerText(),/^20 /);
       await p.selectOption('#market','BIST');
-      await p.click('[data-code="THYAO"]');
-      assert.match(await p.locator('#symbol').innerText(),/^THYAO/);
+      const first=await p.locator('#list button').first().innerText();
+      await p.locator('#list button').first().click();
+      assert.ok((await p.locator('#symbol').innerText()).startsWith(first));
       await p.evaluate(()=>document.querySelectorAll('details').forEach(el=>el.open=true));
       for (let i=0;i<2;i++) {
         assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=width);

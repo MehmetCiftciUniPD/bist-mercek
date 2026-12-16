@@ -19,6 +19,45 @@ def bars(n=890):
 
 
 class TestMadp(unittest.TestCase):
+    def test_similarity_window_and_distances(self):
+        from madp_patterns import matches, dtw
+        x=np.array([0.,1.,1.,2.,3.])
+        y=np.array([0.,1.,2.,2.,3.])
+        self.assertEqual(dtw(x,y),0.)
+        self.assertEqual(dtw(x,y,0),1.)
+        r = np.log(bars().c).diff().to_numpy()
+        neighbors=matches(r,630)
+        for row in neighbors:
+            self.assertTrue(np.all(row[630:]+20 <= np.arange(630,len(r))[:,None]-20))
+            self.assertEqual(len(set(row[-1])),100)
+
+    def test_volatility_is_causal(self):
+        from madp_patterns import volatility
+        r = np.log(bars().c).diff().to_numpy()
+        s = volatility(r)
+        self.assertTrue(np.all(s[252:]>0))
+        np.testing.assert_allclose(s[:751],volatility(r[:751]),equal_nan=True)
+        self.assertFalse(np.allclose(s[252:,0],s[252:,1]))
+
+    def test_market_hours(self):
+        from madp_market import parse
+        from datetime import datetime, timedelta, timezone
+        from zoneinfo import ZoneInfo
+        for sym,ccy,zone,h,m in [('THYAO.IS','TRY','Europe/Istanbul',18,30),
+                                 ('NVDA','USD','America/New_York',16,20)]:
+            now=datetime(2026,12,16,h,m,tzinfo=ZoneInfo(zone))
+            ts=[int((now-timedelta(days=i,hours=5)).timestamp()) for i in range(759,-1,-1)]
+            chart=dict(meta=dict(symbol=sym,currency=ccy,regularMarketPrice=1.,regularMarketTime=ts[-1]),
+                       timestamp=ts,indicators={'quote':[{k:[1.]*760 for k in ('open','high','low','close','volume')}]})
+            a,q=parse(chart,sym,now-timedelta(minutes=1))
+            b,_=parse(chart,sym,now)
+            self.assertEqual(len(a['d']),759)
+            self.assertEqual(len(b['d']),760)
+            self.assertEqual(q['t'],ts[-1])
+            chart['meta']['currency']='XXX'
+            with self.assertRaises(ValueError):
+                parse(chart,sym,now)
+
     def test_matrix_rows(self):
         s=model.states(np.array([-2,-1.5,-.5,.5,1.5,2]))
         np.testing.assert_array_equal(s,[0,1,2,2,3,4])

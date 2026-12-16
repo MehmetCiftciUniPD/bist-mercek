@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="madp.css">
 </head>
 <body>
-<header><div class="top"><a href="./#/indikator-lab" id="home">Mercek</a><h1>Markov yön araştırması</h1><button id="theme">Açık tema</button></div></header>
+<header><div class="top"><a href="./#/indikator-lab" id="home">Mercek</a><h1>Markov yön araştırması · V2</h1><button id="theme">Açık tema</button></div></header>
 <main>
 <p id="status" role="status">Sonuçlar yükleniyor…</p>
 <div id="desk" hidden>
@@ -19,6 +19,7 @@
 <div class="grid">
 <section>
 <h2 id="symbol"></h2>
+<div id="price"></div>
 <div id="chart"></div>
 <div class="line" id="quote"></div>
 </section>
@@ -27,6 +28,15 @@
 <div id="odds"></div>
 <div id="context"></div>
 </section>
+</div>
+<div class="grid">
+<section><h2 id="matchTitle">Geçmişteki benzer hareketler</h2>
+<div id="matches" class="scroll"></div>
+<p>Son 20 seansın hareketini geçmiş dönemlerle karşılaştırıyoruz. KNN aynı günleri, DTW ise iki seansa kadar kayabilen hareketleri eşleştirir. Her yöntem 100 örnek seçer. Dönemler örtüşebilir. Tablodaki yükseliş oranı gözlenen sıklıktır. Model, bu 100 örneğe 30 gözlem ağırlığında genel sınıf oranlarını ekler.</p>
+<details><summary>En yakın beş örneği incele</summary><div id="closest" class="scroll"></div></details>
+</section>
+<section><h2 id="expertTitle">Yeni modellerin tahminleri</h2><div id="experts" class="scroll"></div>
+<p id="volatility"></p></section>
 </div>
 <div class="grid">
 <section><h2>Bir günlük geçiş matrisi</h2><div id="matrix"></div></section>
@@ -44,8 +54,9 @@
 <details open><summary>Yöntem ve veri sınırları</summary>
 <p>Her kapanışta son 60 gözlemin oynaklığına göre yatay bandı belirliyoruz. Sınır, günlük log getiri standart sapmasının 0,35 katı ile vadenin karekökünün çarpımıdır. Yön, vade sonundaki toplam log getiriye göre belirlenir. Olasılıklar bir işlem talimatı değildir.</p>
 <p>Geçiş matrisi, önceki 60 gözleme göre standartlaştırılmış günlük hareketlerin beş sınıfını kullanır. Eşikler −1,5, −0,5, 0,5 ve 1,5’tir. Doğrudan vade tahminleri en çok 756 sonuçlanmış gözlemi kullanır. Az gözlenen dizilerin tahminleri kısa dizilerin oranlarına yaklaştırılır.</p>
-<p>Birleşik model, geçmiş oranları, Markov geçişlerini, üç günlük dizileri, oynaklık rejimini, iki lojistik regresyonu ve gradyan artırmalı ağaçları içerir. İlk 252 getiriden öğrenilen üç rejimli gizli Markov modeli yalnızca ileri filtreleme yapar. Öğrenen sınıflandırıcılar 126 gözlem arayla tekrar eğitilir. Ağırlıklar son 252 gözlemde sonucu belli olan tahminlerin logaritmik kaybına göre değişir.</p>
-<p>2025 ve sonrası, modelin her tahmini o gün bilinen verilerle yaptığı ileriye dönük sınamadır. Dönem içinde sonuçlanan örnekler sonraki eğitime katılır. Aynı tarihler ve örtüşen vadeler bağımsız değildir. Newey–West testi, birleşik modelle referansın Brier farkını ölçer. q, tüm hisse ve vade çiftleri için Benjamini–Hochberg düzeltmesi içerir.</p>
+<p>İlk sürüm geçmiş oranları, Markov geçişlerini, üç günlük dizileri, oynaklık rejimini, iki lojistik regresyonu ve gradyan artırmalı ağaçları içerir. İlk 252 getiriden öğrenilen üç rejimli gizli Markov modeli yalnızca ileri filtreleme yapar. Öğrenen sınıflandırıcılar 126 gözlem arayla tekrar eğitilir. Ağırlıklar son 252 gözlemde sonucu belli olan tahminlerin logaritmik kaybına göre değişir.</p>
+<p>Yeni sürüm ilk modele %50, KNN, DTW, GARCH ve EGARCH grubuna toplam %50 ağırlık verir. Bu grubun içindeki ağırlıklar geçmiş kayıplarla güncellenir. DTW, KNN mesafesinde en yakın 200 aday arasından seçim yapar. Oynaklık tahminleri yön tahmini için lojistik regresyona girer.</p>
+<p>2025 ve sonrası, modelin her tahmini o gün bilinen verilerle yaptığı ileriye dönük sınamadır. Dönem içinde sonuçlanan örnekler sonraki eğitime katılır. Aynı tarihler ve örtüşen vadeler bağımsız değildir. Newey–West testi, birleşik modelle referansın Brier farkını ölçer. q, tüm hisse ve vade çiftleri için Benjamini–Hochberg düzeltmesi içerir. İlk sürümle karşılaştırmaya ayrı düzeltme uygulanır. Günlük güncellemelerde beş yıllık pencere değiştiğinde geçmiş sonuçlar yeniden hesaplanır.</p>
 <p id="source"></p>
 </details>
 <footer>Araştırma amaçlıdır. Geçmiş başarı gelecekteki getiriyi garanti etmez.</footer>

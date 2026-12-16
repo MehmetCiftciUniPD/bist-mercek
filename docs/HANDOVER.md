@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-16 · Codex · MADP v2
+
+- The scheduled workflow runs madp.py --live on normal Mercek refreshes. Generated data/madp.json is served by site.py and links from the analysis menu and Indicator Lab. Per-symbol close date and delayed quote are distinct. See docs/MADP.md for the two-market data safeguards and v1 comparison.
+- A release must test the actual snapshot as well as the offline fixture. Run MADP_LIVE=yes with tests/frontend/madp-smoke.cjs and a served site/dist.
+
 ## 2026-12-16 · Codex · Markov direction pilot
 
 - See docs/MADP.md. Daily cache input, separate archived two-market study. Optional Indicator Lab link appears only with a generated data/madp.json. Keep the private app unchanged. The archival forecast is not a live signal.

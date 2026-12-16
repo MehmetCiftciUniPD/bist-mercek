@@ -14,3 +14,5 @@ table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:ri
 #matrix td{text-align:center;border:2px solid var(--pane);padding:10px 3px}#matrix thead th{text-align:center}#matrix tr.active th{color:var(--accent)}summary{cursor:pointer;font-weight:600}footer{margin:16px 0 36px}
 @media(max-width:940px){.grid{grid-template-columns:1fr;gap:0}#stamp{margin:0}.top,main{padding:0 12px}section,details,.toolbar{padding:13px}.top{gap:9px}.top a{font-size:18px}h1{font-size:14px}.top button{font-size:12px;padding:5px}.filters{gap:8px}}
 @media(max-width:540px){td,.num{font-size:12px}th{font-size:12px}td,th{padding:7px 3px}#matrix td{font-size:11px;padding:10px 1px}.prob strong{font-size:19px}#periods button{padding:5px 7px;font-size:13px}#stamp{font-size:13px}.top{padding:8px 10px;gap:6px}#matrix th{font-size:11px}#matrix{overflow-x:auto}#calibration,#costs{overflow-x:auto}#context,#quality{overflow-x:auto}.line{gap:4px;font-size:12px}}
+
+#price{color:var(--muted);font-size:14px;margin-bottom:8px}#closest table{margin-top:12px}#matches td,#experts td{font-size:13px}#experts tbody tr:last-child th{color:var(--accent)}
