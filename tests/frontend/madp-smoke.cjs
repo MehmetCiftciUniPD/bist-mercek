@@ -15,7 +15,8 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8799';
       const count = await p.locator('#list button').count();
       assert.ok(live ? count>=16 : count===2);
       assert.equal(await p.locator('#matches tbody tr').count(),2);
-      assert.equal(await p.locator('#experts tbody tr').count(),6);
+      assert.equal(await p.locator('#experts tbody tr').count(),7);
+      assert.match(await p.locator('#ledger').innerText(),/Defter|kayıt/);
       assert.match(await p.locator('#volatility').innerText(),/EGARCH/);
       if (live) {
         assert.match(await p.locator('#status').innerText(),/Veri çekimi/);

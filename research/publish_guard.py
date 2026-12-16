@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROW_DROP = 0.10
 FILE_DROP = 0.20
-DIRS = ('co', 'prices', 'smc', 'ai', 'lab')
+DIRS = ('co', 'prices', 'smc', 'ai', 'lab', 'madp-ledger')
 
 
 def rows(doc):

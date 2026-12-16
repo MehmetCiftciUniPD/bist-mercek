@@ -94,6 +94,63 @@ class TestMadp(unittest.TestCase):
         np.testing.assert_allclose(q[model.FIRST+9],[.4,.2,.4])
         self.assertGreater(w[model.FIRST+10,0],.5)
 
+    def test_anchor_takes_the_floor_and_overlap_slows_learning(self):
+        a,b,c=(np.tile(v,(800,1)) for v in ([.1,.2,.7],[.7,.2,.1],[.3,.4,.3]))
+        y=np.full(800,2)
+        _,w=model.combine([a,b,c],y,10,anchor=1)
+        np.testing.assert_allclose(w[model.FIRST],[.85/3,.85/3+.15,.85/3])
+        self.assertGreaterEqual(w[:,1].min(),.15-1e-12)
+        _,fast=model.combine([a,b,c],y,10)
+        _,slow=model.combine([a,b,c],y,10,overlap=True)
+        self.assertGreater(fast[-1,0],slow[-1,0])
+        self.assertGreater(slow[-1,0],slow[-1,2])
+
+    @unittest.skipUnless(importlib.util.find_spec('sklearn'),'optional ML dependencies')
+    def test_panel_is_causal_and_keeps_the_liquid_top(self):
+        import madp_panel as panel
+        rng=np.random.default_rng(7)
+        raws,cut={},19800
+        for i in range(14):
+            n=900-10*i
+            c=100*np.exp(rng.normal(0,.02,n).cumsum())
+            v=rng.integers(1000,5000,n).astype(float)*(i+1)
+            raws[f'S{i}']=dict(d=list(range(19000+10*i,19000+10*i+n)),c=c,v=v)
+        def build(shift):
+            out={}
+            for k,r in raws.items():
+                later=np.array(r['d'])>=cut
+                c=r['c'].copy()
+                if shift:
+                    c[later]*=np.linspace(1,3,later.sum())
+                out[k]=panel.stock(dict(d=r['d'],o=c,h=c*1.01,l=c*.99,c=c,v=r['v'],craw=c))
+            return out
+        data,moved=build(False),build(True)
+        old_top=panel.TOP
+        panel.TOP=8
+        try:
+            for src in (data,):
+                cal=np.unique(np.concatenate([x['day'] for x in src.values()]))
+                codes,keep=panel.universe(src,cal)
+                self.assertTrue((keep.sum(0)<=8).all())
+                # The largest traded value wins the cut on every session where it is warm.
+                self.assertTrue(keep[codes.index('S13')][cal>=data['S13']['day'][panel.WARM]].all())
+            for h in (1,5):
+                outs=[]
+                for src in (data,moved):
+                    cal=np.unique(np.concatenate([x['day'] for x in src.values()]))
+                    codes,keep=panel.universe(src,cal)
+                    rows,predicted,_=panel.predictions(src,cal,codes,keep,h)
+                    outs.append((rows,predicted))
+                (a,pa),(b,pb)=outs
+                ea,eb=a['day']<cut,b['day']<cut
+                self.assertTrue(pa[ea].any())
+                np.testing.assert_array_equal(a['day'][ea],b['day'][eb])
+                np.testing.assert_array_equal(pa[ea],pb[eb])
+                np.testing.assert_allclose(a['panel'][ea],b['panel'][eb],rtol=0,atol=1e-10)
+                np.testing.assert_allclose(a['panel'].sum(1),1)
+        finally:
+            panel.TOP=old_top
+
     @unittest.skipUnless(importlib.util.find_spec('sklearn'),'optional ML dependencies')
     def test_future_changes_do_not_change_forecasts(self):
         from threadpoolctl import threadpool_limits

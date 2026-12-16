@@ -55,3 +55,43 @@ Run `python research/madp.py --live` after installing the requirements. This is 
 * Conditional volatilities are one-step forecasts from GARCH(1,1) and asymmetric EGARCH(1,1). Zero conditional mean, a variance target from the first 252 returns and Gaussian quasi-likelihood over fixed parameter grids. Select coefficients every 126 days using losses available through each selection date. Fit separate regularized logistic models to volatility and standardized shocks for each horizon.
 * The original composite is preserved at index 9. The updated composite assigns half its weight to v1 and half to the four new forecasts, whose relative weights use recent matured log losses. Report BH-corrected comparisons versus v1 and base rates separately. The pre-existing 2025 evaluation period was examined during development. Treat v2 comparisons on that period as exploratory.
 * Historical rerun on the same 18 stocks had mean Brier 0.663327 versus 0.663852 for v1. 63 of 90 pairs improved and none survived the paired comparison versus v1 at adjusted 5%. A rolling live rebuild can differ as history, revisions and sample membership change.
+
+## Version 3: forecast ledger, base-anchored blend, pooled model
+
+The 2025+ period was examined while versions 1 and 2 were built, so comparisons on it are exploratory. Version 3 adds a test development cannot have seen, and a fallback for when the blend does not help.
+
+* **Forecast ledger** (`research/madp_ledger.py`, `data/madp-ledger/<kind>-YYYY-MM.json`, one forecast date per line).
+  * Every `--live` run freezes the final and base-rate probabilities (per thousand) and the flat band for each stock's latest completed session. It also stores the model version, a hash of the model source and the recording time.
+  * An entry is recorded only between the regular close of its date and the regular close of the next weekday session (Istanbul 18:10, New York 16:00).
+    * A full holiday only makes this stricter. A half-day close leaves a few hours more.
+    * The forecast itself never sees the next bar: bars are complete only after 18:30 / 16:20.
+    * Missed days are not backfilled.
+  * A frozen entry is never replaced. Its outcome is filled once, against the frozen band, when h + 5 further traded bars of the same total-return series exist. The five confirmation bars stop a provisional last close from being frozen.
+  * Some outcomes are void (y = −1), counted separately and not scored:
+    * `jump`: the window has a daily move of 40% or more. An unadjusted split looks like this, and BIST limits are ±10%.
+    * `missing`: the date or the stock left the series, and the entry is more than 1.5 h + 30 calendar days old.
+  * `save` refuses any change to existing entries or filled outcomes.
+  * Each month file stores a running entry count, and months must be contiguous, so a lost month in the middle is refused.
+  * A ledger shorter than the count in the previous snapshot aborts the run.
+  * Non-live `madp.py` runs carry the snapshot's ledger summary forward. `madp_panel.py --no-ledger` refuses to write the default snapshot.
+  * Temporary files are written outside the ledger folder.
+  * `madp-ledger/` is in the publish guard's directory list.
+  * The summary in `madp.json` → `ledger` gives settled, pending and void counts, Brier and hit rate against base rates, and a Newey–West t of the date-averaged Brier difference (max(5, 2h) lags). The t is reported only from 60 forecast dates. BH q is computed across every market and horizon of that ledger.
+  * The files are published under `madp-ledger/` and in the git history.
+* **Anchored blend** (`combine(..., anchor=0, overlap=True)`). The final forecast weighs base rates, v1 and the KNN/DTW/GARCH/EGARCH group by exponential weights on matured log loss over 252 rows.
+  * The 15% floor sits on base rates instead of being spread evenly, so a blend that keeps losing returns toward trailing frequencies.
+  * Losses are divided by h, because 252 overlapping h-day labels hold about 252/h outcomes.
+  * v1 is unchanged.
+  * On the cached BIST pilot (test 2025+), the mean Brier of the final blend went from 0.6801 to 0.6762 at 20 days and from 0.6753 to 0.6736 at 10 days, against 0.6732 and 0.6730 for base rates. It was essentially unchanged at 1–5 days. The fallback limits damage; it does not create skill.
+* **Pooled model** (`research/madp_panel.py` → `data/madp-panel.json`, after `daily-prices.py` and `price_checks.py`). One multinomial logistic per horizon (C = 0.05, standardised inputs) on all liquid BIST stocks together.
+  * Inputs at close t: the ten technical features, the five-state one-hot, and the stock's own trailing base and first-order Markov rates (log).
+  * Universe: on each session, the 150 stocks with the highest trailing 60-session median raw traded value among series with at least 312 traded bars.
+  * Refits on the market calendar every 126 sessions from session 630, on rows whose label matured before the refit session.
+  * Evaluation:
+    * Brier against base and Markov rates.
+    * Loss differences averaged per date, then a Newey–West t with max(5, 2h) lags. BH is applied across the five horizons.
+    * A gross quintile ranking diagnostic: the next-session close entry over h bars, without costs, limits or capacity. It is not a backtest.
+  * Latest forecasts enter the ledger as kind `panel`.
+  * The cache holds only current listings, so delisted stocks are missing (survivorship). Three whole-series filters also use later data: series with a daily move above 65% are skipped, series need 400 traded bars in total, and `price_checks.trim` starts a series after its last flagged break. Settings were fixed before the first run.
+  * First run (cache 2026-12-11, 549 series, test 2025+): Brier base → panel was 0.6672 → 0.6635 (1 day, q 0.017), 0.6683 → 0.6639 (3, q 0.002), 0.6694 → 0.6656 (5, q 0.026), 0.6733 → 0.6713 (10, q 0.42) and 0.6823 → 0.6784 (20, q 0.42). Up-probabilities above 40% at 10–20 days were overconfident. The quintile spread was not significant at any horizon.
+

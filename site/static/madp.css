@@ -16,3 +16,4 @@ table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:ri
 @media(max-width:540px){td,.num{font-size:12px}th{font-size:12px}td,th{padding:7px 3px}#matrix td{font-size:11px;padding:10px 1px}.prob strong{font-size:19px}#periods button{padding:5px 7px;font-size:13px}#stamp{font-size:13px}.top{padding:8px 10px;gap:6px}#matrix th{font-size:11px}#matrix{overflow-x:auto}#calibration,#costs{overflow-x:auto}#context,#quality{overflow-x:auto}.line{gap:4px;font-size:12px}}
 
 #price{color:var(--muted);font-size:14px;margin-bottom:8px}#closest table{margin-top:12px}#matches td,#experts td{font-size:13px}#experts tbody tr:last-child th{color:var(--accent)}
+h3{font:600 15px/1.3 'IBM Plex Sans Condensed',system-ui,sans-serif;margin:16px 0 8px}.grid.flat{gap:24px}#panelBox details{border:0;padding:0;margin-top:14px}

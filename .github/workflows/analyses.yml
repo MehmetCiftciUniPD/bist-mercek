@@ -175,7 +175,15 @@ jobs:
           OMP_NUM_THREADS: '1'
         run: |
           python -m pip install -q -r research/madp-requirements.txt
-          python research/madp.py --live
+          # Each script settles and extends its own append-only ledger (data/madp-ledger); one failing does not skip the other.
+          rc=0
+          python research/madp.py --live || rc=$?
+          if [ -f /tmp/mercek-daily.json.gz ]; then
+            python research/madp_panel.py || rc=$?
+          else
+            echo "::warning::Günlük önbellek yok; MADP havuz modeli çalışmadı."
+          fi
+          exit $rc
       - name: İndikatör laboratuvarı (QuantDinger kütüphanesi)
         continue-on-error: true
         timeout-minutes: 40
@@ -260,7 +268,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Add each file that exists: one missing path (notify-state.json before Telegram is set up)
           # makes a single `git add` fail and nothing gets committed.
-          for f in data/madp.json data/ai-analyses.json data/ai-analyses.meta.json data/market-latest.json data/scorecard.json data/price-history.json data/price-history-gaps.json data/price-history-gaps.meta.json data/smc-summary.json data/benchmarks.json data/buybacks.json data/fund-transfers.json data/fund-holdings.json data/insider-trades.json data/daily-summary.json data/market-events.json data/spk-actions.json data/broker-reports.json data/broker-reports.meta.json data/broker-calls.json data/broker-calls.meta.json data/foreks-reports.json data/foreign-ratios.json data/broker-scorecard.json data/health.json data/takas.json data/foreign-flows.json data/quant.json data/liquidity.json data/screens.json data/signal-lab.json data/event-study.json data/event-study-events.csv data/event-study-codebook.json data/panel.json data/panel-observations.csv data/macro-lp.json data/tr-macro.json data/price-anomalies.json data/statement-registry.json data/history.json data/statement-updates.json data/validation-report.json data/data-confidence.json data/share-history.json data/splits.json data/notify-state.json data/run-plan.json; do
+          for f in data/madp.json data/madp-panel.json data/madp-ledger data/ai-analyses.json data/ai-analyses.meta.json data/market-latest.json data/scorecard.json data/price-history.json data/price-history-gaps.json data/price-history-gaps.meta.json data/smc-summary.json data/benchmarks.json data/buybacks.json data/fund-transfers.json data/fund-holdings.json data/insider-trades.json data/daily-summary.json data/market-events.json data/spk-actions.json data/broker-reports.json data/broker-reports.meta.json data/broker-calls.json data/broker-calls.meta.json data/foreks-reports.json data/foreign-ratios.json data/broker-scorecard.json data/health.json data/takas.json data/foreign-flows.json data/quant.json data/liquidity.json data/screens.json data/signal-lab.json data/event-study.json data/event-study-events.csv data/event-study-codebook.json data/panel.json data/panel-observations.csv data/macro-lp.json data/tr-macro.json data/price-anomalies.json data/statement-registry.json data/history.json data/statement-updates.json data/validation-report.json data/data-confidence.json data/share-history.json data/splits.json data/notify-state.json data/run-plan.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then

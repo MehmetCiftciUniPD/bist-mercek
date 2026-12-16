@@ -3,6 +3,7 @@ import argparse
 import gzip
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 
@@ -11,10 +12,13 @@ import pandas as pd
 from threadpoolctl import threadpool_limits
 
 import dividends
+import madp_ledger
 import price_checks
-from madp_engine import NAMES, SPLIT, analyze, adjust_tests
+from madp_engine import HORIZONS, NAMES, SPLIT, analyze, adjust_tests
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = 'madp@3'
+SOURCES = ('madp.py','madp_engine.py','madp_patterns.py','madp_market.py','dividends.py','price_checks.py')
 BIST = 'THYAO GARAN AKBNK KCHOL BIMAS PGSUS TCELL ASELS TUPRS EREGL'.split()
 US = 'NVDA AAPL MSFT AMD AMZN META GOOGL TSLA PLTR AVGO'.split()
 ARCHIVE = 'https://github.com/elfakb/Historical-Stock-Data-Analysis/blob/9df9aadadadb89aaa9cbaf9ea8a6f31eee79a9ee/data/'
@@ -57,6 +61,27 @@ def work(item):
         return code, analyze(df,market,source,calendar)
 
 
+def update_ledger(root, prior, queue, result, now=None):
+    """Settle matured entries, freeze today's forecasts once, and summarise the prospective record.
+    A ledger with fewer entries than the last snapshot reported is never restarted silently."""
+    now = now or datetime.now(timezone.utc)
+    db = madp_ledger.open_db(root,'stock',prior)
+    frames = {q[0]:q[1] for q in queue}
+    def lookup(code):
+        df = frames.get(code)
+        return None if df is None else (df.index.strftime('%Y-%m-%d').tolist(), df.c.to_numpy())
+    madp_ledger.settle(db,lookup,HORIZONS,now.date().isoformat())
+    engine = madp_ledger.fingerprint(*(ROOT/'research'/f for f in SOURCES))
+    at = now.isoformat(timespec='seconds')
+    for code,c in result.items():
+        if madp_ledger.window_open(c['date'],c['market'],now):
+            hs = c['horizons']
+            madp_ledger.record(db,c['date'],code,madp_ledger.entry(c['market'],VERSION,engine,at,[h['band'] for h in hs],
+                               [h['forecasts'][-1] for h in hs],[h['forecasts'][0] for h in hs]))
+    madp_ledger.save(root,'stock',db)
+    return madp_ledger.summary(db,HORIZONS)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--cache',type=Path,default=Path('/tmp/mercek-daily.json.gz'))
@@ -67,10 +92,11 @@ def main():
     parser.add_argument('--symbols',nargs='+')
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--out',type=Path,default=ROOT/'data/madp.json')
+    parser.add_argument('--ledger',type=Path,default=ROOT/'data/madp-ledger',help='append-only forecast ledger (--live only)')
     args = parser.parse_args()
     if args.archive and not args.csv:
         parser.error('--archive requires --csv')
-    quotes, fetched = {}, None
+    quotes, fetched, prior = {}, None, {}
     if args.live:
         if args.csv or args.cutoff or args.symbols:
             parser.error('--live uses the full pilot and latest completed sessions')
@@ -119,8 +145,14 @@ def main():
             c['quote'] = quotes.get(code)
             print(code, c['date'], 'close',round(c['bars'][-1][-1],4),flush=True)
     adjust_tests(result)
-    doc = dict(version='madp@2',fetchedAt=fetched,models=NAMES, split=SPLIT, archive=bool(args.csv),
-               skipped=skipped,companies=result)
+    if args.live:
+        ledger = update_ledger(args.ledger, prior, queue, result)
+    else:
+        # A research run must not erase the count that guards the ledger against a silent restart.
+        old = json.loads(args.out.read_text()) if args.out.exists() else {}
+        ledger = old.get('ledger')
+    doc = dict(version=VERSION,fetchedAt=fetched,models=NAMES, split=SPLIT, archive=bool(args.csv),
+               skipped=skipped,ledger=ledger,companies=result)
     def rounded(x):
         if isinstance(x,dict):
             return {k:rounded(v) for k,v in x.items()}

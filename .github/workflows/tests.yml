@@ -63,7 +63,7 @@ jobs:
           mkdir -p /tmp/pw
           (cd /tmp/pw && npm init -y >/dev/null && npm i -q playwright@1.63.0 && npx playwright install --only-shell chromium)
           python -m pip install -q -r research/madp-requirements.txt
-          python -m unittest discover -s tests -p test_madp.py
+          python -m unittest discover -s tests -p "test_madp*.py"
           node tests/frontend/madp.test.cjs
           python tests/madp_fixture.py /tmp/madp-input
           python research/madp.py --csv /tmp/madp-input --symbols THYAO NVDA --out /tmp/madp-input/madp.json

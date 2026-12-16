@@ -122,16 +122,24 @@ def ml(tech, full, y, h, base):
     return out
 
 
-def combine(pred, y, h):
-    """Use only previously matured forecasts. Shrink recent loss weights toward equal."""
+def combine(pred, y, h, anchor=None, overlap=False):
+    """Use only previously matured forecasts. Shrink recent loss weights toward equal.
+
+    anchor: the 15% floor goes to this model (the base rate) instead of being spread evenly, so a
+    blend that keeps losing falls back toward trailing frequencies. overlap: divide the loss sums by h,
+    because h-day labels overlap and 252 rows hold only about 252/h independent outcomes."""
     p = np.stack(pred, axis=1)
     loss = np.zeros(p.shape[:2])
     ix = np.arange(FIRST, len(y)-h)
     loss[ix+h] = -np.log(p[ix, :, y[ix]].clip(1e-10))
     cum = loss.cumsum(0)
     cum[252:] -= cum[:-252].copy()
-    w = np.exp(-.12*(cum - cum.min(1, keepdims=True)))
-    w = .85*w/w.sum(1, keepdims=True) + .15/len(pred)
+    w = np.exp(-(.12/h if overlap else .12)*(cum - cum.min(1, keepdims=True)))
+    w = .85*w/w.sum(1, keepdims=True)
+    if anchor is None:
+        w += .15/len(pred)
+    else:
+        w[:, anchor] += .15
     return (w[:, :, None] * p).sum(1), w
 
 
@@ -151,12 +159,13 @@ def predict(df, x, h):
     knn, dtw = [analogue_prob(ix, y, base, FIRST) for ix in match]
     garch, egarch = vol_models(sig,ret,vol,y,h,base,START,FIRST,STEP)
     extra, w = combine([knn,dtw,garch,egarch],y,h)
-    mix = .5*old + .5*extra
+    # v3: the final blend weighs base, v1 and the new models on matured losses, anchored on base.
+    mix, blend = combine([base,old,extra],y,h,anchor=0,overlap=True)
     trend = np.eye(3)[np.nan_to_num(np.sign(tech[:,0])).astype(int)+1]
     pred = np.stack([base,.8*base+.2*trend,.8*base+.2*trend[:,::-1],p,p3,pr,simple,hybrid,boost,old,knn,dtw,garch,egarch,mix],1)
     if not (np.isfinite(pred[FIRST:]).all() and np.allclose(pred[FIRST:].sum(2),1)):
         raise ValueError('invalid probabilities')
-    return pred, f, y, band, n, count, w
+    return pred, f, y, band, n, count, w, blend
 
 
 def report(y, p, ix, h):
@@ -175,7 +184,7 @@ def report(y, p, ix, h):
 
 
 def summarize(df, h, x, dates, market, calendar):
-    pred, f, y, band, n, count, w = predict(df, x, h)
+    pred, f, y, band, n, count, w, blend = predict(df, x, h)
     i = np.arange(FIRST, len(df)-h)
     pre = i[dates[i+h] < SPLIT]
     test = i[dates[i] >= SPLIT]
@@ -200,7 +209,7 @@ def summarize(df, h, x, dates, market, calendar):
     return dict(h=h, neighbours=examples, scenario=scenario(df,dates,test,pred[:,-1],h,market=='BIST',calendar),
                 forecasts=pred[-1].tolist(), score=50+50*(p[2]-p[0]),
                 support=int(n[-1]), triples=int(count[-1]), band=band[-1],
-                distribution=quant, weights=w[-1].tolist(), bins=bins, recent=last,
+                distribution=quant, weights=w[-1].tolist(), blend=blend[-1].tolist(), bins=bins, recent=last,
                 pre=report(y,pred,pre,h), test=report(y,pred,test,h),
                 first=dates[test[0]] if len(test) else None, last=dates[test[-1]] if len(test) else None)
 

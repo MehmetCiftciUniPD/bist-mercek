@@ -518,6 +518,18 @@ def main():
         link = '<p class="note"><a href="madp.html">Markov yön araştırması</a> · 1, 3, 5, 10 ve 20 günlük olasılıklar</p>'
     else:
         (OUT / 'madp.json').unlink(missing_ok=True)
+    # The pooled model and the append-only forecast ledger are published as they are (auditable).
+    panel = DATA / 'madp-panel.json'
+    if pilot.exists() and panel.exists():
+        (OUT / 'madp-panel.json').write_bytes(panel.read_bytes())
+    else:
+        (OUT / 'madp-panel.json').unlink(missing_ok=True)
+    ledger_out = OUT / 'madp-ledger'
+    ledger_out.mkdir(exist_ok=True)
+    for old in ledger_out.glob('*.json'):
+        old.unlink()
+    for f in sorted((DATA / 'madp-ledger').glob('*.json')):
+        (ledger_out / f.name).write_bytes(f.read_bytes())
     page = page.replace('<!-- MADP_NAV -->', '<a class="madp-nav" href="madp.html">Markov yön araştırması</a>' if link else '')
     (OUT / 'index.html').write_text(HEAD + page.replace('<!-- MADP_LINK -->', link) + '</body></html>')
     (OUT / '.nojekyll').write_text('')
