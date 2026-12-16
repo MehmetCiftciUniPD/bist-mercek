@@ -527,6 +527,12 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-16 18:21 UTC (scheduled; health only: Codex released MADP)
+- Codex released MADP v2 to BIST at 18:00 UTC (rollback stamp 20261216-180026; HANDOVER entry "MADP v2"). Per the round rule, no new work this round.
+- After that release the live BIST site is clean in every `[role=tab]` view at 1440 light and dark, 1024 and 390 dark and light: axe 0, no overflow, no console errors.
+- The `analyses.yml` change only adds a continue-on-error `madp.py --live` step and `data/madp.json` to the commit list. The close-duty unmark step is unchanged.
+- BIST health 33/34 only because today's 16:40 close duty has not started yet (no scheduled run since 14:53). ABD: no run since 09:52; its next close slot is 22:17 and picks up Yahoo's now-filled 12-15 bar.
+
 ## Round 2026-12-16 15:21 UTC (scheduled; health only, no release)
 - Yahoo has now filled the 12-15 daily bar (SPY close 688.57), about 22 h after the session; the next ABD close run (22:17 slot) picks it up, and `unpricedBars` should then be empty.
 - BIST: noon run at 13:36 (republished 14:10), another at 14:53; no failures.
