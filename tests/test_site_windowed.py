@@ -55,8 +55,9 @@ def test_last_split_is_the_latest_real_share_change(site):
 def test_list_card_keeps_only_what_the_list_reads(site):
     card = {'t': 'industrial', 'year': '2026/9', 'f': {'n': 9, 'score': 7, 'items': [{'k': 'roa'}]},
             'z': {'z': 2.9, 'zone': 'safe', 'parts': [1, 2]}, 'lev': {'ratio': 1.2, 'netDebt': 5}, 'magic': {'yield': 0.1},
-            'dupont': {'roe': 0.2, 'margin': 0.1}, 'val': {'pe': 9}}
+            'dupont': {'roe': 0.2, 'margin': 0.1}, 'val': {'pe': 9}, 'equityAssets': 0.6, 'netDebtEquity': 0.4}
     assert site.list_card(card) == {'f': {'n': 9, 'score': 7}, 'z': {'z': 2.9, 'zone': 'safe'}, 'lev': {'ratio': 1.2},
-                                    'dupont': {'roe': 0.2}}
+                                    'dupont': {'roe': 0.2}, 'equityAssets': 0.6, 'netDebtEquity': 0.4}
     assert site.list_card({'t': 'bank', 'bank': {'roe': 0.18, 'roa': 0.01}}) == {'bank': {'roe': 0.18}}
+    assert site.list_card({'t': 'holding', 'dupont': None, 'equityAssets': 0.75, 'netDebtEquity': 0.01, 'val': {'pb': 0.3}}) == {'equityAssets': 0.75, 'netDebtEquity': 0.01}
     assert site.list_card({'reason': 'geçmiş yok'}) == {}

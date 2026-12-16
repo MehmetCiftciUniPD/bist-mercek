@@ -433,7 +433,8 @@ TEXT_ONLY = ('ins', 'ft', 'spk')     # records the list views need in full, but 
 
 def list_card(card):
     """The score-card figures page.html reads outside the stock file: the F-Skor column and screens (f.n, f.score),
-    the Altman screen and compare view (z.zone, z.z), and the compare view's net debt/EBITDA and ROE."""
+    the Altman screen and compare view (z.zone, z.z), and the compare view's net debt/EBITDA, ROE and balance-sheet
+    ratios (equityAssets, netDebtEquity; holding cards have no DuPont when a period is missing)."""
     keep = {'f': ('n', 'score'), 'z': ('z', 'zone'), 'lev': ('ratio',), 'dupont': ('roe',), 'bank': ('roe',), 'fin': ('roe',)}
     out = {}
     for key, fields in keep.items():
@@ -442,6 +443,9 @@ def list_card(card):
             sub = {k: part[k] for k in fields if k in part}
             if sub:
                 out[key] = sub
+    for key in ('equityAssets', 'netDebtEquity'):
+        if isinstance(card.get(key), (int, float)) and not isinstance(card.get(key), bool):
+            out[key] = card[key]
     return out
 
 
