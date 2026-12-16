@@ -63,15 +63,23 @@ def main():
     parser.add_argument('--csv',type=Path,help='directory of split/dividend adjusted OHLCV files')
     parser.add_argument('--archive',action='store_true',help='pinned study files only')
     parser.add_argument('--cutoff')
+    parser.add_argument('--live',action='store_true',help='fetch two-market completed sessions and separate quotes')
     parser.add_argument('--symbols',nargs='+')
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--out',type=Path,default=ROOT/'data/madp.json')
     args = parser.parse_args()
     if args.archive and not args.csv:
         parser.error('--archive requires --csv')
-    series = {} if args.csv else cached(args.cache)
+    quotes, fetched = {}, None
+    if args.live:
+        if args.csv or args.cutoff or args.symbols:
+            parser.error('--live uses the full pilot and latest completed sessions')
+        from madp_market import collect
+        series, quotes, fetched = collect(BIST,US)
+    else:
+        series = {} if args.csv else cached(args.cache)
     queue, skipped = [], {}
-    symbols = args.symbols or (BIST+US if args.csv else BIST)
+    symbols = args.symbols or (BIST+US if args.csv or args.live else BIST)
     for code in dict.fromkeys(symbols):
         if not re.fullmatch('[A-Z0-9.-]{1,14}',code):
             parser.error('invalid ticker')
@@ -88,18 +96,30 @@ def main():
                 source = 'Yahoo Finance · Mercek'
             if len(data)<750:
                 raise ValueError('fewer than 750 traded bars')
-            queue.append((code,data,'ABD' if args.csv and code in US else 'BIST',source))
+            queue.append((code,data,'ABD' if (args.csv or args.live) and code in US else 'BIST',source))
         except (ValueError, KeyError, FileNotFoundError) as e:
             skipped[code] = type(e).__name__ + ' ' + str(e)[:80] if isinstance(e, ValueError) else 'missing series'
     if not queue or (not args.symbols and len(queue)<8):
         raise SystemExit('Insufficient coverage, output unchanged: '+str(skipped))
+    if args.live:
+        for tickers in (BIST,US):
+            if sum(q[0] in tickers for q in queue)<8:
+                raise SystemExit('Market incomplete, snapshot unchanged '+str(skipped))
     calendars = {m:np.unique(np.concatenate([d.index.to_numpy(dtype='datetime64[D]').astype(int)
                  for _,d,k,_ in queue if k==m])) for m in {q[2] for q in queue}}
     queue = [(*q,calendars[q[2]]) for q in queue]
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
         result = dict(pool.map(work,queue))
+    if args.live:
+        prior = json.loads(args.out.read_text()) if args.out.exists() else {}
+        for code,c in result.items():
+            previous = prior.get('companies',{}).get(code,{})
+            if not prior.get('archive') and c['date'] < previous.get('date',''):
+                raise SystemExit('Data regression for '+code)
+            c['quote'] = quotes.get(code)
+            print(code, c['date'], 'close',round(c['bars'][-1][-1],4),flush=True)
     adjust_tests(result)
-    doc = dict(version='madp@1',models=NAMES, split=SPLIT, archive=bool(args.csv),
+    doc = dict(version='madp@2',fetchedAt=fetched,models=NAMES, split=SPLIT, archive=bool(args.csv),
                skipped=skipped,companies=result)
     def rounded(x):
         if isinstance(x,dict):

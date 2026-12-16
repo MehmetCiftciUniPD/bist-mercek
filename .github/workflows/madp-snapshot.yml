@@ -1,0 +1,28 @@
+name: MADP market snapshot
+on:
+  push:
+    branches: ['staging/madp-market-20261216']
+    paths: ['.github/workflows/madp-snapshot.yml']
+permissions:
+  contents: write
+jobs:
+  collect:
+    if: github.repository == 'MehmetCiftciUniPD/bist-mercek' && github.actor == 'MehmetCiftciUniPD'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -q -r research/madp-requirements.txt
+          python research/madp.py --live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/madp.json
+          git commit -m "Generate MADP initial market snapshot"
+          git push origin HEAD:refs/heads/staging/madp-market-20261216
