@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-14T13:04+03:00",
- "asOf": "2026-12-14",
+ "generatedAt": "2026-12-16T06:29+03:00",
+ "asOf": "2026-12-16",
  "sources": [
   "SPK haftalık bültenleri"
  ],
  "coverage": {
-  "bulletins": 88,
+  "bulletins": 89,
   "actions": 134
  },
  "validationStatus": "passed",
@@ -104,7 +104,8 @@
   "2026-86": "2026-11-27",
   "2026-88": "2026-12-03",
   "2026-89": "2026-12-08",
-  "2026-90": "2026-12-10"
+  "2026-90": "2026-12-10",
+  "2026-91": "2026-12-15"
  },
  "actions": [
   {
