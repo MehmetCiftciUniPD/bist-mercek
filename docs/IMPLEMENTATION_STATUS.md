@@ -527,6 +527,30 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-16 20:43 UTC (owner: "ikisini de yap"; MADP v3; deployed 20261216-204318, verified live)
+- Owner request after the MADP review: (A) a forecast ledger and a base-rate fallback in the blend; (B) a pooled model over a wider BIST universe. Details are in docs/MADP.md "Version 3" and the HANDOVER entry.
+- (A) `research/madp_ledger.py`: append-only `data/madp-ledger/<kind>-YYYY-MM.json`.
+  - Forecasts are recorded once, between the close of their date and the next session's close, and never backfilled.
+  - Outcomes are filled once, after 5 confirmation bars. Windows with a daily move of 40% or more, and dates that left the series, are void and counted.
+  - Month files are contiguous with a running count. A ledger shorter than the snapshot count aborts the run.
+  - `madp_engine.combine` now anchors the final blend (index 14) on base: the 15% floor is on base and losses are divided by h. v1 is unchanged (bit-identical). On the cached BIST pilot (test 2025+), Brier at 20 days went from 0.6801 to 0.6762, against 0.6732 for base.
+- (B) `research/madp_panel.py` → `data/madp-panel.json`: one multinomial logistic per horizon over the 150 most liquid BIST stocks per session, refitted every 126 sessions on matured labels.
+  - First run (cache 12-11, 549 series): it beats base rates at 1, 3 and 5 days (BH q 0.017 / 0.002 / 0.026), with Brier about 0.004 lower. It does not at 10 or 20 days.
+  - The ranking spread is not significant. Survivorship is stated on the page.
+- Wiring and UI:
+  - `analyses.yml` runs the panel after `madp.py --live` and commits both outputs plus `data/madp-ledger`.
+  - `site.py` publishes them, and `madp-ledger` is added to the publish guard.
+  - Page: ledger and panel sections, and caveats ("2025 seen during development", survivor samples, a dynamic count of significant pairs). `madp@2` still loads until the first CI run.
+- Tests:
+  - pytest 314 passed, including a panel causality test and 8 ledger tests; Node tests passed.
+  - MADP smoke passed with v2 and v3 data, and axe showed 0 issues at 4 viewports in both themes.
+  - `dogrulayici` found no look-ahead. Its findings were applied: confirmation bars, void state, running count and month contiguity, the guard carried forward, BH q in the ledger, an 18:10 / 16:00 deadline with a lower bound, wider source hashes, temp files outside the folder, `allow_nan=False`, filters documented.
+  - Live after release: MADP smoke passed at 4 viewports, and the BIST and ABD regression checks were clean.
+- Next:
+  - Check that the first scheduled run writes `madp@3`, the first ledger entries and `madp-panel.json`, and that the MADP step stays under 12 minutes.
+  - Read ledger results only after 60 forecast dates (around March 2027).
+  - Known limit: a failed data commit loses that day's entries.
+
 ## Round 2026-12-16 18:21 UTC (scheduled; health only: Codex released MADP)
 - Codex released MADP v2 to BIST at 18:00 UTC (rollback stamp 20261216-180026; HANDOVER entry "MADP v2"). Per the round rule, no new work this round.
 - After that release the live BIST site is clean in every `[role=tab]` view at 1440 light and dark, 1024 and 390 dark and light: axe 0, no overflow, no console errors.
