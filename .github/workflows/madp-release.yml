@@ -1,0 +1,58 @@
+name: Mercek MADP release verification
+on:
+  push:
+    branches: ['staging/madp-release-20261216']
+    paths: ['.github/workflows/madp-release.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'MehmetCiftciUniPD/bist-mercek' && github.actor == 'MehmetCiftciUniPD'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: feature/mercek-research-upgrade
+      - name: Confirm pinned release
+        run: |
+          test "$(git rev-parse HEAD)" = "04468b0e29b6f3d51d6e354172f836e41816e9d7"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Prepare test dependencies
+        run: |
+          python -m pip install -q pytest -r research/madp-requirements.txt
+          mkdir -p /tmp/pw
+          (cd /tmp/pw && npm init -y >/dev/null && npm i -q playwright@1.63.0 axe-core@4.11.4 && npx playwright install --only-shell chromium)
+      - name: Verify the actual market snapshot at four viewport sizes
+        env:
+          MADP_LIVE: 'yes'
+          NODE_PATH: /tmp/pw/node_modules
+          BASE_URL: http://127.0.0.1:8802
+        run: |
+          node tests/frontend/madp.test.cjs
+          python -m unittest discover -s tests -p test_madp.py
+          mkdir -p /tmp/madp-render
+          cp site/static/madp.* data/madp.json /tmp/madp-render/
+          python -m http.server 8802 -d /tmp/madp-render >/dev/null 2>&1 &
+          sleep 2
+          node tests/frontend/madp-smoke.cjs
+      - name: Guarded release
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+        run: |
+          test "$(git rev-parse origin/main)" = "e8f83da4776e4a7a2ee03a13ef14ab80be321aaf"
+          bash research/release.sh
+          git fetch -q origin gh-pages
+          git show FETCH_HEAD:index.html | grep 'class="madp-nav"' | cut -c1-160
+          git show FETCH_HEAD:madp.json | python -c "import json,sys; d=json.load(sys.stdin); assert d['version']=='madp@2' and len(d['companies'])>=16 and not d['archive']"
