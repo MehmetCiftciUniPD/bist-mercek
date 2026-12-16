@@ -527,6 +527,31 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-16 22:19 UTC (owner: significance, every BIST stock, wider US; MADP v4; deployed 20261216-221909, verified live)
+- Owner request: "istatistiksel anlamlılığı nasıl artırırız ona bak bir de bist için tüm hisselere ekle bunu abdde de kapsamı genişlet". Details are in docs/MADP.md "Version 4" and the HANDOVER entry.
+- Coverage:
+  - Every BIST stock with 750+ traded bars: 445.
+  - US: the current S&P 500 and Nasdaq (≥ $1 bn) lists of ABD Mercek, 1,149 stocks.
+  - 376 series skipped: short or missing series (mostly recent listings) and 80 US series with a daily move above 65%.
+- Significance: the pooled cross-stock test is now the primary family (date-averaged Brier, NW max(5, 2h), BH over 2 markets × 5 horizons). First run, final vs base:
+  - BIST: 1 and 3 days q < 0.001.
+  - US: 1, 3 and 5 days q < 0.001, 10 days q 0.046.
+  - BIST at 10 and 20 days: worse than base, not significant.
+- Storage: compact index; per-stock detail not committed, carried over on publish by `madp_merge.py`. Ledger v2 is split per market and kind. There is also a pooled model per market.
+- Review (`dogrulayici`): 1 blocker and 6 should-fix items, all fixed.
+  - The blocker: a partial US download could shrink `madp/` past the publish guard. Now a live market below 90% of its last stock count keeps the previous run.
+  - The other fixes: detail files are staged and moved in after the index; date-matched merge; full BH family; the clash check also uses the previous index; ledger runs-table prefix; halted stocks void.
+  - A real BIST/US code clash (LILAK) was found and fixed. Fixing it removed US-only dates from the BIST pooled series.
+- Tests:
+  - py_compile; pytest 319 passed; Node tests; CI fixture run and MADP smoke.
+  - Full local live run on top of the previous output (12 minutes on 4 cores).
+  - MADP smoke and axe at 4 viewports on the real data (0 issues).
+  - Live after release: MADP smoke on the published madp@2 data passed, and the BIST and ABD regression checks were clean.
+- Next: check the first scheduled run (night 02:23 UTC):
+  - It writes `madp@4`, `madp-panel@2` with both markets, and the `stock-*`/`panel-*` ledger files.
+  - The MADP step stays well under 45 minutes.
+  - The publish carries `madp/` (about 1,600 files).
+
 ## Round 2026-12-16 21:21 UTC (scheduled; health only, no release)
 - MADP v3 was released at 20:43 UTC (20261216-204318). Its follow-up checks need the next scheduled BIST run, so no new item this round. Those checks: does it write `madp@3`, the first ledger entries and `madp-panel.json`, and does the MADP step stay under 12 minutes?
 - Health:
