@@ -510,7 +510,15 @@ def main():
         (ai_dir / f'{code}.json').write_text(json.dumps(a, ensure_ascii=False, separators=(',', ':')))
     (ai_dir / 'index.json').write_text(json.dumps({c: {'model': a.get('model'), 'generatedAt': a.get('generatedAt')} for c, a in analyses.items()},
                                                   ensure_ascii=False, separators=(',', ':')))
-    (OUT / 'index.html').write_text(HEAD + (ROOT / 'site' / 'page.html').read_text() + '</body></html>')
+    page = (ROOT / 'site' / 'page.html').read_text()
+    pilot = DATA / 'madp.json'
+    link = ''
+    if pilot.exists():
+        (OUT / 'madp.json').write_bytes(pilot.read_bytes())
+        link = '<p class="note"><a href="madp.html">Markov yön araştırması</a> · 1, 3, 5, 10 ve 20 günlük olasılıklar</p>'
+    else:
+        (OUT / 'madp.json').unlink(missing_ok=True)
+    (OUT / 'index.html').write_text(HEAD + page.replace('<!-- MADP_LINK -->', link) + '</body></html>')
     (OUT / '.nojekyll').write_text('')
     # One small file per issuer, fetched only when its file is opened.
     prices = load('price-history.json')['companies'] if (DATA / 'price-history.json').exists() else {}

@@ -1951,6 +1951,7 @@ async function renderSignals() {
   const fmtQ = x => !has(x.q21) ? DASH : sig(x) ? `<b class="${x.ex21 > 0 ? 'up' : 'down'}">${fq(x.q21)}</b>` : fq(x.q21);
   const ex = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPct(v, 2)}</span>` : DASH;
   let html = `<h2>İndikatör Lab</h2>
+  <!-- MADP_LINK -->
   <p class="lead">${pos ? `${pos} indikatörün al işareti sonraki 21 günde likit ortalamayı tutarlı biçimde geçmiş${strong ? '' : `, ama hiçbiri ${tested.length} indikatör birlikte denendiğinde şanstan ayrışmıyor (yanlış keşif oranı %5, q ≤ 0,05)`}.` : 'Hiçbir indikatörün al işareti sonraki 21 günde likit ortalamayı tutarlı biçimde geçmemiş.'} ${neg ? `${neg} indikatörün al işaretinden sonra hisse ortalamanın gerisinde kalmış: çoğu trend takipçisi, yükselişten sonra işaret veriyor ve BIST'te kısa vadeli geri dönüş etkisi güçlü (Faktörler'deki "kısa vadeli dönüş" ile aynı bulgu).` : ''}</p>
   <div class="facts still">
     <div class="fact"><span>İşlem yapılabilir</span><b class="num">${tested.length}</b></div>

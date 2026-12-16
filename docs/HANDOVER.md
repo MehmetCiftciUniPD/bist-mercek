@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-16 · Codex · Markov direction pilot
+
+- See docs/MADP.md. Daily cache input, separate archived two-market study. Optional Indicator Lab link appears only with a generated data/madp.json. Keep the private app unchanged. The archival forecast is not a live signal.
+- Test against base rates. First-order Markov did not beat them on average in this study. Compare against technical logistic before claiming any incremental value.
+
 ## 2026-12-09 · Claude Code · one disclaimer, menu groups
 
 - "Bu sayfa bilgi amaçlıdır; yatırım tavsiyesi değildir." lives once, in the page footer (`#foot`, shown under every view). Do not add the sentence back to view notes; only the two AI boxes keep their own (generated text).
