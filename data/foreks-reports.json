@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-16T17:00+03:00",
+ "generatedAt": "2026-12-16T22:30+03:00",
  "asOf": "2026-12-16",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 1857,
+  "records": 1865,
   "ideas": 66
  },
  "validationStatus": "passed",
@@ -15,7 +15,7 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-16T17:00+03:00",
+ "fetchedAt": "2026-12-16T22:30+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
   "6afe9beb95131d72027e040c": {
@@ -14990,6 +14990,70 @@
    "url": "https://www.foreks.com/haber/detay/6b2296a55f906d15b8c5aee3/FRKS/tr/analiz-aksam-bulteni-ikon-menkul-16-12-26/",
    "codes": [],
    "file": "https://www.ikonmenkul.com.tr/storage/documents/research/1612-aksam-bulteni.pdf"
+  },
+  "6b2298fb02cc4f6e734a3c3d": {
+   "title": "ANALİZ- Açılış Öncesi Küresel Piyasalar Bülteni (İnfo Yatırım)",
+   "broker": "İnfo Yatırım",
+   "date": "2026-12-16T16:58",
+   "url": "https://www.foreks.com/haber/detay/6b2298fb02cc4f6e734a3c3d/FRKS/tr/analiz-acilis-oncesi-kuresel-piyasalar-bulteni-info-yatirim-16-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b229b1a02cc4f6e734a3c58": {
+   "title": "ANALİZ- Günlük Altın Analizi (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-16T17:07",
+   "url": "https://www.foreks.com/haber/detay/6b229b1a02cc4f6e734a3c58/FRKS/tr/analiz-gunluk-altin-analizi-ahlatci-yatirim-16-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b229cc75f906d15b8c5af10": {
+   "title": "ANALİZ- Yurt Dışı Günlük Bülten (Global Menkul)",
+   "broker": "Global Menkul",
+   "date": "2026-12-16T17:14",
+   "url": "https://www.foreks.com/haber/detay/6b229cc75f906d15b8c5af10/FRKS/tr/analiz-yurt-disi-gunluk-bulten-global-menkul-16-12-26/",
+   "codes": [],
+   "file": "https://www.global.com.tr/docs/research/77ee1765e3a44e0da8181a5404765139.pdf"
+  },
+  "6b229e6a5f906d15b8c5af31": {
+   "title": "ANALİZ- Yurt Dışı Akşam Teknik Analiz Bülteni (IKON Menkul)",
+   "broker": "İkon Menkul",
+   "date": "2026-12-16T17:21",
+   "url": "https://www.foreks.com/haber/detay/6b229e6a5f906d15b8c5af31/FRKS/tr/analiz-yurt-disi-aksam-teknik-analiz-bulteni-ikon-menkul-16-12-26/",
+   "codes": [],
+   "file": "https://www.ikonmenkul.com.tr/storage/documents/research/ydatb-16122026.pdf"
+  },
+  "6b22a70c5f906d15b8c5afa2": {
+   "title": "ANALİZ- Model Portföy 2027 (İntegral Yatırım)",
+   "broker": "İntegral Yatırım",
+   "date": "2026-12-16T17:58",
+   "url": "https://www.foreks.com/haber/detay/6b22a70c5f906d15b8c5afa2/FRKS/tr/analiz-model-portfoy-2027-integral-yatirim-16-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/PA3PR05MB116543DF047AC7AC8E47FA64C9B5E2%40PA3PR05MB11654.eurprd05.prod.outlook.com/%25C4%25B0ntegral_Yat%25C4%25B1r%25C4%25B1m_Model_Portfoy_2027.pdf"
+  },
+  "6b22af0602cc4f6e734a3de6": {
+   "title": "ANALİZ- Günlük Basın Bülteni (TÜRİB)",
+   "broker": "TÜRİB",
+   "date": "2026-12-16T18:32",
+   "url": "https://www.foreks.com/haber/detay/6b22af0602cc4f6e734a3de6/FRKS/tr/analiz-gunluk-basin-bulteni-turib-16-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-16/1373799c0dd543f7a9d1b97c8e1354c0_TURISGunlukBasinBulteni.xlsx"
+  },
+  "6b22af3e5623134edb2dd5d1": {
+   "title": "ANALİZ- İş Varant Raporu (İş Yatırım)",
+   "broker": "İş Yatırım",
+   "date": "2026-12-16T18:33",
+   "url": "https://www.foreks.com/haber/detay/6b22af3e5623134edb2dd5d1/FRKS/tr/analiz-is-varant-raporu-is-yatirim-16-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-16/52e7e63cff9740c597d83b971497f12d_16.12.2026-Varant-Raporu.pdf"
+  },
+  "6b22af715623134edb2dd5f9": {
+   "title": "ANALİZ- Açığa Satış Raporu (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-16T18:34",
+   "url": "https://www.foreks.com/haber/detay/6b22af715623134edb2dd5f9/FRKS/tr/analiz-aciga-satis-raporu-ahlatci-yatirim-16-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179743500172.288231.13590005639035862632%40ahlatciyatirim.com.tr/Aciga%2520Satis%2520Raporu%2520-%252016.12.2026.pdf"
   }
  },
  "ideas": {

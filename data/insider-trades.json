@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-16T16:56+03:00",
+ "generatedAt": "2026-12-16T22:29+03:00",
  "asOf": "2026-12-16",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1077
+  "records": 1080
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -27262,6 +27262,101 @@
    "who": "IC İÇTAŞ İNŞAAT SANAYİ VE TİCARET ANONİM ŞİRKETİ",
    "role": "FİNANS MÜDÜRÜ",
    "text": "15.12.2026 tarihinde IC Enterra Yenilenebilir Enerji A.Ş. payları ile ilgili olarak 4,55 ortalama fiyattan 1.513.922 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte IC Enterra Yenilenebilir Enerji A.Ş. sermayesindeki payımız %8,87’ye ulaşmıştır. IC grubu olarak IC Enterra Yenilenebilir A.Ş.’ye desteğimizi tam olarak sürdürmekteyiz.",
+   "offExchange": false
+  },
+  "1712646": {
+   "codes": [
+    "BLUME"
+   ],
+   "published": "2026-12-16T18:05",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712646",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 50000.0,
+     "sell": 0.0,
+     "start": 18885000.0,
+     "end": 18935000.0,
+     "startPct": 10.81,
+     "endPct": 10.83
+    },
+    {
+     "date": "2026-12-15",
+     "buy": 60000.0,
+     "sell": 0.0,
+     "start": 18935000.0,
+     "end": 18995000.0,
+     "startPct": 10.83,
+     "endPct": 10.87
+    },
+    {
+     "date": "2026-12-16",
+     "buy": 50000.0,
+     "sell": 0.0,
+     "start": 18995000.0,
+     "end": 19045000.0,
+     "startPct": 10.87,
+     "endPct": 10.9
+    }
+   ],
+   "who": "VURAL BULUT",
+   "role": "YÖNETİM KURULU BAŞKAN VEKİLİ",
+   "text": "14-15/12/2026 ve 16/12/2026 tarihlerinde BLUME METAL KİMYA A.Ş. payları ile ilgili olarak 31.04 TL fiyat ortalamasından 4.966.400 TL değeri olan 160.000 LOT hisse senedi alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte şirket sermayesindeki paylarım/oy haklarım 16/12/2026 tarihi itibari ile 19.045.000 lot ile %10.90 sınırına ulaşmıştır.",
+   "price": 31.04,
+   "offExchange": false
+  },
+  "1712658": {
+   "codes": [
+    "TGSAS"
+   ],
+   "published": "2026-12-16T18:11",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712658",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-16",
+     "buy": 131838.0,
+     "sell": 0.0,
+     "start": 842526.96,
+     "end": 974364.96,
+     "startPct": 5.62,
+     "endPct": 6.5
+    },
+    {
+     "date": "2026-12-16",
+     "buy": 131838.0,
+     "sell": 0.0,
+     "start": 842526.96,
+     "end": 974364.96,
+     "startPct": 5.62,
+     "endPct": 6.5
+    }
+   ],
+   "text": "Şirket Yönetim Kurulu Başkanı ve hissedarı Sayın Serkan LEKE, 16 Aralık 2026 tarihinde, Borsa İstanbul'da işlem gören B Grubu paylardan toplam 131.838 adedini, 99,00-104,00 fiyat aralığından satın almıştır. Bu işlemin ardından, Sayın Serkan LEKE'nin Şirket sermayesindeki payı %6,50 seviyesine ulaşmıştır. Kamuoyuna saygıyla duyurulur. Saygılarımızla, Bu açıklama bilgilendirme amacıyla İngilizceye çevrilmiştir. Bu açıklamanın Türkçe ve İngilizce versiyonları arasında herhangi bir tutarsızlık olması durumunda Türkçe metin esas alınacaktır. On December 16, 2026, Mr. Serkan LEKE, Chairman of the Bo"
+  },
+  "1712675": {
+   "codes": [
+    "TGSAS"
+   ],
+   "published": "2026-12-16T18:16",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712675",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-16",
+     "buy": 131838.0,
+     "sell": 0.0,
+     "start": 842526.96,
+     "end": 974364.96,
+     "startPct": 5.62,
+     "endPct": 6.5
+    }
+   ],
+   "who": "SERKAN LEKE",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "16/12/2026 - 16/12/2026 tarihinde TGS DIŞ TİCARET A.Ş. payları ile ilgili olarak 99 - 104 TL fiyat aralığından 131.838 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte TGS DIŞ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 16/12/2026 tarihi itibariyle %6,50 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 104.0,
    "offExchange": false
   }
  }
