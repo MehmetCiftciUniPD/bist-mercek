@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-16T01:13+03:00",
+ "generatedAt": "2026-12-16T06:31+03:00",
  "asOf": "2026-12-15",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,7 +68,7 @@
    }
   ],
   "buybacks": {
-   "notices": 161,
+   "notices": 162,
    "companies": 59
   },
   "fundPurchases": [],
@@ -110,6 +110,6 @@
    ]
   }
  },
- "text": "**15 Aralık 2026 Borsa İstanbul Günlük Özeti**\n\nPiyasada satıcılar ağırlıkta; 336 hisse düştü, 255 yükseldi, 38 değişmedi. Medyan getiri -0,2% seviyesinde gerçekleşerek geniş bir düşüş eğilimi sinyali verdi.\n\nGünün öne çıkan hareketlerde tavan yaparak SKYLP, SANEL, EMKEL, POLHO ve SUNTK %10 civarında kazanç sağlarken; taban çeken FZLGY, ODINE, LYDHO, UFUK ve GUNDG hisseleri de benzer oranda kayıp kaydetti.\n\nŞirket geri alımlarında 59 şirketten 161 bildirim yer aldı. Tasfiyedeki fonlardan alım bulunmamakla birlikte, yönetici/hakim ortak alımları 8 hisse (KMPUR, KGYO, EFOR, ENTRA, KRSTL, BALSU, RUZYE, AZTEK) için bildirildi; satış ise CWENE, METRO, DUNYH ve AVGYO’da gerçekleşti.\n\nYapı değişimi (CHoCH) sinyalleri al yönünde yoğunlaştı. ALCAR, ANELE, ANGEN, DSTKF, DZGYO, FZLGY, IMASM, INVES, IZMDC, KRONT, PGSUS, RUZYE ve SARAE yükseliş yapısı bozdu; DURDO ve OTKAR ise düşüş yapısı bozularak teknik al sinyali verdi.",
+ "text": "**Piyasa Genel Görünümü**  \n15 Aralık 2026 oturumunda Borsa İstanbul’da satıcı baskısı hakim oldu. 336 hisse düştü, 255 hisse yükseldi, 38 hisse ise değişmedi. Medyan getiri -0,2% seviyesinde gerçekleşerek geniş piyasanın zayıf yönünü yansıttı.\n\n**Öne Çıkan Hareketler**  \nÜst tavanı gören SKYLP, SANEL, EMKEL, POLHO ve SUNTK hisseleri yaklaşık %10 kazançla öne çıktı. Alt tabanı gören FZLGY, ODINE, LYDHO, UFUK ve GUNDG ise neredeyse %10 kayıp ile günün en büyük düşüşlerini kaydetti.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım ilan sayısı 162, bunu yapan şirket sayısı 59 olarak bildirildi. Tasfiyedeki fonlardan alım bulunmamaktadır. Yönetici/hakim ortak alımı KMPUR, KGYO, EFOR, ENTRA, KRSTL, BALSU, RUZYE ve AZTEK’te tespit edildi; satış ise CWENE, METRO, DUNYH ve AVGYO’da gerçekleşti.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı (CHoCH Up) ALCAR, ANELE, ANGEN, DSTKF, DZGYO, FZLGY, IMASM, INVES, IZMDC, KRONT, PGSUS, RUZYE ve SARAE dahil 13 hisse için sinyal verdi. Aşağı yönlü kırılım (CHoCH Down) ise DURDO ve OTKAR’da gözlendi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }

@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-16T01:13+03:00",
- "asOf": "2026-12-15",
+ "generatedAt": "2026-12-16T06:31+03:00",
+ "asOf": "2026-12-16",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1621
+  "records": 1622
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -16268,6 +16268,16 @@
    "summary": "15.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1712038",
    "ratio": 2.3479
+  },
+  "1712040": {
+   "codes": [
+    "ATATP"
+   ],
+   "kind": "islem",
+   "date": "2026-12-16T06:23",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712040",
+   "ratio": 0.6817
   }
  }
 }
