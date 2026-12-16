@@ -95,3 +95,30 @@ The 2025+ period was examined while versions 1 and 2 were built, so comparisons 
   * The cache holds only current listings, so delisted stocks are missing (survivorship). Three whole-series filters also use later data: series with a daily move above 65% are skipped, series need 400 traded bars in total, and `price_checks.trim` starts a series after its last flagged break. Settings were fixed before the first run.
   * First run (cache 2026-12-11, 549 series, test 2025+): Brier base → panel was 0.6672 → 0.6635 (1 day, q 0.017), 0.6683 → 0.6639 (3, q 0.002), 0.6694 → 0.6656 (5, q 0.026), 0.6733 → 0.6713 (10, q 0.42) and 0.6823 → 0.6784 (20, q 0.42). Up-probabilities above 40% at 10–20 days were overconfident. The quintile spread was not significant at any horizon.
 
+
+## Version 4: every stock, both markets, pooled tests
+
+A single stock has about 500 test sessions after 2025. Its Brier difference against base rates is about 0.002, which is far below the noise of overlapping labels. So per-stock q values seldom pass, whatever the model does. Version 4 increases power by testing more stocks together and fixing the primary hypotheses in advance. It does not loosen any threshold.
+
+* **Coverage.**
+  * BIST: every stock in the daily cache with at least 750 traded bars after `dividends.adjust`, `price_checks` and `clean`.
+  * US: the current S&P 500 (`data.json`) and Nasdaq lists (`data-nasdaq.json`: not in the S&P 500, at least $1 bn) of the published ABD Mercek site. Prices come from Yahoo v8 chart (5 years). If the lists cannot be read, the previous index's US codes are used.
+  * A US ticker with the same code as a BIST stock (e.g. LILAK) is skipped, because codes key the index and the detail files.
+  * Series shorter than 750 bars, missing series and series that look like an unadjusted split are listed in `skipped`.
+    * The split rule (a daily close change above 65%) is kept for the US. There it mostly removes real biotech and small-cap moves (80 series in the first run). Starting those series after their last jump would bring back 28 of them, but it would drop the most extreme real events, so it was not done.
+    * Missing series are mostly recent listings and spin-offs (e.g. GEV, SOLV, RDDT) that do not have 750 bars yet.
+* **Pooled test** (`madp_engine.pooled`, primary family).
+  * For each market and horizon, the per-model Brier of every test row (2025+) is averaged over the stocks with a row on that date.
+  * The date series of base minus final gets a Newey–West t with max(5, 2h) lags. Stocks moving together on the same day are therefore not counted as independent.
+  * BH q covers 2 markets × 5 horizons. The final blend versus v1 (`qOld`) and each component versus base (`qModels`) are separate, exploratory families. Per-pair q (all stocks × horizons) is exploratory as well.
+* **Pooled model** (`madp_panel.run`, `madp-panel@2`): now one block per market, with the top 150 BIST and top 300 US stocks by trailing median traded value. Input series are the ones that entered the per-stock run.
+* **Ledger v2** (`madp-ledger@2`): monthly files per kind (`stock-BIST`, `stock-ABD`, `panel-BIST`, `panel-ABD`). Each entry is a flat list: run index, five bands (1e-6), final and base down/up per mille, and five outcomes (0/1/2, −1 jump, −2 missing, null pending). Run model, hash and time are in a `runs` table. A market is recorded only when its data are fresh. Version 3 was replaced before its first scheduled run, so no v1 entries exist. The ledger starts with v2.
+* **Storage.** `data/madp.json` is a compact index (per mille probabilities, skill and q per horizon). Per-stock detail is written to `data/madp/<code>.json`, which is not committed. `publish-site.sh` carries the published files over with `madp_merge.py`, as it does for SMC: it restores only codes in the index, only files of the same version, and keeps a published file whose date is newer.
+* **Schedule.** The step runs on the night and close duties with `--jobs $(nproc)`, `OMP_NUM_THREADS=1` and a 45-minute limit. A local run of about 1,600 stocks took 12 minutes on 4 cores, including the Yahoo requests.
+* **Limits.** Both lists hold only current members (survivorship). For BIST this means current listings; for the US, current index members, so names that left or fell below the threshold are missing. This can flatter long horizons and the pooled model most. Test dates (2025+) were seen while versions 1–3 were developed. The prospective ledger is the only clean test; it needs 60 forecast dates.
+* **First run** (BIST cache 2026-12-11, 445 stocks; US 2026-12-16, 1,150 stocks; 374 series skipped; test 2025+, pooled Brier base → final):
+  * BIST: 1 day 0.6658 → 0.6615 (t 12.2, q < 0.001), 3 days 0.6659 → 0.6641 (q 0.011), 5 days q 0.31. At 10 and 20 days the final blend was worse than base (0.6679 → 0.6688, 0.6728 → 0.6750; not significant). Against v1 the final blend was better at 3–20 days (q ≤ 0.013).
+  * US: 1 day 0.6671 → 0.6651 (t 10.6), 3 days 0.6676 → 0.6661, 5 days 0.6683 → 0.6672 (all q < 0.001), 10 days q 0.046, 20 days q 0.79.
+  * The short-horizon gain mostly comes from v1 and GARCH/EGARCH, i.e. from the volatility-scaled band. Momentum, reversal, sequence and KNN/DTW alone were worse than base in both markets.
+  * Pooled model, base → panel: BIST 1 day 0.6667 → 0.6628 (q 0.001), 3 days q 0.004, 5–20 days not significant; US 0.6673 → 0.6617 (1 day) up to 0.6812 → 0.6663 (20 days), all q < 0.001. The US gain at 10–20 days is large. Survivorship in the current-member list may account for part of it; read it as a hypothesis for the ledger, not a finding.
+  * Differences are in the third decimal of Brier. They are not a trading signal after costs.

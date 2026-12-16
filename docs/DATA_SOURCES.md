@@ -37,12 +37,13 @@ Every research script, what it reads from outside the repository, which data fil
 | `lab_data.py` | Weekly return matrix for the BIST portfolio lab (site/dist/lab.json). | fred.stlouisfed.org | `lab.json`, `tr-macro.json` | manual / imported |
 | `live.py` | Fetch 15-minute delayed prices for all issuers from Yahoo Finance. | finance.yahoo.com, query1.finance.yahoo.com | `benchmarks.json`, `live.json`, `market-latest.json` | analyses: Gecikmeli fiyatları al |
 | `macro-lp.py` | How a macro shock passes into BIST 100 over the following weeks: local projections (Jordà 2005). | — | `benchmarks.json`, `macro-lp.json` | analyses: İndikatör laboratuvarı (QuantDinger kütüphanesi) |
-| `madp.py` | Generate the Mercek directional research pilot. Run from repository root. | github.com | — | analyses: Markov yön araştırması (BIST ve ABD); tests: Markov pilot on synthetic prices (test runner only) |
+| `madp.py` | Generate the Mercek directional research (MADP) for every BIST stock and the US universe. | github.com | `madp-panel.json` | analyses: Markov yön araştırması (BIST ve ABD); tests: Markov pilot on synthetic prices (test runner only) |
 | `madp_archive.py` | Reproduce the two-market research sample. No raw CSV is committed. | — | — | manual / imported |
 | `madp_engine.py` | MADP research pilot. Every row t represents a decision AFTER close t. | — | — | manual / imported |
 | `madp_ledger.py` | Append-only MADP forecast ledger: the prospective test that development cannot have seen. | — | — | manual / imported |
-| `madp_market.py` | Small two-market Yahoo feed. A quote never substitutes for an incomplete bar. | {host}.finance.yahoo.com | `market-latest.json` | manual / imported |
-| `madp_panel.py` | Pooled MADP direction model over the liquid BIST universe (research, not a trading system). | — | — | analyses: Markov yön araştırması (BIST ve ABD) |
+| `madp_market.py` | Small two-market Yahoo feed. A quote never substitutes for an incomplete bar. | mehmetciftciunipd.github.io, {host}.finance.yahoo.com | `data-nasdaq.json`, `data.json`, `market-latest.json` | manual / imported |
+| `madp_merge.py` | Merge the published MADP detail files into a new build (called by publish-site.sh). | — | `madp.json` | manual / imported |
+| `madp_panel.py` | Pooled MADP direction model over the most liquid stocks of each market (research, not a trading system). | — | — | manual / imported |
 | `madp_patterns.py` | Causal shape matches and volatility forecasts for daily completed bars. | — | — | manual / imported |
 | `madp_scenario.py` | Exploratory long/cash scenario, separate from close-to-close labels. | — | — | manual / imported |
 | `market-events.py` | Corporate and market events from KAP for the site, in data/market-events.json. | — | `kap-universe.json`, `market-events.json` | analyses: Şirket olaylarını ve borsa tedbirlerini topla |

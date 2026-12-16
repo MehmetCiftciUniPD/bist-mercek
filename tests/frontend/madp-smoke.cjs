@@ -1,4 +1,5 @@
-// Use only the temporary synthetic dataset produced by the tests workflow.
+// Offline: the temporary synthetic dataset of the tests workflow (two stocks). MADP_LIVE=yes: a served
+// site/dist with the real index and per-stock detail files.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8799';
@@ -10,27 +11,37 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8799';
       const errors = [];
       p.on('pageerror', e => errors.push(e.message));
       await p.goto(base+'/madp.html');
-      await p.waitForSelector('#chart svg', {timeout: 10000});
+      await p.waitForSelector('#chart svg', {timeout: 15000});
       const live = process.env.MADP_LIVE === 'yes';
-      const count = await p.locator('#list button').count();
-      assert.ok(live ? count>=16 : count===2);
+      const rows = await p.locator('#list tbody tr').count();
+      assert.ok(live ? rows>=16 : rows===2, 'list rows '+rows);
       assert.equal(await p.locator('#matches tbody tr').count(),2);
       assert.equal(await p.locator('#experts tbody tr').count(),7);
-      assert.match(await p.locator('#ledger').innerText(),/Defter|kayıt/);
       assert.match(await p.locator('#volatility').innerText(),/EGARCH/);
-      if (live) {
-        assert.match(await p.locator('#status').innerText(),/Veri çekimi/);
-        assert.match(await p.locator('#price').innerText(),/TSİ|kapanış/);
-      }
       assert.equal(await p.locator('#matrix tbody tr').count(),5);
-      const tickers=await p.locator('#ticker option').allTextContents();
-      await p.selectOption('#ticker',tickers.includes('NVDA')?'NVDA':tickers.at(-1));
+      assert.match(await p.locator('#ledger').innerText(),/Defter|kayıt/);
+      assert.match(await p.locator('#pooled').innerText(),/Brier|planlı/);
+      if (live) assert.match(await p.locator('#status').innerText(),/hisse/);
+      const codes = await p.locator('#codes option').evaluateAll(o=>o.map(x=>x.value));
+      const other = codes.includes('NVDA') ? 'NVDA' : codes.at(-1);
+      await p.fill('#ticker', other);
+      await p.press('#ticker','Escape');
+      await p.dispatchEvent('#ticker','change');
+      await p.locator('#ticker').blur();
+      await p.waitForFunction(c=>document.getElementById('symbol').innerText.startsWith(c) && document.querySelector('#chart svg'), other);
       await p.click('[data-idx="4"]');
       assert.match(await p.locator('#oddsTitle').innerText(),/^20 /);
       await p.selectOption('#market','BIST');
-      const first=await p.locator('#list button').first().innerText();
-      await p.locator('#list button').first().click();
-      assert.ok((await p.locator('#symbol').innerText()).startsWith(first));
+      const first=await p.locator('#list button[data-code]').first().innerText();
+      await p.locator('#list button[data-code]').first().click();
+      await p.waitForFunction(c=>document.getElementById('symbol').innerText.startsWith(c) && document.querySelector('#chart svg'), first);
+      if (await p.locator('#more').count()) {
+        const before = await p.locator('#list tbody tr').count();
+        await p.click('#more');
+        assert.ok(await p.locator('#list tbody tr').count() > before);
+      }
+      await p.fill('#filter', first.slice(0,3));
+      assert.ok((await p.locator('#list tbody tr').count()) >= 1);
       await p.evaluate(()=>document.querySelectorAll('details').forEach(el=>el.open=true));
       for (let i=0;i<2;i++) {
         assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=width);

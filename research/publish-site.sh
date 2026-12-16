@@ -34,6 +34,16 @@ if [ -n "$live" ]; then
   fi
   rm -rf "$pub"
 fi
+# MADP detail files (data/madp) are rebuilt by CI and not committed either: carry the published ones.
+if [ -n "$live" ]; then
+  pub="$(mktemp -d)"
+  if git -C "$root" archive "$live" madp > "$pub/madp.tar" 2>/dev/null && tar -x -C "$pub" -f "$pub/madp.tar"; then
+    python3 "$root/research/madp_merge.py" "$work" "$pub/madp"
+  else
+    echo "publish: madp/ is not on the live site yet"
+  fi
+  rm -rf "$pub"
+fi
 # Delayed prices (live.json) are not committed: a hand publish from a checkout
 # with an old copy must not replace the newer one CI already published.
 if [ -n "$live" ] && git -C "$root" show "$live:live.json" > "$work/.published-live.json" 2>/dev/null; then

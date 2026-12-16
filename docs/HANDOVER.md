@@ -2,6 +2,14 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-16 · Claude Code · MADP v4: every stock, both markets, pooled tests
+
+- `madp.py --live` covers every BIST stock in the daily cache with at least 750 traded bars, plus the current S&P 500 and Nasdaq (≥ $1 bn) lists read from the public ABD Mercek site (`madp_market.us_universe`). A US ticker with the same code as a BIST stock is skipped (codes key the index and the detail files). `madp_panel.py` no longer has a CLI: `madp.py` calls `run()` once per market (top 150 BIST, top 300 US).
+- The primary significance test is the pooled cross-stock test (`madp_engine.pooled`): Brier averaged over stocks per date, Newey–West max(5, 2h), BH across 2 markets × 5 horizons. Per-stock q and component rows are exploratory. Do not add primary hypotheses or tune settings on the 2025+ test; the ledger is the clean test.
+- Storage: `data/madp.json` is a compact index and is committed. Per-stock detail `data/madp/<code>.json` is gitignored. `publish-site.sh` restores published detail files with `madp_merge.py` (same version, code still in the index; newer published dates win), as it does for SMC. `madp` is in the publish guard's directory list.
+- Ledger `madp-ledger@2`: kinds `stock-BIST`, `stock-ABD`, `panel-BIST`, `panel-ABD`, monthly files, compact rows, with a `runs` table. A market is recorded only when its input is fresh. The ledger rules from v3 still apply (append only, never edit, restore from git). No v1 entries were ever written.
+- The workflow step runs on night and close duties, `--jobs $(nproc)`, 45 minutes. A local run of about 1,600 stocks took 12 minutes on 4 cores.
+
 ## 2026-12-16 · Claude Code · MADP v3: forecast ledger, base-anchored blend, pooled model
 
 - The 2025+ evaluation was seen while MADP was developed, so it cannot validate it. The real test is the append-only ledger `data/madp-ledger/<kind>-YYYY-MM.json` (`research/madp_ledger.py`). Each scheduled run freezes the day's forecasts once, between the close of their date and the next session's close. It never backfills and never changes a frozen entry. Outcomes (y, r, x) are filled once, after 5 confirmation bars. Windows with a daily move of 40% or more, or dates that left the series, are void (y = −1) and are counted rather than dropped. `save` checks that the files on disk are only extended. Month files carry a running count, and months must be contiguous. A ledger with fewer entries than the last snapshot's `ledger.count` aborts the run (snapshot unchanged). Non-live runs carry that count forward. Never hand-edit, prune or regenerate these files. If they are lost, restore them from git history.

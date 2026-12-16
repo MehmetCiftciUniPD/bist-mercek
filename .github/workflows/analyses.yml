@@ -168,22 +168,20 @@ jobs:
           [ "$rc" = 0 ] || echo "::warning::Quant ya da tarama betiği başarısız oldu (çıkış $rc)."
           exit $rc
       - name: Markov yön araştırması (BIST ve ABD)
+        # Every BIST stock (daily cache) and the S&P 500 + Nasdaq universe (Yahoo): about 15 minutes, so only on the
+        # duties that follow a completed session. Night (02:23 UTC) sees both markets' last close; close (16:40) BIST's.
+        if: needs.plan.outputs.night == 'true' || needs.plan.outputs.close == 'true' || hashFiles('data/madp.json') == ''
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 45
         env:
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
         run: |
           python -m pip install -q -r research/madp-requirements.txt
-          # Each script settles and extends its own append-only ledger (data/madp-ledger); one failing does not skip the other.
-          rc=0
-          python research/madp.py --live || rc=$?
-          if [ -f /tmp/mercek-daily.json.gz ]; then
-            python research/madp_panel.py || rc=$?
-          else
-            echo "::warning::Günlük önbellek yok; MADP havuz modeli çalışmadı."
-          fi
-          exit $rc
+          [ -f /tmp/mercek-daily.json.gz ] || echo "::warning::Günlük önbellek yok; MADP BIST bölümü önceki sonuçlarla kalır."
+          # Per-stock detail goes to data/madp (not committed; publish-site.sh carries the published files over).
+          # The index, the pooled model and the append-only ledger (data/madp-ledger) are committed.
+          python research/madp.py --live --jobs "$(nproc)"
       - name: İndikatör laboratuvarı (QuantDinger kütüphanesi)
         continue-on-error: true
         timeout-minutes: 40

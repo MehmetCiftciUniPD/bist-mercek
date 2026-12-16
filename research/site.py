@@ -518,6 +518,18 @@ def main():
         link = '<p class="note"><a href="madp.html">Markov yön araştırması</a> · 1, 3, 5, 10 ve 20 günlük olasılıklar</p>'
     else:
         (OUT / 'madp.json').unlink(missing_ok=True)
+    # Per-stock MADP detail (data/madp, not committed): only the stocks of the index. When a build has
+    # no file for a stock, publish-site.sh keeps the published one (research/madp_merge.py).
+    detail_out = OUT / 'madp'
+    detail_out.mkdir(exist_ok=True)
+    for old in detail_out.glob('*.json'):
+        old.unlink()
+    if pilot.exists():
+        codes = json.loads(pilot.read_text()).get('companies') or {}
+        for code in codes:
+            f = DATA / 'madp' / f'{code}.json'
+            if f.exists():
+                (detail_out / f.name).write_bytes(f.read_bytes())
     # The pooled model and the append-only forecast ledger are published as they are (auditable).
     panel = DATA / 'madp-panel.json'
     if pilot.exists() and panel.exists():

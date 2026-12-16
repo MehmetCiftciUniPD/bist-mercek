@@ -47,13 +47,33 @@ def parse(chart, symbol, now):
     return series,quote
 
 
-def collect(bist,us):
+UNIVERSE = 'https://mehmetciftciunipd.github.io/abd-mercek/'
+
+
+def us_universe():
+    """S&P 500 and the Nasdaq universe (non-S&P, at least $1bn) as published by ABD Mercek.
+    Returns (symbols, note); an empty list when neither list can be read."""
+    out, note = [], []
+    for name in ('data.json','data-nasdaq.json'):
+        try:
+            req = Request(UNIVERSE+name,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'})
+            with urlopen(req, timeout=30) as resp:
+                rows = json.load(resp)['rows']
+            got = [r['s'] for r in rows if isinstance(r.get('s'),str)]
+            out += got
+            note.append(f'{name}: {len(got)}')
+        except (OSError,ValueError,TypeError,KeyError) as err:
+            note.append(f'{name}: {type(err).__name__}')
+    return list(dict.fromkeys(out)), ', '.join(note)
+
+
+def collect(bist,us,workers=3):
     now = datetime.now(timezone.utc)
     market = json.loads((DATA/'market-latest.json').read_text())
     refs = {x['code']:x.get('price') for x in market['companies']}
     refday = (date.fromisoformat(market['date'][:10])-EPOCH).days
     def get(code):
-        symbol = code+'.IS' if code in bist else code
+        symbol = code+'.IS' if code in bist else code.replace('.','-')
         for attempt in range(3):
             host = ['query1','query2','query1'][attempt]
             url = f'https://{host}.finance.yahoo.com/v8/finance/chart/{symbol}?range=5y&interval=1d&events=div%7Csplits'
@@ -74,7 +94,7 @@ def collect(bist,us):
                 else:
                     time.sleep(1+attempt)
         return code,None,None
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         rows = list(pool.map(get,bist+us))
     series = price_checks.trim({k:v for k,v,_ in rows if v},price_checks.load_flags())
     quotes = {k:q for k,v,q in rows if v and q}

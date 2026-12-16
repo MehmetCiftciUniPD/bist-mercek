@@ -1,4 +1,4 @@
-"""Pooled MADP direction model over the liquid BIST universe (research, not a trading system).
+"""Pooled MADP direction model over the most liquid stocks of each market (research, not a trading system).
 
 One multinomial logistic model per horizon is fitted on every liquid stock at once, so a rare state
 pattern borrows evidence from other stocks instead of from one series' few hundred outcomes. Inputs
@@ -8,29 +8,19 @@ same volatility-band classes. Liquidity is causal: on each session the TOP stock
 60-session median traded value (raw close x volume) are kept. Refits run on the market calendar
 every STEP sessions from FIRST, on rows whose label matured before the refit session.
 
-The daily cache only holds currently listed stocks, so delisted names are missing (survivorship).
-Run after daily-prices.py and price_checks.py:  python research/madp_panel.py
+Both universes hold only currently listed stocks (the BIST daily cache, the S&P 500 and Nasdaq lists
+of ABD Mercek), so delisted names are missing (survivorship). madp.py calls run() once per market.
 """
-import argparse
-import json
-from datetime import datetime, timezone
-from pathlib import Path
-
 import numpy as np
 import pandas as pd
 
-import dividends
-import madp_ledger
-from madp import cached, clean
-from madp_engine import FIRST, HORIZONS, SPLIT, START, STEP, conditional, states, targets
+from madp_engine import FIRST, HORIZONS, SPLIT, START, STEP, clean, conditional, states, targets
 from stats import benjamini_hochberg, newey_west_t, p_two_sided
 
-ROOT = Path(__file__).resolve().parents[1]
-VERSION = 'madp-panel@1'
-TOP = 150
+VERSION = 'madp-panel@2'
+TOP = {'BIST': 150, 'ABD': 300}
 WARM = START + 60
 MIN_BARS = 400
-SOURCES = ('madp_panel.py', 'madp_engine.py', 'madp_patterns.py', 'madp.py', 'dividends.py', 'price_checks.py')
 
 
 def stock(bar):
@@ -68,8 +58,8 @@ def horizon_rows(x, h):
     return y, f, nxt, band, base, markov, matured
 
 
-def universe(data, calendar):
-    """Boolean (stock, session) mask: the TOP stocks by trailing traded value among warm series."""
+def universe(data, calendar, top):
+    """Boolean (stock, session) mask: the `top` stocks by trailing traded value among warm series."""
     codes = list(data)
     liq = np.full((len(codes), len(calendar)), np.nan)
     for i, code in enumerate(codes):
@@ -78,7 +68,7 @@ def universe(data, calendar):
         ok = np.arange(len(x['day'])) >= WARM
         liq[i, pos[ok]] = x['liq'][ok]
     rank = (-np.nan_to_num(liq, nan=-np.inf)).argsort(0).argsort(0)
-    return codes, np.isfinite(liq) & (rank < TOP)
+    return codes, np.isfinite(liq) & (rank < top)
 
 
 def fit(X, y):
@@ -150,9 +140,9 @@ def predictions(data, calendar, codes, keep, h):
     return rows, predicted, refits
 
 
-def run(data):
+def run(data, top):
     calendar = np.unique(np.concatenate([x['day'] for x in data.values()]))
-    codes, keep = universe(data, calendar)
+    codes, keep = universe(data, calendar, top)
     last = calendar[-1]
     horizons, latest = [], {}
     for h in HORIZONS:
@@ -182,69 +172,6 @@ def run(data):
                       benjamini_hochberg([h['test']['p'] for h in horizons if h['test']])):
         row['q'] = q
     date = str(np.datetime64(int(last), 'D'))
-    return dict(version=VERSION, date=date, top=TOP, stocks=len(codes), split=SPLIT,
+    return dict(date=date, top=top, stocks=len(codes), split=SPLIT,
                 refits=[str(np.datetime64(int(d), 'D')) for d in refits],
                 horizons=horizons, latest=latest)
-
-
-def update_ledger(root, prior, doc, data, now=None):
-    now = now or datetime.now(timezone.utc)
-    db = madp_ledger.open_db(root, 'panel', prior)
-    madp_ledger.settle(db, lambda code: (data[code]['dates'], data[code]['c']) if code in data else None, HORIZONS,
-                       now.date().isoformat())
-    if madp_ledger.window_open(doc['date'], 'BIST', now):
-        engine = madp_ledger.fingerprint(*(ROOT/'research'/f for f in SOURCES))
-        at = now.isoformat(timespec='seconds')
-        for code, item in doc['latest'].items():
-            madp_ledger.record(db, doc['date'], code, madp_ledger.entry('BIST', VERSION, engine, at, item['band'], item['p'], item['b']))
-    madp_ledger.save(root, 'panel', db)
-    return madp_ledger.summary(db, HORIZONS)
-
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--cache', type=Path, default=Path('/tmp/mercek-daily.json.gz'))
-    parser.add_argument('--out', type=Path, default=ROOT/'data/madp-panel.json')
-    parser.add_argument('--ledger', type=Path, default=ROOT/'data/madp-ledger')
-    parser.add_argument('--no-ledger', action='store_true', help='research runs: do not touch the ledger')
-    args = parser.parse_args()
-    if args.no_ledger and args.out.resolve() == (ROOT/'data/madp-panel.json').resolve():
-        parser.error('--no-ledger needs --out outside data/ (the snapshot guards the ledger)')
-    series = cached(args.cache)
-    data, skipped = {}, 0
-    for code, raw in series.items():
-        try:
-            bar, _, _ = dividends.adjust(raw)
-            x = stock(bar)
-        except (ValueError, KeyError):
-            x = None
-        if x is None:
-            skipped += 1
-        else:
-            data[code] = x
-    if len(data) < 2*TOP:
-        raise SystemExit(f'Only {len(data)} usable series, snapshot unchanged')
-    from threadpoolctl import threadpool_limits
-    with threadpool_limits(limits=2):
-        doc = run(data)
-    prior = json.loads(args.out.read_text()) if args.out.exists() else {}
-    if doc['date'] < prior.get('date', ''):
-        raise SystemExit('Data regression, snapshot unchanged')
-    doc['skipped'] = skipped
-    doc['fetchedAt'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
-    doc['ledger'] = None if args.no_ledger else update_ledger(args.ledger, prior, doc, data)
-
-    def rounded(x):
-        if isinstance(x, dict):
-            return {k: rounded(v) for k, v in x.items()}
-        if isinstance(x, (list, tuple)):
-            return [rounded(v) for v in x]
-        return round(float(x), 5) if isinstance(x, (float, np.floating)) else x
-    tmp = args.out.with_suffix('.tmp')
-    tmp.write_text(json.dumps(rounded(doc), ensure_ascii=False, allow_nan=False, separators=(',', ':')) + '\n')
-    tmp.replace(args.out)
-    print(doc['date'], len(data), 'series', len(doc['latest']), 'in the latest universe', args.out)
-
-
-if __name__ == '__main__':
-    main()

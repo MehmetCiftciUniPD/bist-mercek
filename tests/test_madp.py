@@ -125,12 +125,10 @@ class TestMadp(unittest.TestCase):
                 out[k]=panel.stock(dict(d=r['d'],o=c,h=c*1.01,l=c*.99,c=c,v=r['v'],craw=c))
             return out
         data,moved=build(False),build(True)
-        old_top=panel.TOP
-        panel.TOP=8
-        try:
+        if True:
             for src in (data,):
                 cal=np.unique(np.concatenate([x['day'] for x in src.values()]))
-                codes,keep=panel.universe(src,cal)
+                codes,keep=panel.universe(src,cal,8)
                 self.assertTrue((keep.sum(0)<=8).all())
                 # The largest traded value wins the cut on every session where it is warm.
                 self.assertTrue(keep[codes.index('S13')][cal>=data['S13']['day'][panel.WARM]].all())
@@ -138,7 +136,7 @@ class TestMadp(unittest.TestCase):
                 outs=[]
                 for src in (data,moved):
                     cal=np.unique(np.concatenate([x['day'] for x in src.values()]))
-                    codes,keep=panel.universe(src,cal)
+                    codes,keep=panel.universe(src,cal,8)
                     rows,predicted,_=panel.predictions(src,cal,codes,keep,h)
                     outs.append((rows,predicted))
                 (a,pa),(b,pb)=outs
@@ -148,8 +146,72 @@ class TestMadp(unittest.TestCase):
                 np.testing.assert_array_equal(pa[ea],pb[eb])
                 np.testing.assert_allclose(a['panel'][ea],b['panel'][eb],rtol=0,atol=1e-10)
                 np.testing.assert_allclose(a['panel'].sum(1),1)
+
+    def test_pooled_test_averages_stocks_per_date(self):
+        acc={}
+        rng=np.random.default_rng(3)
+        for i in range(80):
+            # final (last model) beats base by 0.01 on every date; v1 equals base.
+            rows=np.full((3,15),.67)+rng.normal(0,.01,(3,15))
+            rows[:,-1]=rows[:,0]-.01
+            rows[:,9]=rows[:,0]
+            acc[f'2025-{1+i//28:02d}-{1+i%28:02d}']=[rows.sum(0),3]
+        r=model.pooled(acc,1)
+        self.assertEqual((r['days'],r['stocks'],r['rows']),(80,3,240))
+        self.assertAlmostEqual(r['brier'][0]-r['brier'][-1],.01,places=6)
+        self.assertGreater(r['t'][-1],10)
+        self.assertIsNone(r['t'][0])
+        self.assertIsNone(model.pooled({},1))
+        few=model.pooled(dict(list(acc.items())[:10]),1)
+        self.assertIsNone(few['t'][-1])
+        model.adjust_pooled({'BIST':[r],'ABD':[few]})
+        self.assertLess(r['q'],.001)
+        self.assertEqual(len(r['qModels']),15)
+
+    @unittest.skipUnless(importlib.util.find_spec('threadpoolctl'),'optional MADP dependencies')
+    def test_index_row_and_publish_merge(self):
+        import json,tempfile
+        from madp import index_row
+        from madp_merge import merge
+        c=dict(market='BIST',date='2026-12-16',rows=900,horizons=[dict(forecasts=[[.3,.3,.4]]*14+[[.2,.3,.5]],
+               test=dict(brier=[.67]+[.66]*14,p=.04))]*5)
+        r=index_row(c)
+        self.assertEqual(r['h'][0][:6],[200,300,500,300,300,400])
+        self.assertAlmostEqual(r['h'][0][6],.01)
+        with tempfile.TemporaryDirectory() as tmp:
+            build,pub=Path(tmp)/'build',Path(tmp)/'pub'
+            (build/'madp').mkdir(parents=True); pub.mkdir()
+            (build/'madp.json').write_text(json.dumps(dict(version='madp@4',companies={'A':{},'B':{},'C':{}})))
+            put=lambda p,v,d: p.write_text(json.dumps(dict(version=v,date=d)))
+            put(build/'madp'/'A.json','madp@4','2026-12-16')
+            put(pub/'A.json','madp@4','2026-12-15')     # older: build keeps its own
+            put(pub/'B.json','madp@4','2026-12-15')     # missing in the build: restored
+            put(pub/'C.json','madp@3','2026-12-16')     # other version: not restored
+            put(pub/'D.json','madp@4','2026-12-16')     # left the index: not restored
+            self.assertEqual(merge(build,pub),(1,0))
+            self.assertEqual(sorted(p.name for p in (build/'madp').iterdir()),['A.json','B.json'])
+            self.assertEqual(json.loads((build/'madp'/'A.json').read_text())['date'],'2026-12-16')
+
+    def test_us_ticker_with_a_bist_code_is_left_out(self):
+        import argparse,tempfile
+        import madp,madp_market
+        b=bars(800)
+        bar=dict(d=(b.index.values.astype('datetime64[D]').astype(int)).tolist(),
+                 **{k:b[k].tolist() for k in 'ohlcv'})
+        seen=[]
+        saved=(madp.cached,madp_market.collect,madp_market.us_universe)
+        madp.cached=lambda path:{'LILAK':dict(bar),'THYAO':dict(bar)}
+        madp_market.us_universe=lambda:(['LILAK','AAPL'],'test')
+        madp_market.collect=lambda bist,us,workers=3:(seen.extend(us) or {c:dict(bar) for c in us},{},None)
+        try:
+            with tempfile.NamedTemporaryFile() as f:
+                args=argparse.Namespace(csv=None,cache=Path(f.name),live=True,symbols=None,workers=1,cutoff=None,archive=None)
+                queue,skipped,_,_,_,_=madp.inputs(args,argparse.ArgumentParser(),{})
         finally:
-            panel.TOP=old_top
+            madp.cached,madp_market.collect,madp_market.us_universe=saved
+        self.assertEqual(seen,['AAPL'])
+        self.assertEqual(sorted((q[0],q[2]) for q in queue),[('AAPL','ABD'),('LILAK','BIST'),('THYAO','BIST')])
+        self.assertEqual(skipped,{'LILAK.US':'same code as a BIST stock'})
 
     @unittest.skipUnless(importlib.util.find_spec('sklearn'),'optional ML dependencies')
     def test_future_changes_do_not_change_forecasts(self):

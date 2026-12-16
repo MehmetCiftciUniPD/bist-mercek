@@ -11,6 +11,21 @@ NAMES = ('base', 'momentum', 'reverse', 'markov', 'sequence', 'regime',
          'technical', 'hybrid', 'boost', 'v1', 'knn', 'dtw', 'garch', 'egarch', 'mix')
 
 
+def clean(df):
+    df = df[['o','h','l','c','v']].astype(float)
+    if df.index.has_duplicates or not df.index.is_monotonic_increasing or df.index.hasnans:
+        raise ValueError('invalid session dates')
+    if not np.isfinite(df.values).all() or (df.v<0).any():
+        raise ValueError('invalid data')
+    df = df[df.v>0]
+    if (df<=0).any().any() or (df.h < df.l).any():
+        raise ValueError('invalid bars')
+    if (df.c.pct_change().abs()>.65).any():
+        raise ValueError('review possible unadjusted split')
+    return df
+
+
+
 def states(z):
     return (np.digitize(z, [-1.5, -.5, .5, 1.5]) - (z == .5) - (z == 1.5)).astype(int)
 
@@ -200,7 +215,9 @@ def summarize(df, h, x, dates, market, calendar):
     sample = np.expm1(f[ids[s[ids]==s[-1]]])
     quant = None if len(sample)<20 else [sample.mean(),*np.quantile(sample,[.05,.5,.95])]
     p = pred[-1,-1]
-    last = [[dates[j], *pred[j,-1], int(y[j])] for j in i[-60:]]
+    last = [[dates[j], *pred[j,-1], int(y[j])] for j in i[-20:]]
+    # Per-row Brier of every model on the test rows, for the pooled cross-stock test (not published).
+    pool = (test, ((pred[test]-np.eye(3)[y[test], None])**2).sum(2).astype(np.float32))
     examples = []
     for idx in x[5][:,-1]:
         payoffs = np.expm1(f[idx])
@@ -211,7 +228,8 @@ def summarize(df, h, x, dates, market, calendar):
                 support=int(n[-1]), triples=int(count[-1]), band=band[-1],
                 distribution=quant, weights=w[-1].tolist(), blend=blend[-1].tolist(), bins=bins, recent=last,
                 pre=report(y,pred,pre,h), test=report(y,pred,test,h),
-                first=dates[test[0]] if len(test) else None, last=dates[test[-1]] if len(test) else None)
+                first=dates[test[0]] if len(test) else None, last=dates[test[-1]] if len(test) else None,
+                _pool=(dates[pool[0]].tolist(), pool[1]))
 
 
 def analyze(df, market, source, calendar):
@@ -226,6 +244,42 @@ def analyze(df, market, source, calendar):
                 bars=[[d,*v] for d,v in zip(dates[-90:],df[['o','h','l','c']].values[-90:])],
                 simulation=simulate(s[-757:],df.c.to_numpy()[-757:],mat),
                 horizons=[summarize(df,h,x,dates,market,calendar) for h in HORIZONS])
+
+
+def pooled(acc, h, minimum=60):
+    """Cross-stock test for one market and horizon. acc: {date: [sum of per-model Brier, stocks]}.
+    Each date's losses are averaged over the stocks that have a test row that day; the date series of
+    base minus model (and v1 minus final) differences gets a Newey-West t with max(5, 2h) lags.
+    Equal weight per stock-date; overlapping labels and the shared dates are what the lags absorb."""
+    days = sorted(acc)
+    if not days:
+        return None
+    mean = np.array([acc[d][0] / acc[d][1] for d in days])
+    stocks = np.array([acc[d][1] for d in days])
+    tests = []
+    for k in range(mean.shape[1]):
+        t = newey_west_t((mean[:, 0] - mean[:, k]).tolist(), max(5, 2*h)) if k and len(days) >= minimum else None
+        tests.append(t)
+    vs_old = newey_west_t((mean[:, 9] - mean[:, -1]).tolist(), max(5, 2*h)) if len(days) >= minimum else None
+    weights = stocks / stocks.sum()
+    return dict(h=h, days=len(days), first=days[0], last=days[-1], stocks=int(stocks.max()), rows=int(stocks.sum()),
+                brier=(weights @ mean).tolist(), t=tests, p=[p_two_sided(t) for t in tests],
+                tOld=vs_old, pOld=p_two_sided(vs_old))
+
+
+def adjust_pooled(markets):
+    """BH across markets and horizons: the primary family is final vs base (one test per market and
+    horizon); final vs v1 is a second family; every component vs base is a third, exploratory one."""
+    rows = [r for m in markets.values() for r in m if r]
+    for r, q in zip(rows, benjamini_hochberg([r['p'][-1] for r in rows])):
+        r['q'] = q
+    for r, q in zip(rows, benjamini_hochberg([r['pOld'] for r in rows])):
+        r['qOld'] = q
+    cells = [(r, k) for r in rows for k in range(1, len(r['p']) - 1)]
+    for r in rows:
+        r['qModels'] = [None] * len(r['p'])
+    for (r, k), q in zip(cells, benjamini_hochberg([r['p'][k] for r, k in cells])):
+        r['qModels'][k] = q
 
 
 def adjust_tests(companies):
