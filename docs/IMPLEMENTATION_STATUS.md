@@ -527,6 +527,10 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-16 12:21 UTC (scheduled; health only, no release)
+- Yahoo still returns the 12-15 daily bar without prices (SPY row NaN, volume 74.8 M), so ABD stays at 12-14 closes; ABD ran at 09:52 (nothing due).
+- BIST: no scheduled run since 07:46, so the 08:37 noon duty waits. No failures in either repo.
+
 ## Round 2026-12-16 09:21 UTC (scheduled; ABD unpriced Yahoo bars; ABD deployed 20261216-092532)
 - ABD's 12-15 close run started at 07:05 UTC and succeeded, but prices stayed as of 12-14.
   - yfinance returns a 12-15 daily row with volume (SPY 74.8 M) and NaN open, high, low and close for every ticker; hourly bars for 12-15 exist. A Yahoo-side gap.
