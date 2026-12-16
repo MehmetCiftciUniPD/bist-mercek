@@ -527,6 +527,10 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-16 00:21 UTC (scheduled; health only, no release)
+- BIST: the close run started at 21:52 UTC (`due: close`, 5.2 h after the slot); the price step succeeded (12-15 close, 629 shares), no step failed, health 34/34, republished 22:22. The retry path was not needed.
+- ABD: no scheduled run since 16:04; the 12-15 close duty (22:17 slot) still waits. No failures.
+
 ## Round 2026-12-15 21:17 UTC (scheduled; health only, no release)
 - BIST: no scheduled run since 13:00 UTC (8.3 h), so today's close duty still waits; ABD: none since 16:04, close slot 22:17. No failures; the sites stay as published at 13:28 / 13:49.
 
