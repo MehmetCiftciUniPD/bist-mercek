@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 ISTANBUL = timezone(timedelta(hours=3))
 MODELS = ['nvidia/nemotron-3-ultra-550b-a55b:free', 'nvidia/nemotron-3.5-super-vl:free']
+DEEPSEEK = ['deepseek/deepseek-v4.1-flash-1214']     # fallback, paid: cheap and on OpenRouter (checked 2026-12-17)
 
 
 def load(name, default=None):
@@ -69,7 +70,11 @@ def comment(f):
         'Konular: piyasanın genel yönü (yükselen/düşen sayısı), öne çıkan hisseler, şirketlerin geri alımları,',
         'tasfiyedeki fonlardan alımlar, yönetici/hakim ortak alımları ve yapı değişimi (CHoCH) sinyalleri.',
         '', 'VERİ (JSON):', json.dumps(f, ensure_ascii=False)])
-    for model in MODELS:
+    for model in MODELS + DEEPSEEK:
+        # DeepSeek is paid (a fraction of a cent a summary): only when its key is configured (OPENROUTER_ALLOW_PAID) and
+        # the free models above gave nothing, e.g. after the free tier's daily quota is spent.
+        if model in DEEPSEEK and not os.environ.get('OPENROUTER_ALLOW_PAID', '').strip():
+            continue
         body = {'model': model, 'temperature': 0.2, 'max_tokens': 3000, 'reasoning': {'effort': 'low', 'exclude': True},
                 'messages': [{'role': 'user', 'content': prompt}]}
         request = urllib.request.Request('https://openrouter.ai/api/v1/chat/completions', json.dumps(body).encode(),
@@ -85,8 +90,8 @@ def comment(f):
             continue
         choice = choices[0]
         text = (choice['message'].get('content') or '').strip()
-        if choice.get('finish_reason') == 'stop' and len(text) > 200 and not reply.get('usage', {}).get('cost'):
-            return text, reply.get('model') or model
+        if choice.get('finish_reason') == 'stop' and len(text) > 200:
+            return text, reply.get('model') or model     # free models have no cost; a paid fallback carries its cost
     return None, None
 
 

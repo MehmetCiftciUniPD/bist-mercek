@@ -736,6 +736,40 @@ Contract: valid · `liquidity@1` · validation `passed` · as of 2026-12-16
     - `firstDay`: string
     - `firstClose`: number
 
+## `live.json` (3,861 KB)
+
+Contract: valid · `live@2` · validation `passed` · as of 2026-12-17
+
+- `schemaVersion`: number
+- `market`: string
+- `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `prices`: number
+  - `withBars`: number
+  - `rejected`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
+- `source`: string
+- `fetchedAt`: string
+- `base`: string
+- `note`: string
+- `bars`: object
+  - `<key>` × 626 (e.g. `AAGYO`): object
+    - `day`: string
+    - `count`: number
+- `prices`: object
+  - `<key>` × 629 (e.g. `AGYO`): object
+    - `p`: number
+    - `t`: number
+    - `s`: array<array>
+- `index`: object
+  - `XU100`: object
+    - `p`: number
+    - `t`: number
+
 ## `macro-lp.json` (2 KB)
 
 Contract: valid · `macro-lp@1` · validation `partial` · as of 2026-12-11

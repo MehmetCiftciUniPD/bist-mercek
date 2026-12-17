@@ -139,9 +139,12 @@ def events(watch, since):
         if c in watch and base:
             chg = (p['p'] / base - 1) * 100
             if abs(chg) >= MOVE:
-                stamp = datetime.fromtimestamp(p['t'], ISTANBUL).strftime('%Y-%m-%d')
+                # The bar time (HHMM, Istanbul) keys the alert: an intraday move is sent once per bar, not per run.
+                bar = p.get('b')
+                stamp = datetime.fromtimestamp(p['t'], ISTANBUL).strftime('%Y-%m-%d') + (f':{bar:04d}' if bar else '')
+                when = f'{bar // 100:02d}:{bar % 100:02d}' if bar else ''
                 out.append((f"px:{c}:{stamp}:{'up' if chg > 0 else 'down'}", c,
-                            f"{'🚀' if chg > 0 else '📉'} Fiyat {num(p['p'])} TL ({'+' if chg > 0 else ''}{num(chg, 1)}%, son kapanışa göre)"))
+                            f"{'🚀' if chg > 0 else '📉'} Fiyat {num(p['p'])} TL ({'+' if chg > 0 else ''}{num(chg, 1)}%, son kapanışa göre{', ' + when if when else ''})"))
     return out
 
 
