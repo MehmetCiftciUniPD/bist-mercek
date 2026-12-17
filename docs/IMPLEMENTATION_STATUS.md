@@ -527,6 +527,15 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-17 18:21 UTC (scheduled; MADP CI speed investigated, no code change; no release)
+
+- Health: BIST scheduled close run (17:20) in progress; ABD dispatch 50120951034 (with the AI time budget) in progress.
+- MADP: with 4 jobs the per-stock analysis still took 1,150 s. Profiled locally: collecting and writing one result in
+  the main process ≈ 0.01 s, so the main loop is not the bottleneck; a 1,500-bar stock costs ≈ 4.6 s in the worker,
+  half of it in ~35 HistGradientBoosting fits. The 4-vCPU runner is most likely 2 physical cores, which matches the
+  1.25× gain. Fewer refits would change the model and the ledger: left to the owner. 22 minutes fits the 60-minute
+  limit. docs/MADP.md updated.
+
 ## 2026-12-17 15:46 UTC (owner: "elle tetikle gelmemiş veri her şeyi kontrol et"; manual dispatch of both repos)
 
 - BIST dispatch 50092607920 succeeded and published: first crypto data (102 coins, close 2026-12-16, chart files 102),
