@@ -527,6 +527,19 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-17 12:21 UTC (scheduled; ABD close retry on an unpriced Yahoo bar; ABD 20261217-122601)
+
+- Health: BIST 34/34 sources healthy; the 10:35 run had no duty. Crypto data still missing: the next duty run (close,
+  16:40 UTC) runs the step with the 429 backoff.
+- ABD showed 12-15 as its last close. The 01:30 UTC close run got Yahoo's 12-16 bar with 0/503 S&P members priced
+  (health warned), the close duty was marked done, so nothing retried. ABD `prices.fresh_unpriced`: within 13 h of that
+  session's close an unpriced newest bar stops `prices.py` before it writes anything; the existing unmark step lets the
+  next trigger retry. The window ends before run_plan's 12 h retry limit (margin 17 min EST, 77 min EDT). The Nasdaq
+  step continues on its previous prices. Older unpriced bars stay a health warning; nothing is filled.
+- Tests: ABD pytest 163 (new test incl. EST/EDT edges), release tests; dogrulayici OK (nothing written before the stop;
+  yfinance keeps a volume-only row, so the check fires).
+- Next: ABD 12-16 comes back with tonight's close run (full history download); check the first crypto data at 16:40.
+
 ## Round 2026-12-17 09:21 UTC (scheduled; noon run 50012047091 failed before publishing, fixed; release below)
 
 - The noon run collected and committed its data, then the pre-publish tests failed: `test_madp` imports
