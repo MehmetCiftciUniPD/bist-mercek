@@ -433,7 +433,8 @@ TEXT_ONLY = ('ins', 'ft', 'spk')     # records the list views need in full, but 
 
 def list_card(card):
     """The score-card figures page.html reads outside the stock file: the F-Skor column and screens (f.n, f.score),
-    the Altman screen and compare view (z.zone, z.z), and the compare view's net debt/EBITDA and ROE."""
+    the Altman screen and compare view (z.zone, z.z), and the compare view's net debt/EBITDA, ROE and balance-sheet
+    ratios (equityAssets, netDebtEquity; holding cards have no DuPont when a period is missing)."""
     keep = {'f': ('n', 'score'), 'z': ('z', 'zone'), 'lev': ('ratio',), 'dupont': ('roe',), 'bank': ('roe',), 'fin': ('roe',)}
     out = {}
     for key, fields in keep.items():
@@ -442,6 +443,9 @@ def list_card(card):
             sub = {k: part[k] for k in fields if k in part}
             if sub:
                 out[key] = sub
+    for key in ('equityAssets', 'netDebtEquity'):
+        if isinstance(card.get(key), (int, float)) and not isinstance(card.get(key), bool):
+            out[key] = card[key]
     return out
 
 
@@ -582,17 +586,17 @@ def main():
             x.pop('switches', None)
         (OUT / 'signal-lab.json').write_text(json.dumps(lab, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     if (DATA / 'event-study.json').exists():
-        (OUT / 'event-study.json').write_text((DATA / 'event-study.json').read_text(encoding='utf-8'))
+        (OUT / 'event-study.json').write_text((DATA / 'event-study.json').read_text(encoding='utf-8'), encoding='utf-8')
     for name in ('event-study-events.csv', 'event-study-codebook.json', 'panel.json', 'panel-observations.csv', 'macro-lp.json'):
         if (DATA / name).exists():
-            (OUT / name).write_text((DATA / name).read_text(encoding='utf-8'))
+            (OUT / name).write_text((DATA / name).read_text(encoding='utf-8'), encoding='utf-8')
     if (DATA / 'screens.json').exists():
-        (OUT / 'screens.json').write_text((DATA / 'screens.json').read_text(encoding='utf-8'))
+        (OUT / 'screens.json').write_text((DATA / 'screens.json').read_text(encoding='utf-8'), encoding='utf-8')
     if (DATA / 'quant.json').exists():
         q = json.loads((DATA / 'quant.json').read_text(encoding='utf-8'))
         (OUT / 'quant.json').write_text(json.dumps({k: q[k] for k in ('generatedAt', 'asOf', 'method', 'backtest')}, separators=(',', ':')), encoding='utf-8')
     if (DATA / 'benchmarks.json').exists():
-        (OUT / 'benchmarks.json').write_text((DATA / 'benchmarks.json').read_text(encoding='utf-8'))
+        (OUT / 'benchmarks.json').write_text((DATA / 'benchmarks.json').read_text(encoding='utf-8'), encoding='utf-8')
     # Portfolio lab: weekly returns (TL and USD) and risk-free rates.
     import importlib.util
     spec = importlib.util.spec_from_file_location('lab_data', ROOT / 'research' / 'lab_data.py')
@@ -601,7 +605,7 @@ def main():
     bench = load('benchmarks.json')['series'] if (DATA / 'benchmarks.json').exists() else {}
     n_lab = lab.write(OUT, prices, bench)
     live = DATA / 'live.json'
-    (OUT / 'live.json').write_text(live.read_text(encoding='utf-8') if live.exists() else '{}')
+    (OUT / 'live.json').write_text(live.read_text(encoding='utf-8') if live.exists() else '{}', encoding='utf-8')
     print(f"{len(data['companies'])} şirket · {len(prices)} fiyat serisi · {n_lab} portföy lab serisi · {len(list((OUT / 'smc').glob('*.json')))} SMC · site/dist yazıldı")
 
 
