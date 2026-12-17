@@ -92,7 +92,7 @@ class TestSources(unittest.TestCase):
         saved, sleep = crypto.get, crypto.time.sleep
         crypto.get, crypto.time.sleep = fake, lambda s: None
         try:
-            coins, skipped = crypto.universe(10)
+            coins, skipped = crypto.universe(10, crypto.exclusions(None, '2026-12-17')['categories']['stablecoins'])
         finally:
             crypto.get, crypto.time.sleep = saved, sleep
         self.assertEqual([c['sym'] for c in coins], ['BTC', 'SOL'])
@@ -153,3 +153,46 @@ def test_rate_limit_waits_as_asked():
     assert crypto.wait(HTTPError('u', 429, 'x', h2, None), 0) == 90
     assert crypto.wait(HTTPError('u', 429, 'x', Message(), None), 1) == 40
     assert crypto.wait(OSError('reset'), 0) == 3
+
+
+def test_exclusions_reused_for_a_week_and_kept_when_a_refresh_fails():
+    calls = []
+    def fake(url):
+        calls.append(url)
+        if 'category=stablecoins' in url:
+            raise RuntimeError('HTTP Error 429')
+        return [dict(id='x-' + url.split('category=')[1].split('&')[0])]
+    saved, sleep = crypto.get, crypto.time.sleep
+    crypto.get, crypto.time.sleep = fake, lambda s: None
+    try:
+        try:                                                        # nothing to fall back on: the run stops
+            crypto.exclusions(None, '2026-12-17')
+            raise AssertionError('no stop')
+        except RuntimeError:
+            pass
+        prev = dict(asOf='2026-12-10', categories={c: ['old-' + c] for c in crypto.EXCLUDED})
+        calls.clear()
+        assert crypto.exclusions(prev, '2026-12-16') is prev and calls == []        # 6 days: reused, no call
+        got = crypto.exclusions(prev, '2026-12-17')                                  # 7 days: refreshed
+        assert len(calls) == len(crypto.EXCLUDED)
+        assert got['categories']['stablecoins'] == ['old-stablecoins']               # failed: previous list kept
+        assert got['categories']['wrapped-tokens'] == ['x-wrapped-tokens']
+        assert got['asOf'] == '2026-12-10'                                           # so the next run retries
+        crypto.get = lambda url: [dict(id='new')]
+        assert crypto.exclusions(prev, '2026-12-17')['asOf'] == '2026-12-17'
+        missing = dict(asOf='2026-12-16', categories={'stablecoins': ['a']})        # a category added since: refresh
+        assert set(crypto.exclusions(missing, '2026-12-17')['categories']) == set(crypto.EXCLUDED)
+    finally:
+        crypto.get, crypto.time.sleep = saved, sleep
+
+
+def test_market_failure_leaves_nulls():
+    saved = crypto.get
+    def fail(url):
+        raise RuntimeError('HTTP Error 429')
+    crypto.get = fail
+    try:
+        m = crypto.market()
+    finally:
+        crypto.get = saved
+    assert m['cap'] is None and m['btcDominance'] is None and m['fearGreed'] == []

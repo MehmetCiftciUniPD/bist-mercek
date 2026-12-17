@@ -227,11 +227,33 @@ def klines(pair, today):
     return df[df.v > 0]
 
 
-def universe(limit):
-    excluded = set()
+REFRESH_DAYS = 7     # the excluded categories change slowly: refreshed weekly, 9 of CoinGecko's 11 calls a day
+
+
+def exclusions(previous, today):
+    """CoinGecko ids in the EXCLUDED categories: {asOf, categories: {category: [ids]}}, kept in crypto.json.
+    Reused while younger than REFRESH_DAYS (the 2026-12-17 08:38 run got HTTP 429 on these calls). On a refresh, a
+    category whose call fails keeps its previous list and asOf stays old, so the next run tries again; a category
+    with no previous list stops the run (no coin is let in unchecked)."""
+    prev = previous or {}
+    cats = prev.get('categories') or {}
+    if prev.get('asOf') and all(c in cats for c in EXCLUDED) and \
+            (datetime.fromisoformat(today) - datetime.fromisoformat(prev['asOf'])).days < REFRESH_DAYS:
+        return prev
+    out, stale = {}, False
     for category in EXCLUDED:
-        excluded |= {c['id'] for c in get(f'{GECKO}/coins/markets?vs_currency=usd&category={category}&per_page=250')}
+        try:
+            out[category] = sorted({c['id'] for c in get(f'{GECKO}/coins/markets?vs_currency=usd&category={category}&per_page=250')})
+        except RuntimeError:
+            if category not in cats:
+                raise
+            out[category], stale = cats[category], True
         time.sleep(6)                                               # CoinGecko's free rate limit (shared runner IPs)
+    return dict(asOf=prev['asOf'] if stale else today, categories=out)
+
+
+def universe(limit, excluded):
+    """Coins to analyse: CoinGecko top 250 by market cap without `excluded` ids, with a matching Binance USDT pair."""
     markets = get(f'{GECKO}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1')
     pairs = {s['baseAsset']: s['symbol'] for s in get(f'{BINANCE}/exchangeInfo?permissions=SPOT')['symbols']
              if s['quoteAsset'] == 'USDT' and s['status'] == 'TRADING'}
@@ -275,8 +297,17 @@ def coinbase_close(product, day):
 
 
 def market():
-    g = get(f'{GECKO}/global')['data']
-    fng = get('https://api.alternative.me/fng/?limit=30')['data']
+    """Market context. A failed source leaves its fields null (the page shows a dash); it never stops the run."""
+    try:
+        g = get(f'{GECKO}/global')['data']
+    except (RuntimeError, KeyError) as e:
+        print(f'market: {e}')
+        g = dict(total_market_cap={}, market_cap_percentage={})
+    try:
+        fng = get('https://api.alternative.me/fng/?limit=30')['data']
+    except (RuntimeError, KeyError) as e:
+        print(f'fear and greed: {e}')
+        fng = []
     return dict(cap=num(g['total_market_cap'].get('usd')), capChange24h=num(g.get('market_cap_change_percentage_24h_usd'), 3),
                 btcDominance=num(g['market_cap_percentage'].get('btc'), 3), ethDominance=num(g['market_cap_percentage'].get('eth'), 3),
                 fearGreed=[dict(d=datetime.fromtimestamp(int(x['timestamp']), timezone.utc).date().isoformat(),
@@ -328,7 +359,8 @@ def main():
     today = now.date().isoformat()
     index_path, folder = args.out / 'crypto.json', args.out / 'crypto'
     prior = json.loads(index_path.read_text(encoding='utf-8')) if index_path.exists() else {}
-    coins, skipped = universe(args.limit)
+    excluded = exclusions(prior.get('excluded'), today)
+    coins, skipped = universe(args.limit, {i for ids in excluded['categories'].values() for i in ids})
     frames = {}
     for c in coins:
         try:
@@ -349,14 +381,15 @@ def main():
     last = len(prior.get('coins') or [])
     if len(rows) < COVERAGE * last:
         sys.exit(f'{len(rows)} coins against {last} in the previous run: previous files kept')
+    context = market()                                              # before any file is written
     folder.mkdir(parents=True, exist_ok=True)
     for sym, doc in details.items():
         write(folder / f'{sym}.json', doc)
     for old in folder.glob('*.json'):
         if old.stem not in details:
             old.unlink()
-    doc = dict(version=VERSION, fetchedAt=now.isoformat(timespec='seconds'), asOf=day, market=market(),
-               breadth=breadth(rows), coins=rows, skipped=skipped,
+    doc = dict(version=VERSION, fetchedAt=now.isoformat(timespec='seconds'), asOf=day, market=context,
+               breadth=breadth(rows), coins=rows, skipped=skipped, excluded=excluded,
                sources=dict(bars='Binance spot USDT günlük mumları (data-api.binance.vision)',
                             universe='CoinGecko piyasa değeri sıralaması', check='Coinbase Exchange BTC-USD ve ETH-USD kapanışları',
                             sentiment='alternative.me Crypto Fear & Greed'))

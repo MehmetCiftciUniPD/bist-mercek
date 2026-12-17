@@ -527,6 +527,16 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-17 15:21 UTC (scheduled; fewer CoinGecko calls for the crypto step; release below)
+
+- Health: BIST 34/34; the 15:21 run had no duty. Crypto data still missing (the 08:38 attempt got HTTP 429; no duty
+  run since). The owner asked why; manual dispatch was offered and not answered, so not triggered. Next chance: close.
+- Item (data reliability): `crypto.exclusions` keeps the excluded-category ids in crypto.json and refreshes them weekly
+  (9 of 11 CoinGecko calls a day), a failed category keeps its previous list; `market()` failures leave nulls and are
+  fetched before any file is written. site.py strips the 26 KB list from the published crypto.json.
+- Tests: pytest crypto 11 (2 new); two live runs (first 2 m 10 s with category calls, second 56 s without); a full
+  live run (101 coins) built into site/dist passed the kripto smoke with real data at 4 widths.
+
 ## Round 2026-12-17 12:21 UTC (scheduled; ABD close retry on an unpriced Yahoo bar; ABD 20261217-122601)
 
 - Health: BIST 34/34 sources healthy; the 10:35 run had no duty. Crypto data still missing: the next duty run (close,

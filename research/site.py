@@ -557,8 +557,10 @@ def main():
     for old in crypto_out.glob('*.json'):
         old.unlink()
     if crypto.exists():
-        (OUT / 'crypto.json').write_bytes(crypto.read_bytes())
-        for coin in json.loads(crypto.read_text(encoding='utf-8')).get('coins') or []:
+        index = json.loads(crypto.read_text(encoding='utf-8'))
+        index.pop('excluded', None)                    # the category lists are for crypto.py, not the page (26 KB)
+        (OUT / 'crypto.json').write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        for coin in index.get('coins') or []:
             f = DATA / 'crypto' / f"{coin['sym']}.json"
             if f.exists():
                 (crypto_out / f.name).write_bytes(f.read_bytes())

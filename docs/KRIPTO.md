@@ -18,7 +18,12 @@ forecast and is not advice. Founder content and new-coin discovery are planned n
 4. Check: BTC and ETH closes are compared with Coinbase BTC-USD / ETH-USD daily closes; more than 1.5% apart, or no
    Coinbase close, stops the run. Fewer than 80% of the previous run's coin count also stops it. In both cases the
    previous files stay.
+   The category lists are kept in `crypto.json` (`excluded`, stripped from the published copy) and refreshed weekly,
+   so a normal run makes 2 CoinGecko calls instead of 11 (GitHub runners share IPs and got HTTP 429). On a refresh a
+   failed category keeps its previous list; with no previous list the run stops. Rate-limited calls wait as the
+   server asks (Retry-After, at most 90 s) over 6 tries.
 5. Market context: CoinGecko `/global` (total cap, BTC/ETH dominance) and alternative.me Fear & Greed (30 days).
+   A failure here leaves those fields null; it never stops the run.
 
 Prices are in USDT, not USD; the two can differ when USDT is off its peg.
 
