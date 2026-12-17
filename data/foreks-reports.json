@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-17T04:14+03:00",
- "asOf": "2026-12-16",
+ "generatedAt": "2026-12-17T07:29+03:00",
+ "asOf": "2026-12-17",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 1865,
+  "records": 1871,
   "ideas": 66
  },
  "validationStatus": "passed",
@@ -15,7 +15,7 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-17T04:14+03:00",
+ "fetchedAt": "2026-12-17T07:29+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
   "6afe9beb95131d72027e040c": {
@@ -15054,6 +15054,54 @@
    "url": "https://www.foreks.com/haber/detay/6b22af715623134edb2dd5f9/FRKS/tr/analiz-aciga-satis-raporu-ahlatci-yatirim-16-12-26/",
    "codes": [],
    "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179743500172.288231.13590005639035862632%40ahlatciyatirim.com.tr/Aciga%2520Satis%2520Raporu%2520-%252016.12.2026.pdf"
+  },
+  "6b235b525623134edb2ddc39": {
+   "title": "ANALİZ- Yurt İçi Piyasalarda Bugün (ÜNLÜ & Co / DAHA)",
+   "broker": "ÜNLÜ & Co / DAHA",
+   "date": "2026-12-17T06:47",
+   "url": "https://www.foreks.com/haber/detay/6b235b525623134edb2ddc39/FRKS/tr/analiz-yurt-ici-piyasalarda-bugun-unlu-co-daha-17-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-17/b02edeb1394c428f8da8123e17891a71_Comment-20261217.pdf"
+  },
+  "6b235b8c5623134edb2ddc3a": {
+   "title": "ANALİZ- BIST100 Teknik Bülten (A1 Capital)",
+   "broker": "A1 Capital",
+   "date": "2026-12-17T06:48",
+   "url": "https://www.foreks.com/haber/detay/6b235b8c5623134edb2ddc3a/FRKS/tr/analiz-bist100-teknik-bulten-a1-capital-17-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-17/32c68e638cc14db4adfa1e4bd242d94f_17ARALIKBIST100TEKNKBLTEN.PDF"
+  },
+  "6b235bb902cc4f6e734a4455": {
+   "title": "ANALİZ- VİOP - BİST 30 Teknik Analiz Bülten (Yapı Kredi Yatırım)",
+   "broker": "Yapı Kredi Yatırım",
+   "date": "2026-12-17T06:49",
+   "url": "https://www.foreks.com/haber/detay/6b235bb902cc4f6e734a4455/FRKS/tr/analiz-viop-bist-30-teknik-analiz-bulten-yapi-kredi-yatirim-17-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-17/176d51f19556439eaa44e2c6736e4749_7feaecec-0e65-4e94-bd4b-499bff352df9.pdf"
+  },
+  "6b235be25623134edb2ddc3c": {
+   "title": "ANALİZ- BIST Günlük Teknik Analiz Bülten (Yapı Kredi Yatırım)",
+   "broker": "Yapı Kredi Yatırım",
+   "date": "2026-12-17T06:49",
+   "url": "https://www.foreks.com/haber/detay/6b235be25623134edb2ddc3c/FRKS/tr/analiz-bist-gunluk-teknik-analiz-bulten-yapi-kredi-yatirim-17-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-17/9cbe43ccc30b49feb392165e128be10c_e5f9a5c5-c68f-4bda-be17-25a15b8bb7d1.pdf"
+  },
+  "6b2363ab02cc4f6e734a4471": {
+   "title": "ANALİZ- Analitik Bülten (A1 Capital)",
+   "broker": "A1 Capital",
+   "date": "2026-12-17T07:23",
+   "url": "https://www.foreks.com/haber/detay/6b2363ab02cc4f6e734a4471/FRKS/tr/analiz-analitik-bulten-a1-capital-17-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-17/83f5e2a6eedc4e2186a19dc7e1f3204d_17ARALIKANALTKBLTEN.PDF"
+  },
+  "6b2363bf02cc4f6e734a4472": {
+   "title": "ANALİZ- Yurt Dışı Sabah Teknik Bülteni (IKON Menkul)",
+   "broker": "İkon Menkul",
+   "date": "2026-12-17T07:23",
+   "url": "https://www.foreks.com/haber/detay/6b2363bf02cc4f6e734a4472/FRKS/tr/analiz-yurt-disi-sabah-teknik-bulteni-ikon-menkul-17-12-26/",
+   "codes": [],
+   "file": "https://www.ikonmenkul.com.tr/storage/documents/research/yurt-disi-sabah-teknik-analiz-bulteni-17122026.pdf"
   }
  },
  "ideas": {
