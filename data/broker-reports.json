@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-16T16:58+03:00",
+ "fetchedAt": "2026-12-17T04:14+03:00",
  "sources": {
   "isy": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "model": "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -8,10 +8,10 @@
  "isy": {
   "AEFES": {
    "rec": "AL",
-   "target": 31.26,
-   "upside": 102.0,
-   "date": "2026-04-24",
-   "close": 15.46,
+   "target": 32.0,
+   "upside": 112.0,
+   "date": "2026-12-17",
+   "close": 15.07,
    "w1": {
     "rec": "AL",
     "target": 31.26
@@ -23,14 +23,15 @@
    "m3": {
     "rec": "AL",
     "target": 31.26
-   }
+   },
+   "note": "Anadolu Efes, CCOLA’daki payı ve ucuz bira grubu değerlemesi sayesinde cazip bir yatırım fırsatı sunuyor. 2026 yılında bira grubu hacimlerinde daralma bekleniyor. Rusya’da yönetimin geçici yönetime devredilmesi sonrası belirsizlik ise hala devam ediyor. Riskler Rusya operasyonlarıyla ilgili haber akışı hisse için en önemli risk/katalizör durumda. "
   },
   "AKCNS": {
    "rec": "AL",
    "target": 302.03,
-   "upside": 94.0,
+   "upside": 97.0,
    "date": "2026-09-14",
-   "close": 155.7,
+   "close": 153.2,
    "w1": {
     "rec": "AL",
     "target": 302.03
@@ -47,9 +48,9 @@
   "AKSEN": {
    "rec": "AL",
    "target": 117.5,
-   "upside": 90.0,
+   "upside": 94.0,
    "date": "2026-04-13",
-   "close": 61.75,
+   "close": 60.65,
    "w1": {
     "rec": "AL",
     "target": 117.5
@@ -65,10 +66,10 @@
   },
   "ARCLK": {
    "rec": "TUT",
-   "target": 108.44,
-   "upside": 85.0,
-   "date": "2026-10-27",
-   "close": 58.75,
+   "target": 98.16,
+   "upside": 70.0,
+   "date": "2026-12-16",
+   "close": 57.75,
    "w1": {
     "rec": "TUT",
     "target": 108.44
@@ -80,14 +81,15 @@
    "m3": {
     "rec": "TUT",
     "target": 129.82
-   }
+   },
+   "note": null
   },
   "ASELS": {
    "rec": "AL",
    "target": 534.57,
-   "upside": 53.0,
+   "upside": 57.0,
    "date": "2026-10-28",
-   "close": 349.0,
+   "close": 340.25,
    "w1": {
     "rec": "AL",
     "target": 534.57
@@ -104,9 +106,9 @@
   "AYGAZ": {
    "rec": "AL",
    "target": 450.0,
-   "upside": 98.0,
+   "upside": 94.0,
    "date": "2026-11-09",
-   "close": 227.8,
+   "close": 231.8,
    "w1": {
     "rec": "AL",
     "target": 450.0
@@ -122,10 +124,10 @@
   },
   "BIMAS": {
    "rec": "AL",
-   "target": 594.59,
-   "upside": 50.0,
+   "target": 592.09,
+   "upside": 55.0,
    "date": "2026-12-15",
-   "close": 395.75,
+   "close": 382.75,
    "w1": {
     "rec": "AL",
     "target": 492.38
@@ -145,7 +147,7 @@
    "target": null,
    "upside": null,
    "date": "2025-10-31",
-   "close": 13.03,
+   "close": 12.97,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -164,7 +166,7 @@
    "target": null,
    "upside": null,
    "date": "2003-12-31",
-   "close": 0.96,
+   "close": 0.92,
    "w1": {
     "rec": "Ö.Y.",
     "target": null
@@ -181,9 +183,9 @@
   "BRSAN": {
    "rec": "AL",
    "target": 952.0,
-   "upside": 39.0,
+   "upside": 40.0,
    "date": "2026-11-23",
-   "close": 683.0,
+   "close": 679.5,
    "w1": {
     "rec": "AL",
     "target": 952.0
@@ -200,10 +202,10 @@
   },
   "CCOLA": {
    "rec": "AL",
-   "target": 120.0,
-   "upside": 52.0,
-   "date": "2026-08-11",
-   "close": 79.2,
+   "target": 130.0,
+   "upside": 64.0,
+   "date": "2026-12-17",
+   "close": 79.45,
    "w1": {
     "rec": "AL",
     "target": 120.0
@@ -215,14 +217,15 @@
    "m3": {
     "rec": "AL",
     "target": 120.0
-   }
+   },
+   "note": "CCOLA hisseleri, Türkiye NARTD pazarının yanı sıra, kişi başına tüketimin düşük olduğu ülkelerde önemli büyüme fırsatları sunuyor. Şirket, 2026 yılı maliyetlerinin neredeyse tamamını hedge etti. Şirketin yatay FAVÖK marjı beklentisinde herhangi bir aşağı yönlü risk öngörmüyoruz ve şirketin riskten korunma faaliyetlerinin operasyonel marjları desteklemeye devam etmesini bekliyoruz. Ayrıca, geçtiğimiz çeyreklerde gözlemlenen küçük hacimli ürünlerinin tüketimindeki artış, kar marjlarını olumlu etkiliyor. Enflasyon muhasebesinin operasyonel kar marjları üzerinde hafif olumsuz bir etkisi olsa da parasal kazançlar net karı artırıyor. Yurtdışı operasyonları hacimleri desteklemeye devam ediyor. Risk"
   },
   "CIMSA": {
    "rec": "AL",
-   "target": 80.28,
-   "upside": 98.0,
-   "date": "2026-04-24",
-   "close": 40.62,
+   "target": 69.33,
+   "upside": 72.0,
+   "date": "2026-12-17",
+   "close": 40.36,
    "w1": {
     "rec": "AL",
     "target": 80.28
@@ -234,14 +237,15 @@
    "m3": {
     "rec": "AL",
     "target": 80.28
-   }
+   },
+   "note": "Çimsa’nın uluslararası operasyonlarının artan ağırlığı ve yüksek katma değerli ürün portföyünün operasyonel dayanıklılığı desteklediğini düşünüyoruz. Mannok ve ABD operasyonları şirketin coğrafi çeşitliliğini artırırken, beyaz çimento ve CAC segmentlerindeki güçlü konumu ürün karması ve kârlılık açısından şirketi benzerlerinden olumlu ayrıştırmaktadır. İhracat odaklı iş modeli ve farklı pazarlara erişim kabiliyeti de yurtiçi talepteki dalgalanmaların etkisini sınırlayan unsurlar olarak öne çıkmaktadır. Katalist Uluslararası operasyonların büyümesi, beyaz çimento ve CAC gibi yüksek katma değerli ürünlerin artan katkısı ile alternatif yakıt ve yenilenebilir enerji yatırımlarının sağlayabileceğ"
   },
   "DOAS": {
    "rec": "TUT",
-   "target": 205.1,
-   "upside": 88.0,
-   "date": "2026-04-24",
-   "close": 109.3,
+   "target": 148.7,
+   "upside": 42.0,
+   "date": "2026-12-16",
+   "close": 104.4,
    "w1": {
     "rec": "TUT",
     "target": 205.1
@@ -253,14 +257,15 @@
    "m3": {
     "rec": "TUT",
     "target": 205.1
-   }
+   },
+   "note": "İthalatçı distribütör olarak salt yurtiçi pazara satışları olan Dogus Otomotiv, geniş ürün gamı ve rekabetçi pazar payı sayesinde yurtiçi otomotiv pazarındaki büyümeden en fazla fayda sağlayan şirketlerin başında geliyor. Katalist Doğuş Otomotiv, 2025'teki 1,41 milyon adede kıyasla 2026 yılı için toplam yurtiçi otomotiv (binek araç + hafif ticari araç + ağır ticari araç) pazarının 1,2 milyon adedin üzerinde (İş Yatırım: 1,2 milyon; yıllık %15 daralma) gerçekleşmesini öngörürken ve 2025'teki ulaştığı toplam 163 bin satış adedine (Skoda hariç) kıyasla 2026 yılında 125 bin adet toplam satış hacmi hedefliyor. Şirket 2026’da 5,2 milyar TL'lik yatırım harcaması bütçeliyor. Değerleme ve Riskler Yur"
   },
   "ENKAI": {
    "rec": "AL",
    "target": 120.0,
-   "upside": 56.0,
+   "upside": 58.0,
    "date": "2026-11-09",
-   "close": 76.8,
+   "close": 75.75,
    "w1": {
     "rec": "AL",
     "target": 120.0
@@ -275,11 +280,11 @@
    }
   },
   "EREGL": {
-   "rec": "TUT",
+   "rec": "AL",
    "target": 45.0,
-   "upside": 50.0,
-   "date": "2026-08-07",
-   "close": 30.02,
+   "upside": 53.0,
+   "date": "2026-12-17",
+   "close": 29.5,
    "w1": {
     "rec": "TUT",
     "target": 45.0
@@ -291,14 +296,15 @@
    "m3": {
     "rec": "TUT",
     "target": 45.0
-   }
+   },
+   "note": "2026 yılında koruma önlemlerinin etkisini göstermesi ve İran Savaşı’nın ithalat fiyatlarını artmasıyla karlılıkta iyileşme öngörüyoruz. Erdemir için yassı çelik fiyatlarında yaşanan artışı dikkate alarak 2026 FAVÖK/ton tahminimizi 85 dolardan 95 dolara yükseltiyor ve şirketin 2026 yılında yıllık %52 artışla 788 milyon dolar FAVÖK elde etmesini bekliyoruz. 2025 yılında tamamlanan 4 No'lu Kok Bataryası ve İsdemir'in 1 No'lu Yeni Yüksek Fırını yatırımları şirket açıklamalarına göre 2025'te FAVÖK'e ton başına yaklaşık 20-25 dolar katkı sağlarken, bu yatırımların tam yıl etkisiyle 2026'da ilave 10 dolar/ton katkı bekliyoruz. 2027 sonunda devreye alınması beklenen peletleme tesisinin 2028'den itib"
   },
   "FROTO": {
-   "rec": "AL",
-   "target": 149.43,
-   "upside": 143.0,
-   "date": "2026-04-24",
-   "close": 61.4,
+   "rec": "TUT",
+   "target": 112.0,
+   "upside": 85.0,
+   "date": "2026-12-16",
+   "close": 60.4,
    "w1": {
     "rec": "AL",
     "target": 149.43
@@ -310,14 +316,15 @@
    "m3": {
     "rec": "AL",
     "target": 149.43
-   }
+   },
+   "note": "Ford Otosan’ı yeni ticari araç modelleri, elektrikli araç yatırımları, Ford Otosan üretimi ticari araç modellerinin Avrupa’daki yüksek pazar payı, yüksek ihracat gelirleri, yeni modellerle artacak üretim kapasitesi ile yüksek kapasite kullanım oranı ve sürdürülebilir temettü politikası nedeniyle beğenmeye devam ediyoruz. Ford Otosan’ın ürün gamındaki tüm araçların %100 elektrikli motor seçeneklerini halihazırda üretebilmekte. Bu anlamda şirket Ford Motor Company’nin 2035’e kadar Avrupa’da sunulan tüm araçların tamamının elektrikli araçlardan oluşma stratejisine hazır bulunmuş oluyor. Katalist Ford Otosan 2026 yılı Türkiye toplam otomotiv pazarı 1,2–1,3 milyon adet olarak öngörürken (İş Yatır"
   },
   "KRDMD": {
    "rec": "AL",
    "target": 48.0,
-   "upside": 34.0,
+   "upside": 39.0,
    "date": "2026-04-24",
-   "close": 35.84,
+   "close": 34.6,
    "w1": {
     "rec": "AL",
     "target": 48.0
@@ -333,10 +340,10 @@
   },
   "LOGO": {
    "rec": "AL",
-   "target": 227.56,
-   "upside": 95.0,
-   "date": "2025-10-30",
-   "close": 116.5,
+   "target": 200.26,
+   "upside": 74.0,
+   "date": "2026-12-16",
+   "close": 115.1,
    "w1": {
     "rec": "AL",
     "target": 227.56
@@ -348,14 +355,15 @@
    "m3": {
     "rec": "AL",
     "target": 227.56
-   }
+   },
+   "note": null
   },
   "MGROS": {
    "rec": "AL",
    "target": 957.17,
-   "upside": 128.0,
+   "upside": 135.0,
    "date": "2026-12-15",
-   "close": 419.75,
+   "close": 408.0,
    "w1": {
     "rec": "AL",
     "target": 1050.7
@@ -375,7 +383,7 @@
    "target": 18.0,
    "upside": 24.0,
    "date": "2025-01-16",
-   "close": 14.5,
+   "close": 14.51,
    "w1": {
     "rec": "SAT",
     "target": 18.0
@@ -392,9 +400,9 @@
   "PGSUS": {
    "rec": "AL",
    "target": 232.0,
-   "upside": 40.0,
+   "upside": 43.0,
    "date": "2026-11-16",
-   "close": 165.4,
+   "close": 162.2,
    "w1": {
     "rec": "AL",
     "target": 232.0
@@ -414,7 +422,7 @@
    "target": null,
    "upside": null,
    "date": "2026-11-10",
-   "close": 96.55,
+   "close": 91.6,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -430,10 +438,10 @@
   },
   "TAVHL": {
    "rec": "AL",
-   "target": 403.09,
-   "upside": 40.0,
-   "date": "2026-04-24",
-   "close": 288.0,
+   "target": 470.0,
+   "upside": 68.0,
+   "date": "2026-12-16",
+   "close": 279.0,
    "w1": {
     "rec": "AL",
     "target": 403.09
@@ -445,14 +453,15 @@
    "m3": {
     "rec": "AL",
     "target": 403.09
-   }
+   },
+   "note": "TAV Holding'i güçlü büyüme beklentilerine sahip cazip pazarlardaki faaliyetleri, çeşitlendirilmiş portföyü ile entegre yapısı, yüksek gelir ile kazanç görünürlüğü ve yabancı para bazlı nakit akışı nedeniyle beğeniyoruz. Şirketin organik ve inorganik büyüme potansiyellerinden faydalanmak için iyi bir konumda olduğuna inanıyoruz. Gerçekten de Orta ve Doğu Avrupa, Baltık ülkeleri, Afrika, Orta Doğu ve BDT ülkeleri TAV'ın radar ekranında bulunan bölgeler olarak öne çıkıyor. Haziran 2024’de faaliyet geçen Almatı Havalimanı'ndaki yeni terminal, 1Ç25’de faaliyete geçecek yeni Antalya Havalimanı, 2Ç25’de faaliyete geçecek yeni Ankara Esenboğa Havalimanı 2025 ve sonrasında şirketin büyümesine katkıda"
   },
   "TCELL": {
    "rec": "AL",
-   "target": 163.64,
-   "upside": 99.0,
-   "date": "2026-04-24",
-   "close": 82.05,
+   "target": 124.05,
+   "upside": 56.0,
+   "date": "2026-12-16",
+   "close": 79.55,
    "w1": {
     "rec": "AL",
     "target": 163.64
@@ -464,14 +473,15 @@
    "m3": {
     "rec": "AL",
     "target": 163.64
-   }
+   },
+   "note": null
   },
   "THYAO": {
    "rec": "AL",
-   "target": 490.0,
-   "upside": 45.0,
-   "date": "2026-11-04",
-   "close": 337.5,
+   "target": 584.5,
+   "upside": 78.0,
+   "date": "2026-12-16",
+   "close": 327.75,
    "w1": {
     "rec": "AL",
     "target": 490.0
@@ -483,14 +493,15 @@
    "m3": {
     "rec": "AL",
     "target": 455.0
-   }
+   },
+   "note": "Orta Doğu’da devam eden savaş nedeniyle bölgeye azalan uçuşlar ve artan jet yakıt maliyetleri 2026 yılında havacılık sektörüne her ne kadar darbe vursa da Türk Hava Yolları yaygın uçuş ağı, İstanbul havaalanının avantajlı coğrafi konumu, esnek kapasite yönetimi, modern uçak filosu ve çeşitlendirilmiş gelir kaynakları ile bulunduğu sektörde görece daha defansif bir iş modeline sahip. THY 1Y26’da savaşın neden olduğu ek maliyetlere karşın düşük talepli ve karsız pazarlarda geçici kapasite azaltımı ve hat kapanması, istikrarlı pazarlarda frekans artışı, yakıt gideri telafisi olarak ek ücret ve fiyat artışı ile artan premium segment odağı (özellikle Uzak Doğu) ve artan kargo talebi ve kargo biri"
   },
   "TKFEN": {
    "rec": "G.G.",
    "target": null,
    "upside": null,
    "date": "2025-04-14",
-   "close": 183.9,
+   "close": 180.9,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -509,7 +520,7 @@
    "target": null,
    "upside": null,
    "date": "2026-10-27",
-   "close": 11.46,
+   "close": 11.11,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -525,10 +536,10 @@
   },
   "TTKOM": {
    "rec": "AL",
-   "target": 88.75,
-   "upside": 113.0,
-   "date": "2026-04-24",
-   "close": 41.72,
+   "target": 71.06,
+   "upside": 72.0,
+   "date": "2026-12-16",
+   "close": 41.2,
    "w1": {
     "rec": "AL",
     "target": 88.75
@@ -540,14 +551,15 @@
    "m3": {
     "rec": "AL",
     "target": 88.75
-   }
+   },
+   "note": null
   },
   "TTRAK": {
-   "rec": "TUT",
-   "target": 639.99,
-   "upside": 100.0,
-   "date": "2026-04-24",
-   "close": 320.0,
+   "rec": "AL",
+   "target": 500.0,
+   "upside": 50.0,
+   "date": "2026-12-16",
+   "close": 333.5,
    "w1": {
     "rec": "TUT",
     "target": 639.99
@@ -559,14 +571,15 @@
    "m3": {
     "rec": "TUT",
     "target": 639.99
-   }
+   },
+   "note": "Türkiye geneli güçlü bayii ağı, iç pazarda kesintisiz 16 yıllık pazar liderliği, güçlü ihracat performansı, yüksek KKO, sağlıklı bilanço ve sürdürülebilir temettü politikası Türk Traktör önemli yatırım özellikleri olarak öne çıkıyor. Katalist Yurtiçi traktör pazarında beklenen yaklaşık %40 daralma ve ithal markaların ön ayak olduğu yoğun rekabet göz önüne alındığında, 2026 Türk Traktör için zorlu bir yıl olarak geçiyor. Her ne kadar 2026’de şirketin ihracat performansında yaklaşık %10 artış tahmin etsek de, Türk Traktör'ün 2026'te toplam satış hacminde yaklaşık %20 düşüş öngörüyoruz. Düşen kapasite kullanım oranı, TL'deki reel değerlenme beklentisi ve Ziraat Bankası'nın traktör alımlarındaki"
   },
   "ULKER": {
    "rec": "AL",
-   "target": 160.7,
-   "upside": 167.0,
-   "date": "2026-11-09",
-   "close": 60.25,
+   "target": 151.01,
+   "upside": 158.0,
+   "date": "2026-12-17",
+   "close": 58.45,
    "w1": {
     "rec": "AL",
     "target": 160.7
@@ -578,14 +591,15 @@
    "m3": {
     "rec": "AL",
     "target": 209.26
-   }
+   },
+   "note": "Ülker, defansif iş modeli, uluslararası operasyonlar kaynaklı döviz gelirleri ve ucuz değerlemesi sayesinde cazip bir yatırım fırsatı sunuyor. 2025 yılında girdi maliyetlerinin marjlar üstünde baskı yaratmasını beklesek de şirket maliyetlerinin önemli kısmını hedgelemiş durumda olduğundan marj daralmasının sınırlı olmasını bekliyoruz. Nispeten sakin seyreden kur ise net karı destekleyebilir. Riskler ve Katalizörler Talepteki daralma hacim ve ciro büyümesini baskılayabilir. Kurdaki olası yukarı yönlerin olumsuz net kar etkisi olabilir. "
   },
   "VESBE": {
    "rec": "G.G.",
    "target": null,
    "upside": null,
    "date": "2026-03-02",
-   "close": 3.14,
+   "close": 3.08,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -604,7 +618,7 @@
    "target": null,
    "upside": null,
    "date": "2025-10-30",
-   "close": 12.45,
+   "close": 11.97,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -620,10 +634,10 @@
   },
   "YATAS": {
    "rec": "AL",
-   "target": 48.39,
-   "upside": 174.0,
-   "date": "2025-01-16",
-   "close": 17.68,
+   "target": 37.78,
+   "upside": 104.0,
+   "date": "2026-12-16",
+   "close": 18.5,
    "w1": {
     "rec": "AL",
     "target": 48.39
@@ -635,17 +649,18 @@
    "m3": {
     "rec": "AL",
     "target": 48.39
-   }
+   },
+   "note": null
   },
   "MAVI": {
    "rec": "AL",
    "target": 57.14,
-   "upside": 117.0,
+   "upside": 118.0,
    "date": "2026-12-10",
-   "close": 26.28,
+   "close": 26.2,
    "w1": {
     "rec": "AL",
-    "target": 67.09
+    "target": 57.14
    },
    "m1": {
     "rec": "AL",
@@ -660,9 +675,9 @@
   "ENJSA": {
    "rec": "AL",
    "target": 173.54,
-   "upside": 71.0,
+   "upside": 73.0,
    "date": "2026-05-05",
-   "close": 101.3,
+   "close": 100.1,
    "w1": {
     "rec": "AL",
     "target": 173.54
@@ -678,10 +693,10 @@
   },
   "MPARK": {
    "rec": "AL",
-   "target": 700.24,
-   "upside": 55.0,
-   "date": "2026-05-07",
-   "close": 451.0,
+   "target": 735.42,
+   "upside": 64.0,
+   "date": "2026-12-16",
+   "close": 447.25,
    "w1": {
     "rec": "AL",
     "target": 700.24
@@ -693,14 +708,15 @@
    "m3": {
     "rec": "AL",
     "target": 700.24
-   }
+   },
+   "note": null
   },
   "SOKM": {
    "rec": "AL",
    "target": 95.86,
-   "upside": 160.0,
+   "upside": 170.0,
    "date": "2026-12-15",
-   "close": 36.86,
+   "close": 35.52,
    "w1": {
     "rec": "AL",
     "target": 98.19
@@ -718,9 +734,9 @@
   "OYAKC": {
    "rec": "AL",
    "target": 34.76,
-   "upside": 97.0,
+   "upside": 101.0,
    "date": "2026-11-04",
-   "close": 17.62,
+   "close": 17.33,
    "w1": {
     "rec": "AL",
     "target": 34.76
@@ -736,10 +752,10 @@
   },
   "GWIND": {
    "rec": "AL",
-   "target": 39.0,
-   "upside": 120.0,
-   "date": "2026-04-13",
-   "close": 17.7,
+   "target": 32.35,
+   "upside": 87.0,
+   "date": "2026-12-17",
+   "close": 17.31,
    "w1": {
     "rec": "AL",
     "target": 39.0
@@ -751,14 +767,15 @@
    "m3": {
     "rec": "AL",
     "target": 39.0
-   }
+   },
+   "note": "GWIND için 12 aylık hedef fiyatımızı 39TL (önceki: 54.89TL) olarak güncelliyoruz ve AL tavsiyemizi koruyoruz. GWIND’in i.) yüksek kurulu güç artışları ii.) Avrupa yatırımları iii.) düşük borçluluk sebebiyle beğenmeye devam ediyoruz. GWIND’de bu sene kurulu güç artışı olmayacak. Geçtiğimiz seneye kıyasla da Taşpınar RES santralinde yerli katkı payının biterek YEKDEM satış fiyatının 94 USD/MWs’ten 73 USD/MWs’e düşmesi ve düşük PTF beklentimiz nedeniyle FAVÖK rakamının yıllık bazda reel olarak %10 daralmasını bekliyoruz. 2030 yılında 1GW’a ulaşmasını beklediğimiz kurulu güç beklentimizi 2031 yılı ile güncelliyoruz. Buna rağmen kurulu güçteki bu %188 oranındaki artış uzun vadede GWIND için hala "
   },
   "AYDEM": {
    "rec": "AL",
-   "target": 40.3,
-   "upside": 160.0,
-   "date": "2026-04-13",
-   "close": 15.5,
+   "target": 30.14,
+   "upside": 95.0,
+   "date": "2026-12-17",
+   "close": 15.46,
    "w1": {
     "rec": "AL",
     "target": 40.3
@@ -770,14 +787,15 @@
    "m3": {
     "rec": "AL",
     "target": 40.3
-   }
+   },
+   "note": "AYDEM için 12 aylık hedef fiyatımızı 40.3TL (önceki: 40.6TL) olarak güncelliyoruz ve AL tavsiyemizi koruyoruz. AYDEM’in i.) hidro kaynaklı elektrik üretimindeki artış ii.) barajlı hidrolar ile fiyat yönetimi iii.) yüksek nakit yaratımı ile düşen borçluluk sebebi ile geçen seneye göre önemli bir toparlama yaşamasını bekliyoruz. p> Değerleme AYDEM için yaptığımız %100 İNA bazlı değerlemede uzun vadeli elektrik fiyatını 67USD/MWs (önceki: 73USD/MWs) olarak güncelliyoruz. Makro tahminlerimizi güncelleyip 2027 yıl ortası 55TL dolar tahminimizi kullanarak 40.3TL/hisse hedef fiyata ulaşıyoruz. p> Riskler İkinci yarıyılda kötü hidroloji, elektrik fiyatları, kur şoku "
   },
   "HTTBT": {
    "rec": "AL",
-   "target": 60.22,
-   "upside": 161.0,
-   "date": "2026-04-22",
-   "close": 23.1,
+   "target": 51.7,
+   "upside": 128.0,
+   "date": "2026-12-17",
+   "close": 22.72,
    "w1": {
     "rec": "AL",
     "target": 60.22
@@ -789,14 +807,15 @@
    "m3": {
     "rec": "AL",
     "target": 60.22
-   }
+   },
+   "note": "Hitit Bilgisayar’ı 12 aylık 60,2TL hedef fiyat ve AL tavsiyesi ile takip listemize ekliyoruz. Hitit Bilgisayar, SaaS modeliyle yeni nesil perakende dönüşümündeki öncü rolü ve rakiplerinden pazar payı kazanma potansiyeliyle agresif büyüme tablosu sunuyor. Yatırım tezimiz; i.) Şirketin küresel yolcu trafiği büyümesinin bölgesel ana kaynağı Asya’ya ve iş modeli kaynağı olan Düşük Maliyetli Havayollarına odaklanma, ii.) Hitit Bilgisayar'ın çevik ve fiyat/performans avantajlı agnostik mimarisi iii.) IATA tescilli teknolojik liderliği iv.) ölçek ekonomisi sayesinde iyileşen kar marjları ve normalleşen yatırım harcamaları ile artan SNA ile destekleniyor. Değerleme Hitit Bilgisayar için 10 yıllık pr"
   },
   "GRSEL": {
    "rec": "AL",
    "target": 399.33,
-   "upside": 97.0,
+   "upside": 99.0,
    "date": "2026-11-24",
-   "close": 202.6,
+   "close": 200.3,
    "w1": {
     "rec": "AL",
     "target": 399.33
@@ -814,9 +833,9 @@
   "KCAER": {
    "rec": "AL",
    "target": 18.83,
-   "upside": 102.0,
+   "upside": 105.0,
    "date": "2026-05-08",
-   "close": 9.3,
+   "close": 9.18,
    "w1": {
     "rec": "AL",
     "target": 18.83
@@ -833,9 +852,9 @@
   "ASTOR": {
    "rec": "AL",
    "target": 297.24,
-   "upside": 92.0,
+   "upside": 100.0,
    "date": "2026-11-10",
-   "close": 155.2,
+   "close": 148.5,
    "w1": {
     "rec": "AL",
     "target": 297.24
@@ -851,10 +870,10 @@
   },
   "AKFYE": {
    "rec": "AL",
-   "target": 4.53,
-   "upside": 71.0,
-   "date": "2026-11-06",
-   "close": 2.65,
+   "target": 3.57,
+   "upside": 39.0,
+   "date": "2026-12-17",
+   "close": 2.56,
    "w1": {
     "rec": "AL",
     "target": 4.53
@@ -865,15 +884,16 @@
    },
    "m3": {
     "rec": "TUT",
-    "target": 27.21
-   }
+    "target": 4.53
+   },
+   "note": "AKFYE için 12 aylık hedef fiyatımızı 27.21TL (önceki: 27.14TL) olarak güncelliyoruz ve AL tavsiyemizi TUT’a çekiyoruz. AKFYE’in i.) yüksek YEKDEM oranı ii.) dengeli portöyü ve hidroelektrik üretimi iii.) geçen sene ikinci yarı devreye giren kapasitelerin bu sene tam katkı verecek olması sebebiyle beğenmeye devam etsek de bu koşulların büyük ölçüde fiyatlandığını düşünüyoruz. Öte yandan benzer sebeplerle bu sene düşük elektrik fiyatlarından kaynaklı negatif etkinin sınırlı olmasını bekliyoruz. . Değerleme AKFYE için yaptığımız %100 İNA bazlı değerlemede uzun vadeli elektrik fiyatını 67USD/MWs (önceki: 73USD/MWs) olarak güncelliyoruz. Makro tahminlerimizi güncelleyip 2027 yıl ortası 55TL dolar"
   },
   "GOKNR": {
    "rec": "G.G.",
    "target": null,
    "upside": null,
    "date": "2026-03-12",
-   "close": 10.46,
+   "close": 10.3,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -889,10 +909,10 @@
   },
   "ATAKP": {
    "rec": "TUT",
-   "target": 68.35,
-   "upside": 108.0,
-   "date": "2026-03-13",
-   "close": 32.84,
+   "target": 40.23,
+   "upside": 23.0,
+   "date": "2026-12-17",
+   "close": 32.8,
    "w1": {
     "rec": "TUT",
     "target": 68.35
@@ -904,14 +924,15 @@
    "m3": {
     "rec": "TUT",
     "target": 68.35
-   }
+   },
+   "note": "ATAKP’nin 2025 ihracat şokunun ardından alternatif pazarlar aracılığıyla kademeli bir toparlanma dönemine girmesini bekliyoruz. TFI’nin Burger King China’yı RBI’ye devretmesi birincil ihracat kanalını ortadan kaldırmış ve TAB Gıda’nın hacimlerdeki payını artırarak yoğunlaşma riskini yükseltmiştir. Kapasite genişlemesi (2028’e kadar 90 bin tondan 120 bin tona), kaplamalı ürün payındaki artış ve istikrarlı QSR talebi FAVÖK marjında kademeli bir genişlemeyi desteklemektedir. Ancak patates fiyatlarındaki sert düşüş kısa vadeli fiyatlama gücünü sınırlamaktadır. Katalist Patates döngüsündeki normalleşme önemli bir pozitif katalist olmakla birlikte, ciroya anlamlı bir etkinin yakın vadede görülmesi"
   },
   "TABGD": {
    "rec": "AL",
-   "target": 411.41,
-   "upside": 139.0,
-   "date": "2026-04-24",
-   "close": 171.9,
+   "target": 337.58,
+   "upside": 103.0,
+   "date": "2026-12-16",
+   "close": 166.6,
    "w1": {
     "rec": "AL",
     "target": 411.41
@@ -923,14 +944,15 @@
    "m3": {
     "rec": "AL",
     "target": 411.41
-   }
+   },
+   "note": "TAB Gıda, trafik artışı, restoran ağı büyümesi ve sağlıklı marj performansıyla iş modelinin dayanıklılığını ortaya koymaya devam etmektedir. Şirket, BIST’te nadir bulunan defansif büyüme hikayelerinden biri olarak öne çıkmakta; ihtiyari tüketim perakendesinin döngüselliğine maruz kalmaksızın iç tüketim toparlanmasından faydalanma imkanı sunmaktadır. Güçlü net nakit pozisyonu ve son derece sınırlı döviz hassasiyetiyle bilanço yapısı önemli bir farklılaştırıcı unsur olmaya devam etmekte; organik büyümeyi finanse ederken M&A esnekliğini de korumaktadır. Restoran ağı genişlemesi, premium menülere yönelik ürün karması dönüşümü ve trafik büyümesi orta vadeli büyüme hikayesinin temel bileşenleridir"
   },
   "MOGAN": {
    "rec": "AL",
-   "target": 16.6,
-   "upside": 114.0,
-   "date": "2026-11-09",
-   "close": 7.75,
+   "target": 10.96,
+   "upside": 48.0,
+   "date": "2026-12-17",
+   "close": 7.41,
    "w1": {
     "rec": "AL",
     "target": 16.6
@@ -942,14 +964,15 @@
    "m3": {
     "rec": "SAT",
     "target": 16.6
-   }
+   },
+   "note": "MOGAN için 12 aylık hedef fiyatımızı 16.6TL (önceki: 15.96TL) olarak güncelliyoruz ve AL tavsiyemizi TUT’a çekiyoruz. MOGAN’ın i.) JES kaynaklı istikrarlı ve öngörülebilir nakit akışı ii.) dengeli üretim portföyü iii.) azalan borçluluk sebebiyle beğenmeye devam ediyoruz fakat sınırlı kurulu güç artışı sebebiyle orta ve uzun vadede hisse fiyatında yukarı yönlü hareket sağlayacak bir hikaye olduğunu düşünmüyoruz. p> Değerleme MOGAN için yaptığımız %100 İNA bazlı değerlemede uzun vadeli elektrik fiyatını 67USD/MWs (önceki: 73USD/MWs) olarak güncelliyoruz. Makro tahminlerimizi güncelleyip 2027 yıl ortası 55TL dolar tahminimizi kullanarak 16.6TL/hisse hedef fiyata ulaşıyoruz. p> Riskler İkinci ya"
   },
   "ENTRA": {
    "rec": "AL",
-   "target": 7.27,
-   "upside": 59.0,
-   "date": "2026-02-19",
-   "close": 4.57,
+   "target": 6.7,
+   "upside": 49.0,
+   "date": "2026-12-17",
+   "close": 4.5,
    "w1": {
     "rec": "AL",
     "target": 7.27
@@ -961,14 +984,15 @@
    "m3": {
     "rec": "AL",
     "target": 7.27
-   }
+   },
+   "note": "ENTRA'yı, barajlı HES esnekliği sayesinde yakaladığı piyasa üzeri satış fiyatlaması ve yüksek büyüme potansiyeline dayanarak 15.9 TL hedef fiyat, %37 yükseliş potansiyeli ve \"AL\" tavsiyesi ile takip listemize ekliyoruz. Şirket, ana ortağı IC Holding'in yarattığı sinerji, ve barajlı HESler fiyat yönetimini destekler nitelikte. USD endeksli gelir modeliyle Dolar cinsi borçlarına karşı nakit akış riskinden korunma muhasebesi uygulayabilmekte. 2030 yılına kadar kurulu gücün yaklaşık 2,5 kat artarak 1.142 MW'a ulaşması planlanırken; bu büyümeyi kısa vadede Bağıştaş HES hibrit GES projesi, orta vadede ise hidroloji riskini seyreltecek 485MW yurtiçi depolamalı tesisler ve İtalya'daki PPA garantili "
   },
   "KOTON": {
    "rec": "AL",
-   "target": 26.62,
-   "upside": 243.0,
-   "date": "2026-04-24",
-   "close": 7.76,
+   "target": 18.37,
+   "upside": 142.0,
+   "date": "2026-12-17",
+   "close": 7.59,
    "w1": {
     "rec": "AL",
     "target": 26.62
@@ -980,14 +1004,15 @@
    "m3": {
     "rec": "AL",
     "target": 26.62
-   }
+   },
+   "note": null
   },
   "LILAK": {
    "rec": "AL",
-   "target": 51.5,
-   "upside": 169.0,
-   "date": "2026-04-24",
-   "close": 19.11,
+   "target": 42.0,
+   "upside": 129.0,
+   "date": "2026-12-17",
+   "close": 18.35,
    "w1": {
     "rec": "AL",
     "target": 51.5
@@ -999,14 +1024,15 @@
    "m3": {
     "rec": "AL",
     "target": 51.5
-   }
+   },
+   "note": "Türkiye'nin önde gelen temizlik kağıdı üreticilerinden biri olan Lila Kağıt, ihracat odaklı entegre iş modeli, aktif yatırım harcamaları döngüsü ortamında düşük kaldıraçlı bilançosu ve önümüzdeki yıllarda önemli kapasite artışı ve daha kârlı ürün karması sonucu güçlü serbest nakit akışı büyüme beklentisiyle öne çıkıyor. 4Ç25'ten itibaren aşamalı olarak devreye alınması ve 2028 yılına kadar tam kapasiteye ulaşması planlanan Erzurum fabrika yatırımı, 70 bin ton brüt kağıt üretim kapasitesi artışı sağlayarak, Doğu Anadolu'nun ilk büyük ölçekli temizlik kağıdı üretim tesisini oluşturacak ve yüksek büyüme potansiyeline sahip BDT, MENA ve Orta Asya pazarlarına doğrudan erişim imkanı sağlayacak. Pl"
   },
   "TOASO": {
    "rec": "AL",
-   "target": 442.45,
-   "upside": 59.0,
-   "date": "2026-04-24",
-   "close": 278.5,
+   "target": 450.0,
+   "upside": 61.0,
+   "date": "2026-12-16",
+   "close": 278.75,
    "w1": {
     "rec": "AL",
     "target": 442.45
@@ -1018,14 +1044,15 @@
    "m3": {
     "rec": "AL",
     "target": 442.45
-   }
+   },
+   "note": "Tofaş Fabrika'nın, Stellantis'in Türkiye operasyonlarının satın alınmasının ardından iç pazardaki güçlü konumu, satın almanın yaratacağı potansiyel gelir ve maliyet sinerjilerinin olumlu etkisi, yeni model yatırımlarıyla üretim ve satış hacmi artışı sayesinde KKO’da beklenen iyileşme ve artan ölçek ekonomisi nedeniyle karlılıktaki iyileşme ile bir dönüm noktasında olduğuna inanıyoruz. Katalist Mevcut Agea binek otomobil modelinin (üretim ömrü altı aylık bir uzatmanın ardından 1Y26’da sona eriyor) yerine geçecek potansiyel yeni bir binek otomobil modeli yatırımına ilişkin haberlerin, hissenin performansı için bir katalizör olacağına inanıyoruz. 2026 yılında Stellantis Türkiye operasyonlarının"
   },
   "TUPRS": {
    "rec": "AL",
    "target": 477.0,
-   "upside": 49.0,
+   "upside": 47.0,
    "date": "2026-11-09",
-   "close": 321.0,
+   "close": 324.75,
    "w1": {
     "rec": "AL",
     "target": 477.0
@@ -1044,7 +1071,7 @@
    "target": null,
    "upside": null,
    "date": "2026-10-06",
-   "close": 6.09,
+   "close": 6.61,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -1061,9 +1088,9 @@
   "TRALT": {
    "rec": "AL",
    "target": 56.0,
-   "upside": 64.0,
+   "upside": 69.0,
    "date": "2026-11-10",
-   "close": 34.18,
+   "close": 33.14,
    "w1": {
     "rec": "AL",
     "target": 56.0
@@ -1081,102 +1108,102 @@
  "model": {
   "ASELS": {
    "since": "2025-01-16",
-   "close": 349.0,
+   "close": 340.25,
    "target": 534.57,
-   "upside": 53.0,
-   "retTl": 336.02,
-   "retUsd": 201.66,
-   "retRel": 294.81,
+   "upside": 57.0,
+   "retTl": 325.09,
+   "retUsd": 193.96,
+   "retRel": 291.7,
    "weight": 12.0
   },
   "ASTOR": {
    "since": "2025-10-20",
-   "close": 155.2,
+   "close": 148.5,
    "target": 297.24,
-   "upside": 92.0,
-   "retTl": 60.84,
-   "retUsd": 31.65,
-   "retRel": 54.76,
+   "upside": 100.0,
+   "retTl": 53.9,
+   "retUsd": 25.9,
+   "retRel": 50.69,
    "weight": 11.0
   },
   "BRSAN": {
    "since": "2026-11-26",
-   "close": 683.0,
+   "close": 679.5,
    "target": 952.0,
-   "upside": 39.0,
-   "retTl": 6.55,
-   "retUsd": 5.35,
-   "retRel": 5.05,
+   "upside": 40.0,
+   "retTl": 6.01,
+   "retUsd": 4.76,
+   "retRel": 6.36,
    "weight": 11.0
   },
   "CCOLA": {
    "since": "2026-11-30",
-   "close": 79.2,
-   "target": 120.0,
-   "upside": 52.0,
-   "retTl": 2.19,
-   "retUsd": 1.31,
-   "retRel": 2.65,
+   "close": 79.45,
+   "target": 130.0,
+   "upside": 64.0,
+   "retTl": 2.52,
+   "retUsd": 1.58,
+   "retRel": 4.79,
    "weight": 8.0
   },
   "ENJSA": {
    "since": "2026-03-12",
-   "close": 101.3,
+   "close": 100.1,
    "target": 173.54,
-   "upside": 71.0,
-   "retTl": -11.18,
-   "retUsd": -23.56,
-   "retRel": 8.3,
+   "upside": 73.0,
+   "retTl": -12.23,
+   "retUsd": -24.51,
+   "retRel": 8.9,
    "weight": 6.0
   },
   "GARAN": {
    "since": "2024-07-08",
-   "close": 137.3,
+   "close": 136.1,
    "target": 195.0,
-   "upside": 42.0,
-   "retTl": 19.65,
-   "retUsd": -23.67,
-   "retRel": 19.3,
+   "upside": 43.0,
+   "retTl": 18.61,
+   "retUsd": -24.37,
+   "retRel": 20.34,
    "weight": 14.0
   },
   "MPARK": {
    "since": "2025-12-23",
-   "close": 451.0,
-   "target": 700.24,
-   "upside": 55.0,
-   "retTl": 23.06,
-   "retUsd": 2.81,
-   "retRel": 27.5,
+   "close": 447.25,
+   "target": 735.42,
+   "upside": 64.0,
+   "retTl": 22.03,
+   "retUsd": 1.91,
+   "retRel": 28.67,
    "weight": 8.0
   },
   "THYAO": {
    "since": "2026-07-03",
-   "close": 337.5,
-   "target": 490.0,
-   "upside": 45.0,
-   "retTl": 1.05,
-   "retUsd": -7.9,
-   "retRel": 33.7,
+   "close": 327.75,
+   "target": 584.5,
+   "upside": 78.0,
+   "retTl": -1.87,
+   "retUsd": -10.6,
+   "retRel": 32.13,
    "weight": 12.0
   },
   "TOASO": {
    "since": "2026-12-16",
-   "close": 278.5,
-   "target": 442.45,
-   "upside": 59.0,
-   "retTl": null,
-   "retUsd": null,
-   "retRel": null,
+   "close": 278.75,
+   "target": 450.0,
+   "upside": 61.0,
+   "retTl": 0.0,
+   "retUsd": 0.0,
+   "retRel": 0.0,
    "weight": 11.0
   },
   "TUPRS": {
    "since": "2026-04-09",
-   "close": 321.0,
+   "close": 324.75,
    "target": 477.0,
-   "upside": 49.0,
-   "retTl": 28.14,
-   "retUsd": 11.48,
-   "retRel": 60.98,
+   "upside": 47.0,
+   "retTl": 29.64,
+   "retUsd": 12.72,
+   "retRel": 65.73,
    "weight": 7.0
   }
  },
@@ -1191,7 +1218,7 @@
    "median": 27.0,
    "low": 20.1,
    "high": 33.0,
-   "price": 15.24
+   "price": 15.07
   },
   "AGESA": {
    "strongBuy": 1,
@@ -1203,7 +1230,7 @@
    "median": 366.0,
    "low": 330.0,
    "high": 397.5,
-   "price": 201.0
+   "price": 199.5
   },
   "AGHOL": {
    "strongBuy": 0,
@@ -1215,7 +1242,7 @@
    "median": 50.8,
    "low": 44.0,
    "high": 53.0,
-   "price": 23.92
+   "price": 23.48
   },
   "AKBNK": {
    "strongBuy": 1,
@@ -1227,7 +1254,7 @@
    "median": 87.9,
    "low": 71.5,
    "high": 103.6,
-   "price": 55.45
+   "price": 55.2
   },
   "AKCNS": {
    "strongBuy": 0,
@@ -1239,7 +1266,7 @@
    "median": 290.0,
    "low": 216.0,
    "high": 313.23,
-   "price": 151.5
+   "price": 153.2
   },
   "AKFYE": {
    "strongBuy": 0,
@@ -1251,7 +1278,7 @@
    "median": 4.535,
    "low": 4.535,
    "high": 4.535,
-   "price": 2.6
+   "price": 2.56
   },
   "AKSA": {
    "strongBuy": 0,
@@ -1263,7 +1290,7 @@
    "median": 15.5,
    "low": 12.66,
    "high": 18.5,
-   "price": 9.96
+   "price": 9.86
   },
   "AKSEN": {
    "strongBuy": 0,
@@ -1275,7 +1302,7 @@
    "median": 117.9,
    "low": 109.0,
    "high": 136.60538,
-   "price": 61.05
+   "price": 60.65
   },
   "AKSGY": {
    "strongBuy": 0,
@@ -1287,7 +1314,7 @@
    "median": 13.765,
    "low": 13.5,
    "high": 14.03,
-   "price": 7.63
+   "price": 7.47
   },
   "ALARK": {
    "strongBuy": 0,
@@ -1299,7 +1326,7 @@
    "median": 181.845,
    "low": 170.0,
    "high": 192.97,
-   "price": 103.3
+   "price": 102.6
   },
   "ALBRK": {
    "strongBuy": 0,
@@ -1311,7 +1338,7 @@
    "median": 11.84,
    "low": 11.74,
    "high": 11.94,
-   "price": 6.81
+   "price": 6.76
   },
   "ANHYT": {
    "strongBuy": 0,
@@ -1323,7 +1350,7 @@
    "median": 170.86,
    "low": 146.6,
    "high": 197.48,
-   "price": 79.6
+   "price": 78.55
   },
   "ANSGR": {
    "strongBuy": 1,
@@ -1335,7 +1362,7 @@
    "median": 43.5,
    "low": 34.2,
    "high": 49.88,
-   "price": 21.12
+   "price": 20.92
   },
   "ARCLK": {
    "strongBuy": 0,
@@ -1347,7 +1374,7 @@
    "median": 120.5,
    "low": 82.0,
    "high": 208.0,
-   "price": 58.0
+   "price": 57.75
   },
   "ASELS": {
    "strongBuy": 0,
@@ -1359,7 +1386,7 @@
    "median": 455.6,
    "low": 341.0,
    "high": 625.0,
-   "price": 343.25
+   "price": 340.25
   },
   "ASTOR": {
    "strongBuy": 0,
@@ -1371,7 +1398,7 @@
    "median": 367.28,
    "low": 272.0,
    "high": 431.0,
-   "price": 150.4
+   "price": 148.5
   },
   "ATAKP": {
    "strongBuy": 0,
@@ -1383,7 +1410,7 @@
    "median": 69.05,
    "low": 69.05,
    "high": 69.05,
-   "price": 32.84
+   "price": 32.8
   },
   "AVPGY": {
    "strongBuy": 0,
@@ -1395,7 +1422,7 @@
    "median": 103.8,
    "low": 97.5,
    "high": 110.1,
-   "price": 47.62
+   "price": 46.8
   },
   "AYDEM": {
    "strongBuy": 0,
@@ -1407,7 +1434,7 @@
    "median": 40.3,
    "low": 40.3,
    "high": 40.3,
-   "price": 15.62
+   "price": 15.46
   },
   "AYGAZ": {
    "strongBuy": 0,
@@ -1419,7 +1446,7 @@
    "median": 370.0,
    "low": 315.79962,
    "high": 385.0,
-   "price": 233.3
+   "price": 231.8
   },
   "BALSU": {
    "strongBuy": 0,
@@ -1431,7 +1458,7 @@
    "median": 27.14,
    "low": 27.14,
    "high": 27.14,
-   "price": 6.62
+   "price": 6.61
   },
   "BIMAS": {
    "strongBuy": 3,
@@ -1443,7 +1470,7 @@
    "median": 538.0,
    "low": 463.0,
    "high": 694.0,
-   "price": 382.0
+   "price": 382.75
   },
   "BIZIM": {
    "strongBuy": 0,
@@ -1455,7 +1482,7 @@
    "median": 37.0,
    "low": 36.0,
    "high": 38.0,
-   "price": 13.01
+   "price": 12.97
   },
   "BRISA": {
    "strongBuy": 0,
@@ -1467,7 +1494,7 @@
    "median": 109.9,
    "low": 105.0,
    "high": 110.5,
-   "price": 68.85
+   "price": 67.6
   },
   "BRSAN": {
    "strongBuy": 0,
@@ -1479,7 +1506,7 @@
    "median": 952.0,
    "low": 952.0,
    "high": 952.0,
-   "price": 682.0
+   "price": 679.5
   },
   "CCOLA": {
    "strongBuy": 2,
@@ -1491,7 +1518,7 @@
    "median": 120.0,
    "low": 93.0,
    "high": 137.0,
-   "price": 79.6
+   "price": 79.45
   },
   "CIMSA": {
    "strongBuy": 0,
@@ -1503,7 +1530,7 @@
    "median": 70.55,
    "low": 66.2,
    "high": 82.93,
-   "price": 40.74
+   "price": 40.36
   },
   "CWENE": {
    "strongBuy": 0,
@@ -1515,7 +1542,7 @@
    "median": 60.0,
    "low": 60.0,
    "high": 60.0,
-   "price": 16.93
+   "price": 15.0
   },
   "DOAS": {
    "strongBuy": 0,
@@ -1527,7 +1554,7 @@
    "median": 223.0,
    "low": 152.0,
    "high": 257.9,
-   "price": 105.5
+   "price": 104.4
   },
   "DOHOL": {
    "strongBuy": 1,
@@ -1539,7 +1566,7 @@
    "median": 33.17,
    "low": 30.2,
    "high": 35.56,
-   "price": 18.31
+   "price": 18.01
   },
   "EKGYO": {
    "strongBuy": 0,
@@ -1551,7 +1578,7 @@
    "median": 32.84,
    "low": 32.8,
    "high": 33.15,
-   "price": 14.88
+   "price": 14.8
   },
   "ENJSA": {
    "strongBuy": 0,
@@ -1563,7 +1590,7 @@
    "median": 143.76884,
    "low": 120.0,
    "high": 202.4,
-   "price": 101.3
+   "price": 100.1
   },
   "ENKAI": {
    "strongBuy": 0,
@@ -1571,11 +1598,11 @@
    "hold": 5,
    "sell": 0,
    "strongSell": 0,
-   "mean": 118.21916,
-   "median": 114.80998,
-   "low": 98.99445,
-   "high": 144.62111,
-   "price": 76.55
+   "mean": 118.268745,
+   "median": 114.85813,
+   "low": 99.035965,
+   "high": 144.68176,
+   "price": 75.75
   },
   "ENTRA": {
    "strongBuy": 0,
@@ -1587,7 +1614,7 @@
    "median": 7.96,
    "low": 7.96,
    "high": 7.96,
-   "price": 4.52
+   "price": 4.5
   },
   "EREGL": {
    "strongBuy": 1,
@@ -1611,7 +1638,7 @@
    "median": 120.0,
    "low": 83.61944,
    "high": 166.4,
-   "price": 60.6
+   "price": 60.4
   },
   "GARAN": {
    "strongBuy": 3,
@@ -1623,7 +1650,7 @@
    "median": 184.5,
    "low": 155.0,
    "high": 211.3,
-   "price": 136.4
+   "price": 136.1
   },
   "GOKNR": {
    "strongBuy": 0,
@@ -1635,7 +1662,7 @@
    "median": 36.11,
    "low": 36.11,
    "high": 36.11,
-   "price": 10.38
+   "price": 10.3
   },
   "GRSEL": {
    "strongBuy": 0,
@@ -1659,7 +1686,7 @@
    "median": 36.2,
    "low": 31.69,
    "high": 39.0,
-   "price": 17.56
+   "price": 17.31
   },
   "HALKB": {
    "strongBuy": 0,
@@ -1671,7 +1698,7 @@
    "median": 45.7,
    "low": 22.7,
    "high": 54.3184,
-   "price": 35.78
+   "price": 35.64
   },
   "HEKTS": {
    "strongBuy": 0,
@@ -1683,7 +1710,7 @@
    "median": 4.3,
    "low": 4.3,
    "high": 4.3,
-   "price": 1.4
+   "price": 1.39
   },
   "HTTBT": {
    "strongBuy": 0,
@@ -1691,11 +1718,11 @@
    "hold": 1,
    "sell": 0,
    "strongSell": 0,
-   "mean": 63.665882,
-   "median": 62.400944,
-   "low": 59.888496,
-   "high": 68.707695,
-   "price": 22.74
+   "mean": 63.7009,
+   "median": 62.435265,
+   "low": 59.921436,
+   "high": 68.74548,
+   "price": 22.72
   },
   "ISCTR": {
    "strongBuy": 0,
@@ -1707,7 +1734,7 @@
    "median": 16.5,
    "low": 13.7,
    "high": 22.89059,
-   "price": 11.08
+   "price": 11.01
   },
   "ISGYO": {
    "strongBuy": 0,
@@ -1719,7 +1746,7 @@
    "median": 27.2,
    "low": 27.2,
    "high": 27.2,
-   "price": 15.88
+   "price": 15.83
   },
   "ISMEN": {
    "strongBuy": 0,
@@ -1731,7 +1758,7 @@
    "median": 62.85,
    "low": 54.3,
    "high": 71.4,
-   "price": 25.4
+   "price": 25.1
   },
   "KCAER": {
    "strongBuy": 0,
@@ -1743,7 +1770,7 @@
    "median": 19.35,
    "low": 19.0,
    "high": 19.7,
-   "price": 9.11
+   "price": 9.18
   },
   "KCHOL": {
    "strongBuy": 0,
@@ -1755,7 +1782,7 @@
    "median": 325.0,
    "low": 291.2,
    "high": 358.479,
-   "price": 179.3
+   "price": 178.1
   },
   "KOTON": {
    "strongBuy": 0,
@@ -1767,7 +1794,7 @@
    "median": 26.62,
    "low": 26.62,
    "high": 26.62,
-   "price": 7.62
+   "price": 7.59
   },
   "KRDMD": {
    "strongBuy": 0,
@@ -1775,11 +1802,11 @@
    "hold": 4,
    "sell": 0,
    "strongSell": 0,
-   "mean": 52.322254,
-   "median": 52.168446,
-   "low": 45.32374,
-   "high": 62.294506,
-   "price": 34.82
+   "mean": 52.340218,
+   "median": 52.186356,
+   "low": 45.3393,
+   "high": 62.31589,
+   "price": 34.6
   },
   "LILAK": {
    "strongBuy": 0,
@@ -1791,7 +1818,7 @@
    "median": 53.02,
    "low": 53.02,
    "high": 53.02,
-   "price": 18.72
+   "price": 18.35
   },
   "LOGO": {
    "strongBuy": 0,
@@ -1803,7 +1830,7 @@
    "median": 232.0,
    "low": 211.41,
    "high": 245.32,
-   "price": 115.3
+   "price": 115.1
   },
   "MAVI": {
    "strongBuy": 1,
@@ -1815,7 +1842,7 @@
    "median": 62.365,
    "low": 50.3,
    "high": 67.09,
-   "price": 26.9
+   "price": 26.2
   },
   "MGROS": {
    "strongBuy": 3,
@@ -1827,7 +1854,7 @@
    "median": 928.22,
    "low": 552.0,
    "high": 1046.0,
-   "price": 411.0
+   "price": 408.0
   },
   "MOGAN": {
    "strongBuy": 0,
@@ -1839,7 +1866,7 @@
    "median": 16.6,
    "low": 16.6,
    "high": 16.6,
-   "price": 7.42
+   "price": 7.41
   },
   "MPARK": {
    "strongBuy": 1,
@@ -1851,7 +1878,7 @@
    "median": 640.0,
    "low": 500.0,
    "high": 723.0,
-   "price": 447.0
+   "price": 447.25
   },
   "OTKAR": {
    "strongBuy": 0,
@@ -1863,7 +1890,7 @@
    "median": 450.0,
    "low": 380.0,
    "high": 573.0,
-   "price": 298.5
+   "price": 298.0
   },
   "OYAKC": {
    "strongBuy": 0,
@@ -1875,7 +1902,7 @@
    "median": 34.2,
    "low": 31.6,
    "high": 38.92,
-   "price": 17.35
+   "price": 17.33
   },
   "PETKM": {
    "strongBuy": 0,
@@ -1887,7 +1914,7 @@
    "median": 18.91,
    "low": 16.0,
    "high": 26.13,
-   "price": 14.61
+   "price": 14.51
   },
   "PGSUS": {
    "strongBuy": 1,
@@ -1899,7 +1926,7 @@
    "median": 240.0,
    "low": 181.58443,
    "high": 290.0,
-   "price": 163.4
+   "price": 162.2
   },
   "RGYAS": {
    "strongBuy": 0,
@@ -1911,7 +1938,7 @@
    "median": 287.89,
    "low": 265.0,
    "high": 323.0,
-   "price": 152.8
+   "price": 151.8
   },
   "RYGYO": {
    "strongBuy": 0,
@@ -1923,7 +1950,7 @@
    "median": null,
    "low": null,
    "high": null,
-   "price": 39.4
+   "price": 38.76
   },
   "SAHOL": {
    "strongBuy": 0,
@@ -1935,7 +1962,7 @@
    "median": 165.78,
    "low": 138.2,
    "high": 181.0,
-   "price": 72.6
+   "price": 72.1
   },
   "SELEC": {
    "strongBuy": 0,
@@ -1947,7 +1974,7 @@
    "median": 150.9,
    "low": 131.58,
    "high": 190.0,
-   "price": 93.75
+   "price": 91.6
   },
   "SISE": {
    "strongBuy": 1,
@@ -1959,7 +1986,7 @@
    "median": 56.95,
    "low": 42.08797,
    "high": 68.0,
-   "price": 29.62
+   "price": 29.38
   },
   "SOKM": {
    "strongBuy": 0,
@@ -1971,7 +1998,7 @@
    "median": 85.0,
    "low": 74.0,
    "high": 110.0,
-   "price": 35.86
+   "price": 35.52
   },
   "TABGD": {
    "strongBuy": 1,
@@ -1983,7 +2010,7 @@
    "median": 361.5,
    "low": 340.0,
    "high": 416.41,
-   "price": 167.9
+   "price": 166.6
   },
   "TAVHL": {
    "strongBuy": 2,
@@ -1991,11 +2018,11 @@
    "hold": 0,
    "sell": 0,
    "strongSell": 0,
-   "mean": 425.95874,
-   "median": 424.2201,
-   "low": 367.78564,
-   "high": 499.44772,
-   "price": 280.5
+   "mean": 425.2342,
+   "median": 423.4985,
+   "low": 367.16003,
+   "high": 498.59814,
+   "price": 279.0
   },
   "TCELL": {
    "strongBuy": 1,
@@ -2007,7 +2034,7 @@
    "median": 160.0,
    "low": 95.0,
    "high": 167.7,
-   "price": 80.5
+   "price": 79.55
   },
   "THYAO": {
    "strongBuy": 3,
@@ -2015,11 +2042,11 @@
    "hold": 2,
    "sell": 0,
    "strongSell": 0,
-   "mean": 462.7426,
+   "mean": 465.95688,
    "median": 462.0,
-   "low": 315.0,
+   "low": 360.0,
    "high": 585.0,
-   "price": 330.0
+   "price": 327.75
   },
   "TKFEN": {
    "strongBuy": 0,
@@ -2031,7 +2058,7 @@
    "median": 130.7,
    "low": 101.4,
    "high": 160.0,
-   "price": 180.4
+   "price": 180.9
   },
   "TKNSA": {
    "strongBuy": 0,
@@ -2043,7 +2070,7 @@
    "median": 55.59,
    "low": 36.78,
    "high": 74.4,
-   "price": 11.4
+   "price": 11.11
   },
   "TOASO": {
    "strongBuy": 3,
@@ -2055,7 +2082,7 @@
    "median": 431.0,
    "low": 370.0,
    "high": 496.7,
-   "price": 281.0
+   "price": 278.75
   },
   "TRALT": {
    "strongBuy": 0,
@@ -2067,7 +2094,7 @@
    "median": 60.0,
    "low": 53.0,
    "high": 71.4,
-   "price": 33.24
+   "price": 33.14
   },
   "TRENJ": {
    "strongBuy": 0,
@@ -2079,7 +2106,7 @@
    "median": 218.7,
    "low": 218.7,
    "high": 218.7,
-   "price": 69.25
+   "price": 68.8
   },
   "TRGYO": {
    "strongBuy": 1,
@@ -2091,7 +2118,7 @@
    "median": 125.5,
    "low": 113.3,
    "high": 156.97,
-   "price": 81.25
+   "price": 80.85
   },
   "TRMET": {
    "strongBuy": 0,
@@ -2103,7 +2130,7 @@
    "median": 247.6,
    "low": 213.0,
    "high": 282.2,
-   "price": 98.9
+   "price": 98.45
   },
   "TSKB": {
    "strongBuy": 0,
@@ -2115,7 +2142,7 @@
    "median": 19.1529,
    "low": 12.93,
    "high": 20.0,
-   "price": 8.58
+   "price": 8.55
   },
   "TTKOM": {
    "strongBuy": 2,
@@ -2127,7 +2154,7 @@
    "median": 85.0,
    "low": 45.0,
    "high": 97.9,
-   "price": 41.66
+   "price": 41.2
   },
   "TTRAK": {
    "strongBuy": 0,
@@ -2139,7 +2166,7 @@
    "median": 570.0,
    "low": 460.0,
    "high": 640.5,
-   "price": 332.0
+   "price": 333.5
   },
   "TUPRS": {
    "strongBuy": 1,
@@ -2151,7 +2178,7 @@
    "median": 391.0,
    "low": 278.0,
    "high": 501.0,
-   "price": 327.25
+   "price": 324.75
   },
   "TURSG": {
    "strongBuy": 1,
@@ -2163,7 +2190,7 @@
    "median": 7.925,
    "low": 3.9,
    "high": 11.215,
-   "price": 2.62
+   "price": 2.61
   },
   "ULKER": {
    "strongBuy": 0,
@@ -2175,7 +2202,7 @@
    "median": 156.45,
    "low": 114.6,
    "high": 215.0,
-   "price": 58.95
+   "price": 58.45
   },
   "VAKBN": {
    "strongBuy": 0,
@@ -2187,7 +2214,7 @@
    "median": 41.7,
    "low": 31.6,
    "high": 47.27979,
-   "price": 26.9
+   "price": 26.72
   },
   "VESBE": {
    "strongBuy": 0,
@@ -2199,7 +2226,7 @@
    "median": 8.0,
    "low": 8.0,
    "high": 8.0,
-   "price": 3.1
+   "price": 3.08
   },
   "VESTL": {
    "strongBuy": 0,
@@ -2211,7 +2238,7 @@
    "median": 31.5,
    "low": 31.5,
    "high": 31.5,
-   "price": 12.01
+   "price": 11.97
   },
   "YATAS": {
    "strongBuy": 0,
@@ -2223,7 +2250,7 @@
    "median": 50.445,
    "low": 48.39,
    "high": 52.5,
-   "price": 18.81
+   "price": 18.5
   },
   "YKBNK": {
    "strongBuy": 1,
@@ -2235,7 +2262,7 @@
    "median": 47.08645,
    "low": 27.1,
    "high": 55.6,
-   "price": 30.8
+   "price": 30.6
   }
  },
  "changes": [
@@ -2363,6 +2390,398 @@
     "target": 95.86
    },
    "date": "2026-12-15",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "AEFES",
+   "from": {
+    "rec": "AL",
+    "target": 31.26
+   },
+   "to": {
+    "rec": "AL",
+    "target": 32.0
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "ARCLK",
+   "from": {
+    "rec": "TUT",
+    "target": 108.44
+   },
+   "to": {
+    "rec": "TUT",
+    "target": 98.16
+   },
+   "date": "2026-12-16",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "BIMAS",
+   "from": {
+    "rec": "AL",
+    "target": 594.59
+   },
+   "to": {
+    "rec": "AL",
+    "target": 592.09
+   },
+   "date": "2026-12-15",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "CCOLA",
+   "from": {
+    "rec": "AL",
+    "target": 120.0
+   },
+   "to": {
+    "rec": "AL",
+    "target": 130.0
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "CIMSA",
+   "from": {
+    "rec": "AL",
+    "target": 80.28
+   },
+   "to": {
+    "rec": "AL",
+    "target": 69.33
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "DOAS",
+   "from": {
+    "rec": "TUT",
+    "target": 205.1
+   },
+   "to": {
+    "rec": "TUT",
+    "target": 148.7
+   },
+   "date": "2026-12-16",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "EREGL",
+   "from": {
+    "rec": "TUT",
+    "target": 45.0
+   },
+   "to": {
+    "rec": "AL",
+    "target": 45.0
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "FROTO",
+   "from": {
+    "rec": "AL",
+    "target": 149.43
+   },
+   "to": {
+    "rec": "TUT",
+    "target": 112.0
+   },
+   "date": "2026-12-16",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "LOGO",
+   "from": {
+    "rec": "AL",
+    "target": 227.56
+   },
+   "to": {
+    "rec": "AL",
+    "target": 200.26
+   },
+   "date": "2026-12-16",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "TAVHL",
+   "from": {
+    "rec": "AL",
+    "target": 403.09
+   },
+   "to": {
+    "rec": "AL",
+    "target": 470.0
+   },
+   "date": "2026-12-16",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "TCELL",
+   "from": {
+    "rec": "AL",
+    "target": 163.64
+   },
+   "to": {
+    "rec": "AL",
+    "target": 124.05
+   },
+   "date": "2026-12-16",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "THYAO",
+   "from": {
+    "rec": "AL",
+    "target": 490.0
+   },
+   "to": {
+    "rec": "AL",
+    "target": 584.5
+   },
+   "date": "2026-12-16",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "TTKOM",
+   "from": {
+    "rec": "AL",
+    "target": 88.75
+   },
+   "to": {
+    "rec": "AL",
+    "target": 71.06
+   },
+   "date": "2026-12-16",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "TTRAK",
+   "from": {
+    "rec": "TUT",
+    "target": 639.99
+   },
+   "to": {
+    "rec": "AL",
+    "target": 500.0
+   },
+   "date": "2026-12-16",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "ULKER",
+   "from": {
+    "rec": "AL",
+    "target": 160.7
+   },
+   "to": {
+    "rec": "AL",
+    "target": 151.01
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "YATAS",
+   "from": {
+    "rec": "AL",
+    "target": 48.39
+   },
+   "to": {
+    "rec": "AL",
+    "target": 37.78
+   },
+   "date": "2026-12-16",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "MPARK",
+   "from": {
+    "rec": "AL",
+    "target": 700.24
+   },
+   "to": {
+    "rec": "AL",
+    "target": 735.42
+   },
+   "date": "2026-12-16",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "GWIND",
+   "from": {
+    "rec": "AL",
+    "target": 39.0
+   },
+   "to": {
+    "rec": "AL",
+    "target": 32.35
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "AYDEM",
+   "from": {
+    "rec": "AL",
+    "target": 40.3
+   },
+   "to": {
+    "rec": "AL",
+    "target": 30.14
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "HTTBT",
+   "from": {
+    "rec": "AL",
+    "target": 60.22
+   },
+   "to": {
+    "rec": "AL",
+    "target": 51.7
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "AKFYE",
+   "from": {
+    "rec": "AL",
+    "target": 4.53
+   },
+   "to": {
+    "rec": "AL",
+    "target": 3.57
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "ATAKP",
+   "from": {
+    "rec": "TUT",
+    "target": 68.35
+   },
+   "to": {
+    "rec": "TUT",
+    "target": 40.23
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "TABGD",
+   "from": {
+    "rec": "AL",
+    "target": 411.41
+   },
+   "to": {
+    "rec": "AL",
+    "target": 337.58
+   },
+   "date": "2026-12-16",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "MOGAN",
+   "from": {
+    "rec": "AL",
+    "target": 16.6
+   },
+   "to": {
+    "rec": "AL",
+    "target": 10.96
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "ENTRA",
+   "from": {
+    "rec": "AL",
+    "target": 7.27
+   },
+   "to": {
+    "rec": "AL",
+    "target": 6.7
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "KOTON",
+   "from": {
+    "rec": "AL",
+    "target": 26.62
+   },
+   "to": {
+    "rec": "AL",
+    "target": 18.37
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "LILAK",
+   "from": {
+    "rec": "AL",
+    "target": 51.5
+   },
+   "to": {
+    "rec": "AL",
+    "target": 42.0
+   },
+   "date": "2026-12-17",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-17",
+   "code": "TOASO",
+   "from": {
+    "rec": "AL",
+    "target": 442.45
+   },
+   "to": {
+    "rec": "AL",
+    "target": 450.0
+   },
+   "date": "2026-12-16",
    "source": "İş Yatırım"
   }
  ]

@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-16T22:33+03:00",
+ "generatedAt": "2026-12-17T04:15+03:00",
  "asOf": "2026-12-16",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,7 +68,7 @@
    }
   ],
   "buybacks": {
-   "notices": 164,
+   "notices": 168,
    "companies": 66
   },
   "fundPurchases": [],
@@ -110,6 +110,6 @@
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \n16 Aralık 2026 oturumunda Borsa İstanbul geniş bir satış baskısıyla karşılaştı. 519 hisse düşerken yükselen sayısı 97, düz kalan 13 ile sınırlı kaldı. Medyan getiri -2,21% seviyesinde gerçekleşti. BIGEN, INTEK, HATSN, KUVVA ve DOGUB hisseleri %10 civarında artışla öne çıktı; UFUK, KTLEV, NETGL, ODINE ve DUNYH ise benzer oranda kayıp vererek dipte yer aldı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alma ilan sayısı 164, buna imza atan şirket sayısı 66 olarak bildirildi. Tasfiyedeki fonlardan alım verisi bulunmamaktadır. Yönetici/hakim ortak alımlarında KMPUR, EFOR, BALSU, ENTRA, KRSTL, MHRGY, LXGYO ve AZTEK (8 kalem) alıcı tarafında yer alırken, AVGYO tek satıcı olarak kaydedildi.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nTeknik yapı kırılım sinyalleri alıcı yönünde ağırlıklı izlendi. ALCAR, ANELE, ANGEN, BANVT, DSTKF, DZGYO, IMASM, INVES, IZMDC, KRONT, PGSUS, RUZYE ve SARAE (13 hisse) yukarı yönlü; CVKMD, DMSAS, DURDO, GUNDG ve OTKAR (5 hisse) ise aşağı yönlü CHoCH sinyali verdi.",
+ "text": "**Piyasa Genel Görünümü**  \n16 Aralık 2026 tarihinde Borsa İstanbul geniş bir satış baskısıyla karşılaştı. 97 hisse yükselirken 519 hisse düştü, 13 hisse ise değişmez kaldı. Medyan getiri -2,21% seviyesinde gerçekleşerek piyasanın büyük çoğunluğunun olumsuz yönde hareket ettiğini gösterdi.\n\n**Öne Çıkan Hareketler**  \nYükselenler listesinde BIGEN (%10,00), INTEK, HATSN, KUVVA ve DOGUB (%9,96-%9,98 aralığı) tavan yaparak yer aldı. Düşenler tarafında ise UFUK (%10,00), KTLEV, NETGL, ODINE ve DUNYH (%9,96-%9,99 aralığı) taban çekerek öne çıktı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nŞirketler toplam 168 bildirimle 66 farklı kalemde geri alma programlarını sürdürdü. Tasfiyedeki fonlardan alım bildirimi bulunmamaktadır. Yönetici/hakim ortak alımları KMPUR, EFOR, BALSU, ENTRA, KRSTL, MHRGY, LXGYO ve AZTEK (8 şirket) yönünde gerçekleşirken, sadece AVGYO’da satış bildirimi yer aldı.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nTeknik yapı değişimi sinyalleri alıcı yönünde ağırlıklı çıktı. ALCAR, PGSUS, INVES, DZGYO, KRONT, IZMDC, IMASM, DSTKF, BANVT, ANGEN, ANELE, RUZYE ve SARAE (13 hisse) yukarı yönlü; CVKMD, DMSAS, DURDO, GUNDG ve OTKAR (5 hisse) ise aşağı yönlü CHoCH sinyali verdi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
