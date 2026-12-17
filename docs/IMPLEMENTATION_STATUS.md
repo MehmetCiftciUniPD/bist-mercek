@@ -527,6 +527,17 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## 2026-12-17 15:46 UTC (owner: "elle tetikle gelmemiş veri her şeyi kontrol et"; manual dispatch of both repos)
+
+- BIST dispatch 50092607920 succeeded and published: first crypto data (102 coins, close 2026-12-16, chart files 102),
+  today's close (market-latest 2026-12-17), SMC, screens, signal lab (full weekly run), daily summary, takas all 12-17.
+- MADP now logs "4 cores, 4 jobs" but the per-stock analysis still took 1,150 s (1,441 s with one job): the speed-up is
+  only 1.25×. Open: find what serialises the workers in CI (local runs scale on 4 cores).
+- Foreign flows stayed at 2026-12-04: Şeker's 12-17 report writes the week as "7 – 11 Aralık 2026" (en dash) and was
+  skipped as unreadable. `week_end` accepts en and em dashes; the report is retried on the next run (week 2026-12-11:
+  +298 m$ shares, YTD 1,220 m$, matching 921 + 298). Test added.
+- ABD dispatch 50092754755: prices done; AI analyses still running at 17:50 UTC.
+
 ## Round 2026-12-17 15:21 UTC (scheduled; fewer CoinGecko calls for the crypto step; release below)
 
 - Health: BIST 34/34; the 15:21 run had no duty. Crypto data still missing (the 08:38 attempt got HTTP 429; no duty

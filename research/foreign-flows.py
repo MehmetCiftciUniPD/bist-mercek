@@ -40,12 +40,13 @@ def flat(text):
 
 # Month names as Şeker's PDF prints them too ("N san", "Ek m": the font drops "i").
 MONTH = [m.replace('i', '[i ]?') for m in MONTHS]
-WEEK = re.compile(r'(\d{1,2})(?:\s+(?:' + '|'.join(MONTH) + r')(?:\s+\d{4})?)?\s*-\s*(\d{1,2})\s+(' + '|'.join(MONTH) + r')\s+(\d{4})\s+(?:haftas|tar)', re.I)
+WEEK = re.compile(r'(\d{1,2})(?:\s+(?:' + '|'.join(MONTH) + r')(?:\s+\d{4})?)?\s*[-–—]\s*(\d{1,2})\s+(' + '|'.join(MONTH) + r')\s+(\d{4})\s+(?:haftas|tar)', re.I)
 
 
 def week_end(text):
     """Last day of the reported week: "23 - 27 Kasım 2026 haftası", also across months or years
-    ("30 Kasım - 4 Aralık 2026", "27 Kasım-4 Aralık 2026", "29 Aralık 2025 - 2 Ocak 2026")."""
+    ("30 Kasım - 4 Aralık 2026", "27 Kasım-4 Aralık 2026", "29 Aralık 2025 - 2 Ocak 2026"); the dash may be an en
+    or em dash (Şeker 2026-12-17: "7 – 11 Aralık 2026 haftasında")."""
     m = WEEK.search(text)
     if not m:
         return None

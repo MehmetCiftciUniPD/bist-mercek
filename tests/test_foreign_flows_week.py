@@ -12,4 +12,7 @@ def test_week_end(research):
     assert w('6 - 10 N san 2026 haftasında') == '2026-04-10'          # "Nisan" without its i
     assert w('12 - 16 Ek m 2026 haftasında') == '2026-10-16'
     assert w('BIST100 Endeksi, 27 Kasım-4 Aralık 2026 tarihleri arasında') == '2026-12-04'
+    # 2026-12-17 Şeker: an en dash ("7 – 11 Aralık"); the report was skipped as unreadable
+    assert w('TCMB ver ler ne göre 7 – 11 Aralık 2026 haftasında yurtdışı') == '2026-12-11'
+    assert w('30 Kasım—4 Aralık 2026 haftasında') == '2026-12-04'
     assert w('30 Kasım 2026 Pazartesi') is None
