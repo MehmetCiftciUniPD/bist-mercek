@@ -168,11 +168,11 @@ jobs:
           [ "$rc" = 0 ] || echo "::warning::Quant ya da tarama betiği başarısız oldu (çıkış $rc)."
           exit $rc
       - name: Markov yön araştırması (BIST ve ABD)
-        # Every BIST stock (daily cache) and the S&P 500 + Nasdaq universe (Yahoo): about 15 minutes, so only on the
+        # Every BIST stock (daily cache) and the S&P 500 + Nasdaq universe (Yahoo): about 40 minutes in CI, so only on the
         # duties that follow a completed session. Night (02:23 UTC) sees both markets' last close; close (16:40) BIST's.
         if: needs.plan.outputs.night == 'true' || needs.plan.outputs.close == 'true' || hashFiles('data/madp.json') == ''
         continue-on-error: true
-        timeout-minutes: 45
+        timeout-minutes: 60
         env:
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'

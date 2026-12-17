@@ -19,6 +19,7 @@ import os
 import re
 import shutil
 import tempfile
+import time
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -261,7 +262,10 @@ def main():
     else:
         prior_index = prior.get('companies') or {}
     now = datetime.now(timezone.utc)
+    t0 = time.monotonic()
+    stamp = lambda what: print(f'[{time.monotonic() - t0:6.0f}s] {what}', flush=True)
     queue, skipped, quotes, fresh, note, series = inputs(args, parser, prior)
+    stamp(f'inputs: {len(queue)} series, {os.cpu_count()} cores, {args.jobs} jobs')
     if not fresh:
         raise SystemExit('Insufficient coverage, output unchanged: ' + str(dict(list(skipped.items())[:20])))
     queue = [q for q in queue if q[2] in fresh]
@@ -277,7 +281,9 @@ def main():
     carried = set()
     frames = {q[0]: q[1] for q in queue}
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
-        for code, c in pool.map(work, queue, chunksize=4):
+        for done, (code, c) in enumerate(pool.map(work, queue, chunksize=4), 1):
+            if done % 200 == 0:
+                stamp(f'{done} stocks analysed')
             if isinstance(c, str):
                 print(code, c, flush=True)
                 skipped[code] = c
@@ -320,8 +326,11 @@ def main():
     panel_doc = None
     if args.live:
         tagged = {code: (m, series[code]) for code, _, m, _, _ in queue if code in series}
+        stamp('per-stock analysis written')
         panels = panels_for(tagged, fresh)
+        stamp('pooled models: ' + ', '.join(panels))
         ledger = update_ledgers(args.ledger, prior, frames, details, panels, fresh, now)
+        stamp('ledgers')
         old_panel = args.out.with_name('madp-panel.json')
         previous_panel = json.loads(old_panel.read_text()) if old_panel.exists() else {}
         blocks = {}

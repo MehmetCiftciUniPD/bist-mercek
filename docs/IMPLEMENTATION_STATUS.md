@@ -527,6 +527,16 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-17 00:21 UTC (scheduled; first MADP v4 run checked; MADP step timing, release below)
+- Another agent merged PRs #6, #7 and #8 into `main` at 23:51 (UTF-8 file copies, balance-sheet ratios in the list card, threadpoolctl in CI). The merge into the feature branch was clean, so no other new item this round.
+- First scheduled MADP v4 run (analyses 49936261972, all duties, success):
+  - 1,595 stocks (BIST 446, ABD 1,149). The publish guard passed: `madp/` None → 1,595 files, `madp-ledger/` → 4.
+  - Ledger started on 12-16: stock-BIST 444, panel-BIST 150, stock-ABD 1,149, panel-ABD 300.
+  - Live MADP smoke passed, and axe at 4 viewports in both themes showed 0 issues.
+- Problem: the MADP step took 41 minutes against a 45-minute limit. The Yahoo download took 2 minutes, so about 38 minutes went to the per-stock analysis and the pooled models (12 minutes locally on 4 cores). The step now prints phase times (inputs and core count, every 200 stocks, pooled models, ledgers), and its limit is 60 minutes.
+- Next: read the phase times in the next night/close run, then make the slow part cheaper. If the per-stock models are slow, refit less often or use fewer horizons for KNN/DTW; if the pooled US panel is slow, use fewer refits. Do not change the protocol settings without stating it.
+- ABD: no scheduled run since 19:02 (GitHub dropped the triggers). `asOf` is still 12-14; the next close run should fix it.
+
 ## Round 2026-12-16 22:41 UTC (owner: review findings list; deployed 20261216-224114, verified live)
 - Fixed:
   - Strategy builder: changing an operand's kind threw a ReferenceError (`I`/`P` instead of `stI`/`stP`).
