@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-17T07:29+03:00",
- "asOf": "2026-12-16",
+ "generatedAt": "2026-12-17T20:38+03:00",
+ "asOf": "2026-12-17",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,100 +16,98 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "breadth": {
-   "up": 97,
-   "down": 519,
-   "flat": 13,
-   "median": -2.21
+   "up": 298,
+   "down": 289,
+   "flat": 42,
+   "median": 0.0
   },
   "gainers": [
    {
-    "c": "BIGEN",
+    "c": "NETAS",
     "r": 10.0
    },
    {
-    "c": "INTEK",
+    "c": "EUHOL",
+    "r": 10.0
+   },
+   {
+    "c": "KUVVA",
+    "r": 9.99
+   },
+   {
+    "c": "PKART",
     "r": 9.98
    },
    {
     "c": "HATSN",
     "r": 9.98
-   },
-   {
-    "c": "KUVVA",
-    "r": 9.97
-   },
-   {
-    "c": "DOGUB",
-    "r": 9.96
    }
   ],
   "losers": [
    {
-    "c": "UFUK",
+    "c": "RUZYE",
     "r": -10.0
    },
    {
-    "c": "KTLEV",
-    "r": -9.99
-   },
-   {
-    "c": "NETGL",
+    "c": "BINBN",
     "r": -9.98
    },
    {
-    "c": "ODINE",
+    "c": "SKYLP",
+    "r": -9.98
+   },
+   {
+    "c": "KARTN",
     "r": -9.97
    },
    {
-    "c": "DUNYH",
-    "r": -9.96
+    "c": "KGYO",
+    "r": -9.97
    }
   ],
   "buybacks": {
-   "notices": 168,
+   "notices": 161,
    "companies": 66
   },
   "fundPurchases": [],
   "insiderBuyers": [
+   "BALSU",
    "KMPUR",
    "EFOR",
-   "BALSU",
-   "ENTRA",
    "KRSTL",
+   "ENTRA",
    "MHRGY",
-   "LXGYO",
-   "AZTEK"
+   "AZTEK",
+   "LXGYO"
   ],
   "insiderSellers": [
-   "AVGYO"
+   "CELHA"
   ],
   "choch": {
    "up": [
     "ALCAR",
-    "ANELE",
     "ANGEN",
     "BANVT",
     "DSTKF",
     "DZGYO",
     "IMASM",
     "INVES",
-    "IZMDC",
     "KRONT",
     "PGSUS",
-    "RUZYE",
-    "SARAE"
+    "RUZYE"
    ],
    "down": [
     "CVKMD",
     "DMSAS",
-    "DURDO",
     "GUNDG",
+    "HUBVC",
+    "KARTN",
     "OTKAR"
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \n16 Aralık 2026 tarihinde Borsa İstanbul geniş bir satış baskısıyla karşılaştı. 97 hisse yükselirken 519 hisse düştü, 13 hisse ise değişimsiz kaldı. Medyan getiri -2,21% seviyesinde gerçekleşerek, piyasanın büyük çoğunluğunun olumsuz etkilendiğini gösterdi.\n\n**Öne Çıkan Hareketler**  \nYükselenler listesinde BIGEN (%10,00), INTEK, HATSN, KUVVA ve DOGUB (%9,96-9,98 aralığı) tavan yaparak öne çıktı. Düşenler tarafında ise UFUK (%-10,00), KTLEV, NETGL, ODINE ve DUNYH (% -9,96 ile -9,99 aralığı) taban çekerek en çok değer kaybedenler arasında yer aldı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nŞirketler toplam 168 bildirimle 66 farklı kalemde geri alma programlarını duyurdu. Tasfiyedeki fonlardan alım bildirimi bulunmamaktadır. Yönetici/hakim ortak alımlarında KMPUR, EFOR, BALSU, ENTRA, KRSTL, MHRGY, LXGYO ve AZTEK (8 hisse) alıcı kenarında yer alırken, yalnızca AVGYO satıcı tarafında görüldü.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nTeknik yapı değişimi sinyalleri alıcı yönünde ağırlıklıydı. ALCAR, ANELE, ANGEN, BANVT, DSTKF, DZGYO, IMASM, INVES, IZMDC, KRONT, PGSUS, RUZYE ve SARAE (13 hisse) yukarı yönlü kırılım verdi. CVKMD, DMSAS, DURDO, GUNDG ve OTKAR (5 hisse) ise aşağı yönlü yapı bozulması sinyali verdi.",
- "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+ "text": "17 Aralık 2026 tarihi Borsa İstanbul özeti:\n\nPiyasa genişliği dengeli görünüyor. Yükselen hisse sayısı 298, düşen 289, değişmeyen 42 olarak kayıt altına alındı. Ortalama değişim sıfır seviyesinde.\n\nÖne çıkan hareketlerde NETAS ve EUHOL %10, KUVVA %9,99, PKART ve HATSN %9,98 ile en çok artan hisseler listesinde yer aldı. RUZYE %10, BINBN ve SKYLP %9,98, KARTN ve KGYO %9,97 ile en çok değer kaybeden hisseler arasında.\n\nŞirket geri alımları konusunda 66 firmadan toplam 161 bildirim gerçekleşti. Tasfiyedeki fonlardan alım verisi bulunmuyor. Yönetici/hakim ortak alımlarında BALSU, KMPUR, EFOR, KRSTL, ENTRA, MHRGY, AZTEK ve LXGYO yer aldı; satışta CELHA bulundu.\n\nCHoCH (yapı değişimi) sinyalleri ise yukarı yönlü olarak ALCAR, ANGEN, BANVT, DSTKF, DZGYO, IMASM, INVES, KRONT, PGSUS ve RUZYE; aşağı yönlü olarak CVKMD, DMSAS, GUNDG, HUBVC, KARTN ve OTKAR ile işaretlendi.",
+ "model": "nvidia/nemotron-3.5-super-vl:free"
 }

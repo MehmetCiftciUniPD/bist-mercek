@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-17T12:19+03:00",
+ "generatedAt": "2026-12-17T20:33+03:00",
  "asOf": "2026-12-17",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1097
+  "records": 1105
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -27766,6 +27766,217 @@
    "text": "16/12/2026 - 16/12/2026 tarihinde HİDROPAR HAREKET KONTROL TEKNOLOJİLERİ MERKEZİ SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 12,96 - 13,38 TL fiyat aralığından 247.481 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte HİDROPAR HAREKET KONTROL TEKNOLOJİLERİ MERKEZİ SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 16/12/2026 tarihi itibariyle %3,37 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "price": 13.38,
    "offExchange": false
+  },
+  "1713190": {
+   "codes": [
+    "GLYHO"
+   ],
+   "published": "2026-12-17T16:27",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713190",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-15",
+     "buy": 403.454,
+     "sell": 0.0,
+     "start": 58.115,
+     "end": 745.0,
+     "startPct": 2.98,
+     "endPct": 3.0
+    },
+    {
+     "date": "2026-12-15",
+     "buy": 403.454,
+     "sell": 0.0,
+     "start": 58.115,
+     "end": 745.0,
+     "startPct": 2.98,
+     "endPct": 3.0
+    }
+   ],
+   "who": "",
+   "role": "",
+   "text": "",
+   "offExchange": false
+  },
+  "1713338": {
+   "codes": [
+    "EBEBK"
+   ],
+   "published": "2026-12-17T18:09",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713338",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-17",
+     "buy": 400000.0,
+     "sell": 0.0,
+     "start": 26160000.0,
+     "end": 26560000.0,
+     "startPct": 16.35,
+     "endPct": 16.6
+    }
+   ],
+   "who": "MUSA TOPBAŞ",
+   "role": "yönetim kurulu başkanı",
+   "text": "17/12/2026 - 17/12/2026 tarihinde EBEBEK MAĞAZACILIK A.Ş. payları ile ilgili olarak 64,20 - 67,0 TL fiyat aralığından 400.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte EBEBEK MAĞAZACILIK A.Ş. sermayesindeki paylarım/oy haklarım 17/12/2026 tarihi itibariyle %16,6 sınırına ulaşmıştır/aşmıştır /altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 67.0,
+   "offExchange": false
+  },
+  "1713341": {
+   "codes": [
+    "BLUME"
+   ],
+   "published": "2026-12-17T18:12",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713341",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "buy": 10000.0,
+     "sell": 0.0,
+     "start": 9591386.0,
+     "end": 9601386.0,
+     "startPct": 5.48,
+     "endPct": 5.49
+    },
+    {
+     "date": "2026-12-15",
+     "buy": 50000.0,
+     "sell": 0.0,
+     "start": 9601386.0,
+     "end": 9651386.0,
+     "startPct": 5.49,
+     "endPct": 5.52
+    }
+   ],
+   "who": "BİROL BULUT",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "14/12/2026-15/12/2026 tarihleri arasında BLUME METAL KİMYA A.Ş. payları ile ilgili olarak 30.90 ve 30.98 TL fiyat aralığından 1.855.800 TL değeri olan 60.000 LOT hisse senedi alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte şirket sermayesindeki paylarım/oy haklarım 17/12/2026 tarihi itibari ile 9.651.386 lot ile %5.52 sınırına ulaşmıştır.",
+   "price": 30.98,
+   "offExchange": false
+  },
+  "1713347": {
+   "codes": [
+    "NTHOL"
+   ],
+   "published": "2026-12-17T18:15",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713347",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-17",
+     "buy": 30000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 38.44,
+     "endPct": 38.45
+    }
+   ],
+   "who": "BESİM TİBUK",
+   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "text": "17/12/2026 - 17/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 28,38 - 28,48 TL fiyat aralığından 30.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 17/12/2026 tarihi itibariyle %38,45 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 28.48,
+   "offExchange": false
+  },
+  "1713352": {
+   "codes": [
+    "TCKRC"
+   ],
+   "published": "2026-12-17T18:18",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713352",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-17",
+     "buy": 231200.0,
+     "sell": 0.0,
+     "start": 39010950.0,
+     "end": 39242150.0,
+     "startPct": 22.95,
+     "endPct": 23.08
+    }
+   ],
+   "who": "FEYZİ KIRAÇ",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "17.12.2026 tarihinde TCKRC payları ile ilgili olarak ortalama 107,8467 TL fiyattan 231.200 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte KIRAÇ GALVANİZ TELEKOMİNİKASYON METAL MAKİNE İNŞAAT ELEKTRİK SAN.TİC.A.Ş. sermayesindeki paylarım/oy haklarım 17.12.2026 tarihi itibariyle %23,08/%27,50 sınırına ulaşmıştır.",
+   "price": 107.8467,
+   "offExchange": false
+  },
+  "1713366": {
+   "codes": [
+    "KRSTL"
+   ],
+   "published": "2026-12-17T18:25",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713366",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-17",
+     "buy": 924418.0,
+     "sell": 0.0,
+     "start": 16147898.0,
+     "end": 17072316.0,
+     "startPct": 8.41,
+     "endPct": 8.89
+    }
+   ],
+   "text": "Kristal Kola ve Meşrubat San.Tic.A.Ş. ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş. olarak kendi nam ve hesabıma gerçekleştirmiş olduğum Kristal Kola ve Meşrubat San.Tic.A.Ş. pay alım işlemlerim ile ilgili olarak; 17/12/2026 tarihinde Kristal Kola ve Meşrubat San.Tic. A.Ş. payları ile ilgili olarak 5,35-5,44 TL fiyat aralığından 924.418 adet alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Kristal Kola ve Meşrubat San.Tic. A.Ş. sermayesindeki paylarım/oy haklarım 17/12/2026 tarihi itibariyle %8,89 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda veril",
+   "price": -5.44
+  },
+  "1713377": {
+   "codes": [
+    "TGSAS"
+   ],
+   "published": "2026-12-17T18:31",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713377",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-17",
+     "buy": 5000.0,
+     "sell": 0.0,
+     "start": 974364.96,
+     "end": 979364.96,
+     "startPct": 6.5,
+     "endPct": 6.53
+    },
+    {
+     "date": "2026-12-17",
+     "buy": 5000.0,
+     "sell": 0.0,
+     "start": 974364.96,
+     "end": 979364.96,
+     "startPct": 6.5,
+     "endPct": 6.53
+    }
+   ],
+   "text": "Şirket Yönetim Kurulu Başkanı ve hissedarı Sayın Serkan LEKE, 17 Aralık 2026 tarihinde, Borsa İstanbul'da işlem gören B Grubu paylardan toplam 5.000 adedini, 99,00 TL'den satın almıştır. Bu işlemin ardından, Sayın Serkan LEKE'nin Şirket sermayesindeki payı %6,53 seviyesine ulaşmıştır. Kamuoyuna saygıyla duyurulur. Saygılarımızla, Bu açıklama bilgilendirme amacıyla İngilizceye çevrilmiştir. Bu açıklamanın Türkçe ve İngilizce versiyonları arasında herhangi bir tutarsızlık olması durumunda Türkçe metin esas alınacaktır. On December 17, 2026, Mr. Serkan LEKE, Chairman of the Board of Directors and"
+  },
+  "1713383": {
+   "codes": [
+    "ECZYT"
+   ],
+   "published": "2026-12-17T18:42",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713383",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-17",
+     "buy": 172850.0,
+     "sell": 0.0,
+     "start": 210882960.39,
+     "end": 211055810.39,
+     "startPct": 30.77,
+     "endPct": 30.8
+    }
+   ],
+   "text": "17.12.2026 tarihinde EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. (ECILC) payları ile ilgili olarak 44,26-44,98 TL fiyat aralığından 172.850 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir. Bu işlemle birlikte EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. sermayesindeki payımız 17.12.2026 tarihi itibarıyla %30,8 olmuştur. Alım işlemine ilişkin detaylı bilgilere aşağıdaki tabloda yer verilmiştir. On 17.12.2026, our Company executed a purchase transaction regarding the shares of our affiliate, EİS Eczacıbaşı İlaç, Sın",
+   "price": -44.98,
+   "targets": [
+    "ECILC"
+   ]
   }
  }
 }
