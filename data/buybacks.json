@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-17T07:29+03:00",
- "asOf": "2026-12-16",
+ "generatedAt": "2026-12-17T12:24+03:00",
+ "asOf": "2026-12-17",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1659
+  "records": 1663
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -16648,6 +16648,46 @@
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1712836",
    "ratio": null
+  },
+  "1712838": {
+   "codes": [
+    "ATATP"
+   ],
+   "kind": "islem",
+   "date": "2026-12-17T08:12",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712838",
+   "ratio": 0.7137
+  },
+  "1712840": {
+   "codes": [
+    "SUNTK"
+   ],
+   "kind": "islem",
+   "date": "2026-12-17T08:29",
+   "summary": "Pay Geri Alım İşleminin Tamamlanması",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712840",
+   "ratio": 0.2
+  },
+  "1712841": {
+   "codes": [
+    "DGATE"
+   ],
+   "kind": "islem",
+   "date": "2026-12-17T08:40",
+   "summary": "Geri Alım Kararı Kapsamında Pay Alımı",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712841",
+   "ratio": 0.84
+  },
+  "1712870": {
+   "codes": [
+    "OZYSR"
+   ],
+   "kind": "islem",
+   "date": "2026-12-17T09:34",
+   "summary": "16 Aralık 2026 Tarihli Geri Alım İşlemi",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1712870",
+   "ratio": 0.7662
   }
  }
 }
