@@ -527,6 +527,14 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-17 21:21 UTC (scheduled; health only: exp-code pushed to main at 19:21 and 19:45 UTC; no release)
+
+- Health on main's data: 34/34. BIST runs 17:20, 19:46 (dispatch) and 20:46 succeeded; market-latest read 22:51 TSİ.
+  Foreign flows now 2026-12-11 (the en-dash fix). Crypto 101 coins (close 12-16; 12-17 completes at 00:00 UTC).
+  ABD live 2026-12-16 (its 12-17 close slot is 22:17 UTC). Live pages 200.
+- A local health run on the feature branch's older data reported a missed close; it was stale local data, not the site.
+- No item taken: another agent (exp-code: intraday 5-minute chart, free-model chain) worked on main in the last 2 hours.
+
 ## Round 2026-12-17 18:21 UTC (scheduled; MADP CI speed investigated, no code change; no release)
 
 - Health: BIST scheduled close run (17:20) in progress; ABD dispatch 50120951034 (with the AI time budget) in progress.
