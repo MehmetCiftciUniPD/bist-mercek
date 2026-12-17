@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-17T21:41+03:00",
+ "generatedAt": "2026-12-17T23:55+03:00",
  "asOf": "2026-12-17",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,7 +68,7 @@
    }
   ],
   "buybacks": {
-   "notices": 162,
+   "notices": 165,
    "companies": 66
   },
   "fundPurchases": [],
