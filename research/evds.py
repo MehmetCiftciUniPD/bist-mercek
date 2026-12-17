@@ -22,7 +22,9 @@ import contract
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data' / 'tr-macro.json'
-HOSTS = ['https://evds2.tcmb.gov.tr/service/evds/', 'https://evds3.tcmb.gov.tr/service/evds/']
+# EVDS 3 serves the series under /igmevdsms-dis/ (checked 2026-12-17: the old /service/evds/ paths answer with an
+# empty body on evds2 and the web page on evds3); the older hosts stay as a fallback.
+HOSTS = ['https://evds3.tcmb.gov.tr/igmevdsms-dis/', 'https://evds2.tcmb.gov.tr/service/evds/', 'https://evds3.tcmb.gov.tr/service/evds/']
 CPI_NEW, CPI_OLD, FUNDING = 'TP.TUKFIY2025.GENEL', 'TP.GENENDEKS.T1', 'TP.APIFON4'
 EPOCH = date(1970, 1, 1)
 
@@ -106,7 +108,7 @@ def main():
                     ([] if chained else ['2003=100 endeksiyle örtüşen ay yok: yalnızca 2025=100 endeksi (2025 başından) kullanıldı.'])),
         'cpi': {'base': '2025=100', 'chained': chained, 'm': list(cpi), 'v': list(cpi.values())},
         'funding': {'unit': '%', 'w': list(weeks), 'v': list(weeks.values())}}
-    OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n')
+    OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     print(f'TÜFE {len(cpi)} ay (zincir: {chained}), fonlama maliyeti {len(weeks)} hafta')
 
 
