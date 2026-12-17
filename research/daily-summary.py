@@ -18,7 +18,8 @@ import contract
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 ISTANBUL = timezone(timedelta(hours=3))
-MODELS = ['nvidia/nemotron-3-ultra-550b-a55b:free', 'nvidia/nemotron-3.5-super-vl:free']
+MODELS = ['nvidia/nemotron-3-ultra-550b-a55b:free', 'nvidia/nemotron-3.5-super-vl:free',
+          'z-ai/glm-5.3:free', 'nvidia/nemotron-3.5-lightning:free']   # free fallbacks (checked 2026-12-17)
 DEEPSEEK = ['deepseek/deepseek-v4.1-flash-1214']     # fallback, paid: cheap and on OpenRouter (checked 2026-12-17)
 
 

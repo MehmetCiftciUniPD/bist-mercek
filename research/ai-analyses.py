@@ -21,7 +21,8 @@ import contract
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data' / 'ai-analyses.json'
 API = 'https://openrouter.ai/api/v1/chat/completions'
-MODELS = ['nvidia/nemotron-3-ultra-550b-a55b:free', 'nvidia/nemotron-3.5-super-vl:free']
+MODELS = ['nvidia/nemotron-3-ultra-550b-a55b:free', 'nvidia/nemotron-3.5-super-vl:free',
+          'z-ai/glm-5.3:free', 'nvidia/nemotron-3.5-lightning:free']   # free fallbacks (checked 2026-12-17)
 # Paid fallback on the same OpenRouter key: used only when the free models gave nothing for a company and
 # OPENROUTER_ALLOW_PAID is set (a company analysis costs a fraction of a cent on DeepSeek).
 DEEPSEEK = ['deepseek/deepseek-v4.1-flash-1214']
@@ -105,8 +106,8 @@ def ask(key, model, text):
     request = urllib.request.Request(API, json.dumps(body).encode(), {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
     with urllib.request.urlopen(request, timeout=120) as response:
         reply = json.load(response)
-    if reply.get('usage', {}).get('cost'):
-        raise SystemExit('Ücretli yanıt döndü; durduruldu.')
+    if reply.get('usage', {}).get('cost') and model not in DEEPSEEK:
+        raise SystemExit('Ücretli yanıt döndü; durduruldu.')     # a free model billed: stop; the DeepSeek fallback is paid on purpose
     choice = reply['choices'][0]
     return (choice['message'].get('content') or '').strip(), reply.get('model') or model, choice.get('finish_reason')
 
