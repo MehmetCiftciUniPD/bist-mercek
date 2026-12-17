@@ -1,4 +1,4 @@
-// Kripto page in a browser. Offline: the synthetic data of tests/crypto_fixture.py (3 coins).
+// Kripto page in a browser. Offline: the synthetic data of tests/crypto_fixture.py (4 coins, one on Bybit).
 // KRIPTO_LIVE=yes: a served site/dist with the real data.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
@@ -15,7 +15,7 @@ const live = process.env.KRIPTO_LIVE === 'yes';
       await p.waitForSelector('#chart svg', { timeout: 15000 });
       assert.match(await p.locator('#coinTitle').innerText(), /ETH\/USDT/);
       const rows = await p.locator('#list tbody tr').count();
-      assert.ok(live ? rows >= 50 : rows === 3, 'rows ' + rows);
+      assert.ok(live ? rows >= 50 : rows === 4, 'rows ' + rows);
       assert.match(await p.locator('#market').innerText(), /BTC hakimiyeti/);
       assert.ok(await p.locator('#summary tr').count() >= 10);
       if (!live) assert.equal(await p.locator('#list b').count(), 0, 'coin names are escaped');

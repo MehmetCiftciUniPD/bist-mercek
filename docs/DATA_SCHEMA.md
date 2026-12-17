@@ -186,7 +186,7 @@ Contract: valid in sidecar `broker-summary-2026-09.meta.json` · `broker-summary
   - `groupNetIncome`: number
   - `netIncome`: number
 
-## `buybacks.json` (412 KB)
+## `buybacks.json` (413 KB)
 
 Contract: valid · `buybacks@1` · validation `passed` · as of 2026-12-17
 
@@ -203,7 +203,7 @@ Contract: valid · `buybacks@1` · validation `passed` · as of 2026-12-17
 - `source`: string
 - `since`: string
 - `items`: object
-  - `<key>` × 1690 (e.g. `1683391`): object
+  - `<key>` × 1693 (e.g. `1683391`): object
     - `codes`: array<string>
     - `kind`: string
     - `date`: string
@@ -211,7 +211,7 @@ Contract: valid · `buybacks@1` · validation `passed` · as of 2026-12-17
     - `url`: string
     - `ratio`: number
 
-## `crypto.json` (97 KB)
+## `crypto.json` (128 KB)
 
 Contract: not yet (see `research/contract.py`)
 
@@ -241,9 +241,10 @@ Contract: not yet (see `research/contract.py`)
   - `mixed`: number
   - `short`: number
 - `coins`: array<object>
-  - item (102 items):
+  - item (148 items):
     - `sym`: string
     - `pair`: string
+    - `exchange`: string
     - `id`: string
     - `name`: string
     - `rank`: number
@@ -276,11 +277,17 @@ Contract: not yet (see `research/contract.py`)
     - `volRatio`: number
     - `signals`: array<object>
 - `skipped`: object
-  - `<key>` × 102 (e.g. `FIGR_HELOC`): string
+  - `<key>` × 46 (e.g. `FIGR_HELOC`): string
 - `excluded`: object
   - `asOf`: string
   - `categories`: object
     - `<key>` × 9 (e.g. `stablecoins`): array<string>
+- `exchanges`: object
+  - `binance`: number
+  - `okx`: number
+  - `bybit`: number
+  - `gate`: number
+  - `kucoin`: number
 - `sources`: object
   - `bars`: string
   - `universe`: string
@@ -479,7 +486,7 @@ Contract: valid · `event-study@2` · validation `passed` · as of 2026-12-17
 
 ## `foreign-flows.json` (4 KB)
 
-Contract: valid · `foreign-flows@1` · validation `passed` · as of 2026-12-04
+Contract: valid · `foreign-flows@1` · validation `passed` · as of 2026-12-11
 
 - `schemaVersion`: number
 - `market`: string
@@ -502,6 +509,10 @@ Contract: valid · `foreign-flows@1` · validation `passed` · as of 2026-12-04
     - `values`: object
     - `conflicts`: null
   - `2026-12-04`: object
+    - `sources`: object
+    - `values`: object
+    - `conflicts`: null
+  - `2026-12-11`: object
     - `sources`: object
     - `values`: object
     - `conflicts`: null
@@ -905,7 +916,7 @@ Contract: not yet (see `research/contract.py`)
     - `horizons`: array<object>
     - `latest`: object
 
-## `madp.json` (453 KB)
+## `madp.json` (454 KB)
 
 Contract: not yet (see `research/contract.py`)
 
@@ -967,7 +978,7 @@ Contract: not yet (see `research/contract.py`)
     - `models`: array<string>
     - `horizons`: array<object>
 - `skipped`: object
-  - `<key>` × 376 (e.g. `LILAK.US`): string
+  - `<key>` × 377 (e.g. `LILAK.US`): string
 - `companies`: object
   - `<key>` × 1595 (e.g. `A`): object
     - `m`: string
@@ -1393,7 +1404,7 @@ Contract: valid in sidecar `risk-flags.meta.json` · `risk-flags@1` · validatio
 
 ## `run-plan.json` (1 KB)
 
-Contract: valid · `run-plan@1` · validation `not_validated` · as of 2026-12-17T17:49+00:00
+Contract: valid · `run-plan@1` · validation `not_validated` · as of 2026-12-17T19:46+00:00
 
 - `schemaVersion`: number
 - `market`: string

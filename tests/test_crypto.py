@@ -92,16 +92,44 @@ class TestSources(unittest.TestCase):
         saved, sleep = crypto.get, crypto.time.sleep
         crypto.get, crypto.time.sleep = fake, lambda s: None
         try:
-            coins, skipped = crypto.universe(10, crypto.exclusions(None, '2026-12-17')['categories']['stablecoins'])
+            coins, skipped = crypto.universe(10, crypto.exclusions(None, '2026-12-17')['categories']['stablecoins'], fallback={})
         finally:
             crypto.get, crypto.time.sleep = saved, sleep
         self.assertEqual([c['sym'] for c in coins], ['BTC', 'SOL'])
         self.assertEqual(coins[0]['athPct'], -.4)
+        self.assertEqual({c['exchange'] for c in coins}, {'binance'})
         self.assertIn('uyuşmuyor', skipped['TON'])          # a different coin behind the same ticker
         self.assertIn('daha büyük', skipped['SOL (sol-copy)'])
         self.assertIn('paritesi yok', skipped['XMR'])
         self.assertIn('Latin', skipped['币安'])
         self.assertNotIn('USDT', skipped)
+
+    def test_universe_falls_back_to_other_exchanges(self):
+        """Binance has no USDT pair for XMR; the fallback exchanges list it (priced close to CoinGecko's) or not."""
+        markets = [dict(id='bitcoin', symbol='btc', name='Bitcoin', current_price=100.0, market_cap_rank=1, ath_change_percentage=-40),
+                   dict(id='xmr', symbol='xmr', name='Monero', current_price=150.0, market_cap_rank=2),
+                   dict(id='can', symbol='can', name='Can', current_price=2.0, market_cap_rank=3),
+                   dict(id='mnt', symbol='mnt', name='Mantle', current_price=0.2, market_cap_rank=4)]
+        fake_fallback = {'bybit': dict(prices={'XMRUSDT': 150.5, 'CANUSDT': 2.4}, volume={}),
+                         'okx': {}, 'kucoin': {}, 'gate': {}}
+        def fake(url):
+            if 'coins/markets' in url:
+                return markets
+            if 'exchangeInfo' in url:
+                return dict(symbols=[dict(baseAsset='BTC', quoteAsset='USDT', status='TRADING', symbol='BTCUSDT')])
+            if 'ticker/price' in url:
+                return [dict(symbol='BTCUSDT', price='101')]
+            raise AssertionError(url)
+        saved = crypto.get
+        crypto.get = fake
+        try:
+            coins, skipped = crypto.universe(10, set(), fallback=fake_fallback)
+        finally:
+            crypto.get = saved
+        self.assertEqual([(c['sym'], c['exchange']) for c in coins], [('BTC', 'binance'), ('XMR', 'bybit')])
+        self.assertEqual(coins[1]['pair'], 'XMRUSDT')
+        self.assertIn('uyuşmuyor', skipped['CAN'])                # Bybit's 2.4 is 20% off CoinGecko's 2.0: another coin
+        self.assertIn('paritesi yok', skipped['MNT'])
 
     def test_klines_drop_the_unfinished_day(self):
         day = 86400000
@@ -116,6 +144,34 @@ class TestSources(unittest.TestCase):
         self.assertEqual(df.index[-1], pd.Timestamp('2026-12-16'))
         self.assertEqual(len(df), 3)
 
+    def test_candles_of_each_exchange_are_normalised(self):
+        """Bybit ([t,o,h,l,c,vol]), OKX (history pages, [t,o,h,l,c,vol,volCcy,...]), KuCoin (newest first, c/o/h/l/v/vol),
+        Gate ([t,vol,c,h,l,o,quoteVol]) all come back as [t, o, h, l, c, volume] oldest first with positive prices."""
+        t = 1797379200000
+        saved = crypto.get
+        try:
+            crypto.get = lambda url: dict(result=dict(list=[[str(t), '1', '2', '0.5', '1.5', '10', '11']]))
+            bybit_rows = crypto.candles('bybit', 'MNTUSDT')
+            crypto.get = lambda url: dict(data=[[str(t), '1', '2', '0.5', '1.5', '10', '11', '11', '0']])
+            okx_rows = crypto.candles('okx', 'CROUSDT')
+            crypto.get = lambda url: dict(data=[[str(t // 1000), '1.5', '1', '2', '0.5', 'vol', 'turn']])   # c, o, h, l
+            kucoin_rows = crypto.candles('kucoin', 'CROUSDT')
+            crypto.get = lambda url: [[str(t // 1000), 'turn', '1.5', '2', '0.5', '1', 'true']]   # ts, vol, close, high, low, open
+            gate_rows = crypto.candles('gate', 'GTUSDT')
+        finally:
+            crypto.get = saved
+        for rows in (bybit_rows, okx_rows):
+            self.assertEqual(int(rows[0][0]), t)
+            self.assertEqual(list(map(float, rows[0][1:5])), [1, 2, 0.5, 1.5])      # o, h, l, c
+        self.assertEqual(int(kucoin_rows[0][0]), t)
+        self.assertEqual(list(map(float, kucoin_rows[0][1:5])), [1, 2, 0.5, 1.5])   # KuCoin: o, h, l, c after reordering
+        self.assertEqual(int(gate_rows[0][0]), t)
+        self.assertEqual(list(map(float, gate_rows[0][1:5])), [2, 0.5, 1, 1.5])     # Gate: open, high, low, close
+        self.assertEqual(float(bybit_rows[0][5]), 10)
+        self.assertEqual(float(okx_rows[0][5]), 11)          # volCcy: quote volume
+        self.assertEqual(kucoin_rows[0][5], 'turn')
+        self.assertEqual(gate_rows[0][5], 'true')            # quote volume (the last Gate field is a flag)
+
 
 class TestBuildAndMerge(unittest.TestCase):
     def test_fixture_build_and_publish_merge(self):
@@ -125,8 +181,10 @@ class TestBuildAndMerge(unittest.TestCase):
             build, pub = Path(tmp) / 'build', Path(tmp) / 'pub'
             crypto_fixture.main(build)
             index = json.loads((build / 'crypto.json').read_text())
-            self.assertEqual([c['sym'] for c in index['coins']], ['BTC', 'ETH', 'NEW'])
+            self.assertEqual([c['sym'] for c in index['coins']], ['BTC', 'ETH', 'NEW', 'MNT'])
             self.assertEqual(index['coins'][2]['trend'], 'short')
+            self.assertEqual(index['coins'][3]['exchange'], 'bybit')
+            self.assertEqual(index['exchanges'], {'binance': 3, 'bybit': 1})
             detail = json.loads((build / 'crypto' / 'ETH.json').read_text())
             self.assertEqual(len(detail['c']), crypto.SHOW)
             self.assertEqual(detail['date'], index['asOf'])
@@ -137,7 +195,7 @@ class TestBuildAndMerge(unittest.TestCase):
             stale['date'] = '2000-01-01'
             (build / 'crypto' / 'ETH.json').write_text(json.dumps(stale))
             self.assertEqual(merge(build, pub), (1, 1))
-            self.assertEqual(sorted(p.name for p in (build / 'crypto').iterdir()), ['BTC.json', 'NEW.json'])
+            self.assertEqual(sorted(p.name for p in (build / 'crypto').iterdir()), ['BTC.json', 'MNT.json', 'NEW.json'])
 
 
 if __name__ == '__main__':
