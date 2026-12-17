@@ -527,6 +527,18 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-17 03:21 UTC (owner request: Kripto page; BIST 20261217-034222, ABD 20261217-035150, verified live)
+
+- Health: 34/34 sources healthy, tests green.
+- New third page `kripto.html` (docs/KRIPTO.md): technical analysis of about 100 liquid coins (CoinGecko top 250 minus
+  stablecoins and tokenized assets, Binance USDT daily bars, Coinbase check, Fear & Greed). Linked from the BIST and ABD
+  top menus. Data arrives with the next scheduled run (step runs on night duty, or whenever data/crypto.json is missing);
+  until then the page says the data could not be loaded.
+- Tests: py_compile, pytest 336, every Node test incl. new `kripto.test.cjs`, main smoke and new `kripto-smoke.cjs` on a
+  built site (fixture data), axe 0 issues on real data at 4 widths. ABD: pytest 162, freshness, smoke, dogrulayici OK.
+- Next: check the first CI crypto run and the live page with data; then founder content / new-coin discovery (owner:
+  later). Still open: MADP CI step slowness (phase timings from the next night run).
+
 ## Round 2026-12-17 00:21 UTC (scheduled; first MADP v4 run checked; MADP step timing, release below)
 - Another agent merged PRs #6, #7 and #8 into `main` at 23:51 (UTF-8 file copies, balance-sheet ratios in the list card, threadpoolctl in CI). The merge into the feature branch was clean, so no other new item this round.
 - First scheduled MADP v4 run (analyses 49936261972, all duties, success):
