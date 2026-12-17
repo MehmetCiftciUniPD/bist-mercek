@@ -527,6 +527,16 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-17 09:21 UTC (scheduled; noon run 50012047091 failed before publishing, fixed; release below)
+
+- The noon run collected and committed its data, then the pre-publish tests failed: `test_madp` imports
+  `threadpoolctl`, which only the MADP step installs (night and close). The live site stayed as it was (last good).
+  The test step now installs `research/madp-requirements.txt`.
+- The first Kripto step got HTTP 429 from CoinGecko (GitHub runners share IPs). `crypto.get` now waits as the server
+  asks (Retry-After, at most 90 s, else 20/40/60 s) over 6 tries, and the category calls are 6 s apart. Test added;
+  a live run of 30 coins took 2 minutes. data/crypto.json is still missing, so the next run retries the step.
+- Next: the next run should publish the noon data and the first crypto data; the night run should log "4 jobs" for MADP.
+
 ## Round 2026-12-17 06:21 UTC (scheduled; MADP used one process in CI, fixed; release below)
 
 - Health: 34/34 sources healthy; BIST runs 12-16 22:46 → 12-17 03:33 all succeeded; kripto.html live (200), crypto data

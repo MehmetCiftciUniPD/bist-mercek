@@ -46,7 +46,18 @@ EXCLUDED = ('stablecoins', 'wrapped-tokens', 'tokenized-gold', 'tokenized-silver
 SYMBOL = re.compile('[A-Z0-9]{1,15}')   # tickers used in file names and links
 
 
-def get(url, tries=3):
+def wait(error, attempt):
+    """Seconds to wait before the next try. A rate limit (429, 503) waits as the server asks (Retry-After, at most
+    90 s) or 20, 40, 60 ... s: CoinGecko's free API limits by IP and GitHub runners share IPs (2026-12-17 08:38 run)."""
+    if getattr(error, 'code', None) in (429, 503):
+        try:
+            return min(90.0, max(1.0, float(error.headers.get('Retry-After'))))
+        except (TypeError, ValueError, AttributeError):
+            return 20.0 * (attempt + 1)
+    return 3.0 * (attempt + 1)
+
+
+def get(url, tries=6):
     for attempt in range(tries):
         try:
             with urlopen(Request(url, headers={'User-Agent': 'Mercek research (static site)'}), timeout=30) as r:
@@ -54,7 +65,7 @@ def get(url, tries=3):
         except (OSError, ValueError) as e:
             if attempt == tries - 1:
                 raise RuntimeError(f'{url.split("?")[0]}: {e}') from e
-            time.sleep(3 * (attempt + 1))
+            time.sleep(wait(e, attempt))
 
 
 # --- indicators (pure, tested offline) ------------------------------------------------------------
@@ -220,7 +231,7 @@ def universe(limit):
     excluded = set()
     for category in EXCLUDED:
         excluded |= {c['id'] for c in get(f'{GECKO}/coins/markets?vs_currency=usd&category={category}&per_page=250')}
-        time.sleep(2.5)                                             # CoinGecko's free rate limit
+        time.sleep(6)                                               # CoinGecko's free rate limit (shared runner IPs)
     markets = get(f'{GECKO}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1')
     pairs = {s['baseAsset']: s['symbol'] for s in get(f'{BINANCE}/exchangeInfo?permissions=SPOT')['symbols']
              if s['quoteAsset'] == 'USDT' and s['status'] == 'TRADING'}

@@ -142,3 +142,14 @@ class TestBuildAndMerge(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_rate_limit_waits_as_asked():
+    from urllib.error import HTTPError
+    from email.message import Message
+    h = Message(); h['Retry-After'] = '12'
+    assert crypto.wait(HTTPError('u', 429, 'Too Many Requests', h, None), 0) == 12
+    h2 = Message(); h2['Retry-After'] = '600'
+    assert crypto.wait(HTTPError('u', 429, 'x', h2, None), 0) == 90
+    assert crypto.wait(HTTPError('u', 429, 'x', Message(), None), 1) == 40
+    assert crypto.wait(OSError('reset'), 0) == 3
