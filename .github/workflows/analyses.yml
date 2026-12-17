@@ -189,7 +189,8 @@ jobs:
           [ -f /tmp/mercek-daily.json.gz ] || echo "::warning::Günlük önbellek yok; MADP BIST bölümü önceki sonuçlarla kalır."
           # Per-stock detail goes to data/madp (not committed; publish-site.sh carries the published files over).
           # The index, the pooled model and the append-only ledger (data/madp-ledger) are committed.
-          python research/madp.py --live --jobs "$(nproc)"
+          # getconf, not nproc: GNU nproc honours OMP_NUM_THREADS=1 above and printed 1 (one process, 26 minutes).
+          python research/madp.py --live --jobs "$(getconf _NPROCESSORS_ONLN)"
       - name: İndikatör laboratuvarı (QuantDinger kütüphanesi)
         continue-on-error: true
         timeout-minutes: 40

@@ -527,6 +527,15 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-17 06:21 UTC (scheduled; MADP used one process in CI, fixed; release below)
+
+- Health: 34/34 sources healthy; BIST runs 12-16 22:46 → 12-17 03:33 all succeeded; kripto.html live (200), crypto data
+  not yet produced (the 03:33 run checked out the workflow before the Kripto release; next duty with the step: noon).
+- MADP phase timings from run 49968612416: Yahoo/inputs 122 s, per-stock analysis 1,441 s, pooled models 48 s. The log
+  said "4 cores, 1 jobs": the step sets `OMP_NUM_THREADS=1` and GNU `nproc` honours it, so `--jobs $(nproc)` was 1.
+  Now `--jobs $(getconf _NPROCESSORS_ONLN)` (checked: 4 with OMP_NUM_THREADS=1). Expected analysis about 7 minutes.
+- Next: confirm the next night/close run logs "4 jobs" and a shorter step; check the first crypto run and the page with data.
+
 ## Round 2026-12-17 03:21 UTC (owner request: Kripto page; BIST 20261217-034222, ABD 20261217-035150, verified live)
 
 - Health: 34/34 sources healthy, tests green.
