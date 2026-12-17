@@ -27,6 +27,17 @@ def test_moves_within_the_limit_are_ignored():
     assert 'OK' not in pc.classify(s, {})
 
 
+def test_ex_dividend_day_limit_applies_to_the_reference_price():
+    """On an ex-dividend day the base is the previous close minus the dividend: 10.00 - 0.50 = 9.50,
+    so 8.60 is -9.5% (inside the limit) although the close-to-close move is -14%."""
+    s = market()
+    s['DIV'] = {'d': list(range(1, 11)), 'c': [10] * 5 + [8.6] * 5, 'divs': [[6, 0.5]]}
+    s['PAY'] = {'d': list(range(1, 11)), 'c': [10] * 5 + [8.6] * 5, 'divs': [[4, 0.5]]}   # dividend paid the day before
+    out = pc.classify(s, {})
+    assert 'DIV' not in out
+    assert [x['kind'] for x in out['PAY']] == ['stale']
+
+
 def test_trim_starts_after_the_last_flag_and_keeps_others():
     s = {'A': {'d': [1, 2, 3, 4], 'c': [10, 10, 3, 3], 'v': [5, 5, 5, 5], 'splits': []},
          'B': {'d': [1, 2], 'c': [1, 2]}}

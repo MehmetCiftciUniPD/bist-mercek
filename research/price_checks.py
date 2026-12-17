@@ -1,7 +1,8 @@
 """Price-series checks: daily moves that the exchange's price limit cannot explain.
 
-Borsa İstanbul's daily price limit is ±10%. A larger close-to-close move in the daily cache
-(daily-prices.py, Yahoo) is classified:
+Borsa İstanbul's daily price limit is ±10% of the base price; on an ex-dividend day the base is the
+previous close minus the cash dividend (the exchange's reference price), so the limit is tested
+against that base. A larger move in the daily cache (daily-prices.py, Yahoo) is classified:
   gap            the share had no close on one or more market days in between, or the market
                  itself was closed for days (February 2023): a multi-day move, kept as is
   split_day      Yahoo records a split that day but the series still jumps (wrong ratio or date)
@@ -87,11 +88,13 @@ def classify(series, events):
     for code, s in series.items():
         d, c = s['d'], s['c']
         split_days = {sp[0] for sp in s.get('splits') or []}
+        divs = {dv[0]: dv[1] for dv in s.get('divs') or [] if dv[1] > 0}
         for i in range(1, len(c)):
             if not (c[i - 1] and c[i]) or c[i - 1] <= 0 or c[i] <= 0:
                 continue
             r = c[i] / c[i - 1] - 1
-            if abs(r) <= LIMIT:
+            base = c[i - 1] - divs.get(d[i], 0.0)      # ex-dividend day: reference price is the base
+            if abs(c[i] / (base if base > 0 else c[i - 1]) - 1) <= LIMIT:
                 continue
             a, b = pos.get(d[i - 1]), pos.get(d[i])
             skipped = (b - a - 1) if a is not None and b is not None else None
@@ -196,8 +199,9 @@ def main():
     companies = {c: {'since': last.get(c), 'moves': items} for c, items in sorted(anomalies.items())}
     doc = {**contract.envelope('BIST', as_of=EPOCH + timedelta(days=newest), sources=['Yahoo Finance günlük kapanış', 'KAP sermaye artırımı bildirimleri'],
                                coverage={'shares': len(series), 'moves': sum(counts.values()), 'flaggedShares': len(last), **counts},
-                               validation='passed', methodology='price-checks@1',
+                               validation='passed', methodology='price-checks@2',
                                limitations=['KAP olayları son 400 günle sınırlı; daha eski bedelsiz/bedelli artırımlar "açıklanamayan" görünür.',
+                                            'Temettü gününde baz fiyat önceki kapanış eksi temettüdür (Yahoo temettü tutarları); sınır bu baza göre sınanır.',
                                             'Fiyat sınırı dışındaki hareket bir veri hatası ya da düzeltilmemiş bir sermaye işlemidir; seri o günden başlatılır.']),
            'limit': LIMIT, 'rule': 'flagged share series start at the last flagged day (trim)', 'companies': companies}
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n')
