@@ -102,3 +102,19 @@ def test_wrong_split_ratio_is_scaled_to_the_next_statement(tmp_path):
     assert s.value('AAA', date(2023, 6, 1)) == 260.0            # 64 x 4.06, not 64 x 5.77
     assert s.value('AAA', date(2024, 6, 1)) == 260.0
     assert s.summary()['inconsistent'] == {}
+
+
+def test_daily_share_count_steps_take_precedence(tmp_path):
+    """İş Yatırım's daily SERMAYE change points give the exact count in force on a day: no split ratio is
+    applied and the statement periods are not consulted (POLHO 2025-09-16 reverse split 3.77 bn -> 758.5 mn)."""
+    import json
+    sh = tmp_path / 's.json'; sp = tmp_path / 'p.json'
+    sh.write_text(json.dumps({'companies': {'AAA': {'2024/12': 100.0}},
+                              'steps': {'AAA': [[19000, 3774776170.0], [20347, 758500000.0]]}}))   # 2025-09-16
+    sp.write_text(json.dumps({'companies': {'AAA': [[20347, 0.2009]]}}))
+    s = pit.Shares(pit.Availability(pubs={}), sh, sp, unit=1e6)
+    assert s.value('AAA', date(2025, 9, 10)) == 3774.77617
+    assert s.value('AAA', date(2025, 9, 16)) == 758.5
+    assert s.value('AAA', date(2025, 9, 20)) == 758.5
+    assert s.value('AAA', date(2020, 1, 1)) is None            # before the first known count
+    assert s.summary()['steps'] == 1 and s.summary()['rejected'] == []

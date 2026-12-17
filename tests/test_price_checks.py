@@ -74,3 +74,37 @@ def test_adjusted_splits_skip_the_ones_the_series_still_jumps_at():
     moves = [{'d': 10, 'r': 0.9, 'kind': 'split_day'}, {'d': 26, 'r': -0.6, 'kind': 'capital_event'}]
     assert [b['d'] for b in pc.weekly_breaks(two, moves)] == [28, 14]
     assert pc.weekly_break(two, moves)['d'] == 28
+
+
+def test_isyatirim_cross_check_names_the_cause():
+    """A flagged move gets a second opinion from İş Yatırım's official series: a share-count change is a
+    capital event, a raw close inside the limit is a Yahoo bad print, and a move İş Yatırım shows too
+    with no count change stays unexplained."""
+    moves = {'AAA': [{'d': 10, 'r': 1.0124, 'kind': 'unexplained'}],     # Yahoo +101%, İş Yatırım +2.24%
+             'BBB': [{'d': 10, 'r': 3.1933, 'kind': 'unexplained'}],     # reverse split: count x0.201
+             'CCC': [{'d': 10, 'r': -0.6, 'kind': 'unexplained'}],       # real move, count unchanged
+             'DDD': [{'d': 10, 'r': -0.6, 'kind': 'unexplained'}],       # no İş Yatırım data
+             'EEE': [{'d': 10, 'r': -0.18, 'kind': 'stale'}]}            # not flagged: not looked up
+    hist = {'AAA': {'d': [9, 10], 'c': [16.95, 17.33], 'a': [16.95, 17.33], 'cap': [30e6, 30e6]},
+            'BBB': {'d': [9, 10], 'c': [4.45, 18.66], 'a': [4.45, 18.66], 'cap': [3774776170.0, 758500000.0]},
+            'CCC': {'d': [9, 10], 'c': [10.0, 4.0], 'a': [10.0, 4.0], 'cap': [100e6, 100e6]}}
+    asked = []
+
+    def history(code, start, end):
+        asked.append(code)
+        return hist.get(code)
+
+    out, checked = pc.cross_check(moves, history=history)
+    assert out['AAA'][0]['kind'] == 'source_error' and out['AAA'][0]['isy'] == 0.0224
+    assert out['BBB'][0]['kind'] == 'capital_event' and out['BBB'][0]['cap'] == 0.2009
+    assert out['CCC'][0]['kind'] == 'unexplained' and out['CCC'][0]['isy'] == -0.6
+    assert out['DDD'][0]['kind'] == 'unexplained' and 'isy' not in out['DDD'][0]
+    assert out['EEE'][0]['kind'] == 'stale' and 'isy' not in out['EEE'][0]
+    assert checked == 3 and sorted(asked) == ['AAA', 'BBB', 'CCC', 'DDD']
+    assert moves['AAA'][0]['kind'] == 'unexplained'          # the input is not changed
+
+
+def test_source_error_is_a_flag_like_the_other_kinds():
+    moves = [{'d': 17, 'r': -0.99, 'kind': 'source_error'}]
+    assert pc.flagged({'A': moves}) == {'A': 17}
+    assert pc.weekly_break({'d': [7, 14, 21], 'c': [10.0, 10.0, 0.1]}, moves) == {'d': 21, 'r': -0.99, 'k': 'source_error'}

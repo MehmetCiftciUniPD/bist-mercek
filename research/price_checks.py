@@ -11,7 +11,14 @@ against that base. A larger move in the daily cache (daily-prices.py, Yahoo) is 
   stale          none of the above and below ±25%: two limit days fit (at most about ±21%); such
                  moves cluster on whole-market days (a stale Yahoo close the day before), so the
                  return over a longer window is still right; recorded, not flagged
-`split_day`, `capital_event` and `unexplained` are flagged. Backtests that read the daily cache call trim(): a flagged
+Every flagged move then gets a second opinion from İş Yatırım's official daily series (isyatirim.py,
+HisseTekil: raw close and SERMAYE on the day and the day before):
+  capital_event  the share count changed by more than 1%: a bonus issue, rights issue or reverse
+                 split that Yahoo did not record (POLHO 2025-09-16: count x0.201, price +319%)
+  source_error   the raw close moved within the limit: the jump is a Yahoo bad print and the
+                 share's real series is fine (TRHOL 2025-01-10: Yahoo +10124%, İş Yatırım +2.24%)
+  unexplained    İş Yatırım shows the move too and the share count did not change
+`split_day`, `capital_event`, `unexplained` and `source_error` are flagged. Backtests that read the daily cache call trim(): a flagged
 share's series starts at its last flagged day, so no return window spans a flagged move and no
 price is invented. Writes data/price-anomalies.json (with the data contract).
 The site's weekly series (price-history.json) is checked against the same flags with
@@ -22,10 +29,13 @@ Run after daily-prices.py: python research/price_checks.py
 """
 import gzip
 import json
+import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import contract
+import isyatirim
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -35,7 +45,9 @@ LIMIT = 0.105            # 10% limit plus rounding of the base price
 MARKET_MIN = 100         # a market day has closes for at least this many shares
 EVENT_DAYS = 20
 BREAK = 0.25           # beyond two limit days (1.1 x 1.1 - 1 = 21%)
-FLAG = ('split_day', 'capital_event', 'unexplained')
+FLAG = ('split_day', 'capital_event', 'unexplained', 'source_error')
+CAP_STEP = 0.01          # a share-count change above 1% is a capital event
+WORKERS = 8              # İş Yatırım requests in flight (one per flagged share; ~6 s each)
 EPOCH = date(1970, 1, 1)
 ISTANBUL = timezone(timedelta(hours=3))
 
@@ -108,6 +120,57 @@ def classify(series, events):
                 kind = 'unexplained' if abs(r) >= BREAK else 'stale'
             out.setdefault(code, []).append({'d': d[i], 'r': round(r, 4), 'kind': kind})
     return out
+
+
+def cross_check(anomalies, history=None, limit=LIMIT, workers=WORKERS):
+    """Second opinion from İş Yatırım's official daily series (isyatirim.py) for every flagged move.
+
+    For each flagged move the raw close and the share count (SERMAYE) of İş Yatırım are read on the
+    move day and the trading day before it: a share-count change above 1% makes it a capital_event
+    (with 'cap', the count ratio); a raw close move within the limit makes it a source_error (a Yahoo
+    bad print); otherwise the kind stays as classified. 'isy' records İş Yatırım's own return.
+    `history(code, start, end)` returns an isyatirim series or None; by default the cached fetcher is
+    used. A move that cannot be looked up (no data, network error) keeps its kind. Returns
+    (anomalies, checked), checked being the number of moves looked at."""
+    if history is None:
+        cache = isyatirim.load()
+        history = lambda code, start, end: isyatirim.history(code, start, end, cache=cache)
+        save = lambda: isyatirim.save(cache)
+    else:
+        save = None
+    out = {code: [dict(m) for m in items] for code, items in anomalies.items()}
+    windows = {}
+    for code, moves in out.items():
+        days = [m['d'] for m in moves if m['kind'] in FLAG]
+        if days:
+            windows[code] = (EPOCH + timedelta(days=min(days) - 10), EPOCH + timedelta(days=max(days) + 1))
+
+    def look(code):
+        try:
+            return history(code, *windows[code])
+        except Exception as error:      # one share's timeout does not lose the others
+            print(f'{code}: İş Yatırım okunamadı ({error})', file=sys.stderr)
+            return None
+
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        series = dict(zip(windows, pool.map(look, windows)))
+    checked = 0
+    for code, moves in out.items():
+        for m in moves:
+            if m['kind'] not in FLAG:
+                continue
+            seen = isyatirim.move(series.get(code), m['d'])
+            if seen is None:
+                continue
+            checked += 1
+            m['isy'] = seen['r']
+            if seen['cap'] is not None and abs(seen['cap'] - 1) > CAP_STEP:
+                m['kind'], m['cap'] = 'capital_event', seen['cap']
+            elif abs(seen['r']) <= limit:
+                m['kind'] = 'source_error'
+    if save:
+        save()
+    return out, checked
 
 
 def flagged(anomalies):
@@ -190,6 +253,11 @@ def main():
         series = json.load(f)
     events = json.loads((DATA / 'market-events.json').read_text()).get('events', {}) if (DATA / 'market-events.json').exists() else {}
     anomalies = classify(series, events)
+    try:
+        anomalies, checked = cross_check(anomalies)
+    except Exception as error:      # no network or no cache directory: the classification stands as it is
+        print(f'İş Yatırım karşılaştırması yapılamadı: {error}', file=sys.stderr)
+        checked = 0
     last = flagged(anomalies)
     counts = {}
     for items in anomalies.values():
@@ -197,18 +265,19 @@ def main():
             counts[x['kind']] = counts.get(x['kind'], 0) + 1
     newest = max(max(s['d']) for s in series.values() if s['d'])
     companies = {c: {'since': last.get(c), 'moves': items} for c, items in sorted(anomalies.items())}
-    doc = {**contract.envelope('BIST', as_of=EPOCH + timedelta(days=newest), sources=['Yahoo Finance günlük kapanış', 'KAP sermaye artırımı bildirimleri'],
-                               coverage={'shares': len(series), 'moves': sum(counts.values()), 'flaggedShares': len(last), **counts},
-                               validation='passed', methodology='price-checks@2',
-                               limitations=['KAP olayları son 400 günle sınırlı; daha eski bedelsiz/bedelli artırımlar "açıklanamayan" görünür.',
+    doc = {**contract.envelope('BIST', as_of=EPOCH + timedelta(days=newest), sources=['Yahoo Finance günlük kapanış', 'KAP sermaye artırımı bildirimleri', 'İş Yatırım günlük kapanış ve sermaye (HisseTekil)'],
+                               coverage={'shares': len(series), 'moves': sum(counts.values()), 'flaggedShares': len(last), 'crossChecked': checked, **counts},
+                               validation='passed', methodology='price-checks@3',
+                               limitations=['KAP olayları son 400 günle sınırlı; daha eski bedelsiz/bedelli artırımlar İş Yatırım sermaye (SERMAYE) değişimiyle yakalanır.',
                                             'Temettü gününde baz fiyat önceki kapanış eksi temettüdür (Yahoo temettü tutarları); sınır bu baza göre sınanır.',
+                                            'İşaretli her hareket İş Yatırım günlük serisiyle karşılaştırılır: sermaye değişimi capital_event, sınır içi resmî kapanış source_error, ikisi de değilse unexplained.',
                                             'Fiyat sınırı dışındaki hareket bir veri hatası ya da düzeltilmemiş bir sermaye işlemidir; seri o günden başlatılır.']),
            'limit': LIMIT, 'rule': 'flagged share series start at the last flagged day (trim)', 'companies': companies}
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n')
     lost = sum(sum(1 for d in series[c]['d'] if d < day) for c, day in last.items())
     total = sum(len(s['d']) for s in series.values())
     print(f"{sum(counts.values())} sınır dışı hareket {counts} · işaretli {len(last)} hisse · "
-          f"dışarıda kalan gözlem %{lost / total * 100:.1f}")
+          f"İş Yatırım ile karşılaştırılan {checked} · dışarıda kalan gözlem %{lost / total * 100:.1f}")
 
 
 if __name__ == '__main__':

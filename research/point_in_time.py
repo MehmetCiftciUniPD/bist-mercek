@@ -9,6 +9,7 @@ the output can say how much of a backtest rests on estimates.
 """
 import json
 import math
+from bisect import bisect_right
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -78,8 +79,11 @@ MAX_SHRINK = 2.0   # a stored count above twice a later one (same split-adjusted
 class Shares:
     """Point-in-time share count in today's split-adjusted units.
 
-    value(code, day) = paid-in capital of the latest statement usable at `day`
-    (1 TL nominal per share) x every split/bonus ratio after that period's end.
+    value(code, day) = the share count in force on `day`. Two sources, in order:
+      steps    İş Yatırım's daily paid-in capital (share-history.json 'steps'): the exact count in force
+               from each change point on, no split ratio applied (share-history@2)
+      periods  paid-in capital of the latest statement usable at `day` (1 TL nominal per share) x
+               every split/bonus ratio after that period's end
     Multiplied by a split-adjusted price it gives the market value of the
     time: bonus issues are carried by the ratios, rights and dedicated issues
     by the next statement's paid-in capital. Returns None when unknown; the
@@ -89,10 +93,12 @@ class Shares:
     def __init__(self, availability=None, path=DATA / 'share-history.json', splits=DATA / 'splits.json', current=None, unit=1.0):
         self.unit = unit   # e.g. 1e6 when callers count shares in millions
         self.avail = availability or Availability()
-        hist = json.loads(path.read_text())['companies'] if path.exists() else {}
+        doc = json.loads(path.read_text()) if path.exists() else {}
+        hist = doc.get('companies', {})
+        self.steps = {c: sorted((int(d), n) for d, n in v) for c, v in (doc.get('steps') or {}).items() if v}
         self.splits = json.loads(splits.read_text())['companies'] if splits.exists() else {}
         self.rows = {c: sorted(((p, n) for p, n in v.items()), key=lambda x: tuple(map(int, x[0].split('/'))))
-                     for c, v in hist.items()}
+                     for c, v in hist.items() if c not in self.steps}
         self.used = self.missing = 0
         # Calibration: a company is used only when its latest stored count, carried to today by the
         # split ratios, matches today's share count (market value / price) within 2%. Otherwise the
@@ -175,6 +181,14 @@ class Shares:
     def value(self, code, day):
         """day: datetime.date or day number."""
         when = day if isinstance(day, date) else date(1970, 1, 1) + timedelta(days=int(day))
+        pts = self.steps.get(code)
+        if pts:
+            i = bisect_right(pts, ((when - date(1970, 1, 1)).days, float('inf'))) - 1
+            if i < 0:                       # before the first known count
+                self.missing += 1
+                return None
+            self.used += 1
+            return pts[i][1] / self.unit
         known = [(p, n) for p, n in self.rows.get(code, []) if self.avail(code, p) <= when]
         if not known:
             self.missing += 1
@@ -190,4 +204,5 @@ class Shares:
         return {'pointInTime': self.used, 'fallbackCurrent': self.missing, 'rejected': sorted(self.rejected),
                 'corrected': {c: {p: round(r, 4) for p, r in sorted(v.items())} for c, v in sorted(self.correction.items())},
                 'inconsistent': {c: sorted(v) for c, v in sorted(self.inconsistent.items())},
-                'rule': 'son bilinen bilançonun ödenmiş sermayesi x dönem sonundan sonraki bölünme/bedelsiz oranları; yoksa bugünkü pay sayısı'}
+                'steps': len(self.steps),
+                'rule': 'günlük SERMAYE değişim noktaları (steps); yoksa son bilinen bilançonun ödenmiş sermayesi x dönem sonundan sonraki bölünme/bedelsiz oranları; yoksa bugünkü pay sayısı'}
