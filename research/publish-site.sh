@@ -45,6 +45,17 @@ if [ -n "$live" ]; then
   fi
   rm -rf "$pub"
 fi
+# Crypto chart files (data/crypto) are rebuilt by CI on the night duty and not committed: carry the published ones.
+if [ -n "$live" ]; then
+  pub="$(mktemp -d)"
+  if git -C "$root" archive "$live" crypto > "$pub/crypto.tar" 2>/dev/null && tar -x -C "$pub" -f "$pub/crypto.tar"; then
+    python3 "$root/research/crypto_merge.py" "$work" "$pub/crypto"
+  else
+    echo "publish: crypto/ is not on the live site yet"
+    python3 "$root/research/crypto_merge.py" "$work" "$pub/none"
+  fi
+  rm -rf "$pub"
+fi
 # Delayed prices (live.json) are not committed: a hand publish from a checkout
 # with an old copy must not replace the newer one CI already published.
 if [ -n "$live" ] && git -C "$root" show "$live:live.json" > "$work/.published-live.json" 2>/dev/null; then

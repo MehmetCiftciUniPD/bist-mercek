@@ -1,0 +1,44 @@
+"""Synthetic crypto data for the Kripto page smoke test: crypto.json and crypto/<SYMBOL>.json in <out dir>.
+Usage: python tests/crypto_fixture.py <out dir>
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'research'))
+import crypto
+
+
+def bars(seed, n, start=100.0):
+    rng = np.random.default_rng(seed)
+    c = start * np.exp(rng.normal(0, .035, n).cumsum())
+    o = np.r_[c[0], c[:-1]]
+    return pd.DataFrame(dict(o=o, h=np.maximum(o, c) * 1.01, l=np.minimum(o, c) * .99, c=c, v=rng.integers(1000, 9000, n).astype(float)),
+                        index=pd.date_range('2025-01-01', periods=n, freq='D'))
+
+
+def main(out):
+    out = Path(out)
+    (out / 'crypto').mkdir(parents=True, exist_ok=True)
+    coins = [dict(sym='BTC', pair='BTCUSDT', id='bitcoin', name='Bitcoin', rank=1, cap=9e11, athPct=-.4, athDate='2025-10-06'),
+             dict(sym='ETH', pair='ETHUSDT', id='ethereum', name='Ethereum', rank=2, cap=2e11, athPct=-.6, athDate='2025-08-24'),
+             dict(sym='NEW', pair='NEWUSDT', id='new', name='<b>Yeni</b> coin', rank=90, cap=1e8, athPct=None, athDate=None)]
+    frames = {'BTC': bars(1, 600, 40000), 'ETH': bars(2, 600, 2000), 'NEW': bars(3, 120, .002)}
+    frames['NEW'].index = frames['BTC'].index[-120:]
+    day = frames['BTC'].index[-1].date().isoformat()
+    skipped = {'XMR': 'Binance USDT paritesi yok'}
+    rows, details = crypto.build(coins, frames, day, skipped)
+    for sym, doc in details.items():
+        crypto.write(out / 'crypto' / f'{sym}.json', doc)
+    crypto.write(out / 'crypto.json', dict(
+        version=crypto.VERSION, fetchedAt='2026-12-17T02:30:00+00:00', asOf=day,
+        market=dict(cap=1.7e12, capChange24h=-2.5, btcDominance=53.2, ethDominance=10.1,
+                    fearGreed=[dict(d=f'2026-12-{17 - i:02d}', v=10 + i, label='Extreme Fear') for i in range(10)]),
+        breadth=crypto.breadth(rows), coins=rows, skipped=skipped, sources={}))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

@@ -550,6 +550,20 @@ def main():
         old.unlink()
     for f in sorted((DATA / 'madp-ledger').glob('*.json')):
         (ledger_out / f.name).write_bytes(f.read_bytes())
+    # Crypto technical analysis (kripto.html): the committed index and the chart files of its coins
+    # (data/crypto, not committed; publish-site.sh keeps the published ones, research/crypto_merge.py).
+    crypto, crypto_out = DATA / 'crypto.json', OUT / 'crypto'
+    crypto_out.mkdir(exist_ok=True)
+    for old in crypto_out.glob('*.json'):
+        old.unlink()
+    if crypto.exists():
+        (OUT / 'crypto.json').write_bytes(crypto.read_bytes())
+        for coin in json.loads(crypto.read_text(encoding='utf-8')).get('coins') or []:
+            f = DATA / 'crypto' / f"{coin['sym']}.json"
+            if f.exists():
+                (crypto_out / f.name).write_bytes(f.read_bytes())
+    else:
+        (OUT / 'crypto.json').unlink(missing_ok=True)
     page = page.replace('<!-- MADP_NAV -->', '<a class="madp-nav" href="madp.html">Markov yön araştırması</a>' if link else '')
     (OUT / 'index.html').write_text(HEAD + page.replace('<!-- MADP_LINK -->', link) + '</body></html>', encoding='utf-8')
     (OUT / '.nojekyll').write_text('', encoding='utf-8')

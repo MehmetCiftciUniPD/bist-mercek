@@ -167,6 +167,14 @@ jobs:
           python research/screens.py || rc=$?
           [ "$rc" = 0 ] || echo "::warning::Quant ya da tarama betiği başarısız oldu (çıkış $rc)."
           exit $rc
+      - name: Kripto teknik analiz
+        # Daily bars close at 00:00 UTC, so the night duty (02:23) sees the last completed day. About 3 minutes.
+        if: needs.plan.outputs.night == 'true' || hashFiles('data/crypto.json') == ''
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          pip install -q numpy pandas || true
+          python research/crypto.py
       - name: Markov yön araştırması (BIST ve ABD)
         # Every BIST stock (daily cache) and the S&P 500 + Nasdaq universe (Yahoo): about 40 minutes in CI, so only on the
         # duties that follow a completed session. Night (02:23 UTC) sees both markets' last close; close (16:40) BIST's.
@@ -266,7 +274,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Add each file that exists: one missing path (notify-state.json before Telegram is set up)
           # makes a single `git add` fail and nothing gets committed.
-          for f in data/madp.json data/madp-panel.json data/madp-ledger data/ai-analyses.json data/ai-analyses.meta.json data/market-latest.json data/scorecard.json data/price-history.json data/price-history-gaps.json data/price-history-gaps.meta.json data/smc-summary.json data/benchmarks.json data/buybacks.json data/fund-transfers.json data/fund-holdings.json data/insider-trades.json data/daily-summary.json data/market-events.json data/spk-actions.json data/broker-reports.json data/broker-reports.meta.json data/broker-calls.json data/broker-calls.meta.json data/foreks-reports.json data/foreign-ratios.json data/broker-scorecard.json data/health.json data/takas.json data/foreign-flows.json data/quant.json data/liquidity.json data/screens.json data/signal-lab.json data/event-study.json data/event-study-events.csv data/event-study-codebook.json data/panel.json data/panel-observations.csv data/macro-lp.json data/tr-macro.json data/price-anomalies.json data/statement-registry.json data/history.json data/statement-updates.json data/validation-report.json data/data-confidence.json data/share-history.json data/splits.json data/notify-state.json data/run-plan.json; do
+          for f in data/crypto.json data/madp.json data/madp-panel.json data/madp-ledger data/ai-analyses.json data/ai-analyses.meta.json data/market-latest.json data/scorecard.json data/price-history.json data/price-history-gaps.json data/price-history-gaps.meta.json data/smc-summary.json data/benchmarks.json data/buybacks.json data/fund-transfers.json data/fund-holdings.json data/insider-trades.json data/daily-summary.json data/market-events.json data/spk-actions.json data/broker-reports.json data/broker-reports.meta.json data/broker-calls.json data/broker-calls.meta.json data/foreks-reports.json data/foreign-ratios.json data/broker-scorecard.json data/health.json data/takas.json data/foreign-flows.json data/quant.json data/liquidity.json data/screens.json data/signal-lab.json data/event-study.json data/event-study-events.csv data/event-study-codebook.json data/panel.json data/panel-observations.csv data/macro-lp.json data/tr-macro.json data/price-anomalies.json data/statement-registry.json data/history.json data/statement-updates.json data/validation-report.json data/data-confidence.json data/share-history.json data/splits.json data/notify-state.json data/run-plan.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then

@@ -1,0 +1,144 @@
+"""Crypto technical analysis (research/crypto.py): indicators, causality, signals, source matching, merge."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'research'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import crypto
+from crypto_fixture import bars
+
+
+class TestIndicators(unittest.TestCase):
+    def test_rsi_extremes_and_known_value(self):
+        up = pd.Series(np.arange(1., 40.))
+        self.assertEqual(crypto.rsi(up).iloc[-1], 100)
+        self.assertTrue(crypto.rsi(up).iloc[:14].isna().all())
+        self.assertLess(crypto.rsi(up[::-1].reset_index(drop=True)).iloc[-1], 1e-9)
+        # alternating +2/-1 ending on a loss: Wilder's steady state is gain 2(1-a)/(2-a), loss 1/(2-a) with a = 1/14,
+        # so RS = 13/7 and RSI = 100 - 100 / (1 + 13/7) = 65
+        x = pd.Series(np.cumsum([0] + [2, -1] * 200), dtype=float)
+        self.assertAlmostEqual(crypto.rsi(x).iloc[-1], 65, places=6)
+
+    def test_moving_averages_bands_and_ranges(self):
+        df = bars(7, 400)
+        ind = crypto.indicators(df)
+        self.assertAlmostEqual(ind.sma20.iloc[-1], df.c.iloc[-20:].mean())
+        self.assertTrue(ind.sma200.iloc[:199].isna().all() and np.isfinite(ind.sma200.iloc[199]))
+        self.assertTrue((ind.bbUp.dropna() >= ind.bbLo.dropna()).all())
+        adx = ind.adx.dropna()
+        self.assertTrue(len(adx) and (adx >= 0).all() and (adx <= 100).all())
+        self.assertAlmostEqual(ind.hi20.iloc[-1], df.h.iloc[-21:-1].max())     # the 20 days before today
+
+    def test_indicators_are_causal(self):
+        df = bars(5, 500)
+        later = df.copy()
+        later.iloc[400:, :4] *= np.linspace(1, 3, 100)[:, None]
+        a, b = crypto.indicators(df), crypto.indicators(later)
+        pd.testing.assert_frame_equal(a.iloc[:400], b.iloc[:400])
+        self.assertEqual(crypto.summary(df.iloc[:400], a.iloc[:400]), crypto.summary(later.iloc[:400], b.iloc[:400]))
+
+    def test_golden_cross_and_trend(self):
+        n = 400
+        c = np.r_[np.linspace(100, 50, 250), np.linspace(50, 160, n - 250)]
+        df = pd.DataFrame(dict(o=c, h=c * 1.01, l=c * .99, c=c, v=np.full(n, 10.)), index=pd.date_range('2025-01-01', periods=n))
+        ind = crypto.indicators(df)
+        cross = crypto.last_cross(ind.sma50, ind.sma200, n)
+        self.assertEqual(cross[1], 1)
+        self.assertEqual(crypto.trend(c[-1], ind), 'up')
+        kinds = {s['k'] for s in crypto.signals(df, ind, df.index[-1], days=n)}
+        self.assertIn('golden', kinds)
+        self.assertIn('break55', kinds)
+        short = crypto.indicators(df.iloc[:100])
+        self.assertEqual(crypto.trend(c[99], short), 'short')
+
+    def test_summary_keeps_missing_values_null(self):
+        df = bars(9, 60)
+        row = crypto.summary(df, crypto.indicators(df))
+        for k in ('vs200', 'r90', 'r365', 'hi365', 'volRatio'):
+            self.assertIsNone(row[k], k)
+        self.assertIsNotNone(row['rsi'])
+        self.assertEqual(crypto.num(float('nan')), None)
+        self.assertEqual(crypto.num(0.000012345678), 0.0000123457)
+        self.assertEqual(crypto.num(43987.654321), 43987.7)
+
+
+class TestSources(unittest.TestCase):
+    def test_universe_matches_only_same_priced_pairs(self):
+        markets = [dict(id='bitcoin', symbol='btc', name='Bitcoin', current_price=100.0, market_cap_rank=1, ath_change_percentage=-40),
+                   dict(id='tether', symbol='usdt', name='Tether', current_price=1.0, market_cap_rank=2),
+                   dict(id='other-ton', symbol='ton', name='Other TON', current_price=5.0, market_cap_rank=3),
+                   dict(id='kanji', symbol='币安', name='Kanji', current_price=1.0, market_cap_rank=4),
+                   dict(id='solana', symbol='sol', name='Solana', current_price=20.0, market_cap_rank=5),
+                   dict(id='sol-copy', symbol='sol', name='Solana copy', current_price=20.0, market_cap_rank=6),
+                   dict(id='xmr', symbol='xmr', name='Monero', current_price=150.0, market_cap_rank=7)]
+        def fake(url):
+            if 'category=stablecoins' in url:
+                return [dict(id='tether')]
+            if 'category=' in url:
+                return []
+            if 'coins/markets' in url:
+                return markets
+            if 'exchangeInfo' in url:
+                return dict(symbols=[dict(baseAsset=b, quoteAsset='USDT', status='TRADING', symbol=b + 'USDT') for b in ('BTC', 'USDT', 'TON', 'SOL')])
+            if 'ticker/price' in url:
+                return [dict(symbol='BTCUSDT', price='101'), dict(symbol='TONUSDT', price='1.5'), dict(symbol='SOLUSDT', price='20.4')]
+            raise AssertionError(url)
+        saved, sleep = crypto.get, crypto.time.sleep
+        crypto.get, crypto.time.sleep = fake, lambda s: None
+        try:
+            coins, skipped = crypto.universe(10)
+        finally:
+            crypto.get, crypto.time.sleep = saved, sleep
+        self.assertEqual([c['sym'] for c in coins], ['BTC', 'SOL'])
+        self.assertEqual(coins[0]['athPct'], -.4)
+        self.assertIn('uyuşmuyor', skipped['TON'])          # a different coin behind the same ticker
+        self.assertIn('daha büyük', skipped['SOL (sol-copy)'])
+        self.assertIn('paritesi yok', skipped['XMR'])
+        self.assertIn('Latin', skipped['币安'])
+        self.assertNotIn('USDT', skipped)
+
+    def test_klines_drop_the_unfinished_day(self):
+        day = 86400000
+        t0 = pd.Timestamp('2026-12-14').value // 10**6
+        rows = [[t0 + i * day, '1', '2', '0.5', '1.5', '10', 0] for i in range(4)]
+        saved = crypto.get
+        crypto.get = lambda url: rows
+        try:
+            df = crypto.klines('BTCUSDT', '2026-12-17')
+        finally:
+            crypto.get = saved
+        self.assertEqual(df.index[-1], pd.Timestamp('2026-12-16'))
+        self.assertEqual(len(df), 3)
+
+
+class TestBuildAndMerge(unittest.TestCase):
+    def test_fixture_build_and_publish_merge(self):
+        from crypto_merge import merge
+        import crypto_fixture
+        with tempfile.TemporaryDirectory() as tmp:
+            build, pub = Path(tmp) / 'build', Path(tmp) / 'pub'
+            crypto_fixture.main(build)
+            index = json.loads((build / 'crypto.json').read_text())
+            self.assertEqual([c['sym'] for c in index['coins']], ['BTC', 'ETH', 'NEW'])
+            self.assertEqual(index['coins'][2]['trend'], 'short')
+            detail = json.loads((build / 'crypto' / 'ETH.json').read_text())
+            self.assertEqual(len(detail['c']), crypto.SHOW)
+            self.assertEqual(detail['date'], index['asOf'])
+            pub.mkdir()
+            (pub / 'BTC.json').write_text((build / 'crypto' / 'BTC.json').read_text())
+            (build / 'crypto' / 'BTC.json').unlink()                     # a build without chart files
+            stale = json.loads((build / 'crypto' / 'ETH.json').read_text())
+            stale['date'] = '2000-01-01'
+            (build / 'crypto' / 'ETH.json').write_text(json.dumps(stale))
+            self.assertEqual(merge(build, pub), (1, 1))
+            self.assertEqual(sorted(p.name for p in (build / 'crypto').iterdir()), ['BTC.json', 'NEW.json'])
+
+
+if __name__ == '__main__':
+    unittest.main()

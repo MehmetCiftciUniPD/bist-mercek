@@ -2,6 +2,16 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-17 · Claude Code · Kripto page (technical analysis)
+
+- Owner asked for a third page: crypto, technical analysis first; founder content and new-coin discovery later.
+  It lives in this repository as `kripto.html` (BIST and ABD menus link to it); it can move to its own repository later.
+- `research/crypto.py` → `data/crypto.json` (committed) and `data/crypto/<SYM>.json` (gitignored, carried over on
+  publish by `crypto_merge.py`, like MADP and SMC). Night duty only. Sources: CoinGecko, Binance public market data,
+  Coinbase (check), alternative.me. No key.
+- Indicators are computed in Python; `site/static/kripto.js` only draws them (Node test `kripto.test.cjs`, smoke
+  `kripto-smoke.cjs`). Nothing here is a tested signal; do not add buy/sell wording without a backtest. See docs/KRIPTO.md.
+
 ## 2026-12-16 · Claude Code · MADP v4: every stock, both markets, pooled tests
 
 - `madp.py --live` covers every BIST stock in the daily cache with at least 750 traded bars, plus the current S&P 500 and Nasdaq (≥ $1 bn) lists read from the public ABD Mercek site (`madp_market.us_universe`). A US ticker with the same code as a BIST stock is skipped (codes key the index and the detail files). `madp_panel.py` no longer has a CLI: `madp.py` calls `run()` once per market (top 150 BIST, top 300 US).
