@@ -86,3 +86,19 @@ def test_shares_bonus_timing_is_corrected_and_inconsistent_counts_are_not_used(t
     summary = s.summary()
     assert summary['inconsistent'] == {'BAD': ['2023/12']}
     assert summary['corrected'] == {'BON': {'2025/12': round(1 / 41, 4)}, 'LAG': {'2025/12': 10.0}}
+
+
+def test_wrong_split_ratio_is_scaled_to_the_next_statement(tmp_path):
+    """ESEN: Yahoo reports 5.77:1 on 2023-11-29 but the paid-in capital went 64 -> 260 (4.06:1), so the
+    2022 count carried by the Yahoo ratio is 42% too high. The capital increase was the bonus: the earlier
+    row is scaled to the next one instead of being dropped."""
+    import json
+    sh = tmp_path / 's.json'; sp = tmp_path / 'p.json'
+    sh.write_text(json.dumps({'companies': {'AAA': {'2021/12': 64.0, '2022/12': 64.0, '2023/12': 260.0, '2025/9': 260.0}}}))
+    sp.write_text(json.dumps({'companies': {'AAA': [[19660, 5.773207]]}}))      # 2023-11-29
+    av = pit.Availability(pubs={c: {'2021/12': datetime(2022, 3, 1), '2022/12': datetime(2023, 3, 1),
+                                    '2023/12': datetime(2024, 3, 1), '2025/9': datetime(2025, 11, 1)} for c in ('AAA',)})
+    s = pit.Shares(av, sh, sp)
+    assert s.value('AAA', date(2023, 6, 1)) == 260.0            # 64 x 4.06, not 64 x 5.77
+    assert s.value('AAA', date(2024, 6, 1)) == 260.0
+    assert s.summary()['inconsistent'] == {}

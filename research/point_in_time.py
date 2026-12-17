@@ -138,6 +138,17 @@ class Shares:
                 else:
                     fix = self.correction.setdefault(code, {})
                     fix[pa] = fix.get(pa, 1.0) / r                          # the earlier row already holds it
+        # Wrong split ratio: the adjusted count falls from one statement to the next although the paid-in
+        # capital itself rose or stayed (ESEN 2023-11-29: Yahoo 5.77:1, capital 64 -> 260 = 4.06:1; NATEN
+        # 7.85:1 against 33 -> 165 = 5:1; MAGEN 3.61:1 against 410 -> 1180 = 2.88:1). The capital increase was
+        # the bonus, so the earlier row is scaled to the later one. Newest pair first, so the fix carries back.
+        for code, rows in self.rows.items():
+            for k in range(len(rows) - 2, -1, -1):
+                (pa, na), (pb, nb) = rows[k], rows[k + 1]
+                sa, sb = na * self._factor(code, pa), nb * self._factor(code, pb)
+                if sb > 0 and sa > 1.02 * sb and na <= nb and sa <= MAX_SHRINK * sb:
+                    fix = self.correction.setdefault(code, {})
+                    fix[pa] = fix.get(pa, 1.0) * sb / sa
         # Consistency: on today's split-adjusted scale a company's share count does not shrink to under half
         # (a capital decrease large enough for that moves the price and starts the series anew, price_checks.py).
         # A row still more than twice a later one has a split ratio Yahoo reports but did not apply to the closes
