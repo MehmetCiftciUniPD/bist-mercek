@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-18T03:25+03:00",
+ "fetchedAt": "2026-12-18T11:23+03:00",
  "sources": {
   "targets": "https://www.cnbce.com/borsa/borsada-hedef-fiyat-g40478",
   "ideas": "https://paratic.com"
@@ -3300,6 +3300,185 @@
   "https://paratic.com/aghol-hissesinde-tepki-yukselisi-beklentisi-iste-kritik-seviyeler/": {
    "date": "2026-12-15",
    "rows": []
+  },
+  "https://paratic.com/bimas-pgsus-ve-mgros-dahil-14-hisse-icin-gunun-kritik-seviyeleri/": {
+   "date": "2026-12-18",
+   "rows": [
+    {
+     "code": "BERA",
+     "broker": "Kuveyt Türk Yatırım",
+     "entry": 9.3,
+     "stop": null,
+     "targets": [
+      9.39,
+      9.49
+     ],
+     "supports": [
+      9.18,
+      9.07
+     ]
+    },
+    {
+     "code": "BETAE",
+     "broker": "Kuveyt Türk Yatırım",
+     "entry": 44.92,
+     "stop": null,
+     "targets": [
+      45.82,
+      46.72
+     ],
+     "supports": [
+      43.9,
+      42.88
+     ]
+    },
+    {
+     "code": "BIMAS",
+     "broker": "Kuveyt Türk Yatırım",
+     "entry": 392.25,
+     "stop": null,
+     "targets": [
+      396.92,
+      401.58
+     ],
+     "supports": [
+      385.67,
+      379.08
+     ]
+    },
+    {
+     "code": "TUPRS",
+     "broker": "Kuveyt Türk Yatırım",
+     "entry": 328.25,
+     "stop": null,
+     "targets": [
+      335.17,
+      342.08
+     ],
+     "supports": [
+      324.42,
+      320.58
+     ]
+    },
+    {
+     "code": "TUREX",
+     "broker": "Kuveyt Türk Yatırım",
+     "entry": 4.01,
+     "stop": null,
+     "targets": [
+      4.04,
+      4.07
+     ],
+     "supports": [
+      3.97,
+      3.93
+     ]
+    },
+    {
+     "code": "PGSUS",
+     "broker": "Anadolu Yatırım",
+     "entry": 163.5,
+     "stop": 160.0,
+     "targets": [
+      167.5,
+      172.0
+     ],
+     "supports": []
+    },
+    {
+     "code": "GARAN",
+     "broker": "Anadolu Yatırım",
+     "entry": 138.0,
+     "stop": 135.4,
+     "targets": [
+      141.3,
+      144.0
+     ],
+     "supports": []
+    },
+    {
+     "code": "ALARK",
+     "broker": "Anadolu Yatırım",
+     "entry": 104.3,
+     "stop": 102.3,
+     "targets": [
+      107.0,
+      109.0
+     ],
+     "supports": []
+    },
+    {
+     "code": "OYAKC",
+     "broker": "Anadolu Yatırım",
+     "entry": 17.6,
+     "stop": 17.25,
+     "targets": [
+      18.0,
+      18.4
+     ],
+     "supports": []
+    },
+    {
+     "code": "MGROS",
+     "broker": "ICBC Yatırım",
+     "entry": 414.0,
+     "stop": null,
+     "targets": [
+      417.5
+     ],
+     "supports": [
+      409.25
+     ]
+    },
+    {
+     "code": "YKBNK",
+     "broker": "ICBC Yatırım",
+     "entry": 31.02,
+     "stop": null,
+     "targets": [
+      31.36
+     ],
+     "supports": [
+      30.96
+     ]
+    },
+    {
+     "code": "SISE",
+     "broker": "ICBC Yatırım",
+     "entry": 30.4,
+     "stop": null,
+     "targets": [
+      30.54
+     ],
+     "supports": [
+      29.9
+     ]
+    },
+    {
+     "code": "TTKOM",
+     "broker": "ICBC Yatırım",
+     "entry": 41.58,
+     "stop": null,
+     "targets": [
+      41.94
+     ],
+     "supports": [
+      41.2
+     ]
+    },
+    {
+     "code": "TAVHL",
+     "broker": "ICBC Yatırım",
+     "entry": 286.0,
+     "stop": null,
+     "targets": [
+      286.25
+     ],
+     "supports": [
+      281.5
+     ]
+    }
+   ]
   }
  }
 }

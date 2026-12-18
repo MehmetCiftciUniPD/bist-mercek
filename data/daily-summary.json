@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-18T03:26+03:00",
+ "generatedAt": "2026-12-18T11:26+03:00",
  "asOf": "2026-12-17",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,7 +68,7 @@
    }
   ],
   "buybacks": {
-   "notices": 165,
+   "notices": 167,
    "companies": 66
   },
   "fundPurchases": [],
@@ -83,6 +83,7 @@
    "LXGYO"
   ],
   "insiderSellers": [
+   "DERHL",
    "CELHA"
   ],
   "choch": {
@@ -108,6 +109,6 @@
    ]
   }
  },
- "text": "17 Aralık 2026’da Borsa İstanbul’da 298 hisse yükselirken 289’u düştü, 42’si değişmedi; medyan getiri sıfır seviyesinde seyir ederek hafif olumlu bir genişlik izledi. NETAS ve EUHOL %10 ile kazanç listesini anken KUVVA, PKART ve HATSN %9.98-%9.99 bandında takip etti. Düşüşlerde RUZYE %10 kayıpla öne çıktı; BINBN, SKYLP, KARTN ve KGYO yaklaşık %9.97-%9.98 geriledi.\n\nŞirket geri alımlarında 66 şirketten toplam 165 bildirim yer alırken, tasfiyedeki fonlardan alım kaydı bulunmadı. Yönetici ve hakim ortak alımları BALSU, KMPUR, EFOR, KRSTL, ENTRA, MHRGY, AZTEK ve LXGYO’da tespit edildi; CELHA’da ise içeriden satış gerçekleşti.\n\nYapı değişimi (CHoCH) sinyallerine göre ALCAR, ANGEN, BANVT, DSTKF, DZGYO, IMASM, INVES, KRONT, PGSUS ve RUZYE yukarı yönlü; CVKMD, DMSAS, GUNDG, HUBVC, KARTN ve OTKAR ise aşağı yönlü kırılım verdi.",
+ "text": "**17 Aralık 2026 Borsa İstanbul Günlük Özeti**\n\nPiyasa hafif alıcı ağırlıklı seyretti; 298 hisse yükselirken 289 hisse düştü, 42 hisse değişmedi. Medyan getiri sıfır seviyesinde kaldı. NETAS, EUHOL, KUVVA, PKART ve HATSN tavan yaparken; RUZYE, BINBN, SKYLP, KARTN ve KGYO taban çekerek öne çıktı.\n\nŞirket geri alımlında 66 şirketten 167 bildirim yer aldı. Tasfiyedeki fonlardan alım kaydedilmedi. Yönetici/hakim ortak işlemlerinde BALSU, KMPUR, EFOR, KRSTL, ENTRA, MHRGY, AZTEK ve LXGYO alım yaparken; DERHL ve CELHA satış gerçekleştirdi.\n\nYapı değişimi (CHoCH) sinyalleri yukarı yönlü 10 hisse (ALCAR, ANGEN, BANVT, DSTKF, DZGYO, IMASM, INVES, KRONT, PGSUS, RUZYE), aşağı yönlü 6 hisse (CVKMD, DMSAS, GUNDG, HUBVC, KARTN, OTKAR) olarak dağıldı.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
