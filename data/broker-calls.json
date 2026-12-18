@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-18T11:23+03:00",
+ "fetchedAt": "2026-12-19T00:14+03:00",
  "sources": {
   "targets": "https://www.cnbce.com/borsa/borsada-hedef-fiyat-g40478",
   "ideas": "https://paratic.com"
@@ -3479,6 +3479,10 @@
      ]
     }
    ]
+  },
+  "https://paratic.com/bist-100de-11-bin-194-puan-hedefi-kritik-seviyeler-siralandi/": {
+   "date": "2026-12-18",
+   "rows": []
   }
  }
 }

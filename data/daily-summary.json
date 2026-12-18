@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-18T11:26+03:00",
- "asOf": "2026-12-17",
+ "generatedAt": "2026-12-19T00:17+03:00",
+ "asOf": "2026-12-18",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,69 +16,71 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "breadth": {
-   "up": 298,
-   "down": 289,
-   "flat": 42,
-   "median": 0.0
+   "up": 260,
+   "down": 321,
+   "flat": 48,
+   "median": -0.13
   },
   "gainers": [
    {
-    "c": "NETAS",
+    "c": "BALSU",
     "r": 10.0
    },
    {
-    "c": "EUHOL",
-    "r": 10.0
+    "c": "NETGL",
+    "r": 9.97
    },
    {
-    "c": "KUVVA",
-    "r": 9.99
+    "c": "TARKM",
+    "r": 9.96
    },
    {
-    "c": "PKART",
-    "r": 9.98
+    "c": "DGNMO",
+    "r": 9.96
    },
    {
-    "c": "HATSN",
-    "r": 9.98
+    "c": "AKSUE",
+    "r": 9.96
    }
   ],
   "losers": [
    {
-    "c": "RUZYE",
+    "c": "BIOEN",
     "r": -10.0
    },
    {
-    "c": "BINBN",
-    "r": -9.98
+    "c": "DURKN",
+    "r": -10.0
    },
    {
-    "c": "SKYLP",
-    "r": -9.98
+    "c": "GUNDG",
+    "r": -10.0
    },
    {
     "c": "KARTN",
-    "r": -9.97
+    "r": -10.0
    },
    {
-    "c": "KGYO",
-    "r": -9.97
+    "c": "EUHOL",
+    "r": -9.98
    }
   ],
   "buybacks": {
-   "notices": 167,
-   "companies": 66
+   "notices": 162,
+   "companies": 62
   },
-  "fundPurchases": [],
+  "fundPurchases": [
+   "CITAS"
+  ],
   "insiderBuyers": [
    "BALSU",
    "KMPUR",
    "EFOR",
    "KRSTL",
-   "ENTRA",
    "MHRGY",
+   "ENTRA",
    "AZTEK",
    "LXGYO"
   ],
@@ -88,27 +90,25 @@
   ],
   "choch": {
    "up": [
-    "ALCAR",
     "ANGEN",
     "BANVT",
     "DSTKF",
     "DZGYO",
+    "FLAP",
     "IMASM",
     "INVES",
-    "KRONT",
-    "PGSUS",
-    "RUZYE"
+    "MERKO",
+    "PGSUS"
    ],
    "down": [
     "CVKMD",
     "DMSAS",
     "GUNDG",
     "HUBVC",
-    "KARTN",
-    "OTKAR"
+    "KARTN"
    ]
   }
  },
- "text": "**17 Aralık 2026 Borsa İstanbul Günlük Özeti**\n\nPiyasa hafif alıcı ağırlıklı seyretti; 298 hisse yükselirken 289 hisse düştü, 42 hisse değişmedi. Medyan getiri sıfır seviyesinde kaldı. NETAS, EUHOL, KUVVA, PKART ve HATSN tavan yaparken; RUZYE, BINBN, SKYLP, KARTN ve KGYO taban çekerek öne çıktı.\n\nŞirket geri alımlında 66 şirketten 167 bildirim yer aldı. Tasfiyedeki fonlardan alım kaydedilmedi. Yönetici/hakim ortak işlemlerinde BALSU, KMPUR, EFOR, KRSTL, ENTRA, MHRGY, AZTEK ve LXGYO alım yaparken; DERHL ve CELHA satış gerçekleştirdi.\n\nYapı değişimi (CHoCH) sinyalleri yukarı yönlü 10 hisse (ALCAR, ANGEN, BANVT, DSTKF, DZGYO, IMASM, INVES, KRONT, PGSUS, RUZYE), aşağı yönlü 6 hisse (CVKMD, DMSAS, GUNDG, HUBVC, KARTN, OTKAR) olarak dağıldı.",
+ "text": "**Piyasa Geneli ve Fiyat Hareketleri**  \nBIST’te 18 Aralık 2026 oturumu negatif ayrışma ile kapandı; 321 hisse düştü, 260 hisse yükseldi, 48 hisse ise değişmez kaldı. Medyan getiri -0,13% seviyesinde gerçekleşerek geniş piyasada satış baskısının hâkim olduğunu gösterdi. En çok kazananlarda BALSU (%10,00), NETGL (%9,97), TARKM, DGNMO ve AKSUE (%9,96) yer alırken, en çok kaybedenlerde BIOEN, DURKN, GUNDG, KARTN (%10,00) ve EUHOL (%9,98) öne çıktı.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım ilan sayısı 162’ye, bunu yapan şirket sayısı 62’ye ulaştı. Tasfiyedeki fonlardan CITAS hissesinde alım gerçekleşti. Yönetici/hakim ortak alımları BALSU, KMPUR, EFOR, KRSTL, MHRGY, ENTRA, AZTEK ve LXGYO’da görüldü; satış tarafında ise DERHL ve CELHA yer aldı.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı (CHoCH Up) ANGEN, BANVT, DSTKF, DZGYO, FLAP, IMASM, INVES, MERKO ve PGSUS’ta tespit edildi. Aşağı yönlü kırılım (CHoCH Down) ise CVKMD, DMSAS, GUNDG, HUBVC ve KARTN hisselerinde oluştu.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }

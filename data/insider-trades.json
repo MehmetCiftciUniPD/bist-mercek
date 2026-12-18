@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-18T11:21+03:00",
+ "generatedAt": "2026-12-19T00:11+03:00",
  "asOf": "2026-12-18",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1121
+  "records": 1126
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -28360,6 +28360,123 @@
    "role": "FİNANS MÜDÜRÜ",
    "text": "17.12.2026 tarihinde IC Enterra Yenilenebilir Enerji A.Ş. payları ile ilgili olarak 4,56 ortalama fiyattan 501.539 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte IC Enterra Yenilenebilir Enerji A.Ş. sermayesindeki payımız %8,88’ye ulaşmıştır. IC grubu olarak IC Enterra Yenilenebilir A.Ş.’ye desteğimizi tam olarak sürdürmekteyiz.",
    "offExchange": false
+  },
+  "1713832": {
+   "codes": [
+    "DURDO"
+   ],
+   "published": "2026-12-18T18:08",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713832",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 185000.0,
+     "sell": 0.0,
+     "start": 23981204.0,
+     "end": 24166204.0,
+     "startPct": 4.8,
+     "endPct": 4.83
+    }
+   ],
+   "who": "ALİ CAN DURAN",
+   "role": "GENEL MÜDÜR",
+   "text": "18/12/2026 - 18/12/2026 tarihinde DURAN DOĞAN BASIM VE AMBALAJ SANAYİ A.Ş. payları ile ilgili olarak 4,22 - 4,55 TL fiyat aralığından 185.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte DURAN DOĞAN BASIM VE AMBALAJ SANAYİ A.Ş. sermayesindeki paylarım/oy haklarım 18/12/2026 tarihi itibariyle %4,83 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 4.55,
+   "offExchange": false
+  },
+  "1713867": {
+   "codes": [
+    "ECZYT"
+   ],
+   "published": "2026-12-18T18:30",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713867",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 64300.0,
+     "sell": 0.0,
+     "start": 211055810.39,
+     "end": 211120110.39,
+     "startPct": 30.8,
+     "endPct": 30.81
+    }
+   ],
+   "text": "18.12.2026 tarihinde EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. (ECILC) payları ile ilgili olarak 43,78-44,02 TL fiyat aralığından 64.300 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir. Bu işlemle birlikte EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. sermayesindeki payımız 18.12.2026 tarihi itibarıyla %30,81 olmuştur. Alım işlemine ilişkin detaylı bilgilere aşağıdaki tabloda yer verilmiştir. On 18.12.2026, our Company executed a purchase transaction regarding the shares of our affiliate, EİS Eczacıbaşı İlaç, Sın",
+   "price": -44.02,
+   "targets": [
+    "ECILC"
+   ]
+  },
+  "1713879": {
+   "codes": [
+    "EUYO"
+   ],
+   "published": "2026-12-18T18:36",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713879",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 200000.0,
+     "sell": 0.0,
+     "start": 0.0,
+     "end": 200000.0,
+     "startPct": 0.0,
+     "endPct": 0.13
+    }
+   ],
+   "text": "18.12.2026 tarihi itibariyle Euro Yatırım Holding A.Ş (EUHOL) payları ile ilgili olarak 4,06 fiyattan 100.000 TL nominal tutarlı ve 4,25 fiyattan 100.000 TL nominal tutarlı alım işlemi şirketimizce gerçekleşmiştir. Bu işlemle birlikte Euro Yatırım Holding A.Ş sermayesindeki payımız %0,13 olmuştur. İşlem detayları aşağıdaki tabloda sunulmuştur. Bu özel durum açıklaması Türkçe ve İngilizce dillerinde hazırlanmıştır.İki metin arasında herhangi bir farklılık veya çelişki olması durumunda,Türkçe açıklama esas alınacaktır. On December 18, 2026, our company executed purchases of shares in Euro Yatırı",
+   "targets": [
+    "EUHOL"
+   ]
+  },
+  "1713881": {
+   "codes": [
+    "ETYAT"
+   ],
+   "published": "2026-12-18T18:40",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713881",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 200000.0,
+     "sell": 0.0,
+     "start": 0.0,
+     "end": 200000.0,
+     "startPct": 0.0,
+     "endPct": 0.13
+    }
+   ],
+   "text": "18.12.2026 tarihi itibariyle Euro Yatırım Holding A.Ş (EUHOL) payları ile ilgili olarak 4,06 fiyattan 100.000 TL nominal tutarlı ve 4,42 fiyattan 100.000 TL nominal tutarlı alım işlemi şirketimizce gerçekleşmiştir. Bu işlemle birlikte Euro Yatırım Holding A.Ş sermayesindeki payımız %0,13 olmuştur. İşlem detayları aşağıdaki tabloda sunulmuştur. Bu özel durum açıklaması Türkçe ve İngilizce dillerinde hazırlanmıştır.İki metin arasında herhengi bir farklılık veya çelişki olması durumunda,Türkçe açıklama esas alınacaktır. On December 18, 2026, our company executed purchases of shares in Euro Yatırı",
+   "targets": [
+    "EUHOL"
+   ]
+  },
+  "1713883": {
+   "codes": [
+    "EUKYO"
+   ],
+   "published": "2026-12-18T18:42",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713883",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 200000.0,
+     "sell": 0.0,
+     "start": 0.0,
+     "end": 200000.0,
+     "startPct": 0.0,
+     "endPct": 0.13
+    }
+   ],
+   "text": "18.12.2026 tarihi itibariyle Euro Yatırım Holding A.Ş (EUHOL) payları ile ilgili olarak 4,06 fiyattan 100.000 TL nominal tutarlı ve 4,42 fiyattan 100.000 TL nominal tutarlı alım işlemi şirketimizce gerçekleşmiştir. Bu işlemle birlikte Euro Yatırım Holding A.Ş sermayesindeki payımız %0,13 olmuştur. İşlem detayları aşağıdaki tabloda sunulmuştur. Bu özel durum açıklaması Türkçe ve İngilizce dillerinde hazırlanmıştır.İki metin arasında herhangi bir farklılık veya çelişki olması durumunda,Türkçe açıklama esas alınacaktır. On December 18, 2026, our company executed purchases of shares in Euro Yatırı",
+   "targets": [
+    "EUHOL"
+   ]
   }
  }
 }
