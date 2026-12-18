@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercek • Kripto teknik analiz</title>
+<meta name="description" content="En büyük kripto paraların günlük teknik analizi: eğilim, RSI, MACD, Bollinger, ADX ve piyasa genişliği.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="madp.css">
+<link rel="stylesheet" href="kripto.css">
+</head>
+<body>
+<header><div class="top"><a href="./" id="home">Mercek</a><nav class="mkt" aria-label="Piyasa"><a href="./" title="Mercek BIST: Borsa İstanbul">BIST</a><a href="../abd-mercek/" title="ABD Mercek: S&amp;P 500 ve Nasdaq">ABD</a><a aria-current="page">Kripto</a></nav><h1>Kripto teknik analiz</h1><button id="theme" type="button">Açık tema</button></div></header>
+<main>
+<p id="status" role="status">Veriler yükleniyor…</p>
+<div id="desk" hidden>
+<section aria-labelledby="marketTitle"><h2 id="marketTitle">Piyasa görünümü</h2><div id="market"></div><p id="asof"></p></section>
+<section class="toolbar">
+<label>Coin <input id="ticker" list="codes" autocomplete="off" spellcheck="false" size="8"></label><datalist id="codes"></datalist>
+<div id="periods" role="group" aria-label="Grafik dönemi"></div>
+<label><input type="checkbox" id="show-sma" checked> Ortalamalar</label>
+<label><input type="checkbox" id="show-bb" checked> Bollinger</label>
+</section>
+<div class="grid wide">
+<section>
+<h2 id="coinTitle"></h2>
+<p id="coinLine"></p>
+<div id="chart"></div>
+<p id="readout" class="readout"></p>
+<p class="legend"><i class="s20"></i> 20 gün <i class="s50"></i> 50 gün <i class="s200"></i> 200 gün <i class="bb"></i> Bollinger (20, 2σ)</p>
+</section>
+<section>
+<h2>Teknik özet</h2>
+<div id="summary" class="scroll" tabindex="0" role="region" aria-label="Teknik özet"></div>
+<h3>Son 30 günün grafik olayları</h3>
+<div id="signals"></div>
+</section>
+</div>
+<section aria-labelledby="listTitle"><h2 id="listTitle">Coin taraması</h2>
+<div class="filters">
+<label>Ara <input id="filter" type="search" size="9" autocomplete="off" spellcheck="false"></label>
+<label>Eğilim <select id="trend"><option value="">Tümü</option><option value="up">Yükseliş</option><option value="mixed">Kararsız</option><option value="down">Düşüş</option><option value="short">Kısa geçmiş</option></select></label>
+<label>RSI <select id="rsiZone"><option value="">Tümü</option><option value="low">30 ve altı</option><option value="mid">30–70</option><option value="high">70 ve üstü</option></select></label>
+<label>Sırala <select id="sort"><option value="rank">Piyasa değeri</option><option value="r7">7 günlük getiri</option><option value="r30">30 günlük getiri</option><option value="r90">90 günlük getiri</option><option value="rel30">BTC’ye göre güç (30 gün)</option><option value="vs200">SMA200’e uzaklık</option><option value="rsi">En düşük RSI</option><option value="rsiHigh">En yüksek RSI</option><option value="adx">En güçlü eğilim (ADX)</option><option value="vol">En oynak</option></select></label>
+<span id="count" class="count"></span>
+</div>
+<div class="scroll" id="list" tabindex="0" role="region" aria-label="Coin taraması tablosu"></div>
+</section>
+<details open><summary>Yöntem ve sınırlar</summary>
+<p id="scope"></p>
+<p>Günlük mumlar Binance spot USDT paritelerinden alınır; gün 00:00 UTC’de kapanır ve henüz bitmemiş gün kullanılmaz. Binance’te USDT paritesi olmayan coinler için aynı sıra Bybit, OKX, KuCoin ve Gate’te aranır — her coin tek bir borsanın serisine dayanır (Bybit: MNT, KAS, CC, FLR, XDC; OKX: OKB, LEO, PI, CRO). Fiyatlar USDT cinsindendir; USDT dolara çok yakın işlem görür ama birebir aynı değildir. Bir coinin borsadaki son fiyatı CoinGecko fiyatından %5’ten fazla ayrışıyorsa alınmaz; aynı sembolü taşıyan başka bir coinin geçmişi böylece karışmaz. BTC ve ETH’nin son kapanışı her çalışmada Coinbase ile karşılaştırılır.</p>
+<p>Göstergeler: basit hareketli ortalamalar (20, 50, 200 gün), RSI 14 ve ADX 14 (Wilder yumuşatması), MACD (12, 26, 9), Bollinger bandı (20 gün, 2 standart sapma), ATR 14. Eğilim etiketi yalnızca fiyatın 50 ve 200 günlük ortalamalara göre konumunu anlatır. Geçmişi yetmeyen göstergeler boş bırakılır.</p>
+<p>Bu sayfa betimseldir: göstergelerin ve grafik olaylarının kripto paralarda getiri öngördüğü burada sınanmadı. Liste bugünkü büyük coinlerden oluşur; çöken ya da listeden çıkan coinler yoktur (hayatta kalanlar yanlılığı). Kripto paralar çok oynaktır. Bilgi amaçlıdır; yatırım tavsiyesi değildir.</p>
+<p>Kaynaklar: Binance, Bybit, OKX, KuCoin, Gate (günlük mumlar), CoinGecko (sıralama, piyasa değeri, tüm zamanların zirvesi, toplam piyasa değeri ve hakimiyet), alternative.me (Korku ve Açgözlülük Endeksi), Coinbase (kapanış denetimi).</p>
+</details>
+</div>
+<footer>Araştırma amaçlıdır. Geçmiş fiyat hareketleri gelecekteki getiriyi garanti etmez.</footer>
+</main>
+<script src="kripto.js"></script>
+</body>
+</html>
