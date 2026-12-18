@@ -141,6 +141,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--limit', type=int, default=40, help='Bu çalıştırmada en çok kaç yeni analiz üretilecek')
     parser.add_argument('--pause', type=float, default=4)
+    parser.add_argument('--minutes', type=float, default=25,
+                        help='25 dakikadan sonra yeni şirkete başlanmaz (ABD 2026-12-17: yavaş ücretsiz modeller adımı '
+                             '1 sa 45 dk tuttu, iş süresi doldu ve çalışma veri kaydı ile yayından önce iptal edildi)')
     args = parser.parse_args()
     key = os.environ.get('OPENROUTER_API_KEY', '').strip()
     if not key:
@@ -151,9 +154,12 @@ def main():
     data = site.companies()
     done = json.loads(OUT.read_text()) if OUT.exists() else {}
     todo = refresh_order(data['companies'], done)
-    made = 0
+    made, start = 0, time.monotonic()
     for row in todo:
         if made >= args.limit:
+            break
+        if time.monotonic() - start > args.minutes * 60:
+            print(f'{args.minutes:g} dakikalık süre doldu; {made} analiz yazıldı, kalanlar sonraki çalışmada.', flush=True)
             break
         text, answer, used, finish = prompt(row, data['meta']), '', None, None
         paid = bool(os.environ.get('OPENROUTER_ALLOW_PAID', '').strip())

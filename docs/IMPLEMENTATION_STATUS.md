@@ -527,6 +527,15 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-18 03:21 UTC (scheduled; time budget for the BIST AI step; release below)
+
+- Health: BIST runs 21:30, 23:11 and 00:59 succeeded; the night duty (02:23) has not fired yet, so crypto is still at
+  close 12-16 (148 coins with exp-code's fallback exchanges). Live pages 200. No agent active in the last 4 hours.
+- Item (software reliability, from the ABD incident of 12-17): `ai-analyses.py --minutes 25` starts no new company
+  after 25 minutes; the "Analizleri üret" step gets `continue-on-error` and `timeout-minutes: 45` (worst case one
+  company: 5 models × ~2.5 min). Before, a hung step had no limit but the 300-minute job timeout, and it runs before
+  quant, crypto and MADP. Merged main (exp-code's model chain) first.
+
 ## Round 2026-12-18 00:21 UTC (scheduled; health only: exp-code changed the crypto collector at 23:10 UTC; no release)
 
 - Health on main's data: 34/34; BIST run 21:30 succeeded, a dispatch from 23:11 is running. ABD live 2026-12-17

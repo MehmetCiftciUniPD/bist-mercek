@@ -144,6 +144,10 @@ jobs:
           fi
       - name: Analizleri üret
         if: needs.plan.outputs.night == 'true'
+        # ai-analyses.py starts no new company after 25 minutes; one company can take 4 free models (5 with the paid fallback) × about 2.5 minutes, so the
+        # step stops at 45 and the collection after it goes on (continue-on-error).
+        continue-on-error: true
+        timeout-minutes: 45
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           # DeepSeek v4.1 Flash fallback (paid, a fraction of a cent per company) when the free models give
