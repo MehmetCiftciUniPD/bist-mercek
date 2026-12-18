@@ -527,6 +527,15 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-18 21:21 UTC (scheduled; health; republish)
+
+- The 20:04 UTC run (close duty, with the 18:21 fixes) collected everything: statements step 5.5 min (share-history:
+  stepsNotRead 0, so İş Yatırım answered this time), prices 5 s, close 2026-12-18, health 34/34 on main's data.
+- Its publish failed: the push to gh-pages timed out after 300 s at GitHub (`Connection timed out`), after the guard
+  passed. The 20:47 run had no duty, so the live site still showed 12-17; this round's `release.sh` republished
+  from main's data.
+- No open item in Next actions that is not blocked on the owner.
+
 ## Round 2026-12-18 18:21 UTC (scheduled; hung statements step; release below)
 
 - The 14:26 UTC run hung in "Mali tabloları güncelle" for 4 hours (no step limit; the job limit is 300 minutes), and the
