@@ -20,11 +20,17 @@ it back for the whole history (2000) to find the day of the change.
 Used by point_in_time.Shares with Yahoo's split/bonus events
 (data/splits.json from daily-prices.py) to get market value at past dates.
 A failed download keeps the stored values; nothing is estimated.
+
+Guard (2026-12-18): a run hung for 4 hours when İş Yatırım stopped answering the GitHub runner (every share
+waited 3 x 60 s). New downloads stop after LIMIT failures in a row or when --minutes is spent; the shares
+not read keep their stored values and the file says how many were skipped (validation: partial).
 """
 import argparse
 import importlib.util
 import json
 import re
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -38,6 +44,7 @@ OUT = DATA / 'share-history.json'
 ISTANBUL = timezone(timedelta(hours=3))
 EPOCH = date(1970, 1, 1)
 STEP = 0.005      # a share-count change above 0.5% starts a new step
+LIMIT = 12        # failures in a row that mean the source is down
 
 _spec = importlib.util.spec_from_file_location('history', Path(__file__).with_name('history.py'))
 history = importlib.util.module_from_spec(_spec)
@@ -54,6 +61,28 @@ def paid_in(items, group, slot):
             value = history.number(item.get(f'value{slot}'))
             return value if value and value > 0 else None
     return None
+
+
+class Guard:
+    """Lets a download start only while the source answers (fewer than `limit` failures in a row) and the
+    time budget lasts. Thread-safe; `skipped` counts the downloads it refused."""
+
+    def __init__(self, minutes, limit=LIMIT, clock=time.monotonic):
+        self.clock, self.limit = clock, limit
+        self.end = clock() + minutes * 60
+        self.row = self.skipped = 0
+        self.lock = threading.Lock()
+
+    def allow(self):
+        with self.lock:
+            if self.row >= self.limit or self.clock() >= self.end:
+                self.skipped += 1
+                return False
+            return True
+
+    def done(self, ok):
+        with self.lock:
+            self.row = 0 if ok else self.row + 1
 
 
 def collect(code, group, periods):
@@ -108,6 +137,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--workers', type=int, default=6)
     parser.add_argument('--only-missing', action='store_true', help='Fetch only periods not stored yet')
+    parser.add_argument('--minutes', type=float, default=15, help='No new download after this many minutes')
     args = parser.parse_args()
     hist = json.loads((DATA / 'history.json').read_text())['companies']
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
@@ -118,13 +148,18 @@ def main():
         if periods:
             jobs.append((code, c['group'], periods))
     failed = 0
+    guard = Guard(args.minutes)
 
     def run(job):
         code, group, periods = job
-        try:
-            return code, collect(code, group, periods)
-        except (OSError, ValueError):
+        if not guard.allow():
             return code, None
+        try:
+            got = collect(code, group, periods)
+        except (OSError, ValueError):
+            got = None
+        guard.done(got is not None)
+        return code, got
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         for code, got in pool.map(run, jobs):
             if got is None:
@@ -141,17 +176,29 @@ def main():
     if market.exists():
         universe |= {c['code'] for c in json.loads(market.read_text())['companies']}
 
+    skipped_before = guard.skipped
+
     def run_steps(code):
+        if not guard.allow():
+            return code, old_steps.get(code)
         try:
-            return code, share_steps(code, old_steps.get(code), today)
+            got = share_steps(code, old_steps.get(code), today)
+            guard.done(True)
+            return code, got
         except Exception:      # one share's timeout keeps its stored steps
+            guard.done(False)
             return code, old_steps.get(code)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         steps = {c: v for c, v in pool.map(run_steps, sorted(universe)) if v}
+    steps_skipped = guard.skipped - skipped_before
+    if guard.skipped:
+        print(f'::warning::share-history: {guard.skipped} indirme yapılmadı (kaynak yanıt vermiyor ya da süre doldu); '
+              'saklı değerler kaldı.')
     meta = contract.envelope('BIST', as_of=today, sources=['İş Yatırım mali tablolar (ödenmiş sermaye)', 'İş Yatırım günlük sermaye (HisseTekil)'],
                              coverage={'companies': len(stored), 'periods': sum(len(v) for v in stored.values()), 'failed': failed,
-                                       'steps': len(steps), 'stepPoints': sum(len(v) for v in steps.values())},
-                             validation='partial' if failed else 'passed', methodology='share-history@2',
+                                       'steps': len(steps), 'stepPoints': sum(len(v) for v in steps.values()),
+                                       'stepsNotRead': steps_skipped},
+                             validation='partial' if failed or steps_skipped else 'passed', methodology='share-history@2',
                              limitations=['Pay sayısı 1 TL nominal ödenmiş sermayedir; bölünme ve bedelsizler point_in_time.Shares ile eklenir.',
                                           'steps: İş Yatırım günlük SERMAYE değişim noktaları [gün, pay]; dönem değerleri yerine bu kullanılır (bölünme oranı uygulanmaz).'])
     OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),

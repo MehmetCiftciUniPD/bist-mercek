@@ -536,6 +536,12 @@ Noted, not changed:
   and prints a warning when stopped; the other scripts still run; the step has `timeout-minutes: 90`
   (continue-on-error, so prices and the rest follow). Checked under `bash -e`.
 - The hung run was cancelled after the release so the queued run can take the close duty.
+- Cause, from its log: the first three scripts finished in 4 s; `share-history.py --only-missing` then printed nothing.
+  Its daily SERMAYE pass reads about 600 shares from İş Yatırım (added 2026-12-17); if the source does not answer the
+  runner, each waits 3 x 60 s, about 5 hours over 6 threads (it answered from here in 2 s). `share-history.Guard`:
+  no new download after 12 failures in a row or `--minutes 15`; skipped shares keep their stored values,
+  `coverage.stepsNotRead` counts them and validation is partial. Simulated with a dead source: 0.2 s, 626 stored step
+  series unchanged. Test: tests/test_share_history_guard.py.
 
 ## Round 2026-12-18 15:21 UTC (scheduled; health only; no release)
 
