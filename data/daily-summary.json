@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-17T23:55+03:00",
+ "generatedAt": "2026-12-18T03:26+03:00",
  "asOf": "2026-12-17",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -108,6 +108,6 @@
    ]
   }
  },
- "text": "17 Aralık 2026 tarihi Borsa İstanbul özeti:\n\nPiyasa genişliği dengeli görünüyor. Yükselen hisse sayısı 298, düşen 289, değişmeyen 42 olarak kayıt altına alındı. Ortalama değişim sıfır seviyesinde.\n\nÖne çıkan hareketlerde NETAS ve EUHOL %10, KUVVA %9,99, PKART ve HATSN %9,98 ile en çok artan hisseler listesinde yer aldı. RUZYE %10, BINBN ve SKYLP %9,98, KARTN ve KGYO %9,97 ile en çok değer kaybeden hisseler arasında.\n\nŞirket geri alımları konusunda 66 firmadan toplam 161 bildirim gerçekleşti. Tasfiyedeki fonlardan alım verisi bulunmuyor. Yönetici/hakim ortak alımlarında BALSU, KMPUR, EFOR, KRSTL, ENTRA, MHRGY, AZTEK ve LXGYO yer aldı; satışta CELHA bulundu.\n\nCHoCH (yapı değişimi) sinyalleri ise yukarı yönlü olarak ALCAR, ANGEN, BANVT, DSTKF, DZGYO, IMASM, INVES, KRONT, PGSUS ve RUZYE; aşağı yönlü olarak CVKMD, DMSAS, GUNDG, HUBVC, KARTN ve OTKAR ile işaretlendi.",
- "model": "nvidia/nemotron-3.5-super-vl:free"
+ "text": "17 Aralık 2026’da Borsa İstanbul’da 298 hisse yükselirken 289’u düştü, 42’si değişmedi; medyan getiri sıfır seviyesinde seyir ederek hafif olumlu bir genişlik izledi. NETAS ve EUHOL %10 ile kazanç listesini anken KUVVA, PKART ve HATSN %9.98-%9.99 bandında takip etti. Düşüşlerde RUZYE %10 kayıpla öne çıktı; BINBN, SKYLP, KARTN ve KGYO yaklaşık %9.97-%9.98 geriledi.\n\nŞirket geri alımlarında 66 şirketten toplam 165 bildirim yer alırken, tasfiyedeki fonlardan alım kaydı bulunmadı. Yönetici ve hakim ortak alımları BALSU, KMPUR, EFOR, KRSTL, ENTRA, MHRGY, AZTEK ve LXGYO’da tespit edildi; CELHA’da ise içeriden satış gerçekleşti.\n\nYapı değişimi (CHoCH) sinyallerine göre ALCAR, ANGEN, BANVT, DSTKF, DZGYO, IMASM, INVES, KRONT, PGSUS ve RUZYE yukarı yönlü; CVKMD, DMSAS, GUNDG, HUBVC, KARTN ve OTKAR ise aşağı yönlü kırılım verdi.",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
