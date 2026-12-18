@@ -542,6 +542,9 @@ Noted, not changed:
   no new download after 12 failures in a row or `--minutes 15`; skipped shares keep their stored values,
   `coverage.stepsNotRead` counts them and validation is partial. Simulated with a dead source: 0.2 s, 626 stored step
   series unchanged. Test: tests/test_share_history_guard.py.
+- The queued run (still the old code) hung in the same script, with the close duty marked at 18:32. It was cancelled
+  and `run_plan.py unmark close` put the mark back (the same command the workflow runs when prices fail), released,
+  so the next scheduled trigger reads today's close with the guard.
 
 ## Round 2026-12-18 15:21 UTC (scheduled; health only; no release)
 
