@@ -81,17 +81,21 @@ jobs:
           fi
       - name: Mali tabloları güncelle (KAP kaydı, yeni dönemler, skor kartı)
         continue-on-error: true
+        # 2026-12-18: this step hung for more than 4 hours (no limit but the 300-minute job), holding the close run
+        # queued behind it. Each script gets 30 minutes (the longest normal step took 28); the step 90.
+        timeout-minutes: 90
         run: |
           # Each script still runs when an earlier one fails (they read the stored files); the step fails at the end.
           rc=0
-          python research/statement-registry.py --days 20 || rc=$?
+          t() { timeout -k 60 30m "$@"; s=$?; [ "$s" = 124 ] && echo "::warning::$* 30 dakikada bitmedi, durduruldu."; return $s; }
+          t python research/statement-registry.py --days 20 || rc=$?
           # New periods for 'pending' companies; stored values are kept (versions on change).
-          python research/statement-update.py || rc=$?
-          python research/statement-registry.py --offline || rc=$?
+          t python research/statement-update.py || rc=$?
+          t python research/statement-registry.py --offline || rc=$?
           # Share count (paid-in capital) for newly added periods; point-in-time market value.
-          python research/share-history.py --only-missing || rc=$?
+          t python research/share-history.py --only-missing || rc=$?
           # KAP vs İş Yatırım and the per-company data-confidence score (offline).
-          python research/validate-sources.py || rc=$?
+          t python research/validate-sources.py || rc=$?
           [ "$rc" = 0 ] || echo "::warning::Mali tablo adımında bir betik başarısız oldu (çıkış $rc)."
           exit $rc
       - name: Fiyatları yenile

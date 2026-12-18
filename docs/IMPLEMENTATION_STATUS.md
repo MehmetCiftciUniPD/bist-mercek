@@ -527,6 +527,16 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-18 18:21 UTC (scheduled; hung statements step; release below)
+
+- The 14:26 UTC run hung in "Mali tabloları güncelle" for 4 hours (no step limit; the job limit is 300 minutes), and the
+  run queued at 15:18 waited behind it, so today's close (slot 16:40) was not read: health 33/34, "Kapanış fiyatları
+  son kapanıştan sonra okunmadı". All its network calls have socket timeouts, but those are per read.
+- Fix: each script of that step runs under `timeout -k 60 30m` (the longest of 18 recent successful steps took 28 min)
+  and prints a warning when stopped; the other scripts still run; the step has `timeout-minutes: 90`
+  (continue-on-error, so prices and the rest follow). Checked under `bash -e`.
+- The hung run was cancelled after the release so the queued run can take the close duty.
+
 ## Round 2026-12-18 15:21 UTC (scheduled; health only; no release)
 
 - The noon duty runs at 14:26 UTC (the 08:30 run started before the 08:37 slot, so noon was still due); one more
