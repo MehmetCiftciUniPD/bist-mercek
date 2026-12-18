@@ -86,9 +86,20 @@ git add -A
 git -c user.name="${GIT_AUTHOR_NAME:-Mercek}" -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" commit -q -m "Publish static site"
 # Reuse the checkout's credentials (GitHub Actions stores them as an extra header).
 header="$(git -C "$root" config --get-regexp '^http\..*\.extraheader$' | head -1 | cut -d' ' -f2- || true)"
-if [ -n "$header" ]; then
-  git -c http.extraheader="$header" push -f "$(git -C "$root" remote get-url origin)" gh-pages
-else
-  git push -f "$(git -C "$root" remote get-url origin)" gh-pages
-fi
+# Retried: 2026-12-18 21:32 UTC GitHub timed out once and the run's collection (MADP detail is not committed)
+# was never published. The lease makes a retry fail instead of overwriting a site published after $live was read.
+push() {
+  if [ -n "$header" ]; then
+    git -c http.extraheader="$header" push --force-with-lease="gh-pages:$live" "$(git -C "$root" remote get-url origin)" gh-pages
+  else
+    git push --force-with-lease="gh-pages:$live" "$(git -C "$root" remote get-url origin)" gh-pages
+  fi
+}
+pushed=""
+for try in 1 2 3; do
+  if push; then pushed=1; break; fi
+  echo "publish: gh-pages could not be pushed (try $try of 3)" >&2
+  [ "$try" = 3 ] || sleep $((20 * try))
+done
+[ -n "$pushed" ] || { cd "$root"; rm -rf "$work"; exit 1; }
 rm -rf "$work"

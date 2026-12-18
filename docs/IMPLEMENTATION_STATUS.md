@@ -534,6 +534,13 @@ Noted, not changed:
 - Its publish failed: the push to gh-pages timed out after 300 s at GitHub (`Connection timed out`), after the guard
   passed. The 20:47 run had no duty, so the live site still showed 12-17; this round's `release.sh` republished
   from main's data.
+- That republish was refused by the guard, rightly: `madp/` 1596 -> 1149. The new index dates about 450 BIST stocks
+  2026-12-18, and their detail files existed only on the failed CI runner (data/madp is not committed); the live files
+  are 12-17, so madp_merge cannot use them. The live site (12-17) stays until the next run with a duty (night, slot
+  02:23 UTC) publishes.
+- Fix: `publish-site.sh` retries the push 3 times (20 s, 40 s apart) with `--force-with-lease=gh-pages:$live`, so a
+  retry never overwrites a site published after the live tree was read. Checked against a bare repository (accepted
+  with the right lease, refused after another push). ABD's publish-site.sh has the same single push; not changed yet.
 - No open item in Next actions that is not blocked on the owner.
 
 ## Round 2026-12-18 18:21 UTC (scheduled; hung statements step; release below)
