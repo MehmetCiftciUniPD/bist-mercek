@@ -527,6 +527,13 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-18 00:21 UTC (scheduled; health only: exp-code changed the crypto collector at 23:10 UTC; no release)
+
+- Health on main's data: 34/34; BIST run 21:30 succeeded, a dispatch from 23:11 is running. ABD live 2026-12-17
+  (close run 22:22 succeeded). Live pages 200; crypto 101 coins, close 12-16 (12-17 arrives with the next crypto run).
+- exp-code added fallback exchanges (Bybit, OKX, KuCoin, Gate) for coins without a Binance pair, one exchange per coin,
+  the same 5% CoinGecko price match. Not rewritten here; read before changing crypto.py.
+
 ## Round 2026-12-17 21:21 UTC (scheduled; health only: exp-code pushed to main at 19:21 and 19:45 UTC; no release)
 
 - Health on main's data: 34/34. BIST runs 17:20, 19:46 (dispatch) and 20:46 succeeded; market-latest read 22:51 TSİ.
