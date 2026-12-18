@@ -527,6 +527,13 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-18 06:21 UTC (scheduled; health only; no release)
+
+- GitHub fired no BIST run since 00:59 UTC: the 01:47, 02:23 (night), 03:47 and 05:47 triggers were all dropped. So the
+  night duty (crypto close 12-17, AI analyses, SPK) is still due; the next trigger (07:47) or the noon slot picks it up.
+  Live pages 200; crypto 148 coins at close 12-16; ABD live 2026-12-17. Manual dispatch needs the owner each time.
+- No item taken: the open next actions are blocked on the owner or need the night run's results first.
+
 ## Round 2026-12-18 03:21 UTC (scheduled; time budget for the BIST AI step; release below)
 
 - Health: BIST runs 21:30, 23:11 and 00:59 succeeded; the night duty (02:23) has not fired yet, so crypto is still at
