@@ -208,7 +208,9 @@ function boot(data) {
   for (const k of ['sma', 'bb']) el('show-' + k).addEventListener('change', e => { show = { ...show, [k]: e.target.checked }; drawCoin(); });
   window.addEventListener('hashchange', () => { const k = decodeURIComponent(location.hash.slice(1)).toUpperCase(); if (k !== sym && bySym[k]) select(k); });
   const skipped = Object.keys(data.skipped || {}).length;
-  el('scope').textContent = `${coins.length} coin: CoinGecko’nun piyasa değerine göre ilk 250 coini içinden, sabit coinler, sarılı tokenler ve altın, emtia ya da hisse senedi izleyen tokenler hariç, Binance’te USDT paritesi olanlar. ${skipped} coin dışarıda (Binance’te paritesi yok, fiyatı eşleşmiyor ya da geçmişi kısa).`;
+  const ex = data.exchanges || {};
+  const exText = Object.keys(ex).length ? ' Borsalara göre: ' + Object.entries(ex).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${({ binance: 'Binance', bybit: 'Bybit', okx: 'OKX', kucoin: 'KuCoin', gate: 'Gate' })[k] || k} ${v}`).join(', ') + '.' : '';
+  el('scope').textContent = `${coins.length} coin: CoinGecko’nun piyasa değerine göre ilk 250 coini içinden, sabit coinler, sarılı tokenler ve altın, emtia ya da hisse senedi izleyen tokenler hariç, Binance’te ya da Bybit, OKX, KuCoin, Gate’te USDT paritesi olanlar.${exText} ${skipped} coin dışarıda (hiçbir borsada paritesi yok, fiyatı eşleşmiyor ya da geçmişi kısa).`;
   el('desk').hidden = false;
   el('status').hidden = true;
   select(sym);

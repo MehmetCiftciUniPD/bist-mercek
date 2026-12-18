@@ -2554,7 +2554,7 @@ function loadLive() {
     LIVE_PX = d;
     checkAlarms();
     // Screens that use the price (e.g. distance from the 52-week high) recount with the live price, like the list.
-    if (changed && rows.length) { renderScreens(); syncChips(); renderRegister(); renderLiveStamp(); renderTape(); renderPulse(); if (state.view === 'sectors') renderSectors(); if (state.view === 'watch') renderWatch(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); } }
+    if (changed && rows.length) { renderScreens(); syncChips(); renderRegister(); renderLiveStamp(); renderTape(); renderPulse(); if (state.view === 'sectors') renderSectors(); if (state.view === 'watch') renderWatch(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); if (t === 'ozet') loadPrice(selected); } }
   }).catch(() => {});
 }
 // Top bar: XU100, USD/TRY and gold, last weekly close and weekly change.
@@ -2610,7 +2610,8 @@ function renderLiveStamp() {
   const el = $('liveStamp');
   if (!el || !LIVE_PX?.prices) return;
   const ts = Math.max(...Object.values(LIVE_PX.prices).map(x => x.t));
-  el.textContent = `Gecikmeli fiyatlar · son işlem ${new Date(ts * 1000).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })} · günde birkaç kez yenilenir (GitHub zamanlamasına bağlı, saatlerce gecikebilir)`;
+  const bars = Object.keys(LIVE_PX.bars || {}).length;
+  el.textContent = `Gecikmeli fiyatlar · son işlem ${new Date(ts * 1000).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })}${bars ? ` · ${bars} hissede 5 dakikalık seans içi fiyat` : ''} · günde birkaç kez yenilenir (GitHub zamanlamasına bağlı, saatlerce gecikebilir)`;
 }
 
 // --- Smart money ---------------------------------------------------------------
@@ -2713,7 +2714,7 @@ function smcChart(x, px) {
 
 // --- Price history ----------------------------------------------------------
 const priceCache = {};
-let BENCH = null, priceMode = 'tl', priceSpan = 'w';
+let BENCH = null, priceMode = 'tl', priceSpan = 'g';   // the price box opens on the session's 5-minute bars when live.json has them
 const benchGet = () => BENCH || (BENCH = fetch('benchmarks.json').then(x => x.ok ? x.json() : null).then(x => x?.series || null).catch(() => null));
 function lookup(series, day) {
   let lo = 0, hi = series.d.length - 1, best = null;
@@ -2765,11 +2766,14 @@ function loadPrice(r) {
   Promise.all([get, benchGet(), smcGet(r)]).then(([p, b, s]) => {
     const weekly = p?.d?.length > 1, daily = s?.bars?.d?.length > 1;
     if (selected !== r || !$('priceBox')) return;
-    if (!(weekly || daily)) { $('priceBox').innerHTML = `<p class="note">Bu hissenin fiyat serisi yok${r.pxg ? ': ' + esc(r.pxg) : ''}.</p>`; return; }
+    const sess = sessionBars(r), bars = sess?.bars || null;   // 5-minute bars of the last session with a volume record
+    if (!(weekly || daily || bars)) { $('priceBox').innerHTML = `<p class="note">Bu hissenin fiyat serisi yok${r.pxg ? ': ' + esc(r.pxg) : ''}.</p>`; return; }
     // Daily bars come from the Smart Money file (about six months, checked against İş Yatırım's close).
-    const spans = weekly && daily ? [['w', 'Haftalık'], ['d', 'Günlük']] : null;
+    const spans = (weekly || bars) ? [['w', 'Haftalık'], ['g', 'Gün'], ['d', 'Günlük']].filter(([k]) => k === 'w' ? weekly : k === 'g' ? !!bars : daily) : null;
     const alarms = ALARMS.filter(a => a.c === r.c);
-    if (daily && (priceSpan === 'd' || !weekly)) drawPrice({ d: s.bars.d, c: s.bars.c }, 'tl', false, { daily: true, spans, alarms, vol: s.bars.v });
+    const span = priceSpan === 'g' && !bars ? (weekly ? 'w' : 'd') : priceSpan;
+    if (bars && (span === 'g' || (!weekly && span !== 'd'))) drawIntraday(sess, r, spans, alarms);   // intraday first
+    else if (daily && (span === 'd' || !weekly)) drawPrice({ d: s.bars.d, c: s.bars.c }, 'tl', false, { daily: true, spans, alarms, vol: s.bars.v });
     else {
       const mode = b ? priceMode : 'tl';
       drawPrice(inMode(p, b, priceMode), mode, !!b, { spans, alarms: mode === 'tl' ? alarms : [] });
@@ -2782,6 +2786,64 @@ function loadPrice(r) {
   });
 }
 const volFmt = v => v >= 1e6 ? N1.format(v / 1e6) + ' mn' : v >= 1e3 ? N0.format(v / 1e3) + ' bin' : N0.format(v);
+// The last session with intraday bars: today's bars while the market is open (the latest day in live.json),
+// else the latest earlier session found in the file, which carries the last five sessions.
+function sessionBars(r) {
+  const x = LIVE_PX?.prices?.[r.c];
+  if (!x?.s || x.s.length < 2 || !has(r.px)) return null;
+  const today = IST_DAY.format(new Date(x.t * 1000));
+  const info = LIVE_PX?.bars?.[r.c];
+  // live.json (live@2): `count` is how many bars of the flat list belong to the session day — they are the last
+  // ones; the bars before them are the earlier sessions.
+  if (!info || !info.day || !info.count) return null;
+  const k = x.s.length - info.count;
+  const bars = info.count >= 2 ? x.s.slice(k) : x.s;
+  const prev = k > 0 ? x.s[k - 1] : null;                         // last bar of the session before
+  const base = info.day < today ? (prev ? prev[1] : null) : r.px;
+  return { day: info.day, bars, prev, base };
+}
+// One session's 5-minute bars from live.json (Yahoo's intraday series, about 15 minutes delayed like the quote).
+// The dashed line is the reference the change is measured from: the last official close for today (r.px), the
+// previous session's last bar for an earlier day.
+function drawIntraday(sess, r, spans, alarms) {
+  const box = $('priceBox'); if (!box) return;
+  const { bars, base, prev } = sess;
+  const today = IST_DAY.format(new Date(LIVE_PX.prices[r.c].t * 1000));
+  const isToday = sess.day === today;
+  const W = 640, H = 200, L = 52, R = 10, T = 10, B = 22;
+  const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+  const m0 = Math.min(9 * 60 + 45, ...bars.map(b => toMin(b[0]))), m1 = Math.max(18 * 60 + 10, ...bars.map(b => toMin(b[0])));
+  const n = bars.length, cs = bars.map(b => b[1]);
+  const all = base ? [...cs, base, ...(prev ? [prev[1]] : [])] : cs, pmax = Math.max(...all), pmin = Math.min(...all);
+  const al = (alarms || []).filter(a => a.p <= pmax * 1.3 && a.p >= pmin * 0.7), away = (alarms || []).length - al.length;
+  const max = Math.max(pmax, ...al.map(a => a.p)), min = Math.min(pmin, ...al.map(a => a.p));
+  const pad = (max - min) * 0.08 || max * 0.01, lo = Math.max(0, min - pad), hi = max + pad;
+  const x = m => L + (m - m0) / (m1 - m0) * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const pts = bars.map(b => `${x(toMin(b[0])).toFixed(1)},${y(b[1]).toFixed(1)}`);
+  let ticks = '';
+  for (const v of [hi, (hi + lo) / 2, lo]) ticks += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"></line><text x="${L - 6}" y="${y(v) + 3.5}" text-anchor="end">${N2.format(v)}</text>`;
+  for (const m of [10 * 60, 12 * 60, 14 * 60, 16 * 60, 18 * 60]) ticks += `<text x="${x(m)}" y="${H - 6}" text-anchor="middle">${String(m / 60).padStart(2, '0')}:00</text>`;
+  if (base) ticks += `<line x1="${L}" x2="${W - R}" y1="${y(base)}" y2="${y(base)}" stroke="var(--muted)" stroke-dasharray="4 4"></line><text x="${W - R - 4}" y="${y(base) - 4}" text-anchor="end" style="fill:var(--muted)">${isToday ? 'kapanış' : 'önceki'} ${N2.format(base)}</text>`;
+  for (const a of al) ticks += `<line x1="${L}" x2="${W - R}" y1="${y(a.p)}" y2="${y(a.p)}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="5 4"></line><text x="${W - R - 4}" y="${y(a.p) - 4}" text-anchor="end" style="fill:var(--accent)">Alarm ${N2.format(a.p)}</text>`;
+  const seg = (spans ? `<div class="seg" role="group" aria-label="Grafik aralığı">${spans.map(([k, t]) => `<button type="button" data-span="${k}" aria-pressed="${k === 'g'}">${t}</button>`).join('')}</div> ` : '');
+  const last = cs[n - 1], first = base ? (cs[0] / base - 1) * 100 : null, chg = base ? (last / base - 1) * 100 : null;
+  const dayLabel = isToday ? 'Bugün' : sess.day.split('-').reverse().join('.');
+  box.innerHTML = `<h3>Fiyat, seans içi · ${dayLabel}</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Seans içi 5 dakikalık fiyat grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(m1)},${H - B}L${x(m0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${isToday ? 'Bugünün seansı' : esc(dayLabel) + ' seansı'}, 5 dakikalık barlar (${n} bar, ${esc(bars[0][0])}–${esc(bars[n - 1][0])}); Yahoo'nun intraday verisi, yaklaşık 15 dakika gecikmeli. Kesikli çizgi ${isToday ? 'son kapanış' : 'önceki seansın son fiyatı'} ${base ? N2.format(base) + ' TL' : '—'}; son bar ${N2.format(last)} TL${has(chg) ? ` (<span class="num ${chg >= 0 ? 'up' : 'down'}">${sPct(chg, 2)}</span>${has(first) ? `, açılışta ${sPct(first, 2)}` : ''})` : ''}.${al.length ? ` Kesikli turuncu ${al.length > 1 ? 'çizgiler' : 'çizgi'} bu tarayıcıda kurduğunuz fiyat ${al.length > 1 ? 'alarmlarıdır' : 'alarmıdır'}.` : ''}${away ? ` ${away} alarm grafiğin aralığından uzak olduğu için çizilmedi.` : ''} Sayfayı yenileyin: fiyat dosyası günde birkaç kez güncellenir.</p>`;
+  const wrap = box.querySelector('.price'), svg = wrap.querySelector('svg'), cross = svg.querySelector('.cross'), dot = svg.querySelector('.dot');
+  let tipEl = null;
+  const hide = () => { cross.setAttribute('hidden', ''); dot.setAttribute('hidden', ''); tipEl?.remove(); tipEl = null; };
+  svg.addEventListener('pointermove', e => {
+    const rect = svg.getBoundingClientRect(), mv = m0 + ((e.clientX - rect.left) / rect.width * W - L) / (W - L - R) * (m1 - m0);
+    let i = 0; for (let k = 1; k < n; k++) if (Math.abs(toMin(bars[k][0]) - mv) < Math.abs(toMin(bars[i][0]) - mv)) i = k;
+    const cx = x(toMin(bars[i][0])), cy = y(bars[i][1]);
+    cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.removeAttribute('hidden');
+    dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.removeAttribute('hidden');
+    if (!tipEl) { tipEl = document.createElement('div'); tipEl.className = 'tip'; wrap.append(tipEl); }
+    tipEl.textContent = `${bars[i][0]} · ${N2.format(bars[i][1])} TL${has(chg) ? ` · ${sPct((bars[i][1] / base - 1) * 100, 2)}` : ''}`;
+    tipEl.style.left = Math.min(Math.max(cx / W * rect.width, 70), rect.width - 70) + 'px'; tipEl.style.top = (cy / H * rect.height - 8) + 'px';
+  });
+  svg.addEventListener('pointerleave', hide);
+}
 function drawPrice(p, mode = 'tl', modes = false, o = {}) {
   const box = $('priceBox'), W = 640, H = 200, L = 52, R = 10, T = 10, B = 22;
   const n = p.d.length, d0 = p.d[0], d1 = p.d[n - 1], pmax = Math.max(...p.c), pmin = Math.min(...p.c);

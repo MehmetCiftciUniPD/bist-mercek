@@ -23,10 +23,11 @@ def bars(seed, n, start=100.0):
 def main(out):
     out = Path(out)
     (out / 'crypto').mkdir(parents=True, exist_ok=True)
-    coins = [dict(sym='BTC', pair='BTCUSDT', id='bitcoin', name='Bitcoin', rank=1, cap=9e11, athPct=-.4, athDate='2025-10-06'),
-             dict(sym='ETH', pair='ETHUSDT', id='ethereum', name='Ethereum', rank=2, cap=2e11, athPct=-.6, athDate='2025-08-24'),
-             dict(sym='NEW', pair='NEWUSDT', id='new', name='<b>Yeni</b> coin', rank=90, cap=1e8, athPct=None, athDate=None)]
-    frames = {'BTC': bars(1, 600, 40000), 'ETH': bars(2, 600, 2000), 'NEW': bars(3, 120, .002)}
+    coins = [dict(sym='BTC', pair='BTCUSDT', exchange='binance', id='bitcoin', name='Bitcoin', rank=1, cap=9e11, athPct=-.4, athDate='2025-10-06'),
+             dict(sym='ETH', pair='ETHUSDT', exchange='binance', id='ethereum', name='Ethereum', rank=2, cap=2e11, athPct=-.6, athDate='2025-08-24'),
+             dict(sym='NEW', pair='NEWUSDT', exchange='binance', id='new', name='<b>Yeni</b> coin', rank=90, cap=1e8, athPct=None, athDate=None),
+             dict(sym='MNT', pair='MNTUSDT', exchange='bybit', id='mantle', name='Mantle', rank=95, cap=7e8, athPct=-.85, athDate='2025-01-05')]
+    frames = {'BTC': bars(1, 600, 40000), 'ETH': bars(2, 600, 2000), 'NEW': bars(3, 120, .002), 'MNT': bars(4, 600, .2)}
     frames['NEW'].index = frames['BTC'].index[-120:]
     day = frames['BTC'].index[-1].date().isoformat()
     skipped = {'XMR': 'Binance USDT paritesi yok'}
@@ -37,7 +38,7 @@ def main(out):
         version=crypto.VERSION, fetchedAt='2026-12-17T02:30:00+00:00', asOf=day,
         market=dict(cap=1.7e12, capChange24h=-2.5, btcDominance=53.2, ethDominance=10.1,
                     fearGreed=[dict(d=f'2026-12-{17 - i:02d}', v=10 + i, label='Extreme Fear') for i in range(10)]),
-        breadth=crypto.breadth(rows), coins=rows, skipped=skipped, sources={}))
+        breadth=crypto.breadth(rows), coins=rows, skipped=skipped, exchanges={'binance': 3, 'bybit': 1}, sources={}))
 
 
 if __name__ == '__main__':

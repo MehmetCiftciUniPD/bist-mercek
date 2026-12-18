@@ -15,7 +15,7 @@ Every research script, what it reads from outside the repository, which data fil
 | `buybacks.py` | Collect share buyback disclosures from KAP into data/buybacks.json. | kap.org.tr, www.kap.org.tr | `buybacks.json`, `kap-universe.json` | analyses: Geri alım bildirimlerini topla |
 | `collect.py` | Reproduce KAP 2026/9 snapshot. Requires lxml. No credentials required. | www.kap.org.tr | `financials.json` | manual / imported |
 | `contract.py` | Shared data contract for generated datasets (identical file in bist-mercek and abd-mercek). | — | — | manual / imported |
-| `crypto.py` | Crypto technical analysis for the Kripto page (data/crypto.json and data/crypto/<SYMBOL>.json). | api.alternative.me, api.coingecko.com, api.exchange.coinbase.com, data-api.binance.vision | `crypto.json` | analyses: Kripto teknik analiz |
+| `crypto.py` | Crypto technical analysis for the Kripto page (data/crypto.json and data/crypto/<SYMBOL>.json). | api.alternative.me, api.bybit.com, api.coingecko.com, api.exchange.coinbase.com, api.gateio.ws, api.kucoin.com, data-api.binance.vision, www.okx.com | `crypto.json` | analyses: Kripto teknik analiz |
 | `crypto_merge.py` | Merge the published crypto chart files into a new build (called by publish-site.sh). | — | `crypto.json` | manual / imported |
 | `daily-prices.py` | Daily prices and traded value for every listed share, from Yahoo Finance. | query1.finance.yahoo.com | `liquidity.json`, `market-latest.json`, `splits.json` | analyses: Quant ölçülerini ve faktör testini hesapla |
 | `daily-summary.py` | Daily market summary: facts from the data files plus a short free-model comment. | openrouter.ai | `buybacks.json`, `daily-summary.json`, `fund-transfers.json`, `insider-trades.json`, `market-2026-11-09.json`, `market-latest.json`, `smc-summary.json` | analyses: Günlük özeti yaz |
@@ -38,7 +38,7 @@ Every research script, what it reads from outside the repository, which data fil
 | `kap-summary.py` | Collect 2026/09 KAP summary tables, retaining original periods and units. | — | `kap-summary-2026-09.json`, `kap-summary-gaps.json`, `kap-universe.json`, `market-2026-11-09.json`, `research-2026-09.json` | manual / imported |
 | `kap-universe.py` | Capture issuers on KAP's four main equity-market segments. | kap.org.tr | `kap-universe.json` | manual / imported |
 | `lab_data.py` | Weekly return matrix for the BIST portfolio lab (site/dist/lab.json). | fred.stlouisfed.org | `lab.json`, `tr-macro.json` | manual / imported |
-| `live.py` | Fetch 15-minute delayed prices for all issuers from Yahoo Finance. | finance.yahoo.com, query1.finance.yahoo.com | `benchmarks.json`, `live.json`, `market-latest.json` | analyses: Gecikmeli fiyatları al |
+| `live.py` | Fetch delayed prices for all issuers from Yahoo Finance, with the 5-minute intraday bars. | finance.yahoo.com, query1.finance.yahoo.com | `benchmarks.json`, `live.json`, `market-latest.json` | analyses: Gecikmeli fiyatları al |
 | `macro-lp.py` | How a macro shock passes into BIST 100 over the following weeks: local projections (Jordà 2005). | — | `benchmarks.json`, `macro-lp.json` | analyses: İndikatör laboratuvarı (QuantDinger kütüphanesi) |
 | `madp.py` | Generate the Mercek directional research (MADP) for every BIST stock and the US universe. | github.com | `madp-panel.json` | analyses: Markov yön araştırması (BIST ve ABD); tests: Markov pilot on synthetic prices (test runner only) |
 | `madp_archive.py` | Reproduce the two-market research sample. No raw CSV is committed. | — | — | manual / imported |

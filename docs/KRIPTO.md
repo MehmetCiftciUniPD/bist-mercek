@@ -12,9 +12,13 @@ forecast and is not advice. Founder content and new-coin discovery are planned n
 2. Each coin must have a Binance spot `<SYMBOL>USDT` pair in TRADING status (`data-api.binance.vision`, the public
    market-data host). The symbol must be Latin letters and digits. The Binance last price must be within 5% of
    CoinGecko's price, or the pair is taken to be a different asset with the same ticker. Duplicate tickers keep the
-   higher-ranked coin. Every skipped coin is listed with its reason (`skipped`).
-3. Prices: 1,000 daily Binance klines per pair. The current UTC day is dropped (unfinished bar). A coin needs at least
-   30 bars and a last bar equal to the common last day, or it is skipped.
+   higher-ranked coin. When Binance has no USDT pair the same test is made on the fallback exchanges, in order:
+   Bybit, OKX, KuCoin, Gate (public spot tickers, 2026-12-18: 113 -> 148 coins; Bybit 22, KuCoin 15, Gate 7, OKX 6).
+   Each coin keeps one exchange (`exchange` in its row; `exchanges` counts them), and the fallback price must also be
+   within 5% of CoinGecko's. Every skipped coin is listed with its reason (`skipped`).
+3. Prices: 1,000 daily klines per pair on its exchange (OKX: 10 pages of 100 candles; KuCoin: newest first, reordered;
+   Gate: volume first). The current UTC day is dropped (unfinished bar). A coin needs at least 30 bars and a last bar
+   equal to the common last day, or it is skipped. The BTC/ETH Coinbase check still uses Binance bars.
 4. Check: BTC and ETH closes are compared with Coinbase BTC-USD / ETH-USD daily closes; more than 1.5% apart, or no
    Coinbase close, stops the run. Fewer than 80% of the previous run's coin count also stops it. In both cases the
    previous files stay.
