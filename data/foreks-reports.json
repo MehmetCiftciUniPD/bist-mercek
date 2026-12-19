@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-19T00:14+03:00",
+ "generatedAt": "2026-12-19T11:07+03:00",
  "asOf": "2026-12-18",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 2132,
+  "records": 2131,
   "ideas": 75
  },
  "validationStatus": "passed",
@@ -15,17 +15,9 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-19T00:14+03:00",
+ "fetchedAt": "2026-12-19T11:07+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
-  "6afe9beb95131d72027e040c": {
-   "title": "ANALİZ- Günlük Hazine Bülteni (Gedik Yatırım)",
-   "broker": "Gedik Yatırım",
-   "date": "2026-11-19T09:49",
-   "url": "https://www.foreks.com/haber/detay/6afe9beb95131d72027e040c/FRKS/tr/analiz-gunluk-hazine-bulteni-gedik-yatirim-19-11-26/",
-   "codes": [],
-   "file": "https://news-files.foreks.com/attachment/2026-11-19/46a23bbf8a1345678e76452ef94ee8fb_19112026.pdf"
-  },
   "6affe6c9333e6b7995ff4cf9": {
    "title": "ANALİZ- Günlük Hazine Bülteni (Gedik Yatırım)",
    "broker": "Gedik Yatırım",
