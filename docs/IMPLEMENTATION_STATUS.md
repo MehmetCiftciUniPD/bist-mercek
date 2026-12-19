@@ -527,6 +527,13 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-19 06:21 UTC (scheduled; health only)
+
+- No scheduled run in either repository since BIST 00:54 and ABD 01:29 UTC: GitHub fired none of BIST's 02:23 (night),
+  05:07 (saturday), 01:47, 03:47 and 05:47 triggers, nor ABD's two-hourly ones. Workflows are active; githubstatus.com
+  reports Actions operational. Both live sites show 2026-12-17; the 12-18 data is on BIST main (MADP detail is redone
+  by the next duty run), ABD's close waits for its next run. A manual dispatch needs the owner; asked.
+
 ## Round 2026-12-19 03:21 UTC (scheduled; health only)
 
 - ABD runs at 01:24 and 01:29 UTC failed by design: Yahoo returned the 2026-12-18 bar unpriced for most members, and
