@@ -527,6 +527,15 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-19 03:21 UTC (scheduled; health only)
+
+- ABD runs at 01:24 and 01:29 UTC failed by design: Yahoo returned the 2026-12-18 bar unpriced for most members, and
+  `prices.fresh_unpriced` stopped before writing anything (less than 13 h after the close), so the duty stays for the
+  next trigger. At 03:25 Yahoo returned the bar priced here (AAPL 337.76, SPY 727.39).
+- No trigger fired between 01:29 and 03:40 UTC in either repository (ABD :29 and BIST :47 slots dropped or late).
+  Both live sites still show 12-17; BIST's night duty (slot 02:23) and ABD's close are due at the next trigger.
+- Nothing changed in code.
+
 ## Round 2026-12-19 00:21 UTC (scheduled; health; ABD publish)
 
 - Health: GitHub dropped BIST's 22:47 trigger and ABD's 22:17 and 22:29 ones; both live sites show 2026-12-17.
