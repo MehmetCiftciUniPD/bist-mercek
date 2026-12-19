@@ -527,6 +527,14 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-19 21:21 UTC (scheduled; Kripto founder seed checked)
+
+- Health: BIST 17:55 and ABD 18:41 UTC runs succeeded; health on main's data 34/34.
+- Wikipedia answered again (slowly). 17 seed entries named English Wikipedia articles that do not exist (Arbitrum, Sui,
+  MakerDAO, Internet Computer and others; checked against "Bitcoin" as a control), so they could never pass the check.
+  Removed from `crypto-founders-seed.json` (38 -> 21). Coverage unchanged (37 of 159 coins, 61 people); unverified 34 -> 0.
+- Next: after the night duty, check the live Kripto sections (`KRIPTO_LIVE=yes` smoke).
+
 ## Round 2026-12-19 18:21 UTC (scheduled; health only)
 
 - BIST 17:55 UTC run succeeded (no duty due; plan job only); ABD 14:26 succeeded. Health on main's data 34/34. The
