@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-19T00:17+03:00",
+ "generatedAt": "2026-12-19T11:07+03:00",
  "asOf": "2026-12-18",
  "sources": [
   "KAP pay geri alım bildirimleri"
@@ -17016,7 +17016,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:10",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713835"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713835",
+   "ratio": 0.75698
   },
   "1713836": {
    "codes": [
@@ -17025,7 +17026,9 @@
    "kind": "islem",
    "date": "2026-12-18T18:10",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713836"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713836",
+   "ratio": null,
+   "cap": 17500000.0
   },
   "1713838": {
    "codes": [
@@ -17034,7 +17037,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:11",
    "summary": "Pay Geri Alım Programı Kapsamında Gerçekleştirilen İşlemler Hk.",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713838"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713838",
+   "ratio": 6.4688
   },
   "1713841": {
    "codes": [
@@ -17043,7 +17047,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:12",
    "summary": "18.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713841"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713841",
+   "ratio": 1.438
   },
   "1713842": {
    "codes": [
@@ -17052,7 +17057,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:13",
    "summary": "18.12.2026 tarihi Pay Geri Alım İşlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713842"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713842",
+   "ratio": null
   },
   "1713845": {
    "codes": [
@@ -17061,7 +17067,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:16",
    "summary": "18.12.2026 Tarihli Pay Geri Alım İşlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713845"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713845",
+   "ratio": 1.44466
   },
   "1713850": {
    "codes": [
@@ -17070,7 +17077,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:16",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713850"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713850",
+   "ratio": null
   },
   "1713852": {
    "codes": [
@@ -17079,7 +17087,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:17",
    "summary": "18 Aralık 2026 Tarihinde Geri Alınan Paylar Hk.",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713852"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713852",
+   "ratio": null
   },
   "1713856": {
    "codes": [
@@ -17088,7 +17097,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:20",
    "summary": "18.12.2026 tarihli pay geri alım işlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713856"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713856",
+   "ratio": 0.6
   },
   "1713857": {
    "codes": [
@@ -17097,7 +17107,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:20",
    "summary": "18.12.2026 Tarihli Pay Geri Alım İşlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713857"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713857",
+   "ratio": 0.07576
   },
   "1713858": {
    "codes": [
@@ -17106,7 +17117,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:21",
    "summary": "18.12.2026 Tarihli Pay Geri Alım İşlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713858"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713858",
+   "ratio": 3.38
   },
   "1713860": {
    "codes": [
@@ -17115,7 +17127,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:24",
    "summary": "Pay Geri Alım İşlemi",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713860"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713860",
+   "ratio": 0.24042
   },
   "1713863": {
    "codes": [
@@ -17124,7 +17137,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:26",
    "summary": "Pay Geri Alım İşlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713863"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713863",
+   "ratio": 2.08797
   },
   "1713869": {
    "codes": [
@@ -17133,7 +17147,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:31",
    "summary": "18.12.2026 tarihli pay geri alım işlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713869"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713869",
+   "ratio": 2.53
   },
   "1713871": {
    "codes": [
@@ -17142,7 +17157,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:31",
    "summary": "18.12.2026 Tarihli Pay Geri Alım İşlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713871"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713871",
+   "ratio": 3.6913
   },
   "1713872": {
    "codes": [
@@ -17151,7 +17167,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:31",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713872"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713872",
+   "ratio": 7.4371
   },
   "1713875": {
    "codes": [
@@ -17160,7 +17177,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:31",
    "summary": "18.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713875"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713875",
+   "ratio": null
   },
   "1713877": {
    "codes": [
@@ -17169,7 +17187,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:32",
    "summary": "18.12.2026 Tarihli Pay Geri Alım İşlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713877"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713877",
+   "ratio": 4.8812
   },
   "1713880": {
    "codes": [
@@ -17178,7 +17197,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:39",
    "summary": "18.12.2026 Tarihli Pay Geri Alım İşlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713880"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713880",
+   "ratio": 1.09
   },
   "1713882": {
    "codes": [
@@ -17187,7 +17207,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:40",
    "summary": "Pay Geri Alım42",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713882"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713882",
+   "ratio": 6.241
   },
   "1713886": {
    "codes": [
@@ -17196,7 +17217,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:48",
    "summary": "18.12.2026 Tarihli Pay Geri Alım İşlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713886"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713886",
+   "ratio": null
   },
   "1713887": {
    "codes": [
@@ -17205,7 +17227,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:49",
    "summary": "18.12.2026 Tarihli Pay Geri Alım İşlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713887"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713887",
+   "ratio": 2.49
   },
   "1713888": {
    "codes": [
@@ -17214,7 +17237,8 @@
    "kind": "islem",
    "date": "2026-12-18T18:49",
    "summary": "18.12.2026 Tarihli Pay Geri Alım İşlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713888"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713888",
+   "ratio": 2.3633
   },
   "1713891": {
    "codes": [
