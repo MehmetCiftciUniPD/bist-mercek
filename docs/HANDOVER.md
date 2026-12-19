@@ -2,6 +2,21 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-19 · Claude Code · Kripto: new coins and founders
+
+- Owner asked for the founder content and new-coin discovery planned on the Kripto page. Two scripts, both on the night
+  duty after `crypto.py` (one workflow step, 30 minutes, each keeps its previous file on failure):
+  `research/crypto-new.py` → `data/crypto-new.json` and `research/crypto-founders.py` → `data/crypto-founders.json`
+  (both committed; `site.py` strips their caches from the site copies). See docs/KRIPTO.md.
+- New coins are a screening list with risk notes (young, low float, deep fall, thin volume, small cap), not a score or
+  a signal. Stablecoins, wrapped, tokenized stocks, funds and treasuries are excluded by category, and coins pegged to
+  1 USD by price. Do not add rankings or buy wording.
+- Founders come only from Wikidata (CC0) and a hand-made seed (`research/crypto-founders-seed.json`) whose names must
+  pass a check against the English Wikipedia article text. When editing the seed, use the founder names the article
+  states; a name that fails the check is not published. CoinPaprika's free API was rejected: its licence is personal use.
+- The page code is in `site/static/kripto.js` (pure helpers exported and tested in `kripto.test.cjs`); external links
+  go through `safeUrl` (http/https only) and open with `noopener noreferrer nofollow`.
+
 ## 2026-12-17 · Claude Code · Kripto page (technical analysis)
 
 - Owner asked for a third page: crypto, technical analysis first; founder content and new-coin discovery later.

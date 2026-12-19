@@ -566,6 +566,16 @@ def main():
                 (crypto_out / f.name).write_bytes(f.read_bytes())
     else:
         (OUT / 'crypto.json').unlink(missing_ok=True)
+    # New coins and founders (kripto.html): committed files without their caches (listing days, CoinGecko ids,
+    # Wikipedia checks, raw Wikidata), which are for crypto-new.py and crypto-founders.py only.
+    for name, keep_out in (('crypto-new.json', ('listed', 'gecko', 'meta', 'skipped')),
+                           ('crypto-founders.json', ('checks', 'wikidata', 'wikidataOthers', 'unverified'))):
+        src = DATA / name
+        if src.exists():
+            doc = {k: v for k, v in json.loads(src.read_text(encoding='utf-8')).items() if k not in keep_out}
+            (OUT / name).write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        else:
+            (OUT / name).unlink(missing_ok=True)
     page = page.replace('<!-- MADP_NAV -->', '<a class="madp-nav" href="madp.html">Markov yön araştırması</a>' if link else '')
     (OUT / 'index.html').write_text(HEAD + page.replace('<!-- MADP_LINK -->', link) + '</body></html>', encoding='utf-8')
     (OUT / '.nojekyll').write_text('', encoding='utf-8')

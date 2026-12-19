@@ -1,7 +1,7 @@
 # Kripto teknik analiz (kripto.html)
 
 The third page of the site. It is descriptive technical analysis of liquid coins. It does not test signals, does not
-forecast and is not advice. Founder content and new-coin discovery are planned next and are not built yet.
+forecast and is not advice. Two further sections: new coins (`crypto-new.py`) and founders (`crypto-founders.py`).
 
 ## Data
 
@@ -44,9 +44,61 @@ the previous 55-day high or below the previous 55-day low, RSI above 70 or below
 width at its lowest in 120 days (squeeze). Trend label: up when close > SMA 50 > SMA 200, down when close < SMA 50 < SMA 200, otherwise
 mixed; "short" without 200 bars.
 
+## New coins (`research/crypto-new.py`, `data/crypto-new.json`, version `crypto-new@1`)
+
+A screening list, not a recommendation. It runs on the night duty after `crypto.py`.
+
+- Binance: every spot USDT pair in TRADING status. The listing day is the date of the pair's first daily kline
+  (`startTime=0`); listing days are cached in the file, so only new pairs are read. Pairs listed in the last 180 days
+  are kept when a CoinGecko coin with the same symbol is within 5% of Binance's last price (the `crypto.py` rule).
+  Without such a coin the pair is skipped, so its market data are never guessed.
+- CoinGecko top 500: a coin whose all-time high and low both fall in the last 180 days has a short history. It is
+  kept when its exchange series (Binance, else Bybit, OKX, KuCoin, Gate, with the same 5% match) also starts in the
+  window.
+- Excluded:
+  - the `crypto.py` categories (crypto.json's weekly lists);
+  - the coin's own CoinGecko categories (`/coins/{id}`, cached 30 days, because a stock token listed this week is not
+    in last week's list), including tokenized funds, treasuries and ETFs;
+  - coins whose every close is within 2% of 1 USD.
+- An older coin new to Binance is marked `seenSince`/older when CoinGecko's all-time high or low is more than 30 days
+  before the listing.
+- Per coin:
+  - listing day and age;
+  - return since the first open;
+  - highest close and the fall from it;
+  - 7 and 30-day returns;
+  - 30-day volatility (21 or more bars);
+  - 7-day mean traded value;
+  - market cap, fully diluted value and the circulating share of supply;
+  - CoinGecko categories, homepage, GitHub and whitepaper links.
+- Notes: under 30 days old; under 25% of supply circulating; more than 50% below its highest close; daily traded value
+  under 1 M USDT; market cap under 50 M USD. These are facts to read, not a score.
+- A failed run keeps the previous file. More than 20% of first-kline reads failing stops the run.
+
+## Founders (`research/crypto-founders.py`, `data/crypto-founders.json`, version `crypto-founders@1`)
+
+Sourced facts, no judgement and no score. Coins come from `crypto.json` and `crypto-new.json`.
+
+- Wikidata (CC0, one SPARQL query): coins with a CoinMarketCap id (P5777); their founders (P112), creators (P170) or
+  inventors (P61), or the founders of the organisation that develops or owns them (P178, P127). For each founder,
+  everything else they founded (P112, the track record). Projects that are already one of the person's coins, or
+  that coin's company, are not repeated.
+- `research/crypto-founders-seed.json` (hand-made, keyed by CoinGecko id): founders as an English Wikipedia article
+  names them, for coins Wikidata has none for. Every name is checked against the article text (Wikipedia API extract).
+  The name must appear within 250 characters of a founding verb. A name that fails is not published (`unverified`, not
+  in the site copy).
+  - Checks are reused for 30 days. A throttled fetch keeps the previous check; a check that found no article is asked
+    again on the next run.
+  - Wikimedia asks for an identifying User-Agent: the site URL is used, never an e-mail address.
+- People are matched across coins by name, so one person shows every coin they founded on the page (the "N proje"
+  badge). Pseudonyms (Satoshi Nakamoto) are marked.
+- No record is not the same as an anonymous team; the page says so.
+- A Wikidata failure keeps the previous Wikidata part.
+
 ## Files
 
-- `data/crypto.json` (index, about 80 KB) is committed.
+- `data/crypto.json` (index, about 80 KB), `data/crypto-new.json` and `data/crypto-founders.json` are committed. The site
+  copies drop the caches (`listed`, `gecko`, `meta`, `skipped`; `checks`, `wikidata`, `wikidataOthers`, `unverified`).
 - `data/crypto/<SYM>.json` (365 days of OHLCV plus indicator series, about 5 MB in total) is gitignored.
   `publish-site.sh` restores published files with `crypto_merge.py` when their version and date match the index.
   `crypto` is in the publish guard's directory list.
@@ -59,7 +111,7 @@ currency. The indicators describe the past; no rule here was tested for profit.
 ## Test
 
 ```sh
-python3 -m pytest -q tests/test_crypto.py
+python3 -m pytest -q tests/test_crypto.py tests/test_crypto_new.py tests/test_crypto_founders.py
 node tests/frontend/kripto.test.cjs
 python3 tests/crypto_fixture.py /tmp/kripto-input && cp site/static/kripto.* site/static/madp.css site/static/icon.svg /tmp/kripto-input/
 python3 -m http.server 8803 -d /tmp/kripto-input   # then: BASE_URL=http://127.0.0.1:8803 node tests/frontend/kripto-smoke.cjs

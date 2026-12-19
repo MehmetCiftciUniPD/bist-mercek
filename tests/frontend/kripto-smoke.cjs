@@ -34,6 +34,31 @@ const live = process.env.KRIPTO_LIVE === 'yes';
       const box = await p.locator('#chart svg').boundingBox();
       await p.mouse.move(box.x + box.width * .3, box.y + box.height * .3);
       assert.match(await p.locator('#readout').innerText(), /\d{2}\.\d{2}\.\d{4}/);
+      // Founders of the open coin, new coins and the people table
+      await p.waitForFunction(() => !/yükleniyor/i.test(document.querySelector('#founders').innerText));
+      if (!live) {
+        await p.goto(base + '/kripto.html#ETH');
+        await p.waitForSelector('#founders ul.founders');
+        assert.match(await p.locator('#founders').innerText(), /Vitalik Buterin[\s\S]*Bitcoin Magazine/);
+        assert.equal(await p.locator('#newList tbody tr').count(), 2);
+        assert.equal(await p.locator('#peopleList tbody tr').count(), 4);
+        await p.locator('#peopleMulti').check();
+        assert.equal(await p.locator('#peopleList tbody tr').count(), 2, 'Vitalik (2 projects) and Gavin Wood (2 coins)');
+        await p.selectOption('#newKind', 'older');
+        assert.equal(await p.locator('#newList tbody tr').count(), 1);
+        assert.equal(await p.locator('a[href^="javascript"]').count(), 0, 'unsafe links are not rendered');
+        assert.equal(await p.locator('#newList img, #newList b:not(:has(*)) script, script:not([src])').count(), 0, 'names are escaped');
+        assert.equal(await p.evaluate(() => window.__xss === undefined), true);
+        await p.selectOption('#newKind', '');
+        await p.locator('#newList button[data-sym="NEW"]').click();
+        await p.waitForFunction(() => /NEW\/USDT/.test(document.querySelector('#coinTitle').innerText));
+        await p.locator('#ticker').fill('MNT'); await p.locator('#ticker').dispatchEvent('change');
+        await p.waitForFunction(() => /MNT/.test(document.querySelector('#coinTitle').innerText));
+        assert.equal(await p.locator('#founders script').count(), 0);
+      } else {
+        assert.ok(await p.locator('#peopleList tbody tr').count() >= 10, 'founders');
+        assert.ok(await p.locator('#newList tbody tr').count() >= 1, 'new coins');
+      }
       await p.click('#theme');
       assert.equal(await p.evaluate(() => document.documentElement.classList.contains('light')), true);
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width, 'no horizontal page scroll');

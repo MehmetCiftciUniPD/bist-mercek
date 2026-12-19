@@ -186,6 +186,19 @@ jobs:
         run: |
           pip install -q numpy pandas || true
           python research/crypto.py
+      - name: Yeni coinler ve kurucular
+        # After the crypto step: new-coin discovery reads crypto.json's category lists, founders read both coin lists.
+        # The first run reads every Binance pair's first bar (cached afterwards in crypto-new.json). Each script keeps the
+        # previous file when it fails, so one failing does not skip the other.
+        if: needs.plan.outputs.night == 'true' || hashFiles('data/crypto-new.json') == '' || hashFiles('data/crypto-founders.json') == ''
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          rc=0
+          timeout -k 30 20m python research/crypto-new.py || rc=$?
+          timeout -k 30 8m python research/crypto-founders.py || rc=$?
+          [ "$rc" = 0 ] || echo "::warning::Yeni coin ya da kurucu betiği başarısız oldu (çıkış $rc)."
+          exit $rc
       - name: Markov yön araştırması (BIST ve ABD)
         # Every BIST stock (daily cache) and the S&P 500 + Nasdaq universe (Yahoo): about 40 minutes in CI, so only on the
         # duties that follow a completed session. Night (02:23 UTC) sees both markets' last close; close (16:40) BIST's.
@@ -287,7 +300,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Add each file that exists: one missing path (notify-state.json before Telegram is set up)
           # makes a single `git add` fail and nothing gets committed.
-          for f in data/crypto.json data/madp.json data/madp-panel.json data/madp-ledger data/ai-analyses.json data/ai-analyses.meta.json data/market-latest.json data/scorecard.json data/price-history.json data/price-history-gaps.json data/price-history-gaps.meta.json data/smc-summary.json data/benchmarks.json data/buybacks.json data/fund-transfers.json data/fund-holdings.json data/insider-trades.json data/daily-summary.json data/market-events.json data/spk-actions.json data/broker-reports.json data/broker-reports.meta.json data/broker-calls.json data/broker-calls.meta.json data/foreks-reports.json data/foreign-ratios.json data/broker-scorecard.json data/health.json data/takas.json data/foreign-flows.json data/quant.json data/liquidity.json data/screens.json data/signal-lab.json data/event-study.json data/event-study-events.csv data/event-study-codebook.json data/panel.json data/panel-observations.csv data/macro-lp.json data/tr-macro.json data/price-anomalies.json data/statement-registry.json data/history.json data/statement-updates.json data/validation-report.json data/data-confidence.json data/share-history.json data/splits.json data/notify-state.json data/run-plan.json; do
+          for f in data/crypto.json data/crypto-new.json data/crypto-founders.json data/madp.json data/madp-panel.json data/madp-ledger data/ai-analyses.json data/ai-analyses.meta.json data/market-latest.json data/scorecard.json data/price-history.json data/price-history-gaps.json data/price-history-gaps.meta.json data/smc-summary.json data/benchmarks.json data/buybacks.json data/fund-transfers.json data/fund-holdings.json data/insider-trades.json data/daily-summary.json data/market-events.json data/spk-actions.json data/broker-reports.json data/broker-reports.meta.json data/broker-calls.json data/broker-calls.meta.json data/foreks-reports.json data/foreign-ratios.json data/broker-scorecard.json data/health.json data/takas.json data/foreign-flows.json data/quant.json data/liquidity.json data/screens.json data/signal-lab.json data/event-study.json data/event-study-events.csv data/event-study-codebook.json data/panel.json data/panel-observations.csv data/macro-lp.json data/tr-macro.json data/price-anomalies.json data/statement-registry.json data/history.json data/statement-updates.json data/validation-report.json data/data-confidence.json data/share-history.json data/splits.json data/notify-state.json data/run-plan.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then

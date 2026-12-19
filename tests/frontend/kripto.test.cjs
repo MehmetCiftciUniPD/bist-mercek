@@ -46,4 +46,39 @@ assert.ok(!/class="s200" d="[ML]/.test(k.chart(s, 180)), 'a missing 200-day aver
 assert.equal(k.hoverIndex(s, 90, 0), n - 90);
 assert.equal(k.hoverIndex(s, 90, 1), n - 1);
 assert.equal(k.hoverIndex(s, 365, .5), Math.floor(n / 2));
+// New coins and founders
+assert.equal(k.safeUrl('https://ton.org/'), 'https://ton.org/');
+assert.equal(k.safeUrl('javascript:alert(1)'), null);
+assert.equal(k.safeUrl('https://a.org/"onmouseover="x'), null);
+assert.equal(k.extLink('javascript:alert(1)', 'x'), '');
+assert.equal(k.extLink('https://a.org/?q=<b>', 'x'), '', 'a URL with markup is not linked');
+assert.equal(k.extLink('https://a.org/x?y=1&z=2', '<i>'), '<a href="https://a.org/x?y=1&amp;z=2" target="_blank" rel="noopener noreferrer nofollow">&lt;i&gt;</a>');
+assert.equal(k.noteLabels({ notes: ['young', 'thin', 'bogus'] }, { young: 30, thin: 1e6 }).map(n => n.k).join(), 'young,thin');
+assert.match(k.noteLabels({ notes: ['lowFloat'] }, { lowFloat: .25 })[0].text, /%25/);
+const nc = [
+  { sym: 'MON', name: 'Monad', listed: '2026-12-02', cap: 2e8, sinceListing: .06, fromHigh: -.1, seenSince: '2025-11-26' },
+  { sym: 'PREDICT', name: 'Predict.fun', listed: '2026-12-11', cap: 1.2e8, sinceListing: 1.6, fromHigh: -.2, seenSince: null },
+  { sym: 'bad sym', name: 'x', listed: '2026-12-12' },
+];
+assert.equal(k.newRows(nc).map(c => c.sym).join(), 'PREDICT,MON');
+assert.equal(k.newRows(nc, { kind: 'older' }).map(c => c.sym).join(), 'MON');
+assert.equal(k.newRows(nc, { kind: 'new' }).map(c => c.sym).join(), 'PREDICT');
+assert.equal(k.newRows(nc, { sort: 'cap' })[0].sym, 'MON');
+assert.equal(k.newRows(nc, { q: 'pred' }).map(c => c.sym).join(), 'PREDICT');
+const F = {
+  coins: { ripple: [{ name: 'Ripple', human: false, source: 'wikidata', url: 'https://www.wikidata.org/wiki/Q1' }, { name: 'Jed McCaleb', human: true, via: 'Ripple', source: 'wikidata', wiki: 'https://en.wikipedia.org/wiki/Jed_McCaleb' }],
+    stellar: [{ name: 'Jed McCaleb', human: true, source: 'wikipedia', url: 'https://en.wikipedia.org/wiki/Stellar' }], bitcoin: [{ name: 'Satoshi Nakamoto', human: true, pseudonym: true, source: 'wikipedia', url: 'javascript:x' }] },
+  people: { jedmccaleb: { name: 'Jed McCaleb', coins: ['ripple', 'stellar'], others: [{ name: 'Mt. Gox', qid: 'Q9' }] },
+    satoshinakamoto: { name: 'Satoshi Nakamoto', coins: ['bitcoin'], others: [] } },
+};
+const jed = k.foundersOf('stellar', F)[0];
+assert.equal(jed.also.map(a => a.coin || a.name).join(), 'ripple,Mt. Gox');
+assert.equal(k.foundersOf('ripple', F)[0].human, false);
+assert.equal(k.foundersOf('bitcoin', F)[0].url, null, 'an unsafe source URL is dropped');
+assert.equal(k.foundersOf('bitcoin', F)[0].pseudonym, true);
+assert.equal(k.foundersOf('dogecoin', F).length, 0);
+const idx = { ripple: { sym: 'XRP', rank: 6 }, stellar: { sym: 'XLM', rank: 20 }, bitcoin: { sym: 'BTC', rank: 1 } };
+assert.equal(k.peopleRows(F, idx).map(p => p.name).join(), 'Jed McCaleb,Satoshi Nakamoto');
+assert.equal(k.peopleRows(F, idx, { min: 2 }).map(p => p.name).join(), 'Jed McCaleb');
+assert.equal(k.peopleRows(F, idx, { q: 'btc' }).map(p => p.name).join(), 'Satoshi Nakamoto');
 console.log('kripto tests passed');

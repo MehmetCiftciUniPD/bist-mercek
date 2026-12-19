@@ -25,5 +25,18 @@ ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:5px 0;border-bot
 #list button{border:0;background:none;color:var(--accent);font-weight:bold;padding:0 4px 0 0}#list .name{color:var(--muted);font:13px 'IBM Plex Sans',system-ui,sans-serif}
 #list td.sig{font:13px 'IBM Plex Sans',system-ui,sans-serif}.count{margin-left:auto;font-size:14px;color:var(--muted)}
 .dash{color:var(--muted)}
+.muted{color:var(--muted)}.note{font-size:13px;color:var(--muted);max-width:80ch}.src{font-size:12px;color:var(--muted);margin-top:4px}
+ul.founders li small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+button.link{border:0;background:none;color:var(--accent);padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+#newList button,#peopleList button.link{border:0;background:none;color:var(--accent);font-weight:bold;padding:0 4px 0 0}#newList .name{color:var(--muted);font:13px 'IBM Plex Sans',system-ui,sans-serif}
+#newList small,#peopleList small{color:var(--muted);font-size:12px}
+#newList td.notes{white-space:normal;min-width:180px;max-width:220px;line-height:1.9}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:0 5px;font:12px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--muted);white-space:nowrap}.tag.old{border-color:var(--accent);color:var(--accent)}
+button.link{text-align:left}
+#newList td.who{max-width:160px}#newList small.links{font:12px 'IBM Plex Sans',system-ui,sans-serif;white-space:nowrap}
+#newList td.who,#peopleList td{font:13px/1.4 'IBM Plex Sans',system-ui,sans-serif;white-space:normal}
+#peopleList td{min-width:140px}
+table.mixed th.t,table.mixed td.t{text-align:left}
+.badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:3px;padding:0 5px;font-size:12px;margin-left:4px}
 @media(max-width:940px){.grid.wide{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.top .mkt{order:3}}
-@media(max-width:540px){.fact b{font-size:17px}.fact{padding:8px}#list .name{display:none}.count{margin-left:0}}
+@media(max-width:540px){.fact b{font-size:17px}.fact{padding:8px}#list .name,#newList .name{display:none}.count{margin-left:0}}

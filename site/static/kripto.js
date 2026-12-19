@@ -122,11 +122,55 @@ function hoverIndex(s, days, fraction) {
 }
 
 // --- page -------------------------------------------------------------------------------------
+// --- new coins and founders (data/crypto-new.json, data/crypto-founders.json) ---------------------------------
+const EXCHANGE = { binance: 'Binance', bybit: 'Bybit', okx: 'OKX', kucoin: 'KuCoin', gate: 'Gate' };
+function safeUrl(u) { return typeof u === 'string' && /^https?:\/\/[^\s"<>]+$/.test(u) ? u : null; }
+function extLink(u, text) { const x = safeUrl(u); return x ? `<a href="${esc(x)}" target="_blank" rel="noopener noreferrer nofollow">${esc(text)}</a>` : ''; }
+// Risk notes of a new coin, in the order of research/crypto-new.py notes(); th = the file's thresholds
+function noteLabels(row, th = {}) {
+  const L = {
+    young: `${th.young ?? 30} günden yeni`,
+    lowFloat: `dolaşımdaki arz %${fmt((th.lowFloat ?? .25) * 100, 0)}’in altında`,
+    deep: `listelenmeden sonraki zirvesinin %${fmt(-(th.deep ?? -.5) * 100, 0)}+ altında`,
+    thin: `günlük hacim ${money(th.thin ?? 1e6)} altında`,
+    small: `piyasa değeri ${money(th.small ?? 5e7)} altında`,
+  };
+  const S = { young: 'çok yeni', lowFloat: 'az dolaşım', deep: 'sert düşüş', thin: 'ince hacim', small: 'küçük' };
+  return (row.notes || []).filter(k => L[k]).map(k => ({ k, text: L[k], short: S[k] }));
+}
+function newRows(coins, { kind = '', q = '', sort = 'listed' } = {}) {
+  const needle = q.trim().toLowerCase();
+  const rows = (coins || []).filter(c => SYM.test(c.sym)
+    && (!kind || (kind === 'older' ? !!c.seenSince : !c.seenSince))
+    && (!needle || c.sym.toLowerCase().includes(needle) || String(c.name).toLowerCase().includes(needle)));
+  const key = { listed: c => c.listed || '', cap: c => c.cap ?? -Infinity, since: c => c.sinceListing ?? -Infinity, fromHigh: c => c.fromHigh ?? -Infinity }[sort] || (c => c.listed || '');
+  return rows.sort((a, b) => { const x = key(a), y = key(b); return x < y ? 1 : x > y ? -1 : 0; });
+}
+// Founders of one coin with each person's other projects: [{name, url, via, pseudonym, source, also: [...]}]
+function foundersOf(id, F) {
+  const list = (F && F.coins && F.coins[id]) || [];
+  const key = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  return list.map(p => {
+    const rec = (F.people || {})[key(p.name)];
+    const also = rec ? [...rec.coins.filter(c => c !== id).map(c => ({ coin: c })), ...rec.others.map(o => ({ name: o.name, coin: o.coin || null }))] : [];
+    return { name: p.name, url: safeUrl(p.wiki || p.url), via: p.via || null, pseudonym: !!p.pseudonym, human: p.human !== false, source: p.source, also };
+  });
+}
+// People table: founders with at least `min` projects (coins on the page plus other Wikidata foundings)
+function peopleRows(F, coinIndex, { min = 1, q = '' } = {}) {
+  const needle = q.trim().toLowerCase();
+  return Object.values((F && F.people) || {}).map(p => ({ ...p, n: p.coins.length + p.others.length }))
+    .filter(p => p.n >= min && (!needle || p.name.toLowerCase().includes(needle) || p.coins.some(c => (coinIndex[c]?.sym || '').toLowerCase().includes(needle))))
+    .sort((a, b) => b.n - a.n || (coinIndex[a.coins[0]]?.rank ?? 1e9) - (coinIndex[b.coins[0]]?.rank ?? 1e9) || a.name.localeCompare(b.name, 'tr'));
+}
+
 function boot(data) {
   if (data?.version !== 'crypto@1' || !Array.isArray(data.coins) || !data.coins.length) throw Error('missing data');
   const el = id => document.getElementById(id);
   const coins = data.coins.filter(c => SYM.test(c.sym)), bySym = Object.fromEntries(coins.map(c => [c.sym, c]));
   const cache = {};
+  let F = null, N = null;                       // crypto-founders.json, crypto-new.json (loaded after the list)
+  const coinIndex = Object.fromEntries(coins.map(c => [c.id, { sym: c.sym, name: c.name, rank: c.rank, ta: true }]));
   let sym = bySym[decodeURIComponent(location.hash.slice(1)).toUpperCase()] ? decodeURIComponent(location.hash.slice(1)).toUpperCase() : (bySym.BTC ? 'BTC' : coins[0].sym);
   let days = 180, detail = null, show = { sma: true, bb: true };
   const mk = data.market || {}, br = data.breadth || {}, fg = mk.fearGreed || [];
@@ -168,6 +212,7 @@ function boot(data) {
     el('coinTitle').textContent = `${c.name} (${sym}/USDT)`;
     el('coinLine').innerHTML = `Kapanış <b class="num">${esc(price(c.close))}</b> · 1 gün ${pct(c.r1)} · 7 gün ${pct(c.r7)} · 30 gün ${pct(c.r30)}${has(c.rank) ? ` · piyasa değerinde ${c.rank}. sıra (${money(c.cap)})` : ''}`;
     el('summary').innerHTML = summaryTable(c);
+    el('founders').innerHTML = founderBlock(c.id);
     el('signals').innerHTML = c.signals?.length ? `<ul class="plain">${c.signals.map(x => `<li><span class="num">${date(x.d)}</span> <span class="${signalClass(x.k)}">${esc(SIGNAL[x.k] || x.k)}</span></li>`).join('')}</ul>` : '<p>Son 30 günde klasik grafik olayı yok.</p>';
     for (const b of el('periods').children) b.setAttribute('aria-pressed', String(+b.dataset.days === days));
     if (detail === null) { el('chart').innerHTML = '<p>Grafik yükleniyor…</p>'; return; }
@@ -180,6 +225,63 @@ function boot(data) {
       if (f >= 0 && f <= 1) readout(hoverIndex(detail, days, f));
     });
     svg.addEventListener('pointerleave', () => readout(detail.d.length - 1));
+  }
+  function coinRef(id, text) {
+    const x = coinIndex[id];
+    if (!x) return esc(text || id);
+    const name = text || x.name;
+    const label = String(name).toUpperCase() === x.sym ? esc(x.sym) : `${esc(name)} (${esc(x.sym)})`;
+    return x.ta && bySym[x.sym] ? `<button type="button" class="link" data-sym="${esc(x.sym)}">${label}</button>` : label;
+  }
+  function founderBlock(id) {
+    if (F === null) return '<p class="muted">Kurucu bilgisi yükleniyor…</p>';
+    if (!F) return '<p class="muted">Kurucu verisi yüklenemedi.</p>';
+    const list = foundersOf(id, F);
+    if (!list.length) return '<p class="muted">Wikidata’da ya da doğrulanmış bir Wikipedia kaydında bu coinin kurucusu yok. Kayıt olmaması ekibin anonim olduğu anlamına gelmez.</p>';
+    const items = list.map(p => {
+      const name = p.url ? extLink(p.url, p.name) : esc(p.name);
+      const tags = [!p.human ? 'kuruluş' : '', p.via && p.human ? esc(p.via) + ' kurucusu' : '', p.pseudonym ? 'takma ad' : ''].filter(Boolean);
+      const also = p.also.length ? `<small>Kurduğu diğer projeler: ${p.also.map(a => a.coin ? coinRef(a.coin, a.name) : esc(a.name)).join(', ')}</small>` : '';
+      return `<li>${name}${tags.length ? ` <span class="muted">(${tags.join(', ')})</span>` : ''}${also}</li>`;
+    }).join('');
+    const src = [...new Set(list.map(p => p.source))].map(x => x === 'wikidata' ? 'Wikidata' : 'Wikipedia').join(' ve ');
+    return `<ul class="plain founders">${items}</ul><p class="src">Kaynak: ${src}.</p>`;
+  }
+  function drawNew() {
+    if (!N) { el('newList').innerHTML = `<p class="muted">${N === null ? 'Yükleniyor…' : 'Yeni coin verisi yüklenemedi.'}</p>`; return; }
+    const rows = newRows(N.coins, { kind: el('newKind').value, q: el('newFilter').value, sort: el('newSort').value });
+    el('newCount').textContent = `${rows.length} / ${N.coins.length} coin`;
+    const th = N.thresholds || {};
+    el('newList').innerHTML = rows.length ? `<table class="mixed"><thead><tr><th class="t">Coin</th><th class="t">Borsa · listelenme</th><th>Piyasa değeri · dolaşımda</th><th>Listelenmeden beri</th><th>Zirveden</th><th>30 gün</th><th>Günlük hacim</th><th class="t">Kurucular</th><th class="t">Dikkat</th></tr></thead><tbody>${rows.map(c => {
+      const fs = F ? foundersOf(c.id, F) : [];
+      const notes = noteLabels(c, th).map(n => `<span class="tag" title="${esc(n.text)}">${esc(n.short)}</span>`).join(' ');
+      const older = c.seenSince ? `<span class="tag old" title="${esc(EXCHANGE[c.exchange] || c.exchange)} listesine yeni girdi; CoinGecko kaydı: ${date(c.seenSince)}">eski coin</span> ` : '';
+      const dv = has(c.dv7) ? money(c.dv7) + '<br><small>7 gün ort.</small>' : has(c.dv24) ? money(c.dv24) + '<br><small>24 saat</small>' : DASH;
+      const links = [extLink(c.home, 'site'), extLink(c.github, 'GitHub'), extLink(c.paper, 'teknik belge')].filter(Boolean).join(' · ');
+      return `<tr><td class="t">${c.ta && bySym[c.sym] ? `<button type="button" data-sym="${esc(c.sym)}" aria-label="${esc(c.name)} grafiğini aç">${esc(c.sym)}</button>` : `<b>${esc(c.sym)}</b>`} <span class="name">${esc(c.name)}</span>${links ? `<br><small class="links">${links}</small>` : ''}</td>`
+        + `<td class="t">${esc(EXCHANGE[c.exchange] || c.exchange)}<br><span class="num">${date(c.listed)}</span> <small>${c.age} gün</small></td>`
+        + `<td>${money(c.cap)}<br><small>${has(c.rank) ? c.rank + '. sıra · ' : ''}${has(c.float) ? 'dolaşımda %' + fmt(c.float * 100, 0) : 'dolaşım bilinmiyor'}</small></td>`
+        + `<td>${pct(c.sinceListing, 0)}</td><td>${pct(c.fromHigh, 0)}</td><td>${pct(c.r30, 0)}</td><td>${dv}</td>`
+        + `<td class="t who">${fs.length ? fs.map(p => p.url ? extLink(p.url, p.name) : esc(p.name)).join(', ') : '<span class="muted">kayıt yok</span>'}</td>`
+        + `<td class="t notes">${notes || older ? older + notes : DASH}</td></tr>`;
+    }).join('')}</tbody></table>` : '<p>Bu süzgece uyan coin yok.</p>';
+    const ex = Object.entries(N.exchanges || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${EXCHANGE[k] || k} ${v}`).join(', ');
+    const all = noteLabels({ notes: ['young', 'lowFloat', 'deep', 'thin', 'small'] }, th);
+    el('newLegend').textContent = 'Dikkat sütunu: ' + all.map(n => `${n.short}: ${n.text}`).join('; ')
+      + '; eski coin: borsaya yeni girdi, CoinGecko kaydı listelenmeden 30 günden önce başlıyor.';
+    el('newScope').textContent = `Son ${N.newDays} gün: Binance’te listelenen coinler ve CoinGecko’nun piyasa değerine göre ilk ${N.top} coini içinde fiyat geçmişi bu kadar kısa olanlar (Binance’te ya da Bybit, OKX, KuCoin, Gate’te USDT paritesi olanlar). Borsalara göre: ${ex || '—'}. Son kapanış ${date(N.asOf)}.`;
+  }
+  function drawPeople() {
+    if (!F) { el('peopleList').innerHTML = `<p class="muted">${F === null ? 'Yükleniyor…' : 'Kurucu verisi yüklenemedi.'}</p>`; return; }
+    for (const c of N?.coins || []) if (!coinIndex[c.id]) coinIndex[c.id] = { sym: c.sym, name: c.name, rank: c.rank, ta: false };
+    const rows = peopleRows(F, coinIndex, { min: el('peopleMulti').checked ? 2 : 1, q: el('peopleFilter').value });
+    const all = Object.keys(F.people || {}).length;
+    el('peopleCount').textContent = `${rows.length} / ${all} kişi`;
+    el('peopleList').innerHTML = rows.length ? `<table class="mixed"><thead><tr><th class="t">Kurucu</th><th class="t">Bu sayfadaki coinleri</th><th class="t">Kurduğu diğer kuruluşlar ve projeler</th></tr></thead><tbody>${rows.map(p =>
+      `<tr><td class="t">${p.wiki ? extLink(p.wiki, p.name) : p.qid ? extLink('https://www.wikidata.org/wiki/' + p.qid, p.name) : esc(p.name) + (safeUrl(p.src) ? ' <small>(' + extLink(p.src, 'kaynak') + ')</small>' : '')}${p.n > 1 ? ' <span class="badge">' + p.n + ' proje</span>' : ''}</td>`
+      + `<td class="t">${p.coins.map(id => coinRef(id)).join(', ')}</td><td class="t">${p.others.length ? p.others.map(o => o.coin ? coinRef(o.coin, o.name) : esc(o.name)).join(', ') : DASH}</td></tr>`).join('')}</tbody></table>` : '<p>Bu süzgece uyan kişi yok.</p>';
+    const cov = F.coverage || {};
+    el('peopleScope').textContent = `${cov.withFounder ?? 0} / ${cov.coins ?? 0} coinde kurucu kaydı var (teknik analiz listesi ve yeni coinler). Kaynak: Wikidata (kurucu, yaratıcı, mucit; geliştiren kuruluşun kurucuları) ve kurucularını adıyla yazan İngilizce Wikipedia makaleleri. Wikipedia’dan alınan her ad, makalede “kurdu, yarattı, başlattı, geliştirdi” gibi bir fiille birlikte geçiyorsa yayımlanır.`;
   }
   function readout(i) {
     const s = detail;
@@ -201,7 +303,18 @@ function boot(data) {
       return `<tr${c.sym === sym ? ' class="active"' : ''}><td><button type="button" data-sym="${esc(c.sym)}" aria-label="${esc(c.name)} grafiğini aç">${esc(c.sym)}</button> <span class="name">${esc(c.name)}</span></td><td>${esc(price(c.close))}</td><td>${pct(c.r7)}</td><td>${pct(c.r30)}</td><td>${pct(c.r90)}</td><td>${pct(c.r365, 0)}</td><td class="${c.trend === 'up' ? 'up' : c.trend === 'down' ? 'down' : ''}">${(TREND[c.trend] || '—').replace(' eğilimi', '')}</td><td class="${rsiZone(c.rsi) === 'high' ? 'up' : rsiZone(c.rsi) === 'low' ? 'down' : ''}">${has(c.rsi) ? fmt(c.rsi, 0) : '—'}</td><td>${pct(c.vs200, 0)}</td><td>${has(c.adx) ? fmt(c.adx, 0) : '—'}</td><td>${c.sym === 'BTC' ? DASH : pct(c.rel30)}</td><td>${pct(c.athPct, 0)}</td><td class="sig">${s ? `<span class="${signalClass(s.k)}" title="${esc(SIGNAL[s.k] || s.k)}">${esc((SIGNAL[s.k] || s.k).split(':')[0].replace(/ \(.*\)$/, ''))}</span> <span class="num">${date(s.d).slice(0, 5)}</span>` : DASH}</td></tr>`;
     }).join('')}</tbody></table>` : '<p>Bu süzgece uyan coin yok.</p>';
   }
-  el('list').addEventListener('click', e => { const b = e.target.closest('button[data-sym]'); if (b) { select(b.dataset.sym); el('coinTitle').scrollIntoView({ block: 'start' }); } });
+  for (const id of ['list', 'newList', 'peopleList', 'founders']) el(id).addEventListener('click', e => { const b = e.target.closest('button[data-sym]'); if (b) { select(b.dataset.sym); el('coinTitle').scrollIntoView({ block: 'start' }); } });
+  for (const id of ['newKind', 'newSort']) el(id).addEventListener('change', drawNew);
+  el('newFilter').addEventListener('input', drawNew);
+  el('peopleMulti').addEventListener('change', drawPeople);
+  el('peopleFilter').addEventListener('input', drawPeople);
+  const load = f => fetch(f, { cache: 'no-store' }).then(r => r.ok ? r.json() : false).catch(() => false);
+  Promise.all([load('crypto-founders.json'), load('crypto-new.json')]).then(([f, n]) => {
+    F = f && f.version === 'crypto-founders@1' ? f : false;
+    N = n && n.version === 'crypto-new@1' && Array.isArray(n.coins) ? n : false;
+    drawPeople(); drawNew(); drawCoin();
+  });
+  drawNew(); drawPeople();
   for (const id of ['filter', 'trend', 'rsiZone', 'sort']) el(id).addEventListener(id === 'filter' ? 'input' : 'change', drawList);
   el('ticker').addEventListener('change', () => { const k = el('ticker').value.trim().toUpperCase(); if (bySym[k]) select(k); });
   el('periods').addEventListener('click', e => { if (e.target.dataset.days) { days = +e.target.dataset.days; drawCoin(); } });
@@ -227,4 +340,4 @@ if (typeof document !== 'undefined') {
     document.getElementById('status').textContent = 'Kripto verisi yüklenemedi. BIST ya da ABD sayfasına dönebilirsiniz.';
   });
 }
-if (typeof module !== 'undefined') module.exports = { price, pct, money, listing, chart, extent, path, hoverIndex, rsiZone, signalClass, esc, date, SIGNAL, TREND };
+if (typeof module !== 'undefined') module.exports = { price, pct, money, listing, chart, extent, path, hoverIndex, rsiZone, signalClass, esc, date, SIGNAL, TREND, safeUrl, extLink, noteLabels, newRows, foundersOf, peopleRows };

@@ -527,6 +527,18 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-19 17:45 UTC (owner request: Kripto new coins and founders)
+
+- Kripto page: "Yeni coinler" (`crypto-new.py`: Binance listings and young CoinGecko top-500 coins in the last 180 days,
+  with risk tags) and "Kurucular ve geçmişleri" (`crypto-founders.py`: Wikidata plus a seed checked against Wikipedia
+  text), and a founders block on each coin. One night-duty workflow step; both files committed. docs/KRIPTO.md.
+- Local real runs: 18 new coins (Binance 6, KuCoin 7, Gate 4, OKX 1); founders for 37 of 159 coins, 61 people.
+  Wikipedia throttled this container (HTTP 429), so 34 seed names stayed unverified here and are not published; CI
+  checks again on its first run.
+- Tests: py_compile, pytest 358 + new, every Node test, kripto smoke on the fixture at 4 widths.
+- Next: after the first night run, check the live new-coin and founder sections (`KRIPTO_LIVE=yes` smoke) and the share
+  of verified seed names.
+
 ## Round 2026-12-19 15:21 UTC (scheduled; health only)
 
 - BIST 13:36 and ABD 12:42, 14:26 UTC runs succeeded; both live sites show 2026-12-18. No code change.

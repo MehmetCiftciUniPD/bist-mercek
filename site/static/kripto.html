@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mercek • Kripto teknik analiz</title>
-<meta name="description" content="En büyük kripto paraların günlük teknik analizi: eğilim, RSI, MACD, Bollinger, ADX ve piyasa genişliği.">
+<meta name="description" content="En büyük kripto paraların günlük teknik analizi, yeni listelenen coinler ve coin kurucularının geçmişi.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="madp.css">
 <link rel="stylesheet" href="kripto.css">
@@ -34,6 +34,8 @@
 <div id="summary" class="scroll" tabindex="0" role="region" aria-label="Teknik özet"></div>
 <h3>Son 30 günün grafik olayları</h3>
 <div id="signals"></div>
+<h3>Kurucular</h3>
+<div id="founders"></div>
 </section>
 </div>
 <section aria-labelledby="listTitle"><h2 id="listTitle">Coin taraması</h2>
@@ -46,12 +48,36 @@
 </div>
 <div class="scroll" id="list" tabindex="0" role="region" aria-label="Coin taraması tablosu"></div>
 </section>
+<section aria-labelledby="newTitle"><h2 id="newTitle">Yeni coinler</h2>
+<p id="newScope" class="muted"></p>
+<div class="filters">
+<label>Ara <input id="newFilter" type="search" size="9" autocomplete="off" spellcheck="false"></label>
+<label>Tür <select id="newKind"><option value="">Tümü</option><option value="new">Yeni coin</option><option value="older">Borsaya yeni, daha eski coin</option></select></label>
+<label>Sırala <select id="newSort"><option value="listed">Listelenme tarihi</option><option value="cap">Piyasa değeri</option><option value="since">Listelenmeden beri getiri</option><option value="fromHigh">Zirvesine en yakın</option></select></label>
+<span id="newCount" class="count"></span>
+</div>
+<div class="scroll" id="newList" tabindex="0" role="region" aria-label="Yeni coinler tablosu"></div>
+<p class="note" id="newLegend"></p>
+<p class="note">Keşif listesidir, öneri değildir. Yeni coinlerin çoğu ilk aylarında sert değer kaybeder; liste yalnızca bugün işlem gören ve ilk 500’e girmiş ya da Binance’te listelenmiş olanları gösterir, batanları göstermez. “Dikkat” sütunundaki eşikler betimseldir: düşük dolaşımdaki arz ileride piyasaya çıkacak tokenleri, düşük hacim alım satımın zor olabileceğini gösterir.</p>
+</section>
+<section aria-labelledby="peopleTitle"><h2 id="peopleTitle">Kurucular ve geçmişleri</h2>
+<p id="peopleScope" class="muted"></p>
+<div class="filters">
+<label>Ara <input id="peopleFilter" type="search" size="9" autocomplete="off" spellcheck="false"></label>
+<label><input type="checkbox" id="peopleMulti"> Yalnızca birden fazla proje kuranlar</label>
+<span id="peopleCount" class="count"></span>
+</div>
+<div class="scroll" id="peopleList" tabindex="0" role="region" aria-label="Kurucular tablosu"></div>
+<p class="note">Bir kurucunun başka projeler kurmuş olması o coinin iyi gideceğini göstermez; tablo yalnızca kaydedilmiş geçmişi gösterir. Kişiler adlarıyla eşleştirilir. Wikidata ve Wikipedia herkesin düzenleyebildiği kaynaklardır; her adın kaynağına bağlantı verilir.</p>
+</section>
 <details open><summary>Yöntem ve sınırlar</summary>
 <p id="scope"></p>
 <p>Günlük mumlar Binance spot USDT paritelerinden alınır; gün 00:00 UTC’de kapanır ve henüz bitmemiş gün kullanılmaz. Binance’te USDT paritesi olmayan coinler için aynı sıra Bybit, OKX, KuCoin ve Gate’te aranır — her coin tek bir borsanın serisine dayanır (Bybit: MNT, KAS, CC, FLR, XDC; OKX: OKB, LEO, PI, CRO). Fiyatlar USDT cinsindendir; USDT dolara çok yakın işlem görür ama birebir aynı değildir. Bir coinin borsadaki son fiyatı CoinGecko fiyatından %5’ten fazla ayrışıyorsa alınmaz; aynı sembolü taşıyan başka bir coinin geçmişi böylece karışmaz. BTC ve ETH’nin son kapanışı her çalışmada Coinbase ile karşılaştırılır.</p>
 <p>Göstergeler: basit hareketli ortalamalar (20, 50, 200 gün), RSI 14 ve ADX 14 (Wilder yumuşatması), MACD (12, 26, 9), Bollinger bandı (20 gün, 2 standart sapma), ATR 14. Eğilim etiketi yalnızca fiyatın 50 ve 200 günlük ortalamalara göre konumunu anlatır. Geçmişi yetmeyen göstergeler boş bırakılır.</p>
 <p>Bu sayfa betimseldir: göstergelerin ve grafik olaylarının kripto paralarda getiri öngördüğü burada sınanmadı. Liste bugünkü büyük coinlerden oluşur; çöken ya da listeden çıkan coinler yoktur (hayatta kalanlar yanlılığı). Kripto paralar çok oynaktır. Bilgi amaçlıdır; yatırım tavsiyesi değildir.</p>
-<p>Kaynaklar: Binance, Bybit, OKX, KuCoin, Gate (günlük mumlar), CoinGecko (sıralama, piyasa değeri, tüm zamanların zirvesi, toplam piyasa değeri ve hakimiyet), alternative.me (Korku ve Açgözlülük Endeksi), Coinbase (kapanış denetimi).</p>
+<p>Yeni coinler: Binance’te bir paritenin listelenme günü ilk günlük mumunun günüdür; diğer borsalarda serinin ilk günü alınır. CoinGecko’nun ilk 500 coini içinde tüm zamanların zirvesi ve dibi son 180 güne düşen ve borsa serisi de bu sürede başlayan coinler eklenir. Coin CoinGecko’da aynı sembol ve %5 içinde fiyatla eşleşmezse alınmaz. Sabit coinler, sarılı tokenler ve hisse, fon, hazine bonosu ya da emtia izleyen tokenler çıkarılır (CoinGecko kategorileri; fiyatı hep 1 dolar çevresinde kalanlar da). CoinGecko coini listelenmeden 30 günden önce de izliyorsa coin “borsaya yeni, daha eski coin” sayılır. Listelenmeden beri getiri ilk günün açılışından, zirve listelenmeden sonraki en yüksek fiyattan hesaplanır.</p>
+<p>Kurucular: Wikidata’nın kurucu, yaratıcı ve mucit kayıtları ile coini geliştiren kuruluşun kurucuları; Wikidata’da kaydı olmayan büyük coinlerde, kurucuları adıyla yazan İngilizce Wikipedia makalesi. Wikipedia’dan alınan her ad makale metninde bir kurma fiiliyle birlikte aranır ve ayda bir yeniden denetlenir; bulunmazsa yayımlanmaz. “Kurduğu diğer projeler” Wikidata’da o kişinin kurucusu olarak geçen kuruluşlardır.</p>
+<p>Kaynaklar: Binance, Bybit, OKX, KuCoin, Gate (günlük mumlar, listelenme günü), CoinGecko (sıralama, piyasa değeri, arz, kategoriler, tüm zamanların zirvesi, toplam piyasa değeri ve hakimiyet), alternative.me (Korku ve Açgözlülük Endeksi), Coinbase (kapanış denetimi), Wikidata ve Wikipedia (kurucular).</p>
 </details>
 </div>
 <footer>Araştırma amaçlıdır. Geçmiş fiyat hareketleri gelecekteki getiriyi garanti etmez.</footer>
