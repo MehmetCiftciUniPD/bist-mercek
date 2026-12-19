@@ -527,6 +527,17 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-19 00:21 UTC (scheduled; health; ABD publish)
+
+- Health: GitHub dropped BIST's 22:47 trigger and ABD's 22:17 and 22:29 ones; both live sites show 2026-12-17.
+  BIST publishes 12-18 with the night duty (slot 02:23 UTC); ABD reads the 12-18 close on its next two-hourly trigger.
+- ABD `publish-site.sh` (ABD 20261219-002320): the live gh-pages tree is fetched up to 3 times and pinned; when it
+  cannot be read nothing is published (before, a failed fetch skipped the publish guard silently). The push is retried
+  3 times with `--force-with-lease` on that commit, as in BIST. dogrulayici: no defect. The release itself published
+  with the new script (guard ok, push accepted).
+- BIST: no wait after the third failed gh-pages fetch (dogrulayici note). Not released alone: a local publish is
+  refused until CI republishes MADP detail for 12-18; it goes out with the next release.
+
 ## Round 2026-12-18 21:21 UTC (scheduled; health; republish)
 
 - The 20:04 UTC run (close duty, with the 18:21 fixes) collected everything: statements step 5.5 min (share-history:

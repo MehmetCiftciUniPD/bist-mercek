@@ -19,7 +19,7 @@ live=""
 for try in 1 2 3; do
   if git -C "$root" fetch -q --depth 1 origin gh-pages; then live="$(git -C "$root" rev-parse FETCH_HEAD)"; break; fi
   echo "publish: gh-pages could not be fetched (try $try of 3)" >&2
-  sleep $((10 * try))
+  [ "$try" = 3 ] || sleep $((10 * try))
 done
 # Smart Money files (data/smc) are rebuilt once a day by CI and not committed.
 # Between rebuilds, and when a hand publish runs from a checkout with an older
