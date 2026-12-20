@@ -7,8 +7,16 @@ def test_verified(research):
     text = 'Dogecoin is a cryptocurrency created by software engineers Billy Markus and Jackson Palmer, as a joke.'
     assert f.verified(text, 'Billy Markus') and f.verified(text, 'Jackson Palmer')
     assert not f.verified(text, 'Michael Gan')                          # not in the article
-    far = 'Elon Musk tweeted about it. ' + 'x' * 600 + ' It was created in 2013.'
-    assert not f.verified(far, 'Elon Musk')                             # named, but nowhere near a founding verb
+    far = 'Elon Musk tweeted about it. It was created in 2013.'
+    assert not f.verified(far, 'Elon Musk')                             # named, but not in the founding sentence
+    # same sentence only: a backer or owner named next to the founding sentence does not pass (rule 2)
+    bsv = ('Bitcoin SV was created in November 2018 by a group led by Craig Steven Wright. The second camp led by Craig '
+           'Steven Wright and billionaire Calvin Ayre put forth a competing software version.')
+    assert f.verified(bsv, 'Craig Steven Wright') and not f.verified(bsv, 'Calvin Ayre')
+    pudgy = 'The collection was acquired by Luca Netz. Luca Netz has overseen the development of Pudgy Penguins.'
+    assert not f.verified(pudgy, 'Luca Netz')                           # acquiring or developing is not founding
+    assert f.verified('It was co-founded in 2017 by Vlad Tenev. He left.', 'Vlad Tenev')
+    assert not f.verified('One billion coins were created.\nIt is associated with Donald Trump.', 'Donald Trump')
 
 
 def test_gecko_id(research):
@@ -56,6 +64,8 @@ def test_check_seed(research, monkeypatch):
     def down(url):
         raise RuntimeError('429')
     assert f.check_seed(seed, out, '2026-12-25', get=down) == out
+    old = {k: {x: y for x, y in v.items() if x != 'rule'} for k, v in out.items()}
+    assert f.check_seed(seed, old, '2026-12-25', get=down) == {}       # a check under an older rule is neither reused nor kept
     assert f.check_seed(seed, out, '2027-03-01', get=down) == out
     seed2 = {'dogecoin': dict(article='Dogecoin', founders=['Billy Markus', 'Jackson Palmer'])}
     assert f.check_seed(seed2, out, '2026-12-25', get=get)['dogecoin']['ok'] == ['Billy Markus', 'Jackson Palmer']

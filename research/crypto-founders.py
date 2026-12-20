@@ -6,8 +6,9 @@ Facts with a source, no judgement and no score. Two sources:
   (P178, P127 -> P112); for each founder, the other items they founded (P112) - the track record.
 - research/crypto-founders-seed.json (hand-made): founders as an English Wikipedia article names them, for coins
   Wikidata has no founder for. Each name is checked against the article text (Wikipedia API extract): it must appear
-  within WINDOW characters of a founding verb (found, create, launch, develop, ...). A name that fails is not
-  published (listed under `unverified`); a check is reused for VERIFY_DAYS.
+  in the same sentence as a founding verb (found, create, launch, invent, establish, start, conceive).
+  Developing, designing or owning a project is not founding it. A name that fails is not published (listed under
+  `unverified`); a check is reused for VERIFY_DAYS while the rule (RULE) is unchanged.
 A founder is matched across coins by name, so a person who founded two coins on the page shows both. A coin with no
 record has no founder entry: no record is not the same as an anonymous team.
 Usage: python research/crypto-founders.py [--out data]
@@ -30,8 +31,9 @@ WIKIPEDIA = 'https://en.wikipedia.org/w/api.php'
 # Wikimedia asks automated clients for a descriptive User-Agent with a way to reach the operator (the site's URL).
 AGENT = 'MercekResearch/1.0 (https://mehmetciftciunipd.github.io/bist-mercek/; static research site)'
 VERIFY_DAYS = 30
-WINDOW = 250
-VERB = re.compile(r'found|creat|launch|develop|invent|establish|author|start|built|design|conceiv|introduc|propos|led by', re.I)
+RULE = 2       # 1: within 250 characters of a broad verb list (passed backers, owners and developers); 2: same sentence
+VERB = re.compile(r'\b(?:co-?)?found|\bcreat|\blaunch|\binvent|\bestablish|\bstart|\bconceiv', re.I)
+SENTENCE = re.compile(r'(?<=[.!?])\s+(?=[A-Z"“(])|\n+')
 # CoinMarketCap slug (Wikidata P5777) -> CoinGecko id where neither the id nor the coin's name gives it (checked 2026-12-19)
 ALIASES = {'polkadot-new': 'polkadot'}
 
@@ -131,11 +133,8 @@ def wikidata(coins, get=fetch):
 
 
 def verified(text, name):
-    """True when `name` appears in `text` within WINDOW characters of a founding verb."""
-    for m in re.finditer(re.escape(name), text):
-        if VERB.search(text[max(0, m.start() - WINDOW):m.end() + WINDOW]):
-            return True
-    return False
+    """True when `name` appears in a sentence of `text` that has a founding verb."""
+    return any(name in s and VERB.search(s) for s in SENTENCE.split(text))
 
 
 def article(title, get=fetch):
@@ -159,18 +158,18 @@ def check_seed(seed, previous, today, get=fetch):
         prev = previous.get(cid)
         names = list(entry['founders'])
         # a check that found no article is not reused: the next run asks again
-        if prev and prev.get('url') and prev.get('article') == entry['article'] and sorted(prev['ok'] + prev['failed']) == sorted(names) \
+        if prev and prev.get('url') and prev.get('rule') == RULE and prev.get('article') == entry['article'] and sorted(prev['ok'] + prev['failed']) == sorted(names) \
                 and (date.fromisoformat(today) - date.fromisoformat(prev['at'])).days < VERIFY_DAYS:
             out[cid] = prev
             continue
         try:
             text, url = article(entry['article'], get)
         except RuntimeError:
-            if prev:
+            if prev and prev.get('rule') == RULE:                     # a check under an older rule is not kept
                 out[cid] = prev
             continue
         ok = [n for n in names if text and verified(text, n)]
-        out[cid] = dict(at=today, article=entry['article'], url=url, ok=ok, failed=[n for n in names if n not in ok])
+        out[cid] = dict(at=today, rule=RULE, article=entry['article'], url=url, ok=ok, failed=[n for n in names if n not in ok])
         time.sleep(2)                                              # Wikimedia's API etiquette (shared runner IPs)
     return out
 

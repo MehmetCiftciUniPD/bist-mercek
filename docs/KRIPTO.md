@@ -85,8 +85,11 @@ Sourced facts, no judgement and no score. Coins come from `crypto.json` and `cry
   that coin's company, are not repeated.
 - `research/crypto-founders-seed.json` (hand-made, keyed by CoinGecko id): founders as an English Wikipedia article
   names them, for coins Wikidata has none for. Every name is checked against the article text (Wikipedia API extract).
-  The name must appear within 250 characters of a founding verb. A name that fails is not published (`unverified`, not
-  in the site copy).
+  The name must appear in the same sentence as a founding verb (found, co-found, create, launch, invent, establish,
+  start, conceive); developing, designing, backing or buying a project does not count. A name that fails is not published
+  (`unverified`, not in the site copy). Rule 2 (2026-12-20) replaced a 250-character window that passed a backer
+  (Calvin Ayre for Bitcoin SV) and an acquirer (Luca Netz for Pudgy Penguins); checks store their rule, and a check made
+  under an older rule is neither reused nor kept when Wikipedia does not answer.
   - Checks are reused for 30 days. A throttled fetch keeps the previous check; a check that found no article is asked
     again on the next run.
   - Wikimedia asks for an identifying User-Agent: the site URL is used, never an e-mail address.

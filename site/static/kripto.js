@@ -300,7 +300,7 @@ function boot(data) {
       + `<td class="t"><ul class="track">${p.coins.map(id => { const f = coinFacts(coinIndex[id]); return `<li>${coinRef(id)}${f.length ? ' <small>' + f.join(' · ') + '</small>' : ''}</li>`; }).join('')}</ul></td>`
       + `<td>${money(p.cap)}</td><td class="t">${p.others.length ? p.others.map(o => o.coin ? coinRef(o.coin, o.name) : esc(o.name)).join(', ') : DASH}</td></tr>`).join('')}</tbody></table>` : '<p>Bu süzgece uyan kişi yok.</p>';
     const cov = F.coverage || {};
-    el('peopleScope').textContent = `${cov.withFounder ?? 0} / ${cov.coins ?? 0} coinde kurucu kaydı var (teknik analiz listesi ve yeni coinler). Kaynak: Wikidata (kurucu, yaratıcı, mucit; geliştiren kuruluşun kurucuları) ve kurucularını adıyla yazan İngilizce Wikipedia makaleleri. Wikipedia’dan alınan her ad, makalede “kurdu, yarattı, başlattı, geliştirdi” gibi bir fiille birlikte geçiyorsa yayımlanır.`;
+    el('peopleScope').textContent = `${cov.withFounder ?? 0} / ${cov.coins ?? 0} coinde kurucu kaydı var (teknik analiz listesi ve yeni coinler). Kaynak: Wikidata (kurucu, yaratıcı, mucit; geliştiren kuruluşun kurucuları) ve kurucularını adıyla yazan İngilizce Wikipedia makaleleri. Wikipedia’dan alınan her ad, makalede “kurdu, yarattı, başlattı, icat etti” gibi bir fiille aynı cümlede geçiyorsa yayımlanır; geliştirmek, desteklemek ya da satın almak kurmak sayılmaz.`;
   }
   function readout(i) {
     const s = detail;

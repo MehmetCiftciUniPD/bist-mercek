@@ -11,6 +11,8 @@ Newest entry first. Each agent adds an entry when it finishes a piece of work.
 - New coins are a screening list with risk notes (young, low float, deep fall, thin volume, small cap), not a score or
   a signal. Stablecoins, wrapped, tokenized stocks, funds and treasuries are excluded by category, and coins pegged to
   1 USD by price. Do not add rankings or buy wording.
+- Founder check rule 2 (2026-12-20): a seed name must share a sentence with a founding verb; the 250-character window
+  passed backers and buyers. Use the article's own spelling ("Craig Steven Wright").
 - Founders come only from Wikidata (CC0) and a hand-made seed (`research/crypto-founders-seed.json`) whose names must
   pass a check against the English Wikipedia article text. When editing the seed, use the founder names the article
   states; a name that fails the check is not published. CoinPaprika's free API was rejected: its licence is personal use.

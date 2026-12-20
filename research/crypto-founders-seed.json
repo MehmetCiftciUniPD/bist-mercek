@@ -1,5 +1,5 @@
 {
-  "_note": "Hand-made input for research/crypto-founders.py (not generated). One entry per CoinGecko id: the English Wikipedia article that names the founders, the founders as written there, the founding organisation when the coin was issued by a company, and pseudonym for founders known only by a pseudonym. Every name is checked against the article text each month (it must appear near a founding verb); a name that fails is not published. Compiled 2026-12-19 for coins on the Kripto page that Wikidata has no founder for. Use only articles that exist on English Wikipedia (17 entries whose article does not exist were removed on 2026-12-19, among them Arbitrum, Sui and MakerDAO).",
+  "_note": "Hand-made input for research/crypto-founders.py (not generated). One entry per CoinGecko id: the English Wikipedia article that names the founders, the founders as written there, the founding organisation when the coin was issued by a company, and pseudonym for founders known only by a pseudonym. Every name is checked against the article text each month (it must appear in a sentence with a founding verb: found, create, launch, invent, establish, start); a name that fails is not published. Compiled 2026-12-19 for coins on the Kripto page that Wikidata has no founder for. Use only articles that exist on English Wikipedia (17 entries whose article does not exist were removed on 2026-12-19, among them Arbitrum, Sui and MakerDAO).",
   "coins": {
     "bitcoin": {"article": "Bitcoin", "founders": ["Satoshi Nakamoto"], "pseudonym": ["Satoshi Nakamoto"]},
     "binancecoin": {"article": "Binance", "founders": ["Changpeng Zhao", "Yi He"], "org": "Binance"},
@@ -21,6 +21,9 @@
     "bittorrent": {"article": "BitTorrent (company)", "founders": ["Bram Cohen"], "org": "BitTorrent, Inc."},
     "starknet": {"article": "StarkWare Industries", "founders": ["Eli Ben-Sasson", "Uri Kolodny", "Alessandro Chiesa", "Michael Riabzev"], "org": "StarkWare"},
     "nexo": {"article": "Nexo (company)", "founders": ["Antoni Trenchev", "Kosta Kantchev"], "org": "Nexo"},
-    "injective-protocol": {"article": "Injective (blockchain)", "founders": ["Eric Chen", "Albert Chon"]}
+    "injective-protocol": {"article": "Injective (blockchain)", "founders": ["Eric Chen", "Albert Chon"]},
+    "terra-luna": {"article": "Terra (blockchain)", "founders": ["Do Kwon", "Daniel Shin"], "org": "Terraform Labs"},
+    "world-liberty-financial": {"article": "World Liberty Financial", "founders": ["Zachary Folkman", "Chase Herro", "Alex Witkoff", "Zach Witkoff"]},
+    "bitcoin-cash-sv": {"article": "Bitcoin SV", "founders": ["Craig Steven Wright"]}
   }
 }
