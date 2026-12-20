@@ -96,7 +96,8 @@ are used; no Carbon code is vendored.
   (light), #f4f4f4 / #c6c6c6 / #a8a8a8 (dark). Accent = Carbon blue (link-primary #0f62fe / #78a9ff),
   focus ring = Carbon focus (#0f62fe / #ffffff). Gains and losses use green 60 / red 60 on white
   (4.5:1) and Carbon's dark-theme success / text-error (#42be65 / #ff8389).
-- **Shape**: square corners everywhere; tags and counts are pills (Carbon tag). No shadows.
+- **Shape**: square corners everywhere; tags and counts are pills (Carbon tag). Shadows only on floating layers
+  (menus, tooltips, side panels), as in Carbon.
 - **Type**: IBM Plex Sans for headings and body (the condensed face is no longer loaded), Plex Mono
   for figures; headings at weight 600 at most.
 - **Filtering** (Carbon filtering pattern): the BIST list's screens sit in their own panel
@@ -105,8 +106,10 @@ are used; no Carbon code is vendored.
   category and one for all, the closed button shows the number of filters on, selected filters show
   above the list as removable tags. The left panel is navigation only (Carbon: two tiers at most).
 - **Section purpose**: on the Kripto page each section starts with one muted line saying what it is for.
-- **ABD**: same neutrals, type, corners and focus; the brand accent is Carbon teal 60 / 30 instead of blue,
-  and gains and losses keep ABD's blue / red.
+- **ABD**: same neutrals, type, corners, pills and focus. The brand accent is Carbon teal 60 / 30 instead of blue
+  (links, pressed buttons, charts); gains and losses keep ABD's blue / red. The score map's sequential tint uses
+  teal 50 in light (`--seq`) so dark labels keep at least 5.4:1. The TradingView chart loads when scrolled into
+  view and says that the browser then connects to TradingView.
 
 Visual changes beyond this table need the owner's review and a `tasarim-elestirmeni` pass
 (screenshots in both themes, desktop and phone).
