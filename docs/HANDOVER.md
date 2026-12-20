@@ -2,6 +2,17 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-20 · Claude Code · BIST: chart with drawing tools (KLineChart)
+
+- Owner asked for the TradingView chart on BIST and ABD too. TradingView's free widget refuses Borsa İstanbul symbols
+  ("This symbol isn't available here"; licensing): do not try to get around it. The stock file's Özet tab instead gets
+  "Çizim araçları ve göstergelerle aç" under the price chart: `site/static/prochart.js` (test `prochart.test.cjs`)
+  draws the smc/<CODE>.json daily bars (about 130 sessions, research/smc.py safeguards) with KLineChart 10.1.1
+  (Apache 2.0, vendored as `site/static/klinecharts-10.1.1.js`, loaded only on click). 12 drawing tools, 10
+  indicators; drawings per share in localStorage (`mercek.cizim.<CODE>`), indicators in `mercek.gostergeler`.
+- The smoke test serves a synthetic smc/THYAO.json (a local build has no smc/ files) and draws a horizontal line.
+- ABD got TradingView's widget in the company file (abd-mercek `site/static/tv.js`), on request only.
+
 ## 2026-12-20 · Claude Code · Kripto: TradingView chart with drawing tools
 
 - Owner did not like the look of the Lightweight Charts chart and asked for drawing and chart tools. The live chart

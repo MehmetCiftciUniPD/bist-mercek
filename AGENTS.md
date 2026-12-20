@@ -29,7 +29,8 @@ Two things live in this repository. Edit the right one.
     (the live site stays);
   - CI fast-forwards to the latest `main` before building.
 - Generated, never edit by hand: `site/dist/`, `data/*.json`, `data/smc/`, `docs/DATA_*.md`;
-  third-party: `research/vendor/quantdinger/` (see its NOTICE), `site/static/lightweight-charts-5.3.0.js` (Apache 2.0).
+  third-party: `research/vendor/quantdinger/` (see its NOTICE), `site/static/lightweight-charts-5.3.0.js`,
+  `site/static/klinecharts-10.1.1.js` (both Apache 2.0).
 
 ## 2. Private app (preserved, not the public site)
 Next.js + Cloudflare Worker + D1: `app/`, `worker/`, `db/`, `drizzle/`, `lib/`, `components/`,

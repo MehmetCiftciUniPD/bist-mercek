@@ -527,6 +527,14 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-20 21:00 UTC (owner: "BIST ve ABD'ye ekle"; charts with drawing tools)
+
+- TradingView's free widget does not offer BIST symbols (checked: "This symbol isn't available here"). BIST stock
+  file: chart with drawing tools and indicators on the site's own daily bars (`prochart.js`, KLineChart 10.1.1,
+  loaded on click; drawings kept in the browser). ABD company file: TradingView's widget on request (abd-mercek).
+- Tests: `prochart.test.cjs` (new, in tests.yml, analyses.yml and release.sh); BIST smoke opens the chart on a
+  synthetic smc file, switches RSI on, draws and clears a line, desktop and phone.
+
 ## Round 2026-12-20 20:20 UTC (owner: "çizim araçları grafik araçları ekle"; TradingView chart)
 
 - Kripto live chart section: TradingView's free Advanced Chart widget (drawing tools, indicators) for every coin,

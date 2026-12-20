@@ -5,6 +5,17 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:8799';
 const failures = [];
 const fail = msg => { failures.push(msg); console.log('FAIL', msg); };
 
+// About six months of synthetic daily bars in the shape research/smc.py writes.
+function smcFixture() {
+  const d0 = Math.floor(Date.now() / 864e5) - 140, n = 130, bars = { d: [], o: [], h: [], l: [], c: [], v: [] };
+  for (let i = 0; i < n; i++) {
+    const c = 300 + 20 * Math.sin(i / 9) + i * 0.2, o = c - 2 * Math.cos(i);
+    bars.d.push(d0 + i); bars.o.push(+o.toFixed(2)); bars.c.push(+c.toFixed(2));
+    bars.h.push(+(Math.max(o, c) + 3).toFixed(2)); bars.l.push(+(Math.min(o, c) - 3).toFixed(2)); bars.v.push(1e6 + i * 1000);
+  }
+  return { trend: 1, events: [{ k: 'BOS', dir: 1, level: 310, from: d0 + 50, d: d0 + 60 }], range: { hi: 330, lo: 290, eq: 310, pos: 0.6, zone: 'premium' },
+    zones: { demand: [], supply: [], fvgUp: [], fvgDown: [], liqAbove: [], liqBelow: [], inside: [] }, last: bars.c[n - 1], atr: 5, bars };
+}
 (async () => {
   const b = await chromium.launch();
   for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
@@ -55,6 +66,28 @@ const fail = msg => { failures.push(msg); console.log('FAIL', msg); };
     await p.click('#file .tab[data-tab="deger"]');
     const val = await p.locator('#file').innerText();
     if (!/Pay başına değer/i.test(val)) fail(`${name}: valuation tab shows no value per share`);
+    // Chart with drawing tools on the daily bars (synthetic smc file: a local build has no smc/ files)
+    await p.route('**/smc/THYAO.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(smcFixture()) }));
+    await p.reload();
+    try {
+      await p.waitForSelector('#proBox .pc-open', { timeout: 15000 });
+      await p.click('#proBox .pc-open');
+      await p.waitForSelector('#proBox .pc-chart canvas', { timeout: 15000 });
+      await p.click('#proBox button[data-ind="RSI"]');
+      if (await p.getAttribute('#proBox button[data-ind="RSI"]', 'aria-pressed') !== 'true') fail(`${name}: RSI did not switch on`);
+      await p.click('#proBox button[data-tool="horizontalStraightLine"]');
+      await p.locator('#proBox .pc-chart').scrollIntoViewIfNeeded();
+      const cb = await p.locator('#proBox .pc-chart').boundingBox();
+      if (!cb || cb.height < 300) fail(`${name}: drawing chart too small`);
+      await p.mouse.click(cb.x + cb.width * 0.5, cb.y + cb.height * 0.3);
+      await p.waitForTimeout(300);
+      const saved = await p.evaluate(() => localStorage.getItem('mercek.cizim.THYAO') || '');
+      if (!/horizontalStraightLine/.test(saved)) fail(`${name}: the drawing was not kept (${saved.slice(0, 60)})`);
+      await p.click('#proBox .pc-clear');
+      if (await p.evaluate(() => localStorage.getItem('mercek.cizim.THYAO'))) fail(`${name}: clearing kept the drawing`);
+      const w = await p.evaluate(() => document.documentElement.scrollWidth);
+      if (w > vp.width) fail(`${name}: drawing chart scrolls sideways (${w}px)`);
+    } catch (e) { fail(`${name}: drawing chart did not open (${e.message.split('\n')[0]})`); }
     await p.close();
   }
   // A failed detail request must show a message, not break the page.

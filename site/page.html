@@ -177,6 +177,17 @@ table { border-collapse: collapse; width: 100%; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 4px 0 8px; }
 .seg button { background: var(--surface); border: 0; padding: 5px 10px; cursor: pointer; font-size: 12.5px; color: var(--ink2); }
 .seg button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+/* Chart with drawing tools (prochart.js) */
+#proBox { margin: 6px 0 12px; }
+.pc-open { background: var(--surface); border: 1px solid var(--accent); color: var(--accent); border-radius: 6px; padding: 6px 12px; cursor: pointer; font: 600 13px var(--body); }
+.pc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0; }
+.pc-tools button { background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 3px 8px; cursor: pointer; font-size: 12px; color: var(--ink2); }
+.pc-tools button:hover { border-color: var(--accent); color: var(--accent); }
+.pc-tools button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pc-tools .pc-clear { margin-left: auto; }
+.pc-label { font-size: 12px; color: var(--muted); margin-right: 2px; }
+.pc-chart { height: 540px; border: 1px solid var(--line); }
+@media (max-width: 640px) { .pc-chart { height: 440px; } .pc-tools .pc-clear { margin-left: 0; } }
 .alarm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .alarm input, .alarm select { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
 .alarm input { width: 110px; }
@@ -480,6 +491,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 <script src="freshness.js"></script>
 <script src="portfolio.js"></script>
 <script src="walkforward.js"></script>
+<script src="prochart.js"></script>
 <script>
 (() => {
 'use strict';
@@ -2425,7 +2437,7 @@ function renderFile(r) {
   if (!TABS.some(t => t[0] === state.tab)) state.tab = 'ozet';
   const head = html + `<div class="tabs" role="tablist" aria-label="Şirket dosyası">${TABS.map(([k, label]) => `<button class="tab" type="button" role="tab" id="tabBtn-${k}" aria-controls="tab-${k}" data-tab="${k}">${label}${k === 'risk' && riskPanel.includes('class="risk') ? ' <span class="dot" aria-hidden="true"></span>' : ''}</button>`).join('')}</div>`;
   html = '';
-  let ozet = `<div id="priceBox"></div><div id="perfBox"></div><div id="alarmBox"></div>`;
+  let ozet = `<div id="priceBox"></div><div id="proBox"></div><div id="perfBox"></div><div id="alarmBox"></div>`;
   if (h) {
     const fin = h.g !== 'XI_29';
     const yearsHere = YEARS.filter(y => h.p.includes(y));
@@ -2779,11 +2791,31 @@ function loadPrice(r) {
       drawPrice(inMode(p, b, priceMode), mode, !!b, { spans, alarms: mode === 'tl' ? alarms : [] });
     }
     if (weekly && $('perfBox')) $('perfBox').innerHTML = perfTable(p, b);
+    if (daily) proButton(r, s);
     $('priceBox').querySelectorAll('.seg button').forEach(btn => btn.onclick = () => {
       if (btn.dataset.span) priceSpan = btn.dataset.span; else priceMode = btn.dataset.m;
       loadPrice(r);
     });
   });
+}
+// Chart with drawing tools and indicators on the daily bars (site/static/prochart.js; its library loads on demand).
+let proChart = null;
+const proColors = () => { const st = getComputedStyle(document.documentElement), v = k => st.getPropertyValue('--' + k).trim(); return { up: v('pos'), down: v('neg'), line: v('line'), grid: v('line'), muted: v('muted') }; };
+const proStore = (() => { try { return window.localStorage; } catch { return { getItem: () => null, setItem() {}, removeItem() {} }; } })();
+function proButton(r, s) {
+  const box = $('proBox');
+  if (!box || box.dataset.code === r.c || typeof ProChart === 'undefined') return;
+  if (proChart) { proChart.dispose(); proChart = null; }
+  box.dataset.code = r.c;
+  const bars = ProChart.toBars(s.bars);
+  if (bars.length < 2) { box.textContent = ''; return; }
+  box.innerHTML = `<button type="button" class="pc-open">Çizim araçları ve göstergelerle aç</button> <span class="note">günlük mumlar, yaklaşık 6 ay: trend çizgisi, kanal, Fibonacci, RSI, MACD…</span>`;
+  box.querySelector('button').onclick = async () => {
+    box.innerHTML = '<p class="note">Grafik yükleniyor…</p>';
+    const c = await ProChart.mount(box, { code: r.c, bars, store: proStore, colors: proColors,
+      note: 'Mumlar Yahoo’nun günlük verisidir; son kapanış İş Yatırım’ınkiyle %3 içinde tutmalıdır ve fiyat sınırının dışındaki bir günlük sıçramadan (düzeltilmemiş bölünme olabilir) önceki mumlar çıkarılır. Temettü düzeltmesi yoktur. TradingView’in ücretsiz grafiği Borsa İstanbul hisselerini göstermediği için bu grafik kullanılır.' });
+    if (selected === r && $('proBox') === box) proChart = c; else if (c) c.dispose();
+  };
 }
 const volFmt = v => v >= 1e6 ? N1.format(v / 1e6) + ' mn' : v >= 1e3 ? N0.format(v / 1e3) + ' bin' : N0.format(v);
 // The last session with intraday bars: today's bars while the market is open (the latest day in live.json),
@@ -3175,7 +3207,7 @@ $('bnav').addEventListener('click', e => {
   showView(b.dataset.bview);
   $('main').scrollTop = 0;
 });
-$('themeBtn').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('mercek.theme', t); });
+$('themeBtn').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('mercek.theme', t); if (proChart) proChart.theme(); });
 $('home').addEventListener('click', e => { e.preventDefault(); showView('list'); });
 $('sector').addEventListener('change', e => { state.sector = e.target.value; renderRegister(); });
 $('chips').addEventListener('click', e => {
