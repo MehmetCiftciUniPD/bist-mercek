@@ -527,6 +527,14 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-20 03:21 UTC (scheduled; first CI run of the Kripto discovery verified)
+
+- The night run (02:23 UTC, 12-20) succeeded and published at 03:35. New step "Yeni coinler ve kurucular" took about
+  15 minutes (first run, every Binance listing day read): 17 new coins (Binance 6, KuCoin 6, Gate 4, OKX 1; Bybit 403 from
+  the runner as in crypto.py); founders for 37 of 158 coins, 61 people, every seed name verified on Wikipedia from CI.
+- Live: `crypto-new.json` and `crypto-founders.json` 200; `KRIPTO_LIVE=yes` kripto smoke passed at 4 widths, no page
+  errors. No code change; nothing released.
+
 ## Round 2026-12-20 00:21 UTC (scheduled; health only)
 
 - BIST 22:33 and ABD 23:15 UTC (12-19) runs succeeded; health on main's data 34/34. The Kripto night duty (02:23 UTC)
