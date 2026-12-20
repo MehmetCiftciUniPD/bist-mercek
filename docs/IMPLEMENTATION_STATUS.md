@@ -527,6 +527,17 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-20 19:15 UTC (owner: live chart "like TradingView"; released 20261220-200316, verified live)
+
+- Kripto page: live candlestick chart of the open coin (`site/static/kripto.chart.js`), drawn with TradingView's
+  open-source Lightweight Charts 5.3.0 (Apache 2.0, vendored). Candles from Binance (kline stream, REST fallback), OKX
+  and Gate (10 s polls); KuCoin and Bybit have no CORS, so only a "TradingView’da aç" link. Nothing is read from
+  TradingView. Intervals 1 min to 1 day, volume, Türkiye time; inconsistent candles dropped; analysis unchanged.
+- Tests: `kripto-chart.test.cjs` (new, in tests.yml), kripto smoke on the fixture and live at 4 widths, pytest 358
+  passed, all Node tests, release tests; CI tests.yml success on the feature branch and on main. The browser smoke
+  caught a clash of top-level names between the two live scripts (fixed with an IIFE).
+- Undo: `bash research/rollback.sh 20261220-200316`.
+
 ## Round 2026-12-20 18:21 UTC (owner: live crypto data; released 20261220-182853, verified live)
 
 - `site/static/kripto.live.js`: the visitor's browser reads Binance (one REST read, then the all-market stream; REST
