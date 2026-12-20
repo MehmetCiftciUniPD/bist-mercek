@@ -157,11 +157,29 @@ function foundersOf(id, F) {
   });
 }
 // People table: founders with at least `min` projects (coins on the page plus other Wikidata foundings)
-function peopleRows(F, coinIndex, { min = 1, q = '' } = {}) {
+// Sum of the market caps of a founder's coins on the page; null when none is known (never a partial guess shown as 0).
+function capOf(coins, coinIndex) {
+  const caps = coins.map(c => coinIndex[c]?.cap).filter(v => typeof v === 'number' && Number.isFinite(v));
+  return caps.length ? caps.reduce((a, b) => a + b, 0) : null;
+}
+function peopleRows(F, coinIndex, { min = 1, q = '', sort = 'projects' } = {}) {
   const needle = q.trim().toLowerCase();
-  return Object.values((F && F.people) || {}).map(p => ({ ...p, n: p.coins.length + p.others.length }))
+  const byRank = (a, b) => (coinIndex[a.coins[0]]?.rank ?? 1e9) - (coinIndex[b.coins[0]]?.rank ?? 1e9) || a.name.localeCompare(b.name, 'tr');
+  const order = sort === 'cap' ? (a, b) => (b.cap ?? -1) - (a.cap ?? -1) || byRank(a, b) : (a, b) => b.n - a.n || byRank(a, b);
+  return Object.values((F && F.people) || {}).map(p => ({ ...p, n: p.coins.length + p.others.length, cap: capOf(p.coins, coinIndex) }))
     .filter(p => p.n >= min && (!needle || p.name.toLowerCase().includes(needle) || p.coins.some(c => (coinIndex[c]?.sym || '').toLowerCase().includes(needle))))
-    .sort((a, b) => b.n - a.n || (coinIndex[a.coins[0]]?.rank ?? 1e9) - (coinIndex[b.coins[0]]?.rank ?? 1e9) || a.name.localeCompare(b.name, 'tr'));
+    .sort(order);
+}
+// One line of facts about a coin for the founders table: rank, 1-year return (or return since listing for a new coin)
+// and distance from its all-time high (or from its highest close since listing). Missing values are left out.
+function coinFacts(x) {
+  if (!x) return [];
+  const out = [];
+  if (typeof x.rank === 'number') out.push(x.rank + '. sıra');
+  if (typeof x.r365 === 'number') out.push('1 yıl ' + pct(x.r365, 0));
+  else if (typeof x.since === 'number') out.push('listelenmeden beri ' + pct(x.since, 0));
+  if (typeof x.ath === 'number') out.push((x.ta ? 'zirveden ' : 'listelenme sonrası zirveden ') + pct(x.ath, 0));
+  return out;
 }
 
 function boot(data) {
@@ -170,7 +188,7 @@ function boot(data) {
   const coins = data.coins.filter(c => SYM.test(c.sym)), bySym = Object.fromEntries(coins.map(c => [c.sym, c]));
   const cache = {};
   let F = null, N = null;                       // crypto-founders.json, crypto-new.json (loaded after the list)
-  const coinIndex = Object.fromEntries(coins.map(c => [c.id, { sym: c.sym, name: c.name, rank: c.rank, ta: true }]));
+  const coinIndex = Object.fromEntries(coins.map(c => [c.id, { sym: c.sym, name: c.name, rank: c.rank, cap: c.cap, r365: c.r365, ath: c.athPct, ta: true }]));
   let sym = bySym[decodeURIComponent(location.hash.slice(1)).toUpperCase()] ? decodeURIComponent(location.hash.slice(1)).toUpperCase() : (bySym.BTC ? 'BTC' : coins[0].sym);
   let days = 180, detail = null, show = { sma: true, bb: true };
   const mk = data.market || {}, br = data.breadth || {}, fg = mk.fearGreed || [];
@@ -273,13 +291,14 @@ function boot(data) {
   }
   function drawPeople() {
     if (!F) { el('peopleList').innerHTML = `<p class="muted">${F === null ? 'Yükleniyor…' : 'Kurucu verisi yüklenemedi.'}</p>`; return; }
-    for (const c of N?.coins || []) if (!coinIndex[c.id]) coinIndex[c.id] = { sym: c.sym, name: c.name, rank: c.rank, ta: false };
-    const rows = peopleRows(F, coinIndex, { min: el('peopleMulti').checked ? 2 : 1, q: el('peopleFilter').value });
+    for (const c of N?.coins || []) if (!coinIndex[c.id]) coinIndex[c.id] = { sym: c.sym, name: c.name, rank: c.rank, cap: c.cap, since: c.sinceListing, ath: c.fromHigh, ta: false };
+    const rows = peopleRows(F, coinIndex, { min: el('peopleMulti').checked ? 2 : 1, q: el('peopleFilter').value, sort: el('peopleSort').value });
     const all = Object.keys(F.people || {}).length;
     el('peopleCount').textContent = `${rows.length} / ${all} kişi`;
-    el('peopleList').innerHTML = rows.length ? `<table class="mixed"><thead><tr><th class="t">Kurucu</th><th class="t">Bu sayfadaki coinleri</th><th class="t">Kurduğu diğer kuruluşlar ve projeler</th></tr></thead><tbody>${rows.map(p =>
+    el('peopleList').innerHTML = rows.length ? `<table class="mixed"><thead><tr><th class="t">Kurucu</th><th class="t">Bu sayfadaki coinleri: sıra, getiri, zirveden uzaklık</th><th>Coinlerinin piyasa değeri</th><th class="t">Kurduğu diğer kuruluşlar ve projeler</th></tr></thead><tbody>${rows.map(p =>
       `<tr><td class="t">${p.wiki ? extLink(p.wiki, p.name) : p.qid ? extLink('https://www.wikidata.org/wiki/' + p.qid, p.name) : esc(p.name) + (safeUrl(p.src) ? ' <small>(' + extLink(p.src, 'kaynak') + ')</small>' : '')}${p.n > 1 ? ' <span class="badge">' + p.n + ' proje</span>' : ''}</td>`
-      + `<td class="t">${p.coins.map(id => coinRef(id)).join(', ')}</td><td class="t">${p.others.length ? p.others.map(o => o.coin ? coinRef(o.coin, o.name) : esc(o.name)).join(', ') : DASH}</td></tr>`).join('')}</tbody></table>` : '<p>Bu süzgece uyan kişi yok.</p>';
+      + `<td class="t"><ul class="track">${p.coins.map(id => { const f = coinFacts(coinIndex[id]); return `<li>${coinRef(id)}${f.length ? ' <small>' + f.join(' · ') + '</small>' : ''}</li>`; }).join('')}</ul></td>`
+      + `<td>${money(p.cap)}</td><td class="t">${p.others.length ? p.others.map(o => o.coin ? coinRef(o.coin, o.name) : esc(o.name)).join(', ') : DASH}</td></tr>`).join('')}</tbody></table>` : '<p>Bu süzgece uyan kişi yok.</p>';
     const cov = F.coverage || {};
     el('peopleScope').textContent = `${cov.withFounder ?? 0} / ${cov.coins ?? 0} coinde kurucu kaydı var (teknik analiz listesi ve yeni coinler). Kaynak: Wikidata (kurucu, yaratıcı, mucit; geliştiren kuruluşun kurucuları) ve kurucularını adıyla yazan İngilizce Wikipedia makaleleri. Wikipedia’dan alınan her ad, makalede “kurdu, yarattı, başlattı, geliştirdi” gibi bir fiille birlikte geçiyorsa yayımlanır.`;
   }
@@ -308,6 +327,7 @@ function boot(data) {
   el('newFilter').addEventListener('input', drawNew);
   el('peopleMulti').addEventListener('change', drawPeople);
   el('peopleFilter').addEventListener('input', drawPeople);
+  el('peopleSort').addEventListener('change', drawPeople);
   const load = f => fetch(f, { cache: 'no-store' }).then(r => r.ok ? r.json() : false).catch(() => false);
   Promise.all([load('crypto-founders.json'), load('crypto-new.json')]).then(([f, n]) => {
     F = f && f.version === 'crypto-founders@1' ? f : false;
@@ -340,4 +360,4 @@ if (typeof document !== 'undefined') {
     document.getElementById('status').textContent = 'Kripto verisi yüklenemedi. BIST ya da ABD sayfasına dönebilirsiniz.';
   });
 }
-if (typeof module !== 'undefined') module.exports = { price, pct, money, listing, chart, extent, path, hoverIndex, rsiZone, signalClass, esc, date, SIGNAL, TREND, safeUrl, extLink, noteLabels, newRows, foundersOf, peopleRows };
+if (typeof module !== 'undefined') module.exports = { price, pct, money, listing, chart, extent, path, hoverIndex, rsiZone, signalClass, esc, date, SIGNAL, TREND, safeUrl, extLink, noteLabels, newRows, foundersOf, peopleRows, capOf, coinFacts };

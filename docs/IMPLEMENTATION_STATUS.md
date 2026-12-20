@@ -527,6 +527,16 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-20 16:00 UTC (owner: "devam et"; Kripto founders' track record)
+
+- Founders table: each founder's coins on the page with rank, 1-year return and fall from the all-time high (new
+  coins: since listing and from the highest close since listing), and the sum of those coins' market caps; sort by number
+  of projects or by that sum. Missing values are left out, a sum with no known cap is "—". The note says these describe
+  today's market and are not a score of the founder. Helpers `capOf`, `coinFacts` unit-tested; smoke checks the sort and
+  the facts (fixture and live).
+- Wikidata has no CoinGecko id property (only P5777 CoinMarketCap, already used). More seed candidates are being
+  checked against Wikipedia (throttled here); only names that pass go into the seed.
+
 ## Round 2026-12-20 15:21 UTC (scheduled; health only)
 
 - BIST 09:45 and ABD 12:44 UTC runs succeeded; health on main's data 34/34; site and Kripto files 200. No code change.

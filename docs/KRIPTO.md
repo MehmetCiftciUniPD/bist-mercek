@@ -93,6 +93,10 @@ Sourced facts, no judgement and no score. Coins come from `crypto.json` and `cry
 - People are matched across coins by name, so one person shows every coin they founded on the page (the "N proje"
   badge). Pseudonyms (Satoshi Nakamoto) are marked.
 - No record is not the same as an anonymous team; the page says so.
+- Track record (page only, from the two coin files): each founder's coins on the page with rank, 1-year return and
+  fall from the all-time high (for a new coin: return since listing and fall from its highest close since listing), and
+  the sum of those coins' market caps (null when none is known). Sortable by number of projects or by that sum. These are
+  facts about today's market, not a score of the founder; the page says so.
 - A Wikidata failure keeps the previous Wikidata part.
 
 ## Files

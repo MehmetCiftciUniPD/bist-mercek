@@ -44,6 +44,10 @@ const live = process.env.KRIPTO_LIVE === 'yes';
         assert.equal(await p.locator('#peopleList tbody tr').count(), 4);
         await p.locator('#peopleMulti').check();
         assert.equal(await p.locator('#peopleList tbody tr').count(), 2, 'Vitalik (2 projects) and Gavin Wood (2 coins)');
+        await p.selectOption('#peopleSort', 'cap');
+        assert.match(await p.locator('#peopleList tbody tr').first().innerText(), /^(Vitalik Buterin|Gavin Wood)/);
+        assert.match(await p.locator('#peopleList').innerText(), /2\. sıra · .*zirveden/, 'track record facts');
+        await p.selectOption('#peopleSort', 'projects');
         await p.selectOption('#newKind', 'older');
         assert.equal(await p.locator('#newList tbody tr').count(), 1);
         assert.equal(await p.locator('a[href^="javascript"]').count(), 0, 'unsafe links are not rendered');
@@ -57,6 +61,7 @@ const live = process.env.KRIPTO_LIVE === 'yes';
         assert.equal(await p.locator('#founders script').count(), 0);
       } else {
         assert.ok(await p.locator('#peopleList tbody tr').count() >= 10, 'founders');
+        assert.match(await p.locator('#peopleList').innerText(), /1\. sıra · 1 yıl/, 'track record facts');
         assert.ok(await p.locator('#newList tbody tr').count() >= 1, 'new coins');
       }
       await p.click('#theme');

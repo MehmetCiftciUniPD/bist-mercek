@@ -40,3 +40,4 @@ table.mixed th.t,table.mixed td.t{text-align:left}
 .badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:3px;padding:0 5px;font-size:12px;margin-left:4px}
 @media(max-width:940px){.grid.wide{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.top .mkt{order:3}}
 @media(max-width:540px){.fact b{font-size:17px}.fact{padding:8px}#list .name,#newList .name{display:none}.count{margin-left:0}}
+ul.track{margin:0;padding:0;list-style:none}ul.track li{margin:0 0 3px}ul.track small{display:block}ul.track small .num{font-size:inherit}

@@ -81,4 +81,17 @@ const idx = { ripple: { sym: 'XRP', rank: 6 }, stellar: { sym: 'XLM', rank: 20 }
 assert.equal(k.peopleRows(F, idx).map(p => p.name).join(), 'Jed McCaleb,Satoshi Nakamoto');
 assert.equal(k.peopleRows(F, idx, { min: 2 }).map(p => p.name).join(), 'Jed McCaleb');
 assert.equal(k.peopleRows(F, idx, { q: 'btc' }).map(p => p.name).join(), 'Satoshi Nakamoto');
+const idx2 = { ripple: { sym: 'XRP', rank: 6, cap: 50e9 }, stellar: { sym: 'XLM', rank: 20, cap: 8e9 }, bitcoin: { sym: 'BTC', rank: 1, cap: 900e9 } };
+assert.equal(k.capOf(['ripple', 'stellar'], idx2), 58e9);
+assert.equal(k.capOf(['nope'], idx2), null, 'no known cap: null, not 0');
+assert.equal(k.peopleRows(F, idx2, { sort: 'cap' }).map(p => p.name).join(), 'Satoshi Nakamoto,Jed McCaleb');
+assert.equal(k.peopleRows(F, idx2).map(p => p.name).join(), 'Jed McCaleb,Satoshi Nakamoto', 'default: number of projects');
+const facts = k.coinFacts({ rank: 2, r365: -0.12, ath: -0.45, ta: true });
+assert.equal(facts.length, 3);
+assert.match(facts[0], /^2\. sıra$/);
+assert.match(facts[1], /1 yıl .*%12/);
+assert.match(facts[2], /^zirveden .*%45/);
+assert.match(k.coinFacts({ since: 0.3, ath: -0.1, ta: false }).join(' '), /listelenmeden beri .*%30.*listelenme sonrası zirveden/);
+assert.equal(k.coinFacts({ sym: 'X' }).length, 0, 'missing values are left out');
+assert.equal(k.coinFacts(undefined).length, 0);
 console.log('kripto tests passed');
