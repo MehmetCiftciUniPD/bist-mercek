@@ -82,7 +82,13 @@ function smcFixture() {
     await p.reload();
     try {
       // The chart builds itself when it scrolls into view (no button); the five-year weekly line comes first.
-      await p.locator('#proBox').scrollIntoViewIfNeeded();
+      // The file re-renders as its data files arrive (live.json, ai/, co/ on the published site); wait for that to
+      // settle and retry the scroll if the box is replaced under it.
+      await p.waitForLoadState('networkidle').catch(() => {});
+      for (let i = 0; ; i++) {
+        try { await p.locator('#proBox').scrollIntoViewIfNeeded({ timeout: 5000 }); break; }
+        catch (e) { if (i >= 3) throw e; await p.waitForTimeout(500); }
+      }
       await p.waitForSelector('#proBox .pc-chart canvas', { timeout: 15000 });
       if (await p.getAttribute('#proBox button[data-span="w"]', 'aria-pressed') !== 'true') fail(`${name}: the five-year period is not the default`);
       await p.click('#proBox button[data-span="d"]');

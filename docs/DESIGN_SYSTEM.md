@@ -82,10 +82,9 @@ an arrow (▲ ▼) is always present.
 | Scroll regions with unique labels, axe 0 | Done on every view changed since 2026-11-30 |
 | Data-confidence scale and reading | Same on both (BIST `validate-sources.py`, ABD `confidence.py`) |
 | Gain colour: BIST green, ABD blue | Deliberate difference (ABD chose blue/red for colour-blind contrast); owner's call to unify |
-| Fonts: BIST IBM Plex, ABD Space Grotesk / Inter / JetBrains Mono | Deliberate site identity; owner's call |
+| Fonts: IBM Plex Sans / Mono on both sites (ABD moved from Space Grotesk / Inter / JetBrains Mono on 2026-12-21) | Carbon basis, section 7 |
 | Breakpoints | Open: align on 640 / 1000–1180 when either site's layout is next revised |
-
-| Colour, corners, focus, type: IBM Carbon v11 | BIST, Kripto and MADP pages 2026-12-21 on the owner's request ("daha profesyonel"); ABD follows in its own release (section 7) |
+| Colour, corners, focus, type: IBM Carbon v11 | Both sites, Kripto and MADP pages 2026-12-21 on the owner's request ("daha profesyonel"), section 7. Brand colour stays per site: BIST Carbon blue, ABD Carbon teal (#007d79 / #3ddbd9) |
 
 ## 7. IBM Carbon basis (2026-12-21, owner's request)
 Reference: IBM Carbon Design System v11, github.com/carbon-design-system/carbon (Apache 2.0); token
@@ -106,6 +105,8 @@ are used; no Carbon code is vendored.
   category and one for all, the closed button shows the number of filters on, selected filters show
   above the list as removable tags. The left panel is navigation only (Carbon: two tiers at most).
 - **Section purpose**: on the Kripto page each section starts with one muted line saying what it is for.
+- **ABD**: same neutrals, type, corners and focus; the brand accent is Carbon teal 60 / 30 instead of blue,
+  and gains and losses keep ABD's blue / red.
 
 Visual changes beyond this table need the owner's review and a `tasarim-elestirmeni` pass
 (screenshots in both themes, desktop and phone).

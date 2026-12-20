@@ -160,6 +160,9 @@ async function mount(box, opts) {
 
   lib.registerLocale('tr-TR', TR);
   const chart = lib.init(host, { locale: 'tr-TR', timezone: 'Europe/Istanbul', styles: styles(opts.colors(), !!cur.area), formatter: { formatDate, formatBigNumber } });
+  // The library makes its canvas holder focusable with tabindex="1", which jumps the page's tab order (WCAG 2.4.3);
+  // 0 keeps it reachable by keyboard in document order.
+  host.querySelectorAll('[tabindex]').forEach(el => { if (el.tabIndex > 0) el.tabIndex = 0; });
   chart.setDataLoader({ getBars: ({ type, callback }) => { callback(type === 'init' ? cur.bars : [], false); if (type === 'init') setTimeout(fit, 0); } });
   // The whole series fits at first: the right margin is kept small and the bar width is the plot width over the bar
   // count (about 64 px go to the price axis).

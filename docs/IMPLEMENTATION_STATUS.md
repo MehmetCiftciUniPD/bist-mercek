@@ -539,6 +539,11 @@ Noted, not changed:
   Kripto sections reordered with purpose lines, sticky coin selector, clipped tables.
 - Tests: py_compile, pytest 360, Node tests (new filters.test), BIST smoke (55 filters counted against the list),
   Kripto smoke 4 widths, MADP smoke.
+- Released 20261220-230101. CI tests.yml then failed on one axe finding (phone #THYAO, serious `tabindex`):
+  KLineChart gives its canvas holder tabindex="1". `prochart.js` now sets any positive tabindex in the chart to 0.
+  The smoke test against the live site also failed once: the stock file re-renders as live.json, ai/ and co/ arrive,
+  and the chart box was replaced under the scroll; the test now waits for the network to settle and retries. Checked:
+  BIST smoke with axe-core 4.11.4 (local build) and without it on the live site, axe on Kripto (both themes).
 
 ## Round 2026-12-20 21:21 UTC (scheduled; SMC files a session behind on the site)
 
