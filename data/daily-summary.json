@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-19T11:07+03:00",
+ "generatedAt": "2026-12-20T06:26+03:00",
  "asOf": "2026-12-18",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,7 +68,7 @@
    }
   ],
   "buybacks": {
-   "notices": 162,
+   "notices": 163,
    "companies": 62
   },
   "fundPurchases": [
@@ -109,6 +109,6 @@
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul’da 18 Aralık 2026 oturumu negatif ayrışma ile kapandı. 321 hisse düşerken 260 hisse yükseldi, 48 hisse ise değişmedi. Medyan getiri -0,13% seviyesinde gerçekleşerek geniş piyasada satış baskısının hakim olduğunu gösterdi.\n\n**Öne Çıkan Hareketler**  \nYükselenler listesinde BALSU (%10,00), NETGL (%9,97), TARKM, DGNMO ve AKSUE (%9,96) yer aldı. Düşenler tarafında BIOEN, DURKN, GUNDG, KARTN (%10,00) ve EUHOL (%9,98) en büyük kayıpları kaydetti.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alma ilan sayısı 162, bunu yapan şirket sayısı 62 olarak bildirildi. Tasfiyedeki fonlardan CITAS alım yaparken; yönetici/hakim ortak alımları BALSU, KMPUR, EFOR, KRSTL, MHRGY, ENTRA, AZTEK ve LXGYO’da görüldü. DERHL ve CELHA’da ise satış gerçekleşti.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı (CHoCH Up) ANGEN, BANVT, DSTKF, DZGYO, FLAP, IMASM, INVES, MERKO ve PGSUS'ta; aşağı yönlü kırılım (CHoCH Down) ise CVKMD, DMSAS, GUNDG, HUBVC ve KARTN'ta tespit edildi.",
- "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+ "text": "Piyasa geneli: 260 hisse yükselen, 321 hisse düşen ve 48 hisse düz hareket etti. Genel median değeri -0.13 olarak kayıt edilerek, satış baskısı alım baskısından daha güçlü görünüyor.  \n\nÖne çıkan hisseler: Günün artış liderleri BALSU (+10.0), NETGL (+9.97), TARKM (+9.96), DGNMO (+9.96) ve AKSUE (+9.96) oldu. Düşenler arasında BIOEN (-10.0), DURKN (-10.0), GUNDG (-10.0), KARTN (-10.0) ve EUHOL (-9.98) belirtiliyor.  \n\nFon ve içerişlemler: Fon alımları CITAS hissesine odakıldı. İçerişlem yapan yöneticiler BALSU, KMPUR, EFOR, KRSTL, MHRGY, ENTRA, AZTEK ve LXGYO arasında yer alıyor. Satışa geçenler ise DERHL ve CELHA hissediyor.  \n\nCHOCH sinyalleri: Yükselen CHOCH sinyalleri ANGEN, BANVT, DSTKF, DZGYO, FLAP, IMASM, INVES, MERKO ve PGSUS içinde; aşağı yönlü sinyaller CVKMD, DMSAS, GUNDG, HUBVC ve KARTN hisselerinde görülüyor.",
+ "model": "nvidia/nemotron-3.5-lightning:free"
 }

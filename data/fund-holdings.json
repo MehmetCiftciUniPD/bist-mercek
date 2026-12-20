@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-19T11:02+03:00",
- "asOf": "2026-12-19",
+ "generatedAt": "2026-12-20T06:18+03:00",
+ "asOf": "2026-12-20",
  "sources": [
   "fonoloji.com SPK tasfiye listesi (fon portföy raporları)"
  ],
@@ -15,9 +15,9 @@
   "Fonların portföy raporlarına dayanan tahmini lotlar; rapor dönemi reports alanındadır."
  ],
  "source": "https://fonoloji.com/spk-tasfiye",
- "sourceUpdated": "19 Aralık 2026 10:56",
+ "sourceUpdated": "20 Aralık 2026 06:09",
  "reports": "Eyl 2026 – 4 Eki 2026",
- "fetchedAt": "2026-12-19T11:02+03:00",
+ "fetchedAt": "2026-12-20T06:18+03:00",
  "note": "Fonların portföy raporlarına dayanan tahmini lotlar. 'capital' şirket sermayesindeki pay (%), 'floatRatio' fonların lotunun fiili dolaşımdaki paylara oranı (%, 100'ü geçebilir).",
  "companies": {
   "IEYHO": {
@@ -82,8 +82,7 @@
    "funds": 1,
    "capital": 0.49,
    "floatRatio": 1.2,
-   "value": 68400000,
-   "floatShareBefore": 37.5
+   "value": 68400000
   },
   "KOCMT": {
    "name": "Koç Metalurji A.Ş.",
@@ -99,8 +98,7 @@
    "funds": 1,
    "capital": 0.21,
    "floatRatio": 1.5,
-   "value": 42900000,
-   "floatShareBefore": 12.7
+   "value": 42900000
   },
   "EKGYO": {
    "name": "Emlak Konut Gayrimenkul Yatırım Ortaklığı A.Ş.",
