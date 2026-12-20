@@ -2,6 +2,14 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-21 · Claude Code · SMC catch-up also checks the published files
+
+- data/smc/ is not committed: per-share SMC files reach the site only through the publish of the run that made
+  them. 2026-12-18 20:04 UTC: smc.py read the 18th, the summary was committed, the gh-pages push timed out (fixed
+  since with retries); later runs found the summary current, so the site kept the 17th's bars and zones under a
+  list dated the 18th. `smc_due.py` now also reads a sample of 20 published files (live gh-pages tree) and is due
+  when most end before the summary's date. If gh-pages cannot be read it checks the summary only, as before.
+
 ## 2026-12-20 · Claude Code · BIST: chart with drawing tools (KLineChart)
 
 - Owner asked for the TradingView chart on BIST and ABD too. TradingView's free widget refuses Borsa İstanbul symbols

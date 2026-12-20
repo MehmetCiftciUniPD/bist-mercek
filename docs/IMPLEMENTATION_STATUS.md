@@ -527,6 +527,15 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-20 21:21 UTC (scheduled; SMC files a session behind on the site)
+
+- Health 34/34, no failed run since 2026-12-18 20:04 UTC. Found: every published smc/<CODE>.json ended on
+  2026-12-17 (THYAO last bar 331.00; official close of the 18th 337.75) while smc-summary.json said 2026-12-18.
+  Cause: that run made the 18th's files, committed the summary, and its publish failed (push timeout); smc_due.py
+  only compared the summary with the latest close, so no run redid it.
+- Fix: `smc_due.py` also checks a sample of published files (`published_behind`); run against the live site it is
+  due, so the next scheduled run catches up. Tests: `tests/test_smc_due.py` (two new), full pytest and release tests.
+
 ## Round 2026-12-20 21:00 UTC (owner: "BIST ve ABD'ye ekle"; charts with drawing tools)
 
 - TradingView's free widget does not offer BIST symbols (checked: "This symbol isn't available here"). BIST stock

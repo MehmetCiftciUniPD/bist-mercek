@@ -48,3 +48,24 @@ def test_current_reading_mostly_waiting_for_yahoo_is_due(smc_due, tmp_path):
     assert not smc_due.due(tmp_path)
     write(tmp_path, 'smc-summary.json', summary('2026-12-07', 400, ['Yeterli günlük veri yok'] * 200))
     assert not smc_due.due(tmp_path)
+
+
+def test_current_reading_whose_files_did_not_reach_the_site_is_due(smc_due, tmp_path):
+    # 2026-12-18: the summary was committed, the publish failed, the site kept the 17th's files
+    write(tmp_path, 'market-latest.json', {'date': '2026-12-18'})
+    write(tmp_path, 'smc-summary.json', summary('2026-12-18', 598, []))
+    d18 = smc_due.day('2026-12-18')
+    assert smc_due.due(tmp_path, published=lambda code: d18 - 1)
+    assert not smc_due.due(tmp_path, published=lambda code: d18)
+    assert not smc_due.due(tmp_path, published=lambda code: None), 'unknown files: no repeat'
+    assert not smc_due.due(tmp_path), 'live site not readable: summary only'
+    # a few shares behind (kept on purpose) do not repeat the run
+    behind = {f'C{i}' for i in range(0, 598, 60)}
+    assert not smc_due.due(tmp_path, published=lambda code: d18 - 1 if code in behind else d18)
+
+
+def test_sample_is_spread_over_the_shares(smc_due):
+    seen = []
+    smc_due.published_behind(summary('2026-12-18', 598, []), lambda code: seen.append(code))
+    assert len(seen) == smc_due.SAMPLE and len(set(seen)) == smc_due.SAMPLE
+    assert not smc_due.published_behind({'date': '2026-12-18', 'companies': {}}, lambda code: 0)
