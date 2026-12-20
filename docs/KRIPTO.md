@@ -61,7 +61,25 @@ The visitor's browser reads public exchange market data directly; nothing goes t
 - Tests: `tests/frontend/kripto-live.test.cjs` (parsers, staleness, stream -> REST fallback, timers cleared on stop,
   with fakes) and `kripto-smoke.cjs` (REST fallback with a refused stream; live mode waits for real prices).
 
-## Live chart (`site/static/kripto.chart.js`, browser only)
+## TradingView chart (`site/static/kripto.tv.js`, browser only)
+
+The owner wanted drawing tools and chart tools. The live chart section embeds TradingView's free Advanced Chart widget
+(`s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js`, the official embed code): drawing tools on
+the left, indicators menu, intervals, date ranges, snapshot. Symbol = the coin's own exchange and pair
+(`BINANCE:`, `OKX:`, `GATEIO:`, `KUCOIN:`, `BYBIT:`), so KuCoin and Bybit coins have a chart too. RSI is added by
+default; Türkiye time, Turkish, the page's theme and background; symbol change in the widget is off.
+
+- Data and drawing stay inside TradingView's frame; nothing from it enters the page or its analysis. The page does not
+  store drawings (a coin or theme change rebuilds the widget). The "Grafik ve verisi: TradingView" credit link stays.
+- Loaded only when the section first comes into view, removed when "Canlı fiyatlar" is off (not when the tab is hidden,
+  so drawings survive a tab switch). The visitor's browser then talks to TradingView (stated on the page).
+- When the embed script errors or no TradingView frame appears within 15 s (ad blockers often block it), the page
+  shows its own chart below instead and says so; `?grafik=basit` forces the page's own chart.
+- Tests: `tests/frontend/kripto-tv.test.cjs` (symbols, settings, mount, failure once, foreign frame, unmount; all three
+  live scripts loaded together) and `kripto-smoke.cjs` (offline: TradingView blocked -> fallback; a stand-in embed
+  script for the widget path: settings, coin switch, theme, off; live mode waits for the real TradingView frame).
+
+## Fallback live chart (`site/static/kripto.chart.js`, browser only)
 
 A candlestick chart of the open coin with volume, drawn with TradingView Lightweight Charts 5.3.0 (Apache 2.0,
 vendored as `site/static/lightweight-charts-5.3.0.js` with `lightweight-charts-LICENSE.txt`; the library's TradingView
@@ -161,6 +179,7 @@ python3 -m pytest -q tests/test_crypto.py tests/test_crypto_new.py tests/test_cr
 node tests/frontend/kripto.test.cjs
 node tests/frontend/kripto-live.test.cjs
 node tests/frontend/kripto-chart.test.cjs
+node tests/frontend/kripto-tv.test.cjs
 python3 tests/crypto_fixture.py /tmp/kripto-input && cp site/static/kripto.* site/static/madp.css site/static/icon.svg /tmp/kripto-input/
 python3 -m http.server 8803 -d /tmp/kripto-input   # then: BASE_URL=http://127.0.0.1:8803 node tests/frontend/kripto-smoke.cjs
 ```

@@ -39,10 +39,12 @@
 </section>
 </div>
 <section aria-labelledby="lcTitle" id="lcBox"><h2 id="lcTitle">Canlı grafik</h2>
-<div class="filters"><div id="lcIntervals" role="group" aria-label="Mum aralığı"></div><a id="lcTv" target="_blank" rel="noopener noreferrer nofollow" hidden>TradingView’da aç</a></div>
-<div id="lcChart"></div>
+<p id="tvNote" class="muted" hidden>TradingView grafiği yüklenemedi (reklam engelleyici ya da bağlantı sorunu olabilir); borsalardan okunan yedek grafik gösteriliyor.</p>
+<div class="filters" id="lcTools" hidden><div id="lcIntervals" role="group" aria-label="Mum aralığı"></div><a id="lcTv" target="_blank" rel="noopener noreferrer nofollow" hidden>TradingView’da aç</a></div>
+<div id="tvChart" hidden></div>
+<div id="lcChart" hidden></div>
 <p id="lcStatus"></p>
-<p class="note">Son mum henüz kapanmadı ve her güncellemede değişir. Teknik özet, göstergeler ve grafik olayları bu grafiği değil, kapanmış günlük mumları kullanır. Saatler Türkiye saatidir; hacim USDT cinsindendir. Grafik: TradingView Lightweight Charts (Apache 2.0).</p>
+<p class="note">Son mum henüz kapanmadı ve her güncellemede değişir. Teknik özet, göstergeler ve grafik olayları bu grafiği değil, kapanmış günlük mumları kullanır. Saatler Türkiye saatidir.</p>
 </section>
 <section aria-labelledby="listTitle"><h2 id="listTitle">Coin taraması</h2>
 <div class="filters">
@@ -85,7 +87,8 @@
 <p>Yeni coinler: Binance’te bir paritenin listelenme günü ilk günlük mumunun günüdür; diğer borsalarda serinin ilk günü alınır. CoinGecko’nun ilk 500 coini içinde tüm zamanların zirvesi ve dibi son 180 güne düşen ve borsa serisi de bu sürede başlayan coinler eklenir. Coin CoinGecko’da aynı sembol ve %5 içinde fiyatla eşleşmezse alınmaz. Sabit coinler, sarılı tokenler ve hisse, fon, hazine bonosu ya da emtia izleyen tokenler çıkarılır (CoinGecko kategorileri; fiyatı hep 1 dolar çevresinde kalanlar da). CoinGecko coini listelenmeden 30 günden önce de izliyorsa coin “borsaya yeni, daha eski coin” sayılır. Listelenmeden beri getiri ilk günün açılışından, zirve listelenmeden sonraki en yüksek fiyattan hesaplanır.</p>
 <p>Kurucular: Wikidata’nın kurucu, yaratıcı ve mucit kayıtları ile coini geliştiren kuruluşun kurucuları; Wikidata’da kaydı olmayan büyük coinlerde, kurucuları adıyla yazan İngilizce Wikipedia makalesi. Wikipedia’dan alınan her ad makale metninde bir kurma fiiliyle birlikte aranır ve ayda bir yeniden denetlenir; bulunmazsa yayımlanmaz. “Kurduğu diğer projeler” Wikidata’da o kişinin kurucusu olarak geçen kuruluşlardır.</p>
 <p>Canlı fiyatlar: tarayıcınız sayfayı açtığınızda doğrudan borsaların herkese açık piyasa verisine bağlanır (anahtar ya da sunucu yok). Binance’te önce tüm fiyatlar bir kez okunur, sonra saniyede bir gelen anlık akış izlenir; akış kesilirse 20 saniyede bir yoklanır. OKX ve Gate 30 saniyede bir yoklanır. KuCoin ve Bybit tarayıcıdan okumaya izin vermediği için o coinlerde canlı fiyat yoktur. 90 saniyeden eski fiyat soluk gösterilir. Canlı fiyat yalnızca yanında gösterilir; göstergeler, eğilim ve grafik olayları kapanmış günlük mumlarla hesaplanır, bitmemiş gün hiçbir hesaba girmez. Sekme arka plandayken bağlantı durur.</p>
-<p>Canlı grafik: açık coinin mumları aynı borsadan tarayıcınıza gelir (Binance’te önce son 500 mum, sonra paritenin anlık mum akışı; OKX ve Gate’te son 300–500 mum, sonra 10 saniyede bir son iki mum). Son mum henüz kapanmamıştır. Açılışı, yükseği, düşüğü ve kapanışı birbiriyle tutarsız mumlar atılır, düzeltilmez. KuCoin ve Bybit coinlerinde canlı grafik yoktur; “TradingView’da aç” bağlantısı coinin paritesini TradingView’in kendi sitesinde açar, bu sayfa TradingView’dan veri almaz. Grafik çizimi TradingView’in açık kaynaklı Lightweight Charts kütüphanesiyle yapılır (Apache 2.0, sitede barındırılır; lisans: <a href="lightweight-charts-LICENSE.txt">lightweight-charts-LICENSE.txt</a>).</p>
+<p>Canlı grafik: TradingView’in ücretsiz gömülebilir grafiğidir (çizim araçları, göstergeler, zaman aralıkları). Bölüme gelince TradingView’dan yüklenir; tarayıcınız o zaman TradingView’a bağlanır ve TradingView’in gizlilik koşulları geçerlidir. Grafiğin verisi TradingView’dandır ve bu sayfanın hiçbir hesabına girmez; bu sayfa çizimleri saklamaz. Coinin paritesi kendi borsasından gösterilir (örneğin BINANCE:BTCUSDT). Grafik “Canlı fiyatlar” kapatılınca kaldırılır.</p>
+<p>Yedek grafik: TradingView grafiği yüklenemezse (ya da adres <code>?grafik=basit</code> ile açılırsa) açık coinin mumları aynı borsadan tarayıcınıza gelir (Binance’te önce son 500 mum, sonra paritenin anlık mum akışı; OKX ve Gate’te son 300–500 mum, sonra 10 saniyede bir son iki mum). Son mum henüz kapanmamıştır. Açılışı, yükseği, düşüğü ve kapanışı birbiriyle tutarsız mumlar atılır, düzeltilmez. KuCoin ve Bybit coinlerinde canlı grafik yoktur; “TradingView’da aç” bağlantısı coinin paritesini TradingView’in kendi sitesinde açar, bu sayfa TradingView’dan veri almaz. Grafik çizimi TradingView’in açık kaynaklı Lightweight Charts kütüphanesiyle yapılır (Apache 2.0, sitede barındırılır; lisans: <a href="lightweight-charts-LICENSE.txt">lightweight-charts-LICENSE.txt</a>).</p>
 <p>Kaynaklar: Binance, Bybit, OKX, KuCoin, Gate (günlük mumlar, listelenme günü; Binance, OKX ve Gate canlı fiyatlar), CoinGecko (sıralama, piyasa değeri, arz, kategoriler, tüm zamanların zirvesi, toplam piyasa değeri ve hakimiyet), alternative.me (Korku ve Açgözlülük Endeksi), Coinbase (kapanış denetimi), Wikidata ve Wikipedia (kurucular).</p>
 </details>
 </div>
@@ -94,6 +97,7 @@
 <script src="lightweight-charts-5.3.0.js"></script>
 <script src="kripto.live.js"></script>
 <script src="kripto.chart.js"></script>
+<script src="kripto.tv.js"></script>
 <script src="kripto.js"></script>
 </body>
 </html>

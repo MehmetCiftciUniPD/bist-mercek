@@ -527,6 +527,13 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-20 20:20 UTC (owner: "çizim araçları grafik araçları ekle"; TradingView chart)
+
+- Kripto live chart section: TradingView's free Advanced Chart widget (drawing tools, indicators) for every coin,
+  including KuCoin and Bybit ones; the page's own chart is the fallback when the widget is blocked.
+- Tests: `kripto-tv.test.cjs` (new, in tests.yml), kripto smoke offline (fallback + stand-in widget) and live at 4
+  widths, full pytest and Node tests, release tests.
+
 ## Round 2026-12-20 19:15 UTC (owner: live chart "like TradingView"; released 20261220-200316, verified live)
 
 - Kripto page: live candlestick chart of the open coin (`site/static/kripto.chart.js`), drawn with TradingView's

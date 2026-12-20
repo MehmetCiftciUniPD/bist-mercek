@@ -2,6 +2,15 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-20 · Claude Code · Kripto: TradingView chart with drawing tools
+
+- Owner did not like the look of the Lightweight Charts chart and asked for drawing and chart tools. The live chart
+  section now embeds TradingView's free Advanced Chart widget (`site/static/kripto.tv.js`, test
+  `kripto-tv.test.cjs`). The page's own chart stays as the fallback when the widget is blocked (`?grafik=basit` forces
+  it). Do not read data out of the widget; it is TradingView's frame. Keep its credit link. See docs/KRIPTO.md.
+- CSS `display:flex` on `.filters` beats the `hidden` attribute: elements that toggle `hidden` need an explicit
+  `[hidden]{display:none}` rule (the smoke test caught it).
+
 ## 2026-12-20 · Claude Code · Kripto: live candlestick chart
 
 - Owner asked for a live chart "like TradingView". `site/static/kripto.chart.js` (tested in `kripto-chart.test.cjs`)

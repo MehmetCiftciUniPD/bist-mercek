@@ -45,3 +45,7 @@ p.live{font:13px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--muted)}p.l
 #lcIntervals{display:flex;gap:4px;flex-wrap:wrap}#lcIntervals button{font-size:14px}#lcTv{margin-left:auto;font-size:14px}
 #lcChart{height:440px;margin-top:12px;border:1px solid var(--line)}#lcChart[hidden]{display:none}#lcStatus{font-size:13px}
 @media(max-width:540px){#lcChart{height:320px}#lcTv{margin-left:0}#lcIntervals button{padding:4px 8px}}
+#tvChart{height:620px;margin-top:4px}#tvChart[hidden]{display:none}#tvChart .tradingview-widget-container{height:100%;display:flex;flex-direction:column}
+#tvChart .tradingview-widget-container__widget{flex:1;min-height:0}#tvChart .tradingview-widget-copyright{font-size:12px;padding-top:4px}#tvChart iframe{display:block}
+@media(max-width:540px){#tvChart{height:520px}}
+#lcTools[hidden],#tvNote[hidden]{display:none}

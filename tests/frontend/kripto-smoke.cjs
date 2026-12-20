@@ -19,6 +19,8 @@ const live = process.env.KRIPTO_LIVE === 'yes';
           body: JSON.stringify([{ symbol: 'ETHUSDT', lastPrice: '3300', openPrice: '3000', closeTime: Date.now() }, { symbol: 'BTCUSDT', lastPrice: '51000', openPrice: '50000', closeTime: Date.now() },
             { symbol: 'NEWUSDT', lastPrice: '<img src=x onerror=window.__xss=1>', closeTime: Date.now() }]) }));
         await p.route(/(okx\.com|gateio\.ws)/, r => r.abort());
+        // TradingView's chart is blocked here (as by an ad blocker): the page falls back to its own chart
+        await p.route(/tradingview/, r => r.abort());
         // live chart: the last candles of the open coin (the kline stream is refused like the ticker stream)
         await p.route(/data-api\.binance\.vision\/api\/v3\/klines/, r => {
           const u = new URL(r.request().url()), step = { '1m': 60, '15m': 900, '1h': 3600 }[u.searchParams.get('interval')] || 60;
@@ -63,9 +65,11 @@ const live = process.env.KRIPTO_LIVE === 'yes';
         assert.match(await p.locator('#coinLive').innerText(), /kapalı/);
         assert.equal((await p.locator('#list td[data-live="BTC"]').innerText()).trim(), '—');
         await p.locator('#liveOn').check();
-        // live chart of the open coin
+        // live chart of the open coin (the fallback chart: TradingView is blocked)
         await p.locator('#lcBox').scrollIntoViewIfNeeded();
         await p.waitForSelector('#lcChart canvas', { timeout: 15000 });
+        assert.equal(await p.locator('#tvNote').isVisible(), true, 'the fallback is explained');
+        assert.equal(await p.locator('#tvChart').isHidden(), true);
         assert.match(await p.locator('#lcTitle').innerText(), /ETH\/USDT/);
         await p.waitForFunction(() => /^Binance · \d+ (dakikalık|saatlik|günlük) mumlar · 10 saniyede bir yoklama · son veri/.test(document.querySelector('#lcStatus').innerText));
         assert.equal(await p.locator('#lcTv').getAttribute('href'), 'https://www.tradingview.com/chart/?symbol=BINANCE%3AETHUSDT');
@@ -82,8 +86,10 @@ const live = process.env.KRIPTO_LIVE === 'yes';
         await p.waitForFunction(() => [...document.querySelectorAll('#list td[data-live]')].some(td => /\d/.test(td.innerText)), null, { timeout: 30000 });
         assert.match(await p.locator('#liveStatus').innerText(), /Binance \d+ coin/);
         await p.locator('#lcBox').scrollIntoViewIfNeeded();
-        await p.waitForFunction(() => /mumlar · (anlık akış|10 saniyede bir yoklama) · son veri/.test(document.querySelector('#lcStatus').innerText), null, { timeout: 30000 });
-        assert.ok(await p.locator('#lcChart canvas').count() >= 1);
+        await p.waitForSelector('#tvChart iframe[src^="https://www.tradingview-widget.com/"]', { timeout: 30000 });
+        assert.match(await p.locator('#lcStatus').innerText(), /TradingView grafiği \(BINANCE:BTCUSDT\)/);
+        const tb = await p.locator('#tvChart iframe').boundingBox();
+        assert.ok(tb.width > 250 && tb.height >= 400, 'TradingView chart size ' + JSON.stringify(tb));
       }
       // Founders of the open coin, new coins and the people table
       await p.waitForFunction(() => !/yükleniyor/i.test(document.querySelector('#founders').innerText));
@@ -123,6 +129,35 @@ const live = process.env.KRIPTO_LIVE === 'yes';
       assert.equal(await p.evaluate(() => document.documentElement.classList.contains('light')), true);
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width, 'no horizontal page scroll');
       assert.deepEqual(errors, []);
+      if (!live && width === 1440) {
+        const q = await b.newPage({ viewport: { width, height } });
+        q.on('pageerror', e => errors.push(e.message));
+        await q.route(/(binance|okx\.com|gateio\.ws)/, r => r.abort());
+        await q.route(/s3\.tradingview\.com\/external-embedding\/embed-widget-advanced-chart\.js/, r => r.fulfill({ contentType: 'text/javascript',
+          body: "(function(){var s=document.currentScript,f=document.createElement('iframe');f.src='https://www.tradingview-widget.com/embed-widget/advanced-chart/#'+encodeURIComponent(s.textContent);s.parentNode.querySelector('.tradingview-widget-container__widget').appendChild(f);})();" }));
+        await q.route(/tradingview-widget\.com/, r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>tv</title>' }));
+        await q.goto(base + '/kripto.html#ETH');
+        await q.locator('#lcBox').scrollIntoViewIfNeeded();
+        const cfg = async () => JSON.parse(decodeURIComponent((await q.locator('#tvChart iframe').getAttribute('src')).split('#')[1]));
+        await q.waitForSelector('#tvChart iframe');
+        assert.equal((await cfg()).symbol, 'BINANCE:ETHUSDT');
+        assert.equal((await cfg()).hide_side_toolbar, false, 'drawing tools shown');
+        assert.match(await q.locator('#lcStatus').innerText(), /TradingView grafiği \(BINANCE:ETHUSDT\): çizim araçları/);
+        assert.equal(await q.locator('#lcTools').isHidden(), true);
+        assert.equal(await q.locator('#lcChart').isHidden(), true);
+        assert.equal(await q.locator('#tvChart a[href="https://www.tradingview.com/"]').count(), 1, 'TradingView credit');
+        await q.locator('#ticker').fill('MNT'); await q.locator('#ticker').dispatchEvent('change');
+        await q.waitForFunction(() => /BYBIT%3AMNTUSDT/.test(document.querySelector('#tvChart iframe')?.src || ''));
+        assert.equal(await q.locator('#tvChart iframe').count(), 1, 'one chart at a time');
+        await q.click('#theme');
+        await q.waitForFunction(() => /%22theme%22%3A%22light%22/.test(document.querySelector('#tvChart iframe')?.src || ''));
+        await q.locator('#liveOn').uncheck();
+        assert.equal(await q.locator('#tvChart iframe').count(), 0, 'removed when live data is off');
+        assert.match(await q.locator('#lcStatus').innerText(), /kapalı/);
+        await q.locator('#liveOn').check();
+        await q.waitForSelector('#tvChart iframe');
+        await q.close();
+      }
       console.log('Kripto', width, 'passed');
       await p.close();
     }

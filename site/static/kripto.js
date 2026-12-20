@@ -355,16 +355,41 @@ function boot(data) {
       : kind === 'time' ? { hour: '2-digit', minute: '2-digit' } : { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' };
     return new Date(sec * 1000).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', ...o });
   };
+  // TradingView's own chart first (kripto.tv.js); the page's chart when it cannot load or with ?grafik=basit.
+  const TV = typeof KriptoTV !== 'undefined' ? KriptoTV : null;
+  let tvState = TV && !/[?&]grafik=basit\b/.test(location.search) ? 'on' : 'off', tvKey = null, tvUnmount = null;
+  const unmountTv = () => { if (tvUnmount) { tvUnmount(); tvUnmount = null; } tvKey = null; el('tvChart').hidden = true; };
+  function syncTv(c) {
+    const symbol = TV.tvSymbol(c);
+    el('lcTools').hidden = true; el('lcChart').hidden = true; el('tvNote').hidden = true;
+    if (lc) lc.stop(true);
+    if (!lcSeen) { el('lcStatus').textContent = 'Grafik bu bölüme gelince yüklenir.'; return; }
+    if (!el('liveOn').checked) { unmountTv(); el('lcStatus').textContent = 'Canlı fiyatlar kapalı: grafik yüklenmedi.'; return; }
+    const light = document.documentElement.classList.contains('light'), key = symbol + '|' + light;
+    el('tvChart').hidden = false;
+    if (tvKey !== key) {
+      if (tvUnmount) tvUnmount();
+      tvKey = key;
+      tvUnmount = TV.mount(el('tvChart'), TV.config(symbol, { light, interval: iv, colors: { pane: css().base } }), () => { tvState = 'failed'; unmountTv(); syncChart(); });
+    }
+    el('lcStatus').textContent = `TradingView grafiği (${symbol}): çizim araçları solda, göstergeler üstteki “Göstergeler” menüsünde. Bu sayfa çizimleri saklamaz; coin ya da tema değişince silinir.`;
+  }
   function syncChart() {
+    const c0 = bySym[sym];
+    el('lcTitle').textContent = `Canlı grafik: ${c0.sym}/USDT`;
+    if (tvState === 'on' && TV.tvSymbol(c0)) { syncTv(c0); return; }
+    unmountTv();
+    el('tvNote').hidden = tvState !== 'failed';
+    el('lcTools').hidden = false;
     if (!LC) { el('lcStatus').textContent = 'Canlı grafik modülü yüklenemedi.'; el('lcChart').hidden = true; return; }
-    const c = bySym[sym], vk = LV ? LV.venueKey(c) : null, tv = LC.tradingViewUrl(c);
-    el('lcTitle').textContent = `Canlı grafik: ${c.sym}/USDT`;
+    const c = c0, vk = LV ? LV.venueKey(c) : null, tv = LC.tradingViewUrl(c);
     el('lcTv').hidden = !tv;
     if (tv) el('lcTv').href = tv;
     for (const b of el('lcIntervals').children) b.setAttribute('aria-pressed', String(b.dataset.iv === iv));
     const on = el('liveOn').checked && !document.hidden;
     if (!lcSeen) { el('lcStatus').textContent = on ? 'Grafik bu bölüme gelince yüklenir.' : LC.statusText({ mode: 'off' }, clock); return; }
     if (!lc) lc = LC.createLiveChart(el('lcChart'), typeof LightweightCharts !== 'undefined' ? LightweightCharts : null, st => {
+      if (tvState === 'on' && TV.tvSymbol(bySym[sym])) return;      // TradingView's chart is shown instead
       el('lcStatus').textContent = LC.statusText(st, clock);
       el('lcChart').hidden = st.mode === 'unsupported' || st.mode === 'nolib';
     }, { colors: css, timeText });
@@ -411,7 +436,7 @@ function boot(data) {
       syncChart();
     });
   }
-  el('theme').addEventListener('click', () => { if (lc) lc.theme(); });
+  el('theme').addEventListener('click', () => { if (lc) lc.theme(); syncChart(); });
   el('desk').hidden = false;
   el('status').hidden = true;
   if (!lcSeen) {
