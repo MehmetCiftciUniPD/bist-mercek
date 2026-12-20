@@ -527,7 +527,7 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
-## Round 2026-12-20 21:30 UTC (owner: live crypto data)
+## Round 2026-12-20 18:21 UTC (owner: live crypto data; released 20261220-182853, verified live)
 
 - `site/static/kripto.live.js`: the visitor's browser reads Binance (one REST read, then the all-market stream; REST
   every 20 s if the stream fails), OKX and Gate (every 30 s). KuCoin and Bybit send no CORS header, so their 26 coins
@@ -538,6 +538,8 @@ Noted, not changed:
   kripto smoke checks the REST fallback, a malformed quote (dropped), the switch and the KuCoin/Bybit message. The smoke
   caught an "Illegal invocation" from unbound timer functions that the Node test could not see. Real check here: all
   122 supported coins priced within seconds (Binance stream, OKX, Gate); BTW's −44% on Gate matches CoinGecko.
+- The scheduled 18:21 round found this work in progress, so it did a health check only: health 34/34, CI tests (with
+  `kripto-live.test.cjs`) passed on the release push, live `KRIPTO_LIVE=yes` smoke passed at 4 widths.
 
 ## Round 2026-12-20 16:00 UTC (owner: "devam et"; Kripto founders' track record and stricter founder check)
 
