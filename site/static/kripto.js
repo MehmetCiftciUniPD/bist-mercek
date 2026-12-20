@@ -228,7 +228,7 @@ function boot(data) {
     const c = bySym[sym];
     el('ticker').value = sym;
     el('coinTitle').textContent = `${c.name} (${sym}/USDT)`;
-    el('coinLine').innerHTML = `Kapanış <b class="num">${esc(price(c.close))}</b> · 1 gün ${pct(c.r1)} · 7 gün ${pct(c.r7)} · 30 gün ${pct(c.r30)}${has(c.rank) ? ` · piyasa değerinde ${c.rank}. sıra (${money(c.cap)})` : ''}`;
+    el('coinLine').innerHTML = `Kapanış <b class="num">${esc(price(c.close))}</b> · 1 gün ${pct(c.r1)} · 7 gün ${pct(c.r7)} · 30 gün ${pct(c.r30)}${has(c.rank) ? ` · piyasa değerinde ${c.rank}. sıra (${money(c.cap)})` : ''}<br><span id="coinLive">${coinLive(c)}</span>`;
     el('summary').innerHTML = summaryTable(c);
     el('founders').innerHTML = founderBlock(c.id);
     el('signals').innerHTML = c.signals?.length ? `<ul class="plain">${c.signals.map(x => `<li><span class="num">${date(x.d)}</span> <span class="${signalClass(x.k)}">${esc(SIGNAL[x.k] || x.k)}</span></li>`).join('')}</ul>` : '<p>Son 30 günde klasik grafik olayı yok.</p>';
@@ -314,12 +314,42 @@ function boot(data) {
     if (!cache[k]) cache[k] = fetch('crypto/' + encodeURIComponent(k) + '.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
     cache[k].then(d => { if (sym === k) { detail = d && d.date === data.asOf && Array.isArray(d.c) ? d : false; drawCoin(); } });
   }
+  // Live prices (kripto.live.js): shown beside the daily analysis, never used in it.
+  const LV = typeof KriptoLive !== 'undefined' ? KriptoLive : null;
+  const unsupported = LV ? coins.filter(c => !LV.venueKey(c)).length : coins.length;
+  const clock = t => new Date(t).toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul' });
+  let live = null;
+  function liveCell(c) {
+    const v = live && live.running() ? live.view(c) : null;
+    if (!v) return DASH;
+    return `<span class="${v.stale ? 'stale' : ''}"${v.stale ? ' title="Son fiyat eski: ' + clock(v.t) + '"' : ''}>${esc(price(v.price))} ${pct(v.sinceClose)}</span>`;
+  }
+  function coinLive(c) {
+    if (!LV || !LV.venueKey(c)) return `<span class="muted">Bu coinin borsası (${esc(({ kucoin: 'KuCoin', bybit: 'Bybit' })[c.exchange] || c.exchange)}) tarayıcıdan okunamıyor: canlı fiyat yok.</span>`;
+    const v = live && live.running() ? live.view(c) : null;
+    if (!v) return `<span class="muted">${live && live.running() ? 'Canlı fiyat bekleniyor…' : 'Canlı fiyatlar kapalı.'}</span>`;
+    return `Canlı <b class="num${v.stale ? ' stale' : ''}">${esc(price(v.price))}</b> · son kapanıştan ${pct(v.sinceClose)} · 24 saat ${pct(v.chg24)} · ${esc(LV.VENUES[LV.venueKey(c).venue])} ${clock(v.t)}${v.stale ? ' <span class="muted">(eski)</span>' : ''}`;
+  }
+  function paintLive() {
+    for (const td of el('list').querySelectorAll('td[data-live]')) { const c = bySym[td.dataset.live]; if (c) td.innerHTML = liveCell(c); }
+    const box = el('coinLive');
+    if (box && bySym[sym]) box.innerHTML = coinLive(bySym[sym]);
+    el('liveStatus').textContent = live && live.running() ? LV.statusText(live.status(), unsupported, clock) : (LV ? 'Kapalı.' : 'Canlı fiyat modülü yüklenemedi.');
+  }
+  let ageTimer = null;
+  function setLive(on) {
+    if (!LV) { el('liveOn').disabled = true; paintLive(); return; }
+    if (on && !live) live = LV.createLive(coins, paintLive);
+    if (on && live) { live.start(); if (ageTimer === null) ageTimer = setInterval(paintLive, 5000); }
+    if (!on && live) { live.stop(); if (ageTimer !== null) { clearInterval(ageTimer); ageTimer = null; } }
+    paintLive();
+  }
   function drawList() {
     const rows = listing(coins, { q: el('filter').value, trend: el('trend').value, rsi: el('rsiZone').value, sort: el('sort').value });
     el('count').textContent = `${rows.length} / ${coins.length} coin`;
-    el('list').innerHTML = rows.length ? `<table><thead><tr><th>Coin</th><th>Fiyat ($)</th><th>7 gün</th><th>30 gün</th><th>90 gün</th><th>1 yıl</th><th>Eğilim</th><th>RSI</th><th>SMA200’e göre</th><th>ADX</th><th>BTC’ye göre 30 gün</th><th>Zirveden</th><th>Son olay</th></tr></thead><tbody>${rows.map(c => {
+    el('list').innerHTML = rows.length ? `<table><thead><tr><th>Coin</th><th>Kapanış ($)</th><th>Canlı · kapanıştan</th><th>7 gün</th><th>30 gün</th><th>90 gün</th><th>1 yıl</th><th>Eğilim</th><th>RSI</th><th>SMA200’e göre</th><th>ADX</th><th>BTC’ye göre 30 gün</th><th>Zirveden</th><th>Son olay</th></tr></thead><tbody>${rows.map(c => {
       const s = c.signals?.[0];
-      return `<tr${c.sym === sym ? ' class="active"' : ''}><td><button type="button" data-sym="${esc(c.sym)}" aria-label="${esc(c.name)} grafiğini aç">${esc(c.sym)}</button> <span class="name">${esc(c.name)}</span></td><td>${esc(price(c.close))}</td><td>${pct(c.r7)}</td><td>${pct(c.r30)}</td><td>${pct(c.r90)}</td><td>${pct(c.r365, 0)}</td><td class="${c.trend === 'up' ? 'up' : c.trend === 'down' ? 'down' : ''}">${(TREND[c.trend] || '—').replace(' eğilimi', '')}</td><td class="${rsiZone(c.rsi) === 'high' ? 'up' : rsiZone(c.rsi) === 'low' ? 'down' : ''}">${has(c.rsi) ? fmt(c.rsi, 0) : '—'}</td><td>${pct(c.vs200, 0)}</td><td>${has(c.adx) ? fmt(c.adx, 0) : '—'}</td><td>${c.sym === 'BTC' ? DASH : pct(c.rel30)}</td><td>${pct(c.athPct, 0)}</td><td class="sig">${s ? `<span class="${signalClass(s.k)}" title="${esc(SIGNAL[s.k] || s.k)}">${esc((SIGNAL[s.k] || s.k).split(':')[0].replace(/ \(.*\)$/, ''))}</span> <span class="num">${date(s.d).slice(0, 5)}</span>` : DASH}</td></tr>`;
+      return `<tr${c.sym === sym ? ' class="active"' : ''}><td><button type="button" data-sym="${esc(c.sym)}" aria-label="${esc(c.name)} grafiğini aç">${esc(c.sym)}</button> <span class="name">${esc(c.name)}</span></td><td>${esc(price(c.close))}</td><td class="lv" data-live="${esc(c.sym)}">${liveCell(c)}</td><td>${pct(c.r7)}</td><td>${pct(c.r30)}</td><td>${pct(c.r90)}</td><td>${pct(c.r365, 0)}</td><td class="${c.trend === 'up' ? 'up' : c.trend === 'down' ? 'down' : ''}">${(TREND[c.trend] || '—').replace(' eğilimi', '')}</td><td class="${rsiZone(c.rsi) === 'high' ? 'up' : rsiZone(c.rsi) === 'low' ? 'down' : ''}">${has(c.rsi) ? fmt(c.rsi, 0) : '—'}</td><td>${pct(c.vs200, 0)}</td><td>${has(c.adx) ? fmt(c.adx, 0) : '—'}</td><td>${c.sym === 'BTC' ? DASH : pct(c.rel30)}</td><td>${pct(c.athPct, 0)}</td><td class="sig">${s ? `<span class="${signalClass(s.k)}" title="${esc(SIGNAL[s.k] || s.k)}">${esc((SIGNAL[s.k] || s.k).split(':')[0].replace(/ \(.*\)$/, ''))}</span> <span class="num">${date(s.d).slice(0, 5)}</span>` : DASH}</td></tr>`;
     }).join('')}</tbody></table>` : '<p>Bu süzgece uyan coin yok.</p>';
   }
   for (const id of ['list', 'newList', 'peopleList', 'founders']) el(id).addEventListener('click', e => { const b = e.target.closest('button[data-sym]'); if (b) { select(b.dataset.sym); el('coinTitle').scrollIntoView({ block: 'start' }); } });
@@ -347,6 +377,16 @@ function boot(data) {
   el('desk').hidden = false;
   el('status').hidden = true;
   select(sym);
+  let liveWanted = true;
+  try { liveWanted = localStorage.getItem('mercek.kriptoLive') !== 'off'; } catch { }
+  if (/[?&]canli=0\b/.test(location.search)) liveWanted = false;
+  el('liveOn').checked = liveWanted;
+  el('liveOn').addEventListener('change', e => {
+    try { localStorage.setItem('mercek.kriptoLive', e.target.checked ? 'on' : 'off'); } catch { }
+    setLive(e.target.checked);
+  });
+  document.addEventListener('visibilitychange', () => { if (el('liveOn').checked) setLive(!document.hidden); });
+  setLive(liveWanted && !document.hidden);
 }
 
 if (typeof document !== 'undefined') {

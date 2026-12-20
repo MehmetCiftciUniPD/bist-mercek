@@ -74,6 +74,7 @@ jobs:
       - name: Kripto page on synthetic prices (test runner only)
         run: |
           node tests/frontend/kripto.test.cjs
+          node tests/frontend/kripto-live.test.cjs
           python tests/crypto_fixture.py /tmp/kripto-input
           cp site/static/kripto.* site/static/madp.css site/static/icon.svg /tmp/kripto-input/
           python -m http.server 8803 -d /tmp/kripto-input >/dev/null 2>&1 &

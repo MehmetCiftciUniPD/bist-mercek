@@ -11,6 +11,15 @@ const live = process.env.KRIPTO_LIVE === 'yes';
       const p = await b.newPage({ viewport: { width, height } });
       const errors = [];
       p.on('pageerror', e => errors.push(e.message));
+      if (!live) {
+        // live prices offline: the Binance stream is refused, so the page falls back to the REST ticker (faked here);
+        // any other exchange request fails
+        await p.routeWebSocket(/data-stream\.binance\.vision/, ws => ws.close());
+        await p.route(/data-api\.binance\.vision\/api\/v3\/ticker\/24hr/, r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' },
+          body: JSON.stringify([{ symbol: 'ETHUSDT', lastPrice: '3300', openPrice: '3000', closeTime: Date.now() }, { symbol: 'BTCUSDT', lastPrice: '51000', openPrice: '50000', closeTime: Date.now() },
+            { symbol: 'NEWUSDT', lastPrice: '<img src=x onerror=window.__xss=1>', closeTime: Date.now() }]) }));
+        await p.route(/(okx\.com|gateio\.ws)/, r => r.abort());
+      }
       await p.goto(base + '/kripto.html#ETH');
       await p.waitForSelector('#chart svg', { timeout: 15000 });
       assert.match(await p.locator('#coinTitle').innerText(), /ETH\/USDT/);
@@ -34,6 +43,22 @@ const live = process.env.KRIPTO_LIVE === 'yes';
       const box = await p.locator('#chart svg').boundingBox();
       await p.mouse.move(box.x + box.width * .3, box.y + box.height * .3);
       assert.match(await p.locator('#readout').innerText(), /\d{2}\.\d{2}\.\d{4}/);
+      // Live prices beside the daily analysis
+      if (!live) {
+        await p.locator('#ticker').fill('ETH'); await p.locator('#ticker').dispatchEvent('change');
+        await p.waitForFunction(() => /Canlı \d/.test(document.querySelector('#coinLive')?.innerText || ''));
+        assert.match(await p.locator('#coinLive').innerText(), /3\.300,00 · son kapanıştan .*24 saat \+%10,0 · Binance/);
+        assert.match(await p.locator('#list td[data-live="BTC"]').innerText(), /51\.000,00/);
+        assert.equal((await p.locator('#list td[data-live="NEW"]').innerText()).trim(), '—', 'a malformed quote is not shown');
+        await p.waitForFunction(() => /Binance 3 coin \(yoklama\) · son fiyat .*1 coinde canlı fiyat yok/.test(document.querySelector('#liveStatus').innerText));
+        await p.locator('#liveOn').uncheck();
+        assert.match(await p.locator('#coinLive').innerText(), /kapalı/);
+        assert.equal((await p.locator('#list td[data-live="BTC"]').innerText()).trim(), '—');
+        await p.locator('#liveOn').check();
+      } else {
+        await p.waitForFunction(() => [...document.querySelectorAll('#list td[data-live]')].some(td => /\d/.test(td.innerText)), null, { timeout: 30000 });
+        assert.match(await p.locator('#liveStatus').innerText(), /Binance \d+ coin/);
+      }
       // Founders of the open coin, new coins and the people table
       await p.waitForFunction(() => !/yükleniyor/i.test(document.querySelector('#founders').innerText));
       if (!live) {
@@ -58,6 +83,7 @@ const live = process.env.KRIPTO_LIVE === 'yes';
         await p.waitForFunction(() => /NEW\/USDT/.test(document.querySelector('#coinTitle').innerText));
         await p.locator('#ticker').fill('MNT'); await p.locator('#ticker').dispatchEvent('change');
         await p.waitForFunction(() => /MNT/.test(document.querySelector('#coinTitle').innerText));
+        assert.match(await p.locator('#coinLive').innerText(), /Bybit\) tarayıcıdan okunamıyor/);
         assert.equal(await p.locator('#founders script').count(), 0);
       } else {
         assert.ok(await p.locator('#peopleList tbody tr').count() >= 10, 'founders');

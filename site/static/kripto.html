@@ -14,7 +14,7 @@
 <main>
 <p id="status" role="status">Veriler yükleniyor…</p>
 <div id="desk" hidden>
-<section aria-labelledby="marketTitle"><h2 id="marketTitle">Piyasa görünümü</h2><div id="market"></div><p id="asof"></p></section>
+<section aria-labelledby="marketTitle"><h2 id="marketTitle">Piyasa görünümü</h2><div id="market"></div><p id="asof"></p><p class="live"><label><input type="checkbox" id="liveOn" checked> Canlı fiyatlar</label> <span id="liveStatus" role="status"></span></p></section>
 <section class="toolbar">
 <label>Coin <input id="ticker" list="codes" autocomplete="off" spellcheck="false" size="8"></label><datalist id="codes"></datalist>
 <div id="periods" role="group" aria-label="Grafik dönemi"></div>
@@ -78,11 +78,13 @@
 <p>Bu sayfa betimseldir: göstergelerin ve grafik olaylarının kripto paralarda getiri öngördüğü burada sınanmadı. Liste bugünkü büyük coinlerden oluşur; çöken ya da listeden çıkan coinler yoktur (hayatta kalanlar yanlılığı). Kripto paralar çok oynaktır. Bilgi amaçlıdır; yatırım tavsiyesi değildir.</p>
 <p>Yeni coinler: Binance’te bir paritenin listelenme günü ilk günlük mumunun günüdür; diğer borsalarda serinin ilk günü alınır. CoinGecko’nun ilk 500 coini içinde tüm zamanların zirvesi ve dibi son 180 güne düşen ve borsa serisi de bu sürede başlayan coinler eklenir. Coin CoinGecko’da aynı sembol ve %5 içinde fiyatla eşleşmezse alınmaz. Sabit coinler, sarılı tokenler ve hisse, fon, hazine bonosu ya da emtia izleyen tokenler çıkarılır (CoinGecko kategorileri; fiyatı hep 1 dolar çevresinde kalanlar da). CoinGecko coini listelenmeden 30 günden önce de izliyorsa coin “borsaya yeni, daha eski coin” sayılır. Listelenmeden beri getiri ilk günün açılışından, zirve listelenmeden sonraki en yüksek fiyattan hesaplanır.</p>
 <p>Kurucular: Wikidata’nın kurucu, yaratıcı ve mucit kayıtları ile coini geliştiren kuruluşun kurucuları; Wikidata’da kaydı olmayan büyük coinlerde, kurucuları adıyla yazan İngilizce Wikipedia makalesi. Wikipedia’dan alınan her ad makale metninde bir kurma fiiliyle birlikte aranır ve ayda bir yeniden denetlenir; bulunmazsa yayımlanmaz. “Kurduğu diğer projeler” Wikidata’da o kişinin kurucusu olarak geçen kuruluşlardır.</p>
-<p>Kaynaklar: Binance, Bybit, OKX, KuCoin, Gate (günlük mumlar, listelenme günü), CoinGecko (sıralama, piyasa değeri, arz, kategoriler, tüm zamanların zirvesi, toplam piyasa değeri ve hakimiyet), alternative.me (Korku ve Açgözlülük Endeksi), Coinbase (kapanış denetimi), Wikidata ve Wikipedia (kurucular).</p>
+<p>Canlı fiyatlar: tarayıcınız sayfayı açtığınızda doğrudan borsaların herkese açık piyasa verisine bağlanır (anahtar ya da sunucu yok). Binance’te önce tüm fiyatlar bir kez okunur, sonra saniyede bir gelen anlık akış izlenir; akış kesilirse 20 saniyede bir yoklanır. OKX ve Gate 30 saniyede bir yoklanır. KuCoin ve Bybit tarayıcıdan okumaya izin vermediği için o coinlerde canlı fiyat yoktur. 90 saniyeden eski fiyat soluk gösterilir. Canlı fiyat yalnızca yanında gösterilir; göstergeler, eğilim ve grafik olayları kapanmış günlük mumlarla hesaplanır, bitmemiş gün hiçbir hesaba girmez. Sekme arka plandayken bağlantı durur.</p>
+<p>Kaynaklar: Binance, Bybit, OKX, KuCoin, Gate (günlük mumlar, listelenme günü; Binance, OKX ve Gate canlı fiyatlar), CoinGecko (sıralama, piyasa değeri, arz, kategoriler, tüm zamanların zirvesi, toplam piyasa değeri ve hakimiyet), alternative.me (Korku ve Açgözlülük Endeksi), Coinbase (kapanış denetimi), Wikidata ve Wikipedia (kurucular).</p>
 </details>
 </div>
 <footer>Araştırma amaçlıdır. Geçmiş fiyat hareketleri gelecekteki getiriyi garanti etmez.</footer>
 </main>
+<script src="kripto.live.js"></script>
 <script src="kripto.js"></script>
 </body>
 </html>

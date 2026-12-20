@@ -2,6 +2,14 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-20 · Claude Code · Kripto: live prices in the browser
+
+- Owner asked for live crypto data. `site/static/kripto.live.js` (tested in `kripto-live.test.cjs`) connects the
+  visitor's browser to Binance (stream, REST fallback), OKX and Gate (polled); KuCoin and Bybit have no CORS. Live
+  prices are shown beside the daily analysis and never enter it (indicators stay on completed bars). See docs/KRIPTO.md.
+- Browser timer functions must not be called as methods of another object ("Illegal invocation"): the module wraps
+  them. The Node test uses fakes, so only the browser smoke catches that kind of bug.
+
 ## 2026-12-19 · Claude Code · Kripto: new coins and founders
 
 - Owner asked for the founder content and new-coin discovery planned on the Kripto page. Two scripts, both on the night

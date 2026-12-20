@@ -44,6 +44,23 @@ the previous 55-day high or below the previous 55-day low, RSI above 70 or below
 width at its lowest in 120 days (squeeze). Trend label: up when close > SMA 50 > SMA 200, down when close < SMA 50 < SMA 200, otherwise
 mixed; "short" without 200 bars.
 
+## Live prices (`site/static/kripto.live.js`, browser only)
+
+The visitor's browser reads public exchange market data directly; nothing goes through a server and no key is used.
+
+- Binance (100 of 148 coins on 2026-12-20): the 24-hour ticker of the page's pairs once at start
+  (`data-api.binance.vision`), then the all-market mini ticker stream (`wss://data-stream.binance.vision`, about one
+  message a second with the pairs that traded). If the stream fails, the REST ticker every 20 s and a stream retry
+  after 60 s.
+- OKX (all spot tickers) and Gate (each pair) every 30 s. KuCoin and Bybit send no CORS header: no live price there.
+- Shown: live price, change since the data's last daily close, 24-hour change, the quote time. A quote older than 90 s
+  is dimmed. A malformed or non-positive price is dropped, never filled.
+- The analysis (indicators, trend, events, new-coin measures) stays on completed daily bars; live prices are never
+  written into it. The feed stops while the tab is hidden and can be turned off (remembered in `localStorage`,
+  `?canli=0` turns it off for one visit).
+- Tests: `tests/frontend/kripto-live.test.cjs` (parsers, staleness, stream -> REST fallback, timers cleared on stop,
+  with fakes) and `kripto-smoke.cjs` (REST fallback with a refused stream; live mode waits for real prices).
+
 ## New coins (`research/crypto-new.py`, `data/crypto-new.json`, version `crypto-new@1`)
 
 A screening list, not a recommendation. It runs on the night duty after `crypto.py`.
@@ -120,6 +137,7 @@ currency. The indicators describe the past; no rule here was tested for profit.
 ```sh
 python3 -m pytest -q tests/test_crypto.py tests/test_crypto_new.py tests/test_crypto_founders.py
 node tests/frontend/kripto.test.cjs
+node tests/frontend/kripto-live.test.cjs
 python3 tests/crypto_fixture.py /tmp/kripto-input && cp site/static/kripto.* site/static/madp.css site/static/icon.svg /tmp/kripto-input/
 python3 -m http.server 8803 -d /tmp/kripto-input   # then: BASE_URL=http://127.0.0.1:8803 node tests/frontend/kripto-smoke.cjs
 ```

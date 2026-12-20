@@ -527,6 +527,18 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-20 21:30 UTC (owner: live crypto data)
+
+- `site/static/kripto.live.js`: the visitor's browser reads Binance (one REST read, then the all-market stream; REST
+  every 20 s if the stream fails), OKX and Gate (every 30 s). KuCoin and Bybit send no CORS header, so their 26 coins
+  have no live price (stated on the page). The scan gets a "Canlı · kapanıştan" column, the coin header a live line
+  (price, change since the last daily close, 24 h change, time); a quote older than 90 s is dimmed. The analysis stays
+  on completed daily bars. A switch turns it off (remembered); the feed stops while the tab is hidden.
+- Tests: `kripto-live.test.cjs` (fakes: parsers, staleness, stream -> REST -> stream, timers cleared) added to CI;
+  kripto smoke checks the REST fallback, a malformed quote (dropped), the switch and the KuCoin/Bybit message. The smoke
+  caught an "Illegal invocation" from unbound timer functions that the Node test could not see. Real check here: all
+  122 supported coins priced within seconds (Binance stream, OKX, Gate); BTW's −44% on Gate matches CoinGecko.
+
 ## Round 2026-12-20 16:00 UTC (owner: "devam et"; Kripto founders' track record and stricter founder check)
 
 - Founders table: each founder's coins on the page with rank, 1-year return and fall from the all-time high (new
