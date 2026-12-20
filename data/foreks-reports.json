@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-19T11:07+03:00",
+ "generatedAt": "2026-12-20T06:25+03:00",
  "asOf": "2026-12-18",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
@@ -15,7 +15,7 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-19T11:07+03:00",
+ "fetchedAt": "2026-12-20T06:25+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
   "6affe6c9333e6b7995ff4cf9": {
