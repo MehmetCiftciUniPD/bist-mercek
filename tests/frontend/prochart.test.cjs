@@ -60,4 +60,15 @@ assert.equal(P.formatBigNumber('x'), 'x');
 const lib = fs.readFileSync(require.resolve('../../site/static/klinecharts-10.1.1.js'), 'utf8');
 for (const [k] of P.TOOLS) assert.ok(lib.includes(`name:"${k}"`), 'overlay ' + k);
 for (const [k] of P.MAIN.concat(P.SUB)) assert.ok(lib.includes(`name:"${k}"`), 'indicator ' + k);
+// weekly closes -> line bars; bad closes and non-ascending days dropped, never repaired
+const w = P.closeBars({ d: [100, 107, 107, 114, 121], c: [10, 11, 12, null, -1] });
+assert.deepEqual(w.map(b => b.timestamp / 864e5), [100, 107]);
+assert.deepEqual(w[1], { timestamp: 107 * 864e5, open: 11, high: 11, low: 11, close: 11 });
+assert.deepEqual(P.closeBars(null), []);
+assert.equal(P.alpha('#0f62fe', 0.5), 'rgba(15, 98, 254, 0.5)');
+assert.equal(P.alpha('red', 0.5), 'red');
+// area style for the weekly line, candles otherwise
+assert.equal(P.styles({ muted: '#888', accent: '#0f62fe' }, true).candle.type, 'area');
+assert.equal(P.styles({ muted: '#888' }).candle.type, 'candle_solid');
+for (const k of ['setBarSpace', 'scrollToRealTime']) assert.ok(lib.includes(k), 'api ' + k);
 console.log('prochart tests passed');

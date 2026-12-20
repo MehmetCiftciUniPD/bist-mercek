@@ -13,7 +13,7 @@ assert.equal(k.price(null), '—');
 assert.match(k.pct(0.123), /\+%12,3/);
 assert.match(k.pct(-0.05), /−%5,0/);
 assert.match(k.pct(null), /—/);
-assert.equal(k.money(1.69e12), '1,69 trilyon $');
+assert.equal(k.money(1.69e12), '1,69\u00a0trn\u00a0$');
 assert.equal(k.esc('<b>"x"</b>'), '&lt;b&gt;&quot;x&quot;&lt;/b&gt;');
 assert.equal(k.rsiZone(75), 'high'); assert.equal(k.rsiZone(30), 'low'); assert.equal(k.rsiZone(null), '');
 const coins = [

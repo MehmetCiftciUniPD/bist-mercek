@@ -17,7 +17,7 @@ OUT = ROOT / 'site' / 'dist'
 SNAP = ['assets', 'currentAssets', 'noncurrentAssets', 'currentLiabilities', 'noncurrentLiabilities', 'equity', 'parentEquity',
         'deposits', 'revenue', 'operating', 'pretax', 'netIncome', 'groupNetIncome', 'netInterest', 'netFees']
 HEAD = ('<!doctype html><html lang="tr"><head><meta charset="utf-8">'
-        '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b5c6e">'
+        '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#161616">'
         '<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">'
         '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mercek">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'

@@ -161,11 +161,12 @@ function createLive(coins, onChange, env = {}) {
 
 // One line for the page: which exchanges are live and how.
 function statusText(st, unsupported, clock) {
-  const how = { stream: 'anlık akış', poll: 'yoklama', error: 'bağlantı yok', off: 'kapalı' };
-  const parts = Object.keys(VENUES).filter(k => st.counts[k]).map(k => `${VENUES[k]} ${st.counts[k]} coin (${how[st.mode[k]] || st.mode[k]})`);
+  // One short line; why some coins have no live price (KuCoin and Bybit cannot be read from a browser) is in the method notes.
+  const how = { stream: 'anlık', poll: 'yoklama', error: 'bağlantı yok', off: 'kapalı' };
+  const parts = Object.keys(VENUES).filter(k => st.counts[k]).map(k => `${VENUES[k]} ${st.counts[k]} (${how[st.mode[k]] || st.mode[k]})`);
   const last = st.lastAt ? ` · son fiyat ${clock(st.lastAt)}` : '';
-  const none = unsupported ? ` · ${unsupported} coinde canlı fiyat yok (KuCoin ve Bybit tarayıcıdan okunamıyor)` : '';
-  return (parts.length ? 'Canlı fiyatlar: ' + parts.join(', ') : 'Canlı fiyat yok') + last + none + '.';
+  const none = unsupported ? ` · ${unsupported} coinde canlı fiyat yok` : '';
+  return (parts.length ? 'Canlı: ' + parts.join(', ') : 'Canlı fiyat yok') + last + none + '.';
 }
 
 const KriptoLive = { STALE, venueKey, parseBinanceMini, parseBinance24h, parseOkx, parseGate, liveView, binanceUrls, createLive, statusText, VENUES };

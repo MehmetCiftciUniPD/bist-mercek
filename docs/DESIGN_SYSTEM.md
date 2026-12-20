@@ -85,5 +85,27 @@ an arrow (▲ ▼) is always present.
 | Fonts: BIST IBM Plex, ABD Space Grotesk / Inter / JetBrains Mono | Deliberate site identity; owner's call |
 | Breakpoints | Open: align on 640 / 1000–1180 when either site's layout is next revised |
 
+| Colour, corners, focus, type: IBM Carbon v11 | BIST, Kripto and MADP pages 2026-12-21 on the owner's request ("daha profesyonel"); ABD follows in its own release (section 7) |
+
+## 7. IBM Carbon basis (2026-12-21, owner's request)
+Reference: IBM Carbon Design System v11, github.com/carbon-design-system/carbon (Apache 2.0); token
+values from the published package `@carbon/themes` 11.88 (`js/generated/themes/white.js`, `g100.js`),
+pattern guidance from carbondesignsystem.com (filtering, UI shell left panel). Only values and rules
+are used; no Carbon code is vendored.
+- **Themes**: light = Carbon `white` (background #ffffff layers on #f4f4f4 page), dark = `g100`
+  (#161616 page, #262626 layer, #393939 borders and table head). Text #161616 / #525252 / #6f6f6f
+  (light), #f4f4f4 / #c6c6c6 / #a8a8a8 (dark). Accent = Carbon blue (link-primary #0f62fe / #78a9ff),
+  focus ring = Carbon focus (#0f62fe / #ffffff). Gains and losses use green 60 / red 60 on white
+  (4.5:1) and Carbon's dark-theme success / text-error (#42be65 / #ff8389).
+- **Shape**: square corners everywhere; tags and counts are pills (Carbon tag). No shadows.
+- **Type**: IBM Plex Sans for headings and body (the condensed face is no longer loaded), Plex Mono
+  for figures; headings at weight 600 at most.
+- **Filtering** (Carbon filtering pattern): the BIST list's screens sit in their own panel
+  (`site/static/filters.js`), categories stacked vertically under headings, each category and each
+  filter with one line on what it is for, multiselect checkboxes applied at once, a clear action per
+  category and one for all, the closed button shows the number of filters on, selected filters show
+  above the list as removable tags. The left panel is navigation only (Carbon: two tiers at most).
+- **Section purpose**: on the Kripto page each section starts with one muted line saying what it is for.
+
 Visual changes beyond this table need the owner's review and a `tasarim-elestirmeni` pass
 (screenshots in both themes, desktop and phone).

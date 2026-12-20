@@ -20,6 +20,8 @@ function tvSymbol(c) {
 function config(symbol, { light = false, interval = '15m', colors = {} } = {}) {
   return {
     autosize: true, symbol, interval: INTERVAL[interval] || '15', timezone: 'Europe/Istanbul', locale: 'tr',
+    // Daily candles open on five years (the visitor can zoom in); shorter intervals open on the widget's own default.
+    ...(interval === '1d' ? { range: '60M' } : {}),
     theme: light ? 'light' : 'dark', style: '1',
     backgroundColor: colors.pane || (light ? '#ffffff' : '#151e2a'), gridColor: colors.grid || (light ? 'rgba(204,214,224,0.5)' : 'rgba(49,66,85,0.5)'),
     hide_side_toolbar: false, hide_top_toolbar: false, withdateranges: true, save_image: true, allow_symbol_change: false,

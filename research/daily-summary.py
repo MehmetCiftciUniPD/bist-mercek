@@ -70,6 +70,8 @@ def comment(f):
         'YALNIZCA aşağıdaki verileri kullan; dışarıdan haber, rakam veya yorum ekleme. Al, sat önerisi verme.',
         'Konular: piyasanın genel yönü (yükselen/düşen sayısı), öne çıkan hisseler, şirketlerin geri alımları,',
         'tasfiyedeki fonlardan alımlar, yönetici/hakim ortak alımları ve yapı değişimi (CHoCH) sinyalleri.',
+        'Sayıları Türkçe yaz: ondalık ayırıcı virgül, yüzde işareti sayının önünde (ör. %10,0; -%0,13).',
+        'gainers ve losers içindeki r, günlük getiridir (yüzde); breadth.median ortanca günlük getiridir (yüzde), "median" deme.',
         '', 'VERİ (JSON):', json.dumps(f, ensure_ascii=False)])
     for model in MODELS + DEEPSEEK:
         # DeepSeek is paid (a fraction of a cent a summary): only when its key is configured (OPENROUTER_ALLOW_PAID) and

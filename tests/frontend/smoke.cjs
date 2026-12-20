@@ -28,18 +28,29 @@ function smcFixture() {
     const sw = await p.evaluate(() => document.documentElement.scrollWidth);
     if (sw > vp.width) fail(`${name}: page scrolls sideways (${sw}px)`);
     if (name === 'desktop') {
-      // Every left-column screen: the badge equals the list count after clicking it.
-      const keys = await p.locator('.side .chip').evaluateAll(els => els.map(e => e.dataset.k));
+      // Filter panel: every filter's count equals the list count when it is the only one on; a tag appears and
+      // removing it clears the filter.
+      await p.click('#fOpen');
+      await p.waitForSelector('#fpanel:not([hidden]) #chips input[data-k]', { state: 'attached' });
+      await p.evaluate(() => document.querySelectorAll('#chips details').forEach(d => { d.open = true; }));
+      const keys = await p.locator('#chips input[data-k]').evaluateAll(els => els.map(e => e.dataset.k));
       for (const k of keys) {
-        if (k === 'all' || k === 'watch') continue;
-        const chip = p.locator(`.side .chip[data-k="${k}"]`);
-        await chip.click();
+        if (k === 'watch') continue;
+        const box = p.locator(`#chips input[data-k="${k}"]`);
+        await box.check();
         const n = (await p.locator('#count').innerText()).split(' ')[0];
-        const badge = (await chip.locator('.n').innerText()).replace(/\./g, '');
-        if (n.replace(/\./g, '') !== badge) fail(`screen ${k}: badge ${badge} but list ${n}`);
-        await chip.click();
+        const badge = (await p.locator(`#chips label:has(input[data-k="${k}"]) .n`).innerText()).replace(/\./g, '');
+        if (n.replace(/\./g, '') !== badge) fail(`filter ${k}: count ${badge} but list ${n}`);
+        await p.locator(`#chips input[data-k="${k}"]`).uncheck();
       }
-      console.log(`screens checked: ${keys.length}`);
+      console.log(`filters checked: ${keys.length}`);
+      await p.locator('#chips input[data-k="bb"]').check();
+      await p.click('#fpShow');
+      if (!(await p.locator('#fpanel').isHidden())) fail('filter panel did not close');
+      if (await p.locator('#ftags .ftag').count() !== 1) fail('no tag for the selected filter');
+      if ((await p.locator('#activeCount').innerText()).trim() !== '1') fail('filter button shows no count');
+      await p.click('#ftags .ftag');
+      if (await p.locator('#ftags .ftag').count() !== 0) fail('removing the tag kept the filter');
     }
     for (const hash of ['#/akis', '#/sektorler', '#/haftalik', '#/faktorler', '#/literatur', '#/indikator-lab', '#/portfoy-lab', '#/karsilastir', '#/strateji', '#/olay-calismasi']) {
       await p.goto(BASE + '/' + hash);
@@ -70,12 +81,15 @@ function smcFixture() {
     await p.route('**/smc/THYAO.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(smcFixture()) }));
     await p.reload();
     try {
-      await p.waitForSelector('#proBox .pc-open', { timeout: 15000 });
-      await p.click('#proBox .pc-open');
+      // The chart builds itself when it scrolls into view (no button); the five-year weekly line comes first.
+      await p.locator('#proBox').scrollIntoViewIfNeeded();
       await p.waitForSelector('#proBox .pc-chart canvas', { timeout: 15000 });
+      if (await p.getAttribute('#proBox button[data-span="w"]', 'aria-pressed') !== 'true') fail(`${name}: the five-year period is not the default`);
+      await p.click('#proBox button[data-span="d"]');
+      if (await p.getAttribute('#proBox button[data-span="d"]', 'aria-pressed') !== 'true') fail(`${name}: the daily period did not switch on`);
       await p.click('#proBox button[data-ind="RSI"]');
       if (await p.getAttribute('#proBox button[data-ind="RSI"]', 'aria-pressed') !== 'true') fail(`${name}: RSI did not switch on`);
-      await p.click('#proBox button[data-tool="horizontalStraightLine"]');
+      await p.selectOption('#proBox select.pc-pick', 'horizontalStraightLine');
       await p.locator('#proBox .pc-chart').scrollIntoViewIfNeeded();
       const cb = await p.locator('#proBox .pc-chart').boundingBox();
       if (!cb || cb.height < 300) fail(`${name}: drawing chart too small`);

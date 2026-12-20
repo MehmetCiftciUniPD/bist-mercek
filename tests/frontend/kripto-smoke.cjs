@@ -23,7 +23,7 @@ const live = process.env.KRIPTO_LIVE === 'yes';
         await p.route(/tradingview/, r => r.abort());
         // live chart: the last candles of the open coin (the kline stream is refused like the ticker stream)
         await p.route(/data-api\.binance\.vision\/api\/v3\/klines/, r => {
-          const u = new URL(r.request().url()), step = { '1m': 60, '15m': 900, '1h': 3600 }[u.searchParams.get('interval')] || 60;
+          const u = new URL(r.request().url()), step = { '1m': 60, '15m': 900, '1h': 3600, '1d': 86400 }[u.searchParams.get('interval')] || 60;
           const t0 = Math.floor(Date.now() / 1000 / step) * step, n = +u.searchParams.get('limit');
           const rows = Array.from({ length: n }, (_, i) => { const t = t0 - (n - 1 - i) * step, c = 3000 + i; return [t * 1000, String(c), String(c + 5), String(c - 5), String(c + 1), '1', (t + step) * 1000 - 1, '1000', 1]; });
           rows.push([t0 * 1000, '9', '1', '9', '9', '1', 0, '1', 1]);       // inconsistent: dropped
@@ -60,7 +60,7 @@ const live = process.env.KRIPTO_LIVE === 'yes';
         assert.match(await p.locator('#coinLive').innerText(), /3\.300,00 · son kapanıştan .*24 saat \+%10,0 · Binance/);
         assert.match(await p.locator('#list td[data-live="BTC"]').innerText(), /51\.000,00/);
         assert.equal((await p.locator('#list td[data-live="NEW"]').innerText()).trim(), '—', 'a malformed quote is not shown');
-        await p.waitForFunction(() => /Binance 3 coin \(yoklama\) · son fiyat .*1 coinde canlı fiyat yok/.test(document.querySelector('#liveStatus').innerText));
+        await p.waitForFunction(() => /Canlı: Binance 3 \(yoklama\) · son fiyat .*1 coinde canlı fiyat yok/.test(document.querySelector('#liveStatus').innerText));
         await p.locator('#liveOn').uncheck();
         assert.match(await p.locator('#coinLive').innerText(), /kapalı/);
         assert.equal((await p.locator('#list td[data-live="BTC"]').innerText()).trim(), '—');

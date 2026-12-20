@@ -1,28 +1,31 @@
 <title>Mercek · BIST</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: a ledger desk. Left, the full BIST register as one dense sortable table;
    right, the open company's file (figures, six-year charts, statement history, analysis). */
 :root {
-  --bg: #eef2f5; --surface: #ffffff; --sunk: #e6ecf1; --raised: #f7f9fb;
-  --ink: #142230; --ink2: #3f5163; --muted: #566573; --violet: #5b3fbf; --line: #d3dbe3;
-  --accent: #8a5200; --accent-ink: #ffffff; --accent-soft: #f7ead6;
-  --pos: #1f7a55; --neg: #b4232c; --info: #1f6f99;
-  --warn-bg: #fff3d4; --warn-ink: #654500; --warn-line: #e6c56a;
-  --good: #12703f; --good-bg: #dff3e7; --bad: #b3261e; --bad-bg: #fbe4e1;
-  --display: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  /* Colours follow IBM Carbon Design System v11 themes (white and g100; @carbon/themes, Apache 2.0):
+     background, layer, border and text tokens as published; gain and loss text uses the darker steps
+     (green 60, red 60) on white so it passes 4.5:1. */
+  --bg: #f4f4f4; --surface: #ffffff; --sunk: #f4f4f4; --raised: #e0e0e0;
+  --ink: #161616; --ink2: #525252; --muted: #6f6f6f; --violet: #8a3ffc; --line: #e0e0e0; --line-strong: #8d8d8d;
+  --accent: #0f62fe; --accent-hover: #0043ce; --accent-ink: #ffffff; --accent-soft: #d0e2ff; --focus: #0f62fe;
+  --pos: #198038; --neg: #da1e28; --info: #0043ce;
+  --warn-bg: #fcf4d6; --warn-ink: #483700; --warn-line: #f1c21b;
+  --good: #198038; --good-bg: #defbe6; --bad: #da1e28; --bad-bg: #fff1f1;
+  --display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --bar-h: 46px; --tape-h: 30px; --side-w: 244px; --bnav-h: calc(52px + env(safe-area-inset-bottom, 0px));
+  --bar-h: 48px; --tape-h: 30px; --side-w: 244px; --bnav-h: calc(52px + env(safe-area-inset-bottom, 0px));
 }
 :root[data-theme="dark"] {
-  --bg: #0f1620; --surface: #151e2a; --sunk: #1b2633; --raised: #202d3c;
-  --ink: #dbe4ec; --ink2: #a9b8c6; --muted: #8fa1b3; --violet: #b4a2f7; --line: #263445;
-  --accent: #e8a33d; --accent-ink: #1a1102; --accent-soft: #2e2516;
-  --pos: #3fb68b; --neg: #ef5d68; --info: #63b3d9;
-  --warn-bg: #2f2610; --warn-ink: #f1d28a; --warn-line: #6b5415;
-  --good: #4cc495; --good-bg: #10291f; --bad: #f07f86; --bad-bg: #331518;
+  --bg: #161616; --surface: #262626; --sunk: #333333; --raised: #393939;
+  --ink: #f4f4f4; --ink2: #c6c6c6; --muted: #a8a8a8; --violet: #be95ff; --line: #393939; --line-strong: #6f6f6f;
+  --accent: #78a9ff; --accent-hover: #a6c8ff; --accent-ink: #161616; --accent-soft: #001d6c; --focus: #ffffff;
+  --pos: #42be65; --neg: #ff8389; --info: #4589ff;
+  --warn-bg: #302400; --warn-ink: #f1c21b; --warn-line: #8e6a00;
+  --good: #42be65; --good-bg: #022d0d; --bad: #ff8389; --bad-bg: #2d0709;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -31,12 +34,12 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--body); mar
 .app { display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); grid-template-rows: var(--bar-h) minmax(0, 1fr) var(--tape-h);
   grid-template-areas: "bar bar" "side main" "tape tape"; height: 100vh; height: 100dvh; }
 .bar { grid-area: bar; display: flex; align-items: center; gap: 14px; padding: 0 12px; background: var(--surface); border-bottom: 1px solid var(--line); min-width: 0; }
-.logo { font: 700 18px var(--display); color: var(--ink); text-decoration: none; white-space: nowrap; }
-.logo i { font-style: normal; color: var(--accent); }
+.logo { font: 600 16px var(--display); color: var(--ink); text-decoration: none; white-space: nowrap; letter-spacing: .1px; }
+.logo i { font-style: normal; font-weight: 400; color: var(--ink2); }
 .idx { display: flex; gap: 16px; overflow: hidden; white-space: nowrap; font: 12.5px var(--mono); color: var(--ink2); flex: 1 1 auto; min-width: 0; }
 .idx b { color: var(--ink); font-weight: 500; }
-.bar input[type=search] { background: var(--sunk); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; width: 260px; flex: 0 1 260px; min-width: 0; }
-.iconbtn { background: none; border: 1px solid var(--line); border-radius: 4px; padding: 5px 9px; cursor: pointer; color: var(--ink2); white-space: nowrap; }
+.bar input[type=search] { background: var(--sunk); border: 1px solid var(--line); border-radius: 0; padding: 6px 10px; width: 260px; flex: 0 1 260px; min-width: 0; }
+.iconbtn { background: none; border: 1px solid var(--line); border-radius: 0; padding: 5px 9px; cursor: pointer; color: var(--ink2); white-space: nowrap; }
 .iconbtn:hover { color: var(--ink); border-color: var(--muted); }
 #menuBtn { display: none; }
 .side { grid-area: side; background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto; padding: 10px 0 24px; scrollbar-width: thin; }
@@ -78,8 +81,24 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--body); mar
   body.menu .side { transform: none; }
   body.menu::after { content: ''; position: fixed; inset: var(--bar-h) 0 var(--bnav-h) 0; background: rgba(0,0,0,.45); z-index: 25; }
 }
+/* Narrow phones: the search box is too narrow to read beside the logo, so it is a magnifier that widens over the bar when focused. */
+@media (max-width: 520px) {
+  .bar { position: relative; gap: 8px; padding: 0 8px; }
+  .mkt a { padding: 3px 7px; }
+}
+@media (max-width: 400px) {
+  .logo i { display: none; }   /* the market switch beside it already says BIST */
+  .bar { gap: 6px; }
+  .mkt a { padding: 3px 6px; }
+  .bar .iconbtn { padding: 5px 7px; }
+  .bar input[type=search] { flex: 0 0 34px; width: 34px; padding: 6px 0 6px 30px; background: var(--sunk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Ccircle cx='6' cy='6' r='4.5' fill='none' stroke='%238b95a3' stroke-width='1.5'/%3E%3Cpath d='M9.4 9.4 13 13' stroke='%238b95a3' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 10px center; cursor: pointer; }
+  .bar input[type=search]::placeholder { color: transparent; }
+  .bar input[type=search]:focus, .bar input[type=search]:not(:placeholder-shown) { position: absolute; left: 8px; right: 8px; width: auto; z-index: 5; padding-right: 10px; cursor: text; }
+  .bar input[type=search]:focus::placeholder { color: var(--muted); }
+}
 button, input, select { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type=checkbox], input[type=radio] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 a { color: var(--accent); }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
@@ -94,17 +113,53 @@ a { color: var(--accent); }
 .facts span { color: var(--ink2); font-size: 13px; }
 
 .controls { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 10px 0 8px; }
-.controls input[type=search], .controls select { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0; }
+.controls input[type=search], .controls select { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 8px 10px; min-width: 0; }
 .controls input[type=search] { flex: 1 1 220px; max-width: 340px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.fbtn { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line-strong); padding: 7px 12px; cursor: pointer; font: 600 13px var(--body); color: var(--ink); }
+.fbtn:hover { border-color: var(--accent); }
+.fbtn[aria-expanded=true] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.fcount:not(:empty) { background: var(--accent); color: var(--accent-ink); border-radius: 999px; min-width: 18px; padding: 0 5px; font: 600 11px/18px var(--mono); text-align: center; }
+.ftags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex-basis: 100%; }
+.ftags:empty { display: none; }
+.ftag { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--ink); border: 0; border-radius: 999px; padding: 3px 6px 3px 10px; font-size: 12.5px; cursor: pointer; }
+.ftag span { font-size: 14px; line-height: 1; color: var(--ink2); }
+.ftag:hover span { color: var(--ink); }
+.fpanel { position: fixed; z-index: 35; top: var(--bar-h); right: 0; bottom: var(--tape-h); width: min(420px, 100vw); background: var(--surface); border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+.fp-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 4px; }
+.fp-head h2 { margin: 0; font: 600 18px var(--display); }
+.fp-lead { margin: 0 16px 8px; font-size: 12.5px; color: var(--ink2); }
+.fp-q { margin: 0 16px 8px; background: var(--sunk); border: 0; border-bottom: 1px solid var(--line-strong); padding: 8px 10px; }
+.fp-body { flex: 1 1 auto; overflow-y: auto; border-top: 1px solid var(--line); }
+.fp-g { border-bottom: 1px solid var(--line); }
+.fp-g summary { display: flex; align-items: flex-start; gap: 8px; padding: 11px 16px; cursor: pointer; list-style: none; font: 600 14px var(--body); }
+.fp-g summary::-webkit-details-marker { display: none; }
+.fp-g summary::after { content: ''; flex: 0 0 7px; width: 7px; height: 7px; border-right: 1.5px solid var(--ink2); border-bottom: 1.5px solid var(--ink2); transform: rotate(45deg); margin: 4px 2px 0 auto; align-self: flex-start; transition: transform .15s; }
+.fp-g[open] summary::after { transform: rotate(-135deg); margin-top: 8px; }
+.fp-g summary:hover { background: var(--sunk); }
+.fp-gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; flex: 1 1 auto; min-width: 0; }
+.fp-gt { flex: 0 1 auto; }
+.fp-on { font: 500 11.5px var(--body); color: var(--accent); }
+.fp-gn { font: 11.5px var(--mono); color: var(--muted); }
+.fp-gd { flex-basis: 100%; font: 400 12px/1.4 var(--body); color: var(--muted); }
+.fp-i { display: grid; grid-template-columns: 18px 1fr auto; gap: 2px 10px; align-items: start; padding: 7px 16px; cursor: pointer; }
+.fp-i:hover { background: var(--sunk); }
+.fp-i input { margin: 3px 0 0; width: 15px; height: 15px; }
+.fp-t b { display: block; font: 500 13.5px var(--body); }
+.fp-t small { display: block; font-size: 12px; color: var(--ink2); line-height: 1.4; }
+.fp-i .n { font-size: 12px; color: var(--muted); padding-top: 2px; }
+.fp-clear { margin: 2px 16px 10px; font-size: 12.5px; }
+.fp-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--line); }
+.fp-scrim { position: fixed; z-index: 34; inset: var(--bar-h) 0 var(--tape-h) 0; background: rgba(22, 22, 22, .5); }
+@media (max-width: 899px) { .fp-scrim { bottom: var(--bnav-h); } .fpanel { bottom: var(--bnav-h); width: 100vw; border-left: 0; } }
+.chip { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 6px 12px; cursor: pointer; font-size: 13px; }
 .chip[aria-pressed=true], .chip.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .count { color: var(--muted); font-size: 13px; margin-left: auto; }
 
 .desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
-.register { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; min-width: 0; overflow-x: auto; }
+.register { background: var(--surface); border: 1px solid var(--line); border-radius: 0; min-width: 0; overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; }
-.register th { position: sticky; top: 0; background: var(--sunk); text-align: right; font: 600 12px var(--body); color: var(--ink2); padding: 9px 10px; white-space: nowrap; cursor: pointer; user-select: none; }
+.register th { position: sticky; top: 0; background: var(--raised); text-align: right; font: 600 12.5px var(--body); color: var(--ink); padding: 9px 10px; white-space: nowrap; cursor: pointer; user-select: none; }
 .register th:first-child, .register td:first-child, .register th.l, .register td.l { text-align: left; }
 .register th[aria-sort] { color: var(--accent); }
 .register td { padding: 6px 9px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
@@ -118,22 +173,22 @@ table { border-collapse: collapse; width: 100%; }
 .sec { color: var(--ink2); max-width: 18ch; overflow: hidden; text-overflow: ellipsis; }
 .dash { color: var(--muted); }
 .flag.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
-.risk { background: var(--bad-bg); color: var(--ink); border: 1px solid var(--bad); border-radius: 6px; padding: 10px 12px; margin-top: 14px; font-size: 13px; }
+.risk { background: var(--bad-bg); color: var(--ink); border: 1px solid var(--bad); border-radius: 0; padding: 10px 12px; margin-top: 14px; font-size: 13px; }
 .risk.soft { background: var(--sunk); border-color: var(--line); }
 .risk b { font-weight: 700; }
 .sortbtn { all: unset; cursor: pointer; font: inherit; color: inherit; white-space: nowrap; }
-.sortbtn:focus-visible { outline: 2px solid var(--accent, #e8a33d); outline-offset: 2px; }
+.sortbtn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .sortbtn[aria-pressed="true"] { color: var(--ink); }
 .lead { max-width: 78ch; font-size: 15px; line-height: 1.5; margin: 12px 0; color: var(--ink, inherit); }
 .litgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
-.lit { background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: 4px; padding: 12px 14px; scroll-margin-top: 12px; }
+.lit { background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: 0; padding: 12px 14px; scroll-margin-top: 12px; }
 .lit h4 { margin: 0 0 6px; font: 600 15px var(--display); display: flex; justify-content: space-between; gap: 8px; }
 .lit h4 .n { font: 12px var(--mono); color: var(--muted); }
 .lit .rule { margin: 0 0 6px; font-size: 13.5px; }
 .lit .src { margin: 0 0 6px; font-size: 12.5px; color: var(--ink2); }
 .lit .bt { margin: 0 0 8px; font-size: 12.5px; }
 .sr { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .risk > b:first-child { display: block; margin-bottom: 4px; color: var(--bad); }
 .risk.soft > b:first-child { color: var(--ink2); }
 .risk.fold > b:first-child { cursor: pointer; margin-bottom: 0; display: flex; justify-content: space-between; gap: 8px; }
@@ -144,23 +199,23 @@ table { border-collapse: collapse; width: 100%; }
 .risk.fold.closed { padding-top: 8px; padding-bottom: 8px; }
 .risk ul { margin: 4px 0; padding-left: 18px; }
 .risk small { color: var(--ink2); display: block; margin-top: 6px; }
-.flag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); margin-left: 6px; vertical-align: 1px; }
+.flag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); margin-left: 6px; vertical-align: 1px; }
 .spark { display: block; margin-left: auto; }
 .empty { padding: 28px 16px; color: var(--ink2); text-align: center; }
 
-.file { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 18px; min-width: 0; }
+.file { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 18px; min-width: 0; }
 .file-head { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
-.file-head h2 { font: 700 34px/1 var(--display); margin: 0; }
+.file-head h2 { font: 600 34px/1 var(--display); margin: 0; }
 .file-head p { margin: 6px 0 0; color: var(--ink2); }
 .file-act { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-.back { display: none; background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+.back { display: none; background: var(--sunk); border: 1px solid var(--line); border-radius: 0; padding: 7px 12px; cursor: pointer; }
 .quote { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; padding: 10px 0; border-block: 1px solid var(--line); }
 .quote div { display: flex; flex-direction: column; }
 .quote span { font-size: 12px; color: var(--muted); }
 .quote b { font: 500 16px var(--mono); }
 .file h3 { font: 600 17px var(--display); letter-spacing: .01em; margin: 24px 0 8px; }
 .note { color: var(--ink2); font-size: 13px; margin: 6px 0 0; max-width: 70ch; }
-.warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); border-radius: 6px; padding: 10px 12px; margin-top: 14px; font-size: 13px; }
+.warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); border-radius: 0; padding: 10px 12px; margin-top: 14px; font-size: 13px; }
 .warn b { display: block; margin-bottom: 2px; }
 .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .chart { position: relative; min-width: 0; }
@@ -174,14 +229,18 @@ table { border-collapse: collapse; width: 100%; }
 .star { background: none; border: 0; cursor: pointer; font-size: 16px; line-height: 1; padding: 0 6px 0 0; color: var(--muted); vertical-align: -1px; }
 .star[aria-pressed=true] { color: #d89b00; }
 .flag.bb { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 4px 0 8px; }
+.flag.more { background: var(--sunk); color: var(--ink2); border-color: var(--line); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 0; overflow: hidden; margin: 4px 0 8px; }
 .seg button { background: var(--surface); border: 0; padding: 5px 10px; cursor: pointer; font-size: 12.5px; color: var(--ink2); }
-.seg button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+.seg button[aria-pressed=true] { background: var(--ink); color: var(--surface); }
 /* Chart with drawing tools (prochart.js) */
 #proBox { margin: 6px 0 12px; }
-.pc-open { background: var(--surface); border: 1px solid var(--accent); color: var(--accent); border-radius: 6px; padding: 6px 12px; cursor: pointer; font: 600 13px var(--body); }
+.pc-sub { font: 400 12.5px var(--body); color: var(--muted); margin-left: 6px; }
+.pc-span button { font-size: 12.5px; padding: 4px 10px; }
+.pc-pick { background: var(--surface); border: 1px solid var(--line); padding: 3px 8px; font-size: 12.5px; min-width: 190px; }
+.pc-tools button[disabled] { opacity: .45; cursor: not-allowed; }
 .pc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0; }
-.pc-tools button { background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 3px 8px; cursor: pointer; font-size: 12px; color: var(--ink2); }
+.pc-tools button { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 3px 8px; cursor: pointer; font-size: 12px; color: var(--ink2); }
 .pc-tools button:hover { border-color: var(--accent); color: var(--accent); }
 .pc-tools button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .pc-tools .pc-clear { margin-left: auto; }
@@ -189,17 +248,17 @@ table { border-collapse: collapse; width: 100%; }
 .pc-chart { height: 540px; border: 1px solid var(--line); }
 @media (max-width: 640px) { .pc-chart { height: 440px; } .pc-tools .pc-clear { margin-left: 0; } }
 .alarm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.alarm input, .alarm select { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+.alarm input, .alarm select { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 6px 8px; }
 .alarm input { width: 110px; }
 .alarms { list-style: none; padding: 0; margin: 8px 0 0; }
 .alarms li { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
-.alarms button, .alarm button.ghost { background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
-.toast { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 8px; max-width: min(520px, calc(100vw - 32px)); box-shadow: 0 6px 24px rgba(0,0,0,.25); }
-.toast button { margin-left: 12px; background: none; border: 1px solid currentColor; color: inherit; border-radius: 4px; padding: 2px 8px; cursor: pointer; }
+.alarms button, .alarm button.ghost { background: var(--sunk); border: 1px solid var(--line); border-radius: 0; padding: 4px 10px; cursor: pointer; }
+.toast { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 0; max-width: min(520px, calc(100vw - 32px)); box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.toast button { margin-left: 12px; background: none; border: 1px solid currentColor; color: inherit; border-radius: 0; padding: 2px 8px; cursor: pointer; }
 .views { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 0; border-bottom: 1px solid var(--line); }
 .views button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 14px; cursor: pointer; font: 600 15px var(--display); color: var(--ink2); }
 .views button[aria-selected=true] { color: var(--accent); border-bottom-color: var(--accent); }
-.qbar { display: inline-block; width: 70px; height: 7px; background: var(--line); border-radius: 4px; margin-right: 6px; vertical-align: middle; overflow: hidden; } .qbar i { display: block; height: 100%; }
+.qbar { display: inline-block; width: 70px; height: 7px; background: var(--line); border-radius: 0; margin-right: 6px; vertical-align: middle; overflow: hidden; } .qbar i { display: block; height: 100%; }
 ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.plain li { margin: 2px 0; }
 .views { overflow-x: auto; white-space: nowrap; flex-wrap: nowrap; position: sticky; top: 0; z-index: 5; background: var(--bg, var(--paper, #fff)); scrollbar-width: none; }
 .views::-webkit-scrollbar { display: none; }
@@ -213,27 +272,27 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .fgroup { display: grid; grid-template-columns: 120px 1fr; gap: 6px 10px; align-items: start; margin: 8px 0; }
 .fgroup > span { font-size: 12px; color: var(--muted); padding-top: 7px; }
 @media (max-width: 640px) { .fgroup { grid-template-columns: 1fr; } .fgroup > span { padding-top: 0; } }
-.view { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin-top: 16px; }
-.view h2 { font: 700 22px var(--display); margin: 0 0 6px; }
+.view { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 18px; margin-top: 16px; }
+.view h2 { font: 600 22px var(--display); margin: 0 0 6px; }
 .view h3 { font: 600 17px var(--display); margin: 22px 0 8px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; }
+.card { border: 1px solid var(--line); border-radius: 0; padding: 12px; min-width: 0; }
 .card h4 { margin: 0 0 6px; font: 600 14px var(--body); color: var(--ink2); }
 .codes { display: flex; flex-wrap: wrap; gap: 6px; }
-.codes button { background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; cursor: pointer; font: 500 12.5px var(--mono); color: var(--ink); }
+.codes button { background: var(--sunk); border: 1px solid var(--line); border-radius: 0; padding: 3px 8px; cursor: pointer; font: 500 12.5px var(--mono); color: var(--ink); }
 .ai-text p { margin: 6px 0; max-width: 75ch; }
 .sec-link { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .sec-link:hover { color: var(--accent); text-decoration-color: currentColor; }
-.cmp-add { background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+.cmp-add { background: var(--sunk); border: 1px solid var(--line); border-radius: 0; padding: 6px 10px; cursor: pointer; font-size: 13px; }
 .cmp-add[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .pl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 14px; margin-top: 12px; }
-.pl-card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.pl-card { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 12px 14px; min-width: 0; }
 .pl-card h3 { margin-top: 0; }
-.pl-plain { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+.pl-plain { background: var(--accent-soft); border-radius: 0; padding: 10px 14px; margin-top: 12px; }
 .pl-plain ul { margin: 6px 0 0; padding-left: 18px; } .pl-plain li { margin: 4px 0; }
 .pl-m { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; white-space: nowrap; }
 .pl-m[aria-pressed=true] { color: var(--accent); text-decoration: underline; }
-.pl-tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; box-shadow: 0 4px 14px rgb(0 0 0 / .15); white-space: nowrap; }
+.pl-tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 6px 8px; font-size: 12px; box-shadow: 0 4px 14px rgb(0 0 0 / .15); white-space: nowrap; }
 #viewLab svg .ax { fill: var(--muted); font: 10.5px var(--mono); }
 #viewLab .alarm label { display: inline-flex; gap: 6px; align-items: center; }
 .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
@@ -243,7 +302,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .smc text { font: 10.5px var(--mono); fill: var(--muted); }
 .smc .lab { font: 600 10px var(--body); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink2); margin-top: 6px; }
-.legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.legend i { display: inline-block; width: 12px; height: 10px; border-radius: 0; margin-right: 5px; vertical-align: -1px; }
 .read { margin: 10px 0 0; padding-left: 18px; max-width: 75ch; }
 .read li { margin: 4px 0; }
 .price { position: relative; }
@@ -254,8 +313,8 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .price .vol rect { fill: var(--muted); opacity: .45; }
 .price .cross { stroke: var(--muted); stroke-width: 1; }
 .price .dot { fill: var(--pos); stroke: var(--surface); stroke-width: 2; }
-.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 12px var(--mono); padding: 4px 7px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -100%); z-index: 2; }
-.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 12px var(--mono); padding: 4px 7px; border-radius: 0; white-space: nowrap; transform: translate(-50%, -100%); z-index: 2; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 0; }
 .ledger th, .ledger td { padding: 6px 10px; text-align: right; white-space: nowrap; border-top: 1px solid var(--line); }
 .ledger thead th { border-top: 0; background: var(--sunk); font: 600 11.5px var(--body); color: var(--ink2); }
 .ledger th:first-child, .ledger td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); font-weight: 400; }
@@ -267,33 +326,34 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .snap div span { display: block; font-size: 12px; color: var(--muted); }
 .snap div b { font: 500 15px var(--mono); }
 .snap div small { color: var(--ink2); font: 12px var(--mono); }
-.ai { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--sunk); }
+.ai { border: 1px solid var(--line); border-radius: 0; padding: 14px; background: var(--sunk); }
 .ai-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 9px 16px; font-weight: 600; cursor: pointer; }
+.primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 0; padding: 9px 16px; font-weight: 600; cursor: pointer; }
+.primary:hover:not([disabled]) { background: var(--accent-hover); }
 .primary[disabled] { opacity: .6; cursor: progress; }
 .ai-out { margin-top: 12px; max-width: 72ch; }
 .ai-out h4 { font: 600 15px var(--display); margin: 14px 0 4px; }
 .ai-out p { margin: 6px 0; }
 .ai-out ul { margin: 6px 0; padding-left: 20px; }
 .ai-foot { color: var(--muted); font-size: 12px; margin-top: 10px; }
-.mkt { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; font-size: 12px; flex: 0 0 auto; }
+.mkt { display: flex; border: 1px solid var(--line); border-radius: 0; overflow: hidden; font-size: 12px; flex: 0 0 auto; }
 .mkt a { padding: 3px 8px; color: var(--ink2); text-decoration: none; }
 .mkt a[aria-current] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
 .mkt a:not([aria-current]):hover { color: var(--ink); background: var(--line); }
 .vform { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 14px; margin: 10px 0 14px; }
 .vf { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
 .vf span { color: var(--ink2); }
-.vf input { font: 15px var(--mono); padding: 6px 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
+.vf input { font: 15px var(--mono); padding: 6px 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 0; }
 .vf small { color: var(--muted); font-size: 11.5px; }
-.vf select { font: inherit; padding: 6px 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
+.vf select { font: inherit; padding: 6px 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 0; }
 .stlist { list-style: none; padding: 0; margin: 6px 0 8px; display: grid; gap: 6px; }
-.stcond { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 8px; background: var(--sunk); border-radius: 6px; }
+.stcond { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 8px; background: var(--sunk); border-radius: 0; }
 .stcond > span { display: inline-flex; gap: 4px; align-items: center; }
-.stcond select, .stcond input { font: inherit; font-size: 13px; padding: 5px 6px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
+.stcond select, .stcond input { font: inherit; font-size: 13px; padding: 5px 6px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 0; }
 .stcond input { width: 76px; font-family: var(--mono); }
-.stjson textarea { width: 100%; font: 12px var(--mono); background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 6px; }
+.stjson textarea { width: 100%; font: 12px var(--mono); background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 0; padding: 6px; }
 .stchart { margin: 10px 0; }
-.stchart svg { width: 100%; height: 200px; display: block; background: var(--sunk); border-radius: 6px; }
+.stchart svg { width: 100%; height: 200px; display: block; background: var(--sunk); border-radius: 0; }
 .stchart figcaption { font-size: 12px; color: var(--ink2); margin-top: 4px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0 2px; margin-top: 16px; border-bottom: 1px solid var(--line); }
 .tab { white-space: nowrap; flex: 0 0 auto; padding: 8px 10px; }
@@ -301,7 +361,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; cursor: pointer; color: var(--ink2); font-weight: 500; }
 .tab[aria-selected=true] { color: var(--accent); border-bottom-color: var(--accent); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 16px; }
-.tile { border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; }
+.tile { border: 1px solid var(--line); border-radius: 0; padding: 12px; min-width: 0; }
 .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 20px; margin: 8px 0 6px; font-size: 13px; }
 .kv div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px solid var(--line); }
 .kv dt { color: var(--ink2); }
@@ -309,7 +369,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .tile > span:first-child { display: block; font-size: 12px; color: var(--muted); }
 .tile b { display: block; font: 500 22px var(--mono); margin: 4px 0 6px; }
 .tile small { display: block; color: var(--ink2); font-size: 12px; margin-top: 6px; }
-.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--sunk); color: var(--ink2); }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--raised); color: var(--ink); }
 .pill.good { background: var(--good-bg); color: var(--good); }
 .pill.bad { background: var(--bad-bg); color: var(--bad); }
 .pill.mid { background: var(--warn-bg); color: var(--warn-ink); }
@@ -346,12 +406,12 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 @container reg (max-width: 777px) { .cq2 { display: none; } }
 @container reg (max-width: 668px) { .cq1 { display: none; } }
 /* List beside the open file on small laptops: wrap the company cell as on phones so the visible columns fit. */
-@media (min-width: 1180px) and (max-width: 1399px) { .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 4px 0 0; } }
-@media (max-width: 760px) { .hide-s { display: none; } .file-head { flex-direction: column-reverse; align-items: stretch; gap: 10px; } .file-act { justify-content: space-between; } .file-act .back { order: -1; } .file-head h2 { font-size: 28px; } .co span { max-width: 15ch; } .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 4px 0 0; } }
+@media (min-width: 1180px) and (max-width: 1399px) { .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 0 0 5px; } }
+@media (max-width: 760px) { .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); } .tabs > * { flex: 0 0 auto; } .hide-s { display: none; } .file-head { flex-direction: column-reverse; align-items: stretch; gap: 10px; } .file-act { justify-content: space-between; } .file-act .back { order: -1; } .file-head h2 { font-size: 28px; } .co span { max-width: 15ch; } .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 0 0 5px; } }
 @media (prefers-reduced-motion: no-preference) { .register tbody tr, .chip { transition: background .12s; } }
 /* İzleme listem: one card per watched share. */
 .wcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-items: start; }
-.wcard { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; display: flex; flex-direction: column; gap: 8px; background: var(--surface); }
+.wcard { border: 1px solid var(--line); border-radius: 0; padding: 12px 14px; min-width: 0; display: flex; flex-direction: column; gap: 8px; background: var(--surface); }
 .wc-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; min-width: 0; }
 .wc-head h3 { margin: 0; font: 600 18px var(--display); }
 .wc-code { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; }
@@ -371,7 +431,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .wc-ev .wx { grid-column: 1 / -1; color: var(--ink2); overflow-wrap: anywhere; }
 .wc-none, .wc-more { margin: 0; font-size: 12px; color: var(--muted); }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.wc-code:focus-visible, .linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wc-code:focus-visible, .linkbtn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 760px) { .wcards { grid-template-columns: 1fr; } }
 .feed-ev td.nowrap { white-space: nowrap; }
 /* Akış notices: one card per row on phones instead of a tall, narrow table. */
@@ -387,7 +447,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 /* Keyboard shortcuts: "?" opens a small dialog; hidden on phones, which have no keyboard. */
 #keysBtn { min-width: 36px; height: 34px; padding: 0; }
 @media (max-width: 899px) { #keysBtn { display: none; } }
-dialog.keys { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 16px 20px; width: min(420px, calc(100vw - 32px)); }
+dialog.keys { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 0; padding: 16px 20px; width: min(420px, calc(100vw - 32px)); }
 dialog.keys::backdrop { background: rgba(0, 0, 0, .6); }
 html[data-theme=light] dialog.keys::backdrop { background: rgba(0, 0, 0, .35); }
 dialog.keys h2 { font: 600 16px var(--display); margin: 0 0 12px; }
@@ -396,7 +456,7 @@ dialog.keys form { display: flex; justify-content: flex-end; }
 dialog.keys dl div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: baseline; }
 dialog.keys dt { display: flex; gap: 4px; white-space: nowrap; }
 dialog.keys dd { margin: 0; color: var(--ink2); font-size: 13.5px; }
-kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1.5; font: 12px var(--mono); background: var(--sunk); border: 1px solid var(--line); border-radius: 3px; padding: 0 6px; color: var(--ink); }
+kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1.5; font: 12px var(--mono); background: var(--sunk); border: 1px solid var(--line); border-radius: 0; padding: 0 6px; color: var(--ink); }
 /* Sector heat map: a tinted cell per median; the number stays in the ink colour for contrast. */
 .heatmap td.heat { text-align: right; color: var(--ink); min-width: 74px; --heat-max: 42%; }
 :root[data-theme=light] .heatmap td.heat { --heat-max: 32%; }
@@ -404,7 +464,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 .heatmap td.hn { background: color-mix(in srgb, var(--neg) calc(var(--a) * var(--heat-max)), var(--surface)); }
 .heat-sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
 .heat-sort:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.heat-sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.heat-sort:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .heatmap .hm-c { display: none; color: var(--muted); font-size: 11px; }
 @media (max-width: 760px) {
   .heatmap th, .heatmap td { padding: 6px 4px; font-size: 12px; }
@@ -426,7 +486,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
   <button type="button" class="iconbtn" id="keysBtn" aria-label="Klavye kısayolları" aria-haspopup="dialog" aria-keyshortcuts="?" title="Klavye kısayolları (?)">?</button>
   <button type="button" class="iconbtn" id="themeBtn" aria-label="Açık ya da koyu tema" title="Tema"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
 </header>
-<aside class="side" id="side" aria-label="Menü ve taramalar">
+<aside class="side" id="side" aria-label="Menü">
   <nav class="views" aria-label="Bölümler">
     <h2 id="navMarket">Piyasa</h2>
     <div role="tablist" aria-orientation="vertical" aria-labelledby="navMarket">
@@ -448,7 +508,14 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
     </div>
     <!-- MADP_NAV -->
   </nav>
-  <div id="chips" role="group" aria-label="Taramalar"></div>
+</aside>
+<div class="fp-scrim" id="fpScrim" data-fp-close hidden></div>
+<aside class="fpanel" id="fpanel" role="dialog" aria-modal="false" aria-labelledby="fpTitle" hidden>
+  <div class="fp-head"><h2 id="fpTitle">Filtreler</h2><button type="button" class="iconbtn" data-fp-close aria-label="Filtreleri kapat">✕</button></div>
+  <p class="fp-lead">Seçtiğiniz filtreler birleşir: listede hepsini sağlayan şirketler kalır. Sayılar her filtrenin tek başına bulduğu şirket sayısıdır.</p>
+  <input type="search" id="fpQ" class="fp-q" placeholder="Filtre ara (ör. temettü, momentum)" aria-label="Filtre ara" autocomplete="off">
+  <div id="chips" class="fp-body" role="group" aria-label="Filtre grupları"></div>
+  <div class="fp-foot"><button type="button" class="linkbtn" data-untag="*">Tümünü temizle</button><button type="button" class="primary" data-fp-close id="fpShow">Sonuçları göster</button></div>
 </aside>
 <main class="wrap" id="main">
   <div class="facts" id="facts"></div>
@@ -466,8 +533,10 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 
   <div id="viewList">
   <div class="controls" id="controls">
+    <button type="button" class="fbtn" id="fOpen" aria-haspopup="dialog" aria-controls="fpanel" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 2h12L8.5 7.5V12l-3-1.5v-3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Filtreler <span id="activeCount" class="fcount"></span></button>
     <select id="sector" aria-label="Sektör"></select>
     <span class="count" id="count"></span>
+    <div class="ftags" id="ftags" aria-label="Seçili filtreler"></div>
   </div>
 
   <div class="desk">
@@ -492,6 +561,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 <script src="portfolio.js"></script>
 <script src="walkforward.js"></script>
 <script src="prochart.js"></script>
+<script src="filters.js"></script>
 <script>
 (() => {
 'use strict';
@@ -678,8 +748,17 @@ function toggleCompare(code) {
   document.querySelectorAll(`.cmp-add[data-cmp]`).forEach(b => b.setAttribute('aria-pressed', CMP.includes(b.dataset.cmp)));
   $('cmpCount').textContent = CMP.length ? `(${CMP.length})` : '';
 }
-const codeBtnsAll = list => list.length ? `<div class="codes">${list.map(c => `<button type="button" data-open="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : '<span class="dash">yok</span>';
+const codeBtnsAll = list => list.length ? `<div class="codes">${list.map(c => `<button type="button" data-open="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : '<span class="dash">Bu dönemde kayıt yok.</span>';
 const codeBtns = codeBtnsAll;
+// Row badges: risk and data warnings first, at most two shown; the rest fold into "+N" with their names in the title.
+function rowFlags(r) {
+  const f = [isHigh(r) && ['bad', 'Yüksek risk işareti', 'risk'], r.h?.w && ['', 'Veri uyarısı', 'uyarı'],
+    recentBuyback(r) && ['bb', 'Son bir ayda pay geri alımı', 'geri alım'], insiderBuy(r) && ['bb', 'Son 30 günde yönetici/hakim ortak net alımı', 'patron alımı'],
+    fundBuy(r) && ['bb', 'Fon tasfiyesinden borsa dışı alım', 'fondan alım'], fundCandidate(r) && ['', 'Tasfiyedeki fonlarda payı var, alım bildirimi yok', 'aday']].filter(Boolean);
+  const tag = ([k, t, l]) => `<span class="flag${k ? ' ' + k : ''}" title="${t}">${l}</span>`;
+  const rest = f.slice(2);
+  return f.slice(0, 2).map(tag).join('') + (rest.length ? `<span class="flag more" title="${esc(rest.map(x => x[2]).join(', '))}">+${rest.length}</span>` : '');
+}
 const pctCell = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPct(v, 1)}</span>` : DASH;
 
 // --- Akış: one time-ordered table of the collected notices -------------------
@@ -765,7 +844,7 @@ function renderFeed() {
     html += `<p class="note">${esc(new Date(f.date).toLocaleDateString('tr-TR'))} kapanışına göre. Son 7 günün olayları.</p>`;
     if (S.text) { const box = document.createElement('div'); renderMd(box, S.text); html += `<div class="ai-text">${box.innerHTML}</div><p class="ai-foot"><span title="Model: ${esc((S.model || '').replace(':free', ''))}">Yapay zekâ özeti</span> · yalnızca aşağıdaki verilerden yazıldı; yatırım tavsiyesi değildir.</p>`; }
     html += `<h3 class="sr">Günün özeti</h3><div class="cards">
-      <div class="card"><h4>Piyasa genişliği</h4><p class="num">${f.breadth.up} yükselen, ${f.breadth.down} düşen, ${f.breadth.flat} yatay</p><p class="note" style="margin:0">Ortanca günlük değişim %${N2.format(f.breadth.median)}</p></div>
+      <div class="card"><h4>Piyasa genişliği</h4><p class="num">${f.breadth.up} yükselen, ${f.breadth.down} düşen, ${f.breadth.flat} yatay</p><p class="note" style="margin:0">Ortanca günlük değişim ${has(f.breadth.median) ? sPct(f.breadth.median, 2) : DASH}</p></div>
       <div class="card"><h4>En çok yükselenler</h4>${codeBtns(f.gainers.map(x => x.c))}</div>
       <div class="card"><h4>En çok düşenler</h4>${codeBtns(f.losers.map(x => x.c))}</div>
       <div class="card"><h4>Geri alım (7 gün)</h4><p class="num">${f.buybacks.companies} şirket · ${f.buybacks.notices} bildirim</p></div>
@@ -1098,7 +1177,7 @@ async function pfRender() {
   const box = $('pfHold'); if (!box) return;
   const today = new Date().toISOString().slice(0, 10);
   const form = `<form class="alarm" id="pfForm" style="flex-wrap:wrap">
-    <label>Tarih <input type="date" id="pfDate" value="${today}" required></label>
+    <label>Tarih <input type="date" id="pfDate" value="${today}" required style="min-width:9.5em"></label>
     <label>İşlem <select id="pfType">${Object.entries(PF_TYPE).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label>
     <label>Piyasa <select id="pfMkt"><option value="BIST">BIST</option><option value="US">ABD</option></select></label>
     <label>Kod <input id="pfCode" placeholder="THYAO / AAPL / TRY" autocomplete="off" style="width:110px"></label>
@@ -1436,7 +1515,7 @@ async function renderLabView() {
   const rfAuto = D.rf && D.rf[PL.basis] ? D.rf[PL.basis].value / 100 : null;
   const rf = PL.rfUser ?? rfAuto ?? 0;
   let html = `<h2>Portföy Lab</h2>
-  <p class="note" style="margin-top:0">Seçtiğiniz hisselerden dört yöntemle portföy kurar. Hesap tarayıcınızda, son 3 yılın haftalık kapanışlarıyla yapılır. ${D.us?.n ? `BIST hisselerinin yanına ${N0.format(D.us.n)} S&amp;P 500 hissesini kodlarıyla ekleyebilirsiniz (ör. AAPL); dolar getirileri ABD Mercek'ten, TL'ye haftalık dolar kuru değişimiyle çevrilir. ` : ''}Sepetiniz yalnızca bu tarayıcıda saklanır. Gerçek pozisyonlarınızın değeri, getirisi ve riski için aşağıdaki <button type="button" class="cmp-add" data-pfgo>Pozisyonlarım</button> bölümü.</p>
+  <p class="note" style="margin-top:0">Seçtiğiniz hisselerden dört yöntemle portföy kurar. Hesap tarayıcınızda, son 3 yılın haftalık kapanışlarıyla yapılır. ${D.us?.n ? `BIST hisselerinin yanına ${N0.format(D.us.n)} S&amp;P 500 hissesini kodlarıyla ekleyebilirsiniz (ör. AAPL); dolar getirileri ABD Mercek'ten, TL'ye haftalık dolar kuru değişimiyle çevrilir. ` : ''}Sepetiniz yalnızca bu tarayıcıda saklanır. Gerçek pozisyonlarınızın değeri, getirisi ve riski için aşağıdaki <button type="button" class="linkbtn" data-pfgo>Pozisyonlarım</button> bölümüne bakın.</p>
   <form class="alarm" id="plForm"><label for="plInput">Hisse ekle</label><input id="plInput" list="plCodes" placeholder="Kod, örn. THYAO" autocomplete="off"><datalist id="plCodes">${top.map(r => `<option value="${esc(r.c)}">`).join('')}${Object.keys(R).filter(c => c.startsWith('US:')).map(c => `<option value="${esc(c.slice(3))} ABD">`).join('')}</datalist><button class="primary" type="submit">Ekle</button>
    <label>Para birimi <select id="plBasis"><option value="usd"${PL.basis === 'usd' ? ' selected' : ''}>Dolar</option><option value="tl"${PL.basis === 'tl' ? ' selected' : ''}>TL</option></select></label>
    <label>En fazla ağırlık <select id="plCap">${[[0.2, '%20'], [0.35, '%35'], [0.5, '%50'], [1, 'sınırsız']].map(([v, t]) => `<option value="${v}"${v === PL.cap ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
@@ -2143,16 +2222,16 @@ function openCode(code) {
 
 function syncChips() {
   const md = $('moreFilters'); if (md && !md.dataset.bound) { md.dataset.bound = 1; md.addEventListener('toggle', () => store.set('mercek.filtersOpen', md.open)); }
-  const ac = $('activeCount'); if (ac) ac.textContent = state.screens.size ? `(${state.screens.size} seçili)` : '';
-  // Only screen chips (data-k) are toggles; other .chip buttons and labels are plain actions.
-  document.querySelectorAll('.chip[data-k]').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === 'all' ? !state.screens.size : state.screens.has(c.dataset.k)));
+  const ac = $('activeCount'); if (ac) ac.textContent = state.screens.size ? String(state.screens.size) : '';
+  const ft = $('ftags'); if (ft && typeof MercekFilters !== 'undefined') ft.innerHTML = MercekFilters.tags(state.screens, SCREENS);
+  if ($('fpanel') && !$('fpanel').hidden) renderScreens();
   const box = $('savedBox'); if (box) box.querySelector('#saveScreen').disabled = !state.screens.size;
 }
 let SAVED = store.get('mercek.screens', []);
 function renderSaved() {
   let box = $('savedBox');
   if (!box) { box = document.createElement('div'); box.id = 'savedBox'; box.style.display = 'contents'; $('count').before(box); }
-  box.innerHTML = `<span class="note" style="margin:0">Soldaki taramalar birleştirilebilir.</span><button class="chip" type="button" id="saveScreen" ${state.screens.size ? '' : 'disabled'}>Bu taramayı kaydet</button>${WATCHLIST.size ? `<button class="chip" type="button" id="copyWatch" title="Telegram bildirimleri için GitHub'daki TELEGRAM_WATCHLIST değişkenine yapıştırın">★ İzleme listesini kopyala (${WATCHLIST.size})</button>` : ''}${SAVED.map((x, i) => `<button class="chip" type="button" data-saved="${i}" title="${esc(x.keys.map(k => (SCREENS.find(s => s[0] === k) || [, k])[1]).join(' + '))}">★ ${esc(x.name)}</button><button class="chip" type="button" data-unsave="${i}" aria-label="${esc(x.name)} taramasını sil">×</button>`).join('')}`;
+  box.innerHTML = `<button class="chip" type="button" id="saveScreen" ${state.screens.size ? '' : 'disabled'} title="Seçili filtreleri bu tarayıcıda kaydeder">Filtreleri kaydet</button>${WATCHLIST.size ? `<button class="chip" type="button" id="copyWatch" title="Telegram bildirimleri için GitHub'daki TELEGRAM_WATCHLIST değişkenine yapıştırın">★ İzleme listesini kopyala (${WATCHLIST.size})</button>` : ''}${SAVED.map((x, i) => `<button class="chip" type="button" data-saved="${i}" title="${esc(x.keys.map(k => (SCREENS.find(s => s[0] === k) || [, k])[1]).join(' + '))}">★ ${esc(x.name)}</button><button class="chip" type="button" data-unsave="${i}" aria-label="${esc(x.name)} taramasını sil">×</button>`).join('')}`;
 }
 document.addEventListener('click', e => {
   if (e.target.id === 'copyWatch') {
@@ -2192,22 +2271,28 @@ function eventsHtml(r) {
 
 const WATCH = 'YAKIN İZLEME PAZARI';
 const isHigh = r => !!r.risk?.some(f => f.level !== 'tek') || !!r.seg?.includes(WATCH) || spkRecent(r) || !!r.ev_spk?.length;
-// Screens live in the left column with the number of companies each one finds.
+// Filters live in their own panel (filters.js): groups with what each is for, the number of companies each finds.
+let fpQuery = '';
 function renderScreens() {
   const byKey = Object.fromEntries(SCREENS.map(x => [x[0], x]));
-  const count = k => k === 'all' ? rows.length : rows.filter(byKey[k][2]).length;
-  const chip = k => byKey[k] ? `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === 'all' ? !state.screens.size : state.screens.has(k)}"><span>${byKey[k][1]}</span><span class="n">${N0.format(count(k))}</span></button>` : '';
-  $('chips').innerHTML = `<h2>Taramalar <span id="activeCount"></span></h2>${chip('all')}${chip('watch')}${FILTER_GROUPS.map(([title, keys]) => `<h2>${title}</h2>${keys.filter(k => k !== 'watch').map(chip).join('')}`).join('')}`;
+  const box = $('chips'); if (!box || typeof MercekFilters === 'undefined') return;
+  const open = new Set([...box.querySelectorAll('details[open]')].map(d => d.querySelector('.fp-gt')?.textContent));
+  box.innerHTML = MercekFilters.panel(MercekFilters.build(FILTER_GROUPS, SCREENS), { selected: state.screens, q: fpQuery, count: k => byKey[k] ? N0.format(rows.filter(byKey[k][2]).length) : null });
+  for (const d of box.querySelectorAll('details')) if (open.has(d.querySelector('.fp-gt')?.textContent)) d.open = true;
 }
-const QUICK = ['all', 'watch', 'bb', 'ins', 'qsn', 'risk'];
+function setPanel(on) {
+  const p = $('fpanel'); if (!p) return;
+  p.hidden = !on; $('fpScrim').hidden = !on; $('fOpen').setAttribute('aria-expanded', String(on)); document.body.classList.toggle('fpanel-open', on);
+  if (on) { renderScreens(); $('fpQ').focus(); } else $('fOpen').focus();
+}
 const FILTER_GROUPS = [
-  ['Şirket olayları', ['bb', 'bbdd', 'fund', 'cand', 'ins', 'div', 'bonus', 'ipo', 'f3']],
-  ['Kurum ve takas', ['tk', 'fr']],
-  ['Temel', ['streak', 'netcash', 'equity', 'loss', 'fhigh', 'zsafe']],
-  ['Quant', ['qsn', 'qc', 'liq', 'qlb', 'beat']],
-  ['Teknik', ['smcUp', 'smcDisc']],
-  ['Risk', ['risk', 'spk', 'cb', 'warn']],
-  ['Diğer', ['watch', 'ai']],
+  ['Listem', ['watch', 'ai']],
+  ['Şirket olayları', ['bb', 'bbdd', 'ins', 'div', 'bonus', 'ipo', 'fund', 'cand', 'f3']],
+  ['Kurum ve yabancı akışı', ['tk', 'fr']],
+  ['Temel sağlamlık', ['streak', 'netcash', 'equity', 'fhigh', 'zsafe', 'loss']],
+  ['Faktör ve likidite', ['qsn', 'qc', 'liq', 'qlb', 'beat']],
+  ['Teknik yapı', ['smcUp', 'smcDisc']],
+  ['Risk ve uyarılar', ['risk', 'spk', 'cb', 'warn']],
 ];
 const SCREENS = [
   ['all', 'Tümü', () => true],
@@ -2322,7 +2407,7 @@ function renderRegister() {
   const head = COLS.map(([k, label, cls, get]) =>
     `<th class="${cls}" data-k="${k}"${get ? ' tabindex="0"' : ''}${state.sort === k ? ` aria-sort="${state.dir < 0 ? 'descending' : 'ascending'}"` : ''}>${label}${state.sort === k ? (state.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('');
   const rowHtml = r => `<tr data-c="${esc(r.c)}" tabindex="0" aria-selected="${selected === r}">
-    <td class="co">${starBtn(r.c)}<b>${esc(r.c)}</b>${recentBuyback(r) ? '<span class="flag bb" title="Son bir ayda pay geri alımı">geri alım</span>' : ''}${fundBuy(r) ? '<span class="flag bb" title="Fon tasfiyesinden borsa dışı alım">fondan alım</span>' : ''}${fundCandidate(r) ? '<span class="flag" title="Tasfiyedeki fonlarda payı var, alım bildirimi yok">aday</span>' : ''}${insiderBuy(r) ? '<span class="flag bb" title="Son 30 günde yönetici/hakim ortak net alımı">patron alımı</span>' : ''}${isHigh(r) ? '<span class="flag bad" title="Yüksek risk işareti">risk</span>' : ''}${r.h?.w ? '<span class="flag" title="Veri uyarısı">uyarı</span>' : ''}<span>${esc(r.sn || r.n)}</span></td>
+    <td class="co">${starBtn(r.c)}<b>${esc(r.c)}</b>${rowFlags(r)}<span>${esc(r.sn || r.n)}</span></td>
     <td class="cq4 l sec hide-s hide-m">${esc(r.s || '')}</td>
     <td class="live">${priceCell(r)}</td><td>${chgCell(r)}</td><td class="cq1 hide-s hide-m">${cell(r.mc)}</td><td class="cq7 hide-s hide-m">${recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH}</td><td class="cq6 hide-s hide-m">${has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH}</td><td class="hide-s">${has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">${sPct(drawdown(r), 0).replace('+', '')}</span>` : DASH}</td><td class="cq3 hide-s hide-m">${has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">${sPct(r.perf.usd * 100, 0)}</span>` : DASH}</td><td class="hide-s">${trendPill(r.smc)}</td><td class="cq2 hide-s hide-m">${ratio(r.pe)}</td><td class="cq2 hide-s hide-m">${ratio(r.pb)}</td><td class="cq5 hide-s hide-m">${r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH}</td>
     <td class="cq8 hide-s hide-m">${cell(r.d.rev)}</td><td class="cq8 hide-s hide-m">${cell(r.d.ni)}</td>
@@ -2423,10 +2508,10 @@ function renderFile(r) {
   const waiting = r.co && !r.full;
   const h = waiting ? null : r.h, m = DATA.meta;
   const lp = livePrice(r);
-  const quote = [[lp && !lp.closed ? 'Fiyat · gecikmeli' : 'Fiyat · son kapanış', lp ? `${N2.format(lp.p)} TL <small class="${lp.chg >= 0 ? 'up' : 'down'}">${lp.chg >= 0 ? '▲' : '▼'} %${N2.format(Math.abs(lp.chg))} · ${esc(lp.time)}</small>` : has(r.px) ? N2.format(r.px) + ' TL' : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? pct(r.ytd) : null]]
+  const quote = [[lp && !lp.closed ? `Fiyat (gecikmeli, ${esc(lp.time)})` : 'Son kapanış', lp ? `${N2.format(lp.p)} TL <small class="${lp.chg >= 0 ? 'up' : 'down'}">${lp.chg >= 0 ? '▲' : '▼'} %${N2.format(Math.abs(lp.chg))}</small>` : has(r.px) ? N2.format(r.px) + ' TL' : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? pct(r.ytd) : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2>${starBtn(r.c)}${esc(r.c)}</h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
-    <div class="quote">${quote}</div><p class="note">${lp ? `Gecikmeli fiyat Yahoo Finance; değişim son kapanışa (${N2.format(r.px)} TL) göre. ` : ''}Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla${m.priceFetchedAt ? ` (alındı ${new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })})` : ''}${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
+    <div class="quote">${quote}</div><p class="note">${lp ? `Fiyat Yahoo Finance’tan, gecikmeli; değişim ${N2.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
   // Grouped panels (tabs) instead of one long column of boxes.
   const riskPanel = (h?.w ? `<div class="warn"><b>Veri uyarısı</b>${h.w.map(esc).join('<br>')}</div>` : '') + riskHtml(r) + spkHtml(r);
   const kapPanel = eventsHtml(r) + insiderHtml(r) + buybackHtml(r);
@@ -2574,7 +2659,7 @@ function renderBar() {
   benchGet().then(S => {
     if (!S) return;
     const item = (label, s, d) => { if (!s || s.c.length < 2) return ''; const a = s.c[s.c.length - 2], b = s.c[s.c.length - 1], ch = (b / a - 1) * 100; return `<span>${label} <b>${nf(d).format(b)}</b> <span class="${ch >= 0 ? 'up' : 'down'}">${ch >= 0 ? '▲' : '▼'}${N1.format(Math.abs(ch))}%</span></span>`; };
-    $('idx').innerHTML = item('XU100', S.XU100, 0) + item('USD/TRY', S.USDTRY, 2) + item('Altın $', S.GOLD, 0) + '<span>haftalık</span>';
+    $('idx').innerHTML = item('XU100', S.XU100, 0) + item('USD/TRY', S.USDTRY, 2) + item('Altın $', S.GOLD, 0) + '<span title="Değişimler son haftalık kapanışa göre">haftalık değişim</span>';
   });
 }
 // Bottom tape: watchlist (or the largest companies) with delayed prices, then the latest KAP events.
@@ -2791,7 +2876,7 @@ function loadPrice(r) {
       drawPrice(inMode(p, b, priceMode), mode, !!b, { spans, alarms: mode === 'tl' ? alarms : [] });
     }
     if (weekly && $('perfBox')) $('perfBox').innerHTML = perfTable(p, b);
-    if (daily) proButton(r, s);
+    if (daily || weekly) proMount(r, s, p);
     $('priceBox').querySelectorAll('.seg button').forEach(btn => btn.onclick = () => {
       if (btn.dataset.span) priceSpan = btn.dataset.span; else priceMode = btn.dataset.m;
       loadPrice(r);
@@ -2800,22 +2885,38 @@ function loadPrice(r) {
 }
 // Chart with drawing tools and indicators on the daily bars (site/static/prochart.js; its library loads on demand).
 let proChart = null;
-const proColors = () => { const st = getComputedStyle(document.documentElement), v = k => st.getPropertyValue('--' + k).trim(); return { up: v('pos'), down: v('neg'), line: v('line'), grid: v('line'), muted: v('muted') }; };
+const proColors = () => { const st = getComputedStyle(document.documentElement), v = k => st.getPropertyValue('--' + k).trim(); return { up: v('pos'), down: v('neg'), line: v('line'), grid: v('line'), muted: v('muted'), accent: v('accent') }; };
 const proStore = (() => { try { return window.localStorage; } catch { return { getItem: () => null, setItem() {}, removeItem() {} }; } })();
-function proButton(r, s) {
+// Technical chart with drawing tools: built as soon as the box scrolls into view (no click), on five years of weekly
+// closes (a line; split-adjusted, prices/<CODE>.json) and about six months of daily candles (smc/<CODE>.json). The
+// visitor's period is remembered.
+let proSeen = null;
+const PRO_TV = 'TradingView’in ücretsiz grafiği Borsa İstanbul’u göstermediği için grafik sitenin kendi verisiyle çizilir.';
+function proMount(r, s, p) {
   const box = $('proBox');
   if (!box || box.dataset.code === r.c || typeof ProChart === 'undefined') return;
   if (proChart) { proChart.dispose(); proChart = null; }
+  if (proSeen) { proSeen.disconnect(); proSeen = null; }
   box.dataset.code = r.c;
-  const bars = ProChart.toBars(s.bars);
-  if (bars.length < 2) { box.textContent = ''; return; }
-  box.innerHTML = `<button type="button" class="pc-open">Çizim araçları ve göstergelerle aç</button> <span class="note">günlük mumlar, yaklaşık 6 ay: trend çizgisi, kanal, Fibonacci, RSI, MACD…</span>`;
-  box.querySelector('button').onclick = async () => {
-    box.innerHTML = '<p class="note">Grafik yükleniyor…</p>';
-    const c = await ProChart.mount(box, { code: r.c, bars, store: proStore, colors: proColors,
-      note: 'Mumlar Yahoo’nun günlük verisidir; son kapanış İş Yatırım’ınkiyle %3 içinde tutmalıdır ve fiyat sınırının dışındaki bir günlük sıçramadan (düzeltilmemiş bölünme olabilir) önceki mumlar çıkarılır. Temettü düzeltmesi yoktur. TradingView’in ücretsiz grafiği Borsa İstanbul hisselerini göstermediği için bu grafik kullanılır.' });
+  const daily = s?.bars ? ProChart.toBars(s.bars) : [], weekly = p ? ProChart.closeBars(p) : [];
+  const series = [
+    weekly.length > 1 && { id: 'w', label: '5 yıl · haftalık', bars: weekly, area: true, period: 'week', key: '.h', unit: 'haftalık kapanış',
+      note: 'Haftalık kapanış çizgisi, bölünmelere göre düzeltilmiş, temettü düzeltmesi yok (Yahoo, son fiyat İş Yatırım’la karşılaştırılır). ' + PRO_TV },
+    daily.length > 1 && { id: 'd', label: '6 ay · günlük mum', bars: daily, period: 'day', key: '', unit: 'günlük mum',
+      note: 'Mumlar Yahoo’nun günlük verisi, temettü düzeltmesi yok. Son kapanış İş Yatırım’la %3 içinde tutmalı; fiyat sınırını aşan tek günlük sıçramadan (düzeltilmemiş bölünme olabilir) önceki mumlar çıkarılır. ' + PRO_TV },
+  ].filter(Boolean);
+  if (!series.length) { box.textContent = ''; return; }
+  box.innerHTML = '<h3>Teknik grafik</h3><p class="note pc-wait">Grafik yükleniyor…</p>';
+  const start = async () => {
+    if (selected !== r || $('proBox') !== box) return;
+    const c = await ProChart.mount(box, { code: r.c, series, start: store.get('mercek.pcDonem', 'w'), store: proStore, colors: proColors,
+      onSeries: id => store.set('mercek.pcDonem', id) });
+    if (c) box.insertAdjacentHTML('afterbegin', '<h3>Teknik grafik <span class="pc-sub">çizim araçları ve göstergeler</span></h3>');
     if (selected === r && $('proBox') === box) proChart = c; else if (c) c.dispose();
   };
+  if (typeof IntersectionObserver === 'undefined') { start(); return; }
+  proSeen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { proSeen.disconnect(); proSeen = null; start(); } }, { rootMargin: '300px' });
+  proSeen.observe(box);
 }
 const volFmt = v => v >= 1e6 ? N1.format(v / 1e6) + ' mn' : v >= 1e3 ? N0.format(v / 1e3) + ' bin' : N0.format(v);
 // The last session with intraday bars: today's bars while the market is open (the latest day in live.json),
@@ -2860,7 +2961,7 @@ function drawIntraday(sess, r, spans, alarms) {
   const seg = (spans ? `<div class="seg" role="group" aria-label="Grafik aralığı">${spans.map(([k, t]) => `<button type="button" data-span="${k}" aria-pressed="${k === 'g'}">${t}</button>`).join('')}</div> ` : '');
   const last = cs[n - 1], first = base ? (cs[0] / base - 1) * 100 : null, chg = base ? (last / base - 1) * 100 : null;
   const dayLabel = isToday ? 'Bugün' : sess.day.split('-').reverse().join('.');
-  box.innerHTML = `<h3>Fiyat, seans içi · ${dayLabel}</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Seans içi 5 dakikalık fiyat grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(m1)},${H - B}L${x(m0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${isToday ? 'Bugünün seansı' : esc(dayLabel) + ' seansı'}, 5 dakikalık barlar (${n} bar, ${esc(bars[0][0])}–${esc(bars[n - 1][0])}); Yahoo'nun intraday verisi, yaklaşık 15 dakika gecikmeli. Kesikli çizgi ${isToday ? 'son kapanış' : 'önceki seansın son fiyatı'} ${base ? N2.format(base) + ' TL' : '—'}; son bar ${N2.format(last)} TL${has(chg) ? ` (<span class="num ${chg >= 0 ? 'up' : 'down'}">${sPct(chg, 2)}</span>${has(first) ? `, açılışta ${sPct(first, 2)}` : ''})` : ''}.${al.length ? ` Kesikli turuncu ${al.length > 1 ? 'çizgiler' : 'çizgi'} bu tarayıcıda kurduğunuz fiyat ${al.length > 1 ? 'alarmlarıdır' : 'alarmıdır'}.` : ''}${away ? ` ${away} alarm grafiğin aralığından uzak olduğu için çizilmedi.` : ''} Sayfayı yenileyin: fiyat dosyası günde birkaç kez güncellenir.</p>`;
+  box.innerHTML = `<h3>Fiyat, seans içi · ${dayLabel}</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Seans içi 5 dakikalık fiyat grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(m1)},${H - B}L${x(m0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${isToday ? 'Bugünün seansı' : esc(dayLabel) + ' seansı'}, 5 dakikalık barlar (${n} bar, ${esc(bars[0][0])}–${esc(bars[n - 1][0])}); Yahoo'nun intraday verisi, yaklaşık 15 dakika gecikmeli. Kesikli çizgi ${isToday ? 'son kapanış' : 'önceki seansın son fiyatı'} ${base ? N2.format(base) + ' TL' : '—'}; son bar ${N2.format(last)} TL${has(chg) ? ` (<span class="num ${chg >= 0 ? 'up' : 'down'}">${sPct(chg, 2)}</span>${has(first) ? `, açılışta ${sPct(first, 2)}` : ''})` : ''}.${al.length ? ` Kesikli mavi ${al.length > 1 ? 'çizgiler' : 'çizgi'} bu tarayıcıda kurduğunuz fiyat ${al.length > 1 ? 'alarmlarıdır' : 'alarmıdır'}.` : ''}${away ? ` ${away} alarm grafiğin aralığından uzak olduğu için çizilmedi.` : ''} Sayfayı yenileyin: fiyat dosyası günde birkaç kez güncellenir.</p>`;
   const wrap = box.querySelector('.price'), svg = wrap.querySelector('svg'), cross = svg.querySelector('.cross'), dot = svg.querySelector('.dot');
   let tipEl = null;
   const hide = () => { cross.setAttribute('hidden', ''); dot.setAttribute('hidden', ''); tipEl?.remove(); tipEl = null; };
@@ -2905,7 +3006,7 @@ function drawPrice(p, mode = 'tl', modes = false, o = {}) {
   if (k0) ticks += `<line x1="${x(p.d[k0])}" x2="${x(p.d[k0])}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3"></line>`;
   const seg = (o.spans ? `<div class="seg" role="group" aria-label="Grafik aralığı">${o.spans.map(([k, t]) => `<button type="button" data-span="${k}" aria-pressed="${(o.daily ? 'd' : 'w') === k}">${t}</button>`).join('')}</div> ` : '')
     + (modes ? `<div class="seg" role="group" aria-label="Grafik birimi">${[['tl', 'TL'], ['usd', 'Dolar'], ['rel', "BIST 100'e göre"]].map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${mode === k}">${t}</button>`).join('')}</div>` : '');
-  const alarmNote = alarms.length ? ` Kesikli turuncu ${alarms.length > 1 ? 'çizgiler' : 'çizgi'} bu tarayıcıda kurduğunuz fiyat ${alarms.length > 1 ? 'alarmlarıdır' : 'alarmıdır'}.` : '';
+  const alarmNote = alarms.length ? ` Kesikli mavi ${alarms.length > 1 ? 'çizgiler' : 'çizgi'} bu tarayıcıda kurduğunuz fiyat ${alarms.length > 1 ? 'alarmlarıdır' : 'alarmıdır'}.` : '';
   const awayNote = away ? ` ${away} alarm grafiğin aralığından uzak olduğu için çizilmedi.` : '';
   const months = Math.max(1, Math.round((d1 - d0) / 30.4));
   const unit = mode === 'usd' ? 'Dolar cinsinden haftalık kapanış.' : mode === 'rel' ? "BIST 100'e göre, başlangıç = 100. 100'ün üstü endeksten iyi, altı kötü." : 'Haftalık kapanış, TL.';
@@ -3210,18 +3311,33 @@ $('bnav').addEventListener('click', e => {
 $('themeBtn').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('mercek.theme', t); if (proChart) proChart.theme(); });
 $('home').addEventListener('click', e => { e.preventDefault(); showView('list'); });
 $('sector').addEventListener('change', e => { state.sector = e.target.value; renderRegister(); });
-$('chips').addEventListener('click', e => {
-  const b = e.target.closest('.chip'); if (!b) return;
-  const k = b.dataset.k;
+function toggleScreen(k, on) {
+  if (on) state.screens.add(k); else state.screens.delete(k);
+  if (on && ['bb', 'bbdd'].includes(k)) { state.sort = 'bbr'; state.dir = -1; }
+  if (on && ['cand', 'fund'].includes(k)) { state.sort = 'fhc'; state.dir = -1; }
+}
+function screensChanged() {
   if (state.view !== 'list') showView('list');
-  setMenu(false);
-  // "Tümü" clears; any other filter is added to or removed from the combination.
-  if (k === 'all') state.screens.clear(); else state.screens.has(k) ? state.screens.delete(k) : state.screens.add(k);
-  if (state.screens.has(k) && ['bb', 'bbdd'].includes(k)) { state.sort = 'bbr'; state.dir = -1; }
-  if (state.screens.has(k) && ['cand', 'fund'].includes(k)) { state.sort = 'fhc'; state.dir = -1; }
-  syncChips();
-  renderRegister();
+  syncChips(); renderRegister();
+  const sh = $('fpShow'); if (sh) sh.textContent = `Sonuçları göster (${$('count').textContent})`;
+}
+$('chips').addEventListener('change', e => {
+  const c = e.target.closest('input[data-k]'); if (!c) return;
+  toggleScreen(c.dataset.k, c.checked); screensChanged();
 });
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-clear]'); if (!b) return;
+  const g = MercekFilters.build(FILTER_GROUPS, SCREENS)[+b.dataset.clear];
+  for (const it of g?.items || []) state.screens.delete(it.k);
+  screensChanged();
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-untag]');
+  if (t) { if (t.dataset.untag === '*') state.screens.clear(); else state.screens.delete(t.dataset.untag); screensChanged(); return; }
+  if (e.target.closest('#fOpen')) { setPanel($('fpanel').hidden); return; }
+  if (e.target.closest('[data-fp-close]')) setPanel(false);
+});
+$('fpQ').addEventListener('input', e => { fpQuery = e.target.value; renderScreens(); });
 window.addEventListener('hashchange', fromHash);
 window.addEventListener('popstate', fromHash);
 $('facts').addEventListener('click', e => {
@@ -3240,6 +3356,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 window.addEventListener('keydown', e => {
   if (e.key === '?' && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) && !$('keys').open) { e.preventDefault(); $('keys').showModal(); return; }
   if (e.key !== 'Escape' || $('keys').open) return;   // the dialog closes itself
+  if (!$('fpanel').hidden) { setPanel(false); return; }
   // Back to the company's row when the file closes, so the list keeps the place.
   const inFile = $('file').contains(document.activeElement);
   closeFile(); setMenu(false);
@@ -3263,11 +3380,14 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
   // Literature screens join the left column as filters (membership from data).
   if (data.meta.lit?.length) {
     for (const x of data.meta.lit) { const set = new Set(x.m); SCREENS.push(['lit_' + x.id, x.name, r => set.has(r.c)]); }
-    FILTER_GROUPS.splice(0, 0, ['Literatür', data.meta.lit.map(x => 'lit_' + x.id)]);
+    // One group per kind of rule, after the technical structure group.
+    const at = FILTER_GROUPS.findIndex(g => g[0] === 'Teknik yapı') + 1;
+    FILTER_GROUPS.splice(at, 0, ...[['Teknik', 'teknik'], ['Temel', 'temel'], ['Olay', 'olay']]
+      .map(([g, t]) => ['Literatür · ' + t, data.meta.lit.filter(x => x.group === g).map(x => 'lit_' + x.id)]).filter(g => g[1].length));
   }
   if (data.meta.sig?.length) {
     for (const x of data.meta.sig) { const set = new Set(rowCodes(x.m)); SCREENS.push(['sig_' + x.id, x.name, r => set.has(r.c)]); }
-    FILTER_GROUPS.splice(1, 0, ['İndikatör işaretleri', data.meta.sig.map(x => 'sig_' + x.id)]);
+    FILTER_GROUPS.splice(FILTER_GROUPS.findIndex(g => g[0] === 'Risk ve uyarılar'), 0, ['İndikatör işaretleri', data.meta.sig.map(x => 'sig_' + x.id)]);
   }
   renderScreens();
   renderSaved();

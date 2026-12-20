@@ -67,7 +67,8 @@ The owner wanted drawing tools and chart tools. The live chart section embeds Tr
 (`s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js`, the official embed code): drawing tools on
 the left, indicators menu, intervals, date ranges, snapshot. Symbol = the coin's own exchange and pair
 (`BINANCE:`, `OKX:`, `GATEIO:`, `KUCOIN:`, `BYBIT:`), so KuCoin and Bybit coins have a chart too. RSI is added by
-default; Türkiye time, Turkish, the page's theme and background; symbol change in the widget is off.
+default; Türkiye time, Turkish, the page's theme and background; symbol change in the widget is off. Daily candles (the default
+interval since 2026-12-21) open on five years (`range: '60M'`); shorter intervals open on the widget's own range.
 
 - Data and drawing stay inside TradingView's frame; nothing from it enters the page or its analysis. The page does not
   store drawings (a coin or theme change rebuilds the widget). The "Grafik ve verisi: TradingView" credit link stays.

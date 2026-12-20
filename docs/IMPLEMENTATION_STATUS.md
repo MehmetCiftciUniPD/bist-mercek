@@ -527,6 +527,19 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-21 (owner: "daha profesyonel", filters, charts open by themselves; Carbon redesign)
+
+- Design audit of the live site (`tasarim-elestirmeni`), then IBM Carbon v11 tokens (colours, square corners, focus,
+  table head, Plex Sans) on BIST, Kripto and MADP; fixes from the audit: phone search box (now a magnifier that widens),
+  badges overlapping the code on phones, at most two row badges (+N), signed Turkish median on Akış, empty states,
+  Portföy Lab inline button and date width, kripto card values on one line.
+- Filter panel (`filters.js`, Carbon filtering pattern): 55 screens in 11 groups, each group and filter with what it is
+  for, tags above the list, clear per group and all; sidebar navigation only.
+- BIST technical chart builds on scroll, five years weekly and six months daily; Kripto TradingView five years daily;
+  Kripto sections reordered with purpose lines, sticky coin selector, clipped tables.
+- Tests: py_compile, pytest 360, Node tests (new filters.test), BIST smoke (55 filters counted against the list),
+  Kripto smoke 4 widths, MADP smoke.
+
 ## Round 2026-12-20 21:21 UTC (scheduled; SMC files a session behind on the site)
 
 - Health 34/34, no failed run since 2026-12-18 20:04 UTC. Found: every published smc/<CODE>.json ended on

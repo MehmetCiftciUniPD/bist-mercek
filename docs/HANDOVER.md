@@ -2,6 +2,28 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-21 · Claude Code · Carbon redesign, filter panel, charts open by themselves
+
+Owner (2026-12-20/21): "daha profesyonel", "tasarımı değiştir, gerekirse GitHub reposu bul ve uygula", "çizimler ve
+grafikler direkt gelsin, uzun süreli gözüksün", "gereksiz detayları kaldır, ayrı bir filtreleme kısmı, alt başlıklar,
+yanına ne için kullanılabileceğini yaz", "kriptoya da uygula". This replaces the amber terminal palette of the
+earlier redesign; the rest of the layout (ledger desk, sidebar, tape) stays.
+- **Basis: IBM Carbon v11** (github.com/carbon-design-system/carbon, Apache 2.0). Token values from `@carbon/themes`
+  11.88; rules in `docs/DESIGN_SYSTEM.md` section 7. Only `:root` tokens and a few component rules changed in
+  `page.html`, `madp.css`, `kripto.css`; undo = revert those blocks.
+- **Filters**: `site/static/filters.js` (+ `tests/frontend/filters.test.cjs`, in tests.yml, analyses.yml,
+  release.sh). The sidebar is navigation only; `FILTER_GROUPS` titles are the panel's headings and must have a line
+  in `GROUP_HELP`; a new screen needs a line in `HELP` (the test caps them at 110 characters). Literature screens
+  split into three groups by `group`. The smoke test checks every filter's count against the list.
+- **BIST chart**: `proMount` builds the KLineChart when `#proBox` scrolls into view; periods "5 yıl · haftalık"
+  (prices/<CODE>.json closes, a line, drawings under `mercek.cizim.<CODE>.h`) and "6 ay · günlük mum" (smc bars,
+  `mercek.cizim.<CODE>`); the whole series fits at first. The volume pane is off on the weekly line (no volume).
+- **Kripto**: TradingView opens on daily candles over five years (`range: '60M'`, default interval `1d`); sections
+  reordered (coin selector sticky, chart right under the market overview), long tables clipped with "Tümünü göster",
+  method notes closed by default. Money uses `trn`/`mlr`/`mn` as on the BIST page.
+- `daily-summary.py` prompt asks for Turkish number format and "ortanca" (the summary wrote "-0.13", "median").
+- `sw.js` CACHE → `bilanco-v11`.
+
 ## 2026-12-21 · Claude Code · SMC catch-up also checks the published files
 
 - data/smc/ is not committed: per-share SMC files reach the site only through the publish of the run that made

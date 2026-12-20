@@ -24,8 +24,9 @@ function pct(x, digits = 1) {
 }
 function money(x) {
   if (!has(x)) return '—';
-  const u = [[1e12, 'trilyon'], [1e9, 'milyar'], [1e6, 'milyon']].find(([d]) => Math.abs(x) >= d);
-  return u ? fmt(x / u[0], 2) + ' ' + u[1] + ' $' : fmt(x, 0) + ' $';
+  // Short units with no-break spaces, as on the BIST pages (trn, mlr, mn), so a card value stays on one line.
+  const u = [[1e12, 'trn'], [1e9, 'mlr'], [1e6, 'mn']].find(([d]) => Math.abs(x) >= d);
+  return u ? fmt(x / u[0], 2) + '\u00a0' + u[1] + '\u00a0$' : fmt(x, 0) + '\u00a0$';
 }
 const TREND = { up: 'Yükseliş eğilimi', down: 'Düşüş eğilimi', mixed: 'Kararsız', short: 'Kısa geçmiş' };
 const TREND_NOTE = {
@@ -347,7 +348,7 @@ function boot(data) {
   }
   // Live candlestick chart of the open coin (kripto.chart.js); loaded when its section first comes into view.
   const LC = typeof KriptoChart !== 'undefined' ? KriptoChart : null;
-  let lc = null, lcSeen = typeof IntersectionObserver === 'undefined', iv = '15m';
+  let lc = null, lcSeen = typeof IntersectionObserver === 'undefined', iv = '1d';   // long view first
   try { const v = localStorage.getItem('mercek.kriptoIv'); if (LC && LC.INTERVALS.some(x => x.id === v)) iv = v; } catch { }
   const css = () => { const st = getComputedStyle(document.documentElement), v = k => st.getPropertyValue('--' + k).trim(); return { base: v('pane'), ink: v('ink'), muted: v('muted'), line: v('line'), up: v('up'), down: v('down') }; };
   const timeText = (sec, kind) => {
@@ -463,6 +464,21 @@ if (typeof document !== 'undefined') {
   try { saved = JSON.parse(localStorage.getItem('mercek.theme')); } catch { }
   apply(saved === 'light');
   btn.onclick = () => { const light = !root.classList.contains('light'); apply(light); try { localStorage.setItem('mercek.theme', JSON.stringify(light ? 'light' : 'dark')); } catch { } };
+  // Long tables open on their first rows; a button shows the rest (the choice holds while the table re-renders).
+  for (const [id, n] of [['list', 25], ['newList', 15], ['peopleList', 12]]) {
+    const box = document.getElementById(id); if (!box) continue;
+    const more = document.createElement('button');
+    more.type = 'button'; more.className = 'more'; more.hidden = true;
+    box.after(more);
+    box.classList.add('clip');
+    const sync = () => {
+      const rows = box.querySelectorAll(':scope table > tbody > tr').length;
+      more.hidden = rows <= n;
+      more.textContent = box.classList.contains('clip') ? `Tümünü göster (${rows})` : `İlk ${n} satırı göster`;
+    };
+    more.onclick = () => { box.classList.toggle('clip'); sync(); if (box.classList.contains('clip')) box.scrollIntoView({ block: 'nearest' }); };
+    new MutationObserver(sync).observe(box, { childList: true, subtree: true });
+  }
   fetch('crypto.json', { cache: 'no-store' }).then(r => r.json()).then(boot).catch(() => {
     document.getElementById('status').textContent = 'Kripto verisi yüklenemedi. BIST ya da ABD sayfasına dönebilirsiniz.';
   });

@@ -100,7 +100,7 @@ const live = L.createLive(coins, () => paints++, env);
   assert.equal(live.view(coins[3]), null, 'KuCoin: no live price');
   assert.equal(live.quote({ pair: 'OTHERUSDT', exchange: 'okx' }), null, 'only the page\'s pairs are kept');
   assert.deepEqual(live.status().mode, { binance: 'stream', okx: 'poll', gate: 'poll' });
-  assert.match(L.statusText(live.status(), 1, t => 'T'), /Binance 1 coin \(anlık akış\), OKX 1 coin \(yoklama\), Gate 1 coin \(yoklama\) · son fiyat T · 1 coinde canlı fiyat yok/);
+  assert.match(L.statusText(live.status(), 1, t => 'T'), /Canlı: Binance 1 \(anlık\), OKX 1 \(yoklama\), Gate 1 \(yoklama\) · son fiyat T · 1 coinde canlı fiyat yok/);
   // the stream drops: REST polling starts, the stream is retried after a minute
   sockets[0].close();
   await advance(0);

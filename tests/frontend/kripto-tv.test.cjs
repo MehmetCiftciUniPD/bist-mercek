@@ -31,6 +31,8 @@ assert.equal(c.allow_symbol_change, false);
 assert.equal(c.autosize, true);
 assert.equal(T.config('X:YUSDT').interval, '15');
 assert.equal(T.config('X:YUSDT', { interval: '1d' }).interval, 'D');
+assert.equal(T.config('X:YUSDT', { interval: '1d' }).range, '60M');   // daily opens on five years
+assert.equal(T.config('X:YUSDT', { interval: '1h' }).range, undefined);
 assert.equal(T.config('X:YUSDT').theme, 'dark');
 
 // mount: the embed script carries its settings as text; failure when the script errors or no frame appears
