@@ -61,6 +61,28 @@ The visitor's browser reads public exchange market data directly; nothing goes t
 - Tests: `tests/frontend/kripto-live.test.cjs` (parsers, staleness, stream -> REST fallback, timers cleared on stop,
   with fakes) and `kripto-smoke.cjs` (REST fallback with a refused stream; live mode waits for real prices).
 
+## Live chart (`site/static/kripto.chart.js`, browser only)
+
+A candlestick chart of the open coin with volume, drawn with TradingView Lightweight Charts 5.3.0 (Apache 2.0,
+vendored as `site/static/lightweight-charts-5.3.0.js` with `lightweight-charts-LICENSE.txt`; the library's TradingView
+logo stays on the chart as its attribution). No data comes from TradingView: the "TradingView’da aç" link only opens
+the pair on tradingview.com.
+
+- Intervals 1 min, 5 min, 15 min (default, remembered in `localStorage` `mercek.kriptoIv`), 1 h, 4 h, 1 day. Days
+  start at 00:00 UTC on every exchange (OKX `1Dutc`); times are shown in Türkiye time.
+- Binance: the last 500 candles, then the pair's kline stream (`wss://data-stream.binance.vision/ws/<pair>@kline_<i>`);
+  if the stream fails, the last two candles every 10 s and a stream retry after 60 s. OKX (last 300) and Gate (last
+  500): then the last two candles every 10 s. KuCoin and Bybit (no CORS): no chart, only the link out.
+- A candle whose high is below its open or close, whose low is above them, or with a non-positive price is dropped,
+  never repaired. Volume is the quote volume in USDT. The last candle is open and changes with each update; the page's
+  analysis never reads this chart.
+- Loads when its section first comes into view; follows the "Canlı fiyatlar" switch and stops while the tab is hidden.
+  Data older than 90 s is marked "(eski)". The script is wrapped in its own scope: classic scripts share top-level
+  names, and `kripto.live.js` already declares some of the same ones.
+- Tests: `tests/frontend/kripto-chart.test.cjs` (parsers, URLs, merge, stream -> poll fallback, stale data, retries,
+  timers cleared, no library, both live scripts loaded together) and `kripto-smoke.cjs` (offline: faked Binance
+  candles with a refused stream, interval switch, Bybit coin without chart; live mode waits for real candles).
+
 ## New coins (`research/crypto-new.py`, `data/crypto-new.json`, version `crypto-new@1`)
 
 A screening list, not a recommendation. It runs on the night duty after `crypto.py`.
@@ -138,6 +160,7 @@ currency. The indicators describe the past; no rule here was tested for profit.
 python3 -m pytest -q tests/test_crypto.py tests/test_crypto_new.py tests/test_crypto_founders.py
 node tests/frontend/kripto.test.cjs
 node tests/frontend/kripto-live.test.cjs
+node tests/frontend/kripto-chart.test.cjs
 python3 tests/crypto_fixture.py /tmp/kripto-input && cp site/static/kripto.* site/static/madp.css site/static/icon.svg /tmp/kripto-input/
 python3 -m http.server 8803 -d /tmp/kripto-input   # then: BASE_URL=http://127.0.0.1:8803 node tests/frontend/kripto-smoke.cjs
 ```

@@ -42,3 +42,6 @@ table.mixed th.t,table.mixed td.t{text-align:left}
 @media(max-width:540px){.fact b{font-size:17px}.fact{padding:8px}#list .name,#newList .name{display:none}.count{margin-left:0}}
 ul.track{margin:0;padding:0;list-style:none}ul.track li{margin:0 0 3px}ul.track small{display:block}ul.track small .num{font-size:inherit}
 p.live{font:13px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:var(--muted)}p.live label{margin-right:6px}#list td.lv{white-space:nowrap}.stale{opacity:.55}
+#lcIntervals{display:flex;gap:4px;flex-wrap:wrap}#lcIntervals button{font-size:14px}#lcTv{margin-left:auto;font-size:14px}
+#lcChart{height:440px;margin-top:12px;border:1px solid var(--line)}#lcChart[hidden]{display:none}#lcStatus{font-size:13px}
+@media(max-width:540px){#lcChart{height:320px}#lcTv{margin-left:0}#lcIntervals button{padding:4px 8px}}

@@ -19,6 +19,14 @@ const live = process.env.KRIPTO_LIVE === 'yes';
           body: JSON.stringify([{ symbol: 'ETHUSDT', lastPrice: '3300', openPrice: '3000', closeTime: Date.now() }, { symbol: 'BTCUSDT', lastPrice: '51000', openPrice: '50000', closeTime: Date.now() },
             { symbol: 'NEWUSDT', lastPrice: '<img src=x onerror=window.__xss=1>', closeTime: Date.now() }]) }));
         await p.route(/(okx\.com|gateio\.ws)/, r => r.abort());
+        // live chart: the last candles of the open coin (the kline stream is refused like the ticker stream)
+        await p.route(/data-api\.binance\.vision\/api\/v3\/klines/, r => {
+          const u = new URL(r.request().url()), step = { '1m': 60, '15m': 900, '1h': 3600 }[u.searchParams.get('interval')] || 60;
+          const t0 = Math.floor(Date.now() / 1000 / step) * step, n = +u.searchParams.get('limit');
+          const rows = Array.from({ length: n }, (_, i) => { const t = t0 - (n - 1 - i) * step, c = 3000 + i; return [t * 1000, String(c), String(c + 5), String(c - 5), String(c + 1), '1', (t + step) * 1000 - 1, '1000', 1]; });
+          rows.push([t0 * 1000, '9', '1', '9', '9', '1', 0, '1', 1]);       // inconsistent: dropped
+          r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(rows) });
+        });
       }
       await p.goto(base + '/kripto.html#ETH');
       await p.waitForSelector('#chart svg', { timeout: 15000 });
@@ -55,9 +63,27 @@ const live = process.env.KRIPTO_LIVE === 'yes';
         assert.match(await p.locator('#coinLive').innerText(), /kapalı/);
         assert.equal((await p.locator('#list td[data-live="BTC"]').innerText()).trim(), '—');
         await p.locator('#liveOn').check();
+        // live chart of the open coin
+        await p.locator('#lcBox').scrollIntoViewIfNeeded();
+        await p.waitForSelector('#lcChart canvas', { timeout: 15000 });
+        assert.match(await p.locator('#lcTitle').innerText(), /ETH\/USDT/);
+        await p.waitForFunction(() => /^Binance · \d+ (dakikalık|saatlik|günlük) mumlar · 10 saniyede bir yoklama · son veri/.test(document.querySelector('#lcStatus').innerText));
+        assert.equal(await p.locator('#lcTv').getAttribute('href'), 'https://www.tradingview.com/chart/?symbol=BINANCE%3AETHUSDT');
+        await p.locator('#lcIntervals button', { hasText: '1 saat' }).click();
+        await p.waitForFunction(() => /1 saatlik mumlar · 10 saniyede/.test(document.querySelector('#lcStatus').innerText));
+        assert.equal(await p.locator('#lcIntervals button[aria-pressed="true"]').innerText(), '1 saat');
+        const cb = await p.locator('#lcChart').boundingBox();
+        assert.ok(cb.width > 250 && cb.height >= 300, 'chart size ' + JSON.stringify(cb));
+        await p.locator('#liveOn').uncheck();
+        assert.match(await p.locator('#lcStatus').innerText(), /kapalı/);
+        await p.locator('#liveOn').check();
+        await p.waitForFunction(() => /1 saatlik mumlar · 10 saniyede/.test(document.querySelector('#lcStatus').innerText));
       } else {
         await p.waitForFunction(() => [...document.querySelectorAll('#list td[data-live]')].some(td => /\d/.test(td.innerText)), null, { timeout: 30000 });
         assert.match(await p.locator('#liveStatus').innerText(), /Binance \d+ coin/);
+        await p.locator('#lcBox').scrollIntoViewIfNeeded();
+        await p.waitForFunction(() => /mumlar · (anlık akış|10 saniyede bir yoklama) · son veri/.test(document.querySelector('#lcStatus').innerText), null, { timeout: 30000 });
+        assert.ok(await p.locator('#lcChart canvas').count() >= 1);
       }
       // Founders of the open coin, new coins and the people table
       await p.waitForFunction(() => !/yükleniyor/i.test(document.querySelector('#founders').innerText));
@@ -84,6 +110,9 @@ const live = process.env.KRIPTO_LIVE === 'yes';
         await p.locator('#ticker').fill('MNT'); await p.locator('#ticker').dispatchEvent('change');
         await p.waitForFunction(() => /MNT/.test(document.querySelector('#coinTitle').innerText));
         assert.match(await p.locator('#coinLive').innerText(), /Bybit\) tarayıcıdan okunamıyor/);
+        assert.match(await p.locator('#lcStatus').innerText(), /\(Bybit\) tarayıcıdan okunamıyor: canlı grafik yok/);
+        assert.equal(await p.locator('#lcChart').isHidden(), true);
+        assert.match(await p.locator('#lcTv').getAttribute('href'), /BYBIT%3AMNTUSDT$/);
         assert.equal(await p.locator('#founders script').count(), 0);
       } else {
         assert.ok(await p.locator('#peopleList tbody tr').count() >= 10, 'founders');

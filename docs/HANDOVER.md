@@ -2,6 +2,15 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-20 · Claude Code · Kripto: live candlestick chart
+
+- Owner asked for a live chart "like TradingView". `site/static/kripto.chart.js` (tested in `kripto-chart.test.cjs`)
+  draws the open coin's candles from Binance (kline stream, REST fallback), OKX and Gate (polled) with TradingView's
+  open-source Lightweight Charts 5.3.0, vendored in `site/static/` with its Apache 2.0 licence. Nothing is read from
+  TradingView itself (its data is not licensed for reuse); the page only links to the pair there. See docs/KRIPTO.md.
+- Classic page scripts share one global scope: top-level `const` names in two scripts collide ("already declared")
+  and the second script does not run. `kripto.chart.js` is wrapped in an IIFE; the chart test loads both together.
+
 ## 2026-12-20 · Claude Code · Kripto: live prices in the browser
 
 - Owner asked for live crypto data. `site/static/kripto.live.js` (tested in `kripto-live.test.cjs`) connects the

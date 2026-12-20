@@ -310,7 +310,7 @@ function boot(data) {
     if (!bySym[k]) return;
     sym = k; detail = null;
     if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
-    drawCoin(); drawList();
+    drawCoin(); drawList(); syncChart();
     if (!cache[k]) cache[k] = fetch('crypto/' + encodeURIComponent(k) + '.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
     cache[k].then(d => { if (sym === k) { detail = d && d.date === data.asOf && Array.isArray(d.c) ? d : false; drawCoin(); } });
   }
@@ -343,6 +343,33 @@ function boot(data) {
     if (on && live) { live.start(); if (ageTimer === null) ageTimer = setInterval(paintLive, 5000); }
     if (!on && live) { live.stop(); if (ageTimer !== null) { clearInterval(ageTimer); ageTimer = null; } }
     paintLive();
+    syncChart();
+  }
+  // Live candlestick chart of the open coin (kripto.chart.js); loaded when its section first comes into view.
+  const LC = typeof KriptoChart !== 'undefined' ? KriptoChart : null;
+  let lc = null, lcSeen = typeof IntersectionObserver === 'undefined', iv = '15m';
+  try { const v = localStorage.getItem('mercek.kriptoIv'); if (LC && LC.INTERVALS.some(x => x.id === v)) iv = v; } catch { }
+  const css = () => { const st = getComputedStyle(document.documentElement), v = k => st.getPropertyValue('--' + k).trim(); return { base: v('pane'), ink: v('ink'), muted: v('muted'), line: v('line'), up: v('up'), down: v('down') }; };
+  const timeText = (sec, kind) => {
+    const o = kind === 'date' || (kind === 'full' && iv === '1d') ? { day: '2-digit', month: '2-digit', year: kind === 'full' ? 'numeric' : undefined }
+      : kind === 'time' ? { hour: '2-digit', minute: '2-digit' } : { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+    return new Date(sec * 1000).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', ...o });
+  };
+  function syncChart() {
+    if (!LC) { el('lcStatus').textContent = 'Canlı grafik modülü yüklenemedi.'; el('lcChart').hidden = true; return; }
+    const c = bySym[sym], vk = LV ? LV.venueKey(c) : null, tv = LC.tradingViewUrl(c);
+    el('lcTitle').textContent = `Canlı grafik: ${c.sym}/USDT`;
+    el('lcTv').hidden = !tv;
+    if (tv) el('lcTv').href = tv;
+    for (const b of el('lcIntervals').children) b.setAttribute('aria-pressed', String(b.dataset.iv === iv));
+    const on = el('liveOn').checked && !document.hidden;
+    if (!lcSeen) { el('lcStatus').textContent = on ? 'Grafik bu bölüme gelince yüklenir.' : LC.statusText({ mode: 'off' }, clock); return; }
+    if (!lc) lc = LC.createLiveChart(el('lcChart'), typeof LightweightCharts !== 'undefined' ? LightweightCharts : null, st => {
+      el('lcStatus').textContent = LC.statusText(st, clock);
+      el('lcChart').hidden = st.mode === 'unsupported' || st.mode === 'nolib';
+    }, { colors: css, timeText });
+    if (on || !vk) lc.show(vk, iv, c.exchange);
+    else lc.stop(lc.status().key !== vk.key || lc.status().interval !== iv);
   }
   function drawList() {
     const rows = listing(coins, { q: el('filter').value, trend: el('trend').value, rsi: el('rsiZone').value, sort: el('sort').value });
@@ -374,8 +401,23 @@ function boot(data) {
   const ex = data.exchanges || {};
   const exText = Object.keys(ex).length ? ' Borsalara göre: ' + Object.entries(ex).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${({ binance: 'Binance', bybit: 'Bybit', okx: 'OKX', kucoin: 'KuCoin', gate: 'Gate' })[k] || k} ${v}`).join(', ') + '.' : '';
   el('scope').textContent = `${coins.length} coin: CoinGecko’nun piyasa değerine göre ilk 250 coini içinden, sabit coinler, sarılı tokenler ve altın, emtia ya da hisse senedi izleyen tokenler hariç, Binance’te ya da Bybit, OKX, KuCoin, Gate’te USDT paritesi olanlar.${exText} ${skipped} coin dışarıda (hiçbir borsada paritesi yok, fiyatı eşleşmiyor ya da geçmişi kısa).`;
+  if (LC) {
+    el('lcIntervals').innerHTML = LC.INTERVALS.map(x => `<button type="button" data-iv="${x.id}" aria-pressed="${x.id === iv}">${x.label}</button>`).join('');
+    el('lcIntervals').addEventListener('click', e => {
+      const v = e.target.dataset && e.target.dataset.iv;
+      if (!v || v === iv) return;
+      iv = v;
+      try { localStorage.setItem('mercek.kriptoIv', iv); } catch { }
+      syncChart();
+    });
+  }
+  el('theme').addEventListener('click', () => { if (lc) lc.theme(); });
   el('desk').hidden = false;
   el('status').hidden = true;
+  if (!lcSeen) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { lcSeen = true; io.disconnect(); syncChart(); } }, { rootMargin: '300px' });
+    io.observe(el('lcBox'));
+  }
   select(sym);
   let liveWanted = true;
   try { liveWanted = localStorage.getItem('mercek.kriptoLive') !== 'off'; } catch { }
