@@ -275,6 +275,8 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
 - The Smart money tab is now drawn the first time it is opened (smoke test: not drawn before, drawn after).
 - List virtualisation not done: the list renders in 50–90 ms and stays searchable with the browser's find; revisit
   if the universe grows or a slower device fails the INP budget.
+- Released 20261221-130902 (undo `bash research/rollback.sh 20261221-130902`); live smoke with axe passed. Live after:
+  29,700 elements (was 43,500), LCP 0.95–1.53 s, CLS 0.009–0.011, sort 51–62 ms.
 
 ### Next, in order
 1. Phase 4: company research layout review.

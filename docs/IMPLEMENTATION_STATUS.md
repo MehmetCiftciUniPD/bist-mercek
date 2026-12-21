@@ -1712,3 +1712,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - Released 20261221-123149 (research snapshot); live smoke found the chart waiting for a scroll; fixed by observing it within the file pane.
 - Released 20261221-125005 (chart observer fix); live smoke passed; rollback `bash research/rollback.sh 20261221-125005`.
 - UI 2.0 Phase 5 (2026-12-21): performance measured live within budget; Smart money tab drawn on first open (13,800 fewer elements per company file).
+- Released 20261221-130902 (Smart money tab on demand); live smoke passed; 29,700 elements (was 43,500); rollback `bash research/rollback.sh 20261221-130902`.
