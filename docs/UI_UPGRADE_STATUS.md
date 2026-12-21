@@ -192,6 +192,8 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   in mixed forms ("İnşaat- Taahhüt", three electricity labels); normalising them belongs in `research/`.
 - Comparison up to five companies (was three); a sixth replaces the first. Series colours are Carbon categorical
   (`--k1`…`--k5`, no green or red, which mean up and down on this site).
+- Released 20261221-091011 (market map, five-way comparison; undo `bash research/rollback.sh 20261221-091011`); live smoke
+  passed after Pages caught up (first run hit the previous build), sw.js `bilanco-v18`.
 
 ### Next, in order
 1. Phase 4: "Veri ve Metodoloji" fold; chart markers (KAP statement dates, splits).
