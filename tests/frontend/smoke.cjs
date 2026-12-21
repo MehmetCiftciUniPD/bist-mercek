@@ -62,6 +62,18 @@ function smcFixture() {
       await p.keyboard.press('Escape');
       await p.selectOption('#colView', 'genel');
       if (!await p.locator('#register th[data-k="pe"]').count() || await p.locator('#register th[data-k="beta1"]').count()) fail('column view: overview did not come back');
+      // Benim ekranım (screens.js): column view, sector and sort come back together from one saved chip.
+      await p.selectOption('#colView', 'temettu');
+      const sec = await p.evaluate(() => [...document.querySelectorAll('#sector option')].map(o => o.value).find(v => v));
+      await p.selectOption('#sector', sec);
+      await p.click('#saveScreen');
+      const chip = p.locator('#savedBox [data-saved]').last();
+      if (!/Temettü/.test(await chip.innerText())) fail('screen: saved chip is not named after the view');
+      await p.selectOption('#colView', 'genel'); await p.selectOption('#sector', '');
+      await chip.click();
+      if (await p.inputValue('#colView') !== 'temettu' || await p.inputValue('#sector') !== sec) fail('screen: column view or sector did not come back');
+      await p.locator('#savedBox [data-unsave]').last().click();
+      await p.selectOption('#colView', 'genel'); await p.selectOption('#sector', '');
       // Market map (heatmap.js): Sektörler draws a tile per company with a market value; a tile opens the company.
       await p.evaluate(() => document.querySelector('[data-view="sectors"]').click());
       await p.waitForSelector('#tmBox .tm-t', { timeout: 8000 }).catch(() => fail('market map: no tiles in Sektörler'));

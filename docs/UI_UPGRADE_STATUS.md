@@ -222,6 +222,13 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
 - Released 20261221-100654 (chart marks, phone navigation; undo `bash research/rollback.sh 20261221-100654`); live
   smoke passed (THYAO marks, phone Ara opens and closes the palette), sw.js `bilanco-v20`.
 
+### Round 9 (2026-12-21): Benim ekranım
+- `site/static/screens.js` (test `screens.test.cjs`): "Ekranı kaydet" (was "Filtreleri kaydet", which needed a filter)
+  stores filters, sector, column view and sort together in this browser (`mercek.screens`, newest eight, an identical
+  screen replaces itself), named after what it holds ("Temettü · Bankacılık"). Restoring checks each part against
+  what exists now: unknown filters dropped, a sector that is gone or a sort column not in the view is not applied.
+  Filter sets saved before this round still restore their filters.
+
 ### Next, in order
-1. Phase 4: "Benim Ekranım" (saved layout); company research layout review.
+1. Phase 4: company research layout review.
 2. Phase 5: list virtualisation; accessibility and performance pass.

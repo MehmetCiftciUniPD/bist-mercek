@@ -866,6 +866,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="palette.js"></script>
 <script src="heatmap.js"></script>
 <script src="provenance.js"></script>
+<script src="screens.js"></script>
 <script>
 (() => {
 'use strict';
@@ -2618,13 +2619,15 @@ function syncChips() {
   const ac = $('activeCount'); if (ac) ac.textContent = state.screens.size ? String(state.screens.size) : '';
   const ft = $('ftags'); if (ft && typeof MercekFilters !== 'undefined') ft.innerHTML = MercekFilters.tags(state.screens, SCREENS);
   if ($('fpanel') && !$('fpanel').hidden) renderScreens();
-  const box = $('savedBox'); if (box) box.querySelector('#saveScreen').disabled = !state.screens.size;
 }
-let SAVED = store.get('mercek.screens', []);
+// Benim ekranım (screens.js): filters, sector, column view and sort saved together in this browser; older saved
+// filter sets still restore their filters.
+let SAVED = typeof Screens !== 'undefined' ? Screens.read(store.get(Screens.KEY, [])) : [];
+const scrNames = { preset: k => (Columns.PRESETS.find(p => p[0] === k) || [, k])[1], screen: k => (SCREENS.find(s => s[0] === k) || [, k])[1] };
 function renderSaved() {
   let box = $('savedBox');
   if (!box) { box = document.createElement('div'); box.id = 'savedBox'; box.style.display = 'contents'; $('count').before(box); }
-  box.innerHTML = `<button class="chip" type="button" id="saveScreen" ${state.screens.size ? '' : 'disabled'} title="Seçili filtreleri bu tarayıcıda kaydeder">Filtreleri kaydet</button>${WATCHLIST.size ? `<button class="chip" type="button" id="copyWatch" title="Telegram bildirimleri için GitHub'daki TELEGRAM_WATCHLIST değişkenine yapıştırın">★ İzleme listesini kopyala (${WATCHLIST.size})</button>` : ''}${SAVED.map((x, i) => `<button class="chip" type="button" data-saved="${i}" title="${esc(x.keys.map(k => (SCREENS.find(s => s[0] === k) || [, k])[1]).join(' + '))}">★ ${esc(x.name)}</button><button class="chip" type="button" data-unsave="${i}" aria-label="${esc(x.name)} taramasını sil">×</button>`).join('')}`;
+  box.innerHTML = `${typeof Screens === 'undefined' ? '' : '<button class="chip" type="button" id="saveScreen" title="Filtreler, sektör, sütun görünümü ve sıralama birlikte bu tarayıcıda saklanır">Ekranı kaydet</button>'}${WATCHLIST.size ? `<button class="chip" type="button" id="copyWatch" title="Telegram bildirimleri için GitHub'daki TELEGRAM_WATCHLIST değişkenine yapıştırın">★ İzleme listesini kopyala (${WATCHLIST.size})</button>` : ''}${SAVED.map((x, i) => `<button class="chip" type="button" data-saved="${i}" title="${esc(x.v === 2 ? 'Benim ekranım: filtreler, sektör, sütunlar ve sıralama' : 'Kayıtlı filtreler: ' + x.keys.map(scrNames.screen).join(' + '))}">★ ${esc(x.name)}</button><button class="chip" type="button" data-unsave="${i}" aria-label="${esc(x.name)} kaydını sil">×</button>`).join('')}`;
 }
 document.addEventListener('click', e => {
   if (e.target.id === 'copyWatch') {
@@ -2632,16 +2635,24 @@ document.addEventListener('click', e => {
     (navigator.clipboard?.writeText(text) || Promise.reject()).then(() => { e.target.textContent = 'Kopyalandı ✓'; }).catch(() => prompt('İzleme listesi:', text));
     return;
   }
-  if (e.target.id === 'saveScreen' && state.screens.size) {
-    const keys = [...state.screens];
-    const name = keys.map(k => (SCREENS.find(s => s[0] === k) || [, k])[1]).join(' + ').slice(0, 60);
-    SAVED = [...SAVED.filter(x => x.keys.join() !== keys.join()), { name, keys }].slice(-8);
-    store.set('mercek.screens', SAVED); renderSaved(); return;
+  if (e.target.id === 'saveScreen' && typeof Screens !== 'undefined') {
+    SAVED = Screens.add(SAVED, Screens.snapshot({ screens: state.screens, sector: state.sector, cols: COLVIEW, sort: state.sort, dir: state.dir }), scrNames);
+    store.set(Screens.KEY, SAVED); renderSaved(); return;
   }
   const sv = e.target.closest('[data-saved]');
-  if (sv) { state.screens = new Set(SAVED[+sv.dataset.saved].keys.filter(k => SCREENS.some(s => s[0] === k))); syncChips(); renderRegister(); return; }
+  if (sv && typeof Screens !== 'undefined') {
+    const sectors = new Set(rows.map(r => r.s).filter(Boolean));
+    const x = Screens.restore(SAVED[+sv.dataset.saved], { screen: k => SCREENS.some(s => s[0] === k), sector: v => sectors.has(v), preset: k => Columns.PRESETS.some(p => p[0] === k),
+      sort: (k, cols) => !!COLDEF[k]?.[0] && Columns.columns(cols ? Columns.readView(cols) : COLVIEW).includes(k) });
+    state.screens = new Set(x.screens);
+    if (x.sector !== undefined) { state.sector = x.sector; $('sector').value = x.sector; }
+    if (x.cols) { COLVIEW = Columns.readView(x.cols); saveCols(); renderColPick(); }
+    if (x.sort) { state.sort = x.sort; state.dir = x.dir; }
+    else if (!Columns.columns(COLVIEW).includes(state.sort)) { state.sort = Columns.defaultSort(COLVIEW); state.dir = Columns.sortDir(state.sort); }
+    syncChips(); renderRegister(); return;
+  }
   const us = e.target.closest('[data-unsave]');
-  if (us) { SAVED.splice(+us.dataset.unsave, 1); store.set('mercek.screens', SAVED); renderSaved(); }
+  if (us) { SAVED.splice(+us.dataset.unsave, 1); store.set(typeof Screens !== 'undefined' ? Screens.KEY : 'mercek.screens', SAVED); renderSaved(); }
 });
 const spkRecent = r => (r.spk || []).some(a => ['suç duyurusu', 'işlem yasağı'].includes(a.type) && a.date >= daysAgo(365));
 const cbHot = r => (r.cb?.n30 || 0) >= 5;

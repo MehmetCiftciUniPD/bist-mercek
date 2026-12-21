@@ -2,6 +2,10 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-21 · Claude Code · UI 2.0 Phase 4: Benim ekranım
+- Saved screens (`screens.js`, key `mercek.screens`) are version 2 `{ v, keys, sector, cols, sort, dir, name }`;
+  version 1 `{ name, keys }` entries stay readable. Add a new list setting to `snapshot` and `restore` together.
+
 ## 2026-12-21 · Claude Code · UI 2.0 Phase 4: chart event marks
 - `chartMarks(r)` in page.html feeds `opts.marks` ([{ d, k: F|B|T, text }]); `prochart.js` registers `MERCEK_MARKS`
   once per library (WeakSet) and places marks with `placeMarks`. Colours come from `opts.colors()` through
