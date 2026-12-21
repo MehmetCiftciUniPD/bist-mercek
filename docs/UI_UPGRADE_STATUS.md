@@ -265,6 +265,7 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   with the snapshot above it, THYAO's chart sat below the fold and was not built until scrolled to. Cause: the
   chart's IntersectionObserver used the viewport as root, so its 600 px head start never reached inside the file
   pane, which scrolls on its own. Fixed by observing within the pane (sw.js `bilanco-v24`).
+- Released 20261221-125005 (undo `bash research/rollback.sh 20261221-125005`); live smoke with axe passed.
 
 ### Next, in order
 1. Phase 4: company research layout review.
