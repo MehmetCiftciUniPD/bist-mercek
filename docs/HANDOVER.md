@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-21 · Claude Code · UI 2.0 Phase 3: column views
+- `site/static/columns.js` holds what each list column is (META), the presets and the narrow-screen order; the
+  value getters and cells are `COLDEF` in page.html (one entry per column: sort value, cell, td class). Add a
+  column in both. Genel bakış keeps the old classes (`GENEL_CLS`); other views use `Columns.prio`.
+- `comparable(r, day)` takes a date string (YYYY-MM-DD), not an epoch day.
+
 ## 2026-12-21 · Claude Code · UI 2.0 Phase 2: market strip, layout shift
 - `site/static/marketstrip.js` (test `tests/frontend/marketstrip.test.cjs`) renders `#mstrip` above the list from
   `benchmarks.json`: weekly closes only, change from the previous week (bp for `US10Y`), 26-week line, 'eski' after

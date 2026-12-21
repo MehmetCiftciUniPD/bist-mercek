@@ -35,15 +35,15 @@ at 1920/1440/1024/390 px of the local build (no console errors).
 | Requirement | Status | Notes |
 |---|---|---|
 | Ticker, name, sector, price, daily, market cap, P/E, P/B, drawdown, USD 1y, trend, F-score, revenue, net income, spark, last period | Önceden vardı | Column set fixed; shown by width. |
-| Weekly / monthly / YTD returns | Kısmen | In the data (`wk`, `mo`, `ytd`), not as columns. |
+| Weekly / monthly / YTD returns | Round 3 | Columns in Teknik analiz and the chooser. |
 | Relative return vs BIST 100 | Kısmen | `perf.rel` (1y) exists. |
 | 52-week range | Kısmen | `hi52` only; no 52-week low in data.json. |
 | Volume, relative volume | Veri yok | Not in data.json (smc files have volume; would need a collector field). |
 | EV/EBITDA, ROIC, net debt/EBITDA, FCF yield | Kısmen | Some in the score card (co/ files), not per row; must come from validated calculations only. |
-| Quality / valuation / momentum / risk scores, data confidence | Kısmen | Score card, factor scores and `dc` exist; not as list columns. |
+| Quality / valuation / momentum / risk scores, data confidence | Round 3 (scores) | Factor scores, volatility, beta, drawdown as columns; data confidence not yet a column. |
 | Analyst upside | Kısmen | Broker calls exist for a subset. |
 | Company logo | Veri yok | No permitted logo source chosen; ticker fallback only. |
-| Configurable columns, order, widths, presets, multi-sort, density | Eksik | Saved filters exist ("Filtreleri kaydet"); column presets do not. |
+| Configurable columns, order, widths, presets, multi-sort, density | Round 3 (columns, order, presets) | Widths, multi-sort and density not done. |
 | Price sparklines | Kısmen | Net-income spark only. |
 | Virtualised table | Eksik | 607 rows render in full (acceptable now; measure). |
 
@@ -144,9 +144,26 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
 - Sticky company line (after the release): once the file's header has scrolled away, the sticky tab bar starts with
   the code, price, change and what the price is ("gecikmeli 14:32" or "18.12 kapanışı"); `Workspace.idLine`, tested.
 
+- Released 20261221-074128 (sticky company line; undo `bash research/rollback.sh 20261221-074128`); live smoke passed.
+
+### Round 3 (2026-12-21): Phase 3 column views
+- `site/static/columns.js` (test `columns.test.cjs`): presets Genel bakış (the list as before), Temel analiz,
+  Teknik analiz, Değerleme, Büyüme, Risk, Kurumsal hareketler, Temettü, and "Benim görünümüm" (tick and order
+  columns; stored in this browser, `mercek.cols.v1`, validated on read). Each column has a description (header
+  title and chooser). The narrow Terminal list shows the first four columns whole; Tablo shows all.
+- Only existing fields; formulas are the comparison table's. New: 1 hafta / 1 ay / Yılbaşı, 1 yıl TL and vs BIST 100,
+  SMC zone, ROE, equity/assets, net debt/equity, net debt/EBITDA, Altman Z'', growth of revenue and net profit
+  (December 2025 vs a year before, both positive, nominal TL) and 5-year revenue CAGR, factor scores, İş Yatırım and
+  consensus upside, volatility, beta, 3-year drawdown, traded value, insider net, foreign share and its weekly change,
+  last cash dividend in the 120-day KAP window and its ratio to today's price (empty after a split or bonus; "not a
+  yearly yield"). A missing input leaves the cell empty; empty cells sort last.
+- Review fixes: the split check compared a day number with a date (never applied) and is fixed for the list and,
+  before this round already wrong, the file's dividend ratio and İş Yatırım upside; a preset sorts by its lead
+  column (multiples lowest first) and never by an unlisted column; chooser anchored right, phone sheet with a close
+  button and 40 px buttons; dividend wording names the 120-day window.
+
 ### Next, in order
-1. Phase 3: column chooser and presets (Genel Bakış … Temettü) over existing fields only; weekly / monthly / YTD
-   columns (`wk`, `mo`, `ytd` exist); price sparklines from `prices/` on visible rows only; command palette (Ctrl+K).
+1. Phase 3 rest: price sparklines from `prices/` on visible rows only; command palette (Ctrl+K).
 2. Phase 3: treemap heatmap (market-cap weighted, percentile colour clip stated on the page).
 3. Phase 4: comparison up to five companies; "Veri ve Metodoloji" fold; chart markers (KAP statement dates, splits).
 4. Phase 5: list virtualisation, phone bottom nav (Piyasa, İzleme, Ara, Portföy, Menü), Mercek palette.

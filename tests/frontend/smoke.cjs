@@ -36,6 +36,17 @@ function smcFixture() {
     const listed = await p.evaluate(() => document.querySelectorAll('#register tbody tr').length);
     if (strip.sum < listed) fail(`${name}: breadth counts ${strip.sum} companies, the list has ${listed}`);
     if (name === 'desktop') {
+      // Column views (columns.js): a preset changes the columns, a ticked column makes the stored custom view.
+      await p.selectOption('#colView', 'temettu');
+      if (!await p.locator('#register th[data-k="divY"]').count()) fail('column view: Temettü has no dividend column');
+      await p.click('#colPick summary');
+      await p.check('#cp-beta1');
+      if (await p.inputValue('#colView') !== 'ozel' || !await p.locator('#register th[data-k="beta1"]').count()) fail('column view: ticking a column did not make the custom view');
+      const stored = await p.evaluate(() => JSON.parse(localStorage.getItem('mercek.cols.v1') || '{}'));
+      if (stored.preset !== 'ozel' || !stored.custom?.includes('beta1')) fail(`column view: not stored (${JSON.stringify(stored)})`);
+      await p.keyboard.press('Escape');
+      await p.selectOption('#colView', 'genel');
+      if (!await p.locator('#register th[data-k="pe"]').count() || await p.locator('#register th[data-k="beta1"]').count()) fail('column view: overview did not come back');
       // Filter panel: every filter's count equals the list count when it is the only one on; a tag appears and
       // removing it clears the filter.
       await p.click('#fOpen');

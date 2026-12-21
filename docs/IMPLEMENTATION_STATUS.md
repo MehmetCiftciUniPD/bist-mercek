@@ -1692,3 +1692,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - Released 20261221-062156 (chart v2 + UI 2.0 Phase 1), live smoke passed; live smc files have the full history.
 - UI 2.0 Phase 2 (2026-12-21): market strip with weekly sparklines and breadth; six more benchmark series; CLS 0.12–0.18 → 0.004.
 - Released 20261221-071054 (Phase 2 market strip, CLS fix); live smoke passed; rollback `bash research/rollback.sh 20261221-071054`.
+- UI 2.0 Phase 3 (2026-12-21): list column views (columns.js), presets and a custom view; split check fixed in the file's dividend ratio and İş Yatırım upside.

@@ -585,6 +585,27 @@ body.v-list.has-strip .idx { visibility: hidden; }
 .mbt .mbs { margin-left: auto; color: var(--muted); }
 @media (max-width: 760px) { .mi { flex-basis: 108px; min-width: 108px; padding: 6px 8px 5px; } .mmiss { display: none; } .mbt { gap: 4px 12px; } .mbt .mbs { margin-left: 0; flex-basis: 100%; } }
 .ws-focus .mstrip { display: none; }
+/* Column views (columns.js): a preset select and a panel to pick and order columns. */
+#colView { max-width: 190px; }
+.colpick { position: relative; }
+.colpick > summary { list-style: none; cursor: pointer; padding: 7px 12px; border: 1px solid var(--line-strong); background: var(--surface); font-size: 13.5px; user-select: none; }
+.colpick > summary::-webkit-details-marker { display: none; }
+.colpick[open] > summary { border-color: var(--accent); }
+.cp-body { position: absolute; z-index: 20; top: calc(100% + 4px); right: 0; width: min(360px, calc(100vw - 32px)); max-height: min(70vh, 520px); overflow-y: auto; background: var(--raised); border: 1px solid var(--line-strong); padding: 10px 12px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.cp-head { position: sticky; top: -10px; z-index: 1; display: flex; gap: 8px; align-items: flex-start; margin: -10px -12px 4px; padding: 10px 12px 8px; background: var(--raised); border-bottom: 1px solid var(--line); }
+.cp-head p { margin: 0; flex: 1; font-size: 12px; color: var(--muted); }
+.cp-body h4 { margin: 10px 0 4px; font-size: 11.5px; font-weight: 600; color: var(--ink2); text-transform: none; }
+.cp-row { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 4px 8px; padding: 3px 0; font-size: 13px; }
+.cp-row small { display: block; color: var(--muted); font-size: 11.5px; }
+.cp-row button { background: none; border: 1px solid var(--line); color: var(--ink2); width: 28px; height: 28px; cursor: pointer; }
+.cp-row button:disabled { opacity: .2; border-style: dashed; cursor: default; }
+#sector { max-width: 200px; }
+#colView { max-width: 170px; }
+@media (max-width: 760px) {
+  .cp-body { position: fixed; left: 16px; right: 16px; top: auto; bottom: calc(var(--bnav-h) + var(--tape-h) + 8px); width: auto; max-height: calc(100dvh - var(--bar-h) - var(--bnav-h) - var(--tape-h) - 40px); }
+  .cp-row button { width: 40px; height: 40px; }
+  #sector, #colView { flex: 1 1 140px; min-width: 0; max-width: none; }
+}
 /* Workspace (workspace.js): icon rail, Terminal / Tablo / Odak modes, splitter between the list and the file. */
 .side .vi { flex: 0 0 auto; margin-right: 10px; color: var(--muted); align-self: center; }
 .side .views button .lbl, .side .madp-nav .lbl, .railbtn .lbl { flex: 1 1 auto; }
@@ -727,6 +748,8 @@ body.v-list.has-strip .idx { visibility: hidden; }
   <div class="controls" id="controls">
     <button type="button" class="fbtn" id="fOpen" aria-haspopup="dialog" aria-controls="fpanel" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 2h12L8.5 7.5V12l-3-1.5v-3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Filtreler <span id="activeCount" class="fcount"></span></button>
     <select id="sector" aria-label="Sektör"></select>
+    <select id="colView" aria-label="Sütun görünümü" title="Sütun görünümü: hangi ölçüler listelensin"></select>
+    <details class="colpick" id="colPick"><summary>Sütunlar</summary><div class="cp-body" id="colBody"></div></details>
     <span class="count" id="count"></span>
     <div class="wsw" role="group" aria-label="Çalışma alanı"><button type="button" data-ws="terminal" aria-pressed="true" title="Terminal: liste ve şirket dosyası yan yana"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-terminal"/></svg><span>Terminal</span></button><button type="button" data-ws="screener" aria-pressed="false" title="Tablo: liste tüm genişlikte, daha çok sütun"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-screener"/></svg><span>Tablo</span></button></div>
     <div class="ftags" id="ftags" aria-label="Seçili filtreler"></div>
@@ -760,6 +783,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="filters.js"></script>
 <script src="workspace.js"></script>
 <script src="marketstrip.js"></script>
+<script src="columns.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1253,7 +1277,7 @@ function brokerHtml(r) {
   const b = r.br || {}; if (!r.br && !r.tg && !r.ti && !r.rp) return '';
   const parts = [];
   if (b.isy) {
-    const x = b.isy, u = upside(r, x.target);
+    const x = b.isy, u = x.date && !comparable(r, x.date.slice(0, 10)) ? null : upside(r, x.target);
     const hist = [['1 hafta önce', x.w1], ['1 ay önce', x.m1], ['3 ay önce', x.m3]].filter(([, v]) => v && v.rec).map(([l, v]) => `${l}: ${esc(v.rec)}${has(v.target) ? ' ' + N2.format(v.target) + ' TL' : ''}`).join(' · ');
     parts.push(`<li><b>İş Yatırım:</b> ${recPill(x.rec)}${has(x.target) ? ` hedef <span class="num">${N2.format(x.target)} TL</span>` : ''}${has(u) ? ` · bugünkü fiyata göre ${pctCell(u)}` : ''}${x.date ? ` · ${esc(new Date(x.date).toLocaleDateString('tr-TR'))}` : ''}${hist ? `<br><small>${hist}</small>` : ''}${x.note ? `<br><small>${esc(x.note.slice(0, 420))}…</small>` : ''}</li>`);
   }
@@ -2459,7 +2483,7 @@ function eventsHtml(r) {
   const parts = [];
   const d = x => esc(new Date(x.slice(0, 10)).toLocaleDateString('tr-TR'));
   if (r.rep) parts.push(`<li><b>Son finansal rapor:</b> ${esc(String(r.rep.year || ''))}${r.rep.rule ? ' · ' + esc(r.rep.rule) : ''}, ${d(r.rep.date)} <a href="${esc(r.rep.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a></li>`);
-  for (const x of r.ev_dividends || []) parts.push(`<li><b>Kâr payı:</b> ${d(x.date)} · ${x.decision === 'dağıtım' ? 'nakit dağıtım' : 'nakit kâr payı yok'}${has(x.grossPerShare) ? ` · pay başına brüt <span class="num">${(x.grossPerShare > 0 && x.grossPerShare < 0.1 ? nf(4) : N2).format(x.grossPerShare)} TL</span>${has(r.px) && x.grossPerShare > 0 ? ` (bugünkü fiyata göre %${N1.format(x.grossPerShare / (livePrice(r)?.p ?? r.px) * 100)})` : ''}` : ''} <a href="${esc(x.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a></li>`);
+  for (const x of r.ev_dividends || []) parts.push(`<li><b>Kâr payı:</b> ${d(x.date)} · ${x.decision === 'dağıtım' ? 'nakit dağıtım' : 'nakit kâr payı yok'}${has(x.grossPerShare) ? ` · pay başına brüt <span class="num">${(x.grossPerShare > 0 && x.grossPerShare < 0.1 ? nf(4) : N2).format(x.grossPerShare)} TL</span>${has(r.px) && x.grossPerShare > 0 && comparable(r, x.date.slice(0, 10)) ? ` (bugünkü fiyata göre %${N1.format(x.grossPerShare / (livePrice(r)?.p ?? r.px) * 100)})` : x.grossPerShare > 0 && !comparable(r, x.date.slice(0, 10)) ? ' (sonrasında bölünme ya da bedelsiz var; bugünkü fiyatla oranlanmaz)' : ''}` : ''} <a href="${esc(x.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a></li>`);
   for (const x of r.ev_capital || []) parts.push(`<li><b>Sermaye:</b> ${d(x.date)} · ${esc(x.type || 'değişiklik')}${has(x.bonusPct) ? ` %${N2.format(x.bonusPct)}` : ''}${has(x.rightsPct) ? ` · bedelli %${N2.format(x.rightsPct)}` : ''}${x.summary ? ' · ' + esc(x.summary.slice(0, 90)) : ''} <a href="${esc(x.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a></li>`);
   if (r.ipo) { const now = livePrice(r)?.p ?? r.px;
     parts.push(`<li><b>Halka arz:</b> işlem başlangıcı ${d(r.ipo.date)}${has(r.ipo.firstClose) && has(now) ? ` · ilk gün kapanışı <span class="num">${N2.format(r.ipo.firstClose)} TL</span>, o günden bu yana ${pctCell((now / r.ipo.firstClose - 1) * 100)}` : ''} <a href="${esc(r.ipo.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a></li>`); }
@@ -2526,25 +2550,89 @@ const SCREENS = [
   ['warn', 'Veri uyarısı var', r => !!r.h?.w],
   ['ai', 'Analizi hazır', r => !!ANALYSES[r.c]],
 ];
-const COLS = [
-  ['c', 'Şirket', 'l', r => r.c],
-  ['s', 'Sektör', 'l hide-s hide-m cq4', r => r.s || ''],
-  ['px', 'Fiyat', '', r => livePrice(r)?.p ?? r.px],
-  ['chg', 'Günlük', '', r => livePrice(r)?.chg ?? null],
-  ['mc', 'Piyasa değeri', 'hide-s hide-m cq1', r => r.mc],
-  ['bbr', 'Geri alım / sermaye', 'hide-s hide-m cq7', r => recentBuyback(r) ? r.bbr ?? null : null],
-  ['fhc', 'Fonlardaki pay', 'hide-s hide-m cq6', r => r.fh ? r.fh.capital : null],
-  ['dd', 'Zirveden', 'hide-s', r => drawdown(r)],
-  ['usd', '1 yıl ($)', 'hide-s hide-m cq3', r => r.perf?.usd ?? null],
-  ['smcT', 'Eğilim', 'hide-s', r => r.smc ? r.smc.trend : null],
-  ['pe', 'F/K', 'hide-s hide-m cq2', r => r.pe],
-  ['pb', 'PD/DD', 'hide-s hide-m cq2', r => r.pb],
-  ['f', 'F-Skor', 'hide-s hide-m cq5', r => r.sc?.f?.n === 9 ? r.sc.f.score : null],
-  ['rev', '2026/9 hasılat', 'hide-s hide-m cq8', r => r.d.rev],
-  ['ni', '2026/9 net kâr', 'hide-s hide-m cq8', r => r.d.ni],
-  ['spark', 'Net kâr 2020–25', 'hide-s hide-m cq9', null],
-  ['last', 'Son dönem', 'hide-s hide-m cq9', r => r.d.last || ''],
-];
+// List columns: [sort value (null: not sortable), cell, td class]. What each column is and which a view lists:
+// columns.js. Ratios and growth use the existing fields only; a missing input gives an empty cell, never zero.
+const lastDiv = r => (r.ev_dividends || []).filter(x => x.decision === 'dağıtım' && has(x.grossPerShare) && x.grossPerShare > 0).sort((a, b) => b.date.localeCompare(a.date))[0] || null;
+// The last cash dividend over today's price, only when no split or bonus came after it (comparable); not a yearly yield.
+const divYield = r => { const x = lastDiv(r), p = nowPx(r); return x && has(p) && p > 0 && comparable(r, x.date.slice(0, 10)) ? x.grossPerShare / p * 100 : null; };
+const isyUp = r => { const x = r.br?.isy; return x?.date && has(x.target) && comparable(r, x.date.slice(0, 10)) ? upside(r, x.target) : null; };
+const x100 = v => has(v) ? v * 100 : null;
+const numCell = (v, f) => has(v) ? `<span class="num">${f(v)}</span>` : DASH;
+const growthOf = (r, f, a, b) => Columns.growth(at(r, f, a), at(r, f, b));
+const COLDEF = {
+  c: [r => r.c, r => `${starBtn(r.c)}<b>${esc(r.c)}</b>${rowFlags(r)}<span>${esc(r.sn || r.n)}</span>`, 'co'],
+  s: [r => r.s || '', r => esc(r.s || ''), 'l sec'],
+  px: [r => livePrice(r)?.p ?? r.px, priceCell, 'live'],
+  chg: [r => livePrice(r)?.chg ?? null, chgCell, 'chg'],
+  wk: [r => r.wk, r => pctCell(r.wk)], mo: [r => r.mo, r => pctCell(r.mo)], ytd: [r => r.ytd, r => pctCell(r.ytd)],
+  tl1: [r => x100(r.perf?.tl), r => pctCell(x100(r.perf?.tl))],
+  usd: [r => r.perf?.usd ?? null, r => has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">${sPct(r.perf.usd * 100, 0)}</span>` : DASH],
+  rel: [r => x100(r.perf?.rel), r => pctCell(x100(r.perf?.rel))],
+  dd: [r => drawdown(r), r => has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">${sPct(drawdown(r), 0).replace('+', '')}</span>` : DASH],
+  smcT: [r => r.smc ? r.smc.trend : null, r => trendPill(r.smc)],
+  smcZ: [r => r.smc?.zone || null, r => r.smc?.zone ? ({ premium: 'Premium', discount: 'İndirim', eq: 'Denge' })[r.smc.zone] || DASH : DASH],
+  mc: [r => r.mc, r => cell(r.mc)],
+  pe: [r => r.pe, r => ratio(r.pe)], pb: [r => r.pb, r => ratio(r.pb)],
+  roe: [r => r.sc?.dupont?.roe ?? r.sc?.bank?.roe ?? r.sc?.fin?.roe ?? null, r => numCell(r.sc?.dupont?.roe ?? r.sc?.bank?.roe ?? r.sc?.fin?.roe, pct100)],
+  eqa: [r => r.sc?.equityAssets ?? null, r => numCell(r.sc?.equityAssets, pct100)],
+  nde: [r => r.sc?.netDebtEquity ?? null, r => numCell(r.sc?.netDebtEquity, x => N2.format(x) + '×')],
+  lev: [r => r.sc?.lev?.ratio ?? null, r => numCell(r.sc?.lev?.ratio, x => N2.format(x) + '×')],
+  f: [r => r.sc?.f?.n === 9 ? r.sc.f.score : null, r => r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH],
+  z: [r => r.sc?.z?.z ?? null, r => numCell(r.sc?.z?.z, x => N2.format(x))],
+  rev: [r => r.d.rev, r => cell(r.d.rev)], ni: [r => r.d.ni, r => cell(r.d.ni)],
+  revG: [r => growthOf(r, 'revenue', '2024/12', '2025/12'), r => pctCell(growthOf(r, 'revenue', '2024/12', '2025/12'))],
+  niG: [r => growthOf(r, 'netIncome', '2024/12', '2025/12'), r => pctCell(growthOf(r, 'netIncome', '2024/12', '2025/12'))],
+  revC: [r => Columns.cagr(at(r, 'revenue', '2020/12'), at(r, 'revenue', '2025/12'), 5), r => pctCell(Columns.cagr(at(r, 'revenue', '2020/12'), at(r, 'revenue', '2025/12'), 5))],
+  spark: [null, r => spark(r)],
+  last: [r => r.d.last || '', r => r.d.last ? esc(r.d.last) : DASH, 'num'],
+  val: [r => r.q?.s?.value ?? null, r => numCell(r.q?.s?.value, N0.format)], mom: [r => r.q?.s?.momentum ?? null, r => numCell(r.q?.s?.momentum, N0.format)],
+  qual: [r => r.q?.s?.quality ?? null, r => numCell(r.q?.s?.quality, N0.format)], fs: [r => r.q?.s?.compositeSN ?? null, r => numCell(r.q?.s?.compositeSN, N0.format)],
+  isy: [isyUp, r => pctCell(isyUp(r))], cons: [consUp, consCell],
+  vol1: [r => r.q?.r?.vol1 ?? null, r => numCell(r.q?.r?.vol1, x => '%' + N0.format(x * 100))],
+  beta1: [r => r.q?.r?.beta1 ?? null, r => numCell(r.q?.r?.beta1, N2.format)],
+  mdd3: [r => r.q?.r?.maxDD3 ?? null, r => numCell(r.q?.r?.maxDD3, x => sPct(x * 100, 0))],
+  adv: [r => r.q?.l?.adv20 ?? null, r => numCell(r.q?.l?.adv20, x => N1.format(x) + ' mn')],
+  bbr: [r => recentBuyback(r) ? r.bbr ?? null : null, r => recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH],
+  ins: [r => r.ins ? insiderNet(r) : null, r => r.ins && has(insiderNet(r)) ? `<span class="num ${insiderNet(r) >= 0 ? 'up' : 'down'}">${N0.format(insiderNet(r))}</span>` : DASH],
+  fhc: [r => r.fh ? r.fh.capital : null, r => has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH],
+  frn: [r => r.fr?.now ?? null, r => numCell(r.fr?.now, x => '%' + N1.format(x))],
+  frw: [r => r.fr?.w ?? null, r => has(r.fr?.w) ? `<span class="num ${r.fr.w >= 0 ? 'up' : 'down'}">${r.fr.w > 0 ? '+' : r.fr.w < 0 ? '−' : ''}${N2.format(Math.abs(r.fr.w))}</span>` : DASH],
+  divD: [r => lastDiv(r)?.date.slice(0, 10) || '', r => lastDiv(r) ? `<span class="num">${esc(new Date(lastDiv(r).date.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('tr-TR'))}</span>` : DASH],
+  divG: [r => lastDiv(r)?.grossPerShare ?? null, r => numCell(lastDiv(r)?.grossPerShare, x => nf(4).format(x))],
+  divY: [divYield, r => numCell(divYield(r), x => '%' + N2.format(x))],
+};
+// The overview keeps the classes it had before views existed; other views give way in column order (Columns.prio).
+const GENEL_CLS = { s: 'cq4 hide-s hide-m', mc: 'cq1 hide-s hide-m', bbr: 'cq7 hide-s hide-m', fhc: 'cq6 hide-s hide-m', dd: 'hide-s', usd: 'cq3 hide-s hide-m',
+  smcT: 'hide-s', pe: 'cq2 hide-s hide-m', pb: 'cq2 hide-s hide-m', f: 'cq5 hide-s hide-m', rev: 'cq8 hide-s hide-m', ni: 'cq8 hide-s hide-m', spark: 'cq9 hide-s hide-m', last: 'cq9 hide-s hide-m' };
+let COLVIEW = Columns.readView(store.get(Columns.KEY, null));
+function saveCols() { store.set(Columns.KEY, COLVIEW); }
+function renderColPick() {
+  const sel = $('colView'), body = $('colBody'); if (!sel || !body) return;
+  sel.innerHTML = Columns.PRESETS.map(([k, label]) => `<option value="${k}"${COLVIEW.preset === k ? ' selected' : ''}>${esc(label)}</option>`).join('');
+  const on = Columns.columns(COLVIEW).filter(k => !Columns.FIXED.includes(k) && COLDEF[k]);
+  const off = Object.keys(Columns.META).filter(k => !Columns.FIXED.includes(k) && COLDEF[k] && !on.includes(k));
+  const row = (k, i) => `<div class="cp-row"><input type="checkbox" id="cp-${k}" data-cp="${k}"${i >= 0 ? ' checked' : ''}><label for="cp-${k}">${esc(Columns.META[k][0])}<small>${esc(Columns.META[k][1])}</small></label>`
+    + (i >= 0 ? `<button type="button" data-cpm="${k}" data-d="-1" title="Öne al (sola)" aria-label="${esc(Columns.META[k][0])}: öne al (sola)"${i === 0 ? ' disabled' : ''}>↑</button><button type="button" data-cpm="${k}" data-d="1" title="Geriye al (sağa)" aria-label="${esc(Columns.META[k][0])}: geriye al (sağa)"${i === on.length - 1 ? ' disabled' : ''}>↓</button>` : '<span></span><span></span>') + '</div>';
+  body.innerHTML = `<div class="cp-head"><p>Değişiklik “Benim görünümüm” olarak bu tarayıcıda saklanır. Sıra soldan sağa; dar listede ilk dört sütun görünür.</p><button type="button" class="iconbtn" data-cpclose aria-label="Sütun seçimini kapat">✕</button></div>`
+    + `<h4>Listede (${on.length})</h4>${on.map((k, i) => row(k, i)).join('')}<h4>Eklenebilir</h4>${off.map(k => row(k, -1)).join('')}`;
+}
+function setColView(v, presetChanged) {
+  COLVIEW = v; saveCols();
+  // A new preset sorts by its lead column; an edited view keeps the sort while that column is listed.
+  const listed = Columns.columns(COLVIEW);
+  if (presetChanged || !listed.includes(state.sort) || !COLDEF[state.sort]?.[0]) {
+    state.sort = Columns.defaultSort(COLVIEW);
+    // Never sort by a column that is not listed: the first sortable one after the company instead.
+    if (!listed.includes(state.sort) || !COLDEF[state.sort]?.[0]) state.sort = listed.find(k => k !== 'c' && k !== 'px' && COLDEF[k]?.[0]) || 'c';
+    state.dir = Columns.sortDir(state.sort);
+  }
+  renderColPick(); renderRegister();
+}
+function activeCols() {
+  const keys = Columns.columns(COLVIEW).filter(k => COLDEF[k]);
+  return keys.map((k, i) => ({ k, label: Columns.META[k][0], title: Columns.META[k][1], get: COLDEF[k][0], cell: COLDEF[k][1],
+    cls: [COLVIEW.preset === 'genel' ? GENEL_CLS[k] || '' : Columns.prio(i), COLDEF[k][2] || ''].join(' ').trim() }));
+}
 
 function at(r, field, period) {
   const i = r.h ? r.h.p.indexOf(period) : -1;
@@ -2584,7 +2672,7 @@ function visible() {
   const q = fold(state.q.trim());
   const active = SCREENS.filter(s => state.screens.has(s[0])).map(s => s[2]);
   const screen = r => active.every(f => f(r));
-  const get = COLS.find(c => c[0] === state.sort)[3];
+  const get = COLDEF[state.sort]?.[0] || COLDEF.mc[0];
   const list = rows.filter(r => (!state.sector || r.s === state.sector) && screen(r) &&
     (!q || r.key.includes(q)));
   list.sort((a, b) => {
@@ -2605,14 +2693,11 @@ function renderRegister() {
   $('count').textContent = `${N0.format(list.length)} şirket`;
   // No daily change for any share (no delayed prices yet, no session since the last close): the column is left out.
   $('register').classList.toggle('no-chg', !rows.some(r => has(livePrice(r)?.chg)));
-  const head = COLS.map(([k, label, cls, get]) =>
-    `<th class="${cls}" data-k="${k}"${get ? ' tabindex="0"' : ''}${state.sort === k ? ` aria-sort="${state.dir < 0 ? 'descending' : 'ascending'}"` : ''}>${label}${state.sort === k ? (state.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('');
-  const rowHtml = r => `<tr data-c="${esc(r.c)}" tabindex="0" aria-selected="${selected === r}">
-    <td class="co">${starBtn(r.c)}<b>${esc(r.c)}</b>${rowFlags(r)}<span>${esc(r.sn || r.n)}</span></td>
-    <td class="cq4 l sec hide-s hide-m">${esc(r.s || '')}</td>
-    <td class="live">${priceCell(r)}</td><td class="chg">${chgCell(r)}</td><td class="cq1 hide-s hide-m">${cell(r.mc)}</td><td class="cq7 hide-s hide-m">${recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH}</td><td class="cq6 hide-s hide-m">${has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH}</td><td class="hide-s">${has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">${sPct(drawdown(r), 0).replace('+', '')}</span>` : DASH}</td><td class="cq3 hide-s hide-m">${has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">${sPct(r.perf.usd * 100, 0)}</span>` : DASH}</td><td class="hide-s">${trendPill(r.smc)}</td><td class="cq2 hide-s hide-m">${ratio(r.pe)}</td><td class="cq2 hide-s hide-m">${ratio(r.pb)}</td><td class="cq5 hide-s hide-m">${r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH}</td>
-    <td class="cq8 hide-s hide-m">${cell(r.d.rev)}</td><td class="cq8 hide-s hide-m">${cell(r.d.ni)}</td>
-    <td class="cq9 hide-s hide-m">${spark(r)}</td><td class="cq9 num hide-s hide-m">${r.d.last ? esc(r.d.last) : DASH}</td></tr>`;
+  const cols = activeCols();
+  const thCls = c => c.k === 'c' ? 'l' : c.k === 's' ? 'l ' + c.cls.replace(/\b(l|sec)\b/g, '').trim() : c.cls.replace(/\b(co|live|chg|sec|num)\b/g, '').trim();
+  const head = cols.map(c =>
+    `<th class="${thCls(c)}" data-k="${c.k}" title="${esc(c.title)}"${c.get ? ' tabindex="0"' : ''}${state.sort === c.k ? ` aria-sort="${state.dir < 0 ? 'descending' : 'ascending'}"` : ''}>${esc(c.label)}${state.sort === c.k ? (state.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('');
+  const rowHtml = r => `<tr data-c="${esc(r.c)}" tabindex="0" aria-selected="${selected === r}">${cols.map(c => `<td${c.cls ? ` class="${c.cls}"` : ''}>${c.cell(r)}</td>`).join('')}</tr>`;
   $('register').innerHTML = list.length
     ? `<table><thead><tr>${head}</tr></thead><tbody>${list.slice(0, REG_FIRST).map(rowHtml).join('')}</tbody></table>`
     : '<div class="empty">Bu aramaya uyan şirket yok. Filtreleri gevşetin.</div>';
@@ -3477,7 +3562,7 @@ function fromHash() {
 
 $('register').addEventListener('click', e => {
   const th = e.target.closest('th[data-k]'), tr = e.target.closest('tr[data-c]');
-  if (th && COLS.find(c => c[0] === th.dataset.k)[3]) {
+  if (th && COLDEF[th.dataset.k]?.[0]) {
     if (state.sort === th.dataset.k) state.dir *= -1; else { state.sort = th.dataset.k; state.dir = ['c', 's'].includes(state.sort) ? 1 : -1; }
     renderRegister();
   } else if (tr) select(rows.find(r => r.c === tr.dataset.c));
@@ -3566,6 +3651,23 @@ $('bnav').addEventListener('click', e => {
 $('themeBtn').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('mercek.theme', t); if (proChart) proChart.theme(); });
 $('home').addEventListener('click', e => { e.preventDefault(); showView('list'); });
 $('sector').addEventListener('change', e => { state.sector = e.target.value; renderRegister(); });
+$('colView').addEventListener('change', e => setColView({ ...COLVIEW, preset: e.target.value, custom: e.target.value === 'ozel' && !COLVIEW.custom.length ? Columns.columns(COLVIEW).filter(k => !Columns.FIXED.includes(k)) : COLVIEW.custom }, e.target.value !== 'ozel'));
+$('colBody').addEventListener('change', e => {
+  const k = e.target.dataset?.cp; if (!k) return;
+  const cur = Columns.columns(COLVIEW).filter(x => !Columns.FIXED.includes(x));
+  setColView({ preset: 'ozel', custom: Columns.toggle(cur, k) });
+  $('cp-' + k)?.focus();
+});
+$('colBody').addEventListener('click', e => {
+  if (e.target.closest('[data-cpclose]')) { $('colPick').open = false; $('colPick').querySelector('summary').focus(); return; }
+  const b = e.target.closest('[data-cpm]'); if (!b) return;
+  const cur = Columns.columns(COLVIEW).filter(x => !Columns.FIXED.includes(x));
+  setColView({ preset: 'ozel', custom: Columns.move(cur, b.dataset.cpm, Number(b.dataset.d)) });
+  $('colBody').querySelector(`[data-cpm="${b.dataset.cpm}"][data-d="${b.dataset.d}"]:not(:disabled)`)?.focus();
+});
+document.addEventListener('click', e => { const d = $('colPick'); if (d?.open && !d.contains(e.target)) d.open = false; });
+$('colPick').addEventListener('keydown', e => { if (e.key === 'Escape' && $('colPick').open) { e.stopPropagation(); $('colPick').open = false; $('colPick').querySelector('summary').focus(); } });
+renderColPick();
 function toggleScreen(k, on) {
   if (on) state.screens.add(k); else state.screens.delete(k);
   if (on && ['bb', 'bbdd'].includes(k)) { state.sort = 'bbr'; state.dir = -1; }
