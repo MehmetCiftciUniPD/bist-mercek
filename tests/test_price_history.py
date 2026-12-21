@@ -88,3 +88,38 @@ def test_small_bonus_within_price_limit_is_never_applied(ph, monkeypatch):
     monkeypatch.setattr(ph, 'fetch', lambda code, url=ph.API: payload(weeks))
     out, _ = ph.series('TEST', 92.0, day(2026, 12, 31), bonuses=[(day(2026, 9, 14), 8, 'u')])
     assert 'adj' not in out
+
+
+def test_benchmark_jump_limit_is_per_series(ph, monkeypatch):
+    # VIX can more than double in a week (Feb 2018, Mar 2020); a doubling is a broken series for the others.
+    closes = [15.0] * 110 + [36.0] + [30.0] * 5
+    bars = weekly(date(2022, 1, 3), closes)
+    ref = (datetime.fromtimestamp(bars[-1][0], IST).date() - EPOCH).days + 4
+    monkeypatch.setattr(ph, 'fetch', lambda symbol, url=ph.RAW: {**payload(bars), 'chart': {'result': [{**payload(bars)['chart']['result'][0], 'meta': {'currency': 'USD'}}]}})
+    assert ph.benchmark('^VIX', 'USD', ref) is None
+    out = ph.benchmark('^VIX', 'USD', ref, ph.JUMP['VIX'])
+    assert out and out['c'][-1] == 30.0 and len(out['c']) == len(closes)
+    assert ph.benchmark('^VIX', 'TRY', ref, ph.JUMP['VIX']) is None       # wrong currency: no series
+
+
+def test_new_benchmarks_are_optional(ph):
+    assert set(ph.BENCHMARKS) - ph.OPTIONAL == {'XU100', 'USDTRY', 'GOLD'}
+    assert ph.BENCHMARKS['US10Y'][0] == '^TNX' and ph.BENCHMARKS['BRENT'][1] == 'USD'
+
+
+def test_failing_optional_benchmark_does_not_block_required(ph, monkeypatch):
+    def bench(symbol, currency, reference_day, jump=2.0):
+        if symbol == '^VIX':
+            raise OSError('429')
+        return {'d': [1], 'c': [1.0]}
+    monkeypatch.setattr(ph, 'benchmark', bench)
+    marks = ph.collect_benchmarks(0)
+    assert set(ph.BENCHMARKS) - ph.OPTIONAL <= set(marks) and 'VIX' not in marks
+
+    def broken(symbol, currency, reference_day, jump=2.0):
+        if symbol == 'XU100.IS':
+            raise OSError('429')
+        return {'d': [1], 'c': [1.0]}
+    monkeypatch.setattr(ph, 'benchmark', broken)
+    with pytest.raises(OSError):
+        ph.collect_benchmarks(0)

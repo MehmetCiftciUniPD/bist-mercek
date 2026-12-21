@@ -41,8 +41,15 @@ DATA = ROOT / 'data'
 API = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?range=5y&interval=1wk'
 RAW = 'https://query1.finance.yahoo.com/v8/finance/chart/{}?range=5y&interval=1wk'
 BENCHMARKS = {'XU100': ('XU100.IS', 'TRY', 'BIST 100 endeksi'), 'USDTRY': ('USDTRY=X', 'TRY', 'Dolar/TL'), 'GOLD': ('GC=F', 'USD', 'Altın (ons, dolar)'),
-              'EURTRY': ('EURTRY=X', 'TRY', 'Euro/TL')}
-OPTIONAL = {'EURTRY'}   # portfolio lab's euro basis; a missing euro series does not hold back the others
+              'EURTRY': ('EURTRY=X', 'TRY', 'Euro/TL'),
+              # Market strip (site top bar); weekly closes like the others.
+              'XU030': ('XU030.IS', 'TRY', 'BIST 30 endeksi'), 'XBANK': ('XBANK.IS', 'TRY', 'BIST Banka endeksi'),
+              'XUSIN': ('XUSIN.IS', 'TRY', 'BIST Sınai endeksi'), 'BRENT': ('BZ=F', 'USD', 'Brent petrol (vadeli, dolar/varil)'),
+              'VIX': ('^VIX', 'USD', 'VIX oynaklık endeksi'), 'US10Y': ('^TNX', 'USD', 'ABD 10 yıllık tahvil getirisi (%)')}
+# Only XU100, dollar and gold are required; a missing optional series does not hold back the others.
+OPTIONAL = {'EURTRY', 'XU030', 'XBANK', 'XUSIN', 'BRENT', 'VIX', 'US10Y'}
+# A week-on-week move outside (1/x, x) rejects the series as broken; VIX can double in a week (Feb 2018, Mar 2020).
+JUMP = {'VIX': 4.0}
 OUT, GAPS = DATA / 'price-history.json', DATA / 'price-history-gaps.json'
 DAILY = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?period1={}&period2={}&interval=1d'
 TOLERANCE = 0.03
@@ -156,7 +163,7 @@ def series(code, reference, reference_day, bonuses=()):
     return out, None
 
 
-def benchmark(symbol, currency, reference_day):
+def benchmark(symbol, currency, reference_day, jump=2.0):
     payload = fetch(symbol, RAW)
     result = (((payload or {}).get('chart') or {}).get('result') or [None])[0]
     if not result or (result.get('meta') or {}).get('currency') != currency:
@@ -167,13 +174,31 @@ def benchmark(symbol, currency, reference_day):
         if close is None or start > reference_day or (last is not None and start <= last):
             continue
         day = week_end(stamp, reference_day)
-        if close <= 0 or (points and not 0.5 < close / points[-1][1] < 2):
+        if close <= 0 or (points and not 1 / jump < close / points[-1][1] < jump):
             return None
         if points and start - last < 6:
             points.pop()   # one point per week, as in series()
         points.append((day, round(close, 4)))
         last = start
     return {'d': [d for d, _ in points], 'c': [c for _, c in points]} if len(points) >= 100 else None
+
+
+def collect_benchmarks(reference_day):
+    """Checked weekly series by name; a failing optional series is left out, a failing required one raises."""
+    marks = {}
+    for name, (symbol, currency, label) in BENCHMARKS.items():
+        try:
+            found = benchmark(symbol, currency, reference_day, JUMP.get(name, 2.0))
+        except (OSError, ValueError, HTTPException, KeyError, IndexError, TypeError) as error:
+            if name not in OPTIONAL:
+                raise
+            print(f'{name} ({symbol}) alınamadı, atlandı: {error}')   # an optional series never holds back the others
+            found = None
+        if found:
+            marks[name] = {'label': label, 'symbol': symbol, **found}
+        elif name in OPTIONAL:
+            print(f'{name} ({symbol}) doğrulanamadı; dosyaya yazılmadı.')
+    return marks
 
 
 def main():
@@ -224,15 +249,12 @@ def main():
            'note': 'Haftalık kapanış, bölünmelere göre düzeltilmiş, nominal TL; temettüye göre düzeltilmemiştir. Tarihler 1970-01-01 gününden itibaren gün sayısıdır.',
            'companies': dict(sorted(kept.items()))}
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
-    marks = {}
-    for name, (symbol, currency, label) in BENCHMARKS.items():
-        found = benchmark(symbol, currency, reference_day)
-        if found:
-            marks[name] = {'label': label, 'symbol': symbol, **found}
+    marks = collect_benchmarks(reference_day)
     if set(BENCHMARKS) - OPTIONAL <= set(marks):
-        bmeta = contract.envelope('BIST', as_of=market['date'], sources=['Yahoo Finance haftalık kapanış (XU100.IS, USDTRY=X, EURTRY=X, altın)'],
+        bmeta = contract.envelope('BIST', as_of=market['date'], sources=['Yahoo Finance haftalık kapanış (' + ', '.join(v[0] for k, v in BENCHMARKS.items() if k in marks) + ')'],
                                   coverage={'series': len(marks)}, validation='passed', methodology='benchmarks@1',
-                                  limitations=['Haftalık kapanış; dolar/TL ve altın Yahoo kotasyonudur.'])
+                                  limitations=['Haftalık kapanış, Yahoo kotasyonu: ' + ', '.join(m['label'] for m in marks.values()) + '.']
+                                  + (['Brent ve altın en yakın vadeli kontrattır (vade geçişlerinde sıçrama olabilir).'] if {'BRENT', 'GOLD'} & set(marks) else []))
         (DATA / 'benchmarks.json').write_text(json.dumps({**bmeta, 'source': 'https://finance.yahoo.com', 'interval': '1wk', 'series': marks},
                                                          ensure_ascii=False, separators=(',', ':')) + '\n')
     else:

@@ -2,6 +2,16 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-21 · Claude Code · UI 2.0 Phase 2: market strip, layout shift
+- `site/static/marketstrip.js` (test `tests/frontend/marketstrip.test.cjs`) renders `#mstrip` above the list from
+  `benchmarks.json`: weekly closes only, change from the previous week (bp for `US10Y`), 26-week line, 'eski' after
+  10 days, missing series named. Breadth counts every row: delayed change if any, else `r.rt`, else "Gözlem yok".
+- `price-history.py` adds optional XU030, XBANK, XUSIN, BRENT (BZ=F), VIX, US10Y (^TNX) to `benchmarks.json`;
+  `JUMP` sets a per-series week-on-week limit (VIX 4). Required stay XU100, USDTRY, GOLD.
+- `#viewList[data-boot]` is `visibility:hidden` until `renderStrip()` has run (every path removes it: no rows, no
+  module, data load failure). `#proBox.hold` keeps the chart's height while it loads; removed on mount, no series or
+  no bars. Do not drop these without measuring CLS (both were the cause of 0.1–0.3).
+
 ## 2026-12-21 · Claude Code · UI 2.0 Phase 1: workspace modes
 
 - `site/static/workspace.js` owns the desktop layout state: body classes `ws-terminal` / `ws-screener` / `ws-focus`

@@ -27,6 +27,14 @@ function smcFixture() {
     if (rows < 50) fail(`${name}: only ${rows} list rows`);
     const sw = await p.evaluate(() => document.documentElement.scrollWidth);
     if (sw > vp.width) fail(`${name}: page scrolls sideways (${sw}px)`);
+    // Market strip (marketstrip.js): weekly closes said to be weekly and not real-time, breadth adds up to the list.
+    await p.waitForSelector('#viewList:not([data-boot])', { timeout: 10000 }).catch(() => fail(`${name}: list stayed hidden (data-boot)`));
+    const strip = await p.evaluate(() => ({ cells: document.querySelectorAll('#mstrip .mi').length, note: document.querySelector('#mstrip .mnote')?.textContent || '',
+      sum: [...document.querySelectorAll('#mstrip .mbt b')].reduce((a, x) => a + Number(x.textContent.replace(/\./g, '')), 0) }));
+    if (strip.cells < 3) fail(`${name}: market strip shows ${strip.cells} instruments`);
+    if (!/Haftalık kapanış/.test(strip.note) || !/anlık değil/.test(strip.note)) fail(`${name}: market strip note does not say weekly / not real-time`);
+    const listed = await p.evaluate(() => document.querySelectorAll('#register tbody tr').length);
+    if (strip.sum < listed) fail(`${name}: breadth counts ${strip.sum} companies, the list has ${listed}`);
     if (name === 'desktop') {
       // Filter panel: every filter's count equals the list count when it is the only one on; a tag appears and
       // removing it clears the filter.

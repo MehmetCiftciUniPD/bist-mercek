@@ -24,11 +24,11 @@ at 1920/1440/1024/390 px of the local build (no console errors).
 ### 4. Market overview
 | Requirement | Status | Notes |
 |---|---|---|
-| XU100, USD/TRY, EUR/TRY, gold | Kısmen | Weekly closes in `benchmarks.json` (Yahoo); the bar shows XU100, USD/TRY, gold; EUR/TRY unused. |
-| BIST 30, banks, industrials | Veri yok | Not collected yet; Yahoo has XU030.IS, XBANK.IS, XUSIN.IS (collector change needed). |
-| Brent, VIX, US 10-year | Kısmen | FRED series exist for the scenario card (weekly); not in the bar. |
-| Sparkline, timestamp, freshness, source per instrument | Eksik | |
-| Breadth (up / down / unchanged / no observation) | Kısmen | `facts` shows up/down; unchanged and no-observation counts missing. |
+| XU100, USD/TRY, EUR/TRY, gold | Round 2 | Market strip above the list (weekly closes, `benchmarks.json`). |
+| BIST 30, banks, industrials | Round 2 | `price-history.py` collects XU030.IS, XBANK.IS, XUSIN.IS (optional series); on the site after the next Saturday run. |
+| Brent, VIX, US 10-year | Round 2 | BZ=F, ^VIX (week-on-week limit 4×), ^TNX (yield, change in basis points); weekly. |
+| Sparkline, timestamp, freshness, source per instrument | Round 2 | 26-week line, week of the close, 'eski' after 10 days, source and symbol in the title. Weekly, never called real-time. |
+| Breadth (up / down / unchanged / no observation) | Round 2 | Bar and counts over every company's main share; basis (delayed price or last close) stated. |
 | Buybacks, insiders, broker calls, custody, factor, data health metrics, clickable | Önceden vardı | `facts` buttons open the filtered view. |
 
 ### 5. Screener
@@ -110,11 +110,34 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   before and after (late data files re-render the list and the file): a Phase 5 item. The list renders all 607 rows
   (~25,600 elements); virtualisation is a Phase 5 item.
 
+### Round 2 (2026-12-21): Phase 2 market strip, layout shift
+- Market strip (`site/static/marketstrip.js`, Node test `marketstrip.test.cjs`) above the list: BIST 100, BIST 30,
+  Banka, Sınai, USD/TRY, EUR/TRY, gold, Brent, VIX, US 10y. Each: last weekly close, change from the week before (basis
+  points for the yield; none across a gap of more than two weeks), 26-week line, the close's week, Yahoo symbol, an
+  'eski' mark after 10 days. A series that has not arrived is named in the note, not filled. The delayed BIST 100
+  level (live.json) is shown under it, labelled delayed, only when newer than the weekly close.
+- Breadth bar: up / unchanged / down / no observation over the 607 companies' main shares, from the delayed price when
+  there is one, else the last close's daily return; the basis is printed. (`daily-summary.json` counts tickers, so its
+  numbers differ.) The header's small index line hides on the list, where the strip repeats it.
+- Collector: `price-history.py` adds six optional benchmark series; a per-series week-on-week limit (VIX 4×, others 2×).
+  They reach the site after the next Saturday run (the strip shows the four existing series until then).
+- Reviews: design (colour only on share indices, arrows elsewhere; sparkline with start level and last point; lead
+  cell; 'eski' tag; scroll fade and snap; shorter note, details in titles) and data (the list can never stay hidden,
+  a failing optional series cannot block the required ones, the chart's reserved height is always released, breadth
+  follows the list's own daily-change rule, "Gözlem yok" instead of "Fiyatı yok").
+- Layout shift: the list block is laid out but not drawn (`data-boot`, visibility) until the list and the strip have
+  rendered, and the chart box keeps its height while it loads (`#proBox.hold`). Measured the same way as Round 1:
+
+  | Page | CLS before | CLS after | LCP local before | after |
+  |---|---|---|---|---|
+  | List 1440 | 0.116 | 0.004 | 804 ms | 524 ms |
+  | THYAO 1440 | 0.178 | 0.004 | 764 ms | 600 ms |
+  | List 390 | 0.099 | 0.001 | 300 ms | 276 ms |
+
 ### Next, in order
-1. Phase 2: market strip (add XU030, XBANK, XUSIN, Brent, VIX, US 10y to `benchmarks.py`; sparkline, date, source per
-   instrument), breadth bar with unchanged / no-observation counts, sticky compact company header with last update.
+1. Phase 2 rest: sticky compact company header with the last update time.
 2. Phase 3: column chooser and presets (Genel Bakış … Temettü) over existing fields only; weekly / monthly / YTD
    columns (`wk`, `mo`, `ytd` exist); price sparklines from `prices/` on visible rows only; command palette (Ctrl+K).
 3. Phase 3: treemap heatmap (market-cap weighted, percentile colour clip stated on the page).
 4. Phase 4: comparison up to five companies; "Veri ve Metodoloji" fold; chart markers (KAP statement dates, splits).
-5. Phase 5: CLS fix, list virtualisation, phone bottom nav (Piyasa, İzleme, Ara, Portföy, Menü), Mercek palette.
+5. Phase 5: list virtualisation, phone bottom nav (Piyasa, İzleme, Ara, Portföy, Menü), Mercek palette.

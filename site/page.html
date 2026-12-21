@@ -235,6 +235,9 @@ table { border-collapse: collapse; width: 100%; }
 .seg button[aria-pressed=true] { background: var(--ink); color: var(--surface); }
 /* Chart with drawing tools (prochart.js) */
 #proBox { margin: 6px 0 12px; }
+/* Room for the chart while its data and library load, so the price box below does not jump (layout shift). */
+#proBox.hold { min-height: 690px; }
+@media (max-width: 640px) { #proBox.hold { min-height: 680px; } }
 .pc-sub { font: 400 12.5px var(--body); color: var(--muted); margin-left: 6px; }
 /* Technical chart laid out like TradingView: top bar (symbol, interval, indicators, full screen), drawing tools on the
    left, date ranges below. */
@@ -544,6 +547,44 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
   .heatmap td.l { max-width: 104px; white-space: normal; }
   .heatmap .hm-n { display: none; }
 }
+/* Market strip (marketstrip.js): weekly closes with sparklines, then breadth. The header index line is hidden on the list,
+   where the strip says the same with more. */
+.mstrip { margin: 0 0 12px; }
+/* Until the list and the strip have rendered together the list block is laid out but not drawn, so their arrival
+   moves nothing on screen (layout shift); the chart still gets its width. */
+#viewList[data-boot] { visibility: hidden; }
+.mstrip:empty { display: none; }
+body.v-list.has-strip .idx { visibility: hidden; }
+.mlist { display: flex; list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); background: var(--surface); overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x proximity; }
+.mlist.more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.mi { flex: 1 0 118px; min-width: 118px; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "l l" "v c" "s s" "x x"; align-items: baseline; gap: 1px 8px; padding: 7px 10px 6px; border-right: 1px solid var(--line); scroll-snap-align: start; }
+.mi:last-child { border-right: 0; }
+.mi:first-child { flex-grow: 1.3; background: var(--raised); } .mi:first-child .mv { font-size: 17px; }
+.ml { grid-area: l; font-size: 12px; color: var(--ink2); white-space: nowrap; }
+.mv { grid-area: v; font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.mc { grid-area: c; justify-self: end; min-width: 5ch; text-align: right; font: 12px var(--mono); white-space: nowrap; color: var(--ink2); }
+.mc.up { color: var(--good); } .mc.down { color: var(--bad); }
+.msp { grid-area: s; width: 100%; height: 18px; margin-top: 3px; overflow: visible; }
+.msp polyline { fill: none; stroke: var(--ink2); stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.msp .m0 { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+.msp circle { fill: var(--ink); }
+.mlive { grid-area: x; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.mi.late { box-shadow: inset 3px 0 var(--warn-line); }
+.mi.late .mv, .mi.late .mc { color: var(--muted); } .mi.late .msp { opacity: .4; }
+.ml em { font-style: normal; font-size: 11px; padding: 0 4px; margin-left: 4px; background: var(--warn-bg); color: var(--warn-ink); }
+.mnote { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); }
+.mbar { display: flex; gap: 2px; height: 6px; margin: 8px 0 0; }
+.mbar span { min-width: 4px; }
+.mbar span, .mbt i { background: var(--line-strong); }
+.mbar .u, .mbt i.u { background: var(--good); } .mbar .d, .mbt i.d { background: var(--bad); }
+.mbar .n, .mbt i.n { background: transparent; box-shadow: inset 0 0 0 1px var(--ink2); }
+.mbt { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 0; font-size: 12px; color: var(--ink2); }
+.mbt span { display: inline-flex; align-items: baseline; gap: 5px; }
+.mbt i { display: inline-block; width: 8px; height: 8px; align-self: center; }
+.mbt b { color: var(--ink); font-weight: 500; } .mbt small { color: var(--muted); }
+.mbt .mbs { margin-left: auto; color: var(--muted); }
+@media (max-width: 760px) { .mi { flex-basis: 108px; min-width: 108px; padding: 6px 8px 5px; } .mmiss { display: none; } .mbt { gap: 4px 12px; } .mbt .mbs { margin-left: 0; flex-basis: 100%; } }
+.ws-focus .mstrip { display: none; }
 /* Workspace (workspace.js): icon rail, Terminal / Tablo / Odak modes, splitter between the list and the file. */
 .side .vi { flex: 0 0 auto; margin-right: 10px; color: var(--muted); align-self: center; }
 .side .views button .lbl, .side .madp-nav .lbl, .railbtn .lbl { flex: 1 1 auto; }
@@ -664,7 +705,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
   <div class="fp-foot"><button type="button" class="linkbtn" data-untag="*">Tümünü temizle</button><button type="button" class="primary" data-fp-close id="fpShow">Sonuçları göster</button></div>
 </aside>
 <main class="wrap" id="main">
-  <div class="facts" id="facts"></div>
+  <div class="facts" id="facts"><span class="note">Veriler yükleniyor…</span></div>
   <section id="viewWatch" class="view" hidden></section>
   <section id="viewFeed" class="view" hidden></section>
   <section id="viewSectors" class="view" hidden></section>
@@ -677,7 +718,8 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
   <section id="viewStrategy" class="view" hidden></section>
   <section id="viewEvents" class="view" hidden></section>
 
-  <div id="viewList">
+  <div id="viewList" data-boot>
+  <section class="mstrip" id="mstrip" aria-label="Piyasa şeridi: haftalık kapanışlar ve günün yükselen / düşen dağılımı"></section>
   <div class="controls" id="controls">
     <button type="button" class="fbtn" id="fOpen" aria-haspopup="dialog" aria-controls="fpanel" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 2h12L8.5 7.5V12l-3-1.5v-3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Filtreler <span id="activeCount" class="fcount"></span></button>
     <select id="sector" aria-label="Sektör"></select>
@@ -713,6 +755,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 <script src="prochart.js"></script>
 <script src="filters.js"></script>
 <script src="workspace.js"></script>
+<script src="marketstrip.js"></script>
 <script>
 (() => {
 'use strict';
@@ -2262,6 +2305,7 @@ function showView(v, fromLink) {
   if (!fromLink && v !== 'list' && location.hash !== '#/' + VIEW_SLUG[v]) history.pushState(null, '', '#/' + VIEW_SLUG[v]);
   if (!fromLink && v === 'list' && location.hash.startsWith('#/')) history.pushState(null, '', location.pathname + location.search);
   state.view = v;
+  document.body.classList.toggle('v-list', v === 'list');
   document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
   document.querySelectorAll('.bnav [data-bview]').forEach(b => b.dataset.bview === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $('viewList').hidden = v !== 'list'; $('viewWatch').hidden = v !== 'watch'; $('viewFeed').hidden = v !== 'feed'; $('viewSectors').hidden = v !== 'sectors'; $('viewCompare').hidden = v !== 'compare'; $('viewWeekly').hidden = v !== 'weekly'; $('viewLab').hidden = v !== 'lab'; $('viewFactors').hidden = v !== 'factors'; $('viewLit').hidden = v !== 'lit'; $('viewSignals').hidden = v !== 'signals'; $('viewStrategy').hidden = v !== 'strategy'; $('viewEvents').hidden = v !== 'events';
@@ -2675,7 +2719,7 @@ function renderFile(r) {
   if (!TABS.some(t => t[0] === state.tab)) state.tab = 'ozet';
   const head = html + `<div class="tabs" role="tablist" aria-label="Şirket dosyası">${TABS.map(([k, label]) => `<button class="tab" type="button" role="tab" id="tabBtn-${k}" aria-controls="tab-${k}" data-tab="${k}">${label}${k === 'risk' && riskPanel.includes('class="risk') ? ' <span class="dot" aria-hidden="true"></span>' : ''}</button>`).join('')}</div>`;
   html = '';
-  let ozet = `<div id="proBox"></div><div id="priceBox"></div><div id="perfBox"></div><div id="alarmBox"></div>`;
+  let ozet = `<div id="proBox"${has(r.px) ? ' class="hold"' : ''}></div><div id="priceBox"></div><div id="perfBox"></div><div id="alarmBox"></div>`;
   if (h) {
     const fin = h.g !== 'XI_29';
     const yearsHere = YEARS.filter(y => h.p.includes(y));
@@ -2804,16 +2848,36 @@ function loadLive() {
     LIVE_PX = d;
     checkAlarms();
     // Screens that use the price (e.g. distance from the 52-week high) recount with the live price, like the list.
-    if (changed && rows.length) { renderScreens(); syncChips(); renderRegister(); renderLiveStamp(); renderTape(); renderPulse(); if (state.view === 'sectors') renderSectors(); if (state.view === 'watch') renderWatch(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); if (t === 'ozet') loadPrice(selected); } }
+    if (changed && rows.length) { renderScreens(); syncChips(); renderRegister(); renderLiveStamp(); renderTape(); renderPulse(); renderStrip(); if (state.view === 'sectors') renderSectors(); if (state.view === 'watch') renderWatch(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); if (t === 'ozet') loadPrice(selected); } }
   }).catch(() => {});
 }
 // Top bar: XU100, USD/TRY and gold, last weekly close and weekly change.
 function renderBar() {
   benchGet().then(S => {
+    renderStrip();
     if (!S) return;
     const item = (label, s, d) => { if (!s || s.c.length < 2) return ''; const a = s.c[s.c.length - 2], b = s.c[s.c.length - 1], ch = (b / a - 1) * 100; return `<span>${label} <b>${nf(d).format(b)}</b> <span class="${ch >= 0 ? 'up' : 'down'}">${ch >= 0 ? '▲' : '▼'}${N1.format(Math.abs(ch))}%</span></span>`; };
     $('idx').innerHTML = item('XU100', S.XU100, 0) + item('USD/TRY', S.USDTRY, 2) + item('Altın $', S.GOLD, 0) + '<span title="Değişimler son haftalık kapanışa göre">haftalık değişim</span>';
   });
+}
+// Market strip above the list: weekly closes (benchmarks.json) and the breadth of the latest change of every listed company.
+function renderStrip() {
+  const el = $('mstrip'); if (!el || typeof MarketStrip === 'undefined' || !rows.length) { $('viewList').removeAttribute('data-boot'); return; }
+  document.body.classList.toggle('v-list', state.view === 'list');
+  benchGet().then(S => { try {
+    const lp = rows.map(livePrice), delayed = lp.filter(x => x && !x.closed);
+    const day = DATA.meta.priceDate ? new Date(DATA.meta.priceDate + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }) : '';
+    const basis = delayed.length ? `Gecikmeli fiyat (${delayed.map(x => x.time).sort().pop()}), ${day} kapanışına göre`
+      : `${day} kapanışı, önceki kapanışa göre`;
+    const scope = `${N0.format(rows.length)} şirket, her birinin ana hissesi`;
+    // The list's own rule (Günlük column, sector table): with live.json the delayed change or the close's change
+    // (livePrice), a company missing from it has none; without live.json the last close's change (r.rt).
+    const chg = rows.map((r, i) => LIVE_PX?.prices ? (lp[i]?.chg ?? null) : has(r.rt) ? r.rt : null);
+    const strip = S ? MarketStrip.html(S, Date.now(), LIVE_PX?.index?.XU100) : '';
+    el.innerHTML = strip + MarketStrip.breadthHtml(MarketStrip.breadth(chg), basis, scope);
+    document.body.classList.toggle('has-strip', !!strip);
+    tabFade(el.querySelector('.mlist'));
+  } finally { $('viewList').removeAttribute('data-boot'); } });
 }
 // Bottom tape: watchlist (or the largest companies) with delayed prices, then the latest KAP events.
 function renderTape() {
@@ -2835,7 +2899,6 @@ function renderTape() {
 function renderPulse() {
   const f = DATA.meta.summary?.facts, wk = daysAgo(7);
   const items = [];
-  if (f?.breadth) items.push([`${f.breadth.up} / ${f.breadth.down}`, `yükselen / düşen (${esc(new Date(f.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }))})`, 'feed']);
   items.push([rows.filter(recentBuyback).length, 'şirkette geri alım (1 ay)', 'f:bb']);
   items.push([rows.filter(insiderBuy).length, 'şirkette patron alımı (30 gün)', 'f:ins']);
   const ideas = rows.reduce((a, r) => a + (r.ti || []).filter(x => (x.d || '') >= wk && has(x.s)).length, 0);
@@ -3019,6 +3082,7 @@ function loadPrice(r) {
     const recent = daily ? (k => ({ d: s.bars.d.slice(k), c: s.bars.c.slice(k), v: s.bars.v?.slice(k) }))(Math.max(0, s.bars.d.length - 250)) : null;
     if (selected !== r || !$('priceBox')) return;
     const sess = sessionBars(r), bars = sess?.bars || null;   // 5-minute bars of the last session with a volume record
+    if (!(weekly || daily)) $('proBox')?.classList.remove('hold');
     if (!(weekly || daily || bars)) { $('priceBox').innerHTML = `<p class="note">Bu hissenin fiyat serisi yok${r.pxg ? ': ' + esc(r.pxg) : ''}.</p>`; return; }
     // Daily bars come from the Smart Money file (the last year here, checked against İş Yatırım's close).
     const spans = (weekly || bars) ? [['w', 'Haftalık'], ['g', 'Gün'], ['d', 'Günlük']].filter(([k]) => k === 'w' ? weekly : k === 'g' ? !!bars : daily) : null;
@@ -3050,21 +3114,24 @@ let proSeen = null;
 const PRO_TV = 'TradingView’in ücretsiz grafiği Borsa İstanbul’u göstermediği için grafik sitenin kendi verisiyle çizilir.';
 function proMount(r, s, p) {
   const box = $('proBox');
+  if (box && typeof ProChart === 'undefined') box.classList.remove('hold');
   if (!box || box.dataset.code === r.c || typeof ProChart === 'undefined') return;
   if (proChart) { proChart.dispose(); proChart = null; }
   if (proSeen) { proSeen.disconnect(); proSeen = null; }
   box.dataset.code = r.c;
   const bars = s?.bars ? ProChart.toBars(s.bars) : [], line = p ? ProChart.closeBars(p) : [];
-  if (bars.length < 2 && line.length < 2) { box.textContent = ''; return; }
+  if (bars.length < 2 && line.length < 2) { box.textContent = ''; box.classList.remove('hold'); return; }
   box.innerHTML = '<h3>Teknik grafik</h3><p class="note pc-wait">Grafik yükleniyor…</p>';
   const start = async () => {
     if (selected !== r || $('proBox') !== box) return;
-    const c = await ProChart.mount(box, { code: r.c, bars, line, store: proStore, colors: proColors, start: store.get('mercek.pc', {}),
+    let c = null;
+    try { c = await ProChart.mount(box, { code: r.c, bars, line, store: proStore, colors: proColors, start: store.get('mercek.pc', {}),
       intraday: () => fetch(`intraday/${r.c}.json`).then(x => x.ok ? x.json() : null),
       onChange: st => store.set('mercek.pc', st),
       note: 'Mumlar Yahoo’nun günlük verisi; bölünmelere göre düzeltilmiş, temettü düzeltmesi yok. Son kapanış İş Yatırım’la %3 içinde tutmalı; fiyat sınırını aşan tek günlük sıçramadan (düzeltilmemiş bölünme ya da 2005 YTL geçişi olabilir) önceki mumlar çıkarılır, onarılmaz. Haftalık ve aylık mumlar günlüklerden kurulur. ' + PRO_TV,
-      lineNote: 'Bu hissenin günlük dosyası yok; haftalık kapanış çizgisi, bölünmelere göre düzeltilmiş, temettü düzeltmesi yok (Yahoo, son fiyat İş Yatırım’la karşılaştırılır). ' + PRO_TV });
+      lineNote: 'Bu hissenin günlük dosyası yok; haftalık kapanış çizgisi, bölünmelere göre düzeltilmiş, temettü düzeltmesi yok (Yahoo, son fiyat İş Yatırım’la karşılaştırılır). ' + PRO_TV }); } finally { box.classList.remove('hold'); }
     if (c) box.insertAdjacentHTML('afterbegin', '<h3>Teknik grafik</h3>');
+    box.classList.remove('hold');
     if (selected === r && $('proBox') === box) proChart = c; else if (c) c.dispose();
   };
   if (typeof IntersectionObserver === 'undefined') { start(); return; }
@@ -3376,7 +3443,8 @@ const WS = window.Workspace ? Workspace.mountWorkspace({ store: WS_STORE, list: 
 $('fBack').addEventListener('click', () => WS?.setMode(WS.prefs().mode));
 // Tabs that do not fit scroll sideways; the fade shows there are more.
 function tabFade(t) { if (t) t.classList.toggle('more-r', t.scrollWidth - t.scrollLeft - t.clientWidth > 2); }
-document.addEventListener('scroll', e => { if (e.target.classList?.contains('tabs')) tabFade(e.target); }, true);
+document.addEventListener('scroll', e => { if (e.target.classList?.contains('tabs') || e.target.classList?.contains('mlist')) tabFade(e.target); }, true);
+window.addEventListener('resize', () => tabFade(document.querySelector('#mstrip .mlist')));
 if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => tabFade($('file').querySelector('.tabs'))).observe($('file'));
 function fromHash() {
   if (location.hash.startsWith('#/')) {
@@ -3534,6 +3602,7 @@ window.addEventListener('keydown', e => {
   if (inFile && selected) $('register').querySelector(`tr[data-c="${CSS.escape(selected.c)}"]`)?.focus();
 });
 
+benchGet();   // small file, requested with data.json so the market strip renders with the list (no layout shift)
 fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   // Index of pre-written analyses (code -> model, date); each text is fetched when its company opens.
   fetch('ai/index.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(a => {
@@ -3578,6 +3647,6 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
     const first = visible()[0];
     if (first) { selected = first; renderFile(first); renderRegister(); }
   }
-}).catch(() => { $('register').innerHTML = '<div class="empty">Veri dosyası yüklenemedi. Sayfayı yenileyin.</div>'; });
+}).catch(() => { $('register').innerHTML = '<div class="empty">Veri dosyası yüklenemedi. Sayfayı yenileyin.</div>'; $('facts').innerHTML = ''; $('viewList').removeAttribute('data-boot'); });
 })();
 </script>

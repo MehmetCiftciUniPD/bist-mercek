@@ -81,7 +81,7 @@ CHECKS = [
     ('karne', 'Kurum karnesi', 'broker-scorecard.json', lambda d: (d.get('generatedAt'), len(d['ideas'])), 3, 1),
     # Published inputs that had no freshness check (2026-12-13): the index series behind every "BIST 100'e göre" figure,
     # the panel regression, the per-company data-confidence score and the split records.
-    ('benchmarks', 'Endeks ve kur serileri (BIST 100, USD/TRY, altın, EUR/TRY)', 'benchmarks.json',
+    ('benchmarks', 'Endeks, kur ve emtia serileri (BIST 100, BIST 30, banka, sınai, USD/TRY, EUR/TRY, altın, Brent, VIX, ABD 10Y)', 'benchmarks.json',
      lambda d: (d.get('asOf'), len(d.get('series', {}))), 9, 4),
     ('panel', 'Davranışsal panel regresyonu', 'panel.json', lambda d: (d.get('generatedAt'), d.get('coverage', {}).get('observations', 0)), 4, 10000),
     ('confidence', 'Şirket başına veri güveni', 'data-confidence.json', lambda d: (d.get('generatedAt'), len(d.get('companies', {}))), 3, 500),

@@ -1690,3 +1690,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - UI 2.0 (owner brief, same day): Phase 1 workspace modes, splitter, icon rail and one-line research tabs
   (`workspace.js`); audit and the phase plan are in `docs/UI_UPGRADE_STATUS.md`.
 - Released 20261221-062156 (chart v2 + UI 2.0 Phase 1), live smoke passed; live smc files have the full history.
+- UI 2.0 Phase 2 (2026-12-21): market strip with weekly sparklines and breadth; six more benchmark series; CLS 0.12–0.18 → 0.004.
