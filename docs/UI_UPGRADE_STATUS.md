@@ -313,6 +313,8 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   frame; one intraday session shows its first and last bar time). 1G keeps the previous session's last bars at the
   left edge, so it reads 18.12.2026 – 21.12.2026: what is drawn. Tests in prochart.test.cjs. sw v27.
 - The clipped label at the left edge is the library's day tick ("21.12") drawn at the pane border; left as is.
+- Released 20261221-203959 (sw v27); live smoke passed; footer checked live at 1440 and 390 px (Tümü, 1Y, 5G, 1G,
+  wheel zoom), no page errors. Rollback `bash research/rollback.sh 20261221-203959`.
 
 ### Next, in order
 1. Screen-reader pass (NVDA / VoiceOver wording of the snapshot, palette results and the map's text alternative).
