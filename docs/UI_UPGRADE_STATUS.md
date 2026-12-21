@@ -228,6 +228,7 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   screen replaces itself), named after what it holds ("Temettü · Bankacılık"). Restoring checks each part against
   what exists now: unknown filters dropped, a sector that is gone or a sort column not in the view is not applied.
   Filter sets saved before this round still restore their filters.
+- Released 20261221-102401 (Benim ekranım; undo `bash research/rollback.sh 20261221-102401`); live smoke passed.
 
 ### Next, in order
 1. Phase 4: company research layout review.

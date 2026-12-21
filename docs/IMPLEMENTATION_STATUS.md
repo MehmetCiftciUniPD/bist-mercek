@@ -1705,3 +1705,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - UI 2.0 Phase 5 (2026-12-21): phone bottom navigation Piyasa, İzleme, Ara, Portföy, Menü; palette close button on touch.
 - Released 20261221-100654 (chart event marks, phone bottom navigation); live smoke passed; rollback `bash research/rollback.sh 20261221-100654`.
 - UI 2.0 Phase 4 (2026-12-21): Benim ekranım — filters, sector, column view and sort saved together (screens.js).
+- Released 20261221-102401 (Benim ekranım); live smoke passed; rollback `bash research/rollback.sh 20261221-102401`.
