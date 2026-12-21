@@ -177,6 +177,8 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   after a price break, last 52 weeks, positive closes only, nothing filled in (`Columns.priceLine`, tested). Fetched
   only when a row comes within 300 px of the screen (IntersectionObserver) and kept for the session; hidden cells
   (phones) fetch nothing. Faded with "Seri güncel değil" when the last close is over 21 days old.
+- Released 20261221-084449 (palette, price line; undo `bash research/rollback.sh 20261221-084449`); live smoke passed
+  (opens THYAO and the Risk view from the palette, price lines load), sw.js `bilanco-v17`, `palette.js` 200.
 
 ### Next, in order
 1. Phase 3: treemap heatmap (market-cap weighted, percentile colour clip stated on the page).

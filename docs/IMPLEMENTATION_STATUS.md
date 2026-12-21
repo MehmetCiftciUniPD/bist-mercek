@@ -1695,3 +1695,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - UI 2.0 Phase 3 (2026-12-21): list column views (columns.js), presets and a custom view; split check fixed in the file's dividend ratio and İş Yatırım upside.
 - Released 20261221-081147 (Phase 3 column views); live smoke passed; rollback `bash research/rollback.sh 20261221-081147`.
 - UI 2.0 Phase 3 (2026-12-21): command palette Ctrl/⌘+K (palette.js) for companies, sections, column views, filters and commands.
+- Released 20261221-084449 (command palette, 52-week price line); live smoke passed; rollback `bash research/rollback.sh 20261221-084449`.
