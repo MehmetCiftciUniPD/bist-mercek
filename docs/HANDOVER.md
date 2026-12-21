@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-21 · Claude Code · UI 2.0 Phase 4: chart event marks
+- `chartMarks(r)` in page.html feeds `opts.marks` ([{ d, k: F|B|T, text }]); `prochart.js` registers `MERCEK_MARKS`
+  once per library (WeakSet) and places marks with `placeMarks`. Colours come from `opts.colors()` through
+  `extendData` and are refreshed in `theme()`.
+
 ## 2026-12-21 · Claude Code · UI 2.0 Phase 4: Veri ve yöntem
 - `provHtml(r, h, lp)` in page.html passes facts to `Provenance.html`; add a row there when a new data block enters
   the company file (what, source, https url, date, limit). Rows without `source` are dropped by design.

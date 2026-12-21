@@ -1,7 +1,7 @@
 // BIST chart with drawing tools (site/static/prochart.js): bars, stored drawings, price decimals.
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), vm = require('node:vm');
-const context = { module: { exports: {} }, Math, Date, JSON, String, Number, Object, Array, Set, Map, Promise, Error, globalThis: {} };
+const context = { module: { exports: {} }, Math, Date, JSON, String, Number, Object, Array, Set, Map, WeakSet, Promise, Error, globalThis: {} };
 vm.createContext(context);
 vm.runInContext(fs.readFileSync(require.resolve('../../site/static/prochart.js'), 'utf8'), context);
 const P = context.module.exports;
@@ -172,4 +172,20 @@ assert.equal(P.rangeInterval('1d', long, 500, { h: true }), '1h');
 assert.equal(P.rangeInterval('3m', long, 500, { h: true }), '2h');
 assert.equal(P.rangeInterval('3m', long, 500, {}), 'day');
 assert.equal(P.rangeInterval('1y', long, 500, { m: true, h: true }), 'day');
+
+// Event marks: daily bars take the first session on or after the day; weekly bars the week holding it; outside: none.
+{
+  const D = d => Date.parse(d + 'T00:00:00Z');
+  const daily = ['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-09'].map(d => ({ timestamp: D(d) }));
+  const at = P.placeMarks(daily, [{ d: '2026-11-04', k: 'F', text: 'a' }, { d: '2026-11-07', k: 'T', text: 'sat' }, { d: '2026-10-01', k: 'B' }, { d: '2026-12-01', k: 'F' }, { d: 'x', k: 'F' }, { d: '2026-11-04', k: 'B', text: 'b' }]);
+  assert.deepEqual([...at.keys()], [2, 5], 'same day, Saturday -> Monday, outside dropped');
+  assert.equal(at.get(2).length, 2);
+  assert.equal(at.get(5)[0].k, 'T');
+  const weekly = ['2026-10-26', '2026-11-02', '2026-11-09'].map(d => ({ timestamp: D(d) }));
+  const w = P.placeMarks(weekly, [{ d: '2026-11-05', k: 'F' }, { d: '2026-11-15', k: 'F' }, { d: '2026-11-16', k: 'F' }, { d: '2026-10-20', k: 'F' }]);
+  assert.deepEqual([...w.keys()], [1, 2], 'week holding the day; after the last week or before the first: none');
+  const intra = [Date.parse('2026-11-04T07:00:00Z'), Date.parse('2026-11-04T08:00:00Z'), Date.parse('2026-11-05T07:00:00Z')].map(t => ({ timestamp: t }));
+  assert.deepEqual([...P.placeMarks(intra, [{ d: '2026-11-04', k: 'F' }, { d: '2026-11-05', k: 'T' }]).keys()], [0, 2], 'intraday: first bar of the day');
+  assert.equal(P.placeMarks([], [{ d: '2026-11-04', k: 'F' }]).size, 0);
+}
 console.log('prochart tests passed');

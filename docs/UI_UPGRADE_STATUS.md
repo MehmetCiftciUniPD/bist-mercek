@@ -206,6 +206,20 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
 - Released 20261221-093711 (Veri ve yöntem; undo `bash research/rollback.sh 20261221-093711`); live smoke passed,
   sw.js `bilanco-v19`.
 
+### Round 7 (2026-12-21): chart event marks
+- `ProChart.placeMarks` (tested in `prochart.test.cjs`) and a price-pane indicator without lines (`MERCEK_MARKS`):
+  F = a statement's first KAP publication (`r.rep.recent`), B = latest split or bonus day (`r.spl`), T = cash
+  dividend decision (`ev_dividends`). Daily and intraday bars: first bar on or after the day (an evening notice shows
+  on the next session); weekly and monthly: the bar whose period holds the day; outside the bars: not shown. Hover
+  shows the text in the chart tooltip; the footnote lists the letters. Stored drawings and the indicator menu are
+  untouched (it is not an overlay and not in the menu). Design review: solid borders, 30 px room above the time axis,
+  tooltip text without the repeated kind.
+
+### Round 8 (2026-12-21): phone bottom navigation
+- Phones: Piyasa (list), İzleme (watchlist), Ara (command palette), Portföy (Portföy Lab), Menü; Akış, Haftalık and
+  Faktörler stay in the menu. The palette has a "Kapat" button on touch and narrow screens and leaves out
+  desktop-only commands (Terminal / Tablo, keyboard shortcuts) there.
+
 ### Next, in order
-1. Phase 4: chart markers (KAP statement dates, splits).
-2. Phase 5: list virtualisation, phone bottom nav (Piyasa, İzleme, Ara, Portföy, Menü), Mercek palette.
+1. Phase 4: "Benim Ekranım" (saved layout); company research layout review.
+2. Phase 5: list virtualisation; accessibility and performance pass.

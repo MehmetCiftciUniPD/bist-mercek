@@ -1701,3 +1701,5 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - Released 20261221-091011 (market map, comparison up to five); live smoke passed; rollback `bash research/rollback.sh 20261221-091011`.
 - UI 2.0 Phase 4 (2026-12-21): Veri ve yöntem fold in the company file (provenance.js): source, date and limit per data block.
 - Released 20261221-093711 (Veri ve yöntem fold); live smoke passed; rollback `bash research/rollback.sh 20261221-093711`.
+- UI 2.0 Phase 4 (2026-12-21): chart event marks (KAP statement dates, splits, dividend decisions) on the technical chart.
+- UI 2.0 Phase 5 (2026-12-21): phone bottom navigation Piyasa, İzleme, Ara, Portföy, Menü; palette close button on touch.

@@ -22,7 +22,9 @@ const SUB = [['VOL', 'Hacim'], ['RSI', 'RSI'], ['MACD', 'MACD'], ['KDJ', 'KDJ'],
 const FALLBACK = MAIN.map(([k, name]) => ({ k, name, cat: 'Fiyat üzerinde', main: true, kind: 'builtin' }))
   .concat(SUB.map(([k, name]) => ({ k, name, cat: 'Alt panelde', kind: 'builtin', needs: k === 'VOL' || k === 'OBV' ? 'v' : null })));
 const indDefs = () => (typeof window !== 'undefined' && window.MercekInd ? window.MercekInd.DEFS : FALLBACK);
-const DEFAULT = ['VOL'];   // TradingView opens with volume only
+const DEFAULT = ['VOL'];
+const MARK_KIND = { F: 'Mali tablo', B: 'Bölünme ya da bedelsiz', T: 'Kâr payı kararı' };
+const MARKS_ON = new WeakSet();   // libraries the marks indicator is registered with   // TradingView opens with volume only
 const TR = {
   time: 'Zaman: ', open: 'A ', high: 'Y ', low: 'D ', close: 'K ', volume: 'Hacim ', change: 'Değişim ', turnover: 'İşlem hacmi ',
   second: 'sn', minute: 'dk', hour: 'saat', day: 'gün', week: 'hafta', month: 'ay', year: 'yıl',
@@ -194,6 +196,36 @@ function aggregate(bars, iv) {
 
 // Intraday bars (intraday/<CODE>.json {t: unix seconds, o, h, l, c, v?}) -> KLineChart bars, checked as toBars does.
 // Times are either t (epoch seconds per bar) or t0 (first bar, epoch seconds) with dt (minutes since the previous bar).
+// Event marks under the candles: statements published on KAP (F), splits or bonus issues (B), cash dividend decisions
+// (T). marks: [{ d: 'YYYY-MM-DD', k, text }]. Daily and intraday bars: the first bar on or after the day (an evening
+// notice shows on the next session). Weekly and monthly bars: the bar whose period holds the day. A mark outside the
+// bars is not shown. Returns Map(bar index -> marks).
+function placeMarks(bars, marks) {
+  const out = new Map();
+  if (!Array.isArray(bars) || bars.length === 0 || !Array.isArray(marks)) return out;
+  const ts = bars.map(b => b.timestamp), DAY = 864e5;
+  const gaps = [];
+  for (let i = 1; i < ts.length; i++) gaps.push(ts[i] - ts[i - 1]);
+  gaps.sort((a, b) => a - b);
+  const gap = gaps.length ? gaps[gaps.length >> 1] : DAY, fine = gap < 2 * DAY;
+  for (const m of marks) {
+    const d = m && typeof m.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(m.d) ? Date.parse(m.d + 'T00:00:00Z') : NaN;
+    if (!Number.isFinite(d)) continue;
+    let i = -1;
+    if (fine) {
+      if (d + DAY <= ts[0]) continue;
+      i = ts.findIndex(t => t >= d);
+    } else {
+      if (d < ts[0] || d >= ts[ts.length - 1] + gap) continue;
+      for (let j = 0; j < ts.length && ts[j] <= d; j++) i = j;
+    }
+    if (i < 0) continue;
+    if (!out.has(i)) out.set(i, []);
+    out.get(i).push({ k: m.k, text: m.text || '' });
+  }
+  return out;
+}
+
 function intraBars(x) {
   if (!x) return [];
   let ts = null;
@@ -471,6 +503,42 @@ async function mount(box, opts) {
   const panes = {}, on = new Set();
   const pal = () => { const c = opts.colors(); return { up: TV.up, down: TV.down, muted: c.muted, ink: c.ink || c.muted, accent: c.accent || c.muted }; };
   if (MI) MI.register(lib, pal);
+  // Event marks (placeMarks): a price-pane indicator without lines, so stored drawings and the indicator menu are untouched.
+  let markData = null;
+  const marks = Array.isArray(opts.marks) ? opts.marks.filter(m => m && MARK_KIND[m.k]) : [];
+  if (marks.length && lib.registerIndicator) {
+    if (!MARKS_ON.has(lib)) {
+      MARKS_ON.add(lib);
+      lib.registerIndicator({ name: 'MERCEK_MARKS', shortName: 'Olay', figures: [], calcParams: [], series: 'price',
+        calc: (list, ind) => { const at = placeMarks(list, ind.extendData?.marks || []); return list.map((_, i) => ({ m: at.get(i) || null })); },
+        createTooltipDataSource: ({ indicator, crosshair }) => {
+          const m = indicator.result?.[crosshair?.dataIndex]?.m, c = indicator.extendData?.ink || '#888';
+          return { name: '', calcParamsText: '', features: [], legends: m ? m.map(x => ({ title: { text: MARK_KIND[x.k] + ': ', color: c }, value: { text: x.text, color: c } })) : [] };
+        },
+        draw: ({ ctx, chart: ch, indicator, bounding, xAxis }) => {
+          const res = indicator.result || [], vr = ch.getVisibleRange ? ch.getVisibleRange() : { from: 0, to: res.length };
+          const e = indicator.extendData || {}, S = 13;
+          ctx.save(); ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.font = '600 9px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          for (let i = Math.max(0, vr.from); i < Math.min(res.length, vr.to); i++) {
+            const m = res[i]?.m; if (!m) continue;
+            const x = Math.round(xAxis.convertToPixel(i));
+            m.forEach((it, j) => {
+              const y = bounding.height - 8 - S - j * (S + 2), col = it.k === 'F' ? e.accent : it.k === 'B' ? e.ink : e.muted;
+              ctx.fillStyle = e.bg; ctx.fillRect(x - S / 2, y, S, S);
+              ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.strokeRect(x - S / 2 + 0.5, y + 0.5, S - 1, S - 1);
+              ctx.fillStyle = col; ctx.fillText(it.k, x, y + S / 2 + 0.5);
+            });
+          }
+          ctx.restore();
+          return false;
+        } });
+    }
+    markData = () => { const c = opts.colors(); return { marks, accent: c.accent || c.muted, ink: c.ink || c.muted, muted: c.muted, bg: c.bg || '#ffffff' }; };
+    try { chart.createIndicator({ name: 'MERCEK_MARKS', paneId: 'candle_pane', extendData: markData() }, true); } catch { }
+    // Room under the lowest price for the marks, so they do not sit on the line.
+    try { chart.setPaneOptions({ id: 'candle_pane', axis: { gap: { bottom: 30 } } }); } catch { }
+    wrap.dataset.marks = String(marks.length);
+  }
   const lineStyles = k => { const l = MI && MI.LINES[k]; return l ? { lines: l.map(x => ({ color: x === 'up' ? TV.up : x === 'down' ? TV.down : x })) } : undefined; };
   const setInd = (k, want) => {
     const d = DEFS.find(x => x.k === k);
@@ -568,7 +636,8 @@ async function mount(box, opts) {
       : 'Soldan araç seçip grafiğe tıklayın; çizime tıklayıp rengini, kalınlığını değiştirin, sürükleyerek taşıyın, sağ tıkla silin. Fareyle yakınlaşın, sürükleyerek kaydırın.';
     const what = d[4] ? `${data.length} ${d[2].toLowerCase()} (Türkiye saati), ${day(first)} – ${day(end)}. Gün içi çubuklar Yahoo Finance’tan${intra?.[d[4]]?.d || intra?.date ? ', ' + day(Date.parse(intra[d[4]]?.d || intra.date)) + ' seansına kadar' : ''}; 15 dakikalık çubuklar son 60 günü, saatlik çubuklar son yılı kapsar. Kapanış seansı çubuğu yalnızca son gün için var; önceki günlerin son mumu sürekli işlemin son fiyatıyla biter, resmi kapanıştan biraz farklı olabilir. Hacim sürekli işlem hacmidir; açılış ve kapanış seansınınki dahil değil, Yahoo’nun ilk saatlik çubuğunda hacim yok.`
       : `${base.length} ${candles ? 'günlük mum' : 'haftalık kapanış'}, ${day(base[0].timestamp)} – ${day(base[base.length - 1].timestamp)}.`;
-    foot.textContent = `${what} ${how} ${n ? n + ' çizim bu tarayıcıda saklanıyor.' : 'Çizimler yalnızca bu tarayıcıda saklanır.'} ${d[4] ? '' : note}`.trim();
+    const ml = marks.length ? ` Alttaki işaretler (KAP tarihleri): ${[...new Set(marks.map(m => m.k))].sort().map(k => `${k} ${MARK_KIND[k].toLowerCase()}`).join(', ')}; üzerine gelince ayrıntı görünür.` : '';
+    foot.textContent = `${what}${ml} ${how} ${n ? n + ' çizim bu tarayıcıda saklanıyor.' : 'Çizimler yalnızca bu tarayıcıda saklanır.'} ${d[4] ? '' : note}`.trim();
   }
   function load() {
     loading = true;
@@ -661,14 +730,14 @@ async function mount(box, opts) {
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => chart.resize()) : null;
   if (ro) ro.observe(host);
   return {
-    theme: () => { chart.setStyles(styles(opts.colors(), area, titleText())); for (const o of chart.getOverlays()) chart.overrideOverlay({ id: o.id, styles: drawStyles(styleOf.get(o.id), bgc()) }); },
+    theme: () => { chart.setStyles(styles(opts.colors(), area, titleText())); if (markData) { try { chart.overrideIndicator({ name: 'MERCEK_MARKS', extendData: markData() }); } catch { } } for (const o of chart.getOverlays()) chart.overrideOverlay({ id: o.id, styles: drawStyles(styleOf.get(o.id), bgc()) }); },
     state: () => ({ range, iv, scale }),
     dispose: () => { if (spot.parentNode) { spot.remove(); wrap.remove(); } if (ro) ro.disconnect(); document.removeEventListener('keydown', esc, true); document.removeEventListener('click', closeMenu); document.documentElement.classList.remove('pc-noscroll'); lib.dispose(host); box.innerHTML = ''; },
     chart,
   };
 }
 
-const ProChart = { LIB, TOOLS, IVS, FAV, RANGES, SWATCH, formatDate, formatBigNumber, MAIN, SUB, toBars, closeBars, intraBars, groupIntra, aggregate, rangeStart, rangeInterval, trNumber, alpha, styles, drawStyle, drawStyles, cleanDrawings, loadDrawings, saveDrawings, precision, mount };
+const ProChart = { placeMarks, MARK_KIND, LIB, TOOLS, IVS, FAV, RANGES, SWATCH, formatDate, formatBigNumber, MAIN, SUB, toBars, closeBars, intraBars, groupIntra, aggregate, rangeStart, rangeInterval, trNumber, alpha, styles, drawStyle, drawStyles, cleanDrawings, loadDrawings, saveDrawings, precision, mount };
 if (typeof window !== 'undefined') window.ProChart = ProChart;
 if (typeof module !== 'undefined') module.exports = ProChart;
 })();

@@ -543,6 +543,8 @@ html[data-theme=light] dialog.pal::backdrop { background: rgba(0, 0, 0, .35); }
 .pal-in svg { flex: none; color: var(--muted); }
 #palQ { flex: 1; min-width: 0; height: 52px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ink); font: 16px var(--body); outline: none; }
 #palQ::placeholder { color: var(--muted); }
+.pal-x { display: none; flex: none; background: none; border: 0; min-height: 44px; padding: 0 4px; font: 500 14px var(--body); color: var(--accent); cursor: pointer; }
+@media (max-width: 899px), (pointer: coarse) { .pal-x { display: block; } }
 #palQ:focus-visible { border-bottom-color: var(--accent); }
 #palList { list-style: none; margin: 0; padding: 4px 0; overflow-y: auto; overscroll-behavior: contain; }
 #palList li[role=option] { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: baseline; gap: 10px; padding: 8px 16px; cursor: pointer; border-left: 3px solid transparent; }
@@ -842,11 +844,11 @@ body.v-list.has-strip .idx { visibility: hidden; }
   <dl><div><dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Komut paleti: şirket, bölüm, sütun görünümü, filtre ya da komut (Mac’te <kbd>⌘</kbd> <kbd>K</kbd>)</dd></div><div><dt><kbd>/</kbd></dt><dd>Hisse arama kutusuna git</dd></div><div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Satırlar arasında gez; aramadan listeye geç</dd></div><div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Listenin ilk ya da son satırı</dd></div><div><dt><kbd>Enter</kbd></dt><dd>Hisseyi aç; başlıkta sırala</dd></div><div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Hisse dosyasında sekmeler arasında gez</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Dosyayı, menüyü ya da bu pencereyi kapat; Odak görünümünden listeye dön</dd></div><div><dt><kbd>?</kbd></dt><dd>Kısayolları göster</dd></div></dl>
   <form method="dialog"><button class="primary" type="submit">Kapat</button></form></dialog>
 <dialog class="pal" id="pal" aria-label="Komut paleti">
-  <div class="pal-in"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="palQ" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" aria-label="Komut paleti: ara" placeholder="Şirket kodu ya da adı, bölüm, sütun görünümü, filtre…" autocomplete="off" spellcheck="false"></div>
+  <div class="pal-in"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="palQ" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" aria-label="Komut paleti: ara" placeholder="Şirket kodu ya da adı, bölüm, sütun görünümü, filtre…" autocomplete="off" spellcheck="false"><button type="button" class="pal-x" id="palX">Kapat</button></div>
   <ul id="palList" role="listbox" aria-label="Sonuçlar"></ul>
   <p class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> gez</span><span><kbd>Enter</kbd> aç</span><span><kbd>Esc</kbd> kapat</span></p>
 </dialog>
-<nav class="bnav" id="bnav" aria-label="Hızlı gezinme"><button type="button" data-bview="list" aria-current="page">Hisseler</button><button type="button" data-bview="feed">Akış</button><button type="button" data-bview="weekly">Haftalık</button><button type="button" data-bview="factors">Faktörler</button><button type="button" id="bnavMenu" aria-expanded="false" aria-controls="side">Menü</button></nav>
+<nav class="bnav" id="bnav" aria-label="Hızlı gezinme"><button type="button" data-bview="list" aria-current="page">Piyasa</button><button type="button" data-bview="watch">İzleme</button><button type="button" id="bnavSearch" aria-haspopup="dialog">Ara</button><button type="button" data-bview="lab">Portföy</button><button type="button" id="bnavMenu" aria-expanded="false" aria-controls="side">Menü</button></nav>
 </div>
 
 <script src="valuation.js"></script>
@@ -1045,6 +1047,18 @@ function insiderHtml(r) {
 }
 // "Veri ve yöntem" at the end of Özet (provenance.js): each block's source, date and limits; rows without a named
 // source are left out.
+// Chart event marks (prochart.js placeMarks): KAP dates the file already holds. F: a statement's first KAP publication
+// (r.rep.recent); B: the latest split or bonus day (r.spl); T: cash dividend decisions (ev_dividends, decision date).
+function chartMarks(r) {
+  const out = [], tr = d => d.split('-').reverse().join('.');
+  for (const d of r.rep?.recent || []) if (/^\d{4}-\d{2}-\d{2}$/.test(d)) out.push({ d, k: 'F', text: `${tr(d)}, KAP’ta ilk yayım` });
+  if (typeof r.spl === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.spl)) out.push({ d: r.spl, k: 'B', text: `${tr(r.spl)}, fiyatlar düzeltilmiş` });
+  for (const x of r.ev_dividends || []) {
+    const d = String(x.date || '').slice(0, 10);
+    if (x.decision === 'dağıtım' && /^\d{4}-\d{2}-\d{2}$/.test(d)) out.push({ d, k: 'T', text: `${tr(d)}${has(x.grossPerShare) ? `, brüt ${N2.format(x.grossPerShare)} TL/pay` : ''}` });
+  }
+  return out;
+}
 const METHOD_URL = 'https://github.com/MehmetCiftciUniPD/bist-mercek/blob/main/docs/METHODOLOGY.md';
 function provHtml(r, h, lp) {
   if (typeof Provenance === 'undefined') return '';
@@ -3414,7 +3428,7 @@ function proMount(r, s, p) {
   const start = async () => {
     if (selected !== r || $('proBox') !== box) return;
     let c = null;
-    try { c = await ProChart.mount(box, { code: r.c, bars, line, store: proStore, colors: proColors, start: store.get('mercek.pc', {}),
+    try { c = await ProChart.mount(box, { code: r.c, bars, line, store: proStore, colors: proColors, start: store.get('mercek.pc', {}), marks: chartMarks(r),
       intraday: () => fetch(`intraday/${r.c}.json`).then(x => x.ok ? x.json() : null),
       onChange: st => store.set('mercek.pc', st),
       note: 'Mumlar Yahoo’nun günlük verisi; bölünmelere göre düzeltilmiş, temettü düzeltmesi yok. Son kapanış İş Yatırım’la %3 içinde tutmalı; fiyat sınırını aşan tek günlük sıçramadan (düzeltilmemiş bölünme ya da 2005 YTL geçişi olabilir) önceki mumlar çıkarılır, onarılmaz. Haftalık ve aylık mumlar günlüklerden kurulur. ' + PRO_TV,
@@ -3830,6 +3844,7 @@ $('menuBtn').addEventListener('click', () => setMenu(!document.body.classList.co
 $('side').addEventListener('click', e => { if (e.target.closest('.views button')) setMenu(false); });
 $('bnav').addEventListener('click', e => {
   if (e.target.closest('#bnavMenu')) { setMenu(!document.body.classList.contains('menu')); return; }
+  if (e.target.closest('#bnavSearch')) { setMenu(false); palOpen(); return; }
   const b = e.target.closest('[data-bview]'); if (!b) return;
   setMenu(false); closeFile();
   showView(b.dataset.bview);
@@ -3915,13 +3930,14 @@ function palBuild() {
   const out = [];
   const act = (id, label, keys, run) => out.push({ kind: 'act', id, label, keys, run });
   act('a:theme', 'Açık / koyu tema', 'tema degistir koyu acik karanlik renk', () => $('themeBtn').click());
-  if (WS) {
+  const wide = window.innerWidth >= 1180, fine = !window.matchMedia || window.matchMedia('(pointer: fine)').matches;
+  if (WS && wide) {
     act('a:terminal', 'Terminal görünümü', 'calisma alani yan yana liste dosya', () => WS.setMode('terminal'));
     act('a:tablo', 'Tablo görünümü', 'calisma alani tam genislik sutun', () => WS.setMode('screener'));
   }
   act('a:filters', 'Filtre panelini aç', 'tarama suzgec', () => { if (state.view !== 'list') showView('list'); setPanel(true); });
   if (state.screens.size) act('a:clear', 'Filtreleri temizle', 'sifirla kaldir', () => { state.screens.clear(); screensChanged(); });
-  act('a:keys', 'Klavye kısayolları', 'kisayol tus', () => $('keys').showModal());
+  if (fine) act('a:keys', 'Klavye kısayolları', 'kisayol tus', () => $('keys').showModal());
   for (const [id, label, href] of [['m:abd', 'ABD Mercek (S&P 500, Nasdaq)', '../abd-mercek/'], ['m:kripto', 'Kripto: teknik analiz', 'kripto.html'], ['m:egitim', 'Eğitim', 'egitim.html']])
     out.push({ kind: 'page', id, label, keys: 'sayfa git', run: () => { location.href = href; } });
   for (const b of document.querySelectorAll('#side [data-view]'))
@@ -3956,6 +3972,7 @@ function palRender() {
 function palOpen() {
   if ($('pal').open || $('keys').open) return;
   palItems = palBuild(); $('palQ').value = '';
+  $('palQ').placeholder = window.innerWidth < 640 ? 'Şirket, bölüm ya da komut…' : 'Şirket kodu ya da adı, bölüm, sütun görünümü, filtre…';
   $('pal').showModal(); palRender(); $('palQ').focus();
 }
 function palRun(i) { const it = palHits[i]; if (!it) return; $('pal').close(); it.run(); }
@@ -3968,6 +3985,7 @@ $('palList').addEventListener('click', e => { const li = e.target.closest('[data
 $('palList').addEventListener('mousemove', e => { const li = e.target.closest('[data-i]'); if (li && +li.dataset.i !== palAt) { palAt = +li.dataset.i; palMark(); } });
 $('pal').addEventListener('click', e => { if (e.target === $('pal')) $('pal').close(); });   // a click on the backdrop
 $('palBtn').addEventListener('click', palOpen);
+$('palX').addEventListener('click', () => $('pal').close());
 if (/Mac|iPhone|iPad/.test(navigator.platform || '')) $('palBtn').textContent = '⌘K';
 window.addEventListener('keydown', e => {
   if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || (e.key || '').toLowerCase() !== 'k') return;

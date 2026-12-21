@@ -35,6 +35,15 @@ function smcFixture() {
     if (!/Haftalık kapanış/.test(strip.note) || !/anlık değil/.test(strip.note)) fail(`${name}: market strip note does not say weekly / not real-time`);
     const listed = await p.evaluate(() => document.querySelectorAll('#register tbody tr').length);
     if (strip.sum < listed) fail(`${name}: breadth counts ${strip.sum} companies, the list has ${listed}`);
+    if (name === 'phone') {
+      // Bottom navigation: Piyasa, İzleme, Ara, Portföy, Menü; Ara opens the palette, which has a close button.
+      const labels = await p.locator('#bnav button').allInnerTexts();
+      if (labels.join(',') !== 'Piyasa,İzleme,Ara,Portföy,Menü') fail(`phone: bottom navigation is ${labels.join(',')}`);
+      await p.click('#bnavSearch');
+      await p.waitForSelector('#pal[open]', { timeout: 3000 }).catch(() => fail('phone: Ara did not open the palette'));
+      await p.click('#palX');
+      if (await p.locator('#pal[open]').count()) fail('phone: the palette close button did not close it');
+    }
     if (name === 'desktop') {
       // Column views (columns.js): a preset changes the columns, a ticked column makes the stored custom view.
       await p.selectOption('#colView', 'temettu');
@@ -138,6 +147,9 @@ function smcFixture() {
     const idl = await p.evaluate(() => document.getElementById('file').classList.contains('stuck') && document.querySelector('#file .tabid')?.textContent);
     if (!idl || !idl.includes('THYAO')) fail(`${name}: sticky tab bar has no company line after scrolling (${idl})`);
     await p.evaluate(() => { document.getElementById('file').scrollTop = 0; window.scrollTo(0, 0); });
+    // Chart event marks (prochart.js placeMarks): THYAO's KAP statement dates are on the chart.
+    const nMarks = await p.evaluate(() => Number(document.querySelector('#proBox .pc')?.dataset.marks || 0));
+    if (nMarks < 1) fail(`${name}: THYAO chart has no event marks`);
     // Veri ve yöntem (provenance.js): every row names a source; links are https; the method document is linked.
     const prov = await p.evaluate(() => { const d = document.querySelector('#tab-ozet details.prov'); return d && { n: d.querySelectorAll('.prov-l > div').length,
       empty: [...d.querySelectorAll('.prov-l dd')].filter(dd => !dd.querySelector('.src')?.textContent.trim()).length,
