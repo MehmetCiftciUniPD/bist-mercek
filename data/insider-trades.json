@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-21T12:56+03:00",
+ "generatedAt": "2026-12-21T22:44+03:00",
  "asOf": "2026-12-21",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1140
+  "records": 1143
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -28813,6 +28813,78 @@
    "text": "18.12.2026 tarihinde BALSU GIDA SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 6,20 - 6,69 TL fiyat aralığından 1.445.015,00 TL toplam nominal tutarlı borsadan alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BALSU GIDA SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım /oy haklarım 18.12.2026 tarihi itibariyle %0,90 / %0,52 oranına ulaşmıştır.",
    "price": 6.69,
    "offExchange": false
+  },
+  "1714419": {
+   "codes": [
+    "RUZYE"
+   ],
+   "published": "2026-12-21T17:08",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1714419",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-21",
+     "buy": 1000000.0,
+     "sell": 0.0,
+     "start": 95630940.0,
+     "end": 96630940.0,
+     "startPct": 34.77,
+     "endPct": 35.14
+    }
+   ],
+   "who": "MEHMED NUREDDİN ÇEVİK",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "21/12/2026 - 21/12/2026 tarihinde RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 4,90 - 5,22 TL fiyat aralığından 1.000.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca /ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 21/12/2026 tarihi itibariyle %35,14 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 5.22,
+   "offExchange": false
+  },
+  "1714521": {
+   "codes": [
+    "BLUME"
+   ],
+   "published": "2026-12-21T18:12",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1714521",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-21",
+     "buy": 130000.0,
+     "sell": 0.0,
+     "start": 19045000.0,
+     "end": 19175000.0,
+     "startPct": 10.9,
+     "endPct": 10.97
+    }
+   ],
+   "who": "VURAL BULUT",
+   "role": "YÖNETİM KURULU BAŞKAN VEKİLİ",
+   "text": "21/12/2026 tarihinde BLUME METAL KİMYA A.Ş. payları ile ilgili olarak 31.28 TL fiyat aralığından 4.066.400 TL değeri olan 130.000 LOT hisse senedi alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte şirket sermayesindeki paylarım/oy haklarım 21/12/2026 tarihi itibari ile 19.175.000 lot ile %10.97 sınırına ulaşmıştır.",
+   "price": 31.28,
+   "offExchange": false
+  },
+  "1714565": {
+   "codes": [
+    "ECZYT"
+   ],
+   "published": "2026-12-21T18:46",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1714565",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-21",
+     "buy": 245950.0,
+     "sell": 0.0,
+     "start": 211120110.39,
+     "end": 211366060.39,
+     "startPct": 30.81,
+     "endPct": 30.84
+    }
+   ],
+   "text": "21.12.2026 tarihinde EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. (ECILC) payları ile ilgili olarak 43,30-43,94 TL fiyat aralığından 245.950 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir. Bu işlemle birlikte EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. sermayesindeki payımız 21.12.2026 tarihi itibarıyla %30,84 olmuştur. Alım işlemine ilişkin detaylı bilgilere aşağıdaki tabloda yer verilmiştir. On 21.12.2026, our Company executed a purchase transaction regarding the shares of our affiliate, EİS Eczacıbaşı İlaç, Sı",
+   "price": -43.94,
+   "targets": [
+    "ECILC"
+   ]
   }
  }
 }
