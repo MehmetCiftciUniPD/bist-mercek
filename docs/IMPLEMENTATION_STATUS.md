@@ -1689,3 +1689,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
   pencil and the edit bar. Education page text updated.
 - UI 2.0 (owner brief, same day): Phase 1 workspace modes, splitter, icon rail and one-line research tabs
   (`workspace.js`); audit and the phase plan are in `docs/UI_UPGRADE_STATUS.md`.
+- Released 20261221-062156 (chart v2 + UI 2.0 Phase 1), live smoke passed; live smc files have the full history.

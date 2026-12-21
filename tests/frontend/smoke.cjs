@@ -107,8 +107,10 @@ function smcFixture() {
       if (!await p.locator('#proBox .pc-ivl button[data-iv="1h"][disabled]').count()) fail(`${name}: hourly candles offered without intraday data`);
       if (!await p.locator('#proBox button[data-range="1d"][disabled]').count()) fail(`${name}: one-session range offered without intraday data`);
       await pickIv('week');
+      // A whole history that grew 20-fold opens on the log scale; the button toggles it either way.
+      const logBefore = await pressed('button[data-scale="logarithm"]');
       await p.click('#proBox button[data-scale="logarithm"]');
-      if (await pressed('button[data-scale="logarithm"]') !== 'true') fail(`${name}: log scale did not switch on`);
+      if (await pressed('button[data-scale="logarithm"]') === logBefore) fail(`${name}: log scale did not toggle`);
       await p.click('#proBox .pc-ind summary');
       await p.click('#proBox .pc-menu button[data-ind="RSI"]');
       if (await pressed('.pc-menu button[data-ind="RSI"]') !== 'true') fail(`${name}: RSI did not switch on`);

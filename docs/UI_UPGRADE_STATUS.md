@@ -80,8 +80,11 @@ at 1920/1440/1024/390 px of the local build (no console errors).
 ## Rounds
 
 ### Round 1 (2026-12-21): chart v2 + Phase 1 workspace
-Implemented and tested locally (unit, smoke with axe at 1440 and 390 px, Playwright checks at 1440); release and
-live status are recorded below once done.
+Released 20261221-062156 (undo: `bash research/rollback.sh 20261221-062156`); live smoke with axe passed at 1440
+and 390 px. Live smc files now hold the full daily history (THYAO 5,626 bars from 2005). Intraday files appear
+after the first CI smc run (Monday's close duty); until then the intraday intervals are disabled with a reason.
+- Found while testing: the log scale button never changed the axis (KLineChart 10 ignores `setPaneOptions`
+  axis names); fixed with `overrideYAxis`. A whole history that grew 20-fold now opens on the log scale.
 - Chart v2 (separate owner request, same release): intraday 15dk, 30dk, 1sa, 2sa, 4sa (Yahoo bars, checked against
   the official close; files appear after the first CI run); 3Ay and Yıl candles; 1G / 5G ranges; TradingView-style
   drawing handles and a compact edit bar; phone pencil button; small price chart 250 sessions (was 130).
