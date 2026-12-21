@@ -126,6 +126,24 @@ function formatDate({ timestamp, template, type }) {
   }
   return type === 'xAxis' ? dm : dm + '.' + d.getUTCFullYear();
 }
+// The footer's date span: the bars on screen (vr: the library's visible range, {realFrom, realTo} or {from, to}, `to`
+// exclusive), clamped to the data; the whole series without a range. Intraday bars of one session show the day and
+// the first and last bar time (Istanbul); otherwise first and last day.
+function spanText(data, vr) {
+  const n = data ? data.length : 0;
+  if (!n) return '';
+  const f = vr ? (Number.isFinite(vr.realFrom) ? vr.realFrom : vr.from) : 0, t = vr ? (Number.isFinite(vr.realTo) ? vr.realTo : vr.to) : n;
+  let a = Math.max(0, Math.floor(Number.isFinite(f) ? f : 0)), b = Math.min(n - 1, Math.ceil(Number.isFinite(t) ? t : n) - 1);
+  if (b < a) { a = 0; b = n - 1; }
+  const t0 = data[a].timestamp, t1 = data[b].timestamp;
+  const day = x => new Date(x).toLocaleDateString('tr-TR', { timeZone: 'UTC' });
+  const intra = t0 % 864e5 !== 0 || t1 % 864e5 !== 0;
+  if (!intra) return t0 === t1 ? day(t0) : `${day(t0)} – ${day(t1)}`;
+  const loc = x => new Date(x + TZ_MS), hm = x => { const l = loc(x); return String(l.getUTCHours()).padStart(2, '0') + ':' + String(l.getUTCMinutes()).padStart(2, '0'); };
+  const lday = x => { const l = loc(x); return String(l.getUTCDate()).padStart(2, '0') + '.' + String(l.getUTCMonth() + 1).padStart(2, '0') + '.' + l.getUTCFullYear(); };
+  return lday(t0) === lday(t1) ? `${lday(t0)} ${hm(t0)} – ${hm(t1)}` : `${lday(t0)} – ${lday(t1)}`;
+}
+
 function formatBigNumber(v) {
   const n = Number(v);
   if (!Number.isFinite(n)) return String(v);
@@ -504,6 +522,7 @@ async function mount(box, opts) {
   const titleText = () => `${code} · ${area ? 'Haftalık kapanış' : ivDef(iv)?.[2] || ''}`;
   const chart = lib.init(host, { locale: 'tr-TR', timezone: 'Europe/Istanbul', styles: styles(opts.colors(), area, ''), formatter: { formatDate, formatBigNumber },
     thousandsSeparator: { sign: '.', format: trNumber } });
+  try { chart.subscribeAction('onVisibleRangeChange', () => { try { queueSpan(); } catch { } }); } catch { }
   // The library makes its canvas holder focusable with tabindex="1", which jumps the page's tab order (WCAG 2.4.3);
   // 0 keeps it reachable by keyboard in document order. It also had no name and its inline outline hid the page's
   // focus ring: named here, and the inline outline is dropped so :focus-visible shows.
@@ -664,9 +683,13 @@ async function mount(box, opts) {
   };
   const day = t => new Date(t).toLocaleDateString('tr-TR', { timeZone: 'UTC' });
   const touch = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  // Footer span follows scrolling and zooming (one update per frame).
+  let spanQueued = false;
+  const showSpan = () => { let vr = null; try { vr = chart.getVisibleRange(); } catch { } info.textContent = spanText(data, vr); };
+  const queueSpan = () => { if (spanQueued) return; spanQueued = true; (typeof requestAnimationFrame === 'function' ? requestAnimationFrame : f => setTimeout(f, 16))(() => { spanQueued = false; showSpan(); }); };
   function count() {
     const n = chart.getOverlays().length, d = ivDef(iv), first = data[0].timestamp, end = data[data.length - 1].timestamp;
-    info.textContent = `${day(first)} – ${day(end)}`;
+    showSpan();
     const how = touch ? 'Araç için kalem düğmesine dokunun, sonra grafikte noktalara dokunun. Çizime dokunup renk ve kalınlığını değiştirin. Parmakla kaydırın, iki parmakla yakınlaşın; bir muma basılı tutunca değerleri görünür.'
       : 'Soldan araç seçip grafiğe tıklayın; çizime tıklayıp rengini, kalınlığını değiştirin, sürükleyerek taşıyın, sağ tıkla silin. Fareyle yakınlaşın, sürükleyerek kaydırın.';
     const what = d[4] ? `${data.length} ${d[2].toLowerCase()} (Türkiye saati), ${day(first)} – ${day(end)}. Gün içi çubuklar Yahoo Finance’tan${intra?.[d[4]]?.d || intra?.date ? ', ' + day(Date.parse(intra[d[4]]?.d || intra.date)) + ' seansına kadar' : ''}; 15 dakikalık çubuklar son 60 günü, saatlik çubuklar son yılı kapsar. Kapanış seansı çubuğu yalnızca son gün için var; önceki günlerin son mumu sürekli işlemin son fiyatıyla biter, resmi kapanıştan biraz farklı olabilir. Hacim sürekli işlem hacmidir; açılış ve kapanış seansınınki dahil değil, Yahoo’nun ilk saatlik çubuğunda hacim yok.`
@@ -772,7 +795,7 @@ async function mount(box, opts) {
   };
 }
 
-const ProChart = { placeMarks, MARK_KIND, LIB, TOOLS, IVS, FAV, RANGES, SWATCH, formatDate, formatBigNumber, MAIN, SUB, toBars, closeBars, intraBars, groupIntra, aggregate, rangeStart, rangeInterval, trNumber, alpha, styles, drawStyle, drawStyles, cleanDrawings, loadDrawings, saveDrawings, precision, mount };
+const ProChart = { spanText, placeMarks, MARK_KIND, LIB, TOOLS, IVS, FAV, RANGES, SWATCH, formatDate, formatBigNumber, MAIN, SUB, toBars, closeBars, intraBars, groupIntra, aggregate, rangeStart, rangeInterval, trNumber, alpha, styles, drawStyle, drawStyles, cleanDrawings, loadDrawings, saveDrawings, precision, mount };
 if (typeof window !== 'undefined') window.ProChart = ProChart;
 if (typeof module !== 'undefined') module.exports = ProChart;
 })();

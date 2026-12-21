@@ -305,8 +305,15 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
 - Seen live, open: the 1G footer shows the intraday file's span (28.09–21.12) rather than the visible session, and
   the first time label on the left edge is clipped.
 
+### Round 15 (2026-12-21): chart footer dates
+- Chart line colour: no change needed. The chart already takes the theme's accent (`proColors` reads `--accent`,
+  Carbon blue in both themes); the "amber accent" note dated from the earlier palette.
+- The footer under the chart showed the span of the loaded series (1G read 28.09–21.12, the whole 60-day 15-minute
+  file). It now shows the dates on screen and follows scrolling and zooming (`spanText`, prochart.js; one update per
+  frame; one intraday session shows its first and last bar time). 1G keeps the previous session's last bars at the
+  left edge, so it reads 18.12.2026 – 21.12.2026: what is drawn. Tests in prochart.test.cjs. sw v27.
+- The clipped label at the left edge is the library's day tick ("21.12") drawn at the pane border; left as is.
+
 ### Next, in order
-1. Chart line colour from a theme token (the library's blue against the amber accent).
-2. 1G footer range and clipped first time label on the intraday chart.
-3. Screen-reader pass (NVDA / VoiceOver wording of the snapshot, palette results and the map's text alternative).
-3. Verify after the next scheduled runs: intraday 1sa / 15dk live, the six new benchmark series in the strip.
+1. Screen-reader pass (NVDA / VoiceOver wording of the snapshot, palette results and the map's text alternative).
+2. After the Saturday price-history run: the six new benchmark series in the strip (intraday 1sa / 15dk verified live 21.12).

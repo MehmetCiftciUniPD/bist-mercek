@@ -211,3 +211,19 @@ assert.equal(P.rangeInterval('1y', long, 500, { m: true, h: true }), 'day');
   assert.equal(P.placeMarks([], [{ d: '2026-11-04', k: 'F' }]).size, 0);
 }
 console.log('prochart tests passed');
+
+// Footer span: the bars on screen, clamped; one intraday session shows its first and last bar time (Istanbul)
+{
+  const D = d => ({ timestamp: Date.parse(d + 'T00:00:00Z') });
+  const days = [D('2026-12-15'), D('2026-12-16'), D('2026-12-17'), D('2026-12-18')];
+  assert.equal(P.spanText(days, null), '15.12.2026 – 18.12.2026', 'no range: whole series');
+  assert.equal(P.spanText(days, { realFrom: 1, realTo: 3 }), '16.12.2026 – 17.12.2026', 'to is exclusive');
+  assert.equal(P.spanText(days, { realFrom: -5, realTo: 40 }), '15.12.2026 – 18.12.2026', 'clamped to the data');
+  assert.equal(P.spanText(days, { from: 2, to: 3 }), '17.12.2026', 'one day');
+  assert.equal(P.spanText(days, { realFrom: 3, realTo: 1 }), '15.12.2026 – 18.12.2026', 'empty range falls back to all');
+  const T = s => ({ timestamp: Date.parse(s) });
+  const bars = [T('2026-12-18T15:00:00Z'), T('2026-12-21T07:00:00Z'), T('2026-12-21T12:15:00Z'), T('2026-12-21T15:00:00Z')];
+  assert.equal(P.spanText(bars, { realFrom: 1, realTo: 4 }), '21.12.2026 10:00 – 18:00', 'one session: Istanbul times');
+  assert.equal(P.spanText(bars, null), '18.12.2026 – 21.12.2026', 'several sessions: days');
+  assert.equal(P.spanText([], null), '');
+}
