@@ -185,7 +185,7 @@ function styles(c, area = false, title = '') {
       tooltip: { showRule: 'always', showType: 'standard', title: { show: true, template: title, color: c.ink || c.muted, size: 13, weight: '600' },
         legend: { template: legend, color: c.muted, size: 12, defaultValue: '—' } },
     },
-    indicator: { tooltip: { showRule: 'always', title: { color: c.muted, size: 11 }, legend: { color: c.muted, size: 11 } },
+    indicator: { tooltip: { showRule: 'always', title: { color: c.muted, size: 11 }, legend: { color: c.muted, size: 11, defaultValue: '—' } },
       bars: [{ upColor: alpha(up, 0.5), downColor: alpha(down, 0.5), noChangeColor: alpha(c.muted, 0.5) }] },
     xAxis: axis, yAxis: axis,
     separator: { color: c.line, size: 1 },
@@ -294,7 +294,9 @@ async function mount(box, opts) {
   const volume = () => {
     const fig = [{ key: 'volume', title: '', type: 'bar', baseValue: 0,
       styles: ({ data }) => { const x = data.current; return { color: alpha(!x || x.close === x.open ? opts.colors().muted : x.close > x.open ? TV.up : TV.down, 0.5) }; } }];
-    return { shortName: 'Hacim', calcParams: [], figures: fig, regenerateFigures: () => fig };
+    // A day without a volume stays without one (the library would count it as 0).
+    return { shortName: 'Hacim', calcParams: [], figures: fig, regenerateFigures: () => fig,
+      calc: list => list.map(x => ({ open: x.open, close: x.close, ...(typeof x.volume === 'number' ? { volume: x.volume } : {}) })) };
   };
   const panes = {}, on = new Set();
   const setInd = (k, want) => {
