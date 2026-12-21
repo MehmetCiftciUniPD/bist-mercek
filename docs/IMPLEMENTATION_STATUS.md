@@ -1716,3 +1716,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - Round 2026-12-21 15:21 UTC: health 33/34 (CNBC-e late at the publisher, known); all analyses runs green. AI analyses get figures in Turkish format; sector names checked and kept as the source publishes them (distinct industries).
 - Released 20261221-152254 (AI figures in Turkish format); live smoke passed; rollback `bash research/rollback.sh 20261221-152254`.
 - Round 2026-12-21 18:21 UTC: health 32/34 (closes waiting for the running close job; CNBC-e late at the publisher). Keyboard pass: chart canvas holder named and its focus ring restored; price block kept (not a duplicate live).
+- Released 20261221-200005 (chart canvas named, focus ring; sw v26); live smoke passed after the smoke pages blocked service workers (a worker fetch skips page.route); intraday 1G/15dk live; rollback `bash research/rollback.sh 20261221-200005`.

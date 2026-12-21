@@ -297,8 +297,16 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   looked like a duplicate in a local build without live.json.
 - Checked live: the market strip still has 4 series (the six added ones come with the Saturday price-history run;
   the change shipped after the last one). intraday/THYAO.json is 404 until the close run writes it.
+- Released 20261221-200005 (sw v26); rollback `bash research/rollback.sh 20261221-200005`. The close run then wrote
+  intraday/THYAO.json: live, 1G opens on 15-minute bars of today's session and 1sa/15dk are offered.
+- The live smoke failed on its own "no intraday file" case once the file existed: the service worker fetched it, and
+  a worker's fetch skips Playwright's page.route. The smoke pages now block service workers (as its other context
+  already did); live smoke passed after that.
+- Seen live, open: the 1G footer shows the intraday file's span (28.09–21.12) rather than the visible session, and
+  the first time label on the left edge is clipped.
 
 ### Next, in order
 1. Chart line colour from a theme token (the library's blue against the amber accent).
-2. Screen-reader pass (NVDA / VoiceOver wording of the snapshot, palette results and the map's text alternative).
+2. 1G footer range and clipped first time label on the intraday chart.
+3. Screen-reader pass (NVDA / VoiceOver wording of the snapshot, palette results and the map's text alternative).
 3. Verify after the next scheduled runs: intraday 1sa / 15dk live, the six new benchmark series in the strip.

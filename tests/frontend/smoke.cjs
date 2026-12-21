@@ -19,7 +19,8 @@ function smcFixture() {
 (async () => {
   const b = await chromium.launch();
   for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
-    const p = await b.newPage({ viewport: vp });
+    // Service workers blocked: a worker's own fetch skips page.route, so the routed test files below would not apply.
+    const p = await b.newPage({ viewport: vp, serviceWorkers: 'block' });
     p.on('pageerror', e => fail(`${name}: page error ${e.message}`));
     await p.goto(BASE + '/');
     await p.waitForSelector('#register tbody tr', { timeout: 20000 });
