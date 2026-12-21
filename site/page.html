@@ -639,6 +639,10 @@ body.v-list.has-strip .idx { visibility: hidden; }
 .file-head > div > h2 + p { display: inline; margin-left: 10px; }
 .file > p.note, .file > .note { max-width: 90ch; }
 .file .tabs { position: sticky; top: -18px; z-index: 6; background: var(--surface); }
+.tabid { display: none; position: sticky; left: 0; z-index: 1; flex: 0 0 auto; align-items: center; align-self: stretch; gap: 7px; padding: 0 14px 0 0; margin-right: 8px; background: var(--surface); border-right: 1px solid color-mix(in srgb, var(--muted) 50%, transparent); white-space: nowrap; font-size: 13px; line-height: 1; }
+.tabid small { color: var(--muted); font-size: 11.5px; }
+.file.stuck .tabid { display: inline-flex; }
+@media (max-width: 600px) { .tabid small { display: none; } }
 .side .views .madp-nav { color: var(--ink2); }
 .side .views .madp-nav:hover { color: var(--ink); background: var(--sunk); }
 .fbar .fback { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 6px; }
@@ -653,7 +657,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
   .split:hover::after, .split:focus-visible::after { opacity: 1; background: var(--accent); }
   .split:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .ws-focus .fbar { position: sticky; top: -14px; z-index: 8; background: var(--bg); padding: 8px 0; margin: -14px 0 10px; border-bottom: 1px solid var(--line); }
-  .ws-focus .file .tabs { top: 40px; }
+  .ws-focus .file .tabs { top: 40px; box-shadow: 0 -10px 0 var(--surface); }
   .ws-focus .file { display: grid; grid-template-columns: minmax(300px, max-content) minmax(0, 1fr); column-gap: 40px; align-items: start; }
   .ws-focus .file > * { grid-column: 1 / -1; }
   .ws-focus .file > .file-head { grid-column: 1; }
@@ -2692,6 +2696,7 @@ function loadDetail(r) {
     })
     .catch(() => { delete DETAIL[r.c]; return false; }));
 }
+let headSeen = null;
 function renderFile(r) {
   const el = $('file');
   if (aiAbort) { aiAbort.abort(); aiAbort = null; }
@@ -2717,7 +2722,11 @@ function renderFile(r) {
   const TABS = [['ozet', 'Özet'], ['file', 'Mali tablolar'], ['score', 'Skor kartı'], ['deger', 'Değerleme'], ['quant', 'Quant', quantPanel], ['kap', 'KAP olayları', kapPanel],
     ['inst', 'Kurumlar', instPanel], ['smc', 'Smart money'], ['risk', 'Risk', riskPanel]].filter(t => t.length < 3 || t[2]);
   if (!TABS.some(t => t[0] === state.tab)) state.tab = 'ozet';
-  const head = html + `<div class="tabs" role="tablist" aria-label="Şirket dosyası">${TABS.map(([k, label]) => `<button class="tab" type="button" role="tab" id="tabBtn-${k}" aria-controls="tab-${k}" data-tab="${k}">${label}${k === 'risk' && riskPanel.includes('class="risk') ? ' <span class="dot" aria-hidden="true"></span>' : ''}</button>`).join('')}</div>`;
+  // Compact identity for the sticky tab bar (workspace.js idLine), shown once the header has scrolled away.
+  const dd = m.priceDate ? `${m.priceDate.slice(8, 10)}.${m.priceDate.slice(5, 7)}` : '';
+  const idq = lp ? { p: lp.p, chg: lp.chg, delayed: !lp.closed, time: lp.time, date: dd } : has(r.px) ? { p: r.px, chg: has(r.rt) ? r.rt : null, date: dd } : null;
+  const tabId = typeof Workspace !== 'undefined' ? `<span class="tabid" aria-hidden="true">${Workspace.idLine(r.c, idq)}</span>` : '';
+  const head = html + `<div class="tabs" role="tablist" aria-label="Şirket dosyası">${tabId}${TABS.map(([k, label]) => `<button class="tab" type="button" role="tab" id="tabBtn-${k}" aria-controls="tab-${k}" data-tab="${k}">${label}${k === 'risk' && riskPanel.includes('class="risk') ? ' <span class="dot" aria-hidden="true"></span>' : ''}</button>`).join('')}</div>`;
   html = '';
   let ozet = `<div id="proBox"${has(r.px) ? ' class="hold"' : ''}></div><div id="priceBox"></div><div id="perfBox"></div><div id="alarmBox"></div>`;
   if (h) {
@@ -2755,6 +2764,14 @@ function renderFile(r) {
   }
   const panel = (k, body) => TABS.some(t => t[0] === k) ? `<div id="tab-${k}" role="tabpanel" aria-labelledby="tabBtn-${k}" tabindex="0">${body}</div>` : '';
   el.innerHTML = `${head}${panel('ozet', ozet)}${panel('file', `<div id="tabFile">${html}</div>`)}${panel('score', `<div id="tabScore">${scoreHtml(r)}</div>`)}${panel('deger', `<div id="valBox">${waiting ? '<p class="note">Yükleniyor…</p>' : valuationHtml(r)}</div>`)}${panel('quant', quantPanel)}${panel('kap', kapPanel)}${panel('inst', instPanel)}${panel('smc', '<div id="tabSmc"><p class="note">Yükleniyor…</p></div>')}${panel('risk', riskPanel)}`;
+  // The sticky tab bar carries the company line once the header is out of view (scrolled in the file or the page).
+  if (headSeen) { headSeen.disconnect(); headSeen = null; }
+  el.classList.remove('stuck');
+  const fh = el.querySelector('.file-head');
+  if (fh && typeof IntersectionObserver !== 'undefined') {
+    headSeen = new IntersectionObserver(es => el.classList.toggle('stuck', !es[es.length - 1].isIntersecting && el.getClientRects().length > 0));
+    headSeen.observe(fh);
+  }
   showTab();
   loadPrice(r);
   loadSmc(r);

@@ -1,7 +1,7 @@
 // Workspace helpers (site/static/workspace.js): stored preferences, splitter keys, previous / next company.
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), vm = require('node:vm');
-const context = { module: { exports: {} }, Math, JSON, Number, Object, Array };
+const context = { module: { exports: {} }, Math, JSON, Number, Object, Array, String, Intl };
 vm.createContext(context);
 vm.runInContext(fs.readFileSync(require.resolve('../../site/static/workspace.js'), 'utf8'), context);
 const W = context.module.exports;
@@ -44,3 +44,11 @@ assert.equal(W.readPrefs(null, 1920).split, W.SPLIT.def);
 assert.equal(W.readPrefs({ split: 0.6 }, 1440).split, 0.6);
 assert.equal(W.keySplit(0.6, 'Enter', 1280), W.SPLIT.narrow);
 console.log('workspace tests passed');
+
+// Sticky company line: delayed price says so with its time; a close says its date; no price, no numbers.
+assert.equal(W.idLine('ASELS', { p: 354.25, chg: -0.8, delayed: true, time: '14:32' }),
+  '<b>ASELS</b> <span class="num">354,25</span> <span class="num down">−%0,80</span> <small>gecikmeli 14:32</small>');
+assert.match(W.idLine('ASELS', { p: 354.25, chg: 1.5, date: '18.12' }), /\+%1,50.*18\.12 kapanışı/);
+assert.equal(W.idLine('X<', null), '<b>X&lt;</b>');
+assert.equal(W.idLine('TERA', { p: 10, chg: null, date: '18.12' }), '<b>TERA</b> <span class="num">10,00</span> <small>18.12 kapanışı</small>');
+console.log('idLine tests passed');

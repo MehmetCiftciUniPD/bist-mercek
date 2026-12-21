@@ -76,6 +76,13 @@ function smcFixture() {
     // Stock file: header, statement history from co/<CODE>.json, AI text from ai/<CODE>.json.
     await p.goto(BASE + '/#THYAO');
     await p.waitForTimeout(2500);
+    // Sticky tab bar carries the company line only once the header has scrolled away (workspace.js idLine).
+    if (await p.evaluate(() => document.getElementById('file').classList.contains('stuck'))) fail(`${name}: company line shown while the header is in view`);
+    await p.evaluate(() => { document.getElementById('file').scrollTop = 1200; window.scrollTo(0, 1600); });
+    await p.waitForTimeout(400);
+    const idl = await p.evaluate(() => document.getElementById('file').classList.contains('stuck') && document.querySelector('#file .tabid')?.textContent);
+    if (!idl || !idl.includes('THYAO')) fail(`${name}: sticky tab bar has no company line after scrolling (${idl})`);
+    await p.evaluate(() => { document.getElementById('file').scrollTop = 0; window.scrollTo(0, 0); });
     await p.click('#file .tab[data-tab="file"]');   // statement history lives in the "Mali tablolar" tab
     const file = await p.locator('#file').innerText();
     if (!file.includes('THYAO')) fail(`${name}: THYAO file did not open`);

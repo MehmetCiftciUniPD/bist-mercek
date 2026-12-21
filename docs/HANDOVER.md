@@ -11,6 +11,7 @@ Newest entry first. Each agent adds an entry when it finishes a piece of work.
 - `#viewList[data-boot]` is `visibility:hidden` until `renderStrip()` has run (every path removes it: no rows, no
   module, data load failure). `#proBox.hold` keeps the chart's height while it loads; removed on mount, no series or
   no bars. Do not drop these without measuring CLS (both were the cause of 0.1–0.3).
+- `.file.stuck` (IntersectionObserver on `.file-head`, `headSeen`) shows `.tabid` (`Workspace.idLine`) in the sticky tabs.
 
 ## 2026-12-21 · Claude Code · UI 2.0 Phase 1: workspace modes
 

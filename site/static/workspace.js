@@ -96,6 +96,22 @@ function mountWorkspace(opts) {
   return { setMode, opened, step, setRail, mode: () => mode, prefs: () => ({ ...prefs }), paint };
 }
 
-const Workspace = { WS_KEY, MODES, SPLIT, defSplit, clampSplit, readPrefs, keySplit, neighbour, mountWorkspace };
+// Compact company line for the sticky tab bar, shown once the file's header has scrolled away: code, price, change
+// and what the price is (delayed at a time, or a dated close). q: { p, chg, delayed, time, date }; missing values stay out.
+function idLine(code, q) {
+  const e = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fin = v => typeof v === 'number' && Number.isFinite(v);
+  const n = (v, d) => new Intl.NumberFormat('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+  let out = `<b>${e(code)}</b>`;
+  if (q && fin(q.p)) {
+    out += ` <span class="num">${n(q.p, 2)}</span>`;
+    if (fin(q.chg)) out += ` <span class="num ${q.chg > 0 ? 'up' : q.chg < 0 ? 'down' : ''}">${q.chg > 0 ? '+' : q.chg < 0 ? '−' : ''}%${n(Math.abs(q.chg), 2)}</span>`;
+    const when = q.delayed ? (q.time ? `gecikmeli ${q.time}` : 'gecikmeli') : q.date ? `${q.date} kapanışı` : '';
+    if (when) out += ` <small>${e(when)}</small>`;
+  }
+  return out;
+}
+
+const Workspace = { WS_KEY, MODES, SPLIT, defSplit, clampSplit, readPrefs, keySplit, neighbour, mountWorkspace, idLine };
 if (typeof module !== 'undefined') module.exports = Workspace;
 if (typeof window !== 'undefined') window.Workspace = Workspace;

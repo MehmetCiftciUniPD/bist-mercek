@@ -141,10 +141,12 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   list, not before it. Live DOM is about 42,000 elements (the tape and delayed prices); virtualisation stays Phase 5.
   The six new series appear after the next Saturday run (until then the strip names them as not yet arrived).
 
+- Sticky company line (after the release): once the file's header has scrolled away, the sticky tab bar starts with
+  the code, price, change and what the price is ("gecikmeli 14:32" or "18.12 kapanışı"); `Workspace.idLine`, tested.
+
 ### Next, in order
-1. Phase 2 rest: sticky compact company header with the last update time.
-2. Phase 3: column chooser and presets (Genel Bakış … Temettü) over existing fields only; weekly / monthly / YTD
+1. Phase 3: column chooser and presets (Genel Bakış … Temettü) over existing fields only; weekly / monthly / YTD
    columns (`wk`, `mo`, `ytd` exist); price sparklines from `prices/` on visible rows only; command palette (Ctrl+K).
-3. Phase 3: treemap heatmap (market-cap weighted, percentile colour clip stated on the page).
-4. Phase 4: comparison up to five companies; "Veri ve Metodoloji" fold; chart markers (KAP statement dates, splits).
-5. Phase 5: list virtualisation, phone bottom nav (Piyasa, İzleme, Ara, Portföy, Menü), Mercek palette.
+2. Phase 3: treemap heatmap (market-cap weighted, percentile colour clip stated on the page).
+3. Phase 4: comparison up to five companies; "Veri ve Metodoloji" fold; chart markers (KAP statement dates, splits).
+4. Phase 5: list virtualisation, phone bottom nav (Piyasa, İzleme, Ara, Portföy, Menü), Mercek palette.
