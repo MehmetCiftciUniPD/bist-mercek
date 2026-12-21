@@ -591,6 +591,20 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 .tm-scale { display: inline-flex; align-items: center; gap: 6px; }
 .tm-scale i { display: inline-block; width: 140px; height: 10px; background: linear-gradient(90deg, color-mix(in srgb, var(--neg) 55%, var(--sunk)), var(--sunk), color-mix(in srgb, var(--pos) 55%, var(--sunk))); border: 1px solid var(--line); }
 .tm-sw { display: inline-block; width: 14px; height: 10px; vertical-align: -1px; margin-right: 4px; border: 1px solid var(--line); background: repeating-linear-gradient(135deg, var(--sunk) 0 3px, var(--surface) 3px 6px); }
+/* Veri ve yöntem (provenance.js): a closed fold at the end of Özet. */
+details.prov { margin: 24px 0 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+details.prov summary { cursor: pointer; font: 600 14px var(--display); color: var(--ink); min-height: 44px; display: flex; align-items: center; gap: 6px; }
+details.prov summary::before { content: '▸'; color: var(--ink2); } details.prov[open] summary::before { content: '▾'; }
+details.prov summary::-webkit-details-marker { display: none; } details.prov summary { list-style: none; }
+details.prov summary small { font: 400 12.5px var(--body); color: var(--ink2); }
+details.prov summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.prov-l { margin: 10px 0 8px; display: grid; }
+.prov-l > div { display: grid; grid-template-columns: minmax(130px, 34%) 1fr; gap: 2px 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.prov-l dt { font-size: 13.5px; color: var(--ink); }
+.prov-l dd { margin: 0; font-size: 13.5px; }
+.prov-l dd .num { margin-left: 6px; font: 12.5px var(--mono); color: var(--ink2); white-space: nowrap; }
+.prov-l dd small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--ink2); }
+@media (max-width: 480px) { .prov-l > div { grid-template-columns: 1fr; } .prov-l dd .num { display: block; margin: 2px 0 0; } }
 .heat-sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
 .heat-sort:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .heat-sort:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -849,6 +863,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="columns.js"></script>
 <script src="palette.js"></script>
 <script src="heatmap.js"></script>
+<script src="provenance.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1027,6 +1042,25 @@ function insiderHtml(r) {
     return `<li><span class="num">${esc(new Date(x.date).toLocaleDateString('tr-TR'))}</span> · ${who ? esc(who) + ' · ' : ''}${side} adet${has(x.price) ? ` · ${N2.format(x.price)} TL` : ''}${has(x.endPct) ? ` · payı %${N2.format(x.endPct)}` : ''}${x.off ? ' · borsa dışı' : ''} <a href="${esc(x.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a>${!who && x.text ? `<details><summary class="dash">Bildirim metni</summary><small style="display:block">${esc(x.text)}…</small></details>` : ''}</li>`;
   };
   return `<div class="risk soft" style="border-color:${net > 0 ? 'var(--good)' : net < 0 ? 'var(--bad)' : 'var(--line)'}"><b style="color:${net > 0 ? 'var(--good)' : net < 0 ? 'var(--bad)' : 'var(--ink2)'}">Yönetici ve hakim ortak işlemleri</b><p style="margin:2px 0 6px">Son 30 günde net ${net > 0 ? `<b class="up">${N0.format(net)} adet alış</b>` : net < 0 ? `<b class="down">${N0.format(-net)} adet satış</b>` : 'işlem yok'}${net && has(p) ? ` (bugünkü fiyatla yaklaşık ${N1.format(Math.abs(net) * p / 1e6)} mn TL)` : ''}.</p><ul>${r.ins.slice(0, 8).map(line).join('')}</ul>${r.insN > 8 ? `<small>Toplam ${r.insN} işlem satırı; en yeni 8'i gösteriliyor.</small>` : ''}<small>KAP "Pay Alım Satım Bildirimi" kayıtlarından; adet nominal TL'dir. Bir şirketin başka bir şirketin paylarındaki işlemi, payı alınan şirkette gösterilir.</small></div>`;
+}
+// "Veri ve yöntem" at the end of Özet (provenance.js): each block's source, date and limits; rows without a named
+// source are left out.
+const METHOD_URL = 'https://github.com/MehmetCiftciUniPD/bist-mercek/blob/main/docs/METHODOLOGY.md';
+function provHtml(r, h, lp) {
+  if (typeof Provenance === 'undefined') return '';
+  const m = DATA.meta, b = m.broker || {}, rep = r.rep;
+  return Provenance.html([
+    { what: 'Son kapanış, piyasa değeri, F/K, PD/DD', source: 'İş Yatırım', url: m.priceSource, asOf: m.priceDate, note: m.priceFetchedAt ? `Alındığı an: ${Provenance.day(m.priceFetchedAt)}.` : '' },
+    lp && !lp.closed && { what: 'Gecikmeli fiyat', source: 'Yahoo Finance', asOf: lp.time, note: 'Yaklaşık 15 dakika gecikmeli; resmî kapanış değildir.' },
+    rep && { what: `Son mali tablo (${rep.year} ${rep.rule || ''})`.replace(' )', ')'), source: 'KAP bildirimi', url: rep.url, asOf: rep.date, note: 'Yayımlandığı günün ertesinden itibaren kullanılır.' },
+    h && { what: 'Mali tablo geçmişi', source: 'İş Yatırım şirket kartı', url: h.src || m.historySource, note: 'Her dönem kendi raporundaki tutarla; 2023’ten beri TMS 29 uygulandığı için yıllar arası artışın bir kısmı fiyat etkisidir.' },
+    r.snap?.src && { what: 'KAP dönem özeti', source: 'KAP', url: r.snap.src, note: r.snap.prov || '' },
+    r.dc && { what: 'Veri güveni', source: 'Mercek hesabı', note: `${r.dc.s}/100${r.dc.r?.length ? '. ' + r.dc.r.join('; ') : ''}; yatırım puanı değildir.` },
+    r.br && { what: 'Aracı kurum görüşleri', source: 'İş Yatırım', url: b.sources?.isy, asOf: b.fetchedAt, note: 'Konsensüs: Yahoo Finance.' },
+    r.tk && { what: 'Kurumsal takas', source: 'QNB Invest raporu (Foreks)', url: m.takas?.url, asOf: r.tk.date || m.takas?.date, note: 'Raporun görseli OCR ile okundu.' },
+    r.fh && { what: 'Fonlardaki pay', source: 'Fonoloji (fon portföy raporları)', url: m.holdings?.source, note: `Tahmini lot; raporlar ${m.holdings?.reports || ''}${m.holdings?.sourceUpdated ? `; kaynağın güncellemesi ${m.holdings.sourceUpdated}` : ''}.` },
+    { what: 'Şirket listesi', source: 'KAP Pazarlar', url: m.universeSource, asOf: m.universeDate },
+  ].filter(Boolean), METHOD_URL);
 }
 const CMP_MAX = 5;   // a sixth company replaces the first one added
 let CMP = store.get('mercek.compare', []).slice(-CMP_MAX);
@@ -2999,7 +3033,8 @@ function renderFile(r) {
   } else {
     html += `<h3>2026/9 resmî özet</h3><p class="note">${waiting ? (r.detailFailed ? 'Yüklenemedi.' : 'Yükleniyor…') : 'Bu şirketin 2026 dokuz aylık tablosu KAP özetinde henüz yok.'}</p>`;
   }
-  const panel = (k, body) => TABS.some(t => t[0] === k) ? `<div id="tab-${k}" role="tabpanel" aria-labelledby="tabBtn-${k}" tabindex="0">${body}</div>` : '';
+  ozet += provHtml(r, h, lp);
+  const panel = (k, body) => TABS.some(t => t[0] === k) ? `<div id="tab-${k}\" role="tabpanel" aria-labelledby="tabBtn-${k}" tabindex="0">${body}</div>` : '';
   el.innerHTML = `${head}${panel('ozet', ozet)}${panel('file', `<div id="tabFile">${html}</div>`)}${panel('score', `<div id="tabScore">${scoreHtml(r)}</div>`)}${panel('deger', `<div id="valBox">${waiting ? '<p class="note">Yükleniyor…</p>' : valuationHtml(r)}</div>`)}${panel('quant', quantPanel)}${panel('kap', kapPanel)}${panel('inst', instPanel)}${panel('smc', '<div id="tabSmc"><p class="note">Yükleniyor…</p></div>')}${panel('risk', riskPanel)}`;
   // The sticky tab bar carries the company line once the header is out of view (scrolled in the file or the page).
   if (headSeen) { headSeen.disconnect(); headSeen = null; }

@@ -1699,3 +1699,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - UI 2.0 Phase 3 (2026-12-21): market map in Sektörler (heatmap.js): market-value areas by sector, change colour clipped and stated, missing hatched.
 - UI 2.0 Phase 4 (2026-12-21): comparison up to five companies with categorical series colours.
 - Released 20261221-091011 (market map, comparison up to five); live smoke passed; rollback `bash research/rollback.sh 20261221-091011`.
+- UI 2.0 Phase 4 (2026-12-21): Veri ve yöntem fold in the company file (provenance.js): source, date and limit per data block.

@@ -195,6 +195,15 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
 - Released 20261221-091011 (market map, five-way comparison; undo `bash research/rollback.sh 20261221-091011`); live smoke
   passed after Pages caught up (first run hit the previous build), sw.js `bilanco-v18`.
 
+### Round 6 (2026-12-21): Veri ve yöntem
+- `site/static/provenance.js` (test `provenance.test.cjs`): a closed fold at the end of Özet lists each block of the
+  file with its source (https links only), date and limit: close and multiples (İş Yatırım, time fetched), delayed
+  price (Yahoo, not an official close), latest statement (KAP notice, used from the next day), statement history,
+  KAP period summary, data confidence (not an investment score), broker views, institutional custody (OCR),
+  fund holdings (estimated lots), company list (KAP Pazarlar); a row without a named source is left out. Links the
+  method document. Design review applied (count in the summary, 44 px summary, dates on their own line on phones,
+  the fund source's own date string moved to the note).
+
 ### Next, in order
-1. Phase 4: "Veri ve Metodoloji" fold; chart markers (KAP statement dates, splits).
+1. Phase 4: chart markers (KAP statement dates, splits).
 2. Phase 5: list virtualisation, phone bottom nav (Piyasa, İzleme, Ara, Portföy, Menü), Mercek palette.

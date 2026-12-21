@@ -138,6 +138,12 @@ function smcFixture() {
     const idl = await p.evaluate(() => document.getElementById('file').classList.contains('stuck') && document.querySelector('#file .tabid')?.textContent);
     if (!idl || !idl.includes('THYAO')) fail(`${name}: sticky tab bar has no company line after scrolling (${idl})`);
     await p.evaluate(() => { document.getElementById('file').scrollTop = 0; window.scrollTo(0, 0); });
+    // Veri ve yöntem (provenance.js): every row names a source; links are https; the method document is linked.
+    const prov = await p.evaluate(() => { const d = document.querySelector('#tab-ozet details.prov'); return d && { n: d.querySelectorAll('.prov-l > div').length,
+      empty: [...d.querySelectorAll('.prov-l dd')].filter(dd => !dd.querySelector('.src')?.textContent.trim()).length,
+      bad: [...d.querySelectorAll('a')].filter(a => !a.href.startsWith('https://')).length, method: /yöntem belgesi/.test(d.textContent) }; });
+    if (!prov) fail(`${name}: THYAO has no Veri ve yöntem fold`);
+    else if (prov.n < 4 || prov.empty || prov.bad || !prov.method) fail(`${name}: Veri ve yöntem fold incomplete ${JSON.stringify(prov)}`);
     await p.click('#file .tab[data-tab="file"]');   // statement history lives in the "Mali tablolar" tab
     const file = await p.locator('#file').innerText();
     if (!file.includes('THYAO')) fail(`${name}: THYAO file did not open`);

@@ -2,6 +2,10 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-21 · Claude Code · UI 2.0 Phase 4: Veri ve yöntem
+- `provHtml(r, h, lp)` in page.html passes facts to `Provenance.html`; add a row there when a new data block enters
+  the company file (what, source, https url, date, limit). Rows without `source` are dropped by design.
+
 ## 2026-12-21 · Claude Code · UI 2.0 Phase 3: market map
 - `heatmap.js` lays out; page.html `drawTmap()` draws `#tmBox` (absolute divs, `data-open` opens the company) and
   redraws on width change (ResizeObserver). Period clips live in `Heatmap.PERIODS`; wording in `TM_WHAT`.
