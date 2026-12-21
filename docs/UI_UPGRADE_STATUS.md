@@ -286,6 +286,7 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
 - AI analyses (`research/ai-analyses.py`): figures go to the model in Turkish format (975.710,7) with a rule to write
   them so; test in `tests/test_ai_refresh.py`. Existing texts change as each company is re-analysed (new period).
   The live analysis prompt in page.html already used Turkish formatting.
+- Released 20261221-152254 (undo `bash research/rollback.sh 20261221-152254`); live smoke with axe passed.
 
 ### Next, in order
 1. Company file: merge "Fiyat, son 5 yıl" (TL / dollar / BIST 100 views) into the technical chart as a comparison

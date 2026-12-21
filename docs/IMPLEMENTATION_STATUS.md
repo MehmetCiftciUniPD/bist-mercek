@@ -1714,3 +1714,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - UI 2.0 Phase 5 (2026-12-21): performance measured live within budget; Smart money tab drawn on first open (13,800 fewer elements per company file).
 - Released 20261221-130902 (Smart money tab on demand); live smoke passed; 29,700 elements (was 43,500); rollback `bash research/rollback.sh 20261221-130902`.
 - Round 2026-12-21 15:21 UTC: health 33/34 (CNBC-e late at the publisher, known); all analyses runs green. AI analyses get figures in Turkish format; sector names checked and kept as the source publishes them (distinct industries).
+- Released 20261221-152254 (AI figures in Turkish format); live smoke passed; rollback `bash research/rollback.sh 20261221-152254`.
