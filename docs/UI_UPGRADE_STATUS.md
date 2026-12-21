@@ -203,6 +203,8 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   fund holdings (estimated lots), company list (KAP Pazarlar); a row without a named source is left out. Links the
   method document. Design review applied (count in the summary, 44 px summary, dates on their own line on phones,
   the fund source's own date string moved to the note).
+- Released 20261221-093711 (Veri ve yöntem; undo `bash research/rollback.sh 20261221-093711`); live smoke passed,
+  sw.js `bilanco-v19`.
 
 ### Next, in order
 1. Phase 4: chart markers (KAP statement dates, splits).
