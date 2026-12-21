@@ -45,7 +45,7 @@ at 1920/1440/1024/390 px of the local build (no console errors).
 | Company logo | Veri yok | No permitted logo source chosen; ticker fallback only. |
 | Configurable columns, order, widths, presets, multi-sort, density | Round 3 (columns, order, presets) | Widths, multi-sort and density not done. |
 | Price sparklines | Kısmen | Net-income spark only. |
-| Virtualised table | Eksik | 607 rows render in full (acceptable now; measure). |
+| Virtualised table | Eksik (ölçüldü) | 607 rows render and sort in 50–90 ms; not needed for the budget (Round 12). |
 
 ### 6. Company research
 | Requirement | Status | Notes |
@@ -75,7 +75,7 @@ at 1920/1440/1024/390 px of the local build (no console errors).
 | Logo, favicon, app icon | Kısmen | `icon.svg`, PNG icons and manifest exist. |
 | Mobile bottom nav | Kısmen | Hisseler, Akış, Haftalık, Faktörler, Menü (brief asks Piyasa, İzleme, Ara, Portföy, Menü). |
 | Bottom-sheet filters, sticky company header on phone | Kısmen | Filter panel is a side sheet. |
-| Performance budget measured | Eksik | |
+| Performance budget measured | Round 1, Round 12 | LCP 0.8–1.6 s, CLS ≈ 0.01, sort 50–90 ms live. |
 
 ## Rounds
 
@@ -266,6 +266,15 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   chart's IntersectionObserver used the viewport as root, so its 600 px head start never reached inside the file
   pane, which scrolls on its own. Fixed by observing within the pane (sw.js `bilanco-v24`).
 - Released 20261221-125005 (undo `bash research/rollback.sh 20261221-125005`); live smoke with axe passed.
+
+### Round 12 (2026-12-21): Phase 5 performance pass
+- Live, before (published build 20261221-125005, Playwright Chromium, two runs): list at 1440 px LCP 1.40–1.64 s,
+  CLS 0.009; company file LCP 1.42–1.54 s; phone list LCP 0.76–0.89 s, CLS 0.011; sorting 607 rows 46–86 ms (INP
+  proxy). All within the budget (LCP < 2.5 s, INP < 200 ms, CLS < 0.1). The page held 43,500 elements: the list
+  26,200 (607 rows × 42), the open company file 15,800, of which 13,800 were the hidden Smart money tab's SVG chart.
+- The Smart money tab is now drawn the first time it is opened (smoke test: not drawn before, drawn after).
+- List virtualisation not done: the list renders in 50–90 ms and stays searchable with the browser's find; revisit
+  if the universe grows or a slower device fails the INP budget.
 
 ### Next, in order
 1. Phase 4: company research layout review.

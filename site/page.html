@@ -3315,8 +3315,13 @@ function loadSigBox(r) {
   });
 }
 const smcGet = r => smcCache[r.c] || (smcCache[r.c] = fetch(`smc/${r.c}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
+// The Smart money tab draws a candle chart of ~13,000 SVG nodes: drawn when the tab is first opened, not with the
+// file (smc/<CODE>.json is fetched anyway for the technical chart's daily candles).
 function loadSmc(r) {
-  smcGet(r).then(x => { if (selected === r && $('tabSmc')) $('tabSmc').innerHTML = smcHtml(r, x); });
+  const box = $('tabSmc');
+  if (!box || box.dataset.drawn || state.tab !== 'smc') return;
+  box.dataset.drawn = '1';
+  smcGet(r).then(x => { if (selected === r && $('tabSmc') === box) box.innerHTML = smcHtml(r, x); });
 }
 function smcHtml(r, x) {
   if (!x) return `<p class="note">Bu şirket için günlük fiyat verisi doğrulanamadığından Smart Money okuması yapılmadı.</p>`;
@@ -3715,6 +3720,7 @@ function showTab() {
     if (a.left < b.left + 24 || a.right > b.right - 24) bar.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2);
   }
   if (state.tab === 'ozet' && selected) renderAlarmBox(selected);
+  if (state.tab === 'smc' && selected) loadSmc(selected);
 }
 
 // --- Claude analysis -------------------------------------------------------

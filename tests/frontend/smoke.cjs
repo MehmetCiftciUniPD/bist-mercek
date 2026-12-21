@@ -269,6 +269,16 @@ function smcFixture() {
       const w = await p.evaluate(() => document.documentElement.scrollWidth);
       if (w > vp.width) fail(`${name}: drawing chart scrolls sideways (${w}px)`);
     } catch (e) { fail(`${name}: drawing chart did not open (${e.message.split('\n')[0]})`); }
+    // Smart money tab (synthetic smc file): drawn only when opened, then it holds the candle chart.
+    {
+      const before = await p.evaluate(() => document.querySelectorAll('#tabSmc svg').length);
+      await p.click('#file .tab[data-tab="smc"]');
+      await p.waitForSelector('#tabSmc .smc svg', { timeout: 10000 }).catch(() => {});
+      const after = await p.evaluate(() => document.querySelectorAll('#tabSmc .smc svg rect').length);
+      if (before) fail(`${name}: Smart money chart drawn before its tab was opened`);
+      if (after < 20) fail(`${name}: Smart money tab not drawn when opened (${after} candles)`);
+      await p.click('#file .tab[data-tab="ozet"]');
+    }
     // Workspace (workspace.js, desktop): Tablo gives the list the width, a row opens Odak, Escape returns with the
     // list where it was, the menu folds to icons, and the choice survives a reload.
     if (name === 'desktop') {
