@@ -180,7 +180,19 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
 - Released 20261221-084449 (palette, price line; undo `bash research/rollback.sh 20261221-084449`); live smoke passed
   (opens THYAO and the Risk view from the palette, price lines load), sw.js `bilanco-v17`, `palette.js` 200.
 
+### Round 5 (2026-12-21): market map
+- `site/static/heatmap.js` (test `heatmap.test.cjs`): squarified treemap (Bruls, Huizing, van Wijk 2000) at the top
+  of Sektörler. Area = market value (`mc`), grouped by sector; colour = change for Günlük / 1 hafta / 1 ay / Yılbaşı,
+  clipped at ±5 / 10 / 20 / 60 % (stated in the legend). The day's change follows the list's rule (delayed price or
+  the close; without live.json the last close); week, month and year to date are İş Yatırım's closes. A missing
+  change is hatched and counted ("Veri yok"), never zero; a company without a market value is left out and counted.
+  Click opens the company. The map is aria-hidden; a hidden sentence points to the sector table and the list.
+  Design review: dark tint capped at 50% (text ≥ 4.5:1), a code is shown only when it fits, a readout line under the
+  map names the tile under the pointer, 44 px period buttons on touch screens. Open: sector names come from the source
+  in mixed forms ("İnşaat- Taahhüt", three electricity labels); normalising them belongs in `research/`.
+- Comparison up to five companies (was three); a sixth replaces the first. Series colours are Carbon categorical
+  (`--k1`…`--k5`, no green or red, which mean up and down on this site).
+
 ### Next, in order
-1. Phase 3: treemap heatmap (market-cap weighted, percentile colour clip stated on the page).
-2. Phase 4: comparison up to five companies; "Veri ve Metodoloji" fold; chart markers (KAP statement dates, splits).
-3. Phase 5: list virtualisation, phone bottom nav (Piyasa, İzleme, Ara, Portföy, Menü), Mercek palette.
+1. Phase 4: "Veri ve Metodoloji" fold; chart markers (KAP statement dates, splits).
+2. Phase 5: list virtualisation, phone bottom nav (Piyasa, İzleme, Ara, Portföy, Menü), Mercek palette.

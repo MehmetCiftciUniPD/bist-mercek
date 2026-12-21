@@ -53,6 +53,17 @@ function smcFixture() {
       await p.keyboard.press('Escape');
       await p.selectOption('#colView', 'genel');
       if (!await p.locator('#register th[data-k="pe"]').count() || await p.locator('#register th[data-k="beta1"]').count()) fail('column view: overview did not come back');
+      // Market map (heatmap.js): Sektörler draws a tile per company with a market value; a tile opens the company.
+      await p.evaluate(() => document.querySelector('[data-view="sectors"]').click());
+      await p.waitForSelector('#tmBox .tm-t', { timeout: 8000 }).catch(() => fail('market map: no tiles in Sektörler'));
+      const tm = await p.evaluate(() => ({ n: document.querySelectorAll('#tmBox .tm-t').length, leg: document.getElementById('tmLeg')?.textContent || '' }));
+      if (tm.n < 100) fail(`market map: ${tm.n} tiles`);
+      if (!/Alan: piyasa değeri/.test(tm.leg) || !/%5 ve üstü/.test(tm.leg)) fail('market map: legend does not state area and colour clip');
+      await p.click('[data-tmp="ytd"]');
+      if (!/%60 ve üstü/.test(await p.locator('#tmLeg').innerText())) fail('market map: period switch did not change the clip');
+      const tcode = await p.locator('#tmBox .tm-t').first().getAttribute('data-open');
+      await p.locator('#tmBox .tm-t').first().click();
+      await p.waitForFunction(c => location.hash === '#' + c, tcode, { timeout: 5000 }).catch(() => fail('market map: a tile did not open its company'));
       // Command palette (palette.js): Ctrl+K, a company code opens its file; a column view runs from it; Esc closes.
       await p.keyboard.press('Control+K');
       await p.waitForSelector('#pal[open]', { timeout: 3000 }).catch(() => fail('palette: Ctrl+K did not open it'));
@@ -70,6 +81,16 @@ function smcFixture() {
       if (await p.locator('#pal[open]').count()) fail('palette: Esc did not close it');
       if (!await p.evaluate(() => document.body.classList.contains('open'))) fail('palette: Esc also closed the company file');
       await p.selectOption('#colView', 'genel');
+      // Comparison: up to five companies, each with its own series colour; a sixth replaces the first.
+      const six = await p.evaluate(() => [...document.querySelectorAll('#register tbody tr[data-c]')].slice(0, 6).map(tr => tr.dataset.c));
+      await p.evaluate(() => document.querySelector('[data-view="compare"]').click());
+      for (const c of six) { await p.fill('#cmpInput', c); await p.click('#cmpForm button[type=submit]'); }
+      const heads = await p.locator('#viewCompare thead .legend-dot').count();
+      if (heads !== 5) fail(`comparison: ${heads} companies, expected 5`);
+      if (await p.locator(`#viewCompare thead th:has-text("${six[0]}")`).count()) fail('comparison: the sixth company did not replace the first');
+      const colours = await p.locator('#viewCompare thead .legend-dot').evaluateAll(ds => new Set(ds.map(d => getComputedStyle(d).backgroundColor)).size);
+      if (colours !== 5) fail(`comparison: ${colours} distinct colours for 5 companies`);
+      await p.evaluate(() => { localStorage.removeItem('mercek.compare'); document.querySelector('[data-view="list"]').click(); });
       // Filter panel: every filter's count equals the list count when it is the only one on; a tag appears and
       // removing it clears the filter.
       await p.click('#fOpen');

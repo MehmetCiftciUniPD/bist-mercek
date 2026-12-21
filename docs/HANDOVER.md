@@ -2,6 +2,10 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-21 · Claude Code · UI 2.0 Phase 3: market map
+- `heatmap.js` lays out; page.html `drawTmap()` draws `#tmBox` (absolute divs, `data-open` opens the company) and
+  redraws on width change (ResizeObserver). Period clips live in `Heatmap.PERIODS`; wording in `TM_WHAT`.
+
 ## 2026-12-21 · Claude Code · UI 2.0 Phase 3: command palette
 - `site/static/palette.js` ranks; page.html builds the items on every open (`palBuild`: commands, `#side [data-view]`
   sections, `Columns.PRESETS`, `SCREENS`, rows) and runs the chosen item's `run`. A new section, preset or filter

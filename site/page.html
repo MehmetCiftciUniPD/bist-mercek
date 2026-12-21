@@ -12,6 +12,8 @@
   --ink: #161616; --ink2: #525252; --muted: #6f6f6f; --violet: #8a3ffc; --line: #e0e0e0; --line-strong: #8d8d8d;
   --accent: #0f62fe; --accent-hover: #0043ce; --accent-ink: #ffffff; --accent-soft: #d0e2ff; --focus: #0f62fe;
   --pos: #198038; --neg: #da1e28; --info: #0043ce;
+  /* Series colours for comparisons (Carbon categorical; no green or red, which mean up and down here). */
+  --k1: #6929c4; --k2: #1192e8; --k3: #005d5d; --k4: #9f1853; --k5: #b28600;
   --warn-bg: #fcf4d6; --warn-ink: #483700; --warn-line: #f1c21b;
   --good: #198038; --good-bg: #defbe6; --bad: #da1e28; --bad-bg: #fff1f1;
   --display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -24,6 +26,7 @@
   --ink: #f4f4f4; --ink2: #c6c6c6; --muted: #a8a8a8; --violet: #be95ff; --line: #393939; --line-strong: #6f6f6f;
   --accent: #78a9ff; --accent-hover: #a6c8ff; --accent-ink: #161616; --accent-soft: #001d6c; --focus: #ffffff;
   --pos: #42be65; --neg: #ff8389; --info: #4589ff;
+  --k1: #a56eff; --k2: #33b1ff; --k3: #08bdba; --k4: #ff7eb6; --k5: #d2a106;
   --warn-bg: #302400; --warn-ink: #f1c21b; --warn-line: #8e6a00;
   --good: #42be65; --good-bg: #022d0d; --bad: #ff8389; --bad-bg: #2d0709;
   color-scheme: dark;
@@ -559,6 +562,35 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 :root[data-theme=light] .heatmap td.heat { --heat-max: 32%; }
 .heatmap td.hp { background: color-mix(in srgb, var(--pos) calc(var(--a) * var(--heat-max)), var(--surface)); }
 .heatmap td.hn { background: color-mix(in srgb, var(--neg) calc(var(--a) * var(--heat-max)), var(--surface)); }
+/* Market map (heatmap.js): area = market value, colour = change, clipped; ink text on a tint (contrast ≥ 4.5). */
+.tmap { margin: 8px 0 24px; }
+.tm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 8px; }
+.tm-head h3 { margin: 0; }
+.tm-per { display: inline-flex; border: 1px solid var(--line); background: var(--surface); }
+.tm-per button { background: none; border: 0; padding: 6px 12px; font: 500 13px var(--body); color: var(--ink2); cursor: pointer; min-height: 32px; }
+.tm-per button + button { border-left: 1px solid var(--line); }
+.tm-per button:hover { color: var(--ink); background: var(--sunk); }
+.tm-per button[aria-pressed=true] { background: var(--sunk); color: var(--ink); box-shadow: inset 0 -2px var(--accent); }
+.tm-per button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.tm-box { position: relative; width: 100%; background: var(--bg); overflow: hidden; --tm-max: 50%; }
+:root[data-theme=light] .tm-box { --tm-max: 60%; }
+.tm-t { position: absolute; box-sizing: border-box; border: 1px solid var(--bg); overflow: hidden; cursor: pointer; padding: 3px 5px; color: var(--ink); line-height: 1.2; font-size: 12px; background: var(--sunk); }
+.tm-t.hp { background: color-mix(in srgb, var(--pos) calc(var(--a) * var(--tm-max)), var(--sunk)); }
+.tm-t.hn { background: color-mix(in srgb, var(--neg) calc(var(--a) * var(--tm-max)), var(--sunk)); }
+.tm-t.hx { background: repeating-linear-gradient(135deg, var(--sunk) 0 4px, var(--surface) 4px 8px); color: var(--ink2); }
+.tm-t:hover { outline: 2px solid var(--ink); outline-offset: -2px; z-index: 2; }
+.tm-read { min-height: 1.5em; margin: 6px 0 0; font: 12.5px var(--mono); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tm-leg p { margin: 0; flex-basis: 100%; }
+@media (pointer: coarse) { .tm-per button { min-height: 44px; } }
+.tm-t b { display: block; font: 600 12px var(--mono); white-space: nowrap; }
+.tm-t span { display: block; font: 11px var(--mono); white-space: nowrap; }
+.tm-t.lg { padding: 6px 8px; } .tm-t.lg b { font-size: 15px; } .tm-t.lg span { font-size: 12.5px; }
+.tm-s { position: absolute; box-sizing: border-box; border: 1px solid var(--line-strong); pointer-events: none; z-index: 1; }
+.tm-s > span { position: absolute; pointer-events: auto; left: 0; top: 0; right: 0; height: 16px; padding: 0 5px; font-size: 11px; line-height: 16px; color: var(--ink2); background: var(--surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tm-leg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; font-size: 12px; color: var(--ink2); }
+.tm-scale { display: inline-flex; align-items: center; gap: 6px; }
+.tm-scale i { display: inline-block; width: 140px; height: 10px; background: linear-gradient(90deg, color-mix(in srgb, var(--neg) 55%, var(--sunk)), var(--sunk), color-mix(in srgb, var(--pos) 55%, var(--sunk))); border: 1px solid var(--line); }
+.tm-sw { display: inline-block; width: 14px; height: 10px; vertical-align: -1px; margin-right: 4px; border: 1px solid var(--line); background: repeating-linear-gradient(135deg, var(--sunk) 0 3px, var(--surface) 3px 6px); }
 .heat-sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
 .heat-sort:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .heat-sort:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -816,6 +848,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="marketstrip.js"></script>
 <script src="columns.js"></script>
 <script src="palette.js"></script>
+<script src="heatmap.js"></script>
 <script>
 (() => {
 'use strict';
@@ -995,9 +1028,10 @@ function insiderHtml(r) {
   };
   return `<div class="risk soft" style="border-color:${net > 0 ? 'var(--good)' : net < 0 ? 'var(--bad)' : 'var(--line)'}"><b style="color:${net > 0 ? 'var(--good)' : net < 0 ? 'var(--bad)' : 'var(--ink2)'}">Yönetici ve hakim ortak işlemleri</b><p style="margin:2px 0 6px">Son 30 günde net ${net > 0 ? `<b class="up">${N0.format(net)} adet alış</b>` : net < 0 ? `<b class="down">${N0.format(-net)} adet satış</b>` : 'işlem yok'}${net && has(p) ? ` (bugünkü fiyatla yaklaşık ${N1.format(Math.abs(net) * p / 1e6)} mn TL)` : ''}.</p><ul>${r.ins.slice(0, 8).map(line).join('')}</ul>${r.insN > 8 ? `<small>Toplam ${r.insN} işlem satırı; en yeni 8'i gösteriliyor.</small>` : ''}<small>KAP "Pay Alım Satım Bildirimi" kayıtlarından; adet nominal TL'dir. Bir şirketin başka bir şirketin paylarındaki işlemi, payı alınan şirkette gösterilir.</small></div>`;
 }
-let CMP = store.get('mercek.compare', []);
+const CMP_MAX = 5;   // a sixth company replaces the first one added
+let CMP = store.get('mercek.compare', []).slice(-CMP_MAX);
 function toggleCompare(code) {
-  CMP = CMP.includes(code) ? CMP.filter(c => c !== code) : [...CMP, code].slice(-3);
+  CMP = CMP.includes(code) ? CMP.filter(c => c !== code) : [...CMP, code].slice(-CMP_MAX);
   store.set('mercek.compare', CMP);
   document.querySelectorAll(`.cmp-add[data-cmp]`).forEach(b => b.setAttribute('aria-pressed', CMP.includes(b.dataset.cmp)));
   $('cmpCount').textContent = CMP.length ? `(${CMP.length})` : '';
@@ -1192,15 +1226,71 @@ function renderSectors() {
     live && ['Günün en iyileri', x => `<td class="l">${codeBtns(x.best)}</td>`, 'l'],
   ].filter(Boolean);
   $('viewSectors').innerHTML = `<h2>Sektörler</h2><p class="note">Ortanca değerler; çarpanlarda yalnızca pozitif değerler sayılır. Sektör adına tıklayınca liste o sektöre süzülür.</p>
-    ${sectorHeat(groups, med)}<h3>Sektör tablosu</h3>
+    ${tmapShell()}${sectorHeat(groups, med)}<h3>Sektör tablosu</h3>
     <div class="scroll"><table class="ledger"><thead><tr>${cols.map(([h, , l]) => `<th${l ? ' class="l"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${list.map(x => `<tr>${cols.map(([, td]) => td(x)).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('viewSectors').querySelectorAll('[data-heat]').forEach(b => b.onclick = () => { heatSort = b.dataset.heat; renderSectors(); });
+  drawTmap();
 }
+// Market map (heatmap.js) above the sector table: every company with a market value, grouped by sector. The day's
+// change follows the list's rule (delayed price or the close; no live.json: the last close); week, month and
+// year to date are İş Yatırım's closes. A missing change is hatched, never drawn as zero.
+let tmPeriod = 'chg', tmWidth = 0, tmRO = null;
+const TM_WHAT = { chg: 'günlük değişim', wk: '1 haftalık değişim', mo: '1 aylık değişim', ytd: 'yılbaşından beri değişim' };
+function tmapShell() {
+  if (typeof Heatmap === 'undefined') return '';
+  return `<section class="tmap" aria-labelledby="tmTitle"><div class="tm-head"><h3 id="tmTitle">Piyasa haritası</h3><div class="tm-per" role="group" aria-label="Dönem">${Heatmap.PERIODS.map(([k, l]) => `<button type="button" data-tmp="${k}" aria-pressed="${k === tmPeriod}">${l}</button>`).join('')}</div></div>`
+    + `<p class="sr" id="tmNote"></p><div class="tm-box" id="tmBox" aria-hidden="true"></div><p class="tm-read" id="tmRead" aria-hidden="true"></p><div class="tm-leg" id="tmLeg"></div></section>`;
+}
+function tmChange(r, k) {
+  if (k === 'chg') return LIVE_PX?.prices ? livePrice(r)?.chg ?? null : has(r.rt) ? r.rt : null;
+  return has(r[k]) ? r[k] : null;
+}
+function drawTmap() {
+  const box = $('tmBox'); if (!box || typeof Heatmap === 'undefined') return;
+  const W = Math.floor(box.clientWidth); if (!W) return;
+  tmWidth = W;
+  const H = W < 600 ? Math.round(Math.max(480, W * 1.6)) : Math.round(Math.min(640, Math.max(380, W * 0.52)));
+  const [, label, clip] = Heatmap.PERIODS.find(p => p[0] === tmPeriod);
+  const items = rows.map(r => ({ code: r.c, name: r.sn || r.n, sector: r.s, mc: r.mc, chg: tmChange(r, tmPeriod) }));
+  const L = Heatmap.layout(items, W, H);
+  const pct = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}%${N1.format(Math.abs(v))}`;
+  box.style.height = H + 'px';
+  box.innerHTML = L.tiles.map(t => {
+    const a = Heatmap.tone(t.chg, clip), cls = a === null ? 'hx' : a > 0 ? 'hp' : a < 0 ? 'hn' : '';
+    const big = t.w >= 120 && t.h >= 64, show = t.w >= t.code.length * (big ? 9.2 : 7.4) + 10 && t.h >= 22, two = show && t.h >= (big ? 50 : 36);
+    const title = `${t.code} · ${t.name} · ${t.sector || 'Diğer'} · ${label}: ${t.chg === null ? 'veri yok' : pct(t.chg)} · piyasa değeri ${money(t.mc)} TL`;
+    return `<div class="tm-t ${cls}${big ? ' lg' : ''}" data-open="${esc(t.code)}" title="${esc(title)}" style="left:${t.x.toFixed(1)}px;top:${t.y.toFixed(1)}px;width:${t.w.toFixed(1)}px;height:${t.h.toFixed(1)}px${a ? `;--a:${Math.abs(a).toFixed(2)}` : ''}">`
+      + (show ? `<b>${esc(t.code)}</b>${two ? `<span>${t.chg === null ? '—' : pct(t.chg)}</span>` : ''}` : '') + '</div>';
+  }).join('') + L.sectors.map(s => `<div class="tm-s" style="left:${s.x.toFixed(1)}px;top:${s.y.toFixed(1)}px;width:${s.w.toFixed(1)}px;height:${s.h.toFixed(1)}px">${s.head ? `<span title="${esc(s.name)} · ${s.n} şirket">${esc(s.name)}</span>` : ''}</div>`).join('');
+  const lp = rows.map(livePrice), delayed = lp.filter(x => x && !x.closed);
+  const day = DATA.meta.priceDate ? new Date(DATA.meta.priceDate + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }) : '';
+  const basis = tmPeriod === 'chg' ? (delayed.length ? `gecikmeli fiyat (${delayed.map(x => x.time).sort().pop()}), ${day} kapanışına göre` : `${day} kapanışı, önceki kapanışa göre`)
+    : `İş Yatırım ${day} kapanışı`;
+  const none = L.tiles.filter(t => t.chg === null).length;
+  $('tmLeg').innerHTML = `<span class="tm-scale">−%${clip} ve altı <i></i> +%${clip} ve üstü</span>${none ? `<span><span class="tm-sw"></span>Veri yok (${N0.format(none)})</span>` : ''}`
+    + `<p>Alan: piyasa değeri. Renk: ${esc(TM_WHAT[tmPeriod])} (${esc(basis)}).</p><p>${N0.format(L.tiles.length)} şirket${L.missing ? `; piyasa değeri olmayan ${N0.format(L.missing)} şirket haritada yok` : ''}. Şirketi açmak için kutuya ${W < 600 ? 'dokunun' : 'tıklayın'}.</p>`;
+  $('tmRead').textContent = '';
+  $('tmNote').textContent = `Piyasa haritası: ${L.tiles.length} şirketin ${TM_WHAT[tmPeriod]}, piyasa değeriyle orantılı alanlarda. Aynı veriler aşağıdaki sektör tablosunda ve listede.`;
+  if (!tmRO && typeof ResizeObserver !== 'undefined') {
+    tmRO = new ResizeObserver(() => { const b = $('tmBox'); if (b && Math.abs(Math.floor(b.clientWidth) - tmWidth) > 4) requestAnimationFrame(drawTmap); });
+  }
+  if (tmRO) { tmRO.disconnect(); tmRO.observe(box); }
+}
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest?.('#tmBox .tm-t'); const out = $('tmRead');
+  if (t && out) out.textContent = t.title;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-tmp]'); if (!b) return;
+  tmPeriod = b.dataset.tmp;
+  for (const x of document.querySelectorAll('[data-tmp]')) x.setAttribute('aria-pressed', String(x === b));
+  drawTmap();
+});
 
-const CMP_COLORS = ['var(--pos)', 'var(--neg)', '#7a5cd6'];
+const CMP_COLORS = ['var(--k1)', 'var(--k2)', 'var(--k3)', 'var(--k4)', 'var(--k5)'];
 function renderCompare() {
   const list = CMP.map(c => rows.find(r => r.c === c)).filter(Boolean);
-  let html = `<h2>Karşılaştır</h2><form class="alarm" id="cmpForm"><label for="cmpInput">Hisse ekle</label><input id="cmpInput" list="cmpCodes" placeholder="Kod, örn. THYAO" autocomplete="off"><datalist id="cmpCodes">${rows.map(r => `<option value="${esc(r.c)}">`).join('')}</datalist><button class="primary" type="submit">Ekle</button><span class="note" style="margin:0">En fazla 3 hisse. Şirket dosyasındaki "Karşılaştır" düğmesiyle de eklenir.</span></form>`;
+  let html = `<h2>Karşılaştır</h2><form class="alarm" id="cmpForm"><label for="cmpInput">Hisse ekle</label><input id="cmpInput" list="cmpCodes" placeholder="Kod, örn. THYAO" autocomplete="off"><datalist id="cmpCodes">${rows.map(r => `<option value="${esc(r.c)}">`).join('')}</datalist><button class="primary" type="submit">Ekle</button><span class="note" style="margin:0">En fazla 5 hisse; altıncı eklenince ilk eklenen çıkar. Şirket dosyasındaki "Karşılaştır" düğmesiyle de eklenir.</span></form>`;
   if (!list.length) { $('viewCompare').innerHTML = html + '<p class="note">Henüz hisse seçilmedi.</p>'; return; }
   const v = r => r.sc?.val || {};
   const metrics = [
