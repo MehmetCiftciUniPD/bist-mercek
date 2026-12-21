@@ -248,7 +248,17 @@ table { border-collapse: collapse; width: 100%; }
 .pc-sym b { font: 600 14px var(--body); color: var(--ink); } .pc-sym small { font-size: 11px; color: var(--muted); }
 .pc-iv { display: flex; gap: 1px; padding-right: 6px; margin-right: 2px; border-right: 1px solid var(--line); }
 .pc-iv button { min-width: 36px; }
-.pc-ind { position: relative; }
+.pc-ind, .pc-ivm { position: relative; }
+/* Interval menu: every interval, grouped (Dakika, Saat, Gün, hafta, ay); on a phone it is the only interval control. */
+.pc-ivm summary { list-style: none; cursor: pointer; display: none; align-items: center; gap: 2px; padding: 5px 6px; font: 600 13px var(--body); color: var(--ink2); user-select: none; }
+.pc-ivm summary::-webkit-details-marker { display: none; }
+.pc-ivm summary svg { width: 14px; height: 14px; }
+.pc-ivm:not(.pc-on) summary .pc-ivc:empty + svg { margin: 0; }
+.pc-ivm summary:hover, .pc-ivm[open] summary { background: var(--sunk); color: var(--ink); }
+.pc-ivm.pc-on summary { color: var(--accent); }
+.pc-iv + .pc-ivm summary { display: inline-flex; }
+.pc-iv + .pc-ivm:not(.pc-on) .pc-ivc { display: none; }
+.pc-ivl { min-width: 190px; }
 .pc-ind summary { list-style: none; cursor: pointer; padding: 5px 10px; font: 500 13px var(--body); color: var(--ink2); user-select: none; }
 .pc-ind summary::-webkit-details-marker { display: none; }
 .pc-ind summary:hover, .pc-ind[open] summary { background: var(--sunk); color: var(--ink); }
@@ -259,7 +269,20 @@ table { border-collapse: collapse; width: 100%; }
 .pc-menu button[aria-pressed=true]::after { content: "✓"; float: right; margin-left: 12px; }
 .pc-mh { margin: 6px 14px 2px; font-size: 11px; color: var(--muted); text-transform: none; }
 .pc-gap { flex: 1; }
-.pc-body { display: flex; min-height: 0; }
+.pc-body { display: flex; min-height: 0; position: relative; }
+.pc-drawt { display: none; }
+/* Edit bar of the selected drawing, floating at the foot of the chart (the legend stays readable at the top). */
+.pc-ed { position: absolute; z-index: 40; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 3px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 4px 14px rgb(0 0 0 / .22); white-space: nowrap; }
+.pc-ed[hidden], .pc-pal[hidden] { display: none; }
+.pc-ed button { min-width: 34px; min-height: 32px; display: grid; place-items: center; }
+.pc-ed .pc-cl i { display: block; width: 18px; height: 18px; background: var(--sw, #2962ff); outline: 1px solid var(--ink2); outline-offset: 2px; }
+.pc-ed button[aria-pressed=true] { background: var(--sunk); color: var(--accent); }
+.pc-pal { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 4px 14px rgb(0 0 0 / .22); }
+.pc .pc-pal .pc-sw { width: 26px; height: 26px; min-width: 0; min-height: 0; padding: 0; background: var(--sw); border: 2px solid var(--surface); outline: 1px solid var(--line); }
+.pc .pc-pal .pc-sw[aria-pressed=true] { outline: 2px solid var(--ink); background: var(--sw); }
+.pc-ed .pc-w { font: 12px var(--mono); min-width: 44px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+.pc-ed svg { display: block; }
 .pc-draw { display: flex; flex-direction: column; gap: 1px; padding: 4px 3px; border-right: 1px solid var(--line); overflow-y: auto; max-height: calc(560px + var(--pc-extra, 0px)); scrollbar-width: none; }
 .pc-draw button { padding: 6px; display: grid; place-items: center; }
 .pc-draw .pc-clear { margin-top: auto; }
@@ -287,6 +310,12 @@ html.pc-noscroll, html.pc-noscroll body { overflow: hidden; }
   .pc-sym { padding-right: 6px; } .pc-iv button { min-width: 30px; padding: 5px 6px; } .pc-ind summary { padding: 5px 7px; }
   .pc-bot button { padding: 4px 6px; } .pc-info { display: none; } .pc-bot .pc-scale[data-scale=percentage] { margin-left: auto; }
   .pc-sym small, .pc-indt { display: none; } .pc-top { gap: 0; padding: 3px 4px; } .pc-fs { padding: 5px 6px; }
+  /* Phone: intervals from their menu, drawing bar behind the pencil button (the chart keeps the full width). */
+  .pc-iv { display: none; } .pc-iv + .pc-ivm summary, .pc-ivm summary { display: inline-flex; } .pc-iv + .pc-ivm .pc-ivc, .pc-iv + .pc-ivm:not(.pc-on) .pc-ivc { display: inline; }
+  .pc-drawt { display: grid; place-items: center; padding: 5px 6px; }
+  .pc-ivm summary, .pc-ind summary, .pc-drawt, .pc-fs { min-height: 40px; } .pc-bot button { min-height: 36px; }
+  .pc .pc-pal .pc-sw { width: 32px; height: 32px; }
+  .pc-draw { display: none; } .pc.pc-drawon .pc-draw { display: flex; }
 }
 .alarm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .alarm input, .alarm select { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 6px 8px; }
@@ -379,7 +408,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .ai-foot { color: var(--muted); font-size: 12px; margin-top: 10px; }
 .mkt { display: flex; border: 1px solid var(--line); border-radius: 0; overflow: hidden; font-size: 12px; flex: 0 0 auto; }
 .mkt a { padding: 3px 8px; color: var(--ink2); text-decoration: none; }
-.mkt a[aria-current] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.mkt a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px var(--accent); }
 .mkt a:not([aria-current]):hover { color: var(--ink); background: var(--line); }
 .vform { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 14px; margin: 10px 0 14px; }
 .vf { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
@@ -433,10 +462,10 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 }
 /* Phones keep the bottom bar under an open stock file. */
 @media (max-width: 899px) { body.open .file { bottom: var(--bnav-h); padding-bottom: 24px; } }
-@media (min-width: 761px) and (max-width: 1699px) { .hide-m { display: none; } }
-/* Wide screens: the list box is 736-1186 px while all columns need ~1680 px. Columns drop by priority as the box
-   narrows (container query; .register is a container only from 1700 px, so the rules above keep working below). */
-@media (min-width: 1700px) { .register { container: reg / inline-size; } }
+@media (min-width: 761px) and (max-width: 1179px) { .hide-m { display: none; } }
+/* Wide screens: the list box is 340 px to the whole width (splitter, Tablo mode) while all columns need ~1680 px.
+   Columns drop by priority as the box narrows (container query; .register is a container from 1180 px). */
+@media (min-width: 1180px) { .register { container: reg / inline-size; } }
 @container reg (max-width: 1679px) { .cq9 { display: none; } }
 @container reg (max-width: 1483px) { .cq8 { display: none; } }
 @container reg (max-width: 1277px) { .cq7 { display: none; } }
@@ -515,9 +544,84 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
   .heatmap td.l { max-width: 104px; white-space: normal; }
   .heatmap .hm-n { display: none; }
 }
+/* Workspace (workspace.js): icon rail, Terminal / Tablo / Odak modes, splitter between the list and the file. */
+.side .vi { flex: 0 0 auto; margin-right: 10px; color: var(--muted); align-self: center; }
+.side .views button .lbl, .side .madp-nav .lbl, .railbtn .lbl { flex: 1 1 auto; }
+.side .views .madp-nav { display: flex; align-items: center; text-decoration: none; }
+.side .views button[aria-selected=true] .vi, .side .views button:hover .vi { color: var(--accent); }
+.railbtn, .wsw, .fbar, .split { display: none; }
+@media (min-width: 900px) {
+  .side { display: flex; flex-direction: column; padding-bottom: 0; }
+  .railbtn { display: flex; align-items: center; margin-top: auto; padding: 10px 14px; width: 100%; background: none; border: 0; border-top: 1px solid var(--line); color: var(--muted); cursor: pointer; font: 500 13px var(--body); text-align: left; }
+  .railbtn:hover { color: var(--ink); background: var(--sunk); }
+  .ws-rail { --side-w: 52px; }
+  .ws-rail .side { overflow-x: hidden; }
+  .ws-rail .side h2 { height: 1px; margin: 10px 12px; padding: 0; background: var(--line); overflow: hidden; color: transparent; }
+  .ws-rail .side .lbl, .ws-rail .side .num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ws-rail .side .views button, .ws-rail .side .views .madp-nav, .ws-rail .railbtn { justify-content: center; padding: 9px 0; }
+  .ws-rail .side .vi { margin: 0; }
+  .ws-rail .railbtn .vi { transform: scaleX(-1); }
+}
+@media (min-width: 1180px) {
+  .wsw { display: inline-flex; border: 1px solid var(--line); background: var(--surface); }
+  .wsw button { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 6px 10px; font: 500 13px var(--body); color: var(--ink2); cursor: pointer; }
+  .wsw button + button { border-left: 1px solid var(--line); }
+  .wsw button:hover:not(:disabled) { color: var(--ink); background: var(--sunk); }
+  .wsw button[aria-pressed=true] { background: var(--sunk); color: var(--ink); box-shadow: inset 0 -2px var(--accent); }
+  .wsw button:disabled { opacity: .45; cursor: not-allowed; }
+  .desk { grid-template-columns: minmax(340px, calc(var(--split, .524) * 100% - 6px)) 12px minmax(380px, 1fr); gap: 0; }
+  .split { display: block; align-self: stretch; position: relative; cursor: col-resize; touch-action: none; }
+  .split::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; transform: translateX(-50%); }
+  .split:hover::before, .split:focus-visible::before, .ws-dragging .split::before { width: 3px; background: var(--accent); }
+  .split:focus-visible { outline: none; }
+  .ws-dragging, .ws-dragging * { cursor: col-resize !important; user-select: none; }
+  .ws-screener .desk, .ws-focus .desk { grid-template-columns: minmax(0, 1fr); }
+  .ws-screener .split, .ws-screener .file, .ws-focus .split, .ws-focus .register, .ws-focus #facts, .ws-focus #controls { display: none; }
+  .ws-focus .fbar { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; }
+  .fbar .iconbtn { display: grid; place-items: center; padding: 5px 7px; }
+  .fpos { font: 12.5px var(--mono); color: var(--muted); margin-left: auto; padding-right: 6px; }
+  .ws-focus .file { position: static; max-height: none; overflow: visible; padding: 20px 24px; }
+  .ws-focus .pc-chart { height: calc(max(560px, 100dvh - 380px) + var(--pc-extra, 0px)); }
+  .ws-focus .pc-draw { max-height: calc(max(560px, 100dvh - 380px) + var(--pc-extra, 0px)); }
+}
+/* Research tabs: one line; more tabs than room scroll sideways, with a fade on the side that has more. */
+.tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs.more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+.tab[data-tab=file], .tab[data-tab=kap] { margin-left: 10px; position: relative; }
+.tab[data-tab=file]::before, .tab[data-tab=kap]::before { content: ""; position: absolute; left: -6px; top: 10px; bottom: 10px; width: 1px; background: var(--line); }
+/* Design review (UI 2.0 Phase 1). */
+.register.no-chg th[data-k=chg], .register.no-chg td.chg { display: none; }
+@media (max-width: 1179px) { .ws-fbtn { display: none; } }
+.file-head h2 { font-size: 26px; }
+.file-head > div > h2 { display: inline-flex; align-items: baseline; vertical-align: baseline; }
+.file-head > div > h2 + p { display: inline; margin-left: 10px; }
+.file > p.note, .file > .note { max-width: 90ch; }
+.file .tabs { position: sticky; top: -18px; z-index: 6; background: var(--surface); }
+.side .views .madp-nav { color: var(--ink2); }
+.side .views .madp-nav:hover { color: var(--ink); background: var(--sunk); }
+.fbar .fback { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 6px; }
+.fpos b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+.pc { container: pc / inline-size; }
+@container pc (max-width: 660px) { .pc-indt { display: none; } }
+@media (min-width: 900px) { .ws-rail .side h2 { background: color-mix(in srgb, var(--muted) 45%, transparent); } }
+@media (max-width: 1500px) { .tab { padding: 8px 9px; font-size: 13px; } }
+@media (min-width: 1180px) {
+  .split::before { background: var(--line); }
+  .split::after { content: ""; position: absolute; top: 50%; left: 50%; width: 4px; height: 28px; transform: translate(-50%, -50%); background: var(--muted); opacity: .55; }
+  .split:hover::after, .split:focus-visible::after { opacity: 1; background: var(--accent); }
+  .split:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .ws-focus .fbar { position: sticky; top: -14px; z-index: 8; background: var(--bg); padding: 8px 0; margin: -14px 0 10px; border-bottom: 1px solid var(--line); }
+  .ws-focus .file .tabs { top: 40px; }
+  .ws-focus .file { display: grid; grid-template-columns: minmax(300px, max-content) minmax(0, 1fr); column-gap: 40px; align-items: start; }
+  .ws-focus .file > * { grid-column: 1 / -1; }
+  .ws-focus .file > .file-head { grid-column: 1; }
+  .ws-focus .file > .quote { grid-column: 2; margin-top: 0; border-top: 0; justify-content: flex-end; }
+}
 </style>
 
 <div class="app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-watch" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-feed" viewBox="0 0 24 24"><path d="M5 5h14M5 10h14M5 15h9M5 20h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-sectors" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-weekly" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-lit" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-signals" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-strategy" viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9M15 7h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-events" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-factors" viewBox="0 0 24 24"><path d="M5 20V11M10 20V4M15 20v-8M20 20v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-lab" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9zM15 3.6A9 9 0 0 1 20.4 9H15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 20V9h6v11M14 20V4h6v16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-madp" viewBox="0 0 24 24"><path d="M6 7a2.5 2.5 0 1 0 0 .01M18 7a2.5 2.5 0 1 0 0 .01M12 18a2.5 2.5 0 1 0 0 .01M8.3 8.2l2.6 7.4M15.7 8.2l-2.6 7.4M8.5 7h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-rail" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM9 4v16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM9 5v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-screener" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M3 14.5h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
 <header class="bar">
   <button type="button" class="iconbtn" id="menuBtn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="side">☰</button>
   <h1 style="margin:0;font-size:inherit"><a class="logo" href="#" id="home">Mercek <i>BIST</i></a></h1>
@@ -531,24 +635,25 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
   <nav class="views" aria-label="Bölümler">
     <h2 id="navMarket">Piyasa</h2>
     <div role="tablist" aria-orientation="vertical" aria-labelledby="navMarket">
-      <button type="button" role="tab" data-view="list" aria-selected="true">Hisseler</button>
-      <button type="button" role="tab" data-view="watch" aria-selected="false">İzleme listem <span class="num" id="watchCount"></span></button>
-      <button type="button" role="tab" data-view="feed" aria-selected="false">Akış</button>
-      <button type="button" role="tab" data-view="sectors" aria-selected="false">Sektörler</button>
-      <button type="button" role="tab" data-view="weekly" aria-selected="false">Haftalık ve kurum raporları</button>
+      <button type="button" role="tab" data-view="list" aria-selected="true" title="Hisseler"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-list"/></svg><span class="lbl">Hisseler</span></button>
+      <button type="button" role="tab" data-view="watch" aria-selected="false" title="İzleme listem"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-watch"/></svg><span class="lbl">İzleme listem</span> <span class="num" id="watchCount"></span></button>
+      <button type="button" role="tab" data-view="feed" aria-selected="false" title="Akış"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-feed"/></svg><span class="lbl">Akış</span></button>
+      <button type="button" role="tab" data-view="sectors" aria-selected="false" title="Sektörler"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-sectors"/></svg><span class="lbl">Sektörler</span></button>
+      <button type="button" role="tab" data-view="weekly" aria-selected="false" title="Haftalık ve kurum raporları"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-weekly"/></svg><span class="lbl">Haftalık ve kurum raporları</span></button>
     </div>
     <h2 id="navAnalysis">Analiz</h2>
     <div role="tablist" aria-orientation="vertical" aria-labelledby="navAnalysis">
-      <button type="button" role="tab" data-view="lit" aria-selected="false">Literatür taramaları</button>
-      <button type="button" role="tab" data-view="signals" aria-selected="false">İndikatör Lab</button>
-      <button type="button" role="tab" data-view="strategy" aria-selected="false">Strateji kurucu</button>
-      <button type="button" role="tab" data-view="events" aria-selected="false">Olay çalışması</button>
-      <button type="button" role="tab" data-view="factors" aria-selected="false">Faktörler</button>
-      <button type="button" role="tab" data-view="lab" aria-selected="false">Portföy Lab</button>
-      <button type="button" role="tab" data-view="compare" aria-selected="false">Karşılaştır <span class="num" id="cmpCount"></span></button>
+      <button type="button" role="tab" data-view="lit" aria-selected="false" title="Literatür taramaları"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-lit"/></svg><span class="lbl">Literatür taramaları</span></button>
+      <button type="button" role="tab" data-view="signals" aria-selected="false" title="İndikatör Lab"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-signals"/></svg><span class="lbl">İndikatör Lab</span></button>
+      <button type="button" role="tab" data-view="strategy" aria-selected="false" title="Strateji kurucu"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-strategy"/></svg><span class="lbl">Strateji kurucu</span></button>
+      <button type="button" role="tab" data-view="events" aria-selected="false" title="Olay çalışması"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-events"/></svg><span class="lbl">Olay çalışması</span></button>
+      <button type="button" role="tab" data-view="factors" aria-selected="false" title="Faktörler"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-factors"/></svg><span class="lbl">Faktörler</span></button>
+      <button type="button" role="tab" data-view="lab" aria-selected="false" title="Portföy Lab"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-lab"/></svg><span class="lbl">Portföy Lab</span></button>
+      <button type="button" role="tab" data-view="compare" aria-selected="false" title="Karşılaştır"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-compare"/></svg><span class="lbl">Karşılaştır</span> <span class="num" id="cmpCount"></span></button>
     </div>
     <!-- MADP_NAV -->
   </nav>
+  <button type="button" class="railbtn" data-rail aria-pressed="false" title="Menüyü daralt" aria-label="Menüyü daralt"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-rail"/></svg><span class="lbl">Menüyü daralt</span></button>
 </aside>
 <div class="fp-scrim" id="fpScrim" data-fp-close hidden></div>
 <aside class="fpanel" id="fpanel" role="dialog" aria-modal="false" aria-labelledby="fpTitle" hidden>
@@ -577,11 +682,14 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
     <button type="button" class="fbtn" id="fOpen" aria-haspopup="dialog" aria-controls="fpanel" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 2h12L8.5 7.5V12l-3-1.5v-3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Filtreler <span id="activeCount" class="fcount"></span></button>
     <select id="sector" aria-label="Sektör"></select>
     <span class="count" id="count"></span>
+    <div class="wsw" role="group" aria-label="Çalışma alanı"><button type="button" data-ws="terminal" aria-pressed="true" title="Terminal: liste ve şirket dosyası yan yana"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-terminal"/></svg><span>Terminal</span></button><button type="button" data-ws="screener" aria-pressed="false" title="Tablo: liste tüm genişlikte, daha çok sütun"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-screener"/></svg><span>Tablo</span></button></div>
     <div class="ftags" id="ftags" aria-label="Seçili filtreler"></div>
   </div>
 
-  <div class="desk">
+  <div class="fbar" id="fbar"><button type="button" class="iconbtn fback" id="fBack"><svg width="16" height="16" aria-hidden="true"><use href="#i-prev"/></svg>Listeye dön</button><span class="fpos" id="fPos"></span><button type="button" class="iconbtn" data-step="-1" aria-label="Önceki şirket" title="Önceki şirket"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-prev"/></svg></button><button type="button" class="iconbtn" data-step="1" aria-label="Sonraki şirket" title="Sonraki şirket"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+  <div class="desk" id="desk">
     <div class="register" id="register"><div class="empty">Kayıtlar yükleniyor…</div></div>
+    <div class="split" id="split" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="register file" aria-label="Liste ile şirket dosyası arasındaki ayırıcı" aria-valuemin="30" aria-valuemax="75" aria-valuenow="52" title="Sürükleyin ya da ok tuşlarını kullanın; çift tıklama varsayılana döndürür"></div>
     <aside class="file" id="file" aria-live="polite"><p class="note">Dosyasını açmak için soldan bir şirket seçin.</p></aside>
   </div>
   </div>
@@ -590,7 +698,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 </main>
 <footer class="tape" id="tape" aria-label="Fiyat ve KAP şeridi"></footer>
 <dialog class="keys" id="keys" aria-labelledby="keysTitle"><h2 id="keysTitle">Klavye kısayolları</h2>
-  <dl><div><dt><kbd>/</kbd></dt><dd>Hisse arama kutusuna git</dd></div><div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Satırlar arasında gez; aramadan listeye geç</dd></div><div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Listenin ilk ya da son satırı</dd></div><div><dt><kbd>Enter</kbd></dt><dd>Hisseyi aç; başlıkta sırala</dd></div><div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Hisse dosyasında sekmeler arasında gez</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Dosyayı, menüyü ya da bu pencereyi kapat</dd></div><div><dt><kbd>?</kbd></dt><dd>Kısayolları göster</dd></div></dl>
+  <dl><div><dt><kbd>/</kbd></dt><dd>Hisse arama kutusuna git</dd></div><div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Satırlar arasında gez; aramadan listeye geç</dd></div><div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Listenin ilk ya da son satırı</dd></div><div><dt><kbd>Enter</kbd></dt><dd>Hisseyi aç; başlıkta sırala</dd></div><div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Hisse dosyasında sekmeler arasında gez</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Dosyayı, menüyü ya da bu pencereyi kapat; Odak görünümünden listeye dön</dd></div><div><dt><kbd>?</kbd></dt><dd>Kısayolları göster</dd></div></dl>
   <form method="dialog"><button class="primary" type="submit">Kapat</button></form></dialog>
 <nav class="bnav" id="bnav" aria-label="Hızlı gezinme"><button type="button" data-bview="list" aria-current="page">Hisseler</button><button type="button" data-bview="feed">Akış</button><button type="button" data-bview="weekly">Haftalık</button><button type="button" data-bview="factors">Faktörler</button><button type="button" id="bnavMenu" aria-expanded="false" aria-controls="side">Menü</button></nav>
 </div>
@@ -604,6 +712,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 <script src="indicators.js"></script>
 <script src="prochart.js"></script>
 <script src="filters.js"></script>
+<script src="workspace.js"></script>
 <script>
 (() => {
 'use strict';
@@ -2446,12 +2555,14 @@ const REG_FIRST = 120, REG_CHUNK = 160;
 function renderRegister() {
   const list = visible(), gen = ++REG_GEN;
   $('count').textContent = `${N0.format(list.length)} şirket`;
+  // No daily change for any share (no delayed prices yet, no session since the last close): the column is left out.
+  $('register').classList.toggle('no-chg', !rows.some(r => has(livePrice(r)?.chg)));
   const head = COLS.map(([k, label, cls, get]) =>
     `<th class="${cls}" data-k="${k}"${get ? ' tabindex="0"' : ''}${state.sort === k ? ` aria-sort="${state.dir < 0 ? 'descending' : 'ascending'}"` : ''}>${label}${state.sort === k ? (state.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('');
   const rowHtml = r => `<tr data-c="${esc(r.c)}" tabindex="0" aria-selected="${selected === r}">
     <td class="co">${starBtn(r.c)}<b>${esc(r.c)}</b>${rowFlags(r)}<span>${esc(r.sn || r.n)}</span></td>
     <td class="cq4 l sec hide-s hide-m">${esc(r.s || '')}</td>
-    <td class="live">${priceCell(r)}</td><td>${chgCell(r)}</td><td class="cq1 hide-s hide-m">${cell(r.mc)}</td><td class="cq7 hide-s hide-m">${recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH}</td><td class="cq6 hide-s hide-m">${has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH}</td><td class="hide-s">${has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">${sPct(drawdown(r), 0).replace('+', '')}</span>` : DASH}</td><td class="cq3 hide-s hide-m">${has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">${sPct(r.perf.usd * 100, 0)}</span>` : DASH}</td><td class="hide-s">${trendPill(r.smc)}</td><td class="cq2 hide-s hide-m">${ratio(r.pe)}</td><td class="cq2 hide-s hide-m">${ratio(r.pb)}</td><td class="cq5 hide-s hide-m">${r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH}</td>
+    <td class="live">${priceCell(r)}</td><td class="chg">${chgCell(r)}</td><td class="cq1 hide-s hide-m">${cell(r.mc)}</td><td class="cq7 hide-s hide-m">${recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH}</td><td class="cq6 hide-s hide-m">${has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH}</td><td class="hide-s">${has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">${sPct(drawdown(r), 0).replace('+', '')}</span>` : DASH}</td><td class="cq3 hide-s hide-m">${has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">${sPct(r.perf.usd * 100, 0)}</span>` : DASH}</td><td class="hide-s">${trendPill(r.smc)}</td><td class="cq2 hide-s hide-m">${ratio(r.pe)}</td><td class="cq2 hide-s hide-m">${ratio(r.pb)}</td><td class="cq5 hide-s hide-m">${r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH}</td>
     <td class="cq8 hide-s hide-m">${cell(r.d.rev)}</td><td class="cq8 hide-s hide-m">${cell(r.d.ni)}</td>
     <td class="cq9 hide-s hide-m">${spark(r)}</td><td class="cq9 num hide-s hide-m">${r.d.last ? esc(r.d.last) : DASH}</td></tr>`;
   $('register').innerHTML = list.length
@@ -2552,7 +2663,7 @@ function renderFile(r) {
   const lp = livePrice(r);
   const quote = [[lp && !lp.closed ? `Fiyat (gecikmeli, ${esc(lp.time)})` : 'Son kapanış', lp ? `${N2.format(lp.p)} TL <small class="${lp.chg >= 0 ? 'up' : 'down'}">${lp.chg >= 0 ? '▲' : '▼'} %${N2.format(Math.abs(lp.chg))}</small>` : has(r.px) ? N2.format(r.px) + ' TL' : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? pct(r.ytd) : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
-  let html = `<div class="file-head"><div><h2>${starBtn(r.c)}${esc(r.c)}</h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
+  let html = `<div class="file-head"><div><h2>${starBtn(r.c)}${esc(r.c)}</h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="iconbtn ws-fbtn" type="button" data-ws="focus" title="Odak: şirketi tüm genişlikte aç" aria-label="Odak: şirketi tüm genişlikte aç"><svg width="16" height="16" aria-hidden="true"><use href="#i-focus"/></svg></button><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
     <div class="quote">${quote}</div><p class="note">${lp ? `Fiyat Yahoo Finance’tan, gecikmeli; değişim ${N2.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
   // Grouped panels (tabs) instead of one long column of boxes.
   const riskPanel = (h?.w ? `<div class="warn"><b>Veri uyarısı</b>${h.w.map(esc).join('<br>')}</div>` : '') + riskHtml(r) + spkHtml(r);
@@ -2904,12 +3015,12 @@ function loadPrice(r) {
   const get = priceCache[r.c] || (priceCache[r.c] = fetch(`prices/${r.c}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
   Promise.all([get, benchGet(), smcGet(r)]).then(([p, b, s]) => {
     const weekly = p?.d?.length > 1, daily = s?.bars?.d?.length > 1;
-    // smc/<CODE>.json carries the whole daily history for the technical chart; this small chart keeps the last six months.
-    const recent = daily ? (k => ({ d: s.bars.d.slice(k), c: s.bars.c.slice(k), v: s.bars.v?.slice(k) }))(Math.max(0, s.bars.d.length - 130)) : null;
+    // smc/<CODE>.json carries the whole daily history for the technical chart; this small chart shows the last year.
+    const recent = daily ? (k => ({ d: s.bars.d.slice(k), c: s.bars.c.slice(k), v: s.bars.v?.slice(k) }))(Math.max(0, s.bars.d.length - 250)) : null;
     if (selected !== r || !$('priceBox')) return;
     const sess = sessionBars(r), bars = sess?.bars || null;   // 5-minute bars of the last session with a volume record
     if (!(weekly || daily || bars)) { $('priceBox').innerHTML = `<p class="note">Bu hissenin fiyat serisi yok${r.pxg ? ': ' + esc(r.pxg) : ''}.</p>`; return; }
-    // Daily bars come from the Smart Money file (about six months, checked against İş Yatırım's close).
+    // Daily bars come from the Smart Money file (the last year here, checked against İş Yatırım's close).
     const spans = (weekly || bars) ? [['w', 'Haftalık'], ['g', 'Gün'], ['d', 'Günlük']].filter(([k]) => k === 'w' ? weekly : k === 'g' ? !!bars : daily) : null;
     const alarms = ALARMS.filter(a => a.c === r.c);
     const span = priceSpan === 'g' && !bars ? (weekly ? 'w' : 'd') : priceSpan;
@@ -2949,10 +3060,11 @@ function proMount(r, s, p) {
   const start = async () => {
     if (selected !== r || $('proBox') !== box) return;
     const c = await ProChart.mount(box, { code: r.c, bars, line, store: proStore, colors: proColors, start: store.get('mercek.pc', {}),
+      intraday: () => fetch(`intraday/${r.c}.json`).then(x => x.ok ? x.json() : null),
       onChange: st => store.set('mercek.pc', st),
       note: 'Mumlar Yahoo’nun günlük verisi; bölünmelere göre düzeltilmiş, temettü düzeltmesi yok. Son kapanış İş Yatırım’la %3 içinde tutmalı; fiyat sınırını aşan tek günlük sıçramadan (düzeltilmemiş bölünme ya da 2005 YTL geçişi olabilir) önceki mumlar çıkarılır, onarılmaz. Haftalık ve aylık mumlar günlüklerden kurulur. ' + PRO_TV,
       lineNote: 'Bu hissenin günlük dosyası yok; haftalık kapanış çizgisi, bölünmelere göre düzeltilmiş, temettü düzeltmesi yok (Yahoo, son fiyat İş Yatırım’la karşılaştırılır). ' + PRO_TV });
-    if (c) box.insertAdjacentHTML('afterbegin', '<h3>Teknik grafik <span class="pc-sub">çizim araçları ve göstergeler</span></h3>');
+    if (c) box.insertAdjacentHTML('afterbegin', '<h3>Teknik grafik</h3>');
     if (selected === r && $('proBox') === box) proChart = c; else if (c) c.dispose();
   };
   if (typeof IntersectionObserver === 'undefined') { start(); return; }
@@ -3245,10 +3357,27 @@ function select(r, fromHash) {
   selected = r;
   renderFile(r);
   document.body.classList.add('open');
+  if (WS) { WS.opened(); fPos(); }
   document.querySelectorAll('#register tr[aria-selected]').forEach(tr => tr.setAttribute('aria-selected', tr.dataset.c === r.c));
   if (!fromHash && location.hash.slice(1) !== r.c) history.replaceState(null, '', '#' + r.c);
 }
 function closeFile() { document.body.classList.remove('open'); }
+// Workspace modes (workspace.js). Wide screens only; below 1180 px the file opens over the list as before.
+const WS_STORE = { getItem: k => { try { return localStorage.getItem(k); } catch { return null; } }, setItem: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
+const shownCodes = () => [...$('register').querySelectorAll('tr[data-c]')].map(tr => tr.dataset.c);
+function fPos() {
+  const list = shownCodes(), i = selected ? list.indexOf(selected.c) : -1;
+  $('fPos').innerHTML = selected ? `<b>${esc(selected.c)}</b> ${i >= 0 ? `${i + 1} / ${list.length}` : 'listede değil'}` : '';
+  for (const b of $('fbar').querySelectorAll('[data-step]')) b.disabled = !selected || i < 0 ? !list.length : (b.dataset.step === '1' ? i >= list.length - 1 : i <= 0);
+}
+const WS = window.Workspace ? Workspace.mountWorkspace({ store: WS_STORE, list: $('register'), desk: $('desk'), split: $('split'), codes: shownCodes,
+  current: () => selected?.c || null, open: c => { const r = rows.find(x => x.c === c); if (r) select(r); },
+  onChange: () => { if (selected) fPos(); window.dispatchEvent(new Event('resize')); } }) : null;
+$('fBack').addEventListener('click', () => WS?.setMode(WS.prefs().mode));
+// Tabs that do not fit scroll sideways; the fade shows there are more.
+function tabFade(t) { if (t) t.classList.toggle('more-r', t.scrollWidth - t.scrollLeft - t.clientWidth > 2); }
+document.addEventListener('scroll', e => { if (e.target.classList?.contains('tabs')) tabFade(e.target); }, true);
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => tabFade($('file').querySelector('.tabs'))).observe($('file'));
 function fromHash() {
   if (location.hash.startsWith('#/')) {
     const v = Object.keys(VIEW_SLUG).find(k => VIEW_SLUG[k] === location.hash.slice(2));
@@ -3398,6 +3527,7 @@ window.addEventListener('keydown', e => {
   if (e.key === '?' && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) && !$('keys').open) { e.preventDefault(); $('keys').showModal(); return; }
   if (e.key !== 'Escape' || $('keys').open) return;   // the dialog closes itself
   if (!$('fpanel').hidden) { setPanel(false); return; }
+  if (WS?.mode() === 'focus') { WS.setMode(WS.prefs().mode); return; }
   // Back to the company's row when the file closes, so the list keeps the place.
   const inFile = $('file').contains(document.activeElement);
   closeFile(); setMenu(false);

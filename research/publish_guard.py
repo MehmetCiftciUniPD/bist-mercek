@@ -2,7 +2,7 @@
 
 Compares the new build (site/dist) with the published gh-pages tree:
 - the number of companies in data.json (`rows` or `companies`), and
-- the number of files in each per-company directory (co/, prices/, smc/, ai/, lab/).
+- the number of files in each per-company directory (co/, prices/, smc/, intraday/, ai/, lab/).
 A drop of more than ROW_DROP (rows) or FILE_DROP (files in a directory) means a partial or
 failed collection, so the live site (the last known good snapshot) is kept and the run
 fails. Set MERCEK_ALLOW_SHRINK=1 for an intentional reduction (e.g. a universe change).
@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROW_DROP = 0.10
 FILE_DROP = 0.20
-DIRS = ('co', 'prices', 'smc', 'ai', 'lab', 'madp-ledger', 'madp', 'crypto')
+DIRS = ('co', 'prices', 'smc', 'intraday', 'ai', 'lab', 'madp-ledger', 'madp', 'crypto')
 
 
 def rows(doc):

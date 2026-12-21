@@ -108,4 +108,68 @@ assert.equal(st.candle.priceMark.high.show, false);
 const leg = st.candle.tooltip.legend.template({ current: { open: 10, close: 9 } });
 assert.equal(leg[0].value.color, '#f23645');
 assert.equal(leg.at(-1).value, '{change}');
+
+// drawing styles: known colours, widths 1-4, dashed; stored with the drawing
+assert.deepEqual(JSON.parse(JSON.stringify(P.drawStyle({ color: '#f23645', size: 3, dashed: true }))), { color: '#f23645', size: 3, dashed: true });
+assert.deepEqual(JSON.parse(JSON.stringify(P.drawStyle({ color: 'red', size: 9, dashed: 'yes' }))), { color: '#2962ff', size: 2, dashed: false });
+const ds = P.drawStyles({ color: '#089981', size: 1, dashed: true }, '#ffffff');
+assert.equal(ds.line.color, '#089981'); assert.equal(ds.line.style, 'dashed'); assert.equal(ds.point.color, '#ffffff'); assert.equal(ds.point.borderColor, '#089981');
+const styled = P.cleanDrawings([{ name: 'segment', points: [{ timestamp: 1, value: 2 }], style: { color: '#ff9800', size: 4, dashed: false } }]);
+assert.equal(styled[0].style.color, '#ff9800'); assert.equal(styled[0].style.size, 4);
+
+// intervals: every interval has a label, a menu group and a library period; favourites exist
+for (const d of P.IVS) { assert.ok(d[1] && d[2] && d[3] && d[6] && d[6].type, 'interval ' + d[0]); }
+for (const k of P.FAV) assert.ok(P.IVS.some(d => d[0] === k), 'favourite ' + k);
+assert.ok(lib.includes('"minute"') && lib.includes('"hour"') && lib.includes('"year"'), 'library periods');
+
+// quarterly and yearly candles from daily bars
+const yrs = [Date.UTC(2024, 0, 2), Date.UTC(2024, 4, 2), Date.UTC(2024, 11, 30), Date.UTC(2025, 1, 3)].map((t, i) => ({ timestamp: t, open: 10 + i, high: 12 + i, low: 9 + i, close: 11 + i, volume: 100 }));
+const q = P.aggregate(yrs, 'quarter'), y = P.aggregate(yrs, 'year');
+assert.equal(q.length, 4); assert.equal(y.length, 2);
+assert.deepEqual([y[0].open, y[0].high, y[0].low, y[0].close, y[0].volume], [10, 14, 9, 13, 300]);
+
+// dates: intraday times in Istanbul (UTC+3)
+const t930 = Date.UTC(2026, 11, 18, 6, 30);   // 09:30 Istanbul
+assert.equal(P.formatDate({ timestamp: t930, template: 'HH:mm', type: 'xAxis' }), '09:30');
+assert.equal(P.formatDate({ timestamp: t930, template: 'YYYY-MM-DD HH:mm', type: 'crosshair' }), '18.12.2026 09:30');
+// Drawing labels ask for 'HH:mm' on daily bars too: a daily bar (UTC midnight) shows no time.
+assert.equal(P.formatDate({ timestamp: Date.UTC(2026, 11, 18), template: 'YYYY-MM-DD HH:mm', type: 'crosshair' }), '18.12.2026');
+// Compact times: t0 (seconds) and minutes since the previous bar.
+assert.deepEqual(P.intraBars({ t0: 600, dt: [60, 15], o: [1, 1, 1], h: [1, 1, 1], l: [1, 1, 1], c: [1, 1, 1] }).map(b => b.timestamp), [600000, 4200000, 5100000]);
+assert.deepEqual(P.intraBars({ t0: 600 }), []);
+
+// intraday bars: checked like the daily ones
+const ib = P.intraBars({ t: [100, 200, 150, 300], o: [10, 10, 10, 10], h: [11, 9, 11, 11], l: [9, 9, 9, 9], c: [10, 10, 10, 10.5], v: [5, 5, 5, null] });
+assert.deepEqual(ib.map(b => b.timestamp), [100000, 150000, 300000]);   // 200 dropped (high below close)
+assert.equal('volume' in ib[2], false);
+
+// grouping: Yahoo's hourly bars (09:30 ... 17:30, 18:00) into 4-hour candles from 09:30; the closing auction joins the
+// last candle; the 09:30 bar has no volume (it holds trading too), so the first candle has none; the auction bar's
+// missing volume is left out of the sum.
+const day18 = Date.UTC(2026, 11, 18) - 3 * 36e5;   // 00:00 Istanbul
+const hours = [570, 630, 690, 750, 810, 870, 930, 990, 1050, 1080].map((m, i) => ({ timestamp: day18 + m * 6e4, open: 100 + i, high: 101 + i, low: 99 + i, close: 100.5 + i, ...(i === 0 || i === 9 ? {} : { volume: 10 }) }));
+const four = P.groupIntra(hours, 240, 570, 60);
+assert.equal(four.length, 2);
+assert.equal(P.formatDate({ timestamp: four[1].timestamp, template: 'HH:mm', type: 'xAxis' }), '13:30');
+assert.equal('volume' in four[0], false);
+assert.equal(four[1].volume, 50);              // 13:30-17:30 bars, 18:00 auction skipped
+assert.equal(four[1].close, 109.5);            // the day's last candle closes at the closing auction
+const one = P.groupIntra(hours, 60, 570, 60);
+assert.equal(one.length, 9); assert.equal(one[8].close, 109.5);
+// 15-minute bars from 10:00: the 09:45 auction-only bar joins the first 30-minute candle without voiding its volume
+const q15 = [585, 600, 615, 630].map((m, i) => ({ timestamp: day18 + m * 6e4, open: 10, high: 11, low: 9, close: 10, ...(i ? { volume: 7 } : {}) }));
+const thirty = P.groupIntra(q15, 30, 600, 15);
+assert.equal(thirty.length, 2); assert.equal(thirty[0].volume, 14); assert.equal(thirty[1].volume, 7);
+
+// session ranges: the last one and five sessions of the shown candles
+const sess = [];
+for (let d = 0; d < 7; d++) for (const m of [600, 660]) sess.push({ timestamp: day18 - (6 - d) * 864e5 + m * 6e4 });
+assert.equal(P.rangeStart(sess.at(-1).timestamp, '1d', sess), sess[12].timestamp);
+assert.equal(P.rangeStart(sess.at(-1).timestamp, '5d', sess), sess[4].timestamp);
+// short ranges open on intraday candles when the share has them
+assert.equal(P.rangeInterval('1d', long, 500, { m: true, h: true }), '15m');
+assert.equal(P.rangeInterval('1d', long, 500, { h: true }), '1h');
+assert.equal(P.rangeInterval('3m', long, 500, { h: true }), '2h');
+assert.equal(P.rangeInterval('3m', long, 500, {}), 'day');
+assert.equal(P.rangeInterval('1y', long, 500, { m: true, h: true }), 'day');
 console.log('prochart tests passed');

@@ -2,6 +2,31 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-21 · Claude Code · UI 2.0 Phase 1: workspace modes
+
+- `site/static/workspace.js` owns the desktop layout state: body classes `ws-terminal` / `ws-screener` / `ws-focus`
+  and `ws-rail`, the splitter (`#split`, CSS variable `--split` on `#desk`), and `mercek.ui.v1` in localStorage.
+  page.html calls `WS.opened()` from `select()` and leaves Odak on Escape. Checklist: `docs/UI_UPGRADE_STATUS.md`.
+- The list's columns now drop by the list's own width from 1180 px (`.register` is a size container from 1180 px;
+  `.hide-m` only applies at 761–1179 px). Add a list column with a `cqN` class, not a viewport media query.
+- Sidebar items carry `<svg class="vi"><use href="#i-..."/></svg><span class="lbl">…</span>`; the sprite is at the
+  top of `.app`. The MADP link built by `site.py` follows the same markup.
+
+## 2026-12-21 · Claude Code · Intraday chart intervals and drawing styles
+
+- `research/intraday.py` writes `data/intraday/<CODE>.json` (`{date, h?, m?}`; `h` 60-minute bars for a year, `m`
+  15-minute bars for 60 days; each series is column arrays `{t0, dt, o, h, l, c, v?, d}`: first bar epoch second,
+  minutes since the previous bar, `d` the session it was checked against) and `intraday-summary.json`; analyses.yml
+  runs it after each `smc.py` under `timeout 20m`. A series that fails its checks is filled from the published file
+  by `intraday_merge.py`; the chart ignores a series more than a week behind the daily bars. Not committed (`.gitignore`). `publish-site.sh` merges published files with
+  `intraday_merge.py`; `publish_guard.DIRS` includes `intraday` (BIST only; ABD has no such dir).
+- Yahoo stamps hourly .IS bars at :30 (09:30 … 17:30) plus an 18:00 auction print for its latest session only
+  (earlier days end at 17:30 / 17:45, so their last candle is not the official close); the 09:30 hourly bar holds trading
+  from 10:00 but no volume. 15-minute bars start at 09:45 (auction, no volume). `prochart.groupIntra` relies on this.
+- `prochart.IVS` rows are `[key, label, title, group, intraday source, block minutes, KLineChart period]`; `FAV` are the
+  buttons on the bar. Drawings keep `style: {color, size, dashed}`; the last style is `mercek.cizimstil`.
+- The edit bar's z-index must stay above KLineChart's pane separator (it was hidden under it at 15).
+
 ## 2026-12-21 · Claude Code · Chart indicators with usage notes; education page
 
 - `site/static/indicators.js` holds every chart indicator: menu (`DEFS`: key, name, group, price pane or lower pane,

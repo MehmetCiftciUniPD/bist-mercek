@@ -1664,3 +1664,28 @@ Financial and statistical correctness first (master prompt §27); states use §2
 15. **BIST factor test halted holdings** — Done (round of 2026-12-04 09:17 UTC, quant@7): ranking uses information up to the rebalance only; a share with no fill after a rebalance (long halt, delisting) is valued at the close a sell placed there gets (`quant.executor`), so a holding is never dropped because of a later halt.
 16. **ABD backtest delisting returns** — Done (round of 2026-12-04 12:18 UTC, ABD backtest@7): `execution.delisting_exit` gives a share whose prices end between two trade sessions its last close as the exit, instead of leaving that month out; halts stay unknown. No case in the current cache (results identical, `missingReturns` 0): acquired members such as EA have no Yahoo history while a member, so they are among the 36 unpriced names.
 17. **ABD unpriced departed members (36)** — Most are acquisitions whose Yahoo history is gone. A free, citable exit price (the deal terms in the merger announcement, or SEC filings once `SEC_USER_AGENT` is set) plus the last month-end price before removal would let them enter the backtest; until then the survivorship note stays.
+
+## Round 2026-12-21 (owner: "çizimler kötü oluyor, daha güzel hale getir; telefonda direkt incele, TradingView gibi yap; zaman dilimlerini arttır; 130 günlük mum da az")
+- Intraday bars: `research/intraday.py` (new) reads Yahoo's public chart endpoint for every stock: 60-minute bars for a
+  year and 15-minute bars for 60 days, TRY only, valid OHLC, ascending times, no bar after the official close's day;
+  a >25% one-bar break cuts the earlier part; the file is kept only when its last day is the official close's day and
+  its last close is within 1% of it (else STALE / MISMATCH). Volume 0 or missing stays null (Yahoo's auction prints and
+  first hourly bar). Writes `data/intraday/<CODE>.json` + `intraday-summary.json`; runs after `smc.py` in analyses.yml
+  (a failure is a warning; the published files stay). `intraday_merge.py` carries published files into a build that
+  lacks them or has older ones (`publish-site.sh`); `publish_guard.py` counts `intraday/`. Tests: `tests/test_intraday.py`.
+- Chart (`prochart.js`): intervals 15dk, 30dk, 1s, 2s, 4s (grouped from the intraday files by Istanbul session time;
+  a block's volume is null when one of its bars has none), 1G, 1H, 1A, 3A, 12A; favourites on the bar, all in a grouped
+  menu (the only interval control on a phone); ranges 1G and 5G (last one / five sessions) open on intraday bars; axis
+  and crosshair show Istanbul time on intraday bars.
+- Drawings: TradingView-style hollow handles, 2 px default line, colour / width / dashed per drawing from a compact
+  edit bar at the chart's foot (palette behind one button), last style remembered (`mercek.cizimstil`), styles kept
+  with the drawing. Phone: drawing bar behind a pencil button so the chart keeps its width. Checked with mouse and touch
+  at 1440 px and on an emulated iPhone 13 (no sideways scroll, no console errors).
+- 130 candles: the stock summary's small chart now shows 250 sessions. The full chart already reads the whole daily
+  history, but the published `smc/` files were 130 bars until the next smc run rebuilds them (smc_due catch-up).
+- Not intraday: ABD (no change; its publish guard has no intraday dir). Intraday files appear after the first CI smc
+  run following this release; until then intraday intervals and 1G/5G are disabled with an explanation.
+- sw.js CACHE bilanco-v14; smoke covers the interval menu, quarterly candles, disabled intraday buttons, the phone
+  pencil and the edit bar. Education page text updated.
+- UI 2.0 (owner brief, same day): Phase 1 workspace modes, splitter, icon rail and one-line research tabs
+  (`workspace.js`); audit and the phase plan are in `docs/UI_UPGRADE_STATUS.md`.

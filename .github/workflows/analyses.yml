@@ -126,9 +126,11 @@ jobs:
         run: |
           if [ "${{ needs.plan.outputs.close }}" = 'true' ]; then
             python research/smc.py
+            timeout -k 30 20m python research/intraday.py || echo "::warning::Gün içi çubuklar yazılamadı; yayınlanmış dosyalar kalır."
           elif python research/smc_due.py; then
             echo "Smart Money okuması son kapanışın gerisinde; yetişiyor."
             python research/smc.py
+            timeout -k 30 20m python research/intraday.py || echo "::warning::Gün içi çubuklar yazılamadı; yayınlanmış dosyalar kalır."
           else
             echo "Smart Money okuması güncel."
           fi
@@ -322,6 +324,7 @@ jobs:
           node tests/frontend/portfolio.test.cjs
           node tests/frontend/walkforward.test.cjs
           node tests/frontend/prochart.test.cjs
+          node tests/frontend/workspace.test.cjs
           node tests/frontend/indicators.test.cjs
           node tests/frontend/egitim.test.cjs
           node tests/frontend/filters.test.cjs

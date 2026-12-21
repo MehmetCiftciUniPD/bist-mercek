@@ -36,6 +36,8 @@ Every research script, what it reads from outside the repository, which data fil
 | `history.py` | Collect multi-year statement history from İş Yatırım's published TRY tables. | www.isyatirim.com.tr | `history-gaps.json`, `history.json`, `kap-summary-2026-09.json`, `kap-universe.json`, `market-2026-11-09.json` | manual / imported |
 | `insider-trades.py` | Share trades by controlling shareholders and executives, from KAP. | www.kap.org.tr | `insider-trades.json`, `kap-universe.json` | analyses: Yönetici ve hakim ortak işlemlerini topla |
 | `insiders.py` | Off-exchange share purchases by controlling shareholders and companies. | www.kap.org.tr | `fund-transfers.json`, `kap-universe.json`, `market-latest.json` | analyses: Fondan borsa dışı alımları topla |
+| `intraday.py` | Intraday bars for the technical chart: hourly bars for the last year and 15-minute bars for the last 60 days. | query1.finance.yahoo.com | `intraday-summary.json`, `kap-universe.json`, `market-latest.json` | analyses: Smart Money okumasını yenile |
+| `intraday_merge.py` | Carry the published intraday chart files into a new build (called by publish-site.sh). | — | — | manual / imported |
 | `isyatirim.py` | İş Yatırım daily series (HisseTekil): raw and adjusted closes, share count, XU100 and USD/TRY. | www.isyatirim.com.tr | — | manual / imported |
 | `kap-summary.py` | Collect 2026/09 KAP summary tables, retaining original periods and units. | — | `kap-summary-2026-09.json`, `kap-summary-gaps.json`, `kap-universe.json`, `market-2026-11-09.json`, `research-2026-09.json` | manual / imported |
 | `kap-universe.py` | Capture issuers on KAP's four main equity-market segments. | kap.org.tr | `kap-universe.json` | manual / imported |

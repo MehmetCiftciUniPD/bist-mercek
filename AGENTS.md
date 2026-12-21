@@ -13,7 +13,7 @@ Two things live in this repository. Edit the right one.
 - Tests (all must pass before a release):
   - `python3 -m py_compile research/*.py`
   - `python3 -m pytest -q tests` (offline fixtures)
-  - `node tests/frontend/valuation.test.cjs`, `strategy.test.cjs` and `scenario.test.cjs`
+  - `node tests/frontend/*.test.cjs` (valuation, strategy, scenario, prochart, workspace, …)
   - `node tests/frontend/smoke.cjs` with `BASE_URL` set to a served `site/dist` (Playwright)
 - Release: `bash research/release.sh` only. It pushes `rollback/main-<stamp>` and
   `rollback/pages-<stamp>` branches, merges, runs the tests, fast-forwards `main` (never a force

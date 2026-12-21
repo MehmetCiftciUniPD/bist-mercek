@@ -56,5 +56,6 @@ __pycache__/
 /site/dist/
 /data/live.json
 /data/smc/
+/data/intraday/
 /data/madp/
 /data/crypto/

@@ -576,7 +576,7 @@ def main():
             (OUT / name).write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
         else:
             (OUT / name).unlink(missing_ok=True)
-    page = page.replace('<!-- MADP_NAV -->', '<a class="madp-nav" href="madp.html">Markov yön araştırması</a>' if link else '')
+    page = page.replace('<!-- MADP_NAV -->', '<a class="madp-nav" href="madp.html" title="Markov yön araştırması"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-madp"/></svg><span class="lbl">Markov yön araştırması</span></a>' if link else '')
     (OUT / 'index.html').write_text(HEAD + page.replace('<!-- MADP_LINK -->', link) + '</body></html>', encoding='utf-8')
     (OUT / '.nojekyll').write_text('', encoding='utf-8')
     # One small file per issuer, fetched only when its file is opened.
@@ -604,6 +604,13 @@ def main():
             old.unlink()
         for path in (DATA / 'smc').glob('*.json'):
             (OUT / 'smc' / path.name).write_text(path.read_text(encoding='utf-8'))
+    # Intraday chart bars (research/intraday.py), not committed either: carried over the same way.
+    if (DATA / 'intraday').is_dir():
+        (OUT / 'intraday').mkdir(exist_ok=True)
+        for old in (OUT / 'intraday').glob('*.json'):
+            old.unlink()
+        for path in (DATA / 'intraday').glob('*.json'):
+            (OUT / 'intraday' / path.name).write_text(path.read_text(encoding='utf-8'))
     for path in (ROOT / 'site' / 'static').glob('*'):
         (OUT / path.name).write_bytes(path.read_bytes())
     if (DATA / 'signal-lab.json').exists():

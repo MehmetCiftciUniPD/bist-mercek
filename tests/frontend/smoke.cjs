@@ -79,6 +79,7 @@ function smcFixture() {
     if (!/Pay başına değer/i.test(val)) fail(`${name}: valuation tab shows no value per share`);
     // Chart with drawing tools on the daily bars (synthetic smc file: a local build has no smc/ files)
     await p.route('**/smc/THYAO.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(smcFixture()) }));
+    await p.route('**/intraday/THYAO.json', r => r.fulfill({ status: 404, body: '' }));
     await p.reload();
     try {
       // The chart builds itself when it scrolls into view (no button); the five-year weekly line comes first.
@@ -95,8 +96,17 @@ function smcFixture() {
       if (await pressed('button[data-range="all"]') !== 'true') fail(`${name}: the chart does not open on the whole history`);
       await p.click('#proBox button[data-range="1y"]');
       if (await pressed('button[data-range="1y"]') !== 'true' || await pressed('button[data-iv="day"]') !== 'true') fail(`${name}: one year did not open on daily candles`);
-      await p.click('#proBox button[data-iv="week"]');
+      // Every interval sits in the grouped menu (the only interval control on a phone).
+      const pickIv = async k => { await p.click('#proBox .pc-ivm summary'); await p.click(`#proBox .pc-ivl button[data-iv="${k}"]`); };
+      await pickIv('week');
       if (await pressed('button[data-iv="week"]') !== 'true') fail(`${name}: weekly candles did not switch on`);
+      await pickIv('quarter');
+      if (await pressed('button[data-iv="quarter"]') !== 'true') fail(`${name}: quarterly candles did not switch on`);
+      if (await p.locator('#proBox .pc-ivm[open]').count()) fail(`${name}: the interval menu stayed open`);
+      // No intraday file here (the route answers 404, as for a stock Yahoo has no bars for): those intervals are off.
+      if (!await p.locator('#proBox .pc-ivl button[data-iv="1h"][disabled]').count()) fail(`${name}: hourly candles offered without intraday data`);
+      if (!await p.locator('#proBox button[data-range="1d"][disabled]').count()) fail(`${name}: one-session range offered without intraday data`);
+      await pickIv('week');
       await p.click('#proBox button[data-scale="logarithm"]');
       if (await pressed('button[data-scale="logarithm"]') !== 'true') fail(`${name}: log scale did not switch on`);
       await p.click('#proBox .pc-ind summary');
@@ -108,8 +118,14 @@ function smcFixture() {
       const noteTitles = await p.locator('#proBox .pc-notes .pc-note h4').allTextContents();
       if (!noteTitles.some(t => t.startsWith('RSI')) || !noteTitles.some(t => t.startsWith('Supertrend'))) fail(`${name}: indicator notes missing (${noteTitles.join(', ')})`);
       if (!await p.locator('#proBox .pc-notes a[href="egitim.html#g-SUPERTREND"]').count()) fail(`${name}: note does not link to the education page`);
-      await p.click('#proBox .pc-iv button[data-iv="day"]');   // also closes the indicator menu
+      await p.click('#proBox .pc-sym');   // a click outside closes the indicator menu
       if (await p.locator('#proBox .pc-ind[open]').count()) fail(`${name}: the indicator menu stayed open`);
+      await pickIv('day');
+      // On a phone the drawing bar opens from the pencil button, so the chart keeps the full width.
+      if (name === 'phone') {
+        if (await p.locator('#proBox .pc-draw').isVisible()) fail(`${name}: the drawing bar takes the chart's width before the pencil is pressed`);
+        await p.click('#proBox button[data-drawt]');
+      }
       await p.click('#proBox button[data-tool="horizontalStraightLine"]');
       await p.locator('#proBox .pc-chart').scrollIntoViewIfNeeded();
       const cb = await p.locator('#proBox .pc-chart').boundingBox();
@@ -118,6 +134,17 @@ function smcFixture() {
       await p.waitForTimeout(300);
       const saved = await p.evaluate(() => localStorage.getItem('mercek.cizim.THYAO') || '');
       if (!/horizontalStraightLine/.test(saved)) fail(`${name}: the drawing was not kept (${saved.slice(0, 60)})`);
+      // Selecting the drawing opens its edit bar; a colour from the palette is kept with the drawing.
+      await p.mouse.click(cb.x + cb.width * 0.5, cb.y + cb.height * 0.3);
+      await p.waitForTimeout(200);
+      if (!await p.locator('#proBox .pc-ed').isVisible()) fail(`${name}: selecting a drawing shows no edit bar`);
+      else {
+        await p.click('#proBox .pc-ed button[data-palette]');
+        await p.click('#proBox .pc-ed button[data-color="#f23645"]');
+        await p.click('#proBox .pc-ed button[data-dash]');
+        const styled = await p.evaluate(() => localStorage.getItem('mercek.cizim.THYAO') || '');
+        if (!/"color":"#f23645"/.test(styled) || !/"dashed":true/.test(styled)) fail(`${name}: the drawing style was not kept (${styled.slice(0, 120)})`);
+      }
       await p.click('#proBox .pc-clear');
       if (await p.evaluate(() => localStorage.getItem('mercek.cizim.THYAO'))) fail(`${name}: clearing kept the drawing`);
       // Full screen covers the window (moved to <body>, above the ticker) and Escape brings it back.
@@ -129,6 +156,36 @@ function smcFixture() {
       const w = await p.evaluate(() => document.documentElement.scrollWidth);
       if (w > vp.width) fail(`${name}: drawing chart scrolls sideways (${w}px)`);
     } catch (e) { fail(`${name}: drawing chart did not open (${e.message.split('\n')[0]})`); }
+    // Workspace (workspace.js, desktop): Tablo gives the list the width, a row opens Odak, Escape returns with the
+    // list where it was, the menu folds to icons, and the choice survives a reload.
+    if (name === 'desktop') {
+      try {
+        await p.click('.wsw [data-ws="screener"]');
+        const rw = (await p.locator('#register').boundingBox())?.width || 0;
+        if (rw < vp.width * 0.7 || await p.locator('#file').isVisible()) fail(`${name}: Tablo mode did not give the list the width (${Math.round(rw)} px)`);
+        if (await p.locator('#register th[data-k="pe"]').isHidden()) fail(`${name}: Tablo mode shows no extra columns`);
+        await p.evaluate(() => { document.getElementById('register').scrollTop = 400; });
+        const code = await p.evaluate(() => { const r = document.getElementById('register'), top = r.getBoundingClientRect().top; return [...r.querySelectorAll('tr[data-c]')].find(tr => tr.getBoundingClientRect().top > top + 60)?.dataset.c; });
+        await p.click(`#register tr[data-c="${code}"]`);
+        if (!await p.evaluate(() => document.body.classList.contains('ws-focus'))) fail(`${name}: a row in Tablo mode did not open Odak`);
+        if (!(await p.textContent('#fPos')).startsWith(code)) fail(`${name}: Odak shows the wrong company`);
+        await p.click('#fbar [data-step="1"]');
+        if ((await p.textContent('#fPos')).startsWith(code)) fail(`${name}: next company did not open`);
+        await p.keyboard.press('Escape');
+        await p.waitForTimeout(200);
+        const top = await p.evaluate(() => document.getElementById('register').scrollTop);
+        if (!await p.evaluate(() => document.body.classList.contains('ws-screener')) || top < 300) fail(`${name}: Escape did not return to the list in place (scroll ${top})`);
+        await p.click('.railbtn');
+        if (((await p.locator('#side').boundingBox())?.width || 999) > 80) fail(`${name}: the menu did not fold to icons`);
+        await p.reload();
+        await p.waitForTimeout(800);
+        // The address names a company, so Tablo reopens it in Odak; the stored mode stays Tablo.
+        const kept = await p.evaluate(() => [document.body.classList.contains('ws-rail'), JSON.parse(localStorage.getItem('mercek.ui.v1') || '{}').mode]);
+        if (!kept[0] || kept[1] !== 'screener') fail(`${name}: workspace choice not kept after reload (${kept})`);
+        if (await p.evaluate(() => document.body.classList.contains('ws-focus'))) await p.keyboard.press('Escape');
+        await p.click('.wsw [data-ws="terminal"]'); await p.click('.railbtn');
+      } catch (e) { fail(`${name}: workspace check failed (${e.message.split('\n')[0]})`); }
+    }
     await p.close();
   }
   // A failed detail request must show a message, not break the page.

@@ -34,6 +34,17 @@ if [ -n "$live" ]; then
   fi
   rm -rf "$pub"
 fi
+# Intraday chart files (data/intraday) are rebuilt with the Smart Money reading and not committed: carry the
+# published ones over where the build has none or an older one.
+if [ -n "$live" ]; then
+  pub="$(mktemp -d)"
+  if git -C "$root" archive "$live" intraday > "$pub/intraday.tar" 2>/dev/null && tar -x -C "$pub" -f "$pub/intraday.tar"; then
+    python3 "$root/research/intraday_merge.py" "$work/intraday" "$pub/intraday"
+  else
+    echo "publish: intraday/ is not on the live site yet"
+  fi
+  rm -rf "$pub"
+fi
 # MADP detail files (data/madp) are rebuilt by CI and not committed either: carry the published ones.
 if [ -n "$live" ]; then
   pub="$(mktemp -d)"
