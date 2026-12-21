@@ -38,6 +38,7 @@ node tests/frontend/palette.test.cjs
 node tests/frontend/heatmap.test.cjs
 node tests/frontend/provenance.test.cjs
 node tests/frontend/screens.test.cjs
+node tests/frontend/snapshot.test.cjs
 node tests/frontend/indicators.test.cjs
 node tests/frontend/egitim.test.cjs
 node tests/frontend/filters.test.cjs

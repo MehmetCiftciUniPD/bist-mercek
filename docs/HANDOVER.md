@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-21 · Claude Code · UI 2.0 Phase 4: research snapshot
+- `snapshot.js` reads row fields only (`sc`, `q`, `perf`, `hi52`, `rep.first`, `ev_dividends`, `cb`, `br.isy`, `dc`);
+  page.html computes sector medians once (`SNAP_MED`, `Snapshot.sectorMedians(rows)`) and inserts the block before
+  `#proBox`. Add a figure there only when it is already computed elsewhere; never derive a score in the browser.
+
 ## 2026-12-21 · Claude Code · UI 2.0 Phase 4: Benim ekranım
 - Saved screens (`screens.js`, key `mercek.screens`) are version 2 `{ v, keys, sector, cols, sort, dir, name }`;
   version 1 `{ name, keys }` entries stay readable. Add a new list setting to `snapshot` and `restore` together.

@@ -130,10 +130,26 @@
     if (!d.length) return null;
     const to = d[d.length - 1], start = d.findIndex(x => x >= to - weeks * 7);
     if (d.length - start < 8) return null;
-    return { c: c.slice(start), from: d[start], to, old: Number.isFinite(today) && today - to > 21 };
+    return { c: c.slice(start), d: d.slice(start), from: d[start], to, old: Number.isFinite(today) && today - to > 21 };
   }
 
-  const api = { META, PRESETS, KEY, FIXED, readView, columns, prio, defaultSort, sortDir, toggle, move, growth, cagr, priceLine };
+  // A price line's SVG polylines, x by date: a gap of more than `maxGap` days between closes (a missing or rejected
+  // week) splits the line, so it is not drawn across. Returns { parts: ['x,y x,y', ...], end: [x, y], y0 } or null.
+  function linePaths(pl, w, h, maxGap = 10) {
+    if (!pl || !Array.isArray(pl.c) || !Array.isArray(pl.d) || pl.c.length < 2 || pl.c.length !== pl.d.length) return null;
+    const lo = Math.min(...pl.c), hi = Math.max(...pl.c), span = hi - lo || 1, t0 = pl.d[0], tw = pl.d[pl.d.length - 1] - t0 || 1;
+    const pt = i => [+((pl.d[i] - t0) / tw * w).toFixed(1), +(h - 1 - (pl.c[i] - lo) / span * (h - 2)).toFixed(1)];
+    const parts = [];
+    let cur = [];
+    for (let i = 0; i < pl.c.length; i++) {
+      if (i && pl.d[i] - pl.d[i - 1] > maxGap) { parts.push(cur); cur = []; }
+      cur.push(pt(i).join(','));
+    }
+    parts.push(cur);
+    return { parts: parts.filter(x => x.length > 1).map(x => x.join(' ')), end: pt(pl.c.length - 1), y0: pt(0)[1], gaps: parts.length - 1 };
+  }
+
+  const api = { META, PRESETS, KEY, FIXED, readView, columns, prio, defaultSort, sortDir, toggle, move, growth, cagr, priceLine, linePaths };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.Columns = api;
 })(typeof window !== 'undefined' ? window : globalThis);

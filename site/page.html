@@ -216,11 +216,31 @@ table { border-collapse: collapse; width: 100%; }
 .quote div { display: flex; flex-direction: column; }
 .quote span { font-size: 12px; color: var(--muted); }
 .quote b { font: 500 16px var(--mono); }
+.quote b small { font-size: 12px; margin-left: 4px; }
+/* Research snapshot (snapshot.js): one line per theme, label column, figures wrap, a quiet link to the tab. */
+.snapshot { margin: 4px 0 18px; }
+.snapshot h3 { margin-top: 8px; }
+.snapshot dl { margin: 0; border-top: 1px solid var(--line); }
+.snap-l { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.snap-l dt { font-size: 12px; font-weight: 600; color: var(--ink2, var(--muted)); display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.snap-l dd { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.snap-l dd span { white-space: nowrap; }
+.snap-l dd small { font-size: 12px; color: var(--muted); }
+.snap-l dd b { font: 500 13px var(--mono); }
+.snap-l dd b.txt { font-family: inherit; }
+.snap-l dd .none { font-size: 12px; color: var(--muted); }
+.snap-go { font-size: 12px; font-weight: 400; font-family: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.snap-go:hover, .snap-go:focus-visible { color: var(--ink, inherit); }
+@media (max-width: 640px) { .snap-l { grid-template-columns: minmax(0, 1fr); } .snap-l dt { flex-direction: row; justify-content: space-between; align-items: center; } .snap-go { min-height: 28px; padding-left: 16px; } }
+@media (max-width: 640px) {
+  .quote { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  .quote > div:first-child { grid-column: 1 / -1; }
+}
 .file h3 { font: 600 17px var(--display); letter-spacing: .01em; margin: 24px 0 8px; }
 .note { color: var(--ink2); font-size: 13px; margin: 6px 0 0; max-width: 70ch; }
 .warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); border-radius: 0; padding: 10px 12px; margin-top: 14px; font-size: 13px; }
 .warn b { display: block; margin-bottom: 2px; }
-.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .chart { position: relative; min-width: 0; }
 .chart h4 { font: 500 13px var(--body); color: var(--ink2); margin: 0 0 2px; }
 .chart svg { display: block; width: 100%; height: auto; }
@@ -867,6 +887,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="heatmap.js"></script>
 <script src="provenance.js"></script>
 <script src="screens.js"></script>
+<script src="snapshot.js"></script>
 <script>
 (() => {
 'use strict';
@@ -919,6 +940,8 @@ const ratio = v => has(v) ? `<span class="num">${N1.format(v)}</span>` : DASH;
 const pct = v => (v < 0 ? '-%' : '%') + N1.format(Math.abs(v));
 // Signed percent, Turkish order: "+%5,4", "-%23".
 const NF = {}, nfc = d => NF[d] || (NF[d] = nf(d));   // one formatter per precision (building one is slow)
+// Daily change beside a price: ▲ / ▼ only when it moved; zero is neutral.
+const chgTag = v => has(v) ? `<small class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v > 0 ? '▲ ' : v < 0 ? '▼ ' : ''}%${N2.format(Math.abs(v))}</small>` : '';
 const sPct = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}%${nfc(d).format(Math.abs(v))}`;   // U+2212 minus (docs/DESIGN_SYSTEM.md)
 const YEARS = ['2020/12', '2021/12', '2022/12', '2023/12', '2024/12', '2025/12'];
 const periodLabel = p => p.endsWith('/12') ? p.slice(0, 4) : `${p} · ${p.split('/')[1]}A`;
@@ -1089,6 +1112,7 @@ function provHtml(r, h, lp) {
     { what: 'Şirket listesi', source: 'KAP Pazarlar', url: m.universeSource, asOf: m.universeDate },
   ].filter(Boolean), METHOD_URL);
 }
+let SNAP_MED = null;   // sector medians for the research snapshot, computed once from the list
 const CMP_MAX = 5;   // a sixth company replaces the first one added
 let CMP = store.get('mercek.compare', []).slice(-CMP_MAX);
 function toggleCompare(code) {
@@ -2887,12 +2911,11 @@ const PSK = {};
 let pskIO = null;
 function pskHtml(p) {
   const pl = Columns.priceLine(p, Date.now() / 864e5);
-  const pts = pl && window.MarketStrip ? MarketStrip.spark(pl.c, 72, 18) : '';
-  if (!pts) return `<span class="none" title="Haftalık fiyat serisi yok ya da 8 haftadan kısa">${DASH}</span>`;
-  const y0 = pts.split(' ')[0].split(',')[1], end = pts.split(' ').pop().split(',');
+  const L = pl && Columns.linePaths ? Columns.linePaths(pl, 72, 18) : null;
+  if (!L || !L.parts.length) return `<span class="none" title="Haftalık fiyat serisi yok ya da 8 haftadan kısa">${DASH}</span>`;
   const day = d => new Date(d * 864e5).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' });
-  const title = `Haftalık kapanış ${day(pl.from)} – ${day(pl.to)}: ${nf(2).format(pl.c[0])} → ${nf(2).format(pl.c[pl.c.length - 1])} TL${pl.old ? '. Seri güncel değil.' : ''}`;
-  return `<svg class="msp${pl.old ? ' old' : ''}" viewBox="0 0 72 18" width="72" height="18" role="img" aria-label="${esc(title)}" preserveAspectRatio="none"><title>${esc(title)}</title><line class="m0" x1="0" x2="72" y1="${y0}" y2="${y0}"/><polyline points="${pts}"/><circle cx="${end[0]}" cy="${end[1]}" r="1.6"/></svg>`;
+  const title = `Haftalık kapanış ${day(pl.from)} – ${day(pl.to)}: ${nf(2).format(pl.c[0])} → ${nf(2).format(pl.c[pl.c.length - 1])} TL${L.gaps ? `. ${L.gaps} yerde eksik hafta, çizgi orada kesik` : ''}${pl.old ? '. Seri güncel değil.' : ''}`;
+  return `<svg class="msp${pl.old ? ' old' : ''}" viewBox="0 0 72 18" width="72" height="18" role="img" aria-label="${esc(title)}" preserveAspectRatio="none"><title>${esc(title)}</title><line class="m0" x1="0" x2="72" y1="${L.y0}" y2="${L.y0}"/>${L.parts.map(x => `<polyline points="${x}"/>`).join('')}<circle cx="${L.end[0]}" cy="${L.end[1]}" r="1.6"/></svg>`;
 }
 function pskLoad(code) {
   if (code in PSK) return;
@@ -3019,7 +3042,7 @@ function renderFile(r) {
   const waiting = r.co && !r.full;
   const h = waiting ? null : r.h, m = DATA.meta;
   const lp = livePrice(r);
-  const quote = [[lp && !lp.closed ? `Fiyat (gecikmeli, ${esc(lp.time)})` : 'Son kapanış', lp ? `${N2.format(lp.p)} TL <small class="${lp.chg >= 0 ? 'up' : 'down'}">${lp.chg >= 0 ? '▲' : '▼'} %${N2.format(Math.abs(lp.chg))}</small>` : has(r.px) ? N2.format(r.px) + ' TL' : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? pct(r.ytd) : null]]
+  const quote = [[lp && !lp.closed ? `Fiyat (gecikmeli, ${esc(lp.time)})` : 'Son kapanış', lp ? `${N2.format(lp.p)} TL ${chgTag(lp.chg)}` : has(r.px) ? `${N2.format(r.px)} TL ${!LIVE_PX?.prices && has(r.rt) ? chgTag(r.rt) : ''}` : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2>${starBtn(r.c)}${esc(r.c)}</h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="iconbtn ws-fbtn" type="button" data-ws="focus" title="Odak: şirketi tüm genişlikte aç" aria-label="Odak: şirketi tüm genişlikte aç"><svg width="16" height="16" aria-hidden="true"><use href="#i-focus"/></svg></button><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
     <div class="quote">${quote}</div><p class="note">${lp ? `Fiyat Yahoo Finance’tan, gecikmeli; değişim ${N2.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
@@ -3037,7 +3060,9 @@ function renderFile(r) {
   const tabId = typeof Workspace !== 'undefined' ? `<span class="tabid" aria-hidden="true">${Workspace.idLine(r.c, idq)}</span>` : '';
   const head = html + `<div class="tabs" role="tablist" aria-label="Şirket dosyası">${tabId}${TABS.map(([k, label]) => `<button class="tab" type="button" role="tab" id="tabBtn-${k}" aria-controls="tab-${k}" data-tab="${k}">${label}${k === 'risk' && riskPanel.includes('class="risk') ? ' <span class="dot" aria-hidden="true"></span>' : ''}</button>`).join('')}</div>`;
   html = '';
-  let ozet = `<div id="proBox"${has(r.px) ? ' class="hold"' : ''}></div><div id="priceBox"></div><div id="perfBox"></div><div id="alarmBox"></div>`;
+  if (!SNAP_MED && typeof Snapshot !== 'undefined') SNAP_MED = Snapshot.sectorMedians(rows);
+  const snap = typeof Snapshot !== 'undefined' ? Snapshot.html(Snapshot.lines(r, SNAP_MED), TABS.map(t => t[0])) : '';
+  let ozet = snap + `<div id="proBox"${has(r.px) ? ' class="hold"' : ''}></div><div id="priceBox"></div><div id="perfBox"></div>`;
   if (h) {
     const fin = h.g !== 'XI_29';
     const yearsHere = YEARS.filter(y => h.p.includes(y));
@@ -3071,7 +3096,7 @@ function renderFile(r) {
   } else {
     html += `<h3>2026/9 resmî özet</h3><p class="note">${waiting ? (r.detailFailed ? 'Yüklenemedi.' : 'Yükleniyor…') : 'Bu şirketin 2026 dokuz aylık tablosu KAP özetinde henüz yok.'}</p>`;
   }
-  ozet += provHtml(r, h, lp);
+  ozet += '<div id="alarmBox"></div>' + provHtml(r, h, lp);   // the alert form after the analysis, before the sources
   const panel = (k, body) => TABS.some(t => t[0] === k) ? `<div id="tab-${k}\" role="tabpanel" aria-labelledby="tabBtn-${k}" tabindex="0">${body}</div>` : '';
   el.innerHTML = `${head}${panel('ozet', ozet)}${panel('file', `<div id="tabFile">${html}</div>`)}${panel('score', `<div id="tabScore">${scoreHtml(r)}</div>`)}${panel('deger', `<div id="valBox">${waiting ? '<p class="note">Yükleniyor…</p>' : valuationHtml(r)}</div>`)}${panel('quant', quantPanel)}${panel('kap', kapPanel)}${panel('inst', instPanel)}${panel('smc', '<div id="tabSmc"><p class="note">Yükleniyor…</p></div>')}${panel('risk', riskPanel)}`;
   // The sticky tab bar carries the company line once the header is out of view (scrolled in the file or the page).
@@ -3680,6 +3705,12 @@ function showTab() {
   if (!document.getElementById('tab-' + state.tab)) state.tab = 'ozet';
   panels.forEach(p => { p.hidden = p.id !== 'tab-' + state.tab; });
   document.querySelectorAll('#file .tab').forEach(t => { const on = t.dataset.tab === state.tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+  // Keep the selected tab in view inside its scrolling bar (phones and narrow panes), without moving the page.
+  const cur = document.querySelector('#file .tab[aria-selected="true"]'), bar = cur?.closest('.tabs');
+  if (bar && bar.scrollWidth > bar.clientWidth) {
+    const a = cur.getBoundingClientRect(), b = bar.getBoundingClientRect();
+    if (a.left < b.left + 24 || a.right > b.right - 24) bar.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2);
+  }
   if (state.tab === 'ozet' && selected) renderAlarmBox(selected);
 }
 
@@ -3840,6 +3871,12 @@ $('file').addEventListener('click', e => {
   if (e.target.id === 'aiBtn' && selected) analyze(selected);
   const tab = e.target.closest('.tab');
   if (tab) { state.tab = tab.dataset.tab; showTab(); }
+  const go = e.target.closest('[data-snap-tab]');
+  if (go) {
+    state.tab = go.dataset.snapTab; showTab();
+    const t = document.getElementById('tabBtn-' + state.tab);
+    if (t) { t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); }
+  }
 });
 $('file').addEventListener('input', e => { if (e.target.closest('#valForm') && selected) renderValuation(selected); });
 // Arrow keys move between tabs (WAI-ARIA tabs pattern).

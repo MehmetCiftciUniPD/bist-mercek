@@ -60,6 +60,13 @@ assert.equal(C.priceLine(wk(7), 2000), null);
 const br = wk(100); br.brk = { d: 1000 + 95 * 7 }; assert.equal(C.priceLine(br, 0), null);   // 5 weeks after the break
 const gap = wk(60); gap.c[58] = null; gap.c[57] = 0; pl = C.priceLine(gap, 0);
 assert.ok(!pl.c.includes(null) && !pl.c.includes(0)); assert.equal(pl.c.length, 51);
+// Line paths: x by date; a missing week splits the line.
+const lp = C.linePaths(C.priceLine(wk(20), 0), 72, 18);
+assert.equal(lp.parts.length, 1); assert.equal(lp.gaps, 0); assert.equal(lp.end[0], 72); assert.equal(lp.end[1], 1);
+const holed = wk(20); holed.c[10] = null; const hp = C.linePaths(C.priceLine(holed, 0), 72, 18);
+assert.equal(hp.parts.length, 2); assert.equal(hp.gaps, 1);
+assert.equal(hp.parts[1].split(' ')[0].split(',')[0], String(+(11 / 19 * 72).toFixed(1)), 'x keeps the date after the gap');
+assert.equal(C.linePaths(null, 72, 18), null);
 assert.equal(C.priceLine(null, 0), null); assert.equal(C.priceLine({ d: [1], c: [] }, 0), null);
 assert.equal(C.defaultSort({ preset: 'teknik' }), 'wk');
 console.log('columns tests passed');

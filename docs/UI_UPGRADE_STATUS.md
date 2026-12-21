@@ -52,7 +52,7 @@ at 1920/1440/1024/390 px of the local build (no console errors).
 |---|---|---|
 | Header: ticker, name, sector, price, change, market cap, watchlist, compare | Önceden vardı | |
 | Price alert, focus control, sticky header, last update | Kısmen | Alerts exist inside Özet; no sticky header or focus button. |
-| Research snapshot (quality, valuation, momentum, risk, catalysts, confidence) | Kısmen | Pieces spread over tabs. |
+| Research snapshot (quality, valuation, momentum, risk, catalysts, confidence) | Round 11 | `snapshot.js` above the chart; figures the file holds, links to tabs. |
 | Technical chart: candles D/W/M, ranges, line, volume, log, %, indicators, drawings, crosshair, fullscreen, saved prefs, resize | Önceden vardı | Chart v2 adds intraday 15dk–4sa, 3Ay, Yıl and drawing styles. |
 | Benchmark comparison, statement and corporate-action markers, SMC overlay on the chart | Eksik | Data exist (KAP dates, splits, SMC zones). |
 | Financial overview charts, annual / quarterly / TTM | Kısmen | Statement tables and small charts exist; TMS 29 noted. |
@@ -245,6 +245,22 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   52-week price line spaces points by index, so a missing week is not shown as a gap.
 - Released 20261221-104604 (undo `bash research/rollback.sh 20261221-104604`); live smoke passed, sw.js `bilanco-v22`,
   606 live rows carry `rep.first`.
+
+### Round 11 (2026-12-21): company file, research snapshot
+- Design review of the company file (THYAO, ASELS, GARAN at 1440 / 1920 / 390 px, both themes). Applied:
+  - `site/static/snapshot.js` (test `snapshot.test.cjs`): "Araştırma özeti" above the chart, six lines (Kalite,
+    Değerleme, Momentum, Risk, Gündem, Veri güveni) from figures the file already holds: F-score, ROE, P/E and P/B
+    with sector medians (positive values, at least five companies), 1-year and relative returns, distance from the
+    52-week high, volatility, beta, 3-year drawdown, Altman Z″ with its zone, net debt/equity, first publication of
+    the latest statement, dividend notice, buybacks, İş Yatırım view, data confidence. Quant factor ranks are shown as
+    ranks in today's list. Missing inputs are left out; an empty line says "veri yok"; each line links to its tab.
+  - Header: the daily change beside the price also without live.json (close-to-close, `r.rt`); zero is neutral, not
+    ▲. Year-to-date is signed and coloured. Phone: price on its own row, the other four in a 2×2 grid.
+  - Price alert moved after the analysis (before Veri ve yöntem). Statement charts at least 240 px wide.
+  - The selected research tab is scrolled into view in its bar on phones.
+  - The 52-week price line in the list now places closes by date and breaks at a missing week (none today).
+- Not applied: removing "Fiyat, son 5 yıl" (it carries the TL / dollar / BIST 100 views the technical chart lacks);
+  AI text number format (belongs in `research/ai-analyses.py`); colour of the chart line (library theme).
 
 ### Next, in order
 1. Phase 4: company research layout review.

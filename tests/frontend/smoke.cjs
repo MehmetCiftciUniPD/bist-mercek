@@ -162,6 +162,17 @@ function smcFixture() {
     // Chart event marks (prochart.js placeMarks): THYAO's KAP statement dates are on the chart.
     const nMarks = await p.evaluate(() => Number(document.querySelector('#proBox .pc')?.dataset.marks || 0));
     if (nMarks < 1) fail(`${name}: THYAO chart has no event marks`);
+    // Research snapshot (snapshot.js): six lines above the chart, no NaN / undefined, links open their tab.
+    const snap = await p.evaluate(() => { const s = document.querySelector('#tab-ozet .snapshot'); return s && { n: s.querySelectorAll('.snap-l').length,
+      bad: /NaN|undefined|null/.test(s.textContent), first: s.nextElementSibling?.id, figs: s.querySelectorAll('.snap-l dd b').length }; });
+    if (!snap) fail(`${name}: THYAO has no research snapshot`);
+    else if (snap.n !== 6 || snap.bad || snap.first !== 'proBox' || snap.figs < 8) fail(`${name}: research snapshot wrong ${JSON.stringify(snap)}`);
+    else {
+      await p.click('#tab-ozet [data-snap-tab="score"]');
+      const t = await p.evaluate(() => document.querySelector('#file .tab[aria-selected="true"]')?.dataset.tab);
+      if (t !== 'score') fail(`${name}: snapshot link opened ${t}`);
+      await p.click('#file .tab[data-tab="ozet"]');
+    }
     // Veri ve yöntem (provenance.js): every row names a source; links are https; the method document is linked.
     const prov = await p.evaluate(() => { const d = document.querySelector('#tab-ozet details.prov'); return d && { n: d.querySelectorAll('.prov-l > div').length,
       empty: [...d.querySelectorAll('.prov-l dd')].filter(dd => !dd.querySelector('.src')?.textContent.trim()).length,
