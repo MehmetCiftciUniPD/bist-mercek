@@ -1709,3 +1709,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - Data review fixes (2026-12-21): chart marks timed by KAP publication minute and calendar period; first publication per statement period (`rep.first`).
 - Released 20261221-104604 (chart mark timing); live smoke passed; rollback `bash research/rollback.sh 20261221-104604`.
 - UI 2.0 Phase 4 (2026-12-21): research snapshot above the company chart (snapshot.js); header daily change; alert after the analysis.
+- Released 20261221-123149 (research snapshot); live smoke found the chart waiting for a scroll; fixed by observing it within the file pane.

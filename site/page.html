@@ -3487,7 +3487,10 @@ function proMount(r, s, p) {
     if (selected === r && $('proBox') === box) proChart = c; else if (c) c.dispose();
   };
   if (typeof IntersectionObserver === 'undefined') { start(); return; }
-  proSeen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { proSeen.disconnect(); proSeen = null; start(); } }, { rootMargin: '600px' });
+  // The file pane scrolls on its own from 1180 px and clips the box, so the 600 px head start must be measured in it
+  // (with the viewport as root, rootMargin never reaches inside the pane and a chart below the fold waited for a scroll).
+  const pane = box.closest('#file'), own = pane && /auto|scroll/.test(getComputedStyle(pane).overflowY) ? pane : null;
+  proSeen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { proSeen.disconnect(); proSeen = null; start(); } }, { root: own, rootMargin: '600px' });
   proSeen.observe(box);
 }
 const volFmt = v => v >= 1e6 ? N1.format(v / 1e6) + ' mn' : v >= 1e3 ? N0.format(v / 1e3) + ' bin' : N0.format(v);

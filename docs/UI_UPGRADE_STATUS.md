@@ -261,6 +261,10 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   - The 52-week price line in the list now places closes by date and breaks at a missing week (none today).
 - Not applied: removing "Fiyat, son 5 yıl" (it carries the TL / dollar / BIST 100 views the technical chart lacks);
   AI text number format (belongs in `research/ai-analyses.py`); colour of the chart line (library theme).
+- Released 20261221-123149 (undo `bash research/rollback.sh 20261221-123149`). The live smoke then failed one check:
+  with the snapshot above it, THYAO's chart sat below the fold and was not built until scrolled to. Cause: the
+  chart's IntersectionObserver used the viewport as root, so its 600 px head start never reached inside the file
+  pane, which scrolls on its own. Fixed by observing within the pane (sw.js `bilanco-v24`).
 
 ### Next, in order
 1. Phase 4: company research layout review.
