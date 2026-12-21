@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-20T06:25+03:00",
- "asOf": "2026-12-18",
+ "generatedAt": "2026-12-21T06:39+03:00",
+ "asOf": "2026-12-20",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 2131,
+  "records": 2132,
   "ideas": 75
  },
  "validationStatus": "passed",
@@ -15,17 +15,9 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-20T06:25+03:00",
+ "fetchedAt": "2026-12-21T06:39+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
-  "6affe6c9333e6b7995ff4cf9": {
-   "title": "ANALİZ- Günlük Hazine Bülteni (Gedik Yatırım)",
-   "broker": "Gedik Yatırım",
-   "date": "2026-11-20T09:20",
-   "url": "https://www.foreks.com/haber/detay/6affe6c9333e6b7995ff4cf9/FRKS/tr/analiz-gunluk-hazine-bulteni-gedik-yatirim-20-11-26/",
-   "codes": [],
-   "file": "https://news-files.foreks.com/attachment/2026-11-20/10d6cc1668c945298c0f1675a90f35fa_20112026.pdf"
-  },
   "6b05332895131d72027e2e25": {
    "title": "ANALİZ- Günlük Hazine Bülteni (Gedik Yatırım)",
    "broker": "Gedik Yatırım",
@@ -17192,6 +17184,22 @@
    "url": "https://www.foreks.com/haber/detay/6b2552705623134edb2def5e/FRKS/tr/analiz-aciga-satis-raporu-ahlatci-yatirim-18-12-26/",
    "codes": [],
    "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179760780180.72662.17265205319264906355%40ahlatciyatirim.com.tr/Aciga%2520Satis%2520Raporu%2520-%252018.12.2026.pdf"
+  },
+  "6b27dd6e02cc4f6e734a5ff5": {
+   "title": "ANALİZ- Haftalık Piyasa Bülteni (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-20T16:51",
+   "url": "https://www.foreks.com/haber/detay/6b27dd6e02cc4f6e734a5ff5/FRKS/tr/analiz-haftalik-piyasa-bulteni-ahlatci-yatirim-20-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179776675574.186918.8463061540798068619%40ahlatciyatirim.com.tr/Haftalik%2520Piyasa%2520Bulteni%2520-%252020.12.2026.pdf"
+  },
+  "6b27ef505623134edb2df79f": {
+   "title": "ANALİZ- Haftalık Altın Raporu (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-20T18:08",
+   "url": "https://www.foreks.com/haber/detay/6b27ef505623134edb2df79f/FRKS/tr/analiz-haftalik-altin-raporu-ahlatci-yatirim-20-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179768665169.72661.11729432978406238796%40ahlatciyatirim.com.tr/Haftalik%2520Altin%2520Raporu%2520-%252019.12.2026.pdf"
   }
  },
  "ideas": {
