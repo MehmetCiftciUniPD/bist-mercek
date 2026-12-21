@@ -279,5 +279,9 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   29,700 elements (was 43,500), LCP 0.95–1.53 s, CLS 0.009–0.011, sort 51–62 ms.
 
 ### Next, in order
-1. Phase 4: company research layout review.
-2. Phase 5: list virtualisation; accessibility and performance pass.
+1. Data (research/): normalise sector names from the source ("İnşaat- Taahhüt", three electricity labels); AI
+   analysis numbers in Turkish format (`ai-analyses.py`).
+2. Company file: merge "Fiyat, son 5 yıl" (TL / dollar / BIST 100 views) into the technical chart as a comparison
+   line, so the price is not drawn twice; chart line colour from a theme token.
+3. Accessibility pass beyond axe (keyboard path through the snapshot, palette and map; screen-reader labels).
+4. Verify after the next scheduled runs: intraday 1sa / 15dk live, the six new benchmark series in the strip.
