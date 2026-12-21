@@ -134,6 +134,13 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   | THYAO 1440 | 0.178 | 0.004 | 764 ms | 600 ms |
   | List 390 | 0.099 | 0.001 | 300 ms | 276 ms |
 
+- Released 20261221-071054 (undo: `bash research/rollback.sh 20261221-071054`); live smoke with axe passed. Live, three
+  runs each (Playwright, Chromium, from this container): CLS list 1440 0.151 → 0.005, THYAO 0.229 → 0.004, list 390
+  0.097 → 0.000; LCP list 1440 992–1772 ms (before 1604), THYAO 1328–1708 ms (before 952, one run), list 390
+  664–836 ms (before 596). All under 2.5 s; THYAO may have lost a few hundred ms because the file is drawn with the
+  list, not before it. Live DOM is about 42,000 elements (the tape and delayed prices); virtualisation stays Phase 5.
+  The six new series appear after the next Saturday run (until then the strip names them as not yet arrived).
+
 ### Next, in order
 1. Phase 2 rest: sticky compact company header with the last update time.
 2. Phase 3: column chooser and presets (Genel Bakış … Temettü) over existing fields only; weekly / monthly / YTD
