@@ -219,6 +219,8 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
 - Phones: Piyasa (list), İzleme (watchlist), Ara (command palette), Portföy (Portföy Lab), Menü; Akış, Haftalık and
   Faktörler stay in the menu. The palette has a "Kapat" button on touch and narrow screens and leaves out
   desktop-only commands (Terminal / Tablo, keyboard shortcuts) there.
+- Released 20261221-100654 (chart marks, phone navigation; undo `bash research/rollback.sh 20261221-100654`); live
+  smoke passed (THYAO marks, phone Ara opens and closes the palette), sw.js `bilanco-v20`.
 
 ### Next, in order
 1. Phase 4: "Benim Ekranım" (saved layout); company research layout review.
