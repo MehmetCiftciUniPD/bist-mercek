@@ -16,6 +16,7 @@
     usd: ['1 yıl ($)', '1 yıllık fiyat değişimi, dolar bazında'],
     rel: ['1 yıl XU100', "1 yıllık değişim, BIST 100'e göre"],
     dd: ['Zirveden', '52 haftalık zirveye uzaklık'],
+    pspk: ['52 hafta', 'Haftalık kapanış çizgisi, son 52 hafta (fiyat serisindeki kırılmadan sonrası); kesikli çizgi başladığı düzey. Satır ekrana gelince indirilir.'],
     smcT: ['Eğilim', 'Smart money yapısı (yükseliş / düşüş)'],
     smcZ: ['Bölge', 'Smart money bölgesi (premium / indirim / denge)'],
     mc: ['Piyasa değeri', 'TL'],
@@ -56,7 +57,7 @@
   const PRESETS = [
     ['genel', 'Genel bakış', ['c', 's', 'px', 'chg', 'mc', 'bbr', 'fhc', 'dd', 'usd', 'smcT', 'pe', 'pb', 'f', 'rev', 'ni', 'spark', 'last']],
     ['temel', 'Temel analiz', ['c', 'px', 'pe', 'pb', 'f', 'roe', 'eqa', 'nde', 'z', 'mc', 'rev', 'ni', 'last']],
-    ['teknik', 'Teknik analiz', ['c', 'px', 'wk', 'mo', 'ytd', 'chg', 'dd', 'smcT', 'smcZ', 'tl1', 'rel', 'vol1']],
+    ['teknik', 'Teknik analiz', ['c', 'px', 'wk', 'pspk', 'mo', 'ytd', 'chg', 'dd', 'smcT', 'smcZ', 'tl1', 'rel', 'vol1']],
     ['deger', 'Değerleme', ['c', 'px', 'pe', 'pb', 'val', 'isy', 'cons', 'mc', 'dd']],
     ['buyume', 'Büyüme', ['c', 'px', 'revG', 'niG', 'revC', 'spark', 'rev', 'ni', 'last']],
     ['risk', 'Risk', ['c', 'px', 'vol1', 'beta1', 'mdd3', 'dd', 'adv', 'z', 'lev']],
@@ -117,7 +118,22 @@
     return typeof a === 'number' && typeof b === 'number' && a > 0 && b > 0 && years > 0 ? (Math.pow(b / a, 1 / years) - 1) * 100 : null;
   }
 
-  const api = { META, PRESETS, KEY, FIXED, readView, columns, prio, defaultSort, sortDir, toggle, move, growth, cagr };
+  // Weekly closes for the list's price line (column pspk): only after a price break (as the file's chart), positive
+  // closes, the 52 weeks up to the last close. Null with fewer than 8 closes. `old` when the last close is more than
+  // 21 days before `today` (days since 1970). Nothing is filled in: a missing week is simply not a point.
+  function priceLine(p, today, weeks = 52) {
+    if (!p || !Array.isArray(p.d) || !Array.isArray(p.c)) return null;
+    let k = 0;
+    if (p.brk && Number.isFinite(p.brk.d)) { const i = p.d.findIndex(d => d >= p.brk.d); if (i > 0) k = i; }
+    const d = [], c = [];
+    for (let i = k; i < p.d.length; i++) if (Number.isFinite(p.d[i]) && Number.isFinite(p.c[i]) && p.c[i] > 0) { d.push(p.d[i]); c.push(p.c[i]); }
+    if (!d.length) return null;
+    const to = d[d.length - 1], start = d.findIndex(x => x >= to - weeks * 7);
+    if (d.length - start < 8) return null;
+    return { c: c.slice(start), from: d[start], to, old: Number.isFinite(today) && today - to > 21 };
+  }
+
+  const api = { META, PRESETS, KEY, FIXED, readView, columns, prio, defaultSort, sortDir, toggle, move, growth, cagr, priceLine };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.Columns = api;
 })(typeof window !== 'undefined' ? window : globalThis);

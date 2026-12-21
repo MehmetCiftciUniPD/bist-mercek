@@ -34,6 +34,7 @@ node tests/frontend/prochart.test.cjs
 node tests/frontend/workspace.test.cjs
 node tests/frontend/marketstrip.test.cjs
 node tests/frontend/columns.test.cjs
+node tests/frontend/palette.test.cjs
 node tests/frontend/indicators.test.cjs
 node tests/frontend/egitim.test.cjs
 node tests/frontend/filters.test.cjs

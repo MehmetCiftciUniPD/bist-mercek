@@ -2,6 +2,13 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-21 · Claude Code · UI 2.0 Phase 3: command palette
+- `site/static/palette.js` ranks; page.html builds the items on every open (`palBuild`: commands, `#side [data-view]`
+  sections, `Columns.PRESETS`, `SCREENS`, rows) and runs the chosen item's `run`. A new section, preset or filter
+  shows up by itself. The global Escape handler ignores Escape while `#pal` is open.
+- Column `pspk` (52-week price line) loads `prices/<code>.json` per row through `pskObserve` (called after each
+  register chunk); `PSK` caches the SVG per code. Keep new per-row fetches behind the same observer.
+
 ## 2026-12-21 · Claude Code · UI 2.0 Phase 3: column views
 - `site/static/columns.js` holds what each list column is (META), the presets and the narrow-screen order; the
   value getters and cells are `COLDEF` in page.html (one entry per column: sort value, cell, td class). Add a

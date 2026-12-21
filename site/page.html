@@ -529,6 +529,30 @@ dialog.keys form { display: flex; justify-content: flex-end; }
 dialog.keys dl div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: baseline; }
 dialog.keys dt { display: flex; gap: 4px; white-space: nowrap; }
 dialog.keys dd { margin: 0; color: var(--ink2); font-size: 13.5px; }
+/* Command palette (palette.js): Ctrl/⌘+K. One field, results below; kind on the right in small caps. */
+#palBtn { height: 34px; padding: 0 8px; font: 12px var(--mono); color: var(--ink2); white-space: nowrap; }
+@media (max-width: 899px) { #palBtn { display: none; } }
+dialog.pal { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 0; padding: 0; margin: 12vh auto auto; width: min(640px, calc(100vw - 32px)); max-height: 72vh; overflow: hidden; }
+dialog.pal[open] { display: flex; flex-direction: column; }
+dialog.pal::backdrop { background: rgba(0, 0, 0, .6); }
+html[data-theme=light] dialog.pal::backdrop { background: rgba(0, 0, 0, .35); }
+.pal-in { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.pal-in svg { flex: none; color: var(--muted); }
+#palQ { flex: 1; min-width: 0; height: 52px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ink); font: 16px var(--body); outline: none; }
+#palQ::placeholder { color: var(--muted); }
+#palQ:focus-visible { border-bottom-color: var(--accent); }
+#palList { list-style: none; margin: 0; padding: 4px 0; overflow-y: auto; overscroll-behavior: contain; }
+#palList li[role=option] { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: baseline; gap: 10px; padding: 8px 16px; cursor: pointer; border-left: 3px solid transparent; }
+#palList li[role=option]:not(:has(small)) { grid-template-columns: auto minmax(0, 1fr) auto; }
+#palList li[aria-selected=true] { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border-left-color: var(--accent); }
+#palList b { font: 600 13px var(--mono); min-width: 52px; }
+#palList li.nc span { grid-column: 1 / 3; }
+#palList li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#palList small { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+#palList em { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap; }
+#palList .pal-none { padding: 16px; color: var(--ink2); font-size: 13.5px; }
+.pal-foot { margin: 0; padding: 8px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
+@media (max-width: 640px) { dialog.pal { margin: 8px auto auto; max-height: calc(100dvh - 16px); } #palList li[role=option] { grid-template-columns: auto minmax(0, 1fr) auto; } #palList small { grid-column: 1 / -1; grid-row: 2; max-width: none; } .pal-foot { display: none; } }
 kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1.5; font: 12px var(--mono); background: var(--sunk); border: 1px solid var(--line); border-radius: 0; padding: 0 6px; color: var(--ink); }
 /* Sector heat map: a tinted cell per median; the number stays in the ink colour for contrast. */
 .heatmap td.heat { text-align: right; color: var(--ink); min-width: 74px; --heat-max: 42%; }
@@ -568,6 +592,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 .msp polyline { fill: none; stroke: var(--ink2); stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .msp .m0 { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
 .msp circle { fill: var(--ink); }
+.psk { display: inline-block; width: 72px; height: 18px; vertical-align: middle; } .psk .msp { margin: 0; display: block; } .psk .msp.old { opacity: .4; }
 .mlive { grid-area: x; font-size: 11px; color: var(--muted); white-space: nowrap; }
 .mi.late { box-shadow: inset 3px 0 var(--warn-line); }
 .mi.late .mv, .mi.late .mc { color: var(--muted); } .mi.late .msp { opacity: .4; }
@@ -694,6 +719,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
   <nav class="mkt" aria-label="Piyasa"><a aria-current="page">BIST</a><a href="../abd-mercek/" title="ABD Mercek: S&amp;P 500 ve Nasdaq">ABD</a><a href="kripto.html" title="Kripto: teknik analiz">Kripto</a><a href="egitim.html" title="Eğitim: piyasalar, mali tablolar ve göstergeler">Eğitim</a></nav>
   <div class="idx" id="idx" aria-label="Endeks, dolar ve altın, haftalık"></div>
   <input type="search" id="q" placeholder="Hisse ara  /" aria-label="Şirket ara" aria-keyshortcuts="/">
+  <button type="button" class="iconbtn" id="palBtn" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Komut paleti: şirket, bölüm, sütun görünümü, filtre">Ctrl K</button>
   <button type="button" class="iconbtn" id="keysBtn" aria-label="Klavye kısayolları" aria-haspopup="dialog" aria-keyshortcuts="?" title="Klavye kısayolları (?)">?</button>
   <button type="button" class="iconbtn" id="themeBtn" aria-label="Açık ya da koyu tema" title="Tema"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
 </header>
@@ -767,8 +793,13 @@ body.v-list.has-strip .idx { visibility: hidden; }
 </main>
 <footer class="tape" id="tape" aria-label="Fiyat ve KAP şeridi"></footer>
 <dialog class="keys" id="keys" aria-labelledby="keysTitle"><h2 id="keysTitle">Klavye kısayolları</h2>
-  <dl><div><dt><kbd>/</kbd></dt><dd>Hisse arama kutusuna git</dd></div><div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Satırlar arasında gez; aramadan listeye geç</dd></div><div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Listenin ilk ya da son satırı</dd></div><div><dt><kbd>Enter</kbd></dt><dd>Hisseyi aç; başlıkta sırala</dd></div><div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Hisse dosyasında sekmeler arasında gez</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Dosyayı, menüyü ya da bu pencereyi kapat; Odak görünümünden listeye dön</dd></div><div><dt><kbd>?</kbd></dt><dd>Kısayolları göster</dd></div></dl>
+  <dl><div><dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Komut paleti: şirket, bölüm, sütun görünümü, filtre ya da komut (Mac’te <kbd>⌘</kbd> <kbd>K</kbd>)</dd></div><div><dt><kbd>/</kbd></dt><dd>Hisse arama kutusuna git</dd></div><div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Satırlar arasında gez; aramadan listeye geç</dd></div><div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Listenin ilk ya da son satırı</dd></div><div><dt><kbd>Enter</kbd></dt><dd>Hisseyi aç; başlıkta sırala</dd></div><div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Hisse dosyasında sekmeler arasında gez</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Dosyayı, menüyü ya da bu pencereyi kapat; Odak görünümünden listeye dön</dd></div><div><dt><kbd>?</kbd></dt><dd>Kısayolları göster</dd></div></dl>
   <form method="dialog"><button class="primary" type="submit">Kapat</button></form></dialog>
+<dialog class="pal" id="pal" aria-label="Komut paleti">
+  <div class="pal-in"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="palQ" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" aria-label="Komut paleti: ara" placeholder="Şirket kodu ya da adı, bölüm, sütun görünümü, filtre…" autocomplete="off" spellcheck="false"></div>
+  <ul id="palList" role="listbox" aria-label="Sonuçlar"></ul>
+  <p class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> gez</span><span><kbd>Enter</kbd> aç</span><span><kbd>Esc</kbd> kapat</span></p>
+</dialog>
 <nav class="bnav" id="bnav" aria-label="Hızlı gezinme"><button type="button" data-bview="list" aria-current="page">Hisseler</button><button type="button" data-bview="feed">Akış</button><button type="button" data-bview="weekly">Haftalık</button><button type="button" data-bview="factors">Faktörler</button><button type="button" id="bnavMenu" aria-expanded="false" aria-controls="side">Menü</button></nav>
 </div>
 
@@ -784,6 +815,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="workspace.js"></script>
 <script src="marketstrip.js"></script>
 <script src="columns.js"></script>
+<script src="palette.js"></script>
 <script>
 (() => {
 'use strict';
@@ -2584,6 +2616,7 @@ const COLDEF = {
   niG: [r => growthOf(r, 'netIncome', '2024/12', '2025/12'), r => pctCell(growthOf(r, 'netIncome', '2024/12', '2025/12'))],
   revC: [r => Columns.cagr(at(r, 'revenue', '2020/12'), at(r, 'revenue', '2025/12'), 5), r => pctCell(Columns.cagr(at(r, 'revenue', '2020/12'), at(r, 'revenue', '2025/12'), 5))],
   spark: [null, r => spark(r)],
+  pspk: [null, r => `<span class="psk" data-psk="${esc(r.c)}">${PSK[r.c] ?? ''}</span>`],
   last: [r => r.d.last || '', r => r.d.last ? esc(r.d.last) : DASH, 'num'],
   val: [r => r.q?.s?.value ?? null, r => numCell(r.q?.s?.value, N0.format)], mom: [r => r.q?.s?.momentum ?? null, r => numCell(r.q?.s?.momentum, N0.format)],
   qual: [r => r.q?.s?.quality ?? null, r => numCell(r.q?.s?.quality, N0.format)], fs: [r => r.q?.s?.compositeSN ?? null, r => numCell(r.q?.s?.compositeSN, N0.format)],
@@ -2686,6 +2719,33 @@ function visible() {
 
 // The first rows render at once and the rest in chunks after the first paint, so the list is usable sooner
 // on slow phones. A newer render (typing in the search box) cancels the pending chunks.
+// Price line column (pspk): weekly closes from prices/<code>.json, fetched only when a row comes near the screen,
+// then kept (PSK). No series or fewer than 8 weeks: a dash. Drawn like the market strip's lines.
+const PSK = {};
+let pskIO = null;
+function pskHtml(p) {
+  const pl = Columns.priceLine(p, Date.now() / 864e5);
+  const pts = pl && window.MarketStrip ? MarketStrip.spark(pl.c, 72, 18) : '';
+  if (!pts) return `<span class="none" title="Haftalık fiyat serisi yok ya da 8 haftadan kısa">${DASH}</span>`;
+  const y0 = pts.split(' ')[0].split(',')[1], end = pts.split(' ').pop().split(',');
+  const day = d => new Date(d * 864e5).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' });
+  const title = `Haftalık kapanış ${day(pl.from)} – ${day(pl.to)}: ${nf(2).format(pl.c[0])} → ${nf(2).format(pl.c[pl.c.length - 1])} TL${pl.old ? '. Seri güncel değil.' : ''}`;
+  return `<svg class="msp${pl.old ? ' old' : ''}" viewBox="0 0 72 18" width="72" height="18" role="img" aria-label="${esc(title)}" preserveAspectRatio="none"><title>${esc(title)}</title><line class="m0" x1="0" x2="72" y1="${y0}" y2="${y0}"/><polyline points="${pts}"/><circle cx="${end[0]}" cy="${end[1]}" r="1.6"/></svg>`;
+}
+function pskLoad(code) {
+  if (code in PSK) return;
+  const get = priceCache[code] || (priceCache[code] = fetch(`prices/${code}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
+  get.then(p => {
+    PSK[code] = pskHtml(p);
+    for (const el of $('register').querySelectorAll(`[data-psk="${CSS.escape(code)}"]`)) el.innerHTML = PSK[code];
+  });
+}
+function pskObserve(fresh) {
+  if (fresh && pskIO) pskIO.disconnect();
+  if (!Columns.columns(COLVIEW).includes('pspk') || typeof IntersectionObserver === 'undefined') return;
+  if (!pskIO) pskIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { pskIO.unobserve(e.target); pskLoad(e.target.dataset.psk); } }, { rootMargin: '300px 0px' });
+  for (const el of $('register').querySelectorAll('[data-psk]:empty')) pskIO.observe(el);
+}
 let REG_GEN = 0;
 const REG_FIRST = 120, REG_CHUNK = 160;
 function renderRegister() {
@@ -2701,11 +2761,13 @@ function renderRegister() {
   $('register').innerHTML = list.length
     ? `<table><thead><tr>${head}</tr></thead><tbody>${list.slice(0, REG_FIRST).map(rowHtml).join('')}</tbody></table>`
     : '<div class="empty">Bu aramaya uyan şirket yok. Filtreleri gevşetin.</div>';
+  pskObserve(true);
   let at = REG_FIRST;
   const more = () => {
     if (gen !== REG_GEN || at >= list.length) return;
     $('register').querySelector('tbody')?.insertAdjacentHTML('beforeend', list.slice(at, at + REG_CHUNK).map(rowHtml).join(''));
     at += REG_CHUNK;
+    pskObserve(false);
     setTimeout(more, 0);
   };
   if (list.length > REG_FIRST) requestAnimationFrame(() => setTimeout(more, 0));
@@ -3712,13 +3774,80 @@ window.addEventListener('keydown', e => {
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 window.addEventListener('keydown', e => {
   if (e.key === '?' && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) && !$('keys').open) { e.preventDefault(); $('keys').showModal(); return; }
-  if (e.key !== 'Escape' || $('keys').open) return;   // the dialog closes itself
+  if (e.key !== 'Escape' || $('keys').open || $('pal').open) return;   // the dialog closes itself
   if (!$('fpanel').hidden) { setPanel(false); return; }
   if (WS?.mode() === 'focus') { WS.setMode(WS.prefs().mode); return; }
   // Back to the company's row when the file closes, so the list keeps the place.
   const inFile = $('file').contains(document.activeElement);
   closeFile(); setMenu(false);
   if (inFile && selected) $('register').querySelector(`tr[data-c="${CSS.escape(selected.c)}"]`)?.focus();
+});
+
+// Command palette (palette.js): Ctrl/⌘+K opens one box for companies, sections, column views, filters and commands.
+// Items are built on each open, so filter states and the company list are current; nothing is stored.
+let palItems = [], palHits = [], palAt = -1;
+function palBuild() {
+  const out = [];
+  const act = (id, label, keys, run) => out.push({ kind: 'act', id, label, keys, run });
+  act('a:theme', 'Açık / koyu tema', 'tema degistir koyu acik karanlik renk', () => $('themeBtn').click());
+  if (WS) {
+    act('a:terminal', 'Terminal görünümü', 'calisma alani yan yana liste dosya', () => WS.setMode('terminal'));
+    act('a:tablo', 'Tablo görünümü', 'calisma alani tam genislik sutun', () => WS.setMode('screener'));
+  }
+  act('a:filters', 'Filtre panelini aç', 'tarama suzgec', () => { if (state.view !== 'list') showView('list'); setPanel(true); });
+  if (state.screens.size) act('a:clear', 'Filtreleri temizle', 'sifirla kaldir', () => { state.screens.clear(); screensChanged(); });
+  act('a:keys', 'Klavye kısayolları', 'kisayol tus', () => $('keys').showModal());
+  for (const [id, label, href] of [['m:abd', 'ABD Mercek (S&P 500, Nasdaq)', '../abd-mercek/'], ['m:kripto', 'Kripto: teknik analiz', 'kripto.html'], ['m:egitim', 'Eğitim', 'egitim.html']])
+    out.push({ kind: 'page', id, label, keys: 'sayfa git', run: () => { location.href = href; } });
+  for (const b of document.querySelectorAll('#side [data-view]'))
+    out.push({ kind: 'view', id: 'v:' + b.dataset.view, label: b.title || b.textContent.trim(), run: () => showView(b.dataset.view) });
+  for (const [k, label] of Columns.PRESETS)
+    out.push({ kind: 'cols', id: 'c:' + k, label, hint: COLVIEW.preset === k ? 'açık' : '', keys: 'sutun gorunum',
+      run: () => { if (state.view !== 'list') showView('list'); setColView({ ...COLVIEW, preset: k }, k !== COLVIEW.preset); } });
+  for (const [k, label] of SCREENS) if (k !== 'all')
+    out.push({ kind: 'filter', id: 'f:' + k, label, hint: state.screens.has(k) ? 'açık · seçince kapanır' : '', run: () => { toggleScreen(k, !state.screens.has(k)); screensChanged(); } });
+  for (const r of rows || [])
+    out.push({ kind: 'co', id: 'co:' + r.c, code: r.c, label: r.sn || r.n || '', hint: r.s || '', keys: `${(r.alt || []).join(' ')} ${r.sn ? r.n : ''}`, run: () => {
+      openCode(r.c);
+      const tr = $('register').querySelector(`tr[data-c="${CSS.escape(r.c)}"]`);
+      if (tr) { tr.focus({ preventScroll: true }); tr.scrollIntoView({ block: 'nearest' }); }
+    } });
+  return out;
+}
+function palMark() {
+  for (const li of $('palList').querySelectorAll('[role=option]')) li.setAttribute('aria-selected', String(+li.dataset.i === palAt));
+  const cur = document.getElementById('pal-' + palAt);
+  if (cur) { $('palQ').setAttribute('aria-activedescendant', cur.id); cur.scrollIntoView({ block: 'nearest' }); } else $('palQ').removeAttribute('aria-activedescendant');
+}
+function palRender() {
+  const q = $('palQ').value;
+  palHits = Palette.rank(palItems, q, q.trim() ? 12 : 40);
+  palAt = palHits.length ? 0 : -1;
+  $('palList').innerHTML = palHits.map((it, i) => `<li role="option" id="pal-${i}" data-i="${i}" aria-selected="false"${it.code ? '' : ' class="nc"'}>${it.code ? `<b>${esc(it.code)}</b>` : ''}<span>${esc(it.label)}</span>${it.hint ? `<small>${esc(it.hint)}</small>` : ''}<em>${esc(Palette.KINDS[it.kind])}</em></li>`).join('')
+    || `<li class="pal-none" role="presentation">Eşleşme yok: “${esc(q.trim())}”. Kod, şirket adı ya da bölüm adı deneyin.</li>`;
+  $('palQ').setAttribute('aria-expanded', String(palHits.length > 0));
+  palMark();
+}
+function palOpen() {
+  if ($('pal').open || $('keys').open) return;
+  palItems = palBuild(); $('palQ').value = '';
+  $('pal').showModal(); palRender(); $('palQ').focus();
+}
+function palRun(i) { const it = palHits[i]; if (!it) return; $('pal').close(); it.run(); }
+$('palQ').addEventListener('input', palRender);
+$('palQ').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); palAt = Palette.step(palAt, palHits.length, e.key === 'ArrowDown' ? 1 : -1); palMark(); }
+  else if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); palRun(palAt); }
+});
+$('palList').addEventListener('click', e => { const li = e.target.closest('[data-i]'); if (li) palRun(+li.dataset.i); });
+$('palList').addEventListener('mousemove', e => { const li = e.target.closest('[data-i]'); if (li && +li.dataset.i !== palAt) { palAt = +li.dataset.i; palMark(); } });
+$('pal').addEventListener('click', e => { if (e.target === $('pal')) $('pal').close(); });   // a click on the backdrop
+$('palBtn').addEventListener('click', palOpen);
+if (/Mac|iPhone|iPad/.test(navigator.platform || '')) $('palBtn').textContent = '⌘K';
+window.addEventListener('keydown', e => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || (e.key || '').toLowerCase() !== 'k') return;
+  e.preventDefault();
+  if ($('pal').open) $('pal').close(); else palOpen();
 });
 
 benchGet();   // small file, requested with data.json so the market strip renders with the list (no layout shift)

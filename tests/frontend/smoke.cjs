@@ -39,6 +39,12 @@ function smcFixture() {
       // Column views (columns.js): a preset changes the columns, a ticked column makes the stored custom view.
       await p.selectOption('#colView', 'temettu');
       if (!await p.locator('#register th[data-k="divY"]').count()) fail('column view: Temettü has no dividend column');
+      // Teknik analiz: the 52-week price line loads for rows on screen only.
+      await p.selectOption('#colView', 'teknik');
+      await p.waitForSelector('#register .psk svg', { timeout: 8000 }).catch(() => fail('column view: no 52-week price line in Teknik analiz'));
+      const pskN = await p.evaluate(() => document.querySelectorAll('#register .psk svg, #register .psk .none').length);
+      if (pskN > 120) fail(`column view: ${pskN} price lines loaded, expected only rows near the screen`);
+      await p.selectOption('#colView', 'temettu');
       await p.click('#colPick summary');
       await p.check('#cp-beta1');
       if (await p.inputValue('#colView') !== 'ozel' || !await p.locator('#register th[data-k="beta1"]').count()) fail('column view: ticking a column did not make the custom view');
@@ -47,6 +53,23 @@ function smcFixture() {
       await p.keyboard.press('Escape');
       await p.selectOption('#colView', 'genel');
       if (!await p.locator('#register th[data-k="pe"]').count() || await p.locator('#register th[data-k="beta1"]').count()) fail('column view: overview did not come back');
+      // Command palette (palette.js): Ctrl+K, a company code opens its file; a column view runs from it; Esc closes.
+      await p.keyboard.press('Control+K');
+      await p.waitForSelector('#pal[open]', { timeout: 3000 }).catch(() => fail('palette: Ctrl+K did not open it'));
+      await p.fill('#palQ', 'thyao');
+      if ((await p.locator('#palList [aria-selected="true"] b').innerText().catch(() => '')) !== 'THYAO') fail('palette: THYAO is not the first result');
+      await p.keyboard.press('Enter');
+      if (await p.locator('#pal[open]').count()) fail('palette: Enter did not close it');
+      await p.waitForFunction(() => location.hash === '#THYAO' && document.body.classList.contains('open'), null, { timeout: 5000 }).catch(() => fail('palette: THYAO did not open'));
+      await p.keyboard.press('Control+K');
+      await p.fill('#palQ', 'risk');
+      await p.locator('#palList li[role=option]').filter({ hasText: 'Sütun görünümü' }).filter({ hasText: 'Risk' }).first().click();
+      if (await p.inputValue('#colView') !== 'risk') fail('palette: the Risk column view did not apply');
+      await p.keyboard.press('Control+K');
+      await p.keyboard.press('Escape');
+      if (await p.locator('#pal[open]').count()) fail('palette: Esc did not close it');
+      if (!await p.evaluate(() => document.body.classList.contains('open'))) fail('palette: Esc also closed the company file');
+      await p.selectOption('#colView', 'genel');
       // Filter panel: every filter's count equals the list count when it is the only one on; a tag appears and
       // removing it clears the filter.
       await p.click('#fOpen');

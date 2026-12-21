@@ -51,4 +51,15 @@ assert.equal(C.growth(-10, 20), null); assert.equal(C.growth(10, -5), null); ass
 assert.ok(Math.abs(C.cagr(100, 200, 5) - (Math.pow(2, 0.2) - 1) * 100) < 1e-9);
 assert.equal(C.cagr(100, 200, 0), null); assert.equal(C.cagr(-1, 200, 5), null);
 assert.equal(C.sortDir('pe'), 1); assert.equal(C.sortDir('divY'), -1);
+// Price line: 52 weeks up to the last close, after a break, positive closes only; old after 21 days.
+const wk = n => ({ d: Array.from({ length: n }, (_, i) => 1000 + i * 7), c: Array.from({ length: n }, (_, i) => 10 + i) });
+let pl = C.priceLine(wk(100), 1000 + 99 * 7);
+assert.equal(pl.c.length, 53); assert.equal(pl.to, 1000 + 99 * 7); assert.equal(pl.from, 1000 + 47 * 7); assert.equal(pl.old, false);
+assert.equal(C.priceLine(wk(100), 1000 + 99 * 7 + 22).old, true);
+assert.equal(C.priceLine(wk(7), 2000), null);
+const br = wk(100); br.brk = { d: 1000 + 95 * 7 }; assert.equal(C.priceLine(br, 0), null);   // 5 weeks after the break
+const gap = wk(60); gap.c[58] = null; gap.c[57] = 0; pl = C.priceLine(gap, 0);
+assert.ok(!pl.c.includes(null) && !pl.c.includes(0)); assert.equal(pl.c.length, 51);
+assert.equal(C.priceLine(null, 0), null); assert.equal(C.priceLine({ d: [1], c: [] }, 0), null);
+assert.equal(C.defaultSort({ preset: 'teknik' }), 'wk');
 console.log('columns tests passed');

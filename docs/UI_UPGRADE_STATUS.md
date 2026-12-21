@@ -164,8 +164,21 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
 - Released 20261221-081147 (column views; undo `bash research/rollback.sh 20261221-081147`); live smoke passed,
   sw.js serves `bilanco-v16`, `columns.js` 200.
 
+### Round 4 (2026-12-21): command palette
+- `site/static/palette.js` (test `palette.test.cjs`): Ctrl/⌘+K, or the "Ctrl K" header button (desktop), opens one
+  field for companies (code, short name, other codes, legal name), sections, column views, filters (choosing an
+  active filter turns it off) and commands (theme, Terminal / Tablo, filter panel, clear filters, shortcuts, ABD,
+  Kripto, Eğitim). Ranking: exact code, code prefix, name prefix, word prefix, keywords, substring; Turkish letters
+  folded (is → İş). Combobox + listbox with `aria-activedescendant`; ↑/↓, Enter, Esc, backdrop click. Nothing is
+  stored. Listed in the shortcuts dialog; smoke test opens THYAO and the Risk view from it and checks that Esc
+  closes only the palette. Design review: page links are "Sayfa", short hints wrap under the label on phones, kind
+  labels in sentence case, the no-match line repeats the query.
+- Price line column "52 hafta" (`pspk`, in Teknik analiz and the chooser): weekly closes from `prices/<code>.json`
+  after a price break, last 52 weeks, positive closes only, nothing filled in (`Columns.priceLine`, tested). Fetched
+  only when a row comes within 300 px of the screen (IntersectionObserver) and kept for the session; hidden cells
+  (phones) fetch nothing. Faded with "Seri güncel değil" when the last close is over 21 days old.
+
 ### Next, in order
-1. Phase 3 rest: price sparklines from `prices/` on visible rows only; command palette (Ctrl+K).
-2. Phase 3: treemap heatmap (market-cap weighted, percentile colour clip stated on the page).
-3. Phase 4: comparison up to five companies; "Veri ve Metodoloji" fold; chart markers (KAP statement dates, splits).
-4. Phase 5: list virtualisation, phone bottom nav (Piyasa, İzleme, Ara, Portföy, Menü), Mercek palette.
+1. Phase 3: treemap heatmap (market-cap weighted, percentile colour clip stated on the page).
+2. Phase 4: comparison up to five companies; "Veri ve Metodoloji" fold; chart markers (KAP statement dates, splits).
+3. Phase 5: list virtualisation, phone bottom nav (Piyasa, İzleme, Ara, Portföy, Menü), Mercek palette.
