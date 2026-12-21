@@ -1,0 +1,17 @@
+// Offline shell: the page opens without a connection; data is always fetched
+// fresh first and falls back to the last copy only when offline.
+// Bump on every change of the data layout: old caches are deleted on activate,
+// so files from different releases are never mixed offline.
+const CACHE = 'bilanco-v15';   // v15: market strip (marketstrip.js), list shown after it renders; v14: intraday chart intervals, drawing styles, workspace modes (workspace.js); v13: indicators.js (custom indicators, usage notes) and the education page; v12: TradingView-style technical chart, full daily history in smc/; v11: Carbon redesign, filter panel (filters.js), chart builds on scroll; v10: the full score card moved to co/ (data.json keeps list_card); v9: live.json carries the delayed BIST 100 level; v8: buyback start wording and index start; v7: the official close supersedes a same-day delayed quote; v6: rows carry the latest split day (spl); v5: older buybacks/insider trades and fund/SPK texts moved to co/; v4: delayed-price wording (no 15-minute schedule); v3: insider texts, Piotroski items and the report feed moved out of data.json
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './icon-192.png']))); });
+self.addEventListener('activate', e => e.waitUntil(caches.keys()
+  .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+  .then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  e.respondWith(fetch(e.request).then(res => {
+    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+    return res;
+  }).catch(() => caches.match(e.request)));
+});
