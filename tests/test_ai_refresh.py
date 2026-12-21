@@ -20,3 +20,11 @@ def test_prompt_uses_the_full_history_of_a_site_row(research):
     text = ai.prompt(row, {'priceDate': '2026-12-03'})
     assert 'TFRS / konsolide' in text and '2026/6' in text and 'Brüt kâr' in text
     assert ai.history(row) is full and ai.history({'h': row['h']}) is row['h']
+
+
+def test_numbers_in_turkish_format(research):
+    ai = research('ai-analyses')
+    assert ai.fmt(975710.7) == '975.710,7'
+    assert ai.fmt(-1234.56) == '-1.234,6'
+    assert ai.fmt(12.0) == '12,0'
+    assert ai.fmt(None) == 'eksik'

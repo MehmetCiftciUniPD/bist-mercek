@@ -46,6 +46,7 @@ RULES = [
     'Biçim: "## Başlık" satırları ve "- " ile maddeler. Başlıklar: Özet, Büyüme, Kârlılık, Borç ve likidite, Nakit üretimi, Riskler, Sırada neye bakmalı. 250-400 kelime. Tablo kullanma.',
     'Bir rakamı yazarken hangi döneme ait olduğunu köşeli parantezli dönem başlığından al; dönemleri karıştırma. Gelecek dönem tahmini yapma.',
     'Al, sat, tut önerisi ve hedef fiyat verme.',
+    'Sayıları verildiği Türkçe biçimde yaz: binlik ayırıcı nokta, ondalık virgül (ör. 975.710,7 mn TL).',
 ]
 
 
@@ -54,7 +55,8 @@ def num(v):
 
 
 def fmt(v):
-    return f'{v:,.1f}'.replace(',', ' ') if num(v) else 'eksik'
+    """Turkish number format (thousands '.', decimal ','), as the site shows figures, so the model copies them so."""
+    return f'{v:,.1f}'.replace(',', '_').replace('.', ',').replace('_', '.') if num(v) else 'eksik'
 
 
 def label(period):

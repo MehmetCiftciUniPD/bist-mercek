@@ -278,10 +278,17 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
 - Released 20261221-130902 (undo `bash research/rollback.sh 20261221-130902`); live smoke with axe passed. Live after:
   29,700 elements (was 43,500), LCP 0.95–1.53 s, CLS 0.009–0.011, sort 51–62 ms.
 
+### Round 13 (2026-12-21): data items from the review
+- Sector names: checked, not merged. The three electricity labels are distinct İş Yatırım industries (generation 29,
+  equipment and installation 18, distribution 6); merging them would change the source's classification, which the
+  sector filter, sector medians and the sector-neutral factor rank use. Only spelling differs at the source
+  ("İnşaat- Taahhüt", "Perakande - Ticaret"); left as published so saved screens and filters keep matching.
+- AI analyses (`research/ai-analyses.py`): figures go to the model in Turkish format (975.710,7) with a rule to write
+  them so; test in `tests/test_ai_refresh.py`. Existing texts change as each company is re-analysed (new period).
+  The live analysis prompt in page.html already used Turkish formatting.
+
 ### Next, in order
-1. Data (research/): normalise sector names from the source ("İnşaat- Taahhüt", three electricity labels); AI
-   analysis numbers in Turkish format (`ai-analyses.py`).
-2. Company file: merge "Fiyat, son 5 yıl" (TL / dollar / BIST 100 views) into the technical chart as a comparison
+1. Company file: merge "Fiyat, son 5 yıl" (TL / dollar / BIST 100 views) into the technical chart as a comparison
    line, so the price is not drawn twice; chart line colour from a theme token.
-3. Accessibility pass beyond axe (keyboard path through the snapshot, palette and map; screen-reader labels).
-4. Verify after the next scheduled runs: intraday 1sa / 15dk live, the six new benchmark series in the strip.
+2. Accessibility pass beyond axe (keyboard path through the snapshot, palette and map; screen-reader labels).
+3. Verify after the next scheduled runs: intraday 1sa / 15dk live, the six new benchmark series in the strip.
