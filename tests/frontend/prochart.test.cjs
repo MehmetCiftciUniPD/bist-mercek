@@ -173,19 +173,41 @@ assert.equal(P.rangeInterval('3m', long, 500, { h: true }), '2h');
 assert.equal(P.rangeInterval('3m', long, 500, {}), 'day');
 assert.equal(P.rangeInterval('1y', long, 500, { m: true, h: true }), 'day');
 
-// Event marks: daily bars take the first session on or after the day; weekly bars the week holding it; outside: none.
+// Event marks: the first bar that could react. Daily: the session on or after the day; an evening (18:00 or later)
+// or weekend notice counts from the next weekday. Weekly / monthly: the bar of the same calendar period, whatever
+// day it is stamped with. Intraday: the bar holding the minute. Outside the bars: none.
 {
   const D = d => Date.parse(d + 'T00:00:00Z');
   const daily = ['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-09'].map(d => ({ timestamp: D(d) }));
   const at = P.placeMarks(daily, [{ d: '2026-11-04', k: 'F', text: 'a' }, { d: '2026-11-07', k: 'T', text: 'sat' }, { d: '2026-10-01', k: 'B' }, { d: '2026-12-01', k: 'F' }, { d: 'x', k: 'F' }, { d: '2026-11-04', k: 'B', text: 'b' }]);
-  assert.deepEqual([...at.keys()], [2, 5], 'same day, Saturday -> Monday, outside dropped');
+  assert.equal(JSON.stringify([...at.keys()]), '[2,5]', 'same day, Saturday -> Monday, outside dropped');
   assert.equal(at.get(2).length, 2);
   assert.equal(at.get(5)[0].k, 'T');
-  const weekly = ['2026-10-26', '2026-11-02', '2026-11-09'].map(d => ({ timestamp: D(d) }));
-  const w = P.placeMarks(weekly, [{ d: '2026-11-05', k: 'F' }, { d: '2026-11-15', k: 'F' }, { d: '2026-11-16', k: 'F' }, { d: '2026-10-20', k: 'F' }]);
-  assert.deepEqual([...w.keys()], [1, 2], 'week holding the day; after the last week or before the first: none');
-  const intra = [Date.parse('2026-11-04T07:00:00Z'), Date.parse('2026-11-04T08:00:00Z'), Date.parse('2026-11-05T07:00:00Z')].map(t => ({ timestamp: t }));
-  assert.deepEqual([...P.placeMarks(intra, [{ d: '2026-11-04', k: 'F' }, { d: '2026-11-05', k: 'T' }]).keys()], [0, 2], 'intraday: first bar of the day');
+  const ev = P.placeMarks(daily, [{ d: '2026-11-04', tm: '18:20', k: 'F' }, { d: '2026-11-04', tm: '17:59', k: 'F' }, { d: '2026-11-06', tm: '19:00', k: 'F' }, { d: '2026-11-04', tm: '08:30', k: 'T' }, { d: '2026-11-09', tm: '18:30', k: 'F' }]);
+  assert.equal(JSON.stringify([...ev.keys()].sort()), '[2,3,5]', 'after 18:00 -> next session; Friday evening -> Monday; pre-open same day; after the last bar: none');
+  assert.equal(ev.get(2).length, 2);
+  // Weekly closes stamped on the Friday (prices/<CODE>.json), aggregated weeks on the Monday: the same week either way.
+  const fri = ['2026-10-30', '2026-11-06', '2026-11-13'].map(d => ({ timestamp: D(d) }));
+  const wf = P.placeMarks(fri, [{ d: '2026-11-02', k: 'F' }, { d: '2026-11-08', k: 'F' }, { d: '2026-11-13', tm: '19:00', k: 'B' }, { d: '2026-10-26', k: 'T' }, { d: '2026-10-25', k: 'T' }, { d: '2026-11-06', tm: '18:30', k: 'F' }]);
+  assert.equal(JSON.stringify([...wf.keys()].sort()), '[0,1,2]', 'Friday-stamped weeks');
+  assert.equal(JSON.stringify(wf.get(1).map(x => x.k)), '["F"]', '2026-11-02 is in the week of the 6th');
+  assert.equal(JSON.stringify(wf.get(2).map(x => x.k)), '["F","F"]', 'a Sunday and a Friday-evening notice go to the next week');
+  assert.equal(JSON.stringify(wf.get(0).map(x => x.k)), '["T","T"]', '10-26 in the first week; 10-25 (Sunday) moves to Monday 10-26');
+  assert.equal(wf.size, 3);
+  const mon = ['2026-10-26', '2026-11-02', '2026-11-09'].map(d => ({ timestamp: D(d) }));
+  const w = P.placeMarks(mon, [{ d: '2026-11-05', k: 'F' }, { d: '2026-11-13', k: 'F' }, { d: '2026-11-15', k: 'F' }, { d: '2026-11-16', k: 'F' }, { d: '2026-10-20', k: 'F' }]);
+  assert.equal(JSON.stringify([...w.keys()]), '[1,2]', 'week holding the day; a Sunday notice belongs to the next week; outside: none');
+  assert.equal(w.get(2).length, 1);
+  // Monthly bars stamped on the last session of the month.
+  const mo = ['2026-09-30', '2026-10-30', '2026-11-30'].map(d => ({ timestamp: D(d) }));
+  assert.equal(JSON.stringify([...P.placeMarks(mo, [{ d: '2026-11-03', k: 'F' }, { d: '2026-12-01', k: 'F' }, { d: '2026-10-30', tm: '18:30', k: 'T' }]).keys()]), '[2]', 'month of the day; evening of the last session -> next month');
+  const I = s => ({ timestamp: Date.parse(s) });
+  const intra = ['2026-11-04T07:00:00Z', '2026-11-04T08:00:00Z', '2026-11-04T11:00:00Z', '2026-11-05T07:00:00Z'].map(I);
+  const im = P.placeMarks(intra, [{ d: '2026-11-04', k: 'F' }, { d: '2026-11-05', k: 'T' }, { d: '2026-11-04', tm: '11:30', k: 'B' }, { d: '2026-11-04', tm: '18:40', k: 'F' }, { d: '2026-11-04', tm: '09:00', k: 'T' }]);
+  assert.equal(JSON.stringify([...im.keys()].sort()), '[0,1,3]', 'intraday');
+  assert.equal(JSON.stringify(im.get(1).map(x => x.k)), '["B"]', '11:30 Istanbul = 08:30 UTC -> the 08:00 UTC bar');
+  assert.equal(JSON.stringify(im.get(3).map(x => x.k)), '["T","F"]', 'next day, and the evening notice');
+  assert.equal(JSON.stringify(im.get(0).map(x => x.k)), '["F","T"]', 'no time -> first bar; pre-open -> first bar');
   assert.equal(P.placeMarks([], [{ d: '2026-11-04', k: 'F' }]).size, 0);
 }
 console.log('prochart tests passed');

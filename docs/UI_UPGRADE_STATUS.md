@@ -230,6 +230,20 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   Filter sets saved before this round still restore their filters.
 - Released 20261221-102401 (Benim ekranım; undo `bash research/rollback.sh 20261221-102401`); live smoke passed.
 
+### Round 10 (2026-12-21): data review fixes (dogrulayici)
+- Chart marks were up to a week (weekly line, stamped on Fridays) or a month early, and evening KAP notices (most of
+  them: 1,199 of 1,294 statement notices after 18:10) sat on the bar whose close came before them. Now: a notice at or
+  after 18:00 or on a weekend counts from the next weekday; weekly / monthly bars are matched by calendar period;
+  intraday bars by minute. Tests cover Friday- and Monday-stamped weeks, month-end stamps, evening and pre-open notices.
+- F marks use the first publication per period (`rep.first`, `site.first_filings`, pytest); re-filings no longer
+  draw duplicate boxes (42 rows had them). T is "Kâr payı bildirimi" with an amount, corrections left out. B no
+  longer says "fiyatlar düzeltilmiş" where the weekly series has an unadjusted jump at the split (6 companies).
+- Veri ve yöntem: the statement date is the latest notice (may be a correction); the next-day rule is stated as the
+  backtest rule. Broker row shows when the views were fetched, not a view date. Delayed price note says it is
+  refreshed a few times a day. Market map legend counts the companies on the close basis when delayed prices exist.
+- Open from the review: the weekly line is not cut at a break (the B mark and the return table state the jump); the
+  52-week price line spaces points by index, so a missing week is not shown as a gap.
+
 ### Next, in order
 1. Phase 4: company research layout review.
 2. Phase 5: list virtualisation; accessibility and performance pass.

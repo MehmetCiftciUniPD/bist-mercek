@@ -65,6 +65,18 @@ def performance(series, marks, brk=None):
     return {'tl': round(p1 / p0 - 1, 4), 'usd': round((p1 / u1) / (p0 / u0) - 1, 4), 'rel': round((p1 / p0) / (x1 / x0) - 1, 4)}
 
 
+def first_filings(reports, n=3):
+    """First KAP publication of the n latest statement periods: [[Istanbul 'YYYY-MM-DDTHH:MM', year, period], ...],
+    newest first. A correction or re-filing of the same period is not a new statement; a notice without a year or
+    period is left out."""
+    first = {}
+    for x in reports:
+        key = (x.get('year'), x.get('period'))
+        if None not in key and isinstance(x.get('date'), str) and (key not in first or x['date'] < first[key]):
+            first[key] = x['date']
+    return [[d, y, q] for (y, q), d in sorted(first.items(), key=lambda kv: kv[1], reverse=True)[:n]]
+
+
 def last_split(splits):
     """ISO day of the latest recorded split or bonus [[day, ratio]] (ratio not 1), or None. A price
     quoted in a notice before that day is on the old share basis and cannot be set against today's
@@ -354,6 +366,9 @@ def companies():
             if reports:
                 row['rep'] = {'date': reports[0]['date'][:10], 'year': reports[0].get('year'), 'period': reports[0].get('period'),
                               'rule': reports[0].get('rule'), 'url': reports[0]['url'], 'recent': [x['date'][:10] for x in reports[:3]]}
+                first = first_filings(reports)
+                if first:
+                    row['rep']['first'] = first
             # "Payların İşlem Görmeye Başlaması" is filed by the listed company itself.
             # ("Halka Arz Sonuçları" is filed by the underwriting broker under the
             # broker's own code, so it cannot tell which company listed.)

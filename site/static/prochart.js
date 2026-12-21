@@ -23,7 +23,7 @@ const FALLBACK = MAIN.map(([k, name]) => ({ k, name, cat: 'Fiyat üzerinde', mai
   .concat(SUB.map(([k, name]) => ({ k, name, cat: 'Alt panelde', kind: 'builtin', needs: k === 'VOL' || k === 'OBV' ? 'v' : null })));
 const indDefs = () => (typeof window !== 'undefined' && window.MercekInd ? window.MercekInd.DEFS : FALLBACK);
 const DEFAULT = ['VOL'];
-const MARK_KIND = { F: 'Mali tablo', B: 'Bölünme ya da bedelsiz', T: 'Kâr payı kararı' };
+const MARK_KIND = { F: 'Mali tablo', B: 'Bölünme ya da bedelsiz', T: 'Kâr payı bildirimi' };
 const MARKS_ON = new WeakSet();   // libraries the marks indicator is registered with   // TradingView opens with volume only
 const TR = {
   time: 'Zaman: ', open: 'A ', high: 'Y ', low: 'D ', close: 'K ', volume: 'Hacim ', change: 'Değişim ', turnover: 'İşlem hacmi ',
@@ -196,28 +196,58 @@ function aggregate(bars, iv) {
 
 // Intraday bars (intraday/<CODE>.json {t: unix seconds, o, h, l, c, v?}) -> KLineChart bars, checked as toBars does.
 // Times are either t (epoch seconds per bar) or t0 (first bar, epoch seconds) with dt (minutes since the previous bar).
-// Event marks under the candles: statements published on KAP (F), splits or bonus issues (B), cash dividend decisions
-// (T). marks: [{ d: 'YYYY-MM-DD', k, text }]. Daily and intraday bars: the first bar on or after the day (an evening
-// notice shows on the next session). Weekly and monthly bars: the bar whose period holds the day. A mark outside the
-// bars is not shown. Returns Map(bar index -> marks).
+// Event marks under the candles: statements first published on KAP (F), splits or bonus issues (B), cash dividend
+// notices (T). marks: [{ d: 'YYYY-MM-DD', tm?: 'HH:MM' (Istanbul), k, text }]. A mark goes on the first bar that could
+// react to it: a notice at or after 18:00 (continuous trading has ended) counts from the next weekday, as does one on
+// a weekend. Daily bars: the first session on or after that day (a holiday moves it on). Intraday bars: the bar
+// holding the notice's minute, or the next session's first bar. Weekly, monthly, quarterly and yearly bars: the bar of
+// the same calendar period, matched by period whatever day the bar is stamped with (weekly closes carry the week's
+// last session, aggregated candles its first). A mark before the first bar or after the last is not shown.
+// Returns Map(bar index -> marks).
+const MARK_CLOSE = '18:00';
+function markDay(m) {
+  if (!m || typeof m.d !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(m.d)) return null;
+  const tm = typeof m.tm === 'string' && /^\d{2}:\d{2}$/.test(m.tm) ? m.tm : null;
+  let day = Date.parse(m.d + 'T00:00:00Z');
+  if (!Number.isFinite(day)) return null;
+  const at = tm ? Date.parse(`${m.d}T${tm}:00Z`) - TZ_MS : null;
+  if (tm && tm >= MARK_CLOSE) day += 864e5;
+  while ([0, 6].includes(new Date(day).getUTCDay())) day += 864e5;
+  return { day, at: tm && day === Date.parse(m.d + 'T00:00:00Z') ? at : null };
+}
+const periodKey = (unit, t) => {
+  if (unit === 'week') return Math.floor((Math.floor(t / 864e5) + 3) / 7);
+  const d = new Date(t), y = d.getUTCFullYear(), mo = d.getUTCMonth();
+  return unit === 'year' ? y : unit === 'quarter' ? y * 4 + Math.floor(mo / 3) : y * 12 + mo;
+};
 function placeMarks(bars, marks) {
   const out = new Map();
   if (!Array.isArray(bars) || bars.length === 0 || !Array.isArray(marks)) return out;
-  const ts = bars.map(b => b.timestamp), DAY = 864e5;
+  const ts = bars.map(b => b.timestamp), DAY = 864e5, n = ts.length;
   const gaps = [];
-  for (let i = 1; i < ts.length; i++) gaps.push(ts[i] - ts[i - 1]);
+  for (let i = 1; i < n; i++) gaps.push(ts[i] - ts[i - 1]);
   gaps.sort((a, b) => a - b);
-  const gap = gaps.length ? gaps[gaps.length >> 1] : DAY, fine = gap < 2 * DAY;
+  const gap = gaps.length ? gaps[gaps.length >> 1] : DAY;
+  const unit = gap < 0.9 * DAY ? 'intra' : gap < 2 * DAY ? 'day' : gap < 10 * DAY ? 'week' : gap < 45 * DAY ? 'month' : gap < 120 * DAY ? 'quarter' : 'year';
+  const keys = unit === 'intra' || unit === 'day' ? null : ts.map(t => periodKey(unit, t));
   for (const m of marks) {
-    const d = m && typeof m.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(m.d) ? Date.parse(m.d + 'T00:00:00Z') : NaN;
-    if (!Number.isFinite(d)) continue;
+    const e = markDay(m);
+    if (!e) continue;
     let i = -1;
-    if (fine) {
-      if (d + DAY <= ts[0]) continue;
-      i = ts.findIndex(t => t >= d);
+    if (unit === 'intra') {
+      if (e.day < sessionDay(ts[0])) continue;
+      if (e.at != null) {
+        for (let j = 0; j < n && ts[j] <= e.at; j++) i = j;
+        if (i >= 0 && sessionDay(ts[i]) !== e.day) i = -1;
+        if (i < 0) i = ts.findIndex(t => t >= e.at);
+      } else i = ts.findIndex(t => sessionDay(t) >= e.day);
+    } else if (unit === 'day') {
+      if (e.day < ts[0] - DAY / 2) continue;
+      i = ts.findIndex(t => t >= e.day - DAY / 2);
     } else {
-      if (d < ts[0] || d >= ts[ts.length - 1] + gap) continue;
-      for (let j = 0; j < ts.length && ts[j] <= d; j++) i = j;
+      const k = periodKey(unit, e.day);
+      if (k < keys[0] || k > keys[n - 1]) continue;
+      i = keys.findIndex(x => x >= k);
     }
     if (i < 0) continue;
     if (!out.has(i)) out.set(i, []);
@@ -636,7 +666,7 @@ async function mount(box, opts) {
       : 'Soldan araç seçip grafiğe tıklayın; çizime tıklayıp rengini, kalınlığını değiştirin, sürükleyerek taşıyın, sağ tıkla silin. Fareyle yakınlaşın, sürükleyerek kaydırın.';
     const what = d[4] ? `${data.length} ${d[2].toLowerCase()} (Türkiye saati), ${day(first)} – ${day(end)}. Gün içi çubuklar Yahoo Finance’tan${intra?.[d[4]]?.d || intra?.date ? ', ' + day(Date.parse(intra[d[4]]?.d || intra.date)) + ' seansına kadar' : ''}; 15 dakikalık çubuklar son 60 günü, saatlik çubuklar son yılı kapsar. Kapanış seansı çubuğu yalnızca son gün için var; önceki günlerin son mumu sürekli işlemin son fiyatıyla biter, resmi kapanıştan biraz farklı olabilir. Hacim sürekli işlem hacmidir; açılış ve kapanış seansınınki dahil değil, Yahoo’nun ilk saatlik çubuğunda hacim yok.`
       : `${base.length} ${candles ? 'günlük mum' : 'haftalık kapanış'}, ${day(base[0].timestamp)} – ${day(base[base.length - 1].timestamp)}.`;
-    const ml = marks.length ? ` Alttaki işaretler (KAP tarihleri): ${[...new Set(marks.map(m => m.k))].sort().map(k => `${k} ${MARK_KIND[k].toLowerCase()}`).join(', ')}; üzerine gelince ayrıntı görünür.` : '';
+    const ml = marks.length ? ` Alttaki işaretler (KAP tarihleri): ${[...new Set(marks.map(m => m.k))].sort().map(k => `${k} ${MARK_KIND[k].toLowerCase()}`).join(', ')}; 18.00’den sonraki ya da hafta sonu bildirimi sonraki seansta gösterilir, üzerine gelince ayrıntı görünür.` : '';
     foot.textContent = `${what}${ml} ${how} ${n ? n + ' çizim bu tarayıcıda saklanıyor.' : 'Çizimler yalnızca bu tarayıcıda saklanır.'} ${d[4] ? '' : note}`.trim();
   }
   function load() {

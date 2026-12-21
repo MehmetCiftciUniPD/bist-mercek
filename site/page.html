@@ -1048,15 +1048,27 @@ function insiderHtml(r) {
 }
 // "Veri ve yöntem" at the end of Özet (provenance.js): each block's source, date and limits; rows without a named
 // source are left out.
-// Chart event marks (prochart.js placeMarks): KAP dates the file already holds. F: a statement's first KAP publication
-// (r.rep.recent); B: the latest split or bonus day (r.spl); T: cash dividend decisions (ev_dividends, decision date).
-function chartMarks(r) {
-  const out = [], tr = d => d.split('-').reverse().join('.');
-  for (const d of r.rep?.recent || []) if (/^\d{4}-\d{2}-\d{2}$/.test(d)) out.push({ d, k: 'F', text: `${tr(d)}, KAP’ta ilk yayım` });
-  if (typeof r.spl === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.spl)) out.push({ d: r.spl, k: 'B', text: `${tr(r.spl)}, fiyatlar düzeltilmiş` });
+// Chart event marks (prochart.js placeMarks): KAP times the file already holds. F: first publication of the three
+// latest statement periods (r.rep.first; corrections are not new statements); B: the latest split or bonus day
+// (r.spl), flagged when the weekly series has an unadjusted jump there (p.brk); T: cash dividend notices with an amount
+// (ev_dividends), corrections left out. A notice at or after 18:00 is placed on the next session.
+function chartMarks(r, p) {
+  const out = [], tr = d => d.split('-').reverse().join('.'), iso = /^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/;
+  const PER = { 1: '3 aylık', 2: '6 aylık', 3: '9 aylık', 4: 'yıllık' };
+  const first = Array.isArray(r.rep?.first) ? r.rep.first : (r.rep?.recent || []).map(d => [d]);
+  for (const [at, y, q] of first) {
+    const m = iso.exec(String(at || '')); if (!m) continue;
+    out.push({ d: m[1], tm: m[2], k: 'F', text: `${y && PER[q] ? `${y} ${PER[q]}, ` : ''}KAP’ta ilk yayım ${tr(m[1])}${m[2] ? ' ' + m[2] : ''}` });
+  }
+  if (typeof r.spl === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.spl)) {
+    const day = Date.parse(r.spl + 'T00:00:00Z') / 864e5, jump = p?.brk && Math.abs(p.brk.d - day) <= 10;
+    out.push({ d: r.spl, k: 'B', text: `${tr(r.spl)}, ${jump ? 'haftalık seride bu tarihte düzeltilmemiş sıçrama var' : 'fiyatlar düzeltilmiş'}` });
+  }
+  // Cash dividend notices with an amount; a correction repeats its notice and is left out.
   for (const x of r.ev_dividends || []) {
-    const d = String(x.date || '').slice(0, 10);
-    if (x.decision === 'dağıtım' && /^\d{4}-\d{2}-\d{2}$/.test(d)) out.push({ d, k: 'T', text: `${tr(d)}${has(x.grossPerShare) ? `, brüt ${N2.format(x.grossPerShare)} TL/pay` : ''}` });
+    const m = iso.exec(String(x.date || ''));
+    if (!m || x.decision !== 'dağıtım' || !(x.grossPerShare > 0) || /düzeltme/i.test(x.summary || '')) continue;
+    out.push({ d: m[1], tm: m[2], k: 'T', text: `${x.summary ? x.summary + ', ' : ''}brüt ${N2.format(x.grossPerShare)} TL/pay, ${tr(m[1])}${m[2] ? ' ' + m[2] : ''}` });
   }
   return out;
 }
@@ -1066,14 +1078,14 @@ function provHtml(r, h, lp) {
   const m = DATA.meta, b = m.broker || {}, rep = r.rep;
   return Provenance.html([
     { what: 'Son kapanış, piyasa değeri, F/K, PD/DD', source: 'İş Yatırım', url: m.priceSource, asOf: m.priceDate, note: m.priceFetchedAt ? `Alındığı an: ${Provenance.day(m.priceFetchedAt)}.` : '' },
-    lp && !lp.closed && { what: 'Gecikmeli fiyat', source: 'Yahoo Finance', asOf: lp.time, note: 'Yaklaşık 15 dakika gecikmeli; resmî kapanış değildir.' },
-    rep && { what: `Son mali tablo (${rep.year} ${rep.rule || ''})`.replace(' )', ')'), source: 'KAP bildirimi', url: rep.url, asOf: rep.date, note: 'Yayımlandığı günün ertesinden itibaren kullanılır.' },
+    lp && !lp.closed && { what: 'Gecikmeli fiyat', source: 'Yahoo Finance', asOf: lp.time, note: 'Yaklaşık 15 dakika gecikmeli, gün içinde birkaç kez yenilenir; resmî kapanış değildir.' },
+    rep && { what: `Son mali tablo (${rep.year} ${rep.rule || ''})`.replace(' )', ')'), source: 'KAP bildirimi', url: rep.url, asOf: rep.date, note: 'Tarih son KAP bildirimidir (düzeltme olabilir). Backtestlerde tablo ilk yayımın ertesi gününden itibaren kullanılır.' },
     h && { what: 'Mali tablo geçmişi', source: 'İş Yatırım şirket kartı', url: h.src || m.historySource, note: 'Her dönem kendi raporundaki tutarla; 2023’ten beri TMS 29 uygulandığı için yıllar arası artışın bir kısmı fiyat etkisidir.' },
     r.snap?.src && { what: 'KAP dönem özeti', source: 'KAP', url: r.snap.src, note: r.snap.prov || '' },
     r.dc && { what: 'Veri güveni', source: 'Mercek hesabı', note: `${r.dc.s}/100${r.dc.r?.length ? '. ' + r.dc.r.join('; ') : ''}; yatırım puanı değildir.` },
-    r.br && { what: 'Aracı kurum görüşleri', source: 'İş Yatırım', url: b.sources?.isy, asOf: b.fetchedAt, note: 'Konsensüs: Yahoo Finance.' },
+    r.br && { what: 'Aracı kurum görüşleri', source: 'İş Yatırım', url: b.sources?.isy, note: `${b.fetchedAt ? `Alındığı an: ${Provenance.day(b.fetchedAt)}. ` : ''}Konsensüs: Yahoo Finance.` },
     r.tk && { what: 'Kurumsal takas', source: 'QNB Invest raporu (Foreks)', url: m.takas?.url, asOf: r.tk.date || m.takas?.date, note: 'Raporun görseli OCR ile okundu.' },
-    r.fh && { what: 'Fonlardaki pay', source: 'Fonoloji (fon portföy raporları)', url: m.holdings?.source, note: `Tahmini lot; raporlar ${m.holdings?.reports || ''}${m.holdings?.sourceUpdated ? `; kaynağın güncellemesi ${m.holdings.sourceUpdated}` : ''}.` },
+    r.fh && { what: 'Fonlardaki pay', source: 'Fonoloji (fon portföy raporları)', url: m.holdings?.source, note: `Tahmini lot${m.holdings?.reports ? `; raporlar ${m.holdings.reports}` : ''}${m.holdings?.sourceUpdated ? `; kaynağın güncellemesi ${m.holdings.sourceUpdated}` : ''}.` },
     { what: 'Şirket listesi', source: 'KAP Pazarlar', url: m.universeSource, asOf: m.universeDate },
   ].filter(Boolean), METHOD_URL);
 }
@@ -1313,7 +1325,8 @@ function drawTmap() {
   }).join('') + L.sectors.map(s => `<div class="tm-s" style="left:${s.x.toFixed(1)}px;top:${s.y.toFixed(1)}px;width:${s.w.toFixed(1)}px;height:${s.h.toFixed(1)}px">${s.head ? `<span title="${esc(s.name)} · ${s.n} şirket">${esc(s.name)}</span>` : ''}</div>`).join('');
   const lp = rows.map(livePrice), delayed = lp.filter(x => x && !x.closed);
   const day = DATA.meta.priceDate ? new Date(DATA.meta.priceDate + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }) : '';
-  const basis = tmPeriod === 'chg' ? (delayed.length ? `gecikmeli fiyat (${delayed.map(x => x.time).sort().pop()}), ${day} kapanışına göre` : `${day} kapanışı, önceki kapanışa göre`)
+  const closedN = delayed.length ? lp.filter(x => x && x.closed).length : 0;
+  const basis = tmPeriod === 'chg' ? (delayed.length ? `${N0.format(delayed.length)} şirkette gecikmeli fiyat (${delayed.map(x => x.time).sort().pop()}), ${day} kapanışına göre${closedN ? `; bugün gecikmeli işlemi olmayan ${N0.format(closedN)} şirkette ${day} kapanışının önceki kapanışa göre değişimi` : ''}` : `${day} kapanışı, önceki kapanışa göre`)
     : `İş Yatırım ${day} kapanışı`;
   const none = L.tiles.filter(t => t.chg === null).length;
   $('tmLeg').innerHTML = `<span class="tm-scale">−%${clip} ve altı <i></i> +%${clip} ve üstü</span>${none ? `<span><span class="tm-sw"></span>Veri yok (${N0.format(none)})</span>` : ''}`
@@ -3439,7 +3452,7 @@ function proMount(r, s, p) {
   const start = async () => {
     if (selected !== r || $('proBox') !== box) return;
     let c = null;
-    try { c = await ProChart.mount(box, { code: r.c, bars, line, store: proStore, colors: proColors, start: store.get('mercek.pc', {}), marks: chartMarks(r),
+    try { c = await ProChart.mount(box, { code: r.c, bars, line, store: proStore, colors: proColors, start: store.get('mercek.pc', {}), marks: chartMarks(r, p),
       intraday: () => fetch(`intraday/${r.c}.json`).then(x => x.ok ? x.json() : null),
       onChange: st => store.set('mercek.pc', st),
       note: 'Mumlar Yahoo’nun günlük verisi; bölünmelere göre düzeltilmiş, temettü düzeltmesi yok. Son kapanış İş Yatırım’la %3 içinde tutmalı; fiyat sınırını aşan tek günlük sıçramadan (düzeltilmemiş bölünme ya da 2005 YTL geçişi olabilir) önceki mumlar çıkarılır, onarılmaz. Haftalık ve aylık mumlar günlüklerden kurulur. ' + PRO_TV,

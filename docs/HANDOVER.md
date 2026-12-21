@@ -6,6 +6,16 @@ Newest entry first. Each agent adds an entry when it finishes a piece of work.
 - Saved screens (`screens.js`, key `mercek.screens`) are version 2 `{ v, keys, sector, cols, sort, dir, name }`;
   version 1 `{ name, keys }` entries stay readable. Add a new list setting to `snapshot` and `restore` together.
 
+## 2026-12-21 · Claude Code · Chart marks: timing fix (dogrulayici review)
+- Marks go on the first bar that could react: a KAP notice at or after 18:00, or on a weekend, counts from the next
+  weekday (`MARK_CLOSE`, `markDay`). Weekly / monthly bars are matched by calendar period (`periodKey`, the same keys
+  as `aggregate`), because weekly closes in `prices/` are stamped on the week's last session (Friday) while aggregated
+  candles carry the first. Intraday bars: the bar holding the notice's minute.
+- `research/site.py` `first_filings()` → `rep.first` [[Istanbul 'YYYY-MM-DDTHH:MM', year, period]]: first publication
+  per period (re-filings and corrections are not new statements). `rep.recent` is unchanged for the feeds.
+- T marks are "Kâr payı bildirimi" (proposal and approval are both notices), need `grossPerShare > 0`, corrections
+  left out. B says "fiyatlar düzeltilmiş" only when the weekly series has no `brk` jump within 10 days of the split.
+
 ## 2026-12-21 · Claude Code · UI 2.0 Phase 4: chart event marks
 - `chartMarks(r)` in page.html feeds `opts.marks` ([{ d, k: F|B|T, text }]); `prochart.js` registers `MERCEK_MARKS`
   once per library (WeakSet) and places marks with `placeMarks`. Colours come from `opts.colors()` through
