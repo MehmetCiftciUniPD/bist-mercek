@@ -527,6 +527,28 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-21 02:30 UTC (owner: "yararlı açık kaynak indikatörleri ekle, açınca altta kullanım notu olsun; BIST · ABD · Kripto'nun arkasına eğitim alanı")
+- `site/static/indicators.js` (new): 15 indicators written from their published definitions (HMA, Supertrend, Ichimoku,
+  Keltner, Donchian, rolling VWAP, ATR, ADX/DMI, Aroon, Stochastic RSI, Williams %R, MFI, CMF, Squeeze Momentum) next to
+  KLineChart's own (MA, EMA, SAR, BOLL, RSI, MACD, KDJ, CCI, AO, VOL, OBV), grouped like TradingView (Trend; Oynaklık ve
+  kanallar; Momentum; Hacim), TradingView default parameters, dashed reference levels, Ichimoku cloud and squeeze dots.
+  Null until the window is full; a missing volume empties the window. Each has a Turkish note (what / how to read /
+  caveat / source). Test: `tests/frontend/indicators.test.cjs` (hand-worked values).
+- `prochart.js`: grouped menu from `MercekInd.DEFS`; indicators that need highs/lows or volume are off on the weekly
+  close line or a series without volume; the notes of the indicators that are on appear below the chart (`.pc-notes`,
+  link to `egitim.html#g-<KEY>`); each extra lower pane adds 100 px (`--pc-extra`); oscillators at two decimals.
+- `site/static/egitim.html` + `egitim.js` + `egitim.css` (new): nine modules (site guide, BIST mechanics, statements and
+  KAP/TMS 29, ratios, technical analysis with every indicator note, research and statistics, risk, US market, crypto),
+  quizzes, read marks in localStorage only, not-advice notice. "Eğitim" added to the market switcher on BIST, Kripto, ABD.
+  Test: `tests/frontend/egitim.test.cjs`; smoke opens the page (desktop/phone, axe dark and light).
+- sw.js CACHE bilanco-v13. Design review (tasarim-elestirmeni) applied: phone header, notes scroll on phones, group
+  headings, menu name "Sıkışma momentumu (SQZ)". Not applied: renaming "İndikatör Lab" (another agent's area).
+- dogrulayici fixes: US session in Turkish time by daylight saving; per-tab research assumptions (Strateji kurucu weekly
+  closes and raw prices, Olay çalışması gross returns); OBV no longer counts a missing volume as 0 (`MercekInd.obv`, the
+  sum restarts after the gap; no MAOBV line); price-unit lower panes at four decimals under 20 TL; note wording (VWAP,
+  %R, squeeze dots differ from LazyBear's script, which multiplies the BB deviation by 1.5). Open: Supertrend starts
+  on the up side (TradingView starts down; only the first leg differs).
+
 ## Round 2026-12-21 01:00 UTC (owner: "grafik verilerin başladığı yerden değil; günlük mum TradingView gibi olsun tamamen")
 
 - Data: `smc.py` asks Yahoo for the whole daily history (`period1=0`; `range=max` comes back monthly) and stores every

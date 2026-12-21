@@ -2,6 +2,19 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-21 · Claude Code · Chart indicators with usage notes; education page
+
+- `site/static/indicators.js` holds every chart indicator: menu (`DEFS`: key, name, group, price pane or lower pane,
+  builtin/custom, parameters, `needs` hl/v), formulas (`CALC`), figures, colours, reference levels and the Turkish
+  usage notes (`HELP`). Add an indicator there, with a note and a test in `tests/frontend/indicators.test.cjs`; custom
+  keys must not clash with KLineChart's built-in names (Williams %R is `WPR` for that reason).
+- `prochart.js` reads `window.MercekInd` and falls back to its short built-in list when the file is absent.
+  The stored choice is still `mercek.gostergeler`.
+- `site/static/egitim.html` (education) renders the same notes; chart notes link to `egitim.html#g-<KEY>`. Its read
+  marks are `mercek.egitim` (browser only). The market switcher now has four items on BIST, Kripto, ABD and Eğitim.
+- Facts on the education page (session hours, limits, settlement, TMS 29, US rules, crypto regulation) are stated
+  generally; update them when the rules change.
+
 ## 2026-12-21 · Claude Code · TradingView-style technical chart on the full daily history
 
 - `research/smc.py` now stores the whole daily history (Yahoo `period1=0`) in smc/<CODE>.json; the Smart Money reading

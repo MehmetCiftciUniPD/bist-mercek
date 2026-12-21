@@ -102,6 +102,12 @@ function smcFixture() {
       await p.click('#proBox .pc-ind summary');
       await p.click('#proBox .pc-menu button[data-ind="RSI"]');
       if (await pressed('.pc-menu button[data-ind="RSI"]') !== 'true') fail(`${name}: RSI did not switch on`);
+      // A custom indicator (indicators.js) on the price pane, and the usage notes of both below the chart.
+      await p.click('#proBox .pc-menu button[data-ind="SUPERTREND"]');
+      if (await pressed('.pc-menu button[data-ind="SUPERTREND"]') !== 'true') fail(`${name}: Supertrend did not switch on`);
+      const noteTitles = await p.locator('#proBox .pc-notes .pc-note h4').allTextContents();
+      if (!noteTitles.some(t => t.startsWith('RSI')) || !noteTitles.some(t => t.startsWith('Supertrend'))) fail(`${name}: indicator notes missing (${noteTitles.join(', ')})`);
+      if (!await p.locator('#proBox .pc-notes a[href="egitim.html#g-SUPERTREND"]').count()) fail(`${name}: note does not link to the education page`);
       await p.click('#proBox .pc-iv button[data-iv="day"]');   // also closes the indicator menu
       if (await p.locator('#proBox .pc-ind[open]').count()) fail(`${name}: the indicator menu stayed open`);
       await p.click('#proBox button[data-tool="horizontalStraightLine"]');
@@ -136,10 +142,36 @@ function smcFixture() {
   await p.click('#file .tab[data-tab="file"]');
   if (!/yüklenemedi/.test(await p.locator('#file').innerText())) fail('failed detail request shows no message');
   await ctx.close();
-  // Accessibility (axe-core): every view on desktop (light) and the main ones on a phone (dark).
-  // Serious and critical violations fail; moderate and minor ones are printed. Skipped when axe-core is absent.
+  // Education page: indicator notes from indicators.js, read marks, a chart link (#g-KEY) opens its note.
   let axeSrc = null;
   try { axeSrc = require('fs').readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'); } catch (e) { console.log('axe-core not installed: accessibility check skipped'); }
+  for (const [name, vp] of [['education desktop', { width: 1440, height: 900 }], ['education phone', { width: 390, height: 844 }]]) {
+    const e = await b.newPage({ viewport: vp });
+    e.on('pageerror', x => fail(`${name}: page error ${x.message}`));
+    await e.goto(BASE + '/egitim.html#g-RSI');
+    await e.waitForSelector('details.ind', { timeout: 10000 }).catch(() => fail(`${name}: indicator notes did not render`));
+    if (await e.locator('details.ind').count() < 20) fail(`${name}: only ${await e.locator('details.ind').count()} indicator notes`);
+    if (!await e.locator('#g-RSI[open]').count()) fail(`${name}: #g-RSI did not open its note`);
+    await e.click('button[data-done="risk"]');
+    if (!/1 \/ \d+/.test(await e.locator('#prog').innerText())) fail(`${name}: read mark not counted`);
+    await e.reload(); await e.waitForSelector('details.ind');
+    if (await e.getAttribute('button[data-done="risk"]', 'aria-pressed') !== 'true') fail(`${name}: read mark not kept`);
+    const w = await e.evaluate(() => document.documentElement.scrollWidth);
+    if (w > vp.width) fail(`${name}: page scrolls sideways (${w}px)`);
+    if (!await e.locator('.mkt a[aria-current="page"]', { hasText: 'Eğitim' }).count()) fail(`${name}: market switcher does not mark Eğitim`);
+    if (axeSrc) for (const theme of ['dark', 'light']) {
+      if (theme === 'light') await e.click('#theme');
+      await e.addScriptTag({ content: axeSrc });
+      const found = await e.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map(x => [x.impact, x.id, x.nodes.length]));
+      for (const [impact, id, n] of found) {
+        if (impact === 'serious' || impact === 'critical') fail(`axe ${name} ${theme}: ${impact} ${id} (${n})`);
+        else console.log(`axe note ${name} ${theme}: ${impact} ${id} (${n})`);
+      }
+    }
+    await e.close();
+  }
+  // Accessibility (axe-core): every view on desktop (light) and the main ones on a phone (dark).
+  // Serious and critical violations fail; moderate and minor ones are printed. Skipped when axe-core is absent.
   if (axeSrc) {
     const views = ['', '#/akis', '#/sektorler', '#/haftalik', '#/faktorler', '#/literatur', '#/indikator-lab', '#/portfoy-lab', '#/karsilastir', '#/strateji', '#/olay-calismasi', '#THYAO'];
     for (const [name, vp, scheme, list] of [['desktop', { width: 1440, height: 900 }, 'light', views], ['phone', { width: 390, height: 844 }, 'dark', ['', '#/akis', '#/portfoy-lab', '#THYAO']]]) {

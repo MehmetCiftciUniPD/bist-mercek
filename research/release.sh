@@ -31,6 +31,8 @@ node tests/frontend/scenario.test.cjs
 node tests/frontend/portfolio.test.cjs
 node tests/frontend/walkforward.test.cjs
 node tests/frontend/prochart.test.cjs
+node tests/frontend/indicators.test.cjs
+node tests/frontend/egitim.test.cjs
 node tests/frontend/filters.test.cjs
 node tests/frontend/freshness.test.cjs
 # Frontend smoke test on the site about to be published (skipped only when Playwright is absent).

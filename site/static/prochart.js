@@ -15,8 +15,13 @@ const TOOLS = [
   ['priceChannelLine', 'Fiyat kanalı'], ['fibonacciLine', 'Fibonacci'], ['priceLine', 'Fiyat etiketi'], ['simpleAnnotation', 'Not'],
   ['brush', 'Fırça'],
 ];
+// KLineChart's own indicators used when indicators.js is not loaded (window.MercekInd holds the full menu, the custom
+// indicators and their usage notes).
 const MAIN = [['MA', 'Hareketli ortalama'], ['EMA', 'Üssel ortalama'], ['BOLL', 'Bollinger'], ['SAR', 'Parabolik SAR']];
 const SUB = [['VOL', 'Hacim'], ['RSI', 'RSI'], ['MACD', 'MACD'], ['KDJ', 'KDJ'], ['CCI', 'CCI'], ['OBV', 'OBV']];
+const FALLBACK = MAIN.map(([k, name]) => ({ k, name, cat: 'Fiyat üzerinde', main: true, kind: 'builtin' }))
+  .concat(SUB.map(([k, name]) => ({ k, name, cat: 'Alt panelde', kind: 'builtin', needs: k === 'VOL' || k === 'OBV' ? 'v' : null })));
+const indDefs = () => (typeof window !== 'undefined' && window.MercekInd ? window.MercekInd.DEFS : FALLBACK);
 const DEFAULT = ['VOL'];   // TradingView opens with volume only
 const TR = {
   time: 'Zaman: ', open: 'A ', high: 'Y ', low: 'D ', close: 'K ', volume: 'Hacim ', change: 'Değişim ', turnover: 'İşlem hacmi ',
@@ -253,7 +258,18 @@ async function mount(box, opts) {
   ind.innerHTML = '<summary title="Göstergeler"><span aria-hidden="true">ƒx</span><span class="pc-indt"> Göstergeler</span><span class="pc-indn"></span></summary>';
   const menu = document.createElement('div'); menu.className = 'pc-menu';
   const sect = t => { const h = document.createElement('p'); h.className = 'pc-mh'; h.textContent = t; return h; };
-  menu.append(sect('Fiyat üzerinde'), ...MAIN.map(([k, t]) => btn(t, { ind: k })), sect('Alt panelde'), ...SUB.map(([k, t]) => btn(t, { ind: k })));
+  const DEFS = indDefs(), MI = typeof window !== 'undefined' ? window.MercekInd : null;
+  const hasVol = base.some(b => typeof b.volume === 'number');
+  // Grouped like TradingView's indicator list; an indicator that needs highs and lows or volume is off on a close-only line.
+  for (const cat of [...new Set(DEFS.map(d => d.cat))]) {
+    menu.append(sect(cat));
+    for (const d of DEFS.filter(x => x.cat === cat)) {
+      const b = btn(d.name, { ind: d.k });
+      const why = d.needs === 'hl' && area ? 'Haftalık kapanış çizgisinde en yüksek ve en düşük yok' : d.needs === 'v' && (area || !hasVol) ? 'Bu seride hacim yok' : '';
+      if (why) { b.disabled = true; b.title = why; }
+      menu.append(b);
+    }
+  }
   ind.append(menu);
   const gap = document.createElement('span'); gap.className = 'pc-gap';
   const fs = btn(svg(ICON.full), { fs: '1' }, 'Tam ekran', 'pc-fs');
@@ -299,22 +315,63 @@ async function mount(box, opts) {
       calc: list => list.map(x => ({ open: x.open, close: x.close, ...(typeof x.volume === 'number' ? { volume: x.volume } : {}) })) };
   };
   const panes = {}, on = new Set();
+  const pal = () => { const c = opts.colors(); return { up: TV.up, down: TV.down, muted: c.muted, ink: c.ink || c.muted, accent: c.accent || c.muted }; };
+  if (MI) MI.register(lib, pal);
+  const lineStyles = k => { const l = MI && MI.LINES[k]; return l ? { lines: l.map(x => ({ color: x === 'up' ? TV.up : x === 'down' ? TV.down : x })) } : undefined; };
   const setInd = (k, want) => {
-    const main = MAIN.some(m => m[0] === k);
+    const d = DEFS.find(x => x.k === k);
+    if (!d) return;
+    const main = !!d.main;
     if (want) {
-      // Volume as TradingView draws it: bars only, no moving averages on it.
-      const id = main ? chart.createIndicator({ name: k, paneId: 'candle_pane' }, true)
-        : chart.createIndicator({ name: k, paneId: 'pane_' + k, ...(k === 'VOL' ? volume() : {}) });
+      // Volume as TradingView draws it: bars only, no moving averages on it. Built-in oscillators get their dashed
+      // reference levels (RSI 30/70, CCI ±100) drawn by indicators.js.
+      // Oscillators read with two decimals (KLineChart's own default is four); RSI's one line is titled "RSI", not "RSI1".
+      // MACD, AO, ATR and the squeeze are in price units: four decimals on shares under 20 TL so small values still read.
+      const osc = d.kind === 'builtin' && !main && k !== 'VOL' && k !== 'OBV';
+      const priceUnits = ['MACD', 'AO', 'ATR', 'SQZ'].includes(k), last = base.length ? base[base.length - 1].close : null;
+      const extra = { ...(d.params ? { calcParams: d.params } : {}), ...(lineStyles(k) ? { styles: lineStyles(k) } : {}),
+        ...(osc || priceUnits ? { precision: priceUnits && last !== null && last < 20 ? 4 : 2 } : {}),
+        // OBV with a missing volume left empty, not counted as 0 (indicators.js obv), and without the extra MAOBV line.
+        ...(k === 'OBV' && MI ? { calcParams: [], precision: 0, shouldFormatBigNumber: true, figures: MI.OBV_FIG, regenerateFigures: () => MI.OBV_FIG, calc: list => MI.obv(list) } : {}),
+        ...(k === 'RSI' ? { regenerateFigures: () => [{ key: 'rsi1', title: 'RSI: ', type: 'line' }], figures: [{ key: 'rsi1', title: 'RSI: ', type: 'line' }] } : {}),
+        ...(d.kind === 'builtin' && MI && MI.LEVELS[k] ? { draw: ({ ctx, bounding, yAxis }) => { MI.levels(ctx, MI.LEVELS[k], bounding, yAxis, pal()); return false; } } : {}) };
+      const id = main ? chart.createIndicator({ name: k, paneId: 'candle_pane', ...extra }, true)
+        : chart.createIndicator({ name: k, paneId: 'pane_' + k, ...extra, ...(k === 'VOL' ? volume() : {}) });
       if (id) { panes[k] = id; on.add(k); if (!main && chart.setPaneOptions) chart.setPaneOptions({ id: 'pane_' + k, height: k === 'VOL' ? 80 : 110 }); }
     } else { chart.removeIndicator({ id: panes[k] }); delete panes[k]; on.delete(k); }
     for (const b of menu.querySelectorAll('button[data-ind]')) b.setAttribute('aria-pressed', String(on.has(b.dataset.ind)));
     ind.querySelector('.pc-indn').textContent = on.size ? ` (${on.size})` : '';
+    // Each lower pane after the first adds height, as TradingView does, so the candles keep their room.
+    const subs = DEFS.filter(x => !x.main && on.has(x.k)).length;
+    wrap.style.setProperty('--pc-extra', Math.max(0, subs - 1) * 100 + 'px');
+    notesFor();
+  };
+  // Usage notes of the indicators that are on, below the chart (indicators.js HELP; also on the education page).
+  const notes = document.createElement('details'); notes.className = 'pc-notes'; notes.open = true;
+  const notesFor = () => {
+    const list = DEFS.filter(d => on.has(d.k) && MI && MI.HELP[d.k]);
+    notes.hidden = !list.length;
+    notes.replaceChildren();
+    if (!list.length) return;
+    const sum = document.createElement('summary'); sum.textContent = `Açık göstergelerin kullanım notu (${list.length})`;
+    notes.append(sum);
+    const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; };
+    const grid = el('div', 'pc-ngrid');
+    for (const d of list) {
+      const h = MI.HELP[d.k], art = el('article', 'pc-note');
+      const t = el('h4', '', d.name); if (d.params) t.append(el('small', '', ` (${d.params.join(', ')})`));
+      art.append(t);
+      for (const [lab, txt] of [['Ne gösterir', h.what], ['Nasıl okunur', h.read], ['Dikkat', h.watch]]) { const p = el('p'); p.append(el('b', '', lab + ': '), document.createTextNode(txt)); art.append(p); }
+      const src = el('p', 'pc-src', 'Kaynak: ' + h.src + ' '); const a = el('a', '', 'Eğitim sayfasında ↗'); a.href = 'egitim.html#g-' + d.k; src.append(a); art.append(src);
+      grid.append(art);
+    }
+    notes.append(grid, el('p', 'pc-src', 'Göstergeler geçmiş fiyattan hesaplanır, geleceği bilmez ve tek başına al-sat kararı için yeterli değildir; yatırım tavsiyesi değildir.'));
   };
   let indWanted = DEFAULT;
-  try { const v = JSON.parse(store.getItem('mercek.gostergeler') || 'null'); if (Array.isArray(v)) indWanted = v.filter(k => MAIN.concat(SUB).some(m => m[0] === k)); } catch { }
-  const vb = menu.querySelector('button[data-ind="VOL"]');
-  if (area && vb) { vb.disabled = true; vb.title = 'Haftalık kapanışlarda hacim yok'; }
-  for (const k of indWanted) if (!(k === 'VOL' && area)) setInd(k, true);
+  try { const v = JSON.parse(store.getItem('mercek.gostergeler') || 'null'); if (Array.isArray(v)) indWanted = v.filter(k => DEFS.some(d => d.k === k)); } catch { }
+  box.insertBefore(notes, foot);
+  for (const k of indWanted) { const b = menu.querySelector(`button[data-ind="${k}"]`); if (b && !b.disabled) setInd(k, true); }
+  notesFor();
 
   let loading = false, magnet = false;   // drawings removed while the data reloads are not saved as deletions
   const save = () => { if (!loading) saveDrawings(store, code, chart.getOverlays().map(o => ({ name: o.name, points: o.points, text: o.extendData }))); };
@@ -383,7 +440,8 @@ async function mount(box, opts) {
     const b = e.target.closest('button[data-ind]');
     if (!b || b.disabled) return;
     setInd(b.dataset.ind, !on.has(b.dataset.ind));
-    indWanted = [...on].concat(area && indWanted.includes('VOL') ? ['VOL'] : []);
+    // Indicators switched off only because this series cannot draw them stay wanted for the next share.
+    indWanted = [...on].concat(indWanted.filter(k => !on.has(k) && menu.querySelector(`button[data-ind="${k}"]`)?.disabled));
     try { store.setItem('mercek.gostergeler', JSON.stringify(indWanted)); } catch { }
   });
   // Full screen: the chart fills the window (CSS), Escape or the button leaves it.

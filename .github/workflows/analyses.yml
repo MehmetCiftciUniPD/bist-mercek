@@ -322,6 +322,8 @@ jobs:
           node tests/frontend/portfolio.test.cjs
           node tests/frontend/walkforward.test.cjs
           node tests/frontend/prochart.test.cjs
+          node tests/frontend/indicators.test.cjs
+          node tests/frontend/egitim.test.cjs
           node tests/frontend/filters.test.cjs
           # Frontend smoke test on the site about to be published.
           python research/site.py

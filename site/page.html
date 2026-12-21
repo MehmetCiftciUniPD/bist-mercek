@@ -254,26 +254,36 @@ table { border-collapse: collapse; width: 100%; }
 .pc-ind summary:hover, .pc-ind[open] summary { background: var(--sunk); color: var(--ink); }
 .pc-ind summary span[aria-hidden] { font-style: italic; font-weight: 600; margin-right: 2px; }
 .pc-menu { position: absolute; z-index: 20; top: 100%; left: 0; min-width: 210px; background: var(--surface); border: 1px solid var(--line);
-  box-shadow: 0 8px 24px rgb(0 0 0 / .18); padding: 4px 0; display: flex; flex-direction: column; }
+  box-shadow: 0 8px 24px rgb(0 0 0 / .18); padding: 4px 0; display: flex; flex-direction: column; max-height: min(460px, 70vh); overflow-y: auto; overscroll-behavior: contain; }
 .pc-menu button { text-align: left; padding: 7px 14px; }
 .pc-menu button[aria-pressed=true]::after { content: "✓"; float: right; margin-left: 12px; }
 .pc-mh { margin: 6px 14px 2px; font-size: 11px; color: var(--muted); text-transform: none; }
 .pc-gap { flex: 1; }
 .pc-body { display: flex; min-height: 0; }
-.pc-draw { display: flex; flex-direction: column; gap: 1px; padding: 4px 3px; border-right: 1px solid var(--line); overflow-y: auto; max-height: 560px; scrollbar-width: none; }
+.pc-draw { display: flex; flex-direction: column; gap: 1px; padding: 4px 3px; border-right: 1px solid var(--line); overflow-y: auto; max-height: calc(560px + var(--pc-extra, 0px)); scrollbar-width: none; }
 .pc-draw button { padding: 6px; display: grid; place-items: center; }
 .pc-draw .pc-clear { margin-top: auto; }
-.pc-chart { flex: 1; min-width: 0; height: 560px; }
+.pc-chart { flex: 1; min-width: 0; height: calc(560px + var(--pc-extra, 0px)); }
 .pc-bot { display: flex; align-items: center; gap: 1px; border-top: 1px solid var(--line); padding: 3px 6px; flex-wrap: wrap; }
 .pc-bot button { font-size: 12.5px; padding: 4px 9px; }
 .pc-info { margin-left: auto; font: 12px var(--mono); color: var(--muted); padding-right: 4px; }
 .pc-foot { margin-top: 6px; }
+.pc-notes { margin-top: 10px; border: 1px solid var(--line); background: var(--surface); }
+.pc-notes > summary { cursor: pointer; padding: 8px 12px; font-weight: 600; font-size: 13.5px; }
+.pc-ngrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
+.pc-note { background: var(--surface); padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+.pc-note h4 { margin: 0 0 4px; font-size: 14px; }
+.pc-note h4 small { color: var(--muted); font: 12px var(--mono); }
+.pc-note p { margin: 4px 0; }
+.pc-notes .pc-src { color: var(--muted); font-size: 12px; }
+.pc-notes > .pc-src { padding: 6px 12px 8px; margin: 0; }
+@media (max-width: 600px) { .pc-ngrid { max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; } }
 .pc-bot .pc-scale { font: 12px var(--mono); padding: 4px 7px; }
 .pc.pc-full { position: fixed; inset: 0; z-index: 80; border: 0; }
 .pc.pc-full .pc-body { flex: 1; } .pc.pc-full .pc-chart { height: auto; } .pc.pc-full .pc-draw { max-height: none; }
 html.pc-noscroll, html.pc-noscroll body { overflow: hidden; }
 @media (max-width: 640px) {
-  .pc-chart { height: 460px; } .pc-draw { max-height: 460px; } .pc-draw button { padding: 5px; }
+  .pc-chart { height: calc(460px + var(--pc-extra, 0px)); } .pc-draw { max-height: calc(460px + var(--pc-extra, 0px)); } .pc-draw button { padding: 5px; }
   .pc-sym { padding-right: 6px; } .pc-iv button { min-width: 30px; padding: 5px 6px; } .pc-ind summary { padding: 5px 7px; }
   .pc-bot button { padding: 4px 6px; } .pc-info { display: none; } .pc-bot .pc-scale[data-scale=percentage] { margin-left: auto; }
   .pc-sym small, .pc-indt { display: none; } .pc-top { gap: 0; padding: 3px 4px; } .pc-fs { padding: 5px 6px; }
@@ -511,7 +521,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 <header class="bar">
   <button type="button" class="iconbtn" id="menuBtn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="side">☰</button>
   <h1 style="margin:0;font-size:inherit"><a class="logo" href="#" id="home">Mercek <i>BIST</i></a></h1>
-  <nav class="mkt" aria-label="Piyasa"><a aria-current="page">BIST</a><a href="../abd-mercek/" title="ABD Mercek: S&amp;P 500 ve Nasdaq">ABD</a><a href="kripto.html" title="Kripto: teknik analiz">Kripto</a></nav>
+  <nav class="mkt" aria-label="Piyasa"><a aria-current="page">BIST</a><a href="../abd-mercek/" title="ABD Mercek: S&amp;P 500 ve Nasdaq">ABD</a><a href="kripto.html" title="Kripto: teknik analiz">Kripto</a><a href="egitim.html" title="Eğitim: piyasalar, mali tablolar ve göstergeler">Eğitim</a></nav>
   <div class="idx" id="idx" aria-label="Endeks, dolar ve altın, haftalık"></div>
   <input type="search" id="q" placeholder="Hisse ara  /" aria-label="Şirket ara" aria-keyshortcuts="/">
   <button type="button" class="iconbtn" id="keysBtn" aria-label="Klavye kısayolları" aria-haspopup="dialog" aria-keyshortcuts="?" title="Klavye kısayolları (?)">?</button>
@@ -591,6 +601,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 <script src="freshness.js"></script>
 <script src="portfolio.js"></script>
 <script src="walkforward.js"></script>
+<script src="indicators.js"></script>
 <script src="prochart.js"></script>
 <script src="filters.js"></script>
 <script>
