@@ -1,7 +1,8 @@
 'use strict';
-// Chart with drawing tools and indicators for a BIST share, on the site's own daily bars (smc/<CODE>.json: about six
-// months of open, high, low, close and volume, checked against İş Yatırım's close by research/smc.py), or on its five
-// years of weekly closes (prices/<CODE>.json, a line). Drawn with
+// TradingView-style chart with drawing tools and indicators for a BIST share, on the site's own daily bars
+// (smc/<CODE>.json: every daily open, high, low, close and volume Yahoo has since the last unadjusted jump, last close
+// checked against İş Yatırım's by research/smc.py). Weekly and monthly candles are built here from the daily ones; when
+// a share has no daily file the five years of weekly closes (prices/<CODE>.json) are drawn as a line. Drawn with
 // KLineChart 10.1.1 (Apache 2.0, vendored as klinecharts-10.1.1.js and loaded when the chart scrolls into view).
 // TradingView's free chart does not offer Borsa İstanbul symbols, so this is the BIST counterpart of the Kripto page's
 // TradingView chart. Drawings are kept in this browser only (localStorage), per share.
@@ -16,9 +17,9 @@ const TOOLS = [
 ];
 const MAIN = [['MA', 'Hareketli ortalama'], ['EMA', 'Üssel ortalama'], ['BOLL', 'Bollinger'], ['SAR', 'Parabolik SAR']];
 const SUB = [['VOL', 'Hacim'], ['RSI', 'RSI'], ['MACD', 'MACD'], ['KDJ', 'KDJ'], ['CCI', 'CCI'], ['OBV', 'OBV']];
-const DEFAULT = ['MA', 'VOL'];
+const DEFAULT = ['VOL'];   // TradingView opens with volume only
 const TR = {
-  time: 'Zaman: ', open: 'A: ', high: 'Y: ', low: 'D: ', close: 'K: ', volume: 'Hacim: ', change: 'Değişim: ', turnover: 'İşlem hacmi: ',
+  time: 'Zaman: ', open: 'A ', high: 'Y ', low: 'D ', close: 'K ', volume: 'Hacim ', change: 'Değişim ', turnover: 'İşlem hacmi ',
   second: 'sn', minute: 'dk', hour: 'saat', day: 'gün', week: 'hafta', month: 'ay', year: 'yıl',
 };
 
@@ -109,145 +110,304 @@ function loadLib(doc = document) {
   return loading;
 }
 
-function styles(c, area = false) {
-  const line = c.accent || c.muted;
-  const axis = { axisLine: { color: c.line }, tickLine: { color: c.line }, tickText: { color: c.muted } };
+// Intervals and date ranges, with TradingView's Turkish labels.
+const IVS = [['day', '1G', 'Günlük mum'], ['week', '1H', 'Haftalık mum'], ['month', '1A', 'Aylık mum']];
+const RANGES = [['1m', '1A', '1 ay', 30], ['3m', '3A', '3 ay', 91], ['6m', '6A', '6 ay', 182], ['ytd', 'YB', 'Yılbaşından beri'],
+  ['1y', '1Y', '1 yıl', 365], ['5y', '5Y', '5 yıl', 1826], ['all', 'Tümü', 'Verinin başından bugüne']];
+const RIGHT = 24;   // px left free right of the last candle
+
+// Daily bars -> weekly (weeks start on Monday) or monthly candles: first open, highest high, lowest low, last close,
+// stamped with the first session of the period. Volume is the sum only when every day has one (a missing day would
+// understate it), else left out.
+function aggregate(bars, iv) {
+  if (iv !== 'week' && iv !== 'month') return bars;
+  const key = t => { if (iv === 'month') { const d = new Date(t); return d.getUTCFullYear() * 12 + d.getUTCMonth(); } return Math.floor((Math.floor(t / 864e5) + 3) / 7); };
+  const out = [];
+  let k = null, cur = null, vol = true;
+  for (const b of bars) {
+    const kk = key(b.timestamp);
+    if (kk !== k) {
+      if (cur) { if (!vol) delete cur.volume; out.push(cur); }
+      k = kk; vol = typeof b.volume === 'number';
+      cur = { timestamp: b.timestamp, open: b.open, high: b.high, low: b.low, close: b.close, ...(vol ? { volume: b.volume } : {}) };
+    } else {
+      cur.high = Math.max(cur.high, b.high); cur.low = Math.min(cur.low, b.low); cur.close = b.close;
+      if (vol && typeof b.volume === 'number') cur.volume += b.volume; else vol = false;
+    }
+  }
+  if (cur) { if (!vol) delete cur.volume; out.push(cur); }
+  return out;
+}
+
+// First timestamp a range shows, given the last bar's (UTC midnight of a session). 'all' shows everything.
+function rangeStart(last, id) {
+  if (id === 'ytd') return Date.UTC(new Date(last).getUTCFullYear(), 0, 1);
+  const r = RANGES.find(x => x[0] === id);
+  return r && r[3] ? last - r[3] * 864e5 : -Infinity;
+}
+
+// The interval a range opens with, as TradingView does: daily up to a year, weekly for five years; for the whole history
+// the finest interval whose candles are still at least 2 px wide on a plot `width` px wide.
+function rangeInterval(id, bars, width) {
+  if (id === '5y') return 'week';
+  if (id !== 'all') return 'day';
+  for (const iv of ['day', 'week']) if (aggregate(bars, iv).length * 2 <= width) return iv;
+  return 'month';
+}
+
+// Prices the Turkish way: "1234.5" -> "1.234,5" (KLineChart passes its formatted number string through this).
+function trNumber(str) {
+  const s = String(str), m = /^(-?)(\d+)(?:\.(\d+))?(.*)$/.exec(s);
+  if (!m) return s;
+  return m[1] + m[2].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (m[3] !== undefined ? ',' + m[3] : '') + m[4];
+}
+
+// TradingView's default colours (teal up, red down) on the site's surfaces; the legend shows open, high, low, close
+// and the change from the previous close, coloured by the candle.
+const TV = { up: '#089981', down: '#f23645' };
+function styles(c, area = false, title = '') {
+  const line = c.accent || c.muted, up = TV.up, down = TV.down;
+  const axis = { axisLine: { color: c.line }, tickLine: { show: false }, tickText: { color: c.muted, size: 11 } };
+  const legend = ({ current }) => {
+    const col = area ? c.ink || c.muted : current.close >= current.open ? up : down;
+    const v = t => ({ text: t, color: col });
+    return area ? [{ title: 'K ', value: v('{close}') }, { title: '', value: '{change}' }]
+      : [{ title: 'A ', value: v('{open}') }, { title: 'Y ', value: v('{high}') }, { title: 'D ', value: v('{low}') }, { title: 'K ', value: v('{close}') }, { title: '', value: '{change}' }];
+  };
+  const crossText = { backgroundColor: c.ink || '#131722', borderColor: c.ink || '#131722', color: c.bg || '#fff', size: 11 };
   return {
-    grid: { horizontal: { color: c.grid }, vertical: { color: c.grid } },
+    grid: { horizontal: { color: alpha(c.grid, 0.6) || c.grid, style: 'solid' }, vertical: { color: alpha(c.grid, 0.6) || c.grid, style: 'solid' } },
     candle: {
       type: area ? 'area' : 'candle_solid',
-      area: { lineSize: 2, lineColor: line, value: 'close', backgroundColor: [{ offset: 0, color: alpha(line, 0.02) }, { offset: 1, color: alpha(line, 0.18) }] },
-      bar: { upColor: c.up, downColor: c.down, noChangeColor: c.muted, upBorderColor: c.up, downBorderColor: c.down, noChangeBorderColor: c.muted, upWickColor: c.up, downWickColor: c.down, noChangeWickColor: c.muted },
-      priceMark: { last: { upColor: c.up, downColor: c.down, noChangeColor: c.muted }, high: { color: c.muted }, low: { color: c.muted } },
-      // Values show only while the cursor is on the chart, so the legend does not cover the latest candles.
-      tooltip: { showRule: 'follow_cross', text: { color: c.muted } },
+      area: { lineSize: 2, lineColor: line, value: 'close', backgroundColor: [{ offset: 0, color: alpha(line, 0.02) }, { offset: 1, color: alpha(line, 0.22) }] },
+      bar: { upColor: up, downColor: down, noChangeColor: c.muted, upBorderColor: up, downBorderColor: down, noChangeBorderColor: c.muted, upWickColor: up, downWickColor: down, noChangeWickColor: c.muted },
+      priceMark: { high: { show: false }, low: { show: false }, last: { upColor: up, downColor: down, noChangeColor: c.muted, line: { style: 'dashed', dashedValue: [2, 2] }, text: { size: 11 } } },
+      tooltip: { showRule: 'always', showType: 'standard', title: { show: true, template: title, color: c.ink || c.muted, size: 13, weight: '600' },
+        legend: { template: legend, color: c.muted, size: 12, defaultValue: '—' } },
     },
-    indicator: { tooltip: { showRule: 'follow_cross', text: { color: c.muted } } },
+    indicator: { tooltip: { showRule: 'always', title: { color: c.muted, size: 11 }, legend: { color: c.muted, size: 11 } },
+      bars: [{ upColor: alpha(up, 0.5), downColor: alpha(down, 0.5), noChangeColor: alpha(c.muted, 0.5) }] },
     xAxis: axis, yAxis: axis,
-    separator: { color: c.line },
-    crosshair: { horizontal: { line: { color: c.muted }, text: { backgroundColor: c.line, borderColor: c.line } }, vertical: { line: { color: c.muted }, text: { backgroundColor: c.line, borderColor: c.line } } },
+    separator: { color: c.line, size: 1 },
+    crosshair: { horizontal: { line: { color: c.muted, style: 'dashed', dashedValue: [4, 4] }, text: crossText },
+      vertical: { line: { color: c.muted, style: 'dashed', dashedValue: [4, 4] }, text: crossText } },
   };
 }
 
-// Builds the chart into box. opts: {code, series: [{id, label, bars, area, period: 'day'|'week', key, unit, note}],
-// start (series id), colors(): {up, down, line, grid, muted, accent}, store, onSeries(id)}. The older form
-// {code, bars, note} is one daily series. Each series keeps its own drawings (localStorage key KEY + code + key).
-// The whole series is in view at first (bar width = chart width / bars); scroll or pinch to zoom in.
-// Returns {theme(), dispose(), chart, series()} or null when the library did not load.
+// Small line icons for the drawing bar (24 px grid, stroke = currentColor).
+const ICON = {
+  cursor: 'M6 3l12 9-6 1 3 6-2 1-3-6-4 4z',
+  segment: 'M5 19L19 5M5 19m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M19 5m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',
+  rayLine: 'M5 19L21 3M5 19m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',
+  straightLine: 'M2 22L22 2',
+  horizontalStraightLine: 'M2 12h20',
+  horizontalRayLine: 'M6 12h16M6 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',
+  verticalStraightLine: 'M12 2v20',
+  parallelStraightLine: 'M3 15L15 3M9 21L21 9',
+  priceChannelLine: 'M3 12L12 3M7 16L16 7M11 20L20 11',
+  fibonacciLine: 'M3 4h18M3 9h18M3 14h18M3 20h18',
+  priceLine: 'M3 12h11l4-4h3v8h-3l-4-4',
+  simpleAnnotation: 'M5 5h14M12 5v14',
+  brush: 'M3 17c3-6 5 2 8-4s5-2 7-6M18 7l3-3',
+  magnet: 'M6 3v8a6 6 0 0 0 12 0V3M6 7h4M14 7h4',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',
+  full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+};
+const svg = d => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+
+// Builds the chart into box. opts: {code, bars (daily OHLC, KLineChart form), line (weekly close bars, used when there
+// are no daily bars), note, lineNote, start: {range, iv}, colors(): {up, down, line, grid, muted, accent, ink, bg},
+// store, onChange({range, iv})}. The older form {series: [{id, bars, area}]} is still read: the first non-area series
+// gives the daily bars, an area series the line. Drawings are kept per share in this browser (KEY + code), the same
+// across intervals. Returns {theme(), dispose(), chart, state()} or null when the library did not load.
 async function mount(box, opts) {
   const lib = await loadLib();
   if (!lib) { box.innerHTML = '<p class="note">Grafik kütüphanesi yüklenemedi.</p>'; return null; }
   const { code, store } = opts;
-  const series = (opts.series || [{ id: 'd', label: 'Günlük', bars: opts.bars, period: 'day', key: '', unit: 'günlük mum', note: opts.note }]).filter(x => x.bars && x.bars.length > 1);
-  if (!series.length) { box.innerHTML = '<p class="note">Grafik için yeterli fiyat yok.</p>'; return null; }
-  let cur = series.find(x => x.id === opts.start) || series[0];
+  const legacy = opts.series || [];
+  const daily = (opts.bars || legacy.find(x => !x.area)?.bars || []).filter(Boolean);
+  const weekly = opts.line || legacy.find(x => x.area)?.bars || [];
+  const candles = daily.length > 1, area = !candles;
+  const base = candles ? daily : weekly;
+  if (base.length < 2) { box.innerHTML = '<p class="note">Grafik için yeterli fiyat yok.</p>'; return null; }
+  const note = candles ? (opts.note || legacy.find(x => !x.area)?.note || '') : (opts.lineNote || legacy.find(x => x.area)?.note || '');
+  const last = base[base.length - 1].timestamp;
+  let range = RANGES.some(r => r[0] === opts.start?.range) ? opts.start.range : 'all';
+  let scale = ['percentage', 'logarithm'].includes(opts.start?.scale) ? opts.start.scale : 'normal';
+  let iv = area ? 'week' : (IVS.some(x => x[0] === opts.start?.iv) ? opts.start.iv : null);
+
   box.innerHTML = '';
-  const bar0 = document.createElement('div'), bar1 = document.createElement('div'), bar2 = document.createElement('div'), host = document.createElement('div'), foot = document.createElement('p');
-  bar0.className = 'pc-tools pc-span'; bar1.className = 'pc-tools'; bar2.className = 'pc-tools';
-  bar0.setAttribute('role', 'group'); bar0.setAttribute('aria-label', 'Dönem'); host.className = 'pc-chart'; foot.className = 'note';
-  bar1.setAttribute('role', 'group'); bar1.setAttribute('aria-label', 'Çizim araçları');
-  bar2.setAttribute('role', 'group'); bar2.setAttribute('aria-label', 'Göstergeler');
-  const button = (label, data, extra = '') => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; Object.assign(b.dataset, data); if (extra) b.className = extra; return b; };
-  const lab = t => { const s = document.createElement('span'); s.className = 'pc-label'; s.textContent = t; return s; };
-  // Drawing tools in one list (pick one, then click the chart), so the toolbar stays one row.
-  const pick = document.createElement('select');
-  pick.className = 'pc-pick'; pick.setAttribute('aria-label', 'Çizim aracı');
-  pick.append(new Option('Çizim aracı seçin…', ''), ...TOOLS.map(([k, t]) => new Option(t, k)));
-  bar1.append(lab('Çiz:'), pick, button('Çizimleri sil', { clear: '1' }, 'pc-clear'));
-  bar2.append(lab('Göstergeler:'), ...MAIN.concat(SUB).map(([k, t]) => button(t, { ind: k })));
-  if (series.length > 1) bar0.append(lab('Dönem:'), ...series.map(x => button(x.label, { span: x.id })));
-  box.append(...(series.length > 1 ? [bar0] : []), bar1, bar2, host, foot);
+  const wrap = document.createElement('div'); wrap.className = 'pc';
+  const top = document.createElement('div'); top.className = 'pc-top';
+  const body = document.createElement('div'); body.className = 'pc-body';
+  const draw = document.createElement('div'); draw.className = 'pc-draw'; draw.setAttribute('role', 'toolbar'); draw.setAttribute('aria-label', 'Çizim araçları'); draw.setAttribute('aria-orientation', 'vertical');
+  const host = document.createElement('div'); host.className = 'pc-chart';
+  const bot = document.createElement('div'); bot.className = 'pc-bot'; bot.setAttribute('role', 'group'); bot.setAttribute('aria-label', 'Tarih aralığı');
+  const foot = document.createElement('p'); foot.className = 'note pc-foot';
+  const btn = (html, data, title, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = html; Object.assign(b.dataset, data); if (title) { b.title = title; b.setAttribute('aria-label', title); } if (cls) b.className = cls; return b; };
+
+  const sym = document.createElement('span'); sym.className = 'pc-sym'; sym.innerHTML = `<b></b><small>BIST</small>`; sym.querySelector('b').textContent = code;
+  const ivg = document.createElement('div'); ivg.className = 'pc-iv'; ivg.setAttribute('role', 'group'); ivg.setAttribute('aria-label', 'Mum aralığı');
+  ivg.append(...IVS.map(([k, t, l]) => { const b = btn(t, { iv: k }, l); if (area && k !== 'week') { b.disabled = true; b.title = 'Bu hissenin günlük verisi yok; haftalık kapanış çizgisi'; } return b; }));
+  const ind = document.createElement('details'); ind.className = 'pc-ind';
+  ind.innerHTML = '<summary title="Göstergeler"><span aria-hidden="true">ƒx</span><span class="pc-indt"> Göstergeler</span><span class="pc-indn"></span></summary>';
+  const menu = document.createElement('div'); menu.className = 'pc-menu';
+  const sect = t => { const h = document.createElement('p'); h.className = 'pc-mh'; h.textContent = t; return h; };
+  menu.append(sect('Fiyat üzerinde'), ...MAIN.map(([k, t]) => btn(t, { ind: k })), sect('Alt panelde'), ...SUB.map(([k, t]) => btn(t, { ind: k })));
+  ind.append(menu);
+  const gap = document.createElement('span'); gap.className = 'pc-gap';
+  const fs = btn(svg(ICON.full), { fs: '1' }, 'Tam ekran', 'pc-fs');
+  top.append(sym, ivg, ind, gap, fs);
+
+  draw.append(btn(svg(ICON.cursor), { tool: '' }, 'İmleç'), ...TOOLS.map(([k, t]) => btn(svg(ICON[k] || ICON.segment), { tool: k }, t)),
+    btn(svg(ICON.magnet), { magnet: '1' }, 'Mıknatıs: çizim noktalarını mum fiyatına yapıştırır'), btn(svg(ICON.trash), { clear: '1' }, 'Çizimleri sil', 'pc-clear'));
+  bot.append(...RANGES.map(([k, t, l]) => btn(t, { range: k }, l)));
+  const info = document.createElement('span'); info.className = 'pc-info';
+  // Price scale, as on TradingView's bottom right: percent from the first visible bar, or logarithmic (long histories).
+  const scales = [['percentage', '%', 'Yüzde ölçek: ilk görünen muma göre değişim'], ['logarithm', 'log', 'Logaritmik ölçek: uzun dönemde yüzde hareketler eşit boyda görünür']].map(([k, t, l]) => btn(t, { scale: k }, l, 'pc-scale'));
+  bot.append(info, ...scales);
+  body.append(draw, host);
+  wrap.append(top, body, bot);
+  box.append(wrap, foot);
 
   lib.registerLocale('tr-TR', TR);
-  const chart = lib.init(host, { locale: 'tr-TR', timezone: 'Europe/Istanbul', styles: styles(opts.colors(), !!cur.area), formatter: { formatDate, formatBigNumber } });
+  const titleText = () => `${code} · ${area ? 'Haftalık kapanış' : IVS.find(x => x[0] === iv)?.[2] || ''}`;
+  const chart = lib.init(host, { locale: 'tr-TR', timezone: 'Europe/Istanbul', styles: styles(opts.colors(), area, ''), formatter: { formatDate, formatBigNumber },
+    thousandsSeparator: { sign: '.', format: trNumber } });
   // The library makes its canvas holder focusable with tabindex="1", which jumps the page's tab order (WCAG 2.4.3);
   // 0 keeps it reachable by keyboard in document order.
   host.querySelectorAll('[tabindex]').forEach(el => { if (el.tabIndex > 0) el.tabIndex = 0; });
-  chart.setDataLoader({ getBars: ({ type, callback }) => { callback(type === 'init' ? cur.bars : [], false); if (type === 'init') setTimeout(fit, 0); } });
-  // The whole series fits at first: the right margin is kept small and the bar width is the plot width over the bar
-  // count (about 64 px go to the price axis).
-  chart.setOffsetRightDistance(12);
-  const fit = () => { const w = host.clientWidth || 600; chart.setBarSpace(Math.max(1, Math.min(14, (w - 64 - 12) / cur.bars.length))); chart.scrollToRealTime(); };
+  let data = base;
+  chart.setDataLoader({ getBars: ({ type, callback }) => { callback(type === 'init' ? data : [], false); if (type === 'init') setTimeout(fit, 0); } });
+  chart.setOffsetRightDistance(RIGHT);
+  chart.setSymbol({ ticker: code, pricePrecision: precision(base), volumePrecision: 0 });
+  // The chosen range fills the plot: bar width = plot width / bars in the range, then the chart is scrolled to the latest
+  // candle, so the first bar of the range sits at the left edge ('Tümü': the first bar of the data).
+  const plotW = () => { const s = chart.getSize && chart.getSize('candle_pane', 'main'); return (s && s.width > 50 ? s.width : (host.clientWidth || 600) - 64) - RIGHT; };
+  function fit() {
+    const from = rangeStart(last, range), n = Math.max(2, data.filter(b => b.timestamp >= from).length);
+    chart.setBarSpace(Math.max(1, Math.min(50, plotW() / n)));
+    chart.scrollToRealTime();
+  }
 
-  const panes = {};
-  const on = new Set();
+  // Volume bars in the candle's colour at half strength, titled in Turkish (the library's own title is "VOLUME: ").
+  const volume = () => {
+    const fig = [{ key: 'volume', title: '', type: 'bar', baseValue: 0,
+      styles: ({ data }) => { const x = data.current; return { color: alpha(!x || x.close === x.open ? opts.colors().muted : x.close > x.open ? TV.up : TV.down, 0.5) }; } }];
+    return { shortName: 'Hacim', calcParams: [], figures: fig, regenerateFigures: () => fig };
+  };
+  const panes = {}, on = new Set();
   const setInd = (k, want) => {
     const main = MAIN.some(m => m[0] === k);
-    if (want) { const id = main ? chart.createIndicator({ name: k, paneId: 'candle_pane' }, true) : chart.createIndicator(k); if (id) { panes[k] = id; on.add(k); } }
-    else { chart.removeIndicator({ id: panes[k] }); delete panes[k]; on.delete(k); }
-    for (const b of bar2.querySelectorAll('button[data-ind]')) b.setAttribute('aria-pressed', String(on.has(b.dataset.ind)));
-  };
-  // Weekly closes have no volume: the volume pane is left out there and comes back on the daily candles.
-  const volFor = () => {
-    const vb = bar2.querySelector('button[data-ind="VOL"]');
-    if (cur.area && on.has('VOL')) setInd('VOL', false);
-    else if (!cur.area && indWanted.includes('VOL') && !on.has('VOL')) setInd('VOL', true);
-    if (vb) { vb.disabled = !!cur.area; vb.title = cur.area ? 'Haftalık kapanışlarda hacim yok' : ''; }
+    if (want) {
+      // Volume as TradingView draws it: bars only, no moving averages on it.
+      const id = main ? chart.createIndicator({ name: k, paneId: 'candle_pane' }, true)
+        : chart.createIndicator({ name: k, paneId: 'pane_' + k, ...(k === 'VOL' ? volume() : {}) });
+      if (id) { panes[k] = id; on.add(k); if (!main && chart.setPaneOptions) chart.setPaneOptions({ id: 'pane_' + k, height: k === 'VOL' ? 80 : 110 }); }
+    } else { chart.removeIndicator({ id: panes[k] }); delete panes[k]; on.delete(k); }
+    for (const b of menu.querySelectorAll('button[data-ind]')) b.setAttribute('aria-pressed', String(on.has(b.dataset.ind)));
+    ind.querySelector('.pc-indn').textContent = on.size ? ` (${on.size})` : '';
   };
   let indWanted = DEFAULT;
   try { const v = JSON.parse(store.getItem('mercek.gostergeler') || 'null'); if (Array.isArray(v)) indWanted = v.filter(k => MAIN.concat(SUB).some(m => m[0] === k)); } catch { }
-  for (const k of indWanted) if (!(k === 'VOL' && cur.area)) setInd(k, true);
+  const vb = menu.querySelector('button[data-ind="VOL"]');
+  if (area && vb) { vb.disabled = true; vb.title = 'Haftalık kapanışlarda hacim yok'; }
+  for (const k of indWanted) if (!(k === 'VOL' && area)) setInd(k, true);
 
-  let loading = false;   // drawings removed while switching series are not saved as deletions
-  const save = () => { if (!loading) saveDrawings(store, code + (cur.key || ''), chart.getOverlays().map(o => ({ name: o.name, points: o.points, text: o.extendData }))); };
-  const hooks = { onDrawEnd: () => { save(); count(); }, onPressedMoveEnd: () => save(), onRemoved: () => { save(); count(); } };
+  let loading = false, magnet = false;   // drawings removed while the data reloads are not saved as deletions
+  const save = () => { if (!loading) saveDrawings(store, code, chart.getOverlays().map(o => ({ name: o.name, points: o.points, text: o.extendData }))); };
+  const tool = name => { for (const b of draw.querySelectorAll('button[data-tool]')) b.setAttribute('aria-pressed', String(b.dataset.tool === name)); };
+  const hooks = { onDrawEnd: () => { save(); count(); tool(''); }, onPressedMoveEnd: () => save(), onRemoved: () => { save(); count(); } };
   const day = t => new Date(t).toLocaleDateString('tr-TR', { timeZone: 'UTC' });
-  function count() { const n = chart.getOverlays().length, b = cur.bars; foot.textContent = `${b.length} ${cur.unit || 'çubuk'} (${day(b[0].timestamp)} – ${day(b[b.length - 1].timestamp)}). Araç seçip grafiğe tıklayın; çizimi sürükleyerek taşıyın, sağ tıkla silin. ${n ? n + ' çizim bu tarayıcıda saklanıyor.' : 'Çizimler yalnızca bu tarayıcıda saklanır.'} ${cur.note || ''}`; }
-  function show(next) {
+  function count() {
+    const n = chart.getOverlays().length;
+    info.textContent = `${day(base[0].timestamp)} – ${day(last)}`;
+    foot.textContent = `${base.length} ${candles ? 'günlük mum' : 'haftalık kapanış'}, ${day(base[0].timestamp)} – ${day(last)}. Soldan araç seçip grafiğe tıklayın; çizimi sürükleyerek taşıyın, sağ tıkla silin. Fareyle yakınlaşın, sürükleyerek kaydırın. ${n ? n + ' çizim bu tarayıcıda saklanıyor.' : 'Çizimler yalnızca bu tarayıcıda saklanır.'} ${note}`;
+  }
+  function load() {
     loading = true;
     chart.removeOverlay();
-    cur = next;
-    chart.setStyles(styles(opts.colors(), !!cur.area));
-    chart.setSymbol({ ticker: code, pricePrecision: precision(cur.bars), volumePrecision: 0 });
-    chart.setPeriod({ type: cur.period || 'day', span: 1 });
-    volFor();
-    for (const d of loadDrawings(store, code + (cur.key || ''))) chart.createOverlay({ name: d.name, points: d.points, ...(d.text ? { extendData: d.text } : {}), ...hooks });
+    data = aggregate(base, iv);
+    chart.setStyles(styles(opts.colors(), area, titleText()));
+    chart.setPeriod({ type: iv, span: 1 });
+    for (const d of loadDrawings(store, code)) chart.createOverlay({ name: d.name, points: d.points, mode: magnet ? 'weak_magnet' : 'normal', ...(d.text ? { extendData: d.text } : {}), ...hooks });
     loading = false;
-    for (const b of bar0.querySelectorAll('button[data-span]')) b.setAttribute('aria-pressed', String(b.dataset.span === cur.id));
+    for (const b of ivg.querySelectorAll('button[data-iv]')) b.setAttribute('aria-pressed', String(b.dataset.iv === iv));
     count();
   }
-  show(cur);
-  bar0.addEventListener('click', e => {
-    const b = e.target.closest('button[data-span]');
-    const next = b && series.find(x => x.id === b.dataset.span);
-    if (!next || next === cur) return;
-    show(next);
-    if (opts.onSeries) opts.onSeries(next.id);
-  });
+  const mark = () => { for (const b of bot.querySelectorAll('button[data-range]')) b.setAttribute('aria-pressed', String(b.dataset.range === range)); };
+  const changed = () => { if (opts.onChange) opts.onChange({ range, iv, scale }); };
+  const setScale = k => {
+    scale = k;
+    if (chart.setPaneOptions) chart.setPaneOptions({ id: 'candle_pane', axis: { name: scale } });
+    for (const b of scales) b.setAttribute('aria-pressed', String(b.dataset.scale === scale));
+  };
+  setScale(scale);
+  bot.addEventListener('click', e => { const b = e.target.closest('button[data-scale]'); if (b) { setScale(scale === b.dataset.scale ? 'normal' : b.dataset.scale); changed(); } });
+  if (!iv) iv = rangeInterval(range, base, Math.max(300, (host.clientWidth || 600) - 64 - RIGHT));
+  mark(); load();
 
-  bar1.addEventListener('click', e => {
-    const b = e.target.closest('button[data-clear]');
-    if (b) { chart.removeOverlay(); save(); count(); }
+  bot.addEventListener('click', e => {
+    const b = e.target.closest('button[data-range]');
+    if (!b) return;
+    range = b.dataset.range; mark();
+    const next = area ? 'week' : rangeInterval(range, base, plotW());
+    if (next !== iv) { iv = next; load(); } else fit();
+    changed();
   });
-  pick.addEventListener('change', () => {
-    const name = pick.value;
+  ivg.addEventListener('click', e => {
+    const b = e.target.closest('button[data-iv]');
+    if (!b || b.disabled || b.dataset.iv === iv) return;
+    iv = b.dataset.iv; load(); changed();
+  });
+  draw.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.clear) { chart.removeOverlay(); save(); count(); return; }
+    if (b.dataset.magnet) { magnet = !magnet; b.setAttribute('aria-pressed', String(magnet)); return; }
+    const name = b.dataset.tool;
+    if (name === undefined) return;
+    tool(name);
     if (!name) return;
-    const create = { name, ...hooks, onDrawEnd: () => { save(); count(); pick.value = ''; } };
+    const create = { name, mode: magnet ? 'weak_magnet' : 'normal', ...hooks };
     if (name === 'simpleAnnotation') {
       const text = (window.prompt('Not metni', '') || '').trim().slice(0, 200);
-      if (!text) { pick.value = ''; return; }
+      if (!text) { tool(''); return; }
       create.extendData = text;
     }
     chart.createOverlay(create);
   });
-  bar2.addEventListener('click', e => {
+  menu.addEventListener('click', e => {
     const b = e.target.closest('button[data-ind]');
-    if (!b) return;
+    if (!b || b.disabled) return;
     setInd(b.dataset.ind, !on.has(b.dataset.ind));
-    indWanted = [...on].concat(cur.area && indWanted.includes('VOL') ? ['VOL'] : []);
+    indWanted = [...on].concat(area && indWanted.includes('VOL') ? ['VOL'] : []);
     try { store.setItem('mercek.gostergeler', JSON.stringify(indWanted)); } catch { }
   });
+  // Full screen: the chart fills the window (CSS), Escape or the button leaves it.
+  // The page's own layers (the moving ticker) would draw over a fixed box inside it, so the chart moves to <body> while
+  // full screen and back to its place after.
+  const spot = document.createComment('pc');
+  const full = want => {
+    if (want && !spot.parentNode) { wrap.replaceWith(spot); document.body.append(wrap); }
+    else if (!want && spot.parentNode) { spot.replaceWith(wrap); }
+    wrap.classList.toggle('pc-full', want); fs.setAttribute('aria-pressed', String(want)); fs.title = want ? 'Tam ekrandan çık' : 'Tam ekran'; fs.setAttribute('aria-label', fs.title); document.documentElement.classList.toggle('pc-noscroll', want); setTimeout(() => { chart.resize(); fit(); }, 0); };
+  fs.addEventListener('click', () => full(!wrap.classList.contains('pc-full')));
+  const esc = e => { if (e.key === 'Escape' && wrap.classList.contains('pc-full')) { e.stopPropagation(); full(false); } };
+  document.addEventListener('keydown', esc, true);
+  const closeMenu = e => { if (ind.open && !ind.contains(e.target)) ind.open = false; };
+  document.addEventListener('click', closeMenu);
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => chart.resize()) : null;
   if (ro) ro.observe(host);
   return {
-    theme: () => chart.setStyles(styles(opts.colors(), !!cur.area)),
-    series: () => cur.id,
-    dispose: () => { if (ro) ro.disconnect(); lib.dispose(host); box.innerHTML = ''; },
+    theme: () => chart.setStyles(styles(opts.colors(), area, titleText())),
+    state: () => ({ range, iv, scale }),
+    dispose: () => { if (spot.parentNode) { spot.remove(); wrap.remove(); } if (ro) ro.disconnect(); document.removeEventListener('keydown', esc, true); document.removeEventListener('click', closeMenu); document.documentElement.classList.remove('pc-noscroll'); lib.dispose(host); box.innerHTML = ''; },
     chart,
   };
 }
 
-const ProChart = { LIB, TOOLS, formatDate, formatBigNumber, MAIN, SUB, toBars, closeBars, alpha, styles, cleanDrawings, loadDrawings, saveDrawings, precision, mount };
+const ProChart = { LIB, TOOLS, IVS, RANGES, formatDate, formatBigNumber, MAIN, SUB, toBars, closeBars, aggregate, rangeStart, rangeInterval, trNumber, alpha, styles, cleanDrawings, loadDrawings, saveDrawings, precision, mount };
 if (typeof window !== 'undefined') window.ProChart = ProChart;
 if (typeof module !== 'undefined') module.exports = ProChart;
 })();

@@ -90,12 +90,21 @@ function smcFixture() {
         catch (e) { if (i >= 3) throw e; await p.waitForTimeout(500); }
       }
       await p.waitForSelector('#proBox .pc-chart canvas', { timeout: 15000 });
-      if (await p.getAttribute('#proBox button[data-span="w"]', 'aria-pressed') !== 'true') fail(`${name}: the five-year period is not the default`);
-      await p.click('#proBox button[data-span="d"]');
-      if (await p.getAttribute('#proBox button[data-span="d"]', 'aria-pressed') !== 'true') fail(`${name}: the daily period did not switch on`);
-      await p.click('#proBox button[data-ind="RSI"]');
-      if (await p.getAttribute('#proBox button[data-ind="RSI"]', 'aria-pressed') !== 'true') fail(`${name}: RSI did not switch on`);
-      await p.selectOption('#proBox select.pc-pick', 'horizontalStraightLine');
+      // TradingView-style chart: the whole history at first ('Tümü'), ranges pick the interval, intervals switch by hand.
+      const pressed = sel => p.getAttribute(`#proBox ${sel}`, 'aria-pressed');
+      if (await pressed('button[data-range="all"]') !== 'true') fail(`${name}: the chart does not open on the whole history`);
+      await p.click('#proBox button[data-range="1y"]');
+      if (await pressed('button[data-range="1y"]') !== 'true' || await pressed('button[data-iv="day"]') !== 'true') fail(`${name}: one year did not open on daily candles`);
+      await p.click('#proBox button[data-iv="week"]');
+      if (await pressed('button[data-iv="week"]') !== 'true') fail(`${name}: weekly candles did not switch on`);
+      await p.click('#proBox button[data-scale="logarithm"]');
+      if (await pressed('button[data-scale="logarithm"]') !== 'true') fail(`${name}: log scale did not switch on`);
+      await p.click('#proBox .pc-ind summary');
+      await p.click('#proBox .pc-menu button[data-ind="RSI"]');
+      if (await pressed('.pc-menu button[data-ind="RSI"]') !== 'true') fail(`${name}: RSI did not switch on`);
+      await p.click('#proBox .pc-iv button[data-iv="day"]');   // also closes the indicator menu
+      if (await p.locator('#proBox .pc-ind[open]').count()) fail(`${name}: the indicator menu stayed open`);
+      await p.click('#proBox button[data-tool="horizontalStraightLine"]');
       await p.locator('#proBox .pc-chart').scrollIntoViewIfNeeded();
       const cb = await p.locator('#proBox .pc-chart').boundingBox();
       if (!cb || cb.height < 300) fail(`${name}: drawing chart too small`);
@@ -105,6 +114,12 @@ function smcFixture() {
       if (!/horizontalStraightLine/.test(saved)) fail(`${name}: the drawing was not kept (${saved.slice(0, 60)})`);
       await p.click('#proBox .pc-clear');
       if (await p.evaluate(() => localStorage.getItem('mercek.cizim.THYAO'))) fail(`${name}: clearing kept the drawing`);
+      // Full screen covers the window (moved to <body>, above the ticker) and Escape brings it back.
+      await p.click('#proBox button[data-fs]');
+      const fsBox = await p.locator('body > .pc.pc-full .pc-chart').boundingBox();
+      if (!fsBox || fsBox.height < vp.height * 0.6) fail(`${name}: full screen did not fill the window`);
+      await p.keyboard.press('Escape');
+      if (await p.locator('.pc.pc-full').count() || !(await p.locator('#proBox .pc').count())) fail(`${name}: Escape did not leave full screen`);
       const w = await p.evaluate(() => document.documentElement.scrollWidth);
       if (w > vp.width) fail(`${name}: drawing chart scrolls sideways (${w}px)`);
     } catch (e) { fail(`${name}: drawing chart did not open (${e.message.split('\n')[0]})`); }

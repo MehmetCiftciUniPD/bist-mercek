@@ -2,6 +2,18 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-21 · Claude Code · TradingView-style technical chart on the full daily history
+
+- `research/smc.py` now stores the whole daily history (Yahoo `period1=0`) in smc/<CODE>.json; the Smart Money reading
+  is computed on the last 366 days only (`YEAR`), so smc-summary and the list badges are unchanged. Readers of
+  `bars` other than the chart: `smc_merge.last_bar` and `smc_due` (last bar only) and page.html's small price chart,
+  which slices the last 130 bars. Do not move the analysis onto the full series without re-checking the zones.
+- `site/static/prochart.js` mount API: `{code, bars (daily), line (weekly closes fallback), note, lineNote, start:
+  {range, iv, scale}, colors, store, onChange}`; the old `{series}` form is still read. Drawings are one list per
+  share (`mercek.cizim.<CODE>`), shared across intervals; the stored range/interval/scale is `mercek.pc`.
+- Full screen moves the chart node to `<body>` (the page's moving ticker sits above any fixed box inside the layout)
+  and puts it back on Escape or the button.
+
 ## 2026-12-21 · Claude Code · Carbon redesign, filter panel, charts open by themselves
 
 Owner (2026-12-20/21): "daha profesyonel", "tasarımı değiştir, gerekirse GitHub reposu bul ve uygula", "çizimler ve

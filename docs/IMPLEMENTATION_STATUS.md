@@ -527,6 +527,42 @@ Noted, not changed:
 ## Round 2026-12-07 18:17 UTC (scheduled; health only, no release)
 - Still no CI run after the 11:48 UTC BIST run; Monday's 08:37 and 16:40 UTC triggers have not fired yet (GitHub lateness; the 08:37 one may have been dropped). No failures; BIST data health 29/29. Every open item is still blocked on the owner or a free source.
 
+## Round 2026-12-21 01:00 UTC (owner: "grafik verilerin başladığı yerden değil; günlük mum TradingView gibi olsun tamamen")
+
+- Data: `smc.py` asks Yahoo for the whole daily history (`period1=0`; `range=max` comes back monthly) and stores every
+  bar since the last unadjusted jump (THYAO from 2005-01-03, Yahoo's YTL redenomination step; ASELS 6,822 sessions); the
+  Smart Money reading still uses the last 366 days, so its results do not change. About 0.7 s per share, files
+  30–280 KB (the chart's file, smc/<CODE>.json, is not committed; gh-pages keeps no history).
+- Chart (`prochart.js`), laid out like TradingView: symbol, 1G / 1H / 1A intervals (weekly and monthly candles built in
+  the browser from the daily ones; a week starts on Monday, volume summed only when every day has one), "ƒx
+  Göstergeler" menu, full screen; drawing tools as an icon bar on the left with a magnet; ranges 1A 3A 6A YB 1Y 5Y Tümü
+  below with % and log scales. Opens on "Tümü" (the first bar of the data at the left edge, interval the finest that
+  fits at 2 px a candle); a range picks its interval as TradingView does (daily up to a year, weekly for five years).
+  TradingView colours (#089981 / #f23645), always-on O/H/L/C legend with the change from the previous close, dashed
+  crosshair, volume bars only, Turkish number format on the axis and legend (design review P1 item 2). The chart is
+  now the first block of the stock summary (review items 3 and 11); the small price chart keeps six months of daily
+  closes. A share without a daily file keeps the five-year weekly close line.
+- Tests: `test_smc_bars.py` (whole history kept, one-year reading, old jump cuts only the chart history, request URL),
+  `prochart.test.cjs` (aggregation, ranges, interval choice, Turkish numbers, legend colours), smoke (ranges, interval,
+  log scale, indicator menu, drawing kept and cleared, full screen and Escape) with axe-core.
+
+### Design review of the live sites after the Carbon release (tasarim-elestirmeni, 2026-12-21), open items by priority
+- P1: AI analysis text on BIST stock pages prints numbers in English format ("975 710.7 mn TL"; fix in
+  `ai-analyses.py` prompt or a formatter); ABD file: the TradingView box is empty while it loads (now says so) and the
+  close button gets a focus ring on open (`:focus-visible` only).
+- P2 BIST: six equal counters above the list push it down (keep one, move the rest into the filter panel; phone strip is
+  cut off); three repeated data/limits paragraphs at the page bottom (one `<details>`); the stock header's two source
+  paragraphs (one line + details); ten detail tabs on two rows (five + "Daha fazla"); sector select and "Filtreleri
+  kaydet" belong in the filter panel; open the two most used filter groups by default; one "Akademik kurallar" group
+  instead of three literature groups.
+- P2 ABD: score rings and "Kısaca" box crowd the first screen of a company file; English industry and business text
+  ("(İngilizce)", `lang="en"`); KPI cards of uneven height; map metric buttons in two groups (return period / score)
+  with a colour legend; mono upper-case labels.
+- P2 Kripto: the first screen is a counter block and a 30-bar fear and greed strip; coin selector and chart should come
+  first; the range/indicator bar above the TradingView chart duplicates TradingView's own.
+- P3: theme button and header the same on all three pages; ticker tape slower and paused on hover; watch stars only on
+  hover; bottom nav icons on phones; "Markov yön" in the Analiz group; one secondary button style in the ABD file.
+
 ## Round 2026-12-21 (owner: "daha profesyonel", filters, charts open by themselves; Carbon redesign)
 
 - Design audit of the live site (`tasarim-elestirmeni`), then IBM Carbon v11 tokens (colours, square corners, focus,

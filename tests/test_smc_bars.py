@@ -78,3 +78,26 @@ def test_without_volume_there_is_no_volume_series(smc, monkeypatch):
     monkeypatch.setattr(smc, 'fetch', lambda code: payload([317.0] * 80))
     code, result, _ = smc.run('THYAO', 310.5, DAY)
     assert 'v' not in result['bars']
+
+
+def test_chart_gets_the_whole_history_and_the_reading_the_last_year(smc, monkeypatch):
+    # 2026-12-21: the chart shows every daily bar since the last unadjusted jump; the zones stay a one-year reading.
+    monkeypatch.setattr(smc, 'fetch', lambda code: payload([300.0 + (i % 7) for i in range(900)]))
+    seen = {}
+    real = smc.analyse
+    monkeypatch.setattr(smc, 'analyse', lambda rows: seen.setdefault('rows', rows) and real(rows))
+    code, result, _ = smc.run('THYAO', 310.5, DAY)
+    assert len(result['bars']['d']) == 901 and result['bars']['d'][-1] == DAY
+    assert seen['rows'][0][0] > DAY - smc.YEAR and len(seen['rows']) == smc.YEAR
+
+
+def test_an_old_unadjusted_jump_cuts_the_chart_history_only(smc, monkeypatch):
+    closes = [1.0] * 100 + [310.0] * 500          # a x310 move (like Yahoo's 2005 lira redenomination) 500 days back
+    monkeypatch.setattr(smc, 'fetch', lambda code: payload(closes))
+    code, result, _ = smc.run('THYAO', 310.5, DAY)
+    assert result['bars']['c'][0] == 310.0 and len(result['bars']['c']) == 501   # nothing before the jump, nothing rescaled
+
+
+def test_the_request_asks_for_the_whole_daily_history(smc):
+    url = smc.API.format('THYAO', 1800000000)
+    assert 'period1=0' in url and 'interval=1d' in url and 'range=' not in url

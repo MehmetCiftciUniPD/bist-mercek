@@ -1,6 +1,7 @@
-"""Smart Money Concepts reading of one year of daily prices.
+"""Smart Money Concepts reading of one year of daily prices, and the full daily history for the chart.
 
-Writes data/smc/<code>.json (bars and zones for the chart) and
+Writes data/smc/<code>.json (every daily bar Yahoo has since the last unadjusted jump, for the site's
+technical chart, and the zones read from the last year) and
 data/smc-summary.json (one line per issuer for the list). Definitions follow
 the widely used open implementation by LuxAlgo ("Smart Money Concepts"):
 
@@ -40,12 +41,14 @@ import contract
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'smc'
-API = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?range=1y&interval=1d'
+# period1=0 asks for the whole daily history (range=max would come back in monthly bars).
+API = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?period1=0&period2={}&interval=1d'
+YEAR = 366   # the analysis reads the bars of the last year only, as it did with range=1y
 SWING, ATR_N = 10, 14
 
 
 def fetch(code):
-    request = Request(API.format(code), headers={'User-Agent': 'Mozilla/5.0'})
+    request = Request(API.format(code, int(time.time())), headers={'User-Agent': 'Mozilla/5.0'})
     for attempt in range(4):
         try:
             with urlopen(request, timeout=30) as response:
@@ -110,7 +113,7 @@ def bars(code, reference, reference_day):
         if move > 1.25 or move < 0.75:
             rows = rows[i:]
             break
-    if len(rows) < 60:
+    if sum(1 for r in rows if r[0] > reference_day - YEAR) < 60:
         return None, 'Yeterli günlük veri yok'
     # An earlier bar is not the close of the session the reading is dated by (2026-12-07: 254 shares were
     # analysed on Friday's bars under Monday's date, because Monday's move happened to be under 3%).
@@ -233,8 +236,8 @@ def run(code, reference, reference_day):
     rows, reason = bars(code, reference, reference_day)
     if not rows:
         return code, None, reason
-    result = analyse(rows)
-    keep = rows[-130:]
+    result = analyse([r for r in rows if r[0] > reference_day - YEAR])
+    keep = rows   # the chart gets the whole series; the zones above come from the last year
     result['bars'] = {'d': [r[0] for r in keep], 'o': [rnd(r[1]) for r in keep], 'h': [rnd(r[2]) for r in keep],
                       'l': [rnd(r[3]) for r in keep], 'c': [rnd(r[4]) for r in keep]}
     if any(r[5] is not None for r in keep):

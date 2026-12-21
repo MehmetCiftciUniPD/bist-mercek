@@ -70,5 +70,42 @@ assert.equal(P.alpha('red', 0.5), 'red');
 // area style for the weekly line, candles otherwise
 assert.equal(P.styles({ muted: '#888', accent: '#0f62fe' }, true).candle.type, 'area');
 assert.equal(P.styles({ muted: '#888' }).candle.type, 'candle_solid');
-for (const k of ['setBarSpace', 'scrollToRealTime']) assert.ok(lib.includes(k), 'api ' + k);
+for (const k of ['setBarSpace', 'scrollToRealTime', 'setPaneOptions', 'setThousandsSeparator', 'weak_magnet', 'getSize']) assert.ok(lib.includes(k), 'api ' + k);
+// weekly (Monday start) and monthly candles from daily bars: first open, max high, min low, last close
+const D = (day, o, h, l, c, v) => ({ timestamp: day * 864e5, open: o, high: h, low: l, close: c, ...(v === undefined ? {} : { volume: v }) });
+// 20797 = Thursday 2026-12-10 (epoch day 0 was a Thursday); 20801 = Monday 2026-12-14
+const days = [D(20797, 10, 12, 9, 11, 100), D(20798, 11, 13, 10, 12, 50), D(20801, 12, 14, 11, 13, 10), D(20802, 13, 15, 8, 9, 20), D(20803, 9, 10, 8, 10)];
+const wk = P.aggregate(days, 'week');
+assert.equal(wk.length, 2);
+assert.deepEqual(wk[0], { timestamp: 20797 * 864e5, open: 10, high: 13, low: 9, close: 12, volume: 150 });
+assert.deepEqual(wk[1], { timestamp: 20801 * 864e5, open: 12, high: 15, low: 8, close: 10 });   // a day without volume: no weekly volume
+assert.equal(new Date(wk[1].timestamp).getUTCDay(), 1);
+assert.equal(P.aggregate(days, 'month').length, 1);
+assert.equal(P.aggregate(days, 'day'), days);
+// ranges: start of the visible window
+const last = Date.UTC(2026, 11, 18);
+assert.equal(P.rangeStart(last, 'ytd'), Date.UTC(2026, 0, 1));
+assert.equal(P.rangeStart(last, '1y'), last - 365 * 864e5);
+assert.equal(P.rangeStart(last, 'all'), -Infinity);
+// interval per range, like TradingView: daily up to a year, weekly for 5 years, the finest that fits for all
+const long = Array.from({ length: 6000 }, (_, i) => D(10000 + i + Math.floor(i / 5) * 2, 1, 1, 1, 1));
+assert.equal(P.rangeInterval('6m', long, 500), 'day');
+assert.equal(P.rangeInterval('5y', long, 500), 'week');
+assert.equal(P.rangeInterval('all', long, 500), 'month');
+assert.equal(P.rangeInterval('all', long.slice(-100), 500), 'day');
+assert.equal(P.rangeInterval('all', long.slice(-600), 500), 'week');
+// Turkish number format for prices and axis ticks
+assert.equal(P.trNumber('1234.56'), '1.234,56');
+assert.equal(P.trNumber('337.75'), '337,75');
+assert.equal(P.trNumber('400'), '400');
+assert.equal(P.trNumber('-1234567.5%'), '-1.234.567,5%');
+assert.equal(P.trNumber('n/a'), 'n/a');
+// TradingView colours and an always-on legend
+const st = P.styles({ muted: '#888', line: '#ccc', grid: '#ccc', ink: '#111', bg: '#fff' }, false, 'THYAO');
+assert.equal(st.candle.bar.upColor, '#089981');
+assert.equal(st.candle.tooltip.showRule, 'always');
+assert.equal(st.candle.priceMark.high.show, false);
+const leg = st.candle.tooltip.legend.template({ current: { open: 10, close: 9 } });
+assert.equal(leg[0].value.color, '#f23645');
+assert.equal(leg.at(-1).value, '{change}');
 console.log('prochart tests passed');

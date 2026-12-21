@@ -236,17 +236,48 @@ table { border-collapse: collapse; width: 100%; }
 /* Chart with drawing tools (prochart.js) */
 #proBox { margin: 6px 0 12px; }
 .pc-sub { font: 400 12.5px var(--body); color: var(--muted); margin-left: 6px; }
-.pc-span button { font-size: 12.5px; padding: 4px 10px; }
-.pc-pick { background: var(--surface); border: 1px solid var(--line); padding: 3px 8px; font-size: 12.5px; min-width: 190px; }
-.pc-tools button[disabled] { opacity: .45; cursor: not-allowed; }
-.pc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0; }
-.pc-tools button { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 3px 8px; cursor: pointer; font-size: 12px; color: var(--ink2); }
-.pc-tools button:hover { border-color: var(--accent); color: var(--accent); }
-.pc-tools button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.pc-tools .pc-clear { margin-left: auto; }
-.pc-label { font-size: 12px; color: var(--muted); margin-right: 2px; }
-.pc-chart { height: 540px; border: 1px solid var(--line); }
-@media (max-width: 640px) { .pc-chart { height: 440px; } .pc-tools .pc-clear { margin-left: 0; } }
+/* Technical chart laid out like TradingView: top bar (symbol, interval, indicators, full screen), drawing tools on the
+   left, date ranges below. */
+.pc { border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; }
+.pc button { background: none; border: 0; color: var(--ink2); cursor: pointer; font: 500 13px var(--body); padding: 5px 8px; line-height: 1.2; }
+.pc button:hover:not([disabled]) { background: var(--sunk); color: var(--ink); }
+.pc button[aria-pressed=true] { color: var(--accent); background: var(--accent-soft); }
+.pc button[disabled] { opacity: .4; cursor: not-allowed; }
+.pc-top { display: flex; align-items: center; gap: 2px; border-bottom: 1px solid var(--line); padding: 3px 6px; min-height: 40px; flex-wrap: wrap; }
+.pc-sym { display: inline-flex; align-items: baseline; gap: 6px; padding: 0 10px 0 4px; margin-right: 4px; border-right: 1px solid var(--line); }
+.pc-sym b { font: 600 14px var(--body); color: var(--ink); } .pc-sym small { font-size: 11px; color: var(--muted); }
+.pc-iv { display: flex; gap: 1px; padding-right: 6px; margin-right: 2px; border-right: 1px solid var(--line); }
+.pc-iv button { min-width: 36px; }
+.pc-ind { position: relative; }
+.pc-ind summary { list-style: none; cursor: pointer; padding: 5px 10px; font: 500 13px var(--body); color: var(--ink2); user-select: none; }
+.pc-ind summary::-webkit-details-marker { display: none; }
+.pc-ind summary:hover, .pc-ind[open] summary { background: var(--sunk); color: var(--ink); }
+.pc-ind summary span[aria-hidden] { font-style: italic; font-weight: 600; margin-right: 2px; }
+.pc-menu { position: absolute; z-index: 20; top: 100%; left: 0; min-width: 210px; background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .18); padding: 4px 0; display: flex; flex-direction: column; }
+.pc-menu button { text-align: left; padding: 7px 14px; }
+.pc-menu button[aria-pressed=true]::after { content: "✓"; float: right; margin-left: 12px; }
+.pc-mh { margin: 6px 14px 2px; font-size: 11px; color: var(--muted); text-transform: none; }
+.pc-gap { flex: 1; }
+.pc-body { display: flex; min-height: 0; }
+.pc-draw { display: flex; flex-direction: column; gap: 1px; padding: 4px 3px; border-right: 1px solid var(--line); overflow-y: auto; max-height: 560px; scrollbar-width: none; }
+.pc-draw button { padding: 6px; display: grid; place-items: center; }
+.pc-draw .pc-clear { margin-top: auto; }
+.pc-chart { flex: 1; min-width: 0; height: 560px; }
+.pc-bot { display: flex; align-items: center; gap: 1px; border-top: 1px solid var(--line); padding: 3px 6px; flex-wrap: wrap; }
+.pc-bot button { font-size: 12.5px; padding: 4px 9px; }
+.pc-info { margin-left: auto; font: 12px var(--mono); color: var(--muted); padding-right: 4px; }
+.pc-foot { margin-top: 6px; }
+.pc-bot .pc-scale { font: 12px var(--mono); padding: 4px 7px; }
+.pc.pc-full { position: fixed; inset: 0; z-index: 80; border: 0; }
+.pc.pc-full .pc-body { flex: 1; } .pc.pc-full .pc-chart { height: auto; } .pc.pc-full .pc-draw { max-height: none; }
+html.pc-noscroll, html.pc-noscroll body { overflow: hidden; }
+@media (max-width: 640px) {
+  .pc-chart { height: 460px; } .pc-draw { max-height: 460px; } .pc-draw button { padding: 5px; }
+  .pc-sym { padding-right: 6px; } .pc-iv button { min-width: 30px; padding: 5px 6px; } .pc-ind summary { padding: 5px 7px; }
+  .pc-bot button { padding: 4px 6px; } .pc-info { display: none; } .pc-bot .pc-scale[data-scale=percentage] { margin-left: auto; }
+  .pc-sym small, .pc-indt { display: none; } .pc-top { gap: 0; padding: 3px 4px; } .pc-fs { padding: 5px 6px; }
+}
 .alarm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .alarm input, .alarm select { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 6px 8px; }
 .alarm input { width: 110px; }
@@ -2522,7 +2553,7 @@ function renderFile(r) {
   if (!TABS.some(t => t[0] === state.tab)) state.tab = 'ozet';
   const head = html + `<div class="tabs" role="tablist" aria-label="Şirket dosyası">${TABS.map(([k, label]) => `<button class="tab" type="button" role="tab" id="tabBtn-${k}" aria-controls="tab-${k}" data-tab="${k}">${label}${k === 'risk' && riskPanel.includes('class="risk') ? ' <span class="dot" aria-hidden="true"></span>' : ''}</button>`).join('')}</div>`;
   html = '';
-  let ozet = `<div id="priceBox"></div><div id="proBox"></div><div id="perfBox"></div><div id="alarmBox"></div>`;
+  let ozet = `<div id="proBox"></div><div id="priceBox"></div><div id="perfBox"></div><div id="alarmBox"></div>`;
   if (h) {
     const fin = h.g !== 'XI_29';
     const yearsHere = YEARS.filter(y => h.p.includes(y));
@@ -2862,6 +2893,8 @@ function loadPrice(r) {
   const get = priceCache[r.c] || (priceCache[r.c] = fetch(`prices/${r.c}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
   Promise.all([get, benchGet(), smcGet(r)]).then(([p, b, s]) => {
     const weekly = p?.d?.length > 1, daily = s?.bars?.d?.length > 1;
+    // smc/<CODE>.json carries the whole daily history for the technical chart; this small chart keeps the last six months.
+    const recent = daily ? (k => ({ d: s.bars.d.slice(k), c: s.bars.c.slice(k), v: s.bars.v?.slice(k) }))(Math.max(0, s.bars.d.length - 130)) : null;
     if (selected !== r || !$('priceBox')) return;
     const sess = sessionBars(r), bars = sess?.bars || null;   // 5-minute bars of the last session with a volume record
     if (!(weekly || daily || bars)) { $('priceBox').innerHTML = `<p class="note">Bu hissenin fiyat serisi yok${r.pxg ? ': ' + esc(r.pxg) : ''}.</p>`; return; }
@@ -2870,7 +2903,7 @@ function loadPrice(r) {
     const alarms = ALARMS.filter(a => a.c === r.c);
     const span = priceSpan === 'g' && !bars ? (weekly ? 'w' : 'd') : priceSpan;
     if (bars && (span === 'g' || (!weekly && span !== 'd'))) drawIntraday(sess, r, spans, alarms);   // intraday first
-    else if (daily && (span === 'd' || !weekly)) drawPrice({ d: s.bars.d, c: s.bars.c }, 'tl', false, { daily: true, spans, alarms, vol: s.bars.v });
+    else if (daily && (span === 'd' || !weekly)) drawPrice({ d: recent.d, c: recent.c }, 'tl', false, { daily: true, spans, alarms, vol: recent.v });
     else {
       const mode = b ? priceMode : 'tl';
       drawPrice(inMode(p, b, priceMode), mode, !!b, { spans, alarms: mode === 'tl' ? alarms : [] });
@@ -2885,11 +2918,12 @@ function loadPrice(r) {
 }
 // Chart with drawing tools and indicators on the daily bars (site/static/prochart.js; its library loads on demand).
 let proChart = null;
-const proColors = () => { const st = getComputedStyle(document.documentElement), v = k => st.getPropertyValue('--' + k).trim(); return { up: v('pos'), down: v('neg'), line: v('line'), grid: v('line'), muted: v('muted'), accent: v('accent') }; };
+const proColors = () => { const st = getComputedStyle(document.documentElement), v = k => st.getPropertyValue('--' + k).trim(); return { up: v('pos'), down: v('neg'), line: v('line'), grid: v('line'), muted: v('muted'), accent: v('accent'), ink: v('ink'), bg: v('surface') }; };
 const proStore = (() => { try { return window.localStorage; } catch { return { getItem: () => null, setItem() {}, removeItem() {} }; } })();
-// Technical chart with drawing tools: built as soon as the box scrolls into view (no click), on five years of weekly
-// closes (a line; split-adjusted, prices/<CODE>.json) and about six months of daily candles (smc/<CODE>.json). The
-// visitor's period is remembered.
+// Technical chart (site/static/prochart.js), TradingView-style: daily candles over the whole history Yahoo has
+// (smc/<CODE>.json), weekly and monthly candles built from them, date ranges 1A … Tümü; a share without daily bars gets
+// its five years of weekly closes as a line. It is the first thing on the stock's summary and builds as soon as it is
+// near the screen. The visitor's range and interval are remembered.
 let proSeen = null;
 const PRO_TV = 'TradingView’in ücretsiz grafiği Borsa İstanbul’u göstermediği için grafik sitenin kendi verisiyle çizilir.';
 function proMount(r, s, p) {
@@ -2898,24 +2932,20 @@ function proMount(r, s, p) {
   if (proChart) { proChart.dispose(); proChart = null; }
   if (proSeen) { proSeen.disconnect(); proSeen = null; }
   box.dataset.code = r.c;
-  const daily = s?.bars ? ProChart.toBars(s.bars) : [], weekly = p ? ProChart.closeBars(p) : [];
-  const series = [
-    weekly.length > 1 && { id: 'w', label: '5 yıl · haftalık', bars: weekly, area: true, period: 'week', key: '.h', unit: 'haftalık kapanış',
-      note: 'Haftalık kapanış çizgisi, bölünmelere göre düzeltilmiş, temettü düzeltmesi yok (Yahoo, son fiyat İş Yatırım’la karşılaştırılır). ' + PRO_TV },
-    daily.length > 1 && { id: 'd', label: '6 ay · günlük mum', bars: daily, period: 'day', key: '', unit: 'günlük mum',
-      note: 'Mumlar Yahoo’nun günlük verisi, temettü düzeltmesi yok. Son kapanış İş Yatırım’la %3 içinde tutmalı; fiyat sınırını aşan tek günlük sıçramadan (düzeltilmemiş bölünme olabilir) önceki mumlar çıkarılır. ' + PRO_TV },
-  ].filter(Boolean);
-  if (!series.length) { box.textContent = ''; return; }
+  const bars = s?.bars ? ProChart.toBars(s.bars) : [], line = p ? ProChart.closeBars(p) : [];
+  if (bars.length < 2 && line.length < 2) { box.textContent = ''; return; }
   box.innerHTML = '<h3>Teknik grafik</h3><p class="note pc-wait">Grafik yükleniyor…</p>';
   const start = async () => {
     if (selected !== r || $('proBox') !== box) return;
-    const c = await ProChart.mount(box, { code: r.c, series, start: store.get('mercek.pcDonem', 'w'), store: proStore, colors: proColors,
-      onSeries: id => store.set('mercek.pcDonem', id) });
+    const c = await ProChart.mount(box, { code: r.c, bars, line, store: proStore, colors: proColors, start: store.get('mercek.pc', {}),
+      onChange: st => store.set('mercek.pc', st),
+      note: 'Mumlar Yahoo’nun günlük verisi; bölünmelere göre düzeltilmiş, temettü düzeltmesi yok. Son kapanış İş Yatırım’la %3 içinde tutmalı; fiyat sınırını aşan tek günlük sıçramadan (düzeltilmemiş bölünme ya da 2005 YTL geçişi olabilir) önceki mumlar çıkarılır, onarılmaz. Haftalık ve aylık mumlar günlüklerden kurulur. ' + PRO_TV,
+      lineNote: 'Bu hissenin günlük dosyası yok; haftalık kapanış çizgisi, bölünmelere göre düzeltilmiş, temettü düzeltmesi yok (Yahoo, son fiyat İş Yatırım’la karşılaştırılır). ' + PRO_TV });
     if (c) box.insertAdjacentHTML('afterbegin', '<h3>Teknik grafik <span class="pc-sub">çizim araçları ve göstergeler</span></h3>');
     if (selected === r && $('proBox') === box) proChart = c; else if (c) c.dispose();
   };
   if (typeof IntersectionObserver === 'undefined') { start(); return; }
-  proSeen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { proSeen.disconnect(); proSeen = null; start(); } }, { rootMargin: '300px' });
+  proSeen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { proSeen.disconnect(); proSeen = null; start(); } }, { rootMargin: '600px' });
   proSeen.observe(box);
 }
 const volFmt = v => v >= 1e6 ? N1.format(v / 1e6) + ' mn' : v >= 1e3 ? N0.format(v / 1e3) + ' bin' : N0.format(v);
