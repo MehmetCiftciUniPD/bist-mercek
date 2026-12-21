@@ -316,6 +316,21 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
 - Released 20261221-203959 (sw v27); live smoke passed; footer checked live at 1440 and 390 px (Tümü, 1Y, 5G, 1G,
   wheel zoom), no page errors. Rollback `bash research/rollback.sh 20261221-203959`.
 
+### Round 16 (2026-12-21/22): screen-reader pass
+Checked with Chromium's accessibility tree (Playwright aria snapshots); NVDA / VoiceOver are not available here, so
+wording on a real reader is still to be heard.
+- Command palette: the result count is announced in a polite status line ("3 sonuç", "Eşleşme yok"); options are
+  named with pauses ("THYAO, Türk Hava Yolları, Havayolları ve Hizm., Şirket") instead of one run-on string.
+- Market map: the hidden note now says what the tiles show: how many companies rose, fell, were unchanged or have no
+  change, and the five largest by market value with their change (`Heatmap.summary`, tested; missing stays "veri yok").
+- Company heading: named by the code alone (it read "İzleme listesine ekle veya çıkar THYAO"); the star is a toggle
+  named per company ("THYAO izleme listesinde", pressed or not), in the list too.
+- Daily change: the ▲/▼ arrow is hidden from readers and a "+" / "−" is read instead.
+- Research snapshot: a hidden "; " between items so a reader pauses (they ran together).
+- Chart: the interval and indicator menus are named ("Tüm mum aralıkları", "Göstergeler, 1 açık"; the interval
+  button says the current one, "Mum aralığı: Aylık mum").
+- Tests: heatmap.test (summary), snapshot.test (pause markup), smoke (palette count). sw v28.
+
 ### Next, in order
-1. Screen-reader pass (NVDA / VoiceOver wording of the snapshot, palette results and the map's text alternative).
+1. Hear the snapshot, palette and map on NVDA or VoiceOver (owner's device), adjust wording if needed.
 2. After the Saturday price-history run: the six new benchmark series in the strip (intraday 1sa / 15dk verified live 21.12).

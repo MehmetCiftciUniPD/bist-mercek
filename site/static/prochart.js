@@ -467,7 +467,7 @@ async function mount(box, opts) {
   };
   const ivg = document.createElement('div'); ivg.className = 'pc-iv'; ivg.setAttribute('role', 'group'); ivg.setAttribute('aria-label', 'Mum aralığı');
   ivg.append(...FAV.map(ivBtn));
-  const ivm = document.createElement('details'); ivm.className = 'pc-ivm';
+  const ivm = document.createElement('details'); ivm.className = 'pc-ivm'; ivm.setAttribute('aria-label', 'Tüm mum aralıkları');
   ivm.innerHTML = `<summary title="Mum aralığı" aria-label="Mum aralığı"><span class="pc-ivc"></span>${svg(ICON.caret)}</summary>`;
   const ivl = document.createElement('div'); ivl.className = 'pc-menu pc-ivl';
   for (const g of [...new Set(IVS.map(x => x[3]))]) {
@@ -475,8 +475,8 @@ async function mount(box, opts) {
     for (const d of IVS.filter(x => x[3] === g)) { const b = ivBtn(d[0]); b.textContent = d[2]; ivl.append(b); }
   }
   ivm.append(ivl);
-  const ind = document.createElement('details'); ind.className = 'pc-ind';
-  ind.innerHTML = '<summary title="Göstergeler"><span aria-hidden="true">ƒx</span><span class="pc-indt"> Göstergeler</span><span class="pc-indn"></span></summary>';
+  const ind = document.createElement('details'); ind.className = 'pc-ind'; ind.setAttribute('aria-label', 'Göstergeler');
+  ind.innerHTML = '<summary title="Göstergeler" aria-label="Göstergeler"><span aria-hidden="true">ƒx</span><span class="pc-indt"> Göstergeler</span><span class="pc-indn"></span></summary>';
   const menu = document.createElement('div'); menu.className = 'pc-menu';
   const sect = t => { const h = document.createElement('p'); h.className = 'pc-mh'; h.textContent = t; return h; };
   const DEFS = indDefs(), MI = typeof window !== 'undefined' ? window.MercekInd : null;
@@ -617,6 +617,7 @@ async function mount(box, opts) {
     } else { chart.removeIndicator({ id: panes[k] }); delete panes[k]; on.delete(k); }
     for (const b of menu.querySelectorAll('button[data-ind]')) b.setAttribute('aria-pressed', String(on.has(b.dataset.ind)));
     ind.querySelector('.pc-indn').textContent = on.size ? ` (${on.size})` : '';
+    ind.querySelector('summary').setAttribute('aria-label', on.size ? `Göstergeler, ${on.size} açık` : 'Göstergeler');
     // Each lower pane after the first adds height, as TradingView does, so the candles keep their room.
     const subs = DEFS.filter(x => !x.main && on.has(x.k)).length;
     wrap.style.setProperty('--pc-extra', Math.max(0, subs - 1) * 100 + 'px');
@@ -707,6 +708,7 @@ async function mount(box, opts) {
     loading = false;
     for (const b of top.querySelectorAll('button[data-iv]')) b.setAttribute('aria-pressed', String(b.dataset.iv === iv));
     ivm.querySelector('.pc-ivc').textContent = ivDef(iv)[1];
+    ivm.querySelector('summary').setAttribute('aria-label', `Mum aralığı: ${ivDef(iv)[2]}`);
     ivm.classList.toggle('pc-on', !FAV.includes(iv));
     count();
   }

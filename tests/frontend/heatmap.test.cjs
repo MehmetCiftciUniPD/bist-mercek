@@ -45,4 +45,10 @@ assert.equal(L.tiles.find(t => t.code === 'C').chg, null);   // missing change k
 assert.equal(H.tone(2.5, 5), 0.5); assert.equal(H.tone(-12, 5), -1); assert.equal(H.tone(30, 5), 1);
 assert.equal(H.tone(0, 5), 0); assert.equal(H.tone(null, 5), null); assert.equal(H.tone(NaN, 5), null);
 assert.equal(H.PERIODS.map(p => p[0]).join(','), 'chg,wk,mo,ytd');
+{
+  const S = H.summary([{ code: 'A', mc: 10, chg: 1.5 }, { code: 'B', mc: 30, chg: -2 }, { code: 'C', mc: 20, chg: 0 }, { code: 'D', mc: 40, chg: null }, { code: 'E', mc: 5, chg: 3 }], 3);
+  assert.equal(JSON.stringify([S.up, S.down, S.flat, S.none]), '[2,1,1,1]', 'counts; missing change counted apart');
+  assert.equal(JSON.stringify(S.top), '[{"code":"D","chg":null},{"code":"B","chg":-2},{"code":"C","chg":0}]', 'largest by market value, missing stays null');
+  assert.equal(H.summary([]).top.length, 0);
+}
 console.log('heatmap tests passed');

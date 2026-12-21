@@ -76,7 +76,16 @@
     return Math.max(-1, Math.min(1, chg / clip));
   }
 
-  const api = { PERIODS, squarify, layout, tone, worst };
+  // Text alternative for the map: companies up, down and unchanged, those without a change, and the n largest by
+  // market value with their change (null stays null; a screen reader hears what the big tiles show).
+  function summary(tiles, n = 5) {
+    const out = { up: 0, down: 0, flat: 0, none: 0, top: [] };
+    for (const t of tiles || []) { if (!fin(t.chg)) out.none++; else if (t.chg > 0) out.up++; else if (t.chg < 0) out.down++; else out.flat++; }
+    out.top = (tiles || []).filter(t => fin(t.mc)).sort((a, b) => b.mc - a.mc).slice(0, n).map(t => ({ code: t.code, chg: fin(t.chg) ? t.chg : null }));
+    return out;
+  }
+
+  const api = { PERIODS, squarify, layout, tone, worst, summary };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.Heatmap = api;
 })(typeof window !== 'undefined' ? window : globalThis);

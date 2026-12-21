@@ -91,6 +91,7 @@ function smcFixture() {
       await p.waitForSelector('#pal[open]', { timeout: 3000 }).catch(() => fail('palette: Ctrl+K did not open it'));
       await p.fill('#palQ', 'thyao');
       if ((await p.locator('#palList [aria-selected="true"] b').innerText().catch(() => '')) !== 'THYAO') fail('palette: THYAO is not the first result');
+      if (!/^\d+ sonuç$/.test(await p.locator('#palStat').innerText().catch(() => ''))) fail('palette: the result count is not announced');
       await p.keyboard.press('Enter');
       if (await p.locator('#pal[open]').count()) fail('palette: Enter did not close it');
       await p.waitForFunction(() => location.hash === '#THYAO' && document.body.classList.contains('open'), null, { timeout: 5000 }).catch(() => fail('palette: THYAO did not open'));

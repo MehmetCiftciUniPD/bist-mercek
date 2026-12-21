@@ -95,13 +95,14 @@
     ].map(l => ({ ...l, items: l.items.filter(Boolean) }));
   }
 
-  // Markup. tabs: the tab keys the file has (a link only to a tab that exists).
+  // Markup. tabs: the tab keys the file has (a link only to a tab that exists). Items are split by a hidden "; " so a
+  // screen reader pauses between them (they sit side by side on screen).
   function html(ls, tabs) {
     if (!ls || !ls.length) return '';
     const has = new Set(tabs || []);
     const row = l => {
       const body = l.items.length
-        ? l.items.map(x => `<span${x.h ? ` title="${esc(x.h)}"` : ''}><small>${esc(x.t)}</small> <b class="${/^[+−\-%\d]/.test(x.v) ? 'num' : 'txt'}${x.c ? ' ' + x.c : ''}">${esc(x.v)}</b>${x.s ? ` <small>${esc(x.s)}</small>` : ''}</span>`).join('')
+        ? l.items.map(x => `<span${x.h ? ` title="${esc(x.h)}"` : ''}><small>${esc(x.t)}</small> <b class="${/^[+−\-%\d]/.test(x.v) ? 'num' : 'txt'}${x.c ? ' ' + x.c : ''}">${esc(x.v)}</b>${x.s ? ` <small>${esc(x.s)}</small>` : ''}</span>`).join('<span class="sr">; </span>')
         : '<span class="none">veri yok</span>';
       const go = l.tab && has.has(l.tab) ? `<button type="button" class="snap-go" data-snap-tab="${esc(l.tab)}" aria-label="${esc(l.label)}: ayrıntı sekmesi">Ayrıntı</button>` : '';
       return `<div class="snap-l" data-snap="${esc(l.k)}"><dt><span>${esc(l.label)}</span>${go}</dt><dd>${body}</dd></div>`;

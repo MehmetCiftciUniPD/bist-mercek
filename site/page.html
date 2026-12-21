@@ -866,6 +866,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <dialog class="pal" id="pal" aria-label="Komut paleti">
   <div class="pal-in"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="palQ" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" aria-label="Komut paleti: ara" placeholder="Şirket kodu ya da adı, bölüm, sütun görünümü, filtre…" autocomplete="off" spellcheck="false"><button type="button" class="pal-x" id="palX">Kapat</button></div>
   <ul id="palList" role="listbox" aria-label="Sonuçlar"></ul>
+  <p class="sr" id="palStat" role="status" aria-live="polite"></p>
   <p class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> gez</span><span><kbd>Enter</kbd> aç</span><span><kbd>Esc</kbd> kapat</span></p>
 </dialog>
 <nav class="bnav" id="bnav" aria-label="Hızlı gezinme"><button type="button" data-bview="list" aria-current="page">Piyasa</button><button type="button" data-bview="watch">İzleme</button><button type="button" id="bnavSearch" aria-haspopup="dialog">Ara</button><button type="button" data-bview="lab">Portföy</button><button type="button" id="bnavMenu" aria-expanded="false" aria-controls="side">Menü</button></nav>
@@ -941,7 +942,7 @@ const pct = v => (v < 0 ? '-%' : '%') + N1.format(Math.abs(v));
 // Signed percent, Turkish order: "+%5,4", "-%23".
 const NF = {}, nfc = d => NF[d] || (NF[d] = nf(d));   // one formatter per precision (building one is slow)
 // Daily change beside a price: ▲ / ▼ only when it moved; zero is neutral.
-const chgTag = v => has(v) ? `<small class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v > 0 ? '▲ ' : v < 0 ? '▼ ' : ''}%${N2.format(Math.abs(v))}</small>` : '';
+const chgTag = v => has(v) ? `<small class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v > 0 ? '<span aria-hidden="true">▲ </span><span class="sr">+</span>' : v < 0 ? '<span aria-hidden="true">▼ </span><span class="sr">−</span>' : ''}%${N2.format(Math.abs(v))}</small>` : '';
 const sPct = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}%${nfc(d).format(Math.abs(v))}`;   // U+2212 minus (docs/DESIGN_SYSTEM.md)
 const YEARS = ['2020/12', '2021/12', '2022/12', '2023/12', '2024/12', '2025/12'];
 const periodLabel = p => p.endsWith('/12') ? p.slice(0, 4) : `${p} · ${p.split('/')[1]}A`;
@@ -975,7 +976,7 @@ function toggleWatch(code) {
   if (state.view === 'watch') renderWatch();
 }
 function watchCount() { const el = $('watchCount'), n = rows.filter(watched).length; if (el) el.textContent = n || ''; }
-const starBtn = code => `<button class="star" type="button" data-w="${esc(code)}" aria-pressed="${WATCHLIST.has(code)}" aria-label="İzleme listesine ekle veya çıkar" title="İzleme listesi">★</button>`;
+const starBtn = code => `<button class="star" type="button" data-w="${esc(code)}" aria-pressed="${WATCHLIST.has(code)}" aria-label="${esc(code)} izleme listesinde" title="İzleme listesi">★</button>`;
 function drawdown(r) {
   const p = livePrice(r)?.p ?? r.px;
   return has(p) && has(r.hi52) && r.hi52 > 0 ? (p / r.hi52 - 1) * 100 : null;
@@ -1356,7 +1357,10 @@ function drawTmap() {
   $('tmLeg').innerHTML = `<span class="tm-scale">−%${clip} ve altı <i></i> +%${clip} ve üstü</span>${none ? `<span><span class="tm-sw"></span>Veri yok (${N0.format(none)})</span>` : ''}`
     + `<p>Alan: piyasa değeri. Renk: ${esc(TM_WHAT[tmPeriod])} (${esc(basis)}).</p><p>${N0.format(L.tiles.length)} şirket${L.missing ? `; piyasa değeri olmayan ${N0.format(L.missing)} şirket haritada yok` : ''}. Şirketi açmak için kutuya ${W < 600 ? 'dokunun' : 'tıklayın'}.</p>`;
   $('tmRead').textContent = '';
-  $('tmNote').textContent = `Piyasa haritası: ${L.tiles.length} şirketin ${TM_WHAT[tmPeriod]}, piyasa değeriyle orantılı alanlarda. Aynı veriler aşağıdaki sektör tablosunda ve listede.`;
+  const sm = Heatmap.summary(L.tiles, 5), pctOr = v => v === null ? 'veri yok' : pct(v);
+  $('tmNote').textContent = `Piyasa haritası: ${L.tiles.length} şirketin ${TM_WHAT[tmPeriod]}, piyasa değeriyle orantılı alanlarda. `
+    + `${sm.up} şirket yükselişte, ${sm.down} düşüşte, ${sm.flat} değişmedi${sm.none ? `, ${sm.none} şirkette veri yok` : ''}. `
+    + `Piyasa değeri en büyük ${sm.top.length} şirket: ${sm.top.map(t => `${t.code} ${pctOr(t.chg)}`).join(', ')}. Aynı veriler aşağıdaki sektör tablosunda ve listede.`;
   if (!tmRO && typeof ResizeObserver !== 'undefined') {
     tmRO = new ResizeObserver(() => { const b = $('tmBox'); if (b && Math.abs(Math.floor(b.clientWidth) - tmWidth) > 4) requestAnimationFrame(drawTmap); });
   }
@@ -3044,7 +3048,7 @@ function renderFile(r) {
   const lp = livePrice(r);
   const quote = [[lp && !lp.closed ? `Fiyat (gecikmeli, ${esc(lp.time)})` : 'Son kapanış', lp ? `${N2.format(lp.p)} TL ${chgTag(lp.chg)}` : has(r.px) ? `${N2.format(r.px)} TL ${!LIVE_PX?.prices && has(r.rt) ? chgTag(r.rt) : ''}` : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
-  let html = `<div class="file-head"><div><h2>${starBtn(r.c)}${esc(r.c)}</h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="iconbtn ws-fbtn" type="button" data-ws="focus" title="Odak: şirketi tüm genişlikte aç" aria-label="Odak: şirketi tüm genişlikte aç"><svg width="16" height="16" aria-hidden="true"><use href="#i-focus"/></svg></button><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
+  let html = `<div class="file-head"><div><h2 aria-labelledby="fileCode">${starBtn(r.c)}<span id="fileCode">${esc(r.c)}</span></h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="iconbtn ws-fbtn" type="button" data-ws="focus" title="Odak: şirketi tüm genişlikte aç" aria-label="Odak: şirketi tüm genişlikte aç"><svg width="16" height="16" aria-hidden="true"><use href="#i-focus"/></svg></button><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
     <div class="quote">${quote}</div><p class="note">${lp ? `Fiyat Yahoo Finance’tan, gecikmeli; değişim ${N2.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
   // Grouped panels (tabs) instead of one long column of boxes.
   const riskPanel = (h?.w ? `<div class="warn"><b>Veri uyarısı</b>${h.w.map(esc).join('<br>')}</div>` : '') + riskHtml(r) + spkHtml(r);
@@ -4034,9 +4038,11 @@ function palRender() {
   const q = $('palQ').value;
   palHits = Palette.rank(palItems, q, q.trim() ? 12 : 40);
   palAt = palHits.length ? 0 : -1;
-  $('palList').innerHTML = palHits.map((it, i) => `<li role="option" id="pal-${i}" data-i="${i}" aria-selected="false"${it.code ? '' : ' class="nc"'}>${it.code ? `<b>${esc(it.code)}</b>` : ''}<span>${esc(it.label)}</span>${it.hint ? `<small>${esc(it.hint)}</small>` : ''}<em>${esc(Palette.KINDS[it.kind])}</em></li>`).join('')
+  $('palList').innerHTML = palHits.map((it, i) => `<li role="option" id="pal-${i}" data-i="${i}" aria-selected="false" aria-label="${esc([it.code, it.label, it.hint, Palette.KINDS[it.kind]].filter(Boolean).join(', '))}"${it.code ? '' : ' class="nc"'}>${it.code ? `<b>${esc(it.code)}</b>` : ''}<span>${esc(it.label)}</span>${it.hint ? `<small>${esc(it.hint)}</small>` : ''}<em>${esc(Palette.KINDS[it.kind])}</em></li>`).join('')
     || `<li class="pal-none" role="presentation">Eşleşme yok: “${esc(q.trim())}”. Kod, şirket adı ya da bölüm adı deneyin.</li>`;
   $('palQ').setAttribute('aria-expanded', String(palHits.length > 0));
+  // Screen readers hear how many results the query left (the list itself is not announced as it changes).
+  $('palStat').textContent = palHits.length ? `${palHits.length} sonuç` : 'Eşleşme yok';
   palMark();
 }
 function palOpen() {

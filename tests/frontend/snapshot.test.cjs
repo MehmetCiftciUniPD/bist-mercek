@@ -48,4 +48,6 @@ assert.ok(S.html(bare, []).includes('veri yok'));
 assert.ok(h.includes('<b class="num">1,58</b> <small>gri bölge</small>'), 'zone as a quiet suffix');
 assert.ok(h.includes('<b class="txt">AL, hedef'), 'words in the text face');
 assert.equal(S.html([], []), '');
+assert.ok(/<\/span><span class="sr">; <\/span><span/.test(h), 'items split by a hidden pause for screen readers');
+assert.ok(!/<span class="sr">; <\/span><\/dd>/.test(h), 'no pause after the last item');
 console.log('snapshot tests passed');
