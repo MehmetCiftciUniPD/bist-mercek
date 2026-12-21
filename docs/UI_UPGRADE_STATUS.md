@@ -161,6 +161,8 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   before this round already wrong, the file's dividend ratio and İş Yatırım upside; a preset sorts by its lead
   column (multiples lowest first) and never by an unlisted column; chooser anchored right, phone sheet with a close
   button and 40 px buttons; dividend wording names the 120-day window.
+- Released 20261221-081147 (column views; undo `bash research/rollback.sh 20261221-081147`); live smoke passed,
+  sw.js serves `bilanco-v16`, `columns.js` 200.
 
 ### Next, in order
 1. Phase 3 rest: price sparklines from `prices/` on visible rows only; command palette (Ctrl+K).
