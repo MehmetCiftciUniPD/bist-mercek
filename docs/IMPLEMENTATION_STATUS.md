@@ -1715,3 +1715,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - Released 20261221-130902 (Smart money tab on demand); live smoke passed; 29,700 elements (was 43,500); rollback `bash research/rollback.sh 20261221-130902`.
 - Round 2026-12-21 15:21 UTC: health 33/34 (CNBC-e late at the publisher, known); all analyses runs green. AI analyses get figures in Turkish format; sector names checked and kept as the source publishes them (distinct industries).
 - Released 20261221-152254 (AI figures in Turkish format); live smoke passed; rollback `bash research/rollback.sh 20261221-152254`.
+- Round 2026-12-21 18:21 UTC: health 32/34 (closes waiting for the running close job; CNBC-e late at the publisher). Keyboard pass: chart canvas holder named and its focus ring restored; price block kept (not a duplicate live).

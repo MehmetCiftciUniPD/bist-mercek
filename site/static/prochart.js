@@ -505,8 +505,13 @@ async function mount(box, opts) {
   const chart = lib.init(host, { locale: 'tr-TR', timezone: 'Europe/Istanbul', styles: styles(opts.colors(), area, ''), formatter: { formatDate, formatBigNumber },
     thousandsSeparator: { sign: '.', format: trNumber } });
   // The library makes its canvas holder focusable with tabindex="1", which jumps the page's tab order (WCAG 2.4.3);
-  // 0 keeps it reachable by keyboard in document order.
-  host.querySelectorAll('[tabindex]').forEach(el => { if (el.tabIndex > 0) el.tabIndex = 0; });
+  // 0 keeps it reachable by keyboard in document order. It also had no name and its inline outline hid the page's
+  // focus ring: named here, and the inline outline is dropped so :focus-visible shows.
+  host.querySelectorAll('[tabindex]').forEach(el => {
+    if (el.tabIndex > 0) el.tabIndex = 0;
+    el.style.removeProperty('outline');
+    if (!el.getAttribute('aria-label')) { el.setAttribute('role', 'img'); el.setAttribute('aria-label', `${opts.code || ''} fiyat grafiği; açıklaması grafiğin altında`.trim()); }
+  });
   let data = base;
   // Price scale of the candle pane (KLineChart 10: the y axis is replaced by name; setPaneOptions no longer sets it).
   const axisName = name => { if (chart.overrideYAxis) chart.overrideYAxis({ paneId: 'candle_pane', name }); else chart.setPaneOptions?.({ id: 'candle_pane', axis: { name } }); };

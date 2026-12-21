@@ -288,8 +288,17 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   The live analysis prompt in page.html already used Turkish formatting.
 - Released 20261221-152254 (undo `bash research/rollback.sh 20261221-152254`); live smoke with axe passed.
 
+### Round 14 (2026-12-21): keyboard pass, price block kept
+- Keyboard (Playwright, Tab through the company file and the list at 1440 px): every stop has a visible focus ring
+  and a name, except the chart library's focusable canvas holder, which had neither (an inline outline hid the
+  ring). Now named ("THYAO fiyat grafiği; açıklaması grafiğin altında", role img) and the ring shows (prochart.js).
+- "Fiyat, son 5 yıl" kept: on the published site it opens on today's 5-minute session bars from the delayed feed,
+  draws the user's alert levels and has dollar and BIST 100 views, none of which the technical chart has. It only
+  looked like a duplicate in a local build without live.json.
+- Checked live: the market strip still has 4 series (the six added ones come with the Saturday price-history run;
+  the change shipped after the last one). intraday/THYAO.json is 404 until the close run writes it.
+
 ### Next, in order
-1. Company file: merge "Fiyat, son 5 yıl" (TL / dollar / BIST 100 views) into the technical chart as a comparison
-   line, so the price is not drawn twice; chart line colour from a theme token.
-2. Accessibility pass beyond axe (keyboard path through the snapshot, palette and map; screen-reader labels).
+1. Chart line colour from a theme token (the library's blue against the amber accent).
+2. Screen-reader pass (NVDA / VoiceOver wording of the snapshot, palette results and the map's text alternative).
 3. Verify after the next scheduled runs: intraday 1sa / 15dk live, the six new benchmark series in the strip.
