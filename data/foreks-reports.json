@@ -1,21 +1,21 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-21T06:39+03:00",
- "asOf": "2026-12-20",
+ "generatedAt": "2026-12-21T13:00+03:00",
+ "asOf": "2026-12-21",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 2132,
-  "ideas": 75
+  "records": 2233,
+  "ideas": 80
  },
  "validationStatus": "passed",
  "methodologyVersion": "foreks-reports@1",
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-21T06:39+03:00",
+ "fetchedAt": "2026-12-21T13:00+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
   "6b05332895131d72027e2e25": {
@@ -17200,6 +17200,818 @@
    "url": "https://www.foreks.com/haber/detay/6b27ef505623134edb2df79f/FRKS/tr/analiz-haftalik-altin-raporu-ahlatci-yatirim-20-12-26/",
    "codes": [],
    "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179768665169.72661.11729432978406238796%40ahlatciyatirim.com.tr/Haftalik%2520Altin%2520Raporu%2520-%252019.12.2026.pdf"
+  },
+  "6b28a64b5623134edb2df856": {
+   "title": "ANALİZ- Yurt İçi Piyasalarda Bugün (ÜNLÜ & Co / DAHA)",
+   "broker": "ÜNLÜ & Co / DAHA",
+   "date": "2026-12-21T07:08",
+   "url": "https://www.foreks.com/haber/detay/6b28a64b5623134edb2df856/FRKS/tr/analiz-yurt-ici-piyasalarda-bugun-unlu-co-daha-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/b355b0b55ab040eab47e346dad9999d8_Comment-20261221.pdf"
+  },
+  "6b28b98202cc4f6e734a6109": {
+   "title": "ANALİZ- Forex Bülteni (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-21T08:30",
+   "url": "https://www.foreks.com/haber/detay/6b28b98202cc4f6e734a6109/FRKS/tr/analiz-forex-bulteni-ahlatci-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179783087017.186918.8153203077120407320%40ahlatciyatirim.com.tr/Forex%2520Bulteni%2520-%252021.12.2026.pdf"
+  },
+  "6b28b9ac02cc4f6e734a610b": {
+   "title": "ANALİZ- Haftalık Pay Geri Alım Raporu (Allbatross Yatırım)",
+   "broker": "Allbatross Yatırım",
+   "date": "2026-12-21T08:31",
+   "url": "https://www.foreks.com/haber/detay/6b28b9ac02cc4f6e734a610b/FRKS/tr/analiz-haftalik-pay-geri-alim-raporu-allbatross-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/236dae945bcb4e2b82f1c7e04bee16ed%40allbatrossyatirim.com/Pay%2520Geri%2520Al%25C4%25B1m%2520Raporu%2520%2818%2520Aral%25C4%25B1k%2520Haftas%25C4%25B1%29.pdf"
+  },
+  "6b28b9d002cc4f6e734a610f": {
+   "title": "ANALİZ- Haftalık Yabancı Takas Oranı Raporu (Allbatross Yatırım)",
+   "broker": "Allbatross Yatırım",
+   "date": "2026-12-21T08:32",
+   "url": "https://www.foreks.com/haber/detay/6b28b9d002cc4f6e734a610f/FRKS/tr/analiz-haftalik-yabanci-takas-orani-raporu-allbatross-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/178953f389c146bcbb941397a143410b%40allbatrossyatirim.com/Yabanc%25C4%25B1%2520Takas%2520Oran%25C4%25B1%2520Raporu%252021.12.2026.pdf"
+  },
+  "6b28b9e55623134edb2df895": {
+   "title": "ANALİZ- VİOP Bülteni (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-21T08:32",
+   "url": "https://www.foreks.com/haber/detay/6b28b9e55623134edb2df895/FRKS/tr/analiz-viop-bulteni-ahlatci-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179783025449.186918.4134837858163278490%40ahlatciyatirim.com.tr/VIOP%2520Bulteni%2520-%252021.12.2026.pdf"
+  },
+  "6b28ba4702cc4f6e734a6116": {
+   "title": "ANALİZ- Günlük VİOP Bülteni (Gedik Yatırım)",
+   "broker": "Gedik Yatırım",
+   "date": "2026-12-21T08:33",
+   "url": "https://www.foreks.com/haber/detay/6b28ba4702cc4f6e734a6116/FRKS/tr/analiz-gunluk-viop-bulteni-gedik-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/df05f546d07b4dbc80df9eb41d52a84c_VIOPBulten21122026f444499d.pdf"
+  },
+  "6b28ba5a5623134edb2df89c": {
+   "title": "ANALİZ- Haftalık Teknik Analiz Önerileri (İnfo Yatırım)",
+   "broker": "İnfo Yatırım",
+   "date": "2026-12-21T08:34",
+   "url": "https://www.foreks.com/haber/detay/6b28ba5a5623134edb2df89c/FRKS/tr/analiz-haftalik-teknik-analiz-onerileri-info-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://cdn.infoyatirim.com/Content/UploadedFile/211226haftalik-teknik.pdf"
+  },
+  "6b28bb4d5623134edb2df89d": {
+   "title": "ANALİZ- Günlük Bülten (Kuveyt Türk)",
+   "broker": "Kuveyt Türk Yatırım",
+   "date": "2026-12-21T08:38",
+   "url": "https://www.foreks.com/haber/detay/6b28bb4d5623134edb2df89d/FRKS/tr/analiz-gunluk-bulten-kuveyt-turk-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/935a9931327e4fc48204a600dc42a015%40kuveytturkyatirim.com.tr/Gunluk%2520Bulten_21122026.pdf"
+  },
+  "6b28bc7702cc4f6e734a611c": {
+   "title": "ANALİZ- Piyasalarda Bugün (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-21T08:43",
+   "url": "https://www.foreks.com/haber/detay/6b28bc7702cc4f6e734a611c/FRKS/tr/analiz-piyasalarda-bugun-ahlatci-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179783157717.186918.15502539544619102520%40ahlatciyatirim.com.tr/Piyasalarda%2520Bugun%2520-%252021.12.2026.pdf"
+  },
+  "6b28bd5502cc4f6e734a611f": {
+   "title": "ANALİZ- Günlük Bülten (İnfo Yatırım)",
+   "broker": "İnfo Yatırım",
+   "date": "2026-12-21T08:47",
+   "url": "https://www.foreks.com/haber/detay/6b28bd5502cc4f6e734a611f/FRKS/tr/analiz-gunluk-bulten-info-yatirim-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28bd6d5623134edb2df89f": {
+   "title": "ANALİZ- BIST100 Teknik Bülten (Ata Yatırım)",
+   "broker": "Ata Yatırım",
+   "date": "2026-12-21T08:47",
+   "url": "https://www.foreks.com/haber/detay/6b28bd6d5623134edb2df89f/FRKS/tr/analiz-bist100-teknik-bulten-ata-yatirim-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28bda45623134edb2df8a0": {
+   "title": "ANALİZ- Teknik Strateji Bülteni (Vakıf Yatırım)",
+   "broker": "Vakıf Yatırım",
+   "date": "2026-12-21T08:48",
+   "url": "https://www.foreks.com/haber/detay/6b28bda45623134edb2df8a0/FRKS/tr/analiz-teknik-strateji-bulteni-vakif-yatirim-21-12-26/",
+   "codes": [],
+   "file": "http://vkyanaliz.com/Files/docs/teknik-strateji-bulteni-1797831844.pdf"
+  },
+  "6b28bdb25623134edb2df8a1": {
+   "title": "ANALİZ- Sabit Getirili Menkul Kıymetler Bülteni (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-21T08:48",
+   "url": "https://www.foreks.com/haber/detay/6b28bdb25623134edb2df8a1/FRKS/tr/analiz-sabit-getirili-menkul-kiymetler-bulteni-ahlatci-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179783198543.186918.4938935549831520596%40ahlatciyatirim.com.tr/Sabit%2520Getirili%2520Menkul%2520Kiymetler%2520Bulteni%2520-%252021.12.2026.pdf"
+  },
+  "6b28be8e02cc4f6e734a6124": {
+   "title": "ANALİZ- Günlük Bülten (Başkent Menkul Değerler)",
+   "broker": "Başkent Menkul Değerler",
+   "date": "2026-12-21T08:52",
+   "url": "https://www.foreks.com/haber/detay/6b28be8e02cc4f6e734a6124/FRKS/tr/analiz-gunluk-bulten-baskent-menkul-degerler-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28bee85623134edb2df8a5": {
+   "title": "ANALİZ- Teknik Bülten (Ziraat Yatırım)",
+   "broker": "Ziraat Yatırım",
+   "date": "2026-12-21T08:53",
+   "url": "https://www.foreks.com/haber/detay/6b28bee85623134edb2df8a5/FRKS/tr/analiz-teknik-bulten-ziraat-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/fe85308a7cfb4bfbb5d4770a1fe57dc5_TB21-12-26.pdf"
+  },
+  "6b28befa02cc4f6e734a6125": {
+   "title": "ANALİZ- Günlük Bülten (Ziraat Yatırım)",
+   "broker": "Ziraat Yatırım",
+   "date": "2026-12-21T08:54",
+   "url": "https://www.foreks.com/haber/detay/6b28befa02cc4f6e734a6125/FRKS/tr/analiz-gunluk-bulten-ziraat-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/44b947d26e1444d0b5de6109d2bb856b_SS-21-12-2026.pdf"
+  },
+  "6b28bf4702cc4f6e734a6126": {
+   "title": "ANALİZ- Haftalık Bülten (Piramit Menkul)",
+   "broker": "Piramit Menkul",
+   "date": "2026-12-21T08:55",
+   "url": "https://www.foreks.com/haber/detay/6b28bf4702cc4f6e734a6126/FRKS/tr/analiz-haftalik-bulten-piramit-menkul-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/002201dd9110%240c75bd90%24256138b0%24%40piramitmenkul.com.tr/Haftal%25C4%25B1k%2520B%25C3%25BClten%252021-25%2520Aral%25C4%25B1k%25202026.pdf"
+  },
+  "6b28c12802cc4f6e734a613a": {
+   "title": "ANALİZ- Günlük Strateji Bülteni (Vakıf Yatırım)",
+   "broker": "Vakıf Yatırım",
+   "date": "2026-12-21T09:03",
+   "url": "https://www.foreks.com/haber/detay/6b28c12802cc4f6e734a613a/FRKS/tr/analiz-gunluk-strateji-bulteni-vakif-yatirim-21-12-26/",
+   "codes": [],
+   "file": "http://vkyanaliz.com/Files/docs/gunluk-strateji-bulteni-1797832826.pdf"
+  },
+  "6b28c2155623134edb2df8b7": {
+   "title": "ANALİZ- Hisse Önerileri ve Günlük Bülten (PhillipCapital)",
+   "broker": "Phillip Capital",
+   "date": "2026-12-21T09:07",
+   "url": "https://www.foreks.com/haber/detay/6b28c2155623134edb2df8b7/FRKS/tr/analiz-hisse-onerileri-ve-gunluk-bulten-phillipcapital-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/ba46284e238041f88211e1a65b5cae42%40phillip.com.tr/PhillipCapital%2520Hisse%2520%25C3%2596nerileri%2520ve%2520G%25C3%25BCnl%25C3%25BCk%2520B%25C3%25BClten%252021.12.2026.pdf"
+  },
+  "6b28c2415623134edb2df8b9": {
+   "title": "ANALİZ- Teknik Analiz Bülteni (Piramit Menkul)",
+   "broker": "Piramit Menkul",
+   "date": "2026-12-21T09:08",
+   "url": "https://www.foreks.com/haber/detay/6b28c2415623134edb2df8b9/FRKS/tr/analiz-teknik-analiz-bulteni-piramit-menkul-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/010001dd9111%24a91a7d60%24fb4f7820%24%40piramitmenkul.com.tr/Teknik%2520B%25C3%25BClten%252021.12.2026.pdf"
+  },
+  "6b28c2857db2bb6f7a2a7d60": {
+   "title": "ANALİZ- VİOP Bülten (Şeker Yatırım)",
+   "broker": "Şeker Yatırım",
+   "date": "2026-12-21T09:09",
+   "url": "https://www.foreks.com/haber/detay/6b28c2857db2bb6f7a2a7d60/FRKS/tr/analiz-viop-bulten-seker-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/3e1f52cdba0049aea176590901fe8b07%40sekeryatirim.com.tr/viop-21.12.2026.pdf"
+  },
+  "6b28c32102cc4f6e734a6152": {
+   "title": "ANALİZ- Kurumsal Takas Değişimleri (QNB Invest)",
+   "broker": "QNB Invest",
+   "date": "2026-12-21T09:11",
+   "url": "https://www.foreks.com/haber/detay/6b28c32102cc4f6e734a6152/FRKS/tr/analiz-kurumsal-takas-degisimleri-qnb-invest-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28c3935623134edb2df8d1": {
+   "title": "ANALİZ- BIST30 Teknik Bülten (Allbatross Yatırım)",
+   "broker": "Allbatross Yatırım",
+   "date": "2026-12-21T09:13",
+   "url": "https://www.foreks.com/haber/detay/6b28c3935623134edb2df8d1/FRKS/tr/analiz-bist30-teknik-bulten-allbatross-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/a104166923154c0aada410d93e9580c8%40allbatrossyatirim.com/21%2520Aral%25C4%25B1k%25202026%2520Teknik%2520B%25C3%25BClten.pdf"
+  },
+  "6b28c3a85623134edb2df8d2": {
+   "title": "ANALİZ- Teknik Bülten (Şeker Yatırım)",
+   "broker": "Şeker Yatırım",
+   "date": "2026-12-21T09:14",
+   "url": "https://www.foreks.com/haber/detay/6b28c3a85623134edb2df8d2/FRKS/tr/analiz-teknik-bulten-seker-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/70b7d85877b34af8a2c87b7016470238%40sekeryatirim.com.tr/tb-21.12.2026.pdf"
+  },
+  "6b28c3cd02cc4f6e734a6157": {
+   "title": "ANALİZ- Günlük Bülten (ICBC Yatırım)",
+   "broker": "ICBC Yatırım",
+   "date": "2026-12-21T09:14",
+   "url": "https://www.foreks.com/haber/detay/6b28c3cd02cc4f6e734a6157/FRKS/tr/analiz-gunluk-bulten-icbc-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/OF3A0D5F49.8DBE8CB5-ON43258ED4.0020E7A0-43258ED4.00210928%40tekstilbank.com.tr/GB%252021122026.pdf"
+  },
+  "6b28c3ec02cc4f6e734a6158": {
+   "title": "ANALİZ- Günlük Bülten (Akbank)",
+   "broker": "Akbank",
+   "date": "2026-12-21T09:15",
+   "url": "https://www.foreks.com/haber/detay/6b28c3ec02cc4f6e734a6158/FRKS/tr/analiz-gunluk-bulten-akbank-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/43ca1b7f396346679504d37888562a7c%40akbank.com/20261221_Gunluk_Bulten--.pdf"
+  },
+  "6b28c3fc02cc4f6e734a6159": {
+   "title": "ANALİZ- Forex Bülteni (İntegral Yatırım)",
+   "broker": "İntegral Yatırım",
+   "date": "2026-12-21T09:15",
+   "url": "https://www.foreks.com/haber/detay/6b28c3fc02cc4f6e734a6159/FRKS/tr/analiz-forex-bulteni-integral-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/AS8PR05MB7912178DD9DCDC77B2FE4B2698592%40AS8PR05MB7912.eurprd05.prod.outlook.com/integralyatirim_forexbulten_21122026.pdf"
+  },
+  "6b28c4127db2bb6f7a2a7d79": {
+   "title": "ANALİZ- Haftalık Strateji Bülteni (İntegral Yatırım)",
+   "broker": "İntegral Yatırım",
+   "date": "2026-12-21T09:15",
+   "url": "https://www.foreks.com/haber/detay/6b28c4127db2bb6f7a2a7d79/FRKS/tr/analiz-haftalik-strateji-bulteni-integral-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/AS8PR05MB79129EF94BDC8FE0497FEE4298592%40AS8PR05MB7912.eurprd05.prod.outlook.com/Haftalik_Strateji_21_25_Aralik_2026.pdf"
+  },
+  "6b28c4207db2bb6f7a2a7d7a": {
+   "title": "ANALİZ- Günlük Bülten (NCM Investment)",
+   "broker": "NCM Investment",
+   "date": "2026-12-21T09:16",
+   "url": "https://www.foreks.com/haber/detay/6b28c4207db2bb6f7a2a7d7a/FRKS/tr/analiz-gunluk-bulten-ncm-investment-21-12-26/",
+   "codes": [],
+   "file": "https://bulten.ncminvest.com.tr/uploads/files/gunluk-bulten2023-12-21.pdf"
+  },
+  "6b28c4c402cc4f6e734a615e": {
+   "title": "ANALİZ- BIST Seansı Öncesi Küresel Sektör Performansları (QNB Invest)",
+   "broker": "QNB Invest",
+   "date": "2026-12-21T09:18",
+   "url": "https://www.foreks.com/haber/detay/6b28c4c402cc4f6e734a615e/FRKS/tr/analiz-bist-seansi-oncesi-kuresel-sektor-performanslari-qnb-invest-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28c4db7db2bb6f7a2a7d7e": {
+   "title": "ANALİZ- Günlük Bülten (Şeker Yatırım)",
+   "broker": "Şeker Yatırım",
+   "date": "2026-12-21T09:19",
+   "url": "https://www.foreks.com/haber/detay/6b28c4db7db2bb6f7a2a7d7e/FRKS/tr/analiz-gunluk-bulten-seker-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/0a4e91059aa749e0afae19535e64299d%40sekeryatirim.com.tr/gunluk-bulten-21.12.2026.pdf"
+  },
+  "6b28c4e002cc4f6e734a615f": {
+   "title": "ANALİZ- Günlük Bülten (Global Menkul)",
+   "broker": "Global Menkul",
+   "date": "2026-12-21T09:19",
+   "url": "https://www.foreks.com/haber/detay/6b28c4e002cc4f6e734a615f/FRKS/tr/analiz-gunluk-bulten-global-menkul-21-12-26/",
+   "codes": [],
+   "file": "https://www.global.com.tr/docs/research/acbe33c168834ed9803572714e5445f3.pdf"
+  },
+  "6b28c4e802cc4f6e734a6160": {
+   "title": "ANALİZ- Viop Bülteni (NCM Investment)",
+   "broker": "NCM Investment",
+   "date": "2026-12-21T09:19",
+   "url": "https://www.foreks.com/haber/detay/6b28c4e802cc4f6e734a6160/FRKS/tr/analiz-viop-bulteni-ncm-investment-21-12-26/",
+   "codes": [],
+   "file": "https://bulten.ncminvest.com.tr/uploads/files/viop-bulten2026-12-21.pdf"
+  },
+  "6b28c5067db2bb6f7a2a7d7f": {
+   "title": "ANALİZ- Hisse Senedi Bülteni (NCM Investment)",
+   "broker": "NCM Investment",
+   "date": "2026-12-21T09:19",
+   "url": "https://www.foreks.com/haber/detay/6b28c5067db2bb6f7a2a7d7f/FRKS/tr/analiz-hisse-senedi-bulteni-ncm-investment-21-12-26/",
+   "codes": [],
+   "file": "https://bulten.ncminvest.com.tr/uploads/files/hisse-senedi-bulteni2026-12-21-14717.pdf"
+  },
+  "6b28c58002cc4f6e734a6163": {
+   "title": "ANALİZ- BIST Günlük Bülten (İntegral Yatırım)",
+   "broker": "İntegral Yatırım",
+   "date": "2026-12-21T09:21",
+   "url": "https://www.foreks.com/haber/detay/6b28c58002cc4f6e734a6163/FRKS/tr/analiz-bist-gunluk-bulten-integral-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/PA3PR05MB11654FE3B34527A8925CEDE039B592%40PA3PR05MB11654.eurprd05.prod.outlook.com/integralyatirimgunlukbulten_21122026.pdf"
+  },
+  "6b28c5d902cc4f6e734a6165": {
+   "title": "ANALİZ- Uluslararası Piyasalar Günlük Bülten (Burgan Yatırım)",
+   "broker": "Burgan Yatırım",
+   "date": "2026-12-21T09:23",
+   "url": "https://www.foreks.com/haber/detay/6b28c5d902cc4f6e734a6165/FRKS/tr/analiz-uluslararasi-piyasalar-gunluk-bulten-burgan-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/b36902ad18e94b77a27bb013562ad48d%40burganyatirim.com.tr/Uluslararas%25C4%25B1%2520Piyasalar%2520G%25C3%25BCnl%25C3%25BCk%2520B%25C3%25BClten%2520-%252021%2520Aral%25C4%25B1k%25202026.pdf"
+  },
+  "6b28c5ec7db2bb6f7a2a7d81": {
+   "title": "ANALİZ- Piyasalara Analitik Bakış (Bizim Menkul)",
+   "broker": "Bizim Menkul",
+   "date": "2026-12-21T09:23",
+   "url": "https://www.foreks.com/haber/detay/6b28c5ec7db2bb6f7a2a7d81/FRKS/tr/analiz-piyasalara-analitik-bakis-bizim-menkul-21-12-26/",
+   "codes": [],
+   "file": "https://www.bmd.com.tr/application/files/5417/9783/3819/Piyasalara_Analitik_Bakis_21.12.2026.pdf"
+  },
+  "6b28c6007db2bb6f7a2a7d82": {
+   "title": "ANALİZ- BIST Teknik Takip Bülteni (Deniz Yatırım)",
+   "broker": "Deniz Yatırım",
+   "date": "2026-12-21T09:24",
+   "url": "https://www.foreks.com/haber/detay/6b28c6007db2bb6f7a2a7d82/FRKS/tr/analiz-bist-teknik-takip-bulteni-deniz-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://www.denizyatirim.com/Uploads/Deniz_Yat_r_m_Strateji_ve_Ara_t_rma_BIST_Teknik_Takip_B_lteni_21.12.2026_15875.pdf"
+  },
+  "6b28c61c7db2bb6f7a2a7d84": {
+   "title": "ANALİZ- Günlük Bülten (Deniz Yatırım)",
+   "broker": "Deniz Yatırım",
+   "date": "2026-12-21T09:24",
+   "url": "https://www.foreks.com/haber/detay/6b28c61c7db2bb6f7a2a7d84/FRKS/tr/analiz-gunluk-bulten-deniz-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://www.denizyatirim.com/Uploads/Gunluk_Bulten_-_21.12.2026_15876.pdf"
+  },
+  "6b28c6385623134edb2df8e3": {
+   "title": "ANALİZ- Yurt İçi Piyasalar Günlük Bülten (Burgan Yatırım)",
+   "broker": "Burgan Yatırım",
+   "date": "2026-12-21T09:24",
+   "url": "https://www.foreks.com/haber/detay/6b28c6385623134edb2df8e3/FRKS/tr/analiz-yurt-ici-piyasalar-gunluk-bulten-burgan-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/2a07a0008ba64ed8b6596cecb1e1c331%40burganyatirim.com.tr/Yurt%2520i%25C3%25A7i%2520Piyasalar%2520G%25C3%25BCnl%25C3%25BCk%2520B%25C3%25BClten%252021%2520Aral%25C4%25B1k%25202026%2520.pdf"
+  },
+  "6b28c6427db2bb6f7a2a7d87": {
+   "title": "ANALİZ- BİST Şirketleri Veri Bankası (Bizim Menkul)",
+   "broker": "Bizim Menkul",
+   "date": "2026-12-21T09:25",
+   "url": "https://www.foreks.com/haber/detay/6b28c6427db2bb6f7a2a7d87/FRKS/tr/analiz-bist-sirketleri-veri-bankasi-bizim-menkul-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/d96848565afa4c0da624b53d1bfb154f%40bmd.com.tr/B%25C4%25B0ST%2520%25C5%259Eirketleri%2520Veri%2520Bankas%25C4%25B1%252021.12.2026.pdf"
+  },
+  "6b28c65c5623134edb2df8e4": {
+   "title": "ANALİZ- Forex Bülteni (InvestAZ Yatırım)",
+   "broker": "InvestAZ Yatırım",
+   "date": "2026-12-21T09:25",
+   "url": "https://www.foreks.com/haber/detay/6b28c65c5623134edb2df8e4/FRKS/tr/analiz-forex-bulteni-investaz-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/e8469fa228334fb280a70051aa8aefed%40investaz.com.tr/FX%2520B%25C3%25BClten%2520-%252021.12.2026.pdf"
+  },
+  "6b28c66d7db2bb6f7a2a7d89": {
+   "title": "ANALİZ- VİOP Bülten (InvestAZ Yatırım)",
+   "broker": "InvestAZ Yatırım",
+   "date": "2026-12-21T09:25",
+   "url": "https://www.foreks.com/haber/detay/6b28c66d7db2bb6f7a2a7d89/FRKS/tr/analiz-viop-bulten-investaz-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/86fbb699060347cb928250550951b494%40investaz.com.tr/V%25C4%25B0OP%2520B%25C3%25BClten%2520-%252021.12.2026.pdf"
+  },
+  "6b28c68b7db2bb6f7a2a7d8b": {
+   "title": "ANALİZ- Teknik Analiz Bülteni (Anadolu Yatırım)",
+   "broker": "Anadolu Yatırım",
+   "date": "2026-12-21T09:26",
+   "url": "https://www.foreks.com/haber/detay/6b28c68b7db2bb6f7a2a7d8b/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/a82ee41262de4313a4badfc9681cc368%40anadoluyatirim.com.tr/Teknik%2520B%25C3%25BClten%252021122026.pdf"
+  },
+  "6b28c6957db2bb6f7a2a7d8c": {
+   "title": "ANALİZ- Yeni İş İlişkileri Raporu (Allbatross Yatırım)",
+   "broker": "Allbatross Yatırım",
+   "date": "2026-12-21T09:26",
+   "url": "https://www.foreks.com/haber/detay/6b28c6957db2bb6f7a2a7d8c/FRKS/tr/analiz-yeni-is-iliskileri-raporu-allbatross-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/4088666e59b7485790bb8ea46397812a%40allbatrossyatirim.com/Yeni%2520%25C4%25B0%25C5%259F%2520%25C4%25B0li%25C5%259Fkileri%2520Raporu%2520%2818%2520Aral%25C4%25B1k%2520Haftas%25C4%25B1%29.pdf"
+  },
+  "6b28c76c02cc4f6e734a616d": {
+   "title": "ANALİZ- Günlük Bülten (Ata Yatırım)",
+   "broker": "Ata Yatırım",
+   "date": "2026-12-21T09:30",
+   "url": "https://www.foreks.com/haber/detay/6b28c76c02cc4f6e734a616d/FRKS/tr/analiz-gunluk-bulten-ata-yatirim-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28c7835623134edb2df8e8": {
+   "title": "ANALİZ- Günlük Strateji Bülteni (Piramit Menkul)",
+   "broker": "Piramit Menkul",
+   "date": "2026-12-21T09:30",
+   "url": "https://www.foreks.com/haber/detay/6b28c7835623134edb2df8e8/FRKS/tr/analiz-gunluk-strateji-bulteni-piramit-menkul-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/001101dd9114%2492b1eb50%24b815c1f0%24%40piramitmenkul.com.tr/G%25C3%25BCnl%25C3%25BCk%2520B%25C3%25BClten%252021.12.2026.pdf"
+  },
+  "6b28c7945623134edb2df8e9": {
+   "title": "ANALİZ- GYO Sektörü Prim/İskonto Analizi (Şeker Yatırım)",
+   "broker": "Şeker Yatırım",
+   "date": "2026-12-21T09:30",
+   "url": "https://www.foreks.com/haber/detay/6b28c7945623134edb2df8e9/FRKS/tr/analiz-gyo-sektoru-prim-iskonto-analizi-seker-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/f0dac01d2c5649638526177c138685e1%40sekeryatirim.com.tr/%25C5%259Eeker%2520Yat%25C4%25B1r%25C4%25B1m_GYO%2520Sekt%25C3%25B6r%25C3%25BC%2520Prim%2520%28%25C4%25B0skonto%29%2520Analizi_21122026.pdf"
+  },
+  "6b28c7f27db2bb6f7a2a7d8f": {
+   "title": "ANALİZ- Gündem Bülteni (TSKB)",
+   "broker": "TSKB",
+   "date": "2026-12-21T09:32",
+   "url": "https://www.foreks.com/haber/detay/6b28c7f27db2bb6f7a2a7d8f/FRKS/tr/analiz-gundem-bulteni-tskb-21-12-26/",
+   "codes": [],
+   "file": "http://lb.e.tskb.com.tr/eu/c/tq/D233BDFF267C407F922BB28403EEC467/d8708a201d2d07ca5c185e86002bb8c1/?i=272fb6244b96a10828d8fbfcc0d0451dc6ed35d6ac6f534ee5564e145b9a891b73442c3480316e229234521314a925761296da07fbd98a3686e0bf079f2ede142fed741e75c74eaaddaca3284b2c2c325fdfe693f24d0520b39541ac5f720941fbc57be88103af8c"
+  },
+  "6b28c80e5623134edb2df8ec": {
+   "title": "ANALİZ- VİOP Bülteni (Tacirler Yatırım)",
+   "broker": "Tacirler Yatırım",
+   "date": "2026-12-21T09:32",
+   "url": "https://www.foreks.com/haber/detay/6b28c80e5623134edb2df8ec/FRKS/tr/analiz-viop-bulteni-tacirler-yatirim-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28c88f02cc4f6e734a6177": {
+   "title": "ANALİZ- Günlük Bülten (Fiba Yatırım)",
+   "broker": "Fiba Yatırım",
+   "date": "2026-12-21T09:34",
+   "url": "https://www.foreks.com/haber/detay/6b28c88f02cc4f6e734a6177/FRKS/tr/analiz-gunluk-bulten-fiba-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/2631e74766454930afaa025c59d53258%40fibayatirim.com.tr/Fiba%2520Yat%25C4%25B1r%25C4%25B1m-%2520G%25C3%25BCnl%25C3%25BCk%2520B%25C3%25BClten%2520-%252021.12.2026.pdf"
+  },
+  "6b28c8d97db2bb6f7a2a7d96": {
+   "title": "ANALİZ- Forex Bülteni (İnfo Yatırım)",
+   "broker": "İnfo Yatırım",
+   "date": "2026-12-21T09:36",
+   "url": "https://www.foreks.com/haber/detay/6b28c8d97db2bb6f7a2a7d96/FRKS/tr/analiz-forex-bulteni-info-yatirim-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28c8f37db2bb6f7a2a7d98": {
+   "title": "ANALİZ- Günlük Bülten (Tacirler Yatırım)",
+   "broker": "Tacirler Yatırım",
+   "date": "2026-12-21T09:36",
+   "url": "https://www.foreks.com/haber/detay/6b28c8f37db2bb6f7a2a7d98/FRKS/tr/analiz-gunluk-bulten-tacirler-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/9b2cf1a2012142bfb2ae14dc5e482146_tacirler-gunluk-bulten-21-aralik-.pdf"
+  },
+  "6b28c95302cc4f6e734a6179": {
+   "title": "ANALİZ- ANALİZ- Teknik Analiz/Hisse Senedi Önerisi - FROTO \"AL\" (Yapı Kredi Yatırım)",
+   "broker": "Yapı Kredi Yatırım",
+   "date": "2026-12-21T09:38",
+   "url": "https://www.foreks.com/haber/detay/6b28c95302cc4f6e734a6179/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-froto-al-yapi-kredi-yatirim-21-12-26/",
+   "codes": [
+    "FROTO"
+   ],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/6d892d49ca2a4726ab509863faa87500_2da7600d-5d60-4ccf-8ba9-17e8ccb7c2d4.pdf"
+  },
+  "6b28c9b07db2bb6f7a2a7d9a": {
+   "title": "ANALİZ- ANALİZ- Teknik Analiz/Hisse Senedi Önerisi - ASELS \"AL\" (Yapı Kredi Yatırım)",
+   "broker": "Yapı Kredi Yatırım",
+   "date": "2026-12-21T09:39",
+   "url": "https://www.foreks.com/haber/detay/6b28c9b07db2bb6f7a2a7d9a/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-asels-al-yapi-kredi-yatirim-21-12-26/",
+   "codes": [
+    "ASELS"
+   ],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/d0b900416a3545e08441a5b4870c1262_e70be8f3-8153-4a6f-941c-e8cf55243370.pdf"
+  },
+  "6b28c9dd7db2bb6f7a2a7d9b": {
+   "title": "ANALİZ- FX Fikirleri (Tacirler Yatırım)",
+   "broker": "Tacirler Yatırım",
+   "date": "2026-12-21T09:40",
+   "url": "https://www.foreks.com/haber/detay/6b28c9dd7db2bb6f7a2a7d9b/FRKS/tr/analiz-fx-fikirleri-tacirler-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/7f2d50c0ff7e4dd6ab29b3c2ccb63ee8_tacirler-fx-fikirleri-21-aralik1.pdf"
+  },
+  "6b28ca8a7db2bb6f7a2a7d9d": {
+   "title": "ANALİZ- Günlük Bülten (Yapı Kredi Yatırım)",
+   "broker": "Yapı Kredi Yatırım",
+   "date": "2026-12-21T09:43",
+   "url": "https://www.foreks.com/haber/detay/6b28ca8a7db2bb6f7a2a7d9d/FRKS/tr/analiz-gunluk-bulten-yapi-kredi-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/58aaf0ae891c4dda93b917d039a46f47_d95dd3a7-fba8-4dfe-8725-1d6995efbcb31.pdf"
+  },
+  "6b28ca937db2bb6f7a2a7d9e": {
+   "title": "ANALİZ- Fx Bülten (Şeker Yatırım)",
+   "broker": "Şeker Yatırım",
+   "date": "2026-12-21T09:43",
+   "url": "https://www.foreks.com/haber/detay/6b28ca937db2bb6f7a2a7d9e/FRKS/tr/analiz-fx-bulten-seker-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/d1a12294a29243c1909a56e6399450b8%40sekeryatirim.com.tr/sekerfxgb261221.pdf"
+  },
+  "6b28cad55623134edb2df8f7": {
+   "title": "ANALİZ- Piyasa Günlüğü (İş Bankası)",
+   "broker": "İş Bankası",
+   "date": "2026-12-21T09:44",
+   "url": "https://www.foreks.com/haber/detay/6b28cad55623134edb2df8f7/FRKS/tr/analiz-piyasa-gunlugu-is-bankasi-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28cb1b5623134edb2df8f9": {
+   "title": "ANALİZ- Forex Bülteni (Anadolu Yatırım)",
+   "broker": "Anadolu Yatırım",
+   "date": "2026-12-21T09:45",
+   "url": "https://www.foreks.com/haber/detay/6b28cb1b5623134edb2df8f9/FRKS/tr/analiz-forex-bulteni-anadolu-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/ee15ad9479b7451497c9437bb381fad5%40anadoluyatirim.com.tr/FX%2520B%25C3%25BClteni%252021122026.pdf"
+  },
+  "6b28cbc602cc4f6e734a6188": {
+   "title": "ANALİZ- Haftalık Bülten (Meksa Yatırım)",
+   "broker": "Meksa Yatırım",
+   "date": "2026-12-21T09:48",
+   "url": "https://www.foreks.com/haber/detay/6b28cbc602cc4f6e734a6188/FRKS/tr/analiz-haftalik-bulten-meksa-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/DB3PR10MB68330FDADC39359A9475EEADE8592%40DB3PR10MB6833.EURPRD10.PROD.OUTLOOK.COM/Haftal%25C4%25B1k%2520B%25C3%25BClten%252014.12.2026-18.12.2026.pdf"
+  },
+  "6b28cbe65623134edb2df8ff": {
+   "title": "ANALİZ- Günlük Bülten (Kuzey Menkul Değerler)",
+   "broker": "Kuzey Menkul Değerler",
+   "date": "2026-12-21T09:49",
+   "url": "https://www.foreks.com/haber/detay/6b28cbe65623134edb2df8ff/FRKS/tr/analiz-gunluk-bulten-kuzey-menkul-degerler-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/6bbbf51793ab4150b7853e4885aeb4fd_21122026gunlukbulten.pdf"
+  },
+  "6b28cc1702cc4f6e734a6189": {
+   "title": "ANALİZ- Günlük Hisse Senedi Piyasası Görünümü (Ak Yatırım)",
+   "broker": "Ak Yatırım",
+   "date": "2026-12-21T09:49",
+   "url": "https://www.foreks.com/haber/detay/6b28cc1702cc4f6e734a6189/FRKS/tr/analiz-gunluk-hisse-senedi-piyasasi-gorunumu-ak-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/3be0feb9fd0d4c948b7c6ba04ae15634%40akbank.com/20261221_Hisse%2520G%25C3%25B6r%25C3%25BCn%25C3%25BCm%25C3%25BC.pdf"
+  },
+  "6b28cc2802cc4f6e734a618b": {
+   "title": "ANALİZ- BIST İş Anlaşmaları (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-21T09:50",
+   "url": "https://www.foreks.com/haber/detay/6b28cc2802cc4f6e734a618b/FRKS/tr/analiz-bist-is-anlasmalari-ahlatci-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179783561532.186918.10325996360842655393%40ahlatciyatirim.com.tr/BIST%2520Is%2520Anlasmalari%2520-%252021.12.2026.pdf"
+  },
+  "6b28cc9c5623134edb2df903": {
+   "title": "ANALİZ- Günlük Strateji Bülteni (Anadolu Yatırım)",
+   "broker": "Anadolu Yatırım",
+   "date": "2026-12-21T09:52",
+   "url": "https://www.foreks.com/haber/detay/6b28cc9c5623134edb2df903/FRKS/tr/analiz-gunluk-strateji-bulteni-anadolu-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/756435491d67479ab12f57a695355c81%40anadoluyatirim.com.tr/G%25C3%25BCnl%25C3%25BCk%2520B%25C3%25BClten%252021122026.pdf"
+  },
+  "6b28ccb45623134edb2df904": {
+   "title": "ANALİZ- KAP Bülteni (Anadolu Yatırım)",
+   "broker": "Anadolu Yatırım",
+   "date": "2026-12-21T09:52",
+   "url": "https://www.foreks.com/haber/detay/6b28ccb45623134edb2df904/FRKS/tr/analiz-kap-bulteni-anadolu-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/916c6d3891d54e4fbb86789d01290f93%40anadoluyatirim.com.tr/KAP%2520Bulteni%252021122026.pdf"
+  },
+  "6b28cce202cc4f6e734a6191": {
+   "title": "ANALİZ- Haftalık Bülten (Anadolu Yatırım)",
+   "broker": "Anadolu Yatırım",
+   "date": "2026-12-21T09:53",
+   "url": "https://www.foreks.com/haber/detay/6b28cce202cc4f6e734a6191/FRKS/tr/analiz-haftalik-bulten-anadolu-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/ed5b1fe198dc4d4c8cd902f4d15d7a9e%40anadoluyatirim.com.tr/Haftal%25C4%25B1k%2520B%25C3%25BClten%252021%2520-%252025%2520Aral%25C4%25B1k.pdf"
+  },
+  "6b28ccec5623134edb2df906": {
+   "title": "ANALİZ- Uluslararası Piyasalar Bülteni (İnfo Yatırım)",
+   "broker": "İnfo Yatırım",
+   "date": "2026-12-21T09:53",
+   "url": "https://www.foreks.com/haber/detay/6b28ccec5623134edb2df906/FRKS/tr/analiz-uluslararasi-piyasalar-bulteni-info-yatirim-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28cd397db2bb6f7a2a7da8": {
+   "title": "ANALİZ- Günlük Bülten (Destek Yatırım)",
+   "broker": "Destek Yatırım",
+   "date": "2026-12-21T09:54",
+   "url": "https://www.foreks.com/haber/detay/6b28cd397db2bb6f7a2a7da8/FRKS/tr/analiz-gunluk-bulten-destek-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://www.destekyatirim.com/storage/i1gtjMqKCKCw7GmaIYWF4J5YxrJP1KELPORhd4Ir.pdf"
+  },
+  "6b28ce2502cc4f6e734a6199": {
+   "title": "ANALİZ- Haftanın Yıldızları - Haftalık Değerlendirme Notu (QNB Invest)",
+   "broker": "QNB Invest",
+   "date": "2026-12-21T09:58",
+   "url": "https://www.foreks.com/haber/detay/6b28ce2502cc4f6e734a6199/FRKS/tr/analiz-haftanin-yildizlari-haftalik-degerlendirme-notu-qnb-invest-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/c18a0771c2b34e3b89e9e51ed86e8e1e%40qnbinvest.com.tr/QNBI_Haftan%25C4%25B1n_Y%25C4%25B1ld%25C4%25B1zlar%25C4%25B1_21122026.pdf"
+  },
+  "6b28cff37db2bb6f7a2a7de0": {
+   "title": "ANALİZ- BIST50 Teknik Bülten (Aktif Yatırım)",
+   "broker": "Aktif Yatırım",
+   "date": "2026-12-21T10:06",
+   "url": "https://www.foreks.com/haber/detay/6b28cff37db2bb6f7a2a7de0/FRKS/tr/analiz-bist50-teknik-bulten-aktif-yatirim-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28d0027db2bb6f7a2a7de1": {
+   "title": "ANALİZ- Günlük Bülten (Aktif Yatırım)",
+   "broker": "Aktif Yatırım",
+   "date": "2026-12-21T10:06",
+   "url": "https://www.foreks.com/haber/detay/6b28d0027db2bb6f7a2a7de1/FRKS/tr/analiz-gunluk-bulten-aktif-yatirim-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28d01b02cc4f6e734a61cd": {
+   "title": "ANALİZ- BIST100 Haftalık Takip Listesi (Aktif Yatırım)",
+   "broker": "Aktif Yatırım",
+   "date": "2026-12-21T10:07",
+   "url": "https://www.foreks.com/haber/detay/6b28d01b02cc4f6e734a61cd/FRKS/tr/analiz-bist100-haftalik-takip-listesi-aktif-yatirim-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28d0a75623134edb2df93b": {
+   "title": "ANALİZ- Foreks Bülteni (Destek Yatırım)",
+   "broker": "Destek Yatırım",
+   "date": "2026-12-21T10:09",
+   "url": "https://www.foreks.com/haber/detay/6b28d0a75623134edb2df93b/FRKS/tr/analiz-foreks-bulteni-destek-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://www.destekyatirim.com/storage/pXXYYx3DbKXAjl6XtxrBsRH7IS48sOQLP4kvEMrH.pdf"
+  },
+  "6b28d0f25623134edb2df93e": {
+   "title": "ANALİZ- Uluslararası Piyasalar Bülteni (Deniz Yatırım)",
+   "broker": "Deniz Yatırım",
+   "date": "2026-12-21T10:10",
+   "url": "https://www.foreks.com/haber/detay/6b28d0f25623134edb2df93e/FRKS/tr/analiz-uluslararasi-piyasalar-bulteni-deniz-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://www.denizyatirim.com/Uploads/21_Aral_k_2026_Uluslararas__Piyasalar_B_lteni_15880.pdf"
+  },
+  "6b28d12902cc4f6e734a61dc": {
+   "title": "ANALİZ- Günlük Rapor (VakıfBank)",
+   "broker": "VakıfBank",
+   "date": "2026-12-21T10:11",
+   "url": "https://www.foreks.com/haber/detay/6b28d12902cc4f6e734a61dc/FRKS/tr/analiz-gunluk-rapor-vakifbank-21-12-26/",
+   "codes": [],
+   "file": "https://vbassets.vakifbank.com.tr/bireysel/yatirim/ekonomik-arastirmalar/gunluk-rapor-21122026.pdf"
+  },
+  "6b28d1355623134edb2df942": {
+   "title": "ANALİZ- Haftalık Bülten (Meksa Yatırım)",
+   "broker": "Meksa Yatırım",
+   "date": "2026-12-21T10:11",
+   "url": "https://www.foreks.com/haber/detay/6b28d1355623134edb2df942/FRKS/tr/analiz-haftalik-bulten-meksa-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/email-rapor/2026-12-21/aa6148b9f42d-haftal-k-b-lten-14.12.2026-18.12.2026.pdf"
+  },
+  "6b28d1575623134edb2df944": {
+   "title": "ANALİZ- Haftalık Katılım Fon Bülteni (Bizim Menkul)",
+   "broker": "Bizim Menkul",
+   "date": "2026-12-21T10:12",
+   "url": "https://www.foreks.com/haber/detay/6b28d1575623134edb2df944/FRKS/tr/analiz-haftalik-katilim-fon-bulteni-bizim-menkul-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/8a95c7d6e1c849b3a4bd4761d33e3bb0%40bmd.com.tr/BMD%2520Katilim%2520Fonlari%2520Bulteni%252021.12.2026.pdf"
+  },
+  "6b28d17a02cc4f6e734a61df": {
+   "title": "ANALİZ- Günlük Bülten (OYAK Yatırım)",
+   "broker": "OYAK Yatırım",
+   "date": "2026-12-21T10:12",
+   "url": "https://www.foreks.com/haber/detay/6b28d17a02cc4f6e734a61df/FRKS/tr/analiz-gunluk-bulten-oyak-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/64c4fd6cf94647ea8139b3f66b07a1f7_gunlukbulten20261221.pdf"
+  },
+  "6b28d18702cc4f6e734a61e3": {
+   "title": "ANALİZ- Hazine Bülteni (OYAK Yatırım)",
+   "broker": "OYAK Yatırım",
+   "date": "2026-12-21T10:13",
+   "url": "https://www.foreks.com/haber/detay/6b28d18702cc4f6e734a61e3/FRKS/tr/analiz-hazine-bulteni-oyak-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/2b9616b5876a413196a60132c612bd88_hazine-bulteni--211226.pdf"
+  },
+  "6b28d1995623134edb2df949": {
+   "title": "ANALİZ- Teknik Bülten (OYAK Yatırım)",
+   "broker": "OYAK Yatırım",
+   "date": "2026-12-21T10:13",
+   "url": "https://www.foreks.com/haber/detay/6b28d1995623134edb2df949/FRKS/tr/analiz-teknik-bulten-oyak-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/d5092b2b7e0d4445acb79765e88f2576_teknikbulten20261221.pdf"
+  },
+  "6b28d1a85623134edb2df94a": {
+   "title": "ANALİZ- Teknik Destek Direnç Tablosu (OYAK Yatırım)",
+   "broker": "OYAK Yatırım",
+   "date": "2026-12-21T10:13",
+   "url": "https://www.foreks.com/haber/detay/6b28d1a85623134edb2df94a/FRKS/tr/analiz-teknik-destek-direnc-tablosu-oyak-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/e8d2effa2bae4c028e3e5c4f23687b77_teknikdestekdirentablosu20261221.pdf"
+  },
+  "6b28d2015623134edb2df94b": {
+   "title": "ANALİZ- Devlet İç Borçlanma Senetleri Fiyat Bülteni (Gedik Yatırım)",
+   "broker": "Gedik Yatırım",
+   "date": "2026-12-21T10:15",
+   "url": "https://www.foreks.com/haber/detay/6b28d2015623134edb2df94b/FRKS/tr/analiz-devlet-ic-borclanma-senetleri-fiyat-bulteni-gedik-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/ccf60e9133d2472db52d022c4ec56b80_DIBSBulten2112202667fd7e52.pdf"
+  },
+  "6b28d2697db2bb6f7a2a7df6": {
+   "title": "ANALİZ- Özel Sektör Borçlanma Araçları Fiyat Bülteni (Gedik Yatırım)",
+   "broker": "Gedik Yatırım",
+   "date": "2026-12-21T10:16",
+   "url": "https://www.foreks.com/haber/detay/6b28d2697db2bb6f7a2a7df6/FRKS/tr/analiz-ozel-sektor-borclanma-araclari-fiyat-bulteni-gedik-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/1b46793ec0c3467cb453eae9a5df91d3_OSTBulten-2112202659c087f1.pdf"
+  },
+  "6b28d2935623134edb2df953": {
+   "title": "ANALİZ- Eurobond Fiyat Bülteni (Gedik Yatırım)",
+   "broker": "Gedik Yatırım",
+   "date": "2026-12-21T10:17",
+   "url": "https://www.foreks.com/haber/detay/6b28d2935623134edb2df953/FRKS/tr/analiz-eurobond-fiyat-bulteni-gedik-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/aed957e882374533b63fe72dda8adecc_EurobondBulten211226c1f24cb9.pdf"
+  },
+  "6b28d2ec7db2bb6f7a2a7dfa": {
+   "title": "ANALİZ- Sermaye Artırımları/Azaltımları ve Temettü Ödemeleri (İş Yatırım)",
+   "broker": "İş Yatırım",
+   "date": "2026-12-21T10:19",
+   "url": "https://www.foreks.com/haber/detay/6b28d2ec7db2bb6f7a2a7dfa/FRKS/tr/analiz-sermaye-artirimlari-azaltimlari-ve-temettu-odemeleri-is-yatirim-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28d5085623134edb2df968": {
+   "title": "ANALİZ- Günlük Forex Bülteni (Gedik Yatırım)",
+   "broker": "Gedik Yatırım",
+   "date": "2026-12-21T10:28",
+   "url": "https://www.foreks.com/haber/detay/6b28d5085623134edb2df968/FRKS/tr/analiz-gunluk-forex-bulteni-gedik-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-21/80661b782ccc456aaee45035b4722bf5_FXBulten21122026ee7f38bb.pdf"
+  },
+  "6b28dcfa5623134edb2df9b8": {
+   "title": "ANALİZ- FX Bülteni (Ziraat Yatırım)",
+   "broker": "Ziraat Yatırım",
+   "date": "2026-12-21T11:02",
+   "url": "https://www.foreks.com/haber/detay/6b28dcfa5623134edb2df9b8/FRKS/tr/analiz-fx-bulteni-ziraat-yatirim-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28e2397db2bb6f7a2a7e7a": {
+   "title": "ANALİZ- Haftalık Bülten (Türkiye Sigorta)",
+   "broker": "Türkiye Sigorta",
+   "date": "2026-12-21T11:24",
+   "url": "https://www.foreks.com/haber/detay/6b28e2397db2bb6f7a2a7e7a/FRKS/tr/analiz-haftalik-bulten-turkiye-sigorta-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/5513d9872b2747ab87fd7d3abfd4c563%40turkiyehayatemeklilik.com.tr/Haftal%25C4%25B1k_B%25C3%25BClten_21_Aral%25C4%25B1k-25_Aral%25C4%25B1k.pdf"
+  },
+  "6b28e2607db2bb6f7a2a7e7d": {
+   "title": "ANALİZ- Haftalık Görünüm: Dünya ve Türkiye (TSKB)",
+   "broker": "TSKB",
+   "date": "2026-12-21T11:25",
+   "url": "https://www.foreks.com/haber/detay/6b28e2607db2bb6f7a2a7e7d/FRKS/tr/analiz-haftalik-gorunum-dunya-ve-turkiye-tskb-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28e2c35623134edb2df9e5": {
+   "title": "ANALİZ- Haftanın Öne Çıkanları (Albaraka Türk)",
+   "broker": "Albaraka Türk",
+   "date": "2026-12-21T11:26",
+   "url": "https://www.foreks.com/haber/detay/6b28e2c35623134edb2df9e5/FRKS/tr/analiz-haftanin-one-cikanlari-albaraka-turk-21-12-26/",
+   "codes": [],
+   "file": "https://banknot.albaraka.com.tr//Documents/File/ReportFile/pdf_0_Haftanın Öne Çıkanları - 21 Aralık 2026.pdf"
+  },
+  "6b28e2d07db2bb6f7a2a7e82": {
+   "title": "ANALİZ- Günlük Küresel Piyasalar Raporu (Deniz Yatırım)",
+   "broker": "Deniz Yatırım",
+   "date": "2026-12-21T11:26",
+   "url": "https://www.foreks.com/haber/detay/6b28e2d07db2bb6f7a2a7e82/FRKS/tr/analiz-gunluk-kuresel-piyasalar-raporu-deniz-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://www.denizyatirim.com/Uploads/21_Aral_k_2026_G_nl_k_K_resel_Piyasalar_Raporu_15885.pdf"
+  },
+  "6b28e44402cc4f6e734a626b": {
+   "title": "ANALİZ- Uluslararası Piyasalar Bülteni (QNB Invest)",
+   "broker": "QNB Invest",
+   "date": "2026-12-21T11:33",
+   "url": "https://www.foreks.com/haber/detay/6b28e44402cc4f6e734a626b/FRKS/tr/analiz-uluslararasi-piyasalar-bulteni-qnb-invest-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28e46d7db2bb6f7a2a7e8f": {
+   "title": "ANALİZ- Dünya Borsaları (QNB Invest)",
+   "broker": "QNB Invest",
+   "date": "2026-12-21T11:33",
+   "url": "https://www.foreks.com/haber/detay/6b28e46d7db2bb6f7a2a7e8f/FRKS/tr/analiz-dunya-borsalari-qnb-invest-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28e47d5623134edb2df9f3": {
+   "title": "ANALİZ- Ekonomik Araştırmalar Bülten (Ziraat Bankası)",
+   "broker": "Ziraat Bankası",
+   "date": "2026-12-21T11:34",
+   "url": "https://www.foreks.com/haber/detay/6b28e47d5623134edb2df9f3/FRKS/tr/analiz-ekonomik-arastirmalar-bulten-ziraat-bankasi-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/9a1c65d9e45d4575881cedb317bdc661%40ziraatbank.com.tr/Ekonomik%2520Ara%25C5%259Ft%25C4%25B1rmalar%2520B%25C3%25BClten%252021.12.2026.pdf"
+  },
+  "6b28e49b5623134edb2df9f5": {
+   "title": "ANALİZ- Dünya ve Türkiye Ekonomisi Gelişmeler Özeti (Ziraat Bankası)",
+   "broker": "Ziraat Bankası",
+   "date": "2026-12-21T11:34",
+   "url": "https://www.foreks.com/haber/detay/6b28e49b5623134edb2df9f5/FRKS/tr/analiz-dunya-ve-turkiye-ekonomisi-gelismeler-ozeti-ziraat-bankasi-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/9a1c65d9e45d4575881cedb317bdc661%40ziraatbank.com.tr/D%25C3%25BCnya%2520ve%2520T%25C3%25BCrkiye%2520Ekonomisi%2520Geli%25C5%259Fmeler%2520%25C3%2596zeti%2520-%252021%2520Aral%25C4%25B1k%2520Haftas%25C4%25B1.pdf"
+  },
+  "6b28ecb15623134edb2dfa2c": {
+   "title": "ANALİZ- Haftalık Rapor (VakıfBank)",
+   "broker": "VakıfBank",
+   "date": "2026-12-21T12:09",
+   "url": "https://www.foreks.com/haber/detay/6b28ecb15623134edb2dfa2c/FRKS/tr/analiz-haftalik-rapor-vakifbank-21-12-26/",
+   "codes": [],
+   "file": "https://vbassets.vakifbank.com.tr/bireysel/yatirim/ekonomik-arastirmalar/vakifbank-haftalik-rapor-21122026.pdf"
+  },
+  "6b28edf77db2bb6f7a2a7ed1": {
+   "title": "ANALİZ- 14-18 Aralık 2026 Haftası Tarım Ürünleri Piyasası Bülteni (TÜRİB)",
+   "broker": "TÜRİB",
+   "date": "2026-12-21T12:14",
+   "url": "https://www.foreks.com/haber/detay/6b28edf77db2bb6f7a2a7ed1/FRKS/tr/analiz-14-18-aralik-2026-haftasi-tarim-urunleri-piyasasi-bulteni-turib-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28ef655623134edb2dfa39": {
+   "title": "ANALİZ- Petrokimya Marjı Değerlendirmesi (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-21T12:20",
+   "url": "https://www.foreks.com/haber/detay/6b28ef655623134edb2dfa39/FRKS/tr/analiz-petrokimya-marji-degerlendirmesi-ahlatci-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179784329688.186918.2239446980041324300%40ahlatciyatirim.com.tr/Petrokimya%2520Marji%2520Degerlendirmesi%2520-%252021.12.2026.pdf"
+  },
+  "6b28ef815623134edb2dfa3b": {
+   "title": "ANALİZ- Forex Bülteni (QNB Invest)",
+   "broker": "QNB Invest",
+   "date": "2026-12-21T12:21",
+   "url": "https://www.foreks.com/haber/detay/6b28ef815623134edb2dfa3b/FRKS/tr/analiz-forex-bulteni-qnb-invest-21-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b28f84502cc4f6e734a62e4": {
+   "title": "ANALİZ- Gün İçi Endeks Değerlendirme ve Teknik Analiz Raporu (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-21T12:58",
+   "url": "https://www.foreks.com/haber/detay/6b28f84502cc4f6e734a62e4/FRKS/tr/analiz-gun-ici-endeks-degerlendirme-ve-teknik-analiz-raporu-ahlatci-yatirim-21-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179784674796.186918.7577632898169985232%40ahlatciyatirim.com.tr/Gun%2520Ici%2520Endeks%2520Degerlendirme%2520Raporu%2520-%252021.12.2026.pdf"
   }
  },
  "ideas": {
@@ -21590,6 +22402,261 @@
      "targets": [
       79.5,
       80.2
+     ],
+     "supports": []
+    }
+   ]
+  },
+  "6b28c2155623134edb2df8b7": {
+   "date": "2026-12-21",
+   "broker": "Phillip Capital",
+   "title": "ANALİZ- Hisse Önerileri ve Günlük Bülten (PhillipCapital)",
+   "url": "https://www.foreks.com/haber/detay/6b28c2155623134edb2df8b7/FRKS/tr/analiz-hisse-onerileri-ve-gunluk-bulten-phillipcapital-21-12-26/",
+   "rows": [
+    {
+     "code": "TCELL",
+     "entry": 82.55,
+     "stop": 81.1,
+     "targets": [
+      85.35
+     ],
+     "supports": []
+    }
+   ]
+  },
+  "6b28c3a85623134edb2df8d2": {
+   "date": "2026-12-21",
+   "broker": "Şeker Yatırım",
+   "title": "ANALİZ- Teknik Bülten (Şeker Yatırım)",
+   "url": "https://www.foreks.com/haber/detay/6b28c3a85623134edb2df8d2/FRKS/tr/analiz-teknik-bulten-seker-yatirim-21-12-26/",
+   "rows": [
+    {
+     "code": "EKGYO",
+     "since": "2026-12-21",
+     "entry": 15.17,
+     "side": "AL",
+     "targets": [
+      15.55
+     ],
+     "stop": 14.79,
+     "supports": [],
+     "status": "açık"
+    },
+    {
+     "code": "GARAN",
+     "since": "2026-12-21",
+     "entry": 139.8,
+     "side": "AL",
+     "targets": [
+      143.3
+     ],
+     "stop": 136.3,
+     "supports": [],
+     "status": "açık"
+    },
+    {
+     "code": "KCHOL",
+     "since": "2026-12-21",
+     "entry": 181.1,
+     "side": "AL",
+     "targets": [
+      185.7
+     ],
+     "stop": 176.5,
+     "supports": [],
+     "status": "açık"
+    },
+    {
+     "code": "AKBNK",
+     "since": "2026-12-18",
+     "entry": 57.0,
+     "side": "AL",
+     "targets": [
+      58.45
+     ],
+     "stop": 55.55,
+     "supports": [],
+     "status": "açık"
+    },
+    {
+     "code": "ENKAI",
+     "since": "2026-12-18",
+     "entry": 77.9,
+     "side": "AL",
+     "targets": [
+      79.85
+     ],
+     "stop": 75.95,
+     "supports": [],
+     "status": "açık"
+    },
+    {
+     "code": "KORDS",
+     "since": "2026-12-18",
+     "entry": 2.24,
+     "side": "AL",
+     "targets": [
+      2.3
+     ],
+     "stop": 2.18,
+     "supports": [],
+     "status": "açık"
+    },
+    {
+     "code": "AYGAZ",
+     "since": "2026-12-17",
+     "entry": 231.8,
+     "side": "AL",
+     "targets": [
+      237.6
+     ],
+     "stop": 226.0,
+     "supports": [],
+     "status": "kapalı",
+     "exit": 237.6,
+     "result": 2.5
+    },
+    {
+     "code": "CCOLA",
+     "since": "2026-12-17",
+     "entry": 79.45,
+     "side": "AL",
+     "targets": [
+      81.45
+     ],
+     "stop": 77.45,
+     "supports": [],
+     "status": "açık"
+    },
+    {
+     "code": "TRGYO",
+     "since": "2026-12-17",
+     "entry": 80.85,
+     "side": "AL",
+     "targets": [
+      82.9
+     ],
+     "stop": 78.8,
+     "supports": [],
+     "status": "kapalı",
+     "exit": 82.9,
+     "result": 2.5
+    },
+    {
+     "code": "AEFES",
+     "since": "2026-12-16",
+     "entry": 15.46,
+     "side": "AL",
+     "targets": [
+      15.85
+     ],
+     "stop": 15.07,
+     "supports": [],
+     "status": "kapalı",
+     "exit": 15.07,
+     "result": -2.5
+    },
+    {
+     "code": "ENJSA",
+     "since": "2026-12-16",
+     "entry": 101.3,
+     "side": "AL",
+     "targets": [
+      103.9
+     ],
+     "stop": 98.75,
+     "supports": [],
+     "status": "kapalı",
+     "exit": 103.9,
+     "result": 2.6
+    },
+    {
+     "code": "ISDMR",
+     "since": "2026-12-16",
+     "entry": 51.6,
+     "side": "AL",
+     "targets": [
+      52.9
+     ],
+     "stop": 50.3,
+     "supports": [],
+     "status": "kapalı",
+     "exit": 51.5,
+     "result": -0.2
+    }
+   ]
+  },
+  "6b28c68b7db2bb6f7a2a7d8b": {
+   "date": "2026-12-21",
+   "broker": "Anadolu Yatırım",
+   "title": "ANALİZ- Teknik Analiz Bülteni (Anadolu Yatırım)",
+   "url": "https://www.foreks.com/haber/detay/6b28c68b7db2bb6f7a2a7d8b/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-21-12-26/",
+   "rows": [
+    {
+     "code": "ASELS",
+     "entry": 350.0,
+     "stop": 342.0,
+     "targets": [
+      360.0,
+      367.0
+     ],
+     "supports": []
+    },
+    {
+     "code": "ASTOR",
+     "entry": 159.5,
+     "stop": 156.0,
+     "targets": [
+      164.5,
+      168.0
+     ],
+     "supports": []
+    },
+    {
+     "code": "GLRMK",
+     "entry": 114.5,
+     "stop": 112.0,
+     "targets": [
+      117.4,
+      119.9
+     ],
+     "supports": []
+    }
+   ]
+  },
+  "6b28c95302cc4f6e734a6179": {
+   "date": "2026-12-21",
+   "broker": "Yapı Kredi Yatırım",
+   "title": "ANALİZ- ANALİZ- Teknik Analiz/Hisse Senedi Önerisi - FROTO \"AL\" (Yapı Kredi Yatırım)",
+   "url": "https://www.foreks.com/haber/detay/6b28c95302cc4f6e734a6179/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-froto-al-yapi-kredi-yatirim-21-12-26/",
+   "rows": [
+    {
+     "code": "FROTO",
+     "entry": 63.15,
+     "stop": 60.0,
+     "targets": [
+      66.0,
+      68.0,
+      72.0
+     ],
+     "supports": []
+    }
+   ]
+  },
+  "6b28c9b07db2bb6f7a2a7d9a": {
+   "date": "2026-12-21",
+   "broker": "Yapı Kredi Yatırım",
+   "title": "ANALİZ- ANALİZ- Teknik Analiz/Hisse Senedi Önerisi - ASELS \"AL\" (Yapı Kredi Yatırım)",
+   "url": "https://www.foreks.com/haber/detay/6b28c9b07db2bb6f7a2a7d9a/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-asels-al-yapi-kredi-yatirim-21-12-26/",
+   "rows": [
+    {
+     "code": "ASELS",
+     "entry": 354.25,
+     "stop": 340.0,
+     "targets": [
+      360.0,
+      380.0,
+      410.0
      ],
      "supports": []
     }

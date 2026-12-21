@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-21T06:35+03:00",
- "asOf": "2026-12-18",
+ "generatedAt": "2026-12-21T12:56+03:00",
+ "asOf": "2026-12-21",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1126
+  "records": 1140
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -28477,6 +28477,342 @@
    "targets": [
     "EUHOL"
    ]
+  },
+  "1713982": {
+   "codes": [
+    "OZKGY"
+   ],
+   "published": "2026-12-21T08:58",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713982",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 55000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 53.57,
+     "endPct": 53.58
+    }
+   ],
+   "who": "AHMET AKBALIK",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "18/12/2026 - 18/12/2026 tarihinde ÖZAK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 10,53 - 10,57 TL fiyat aralığından 55.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ÖZAK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 18/12/2026 tarihi itibariyle %53,5833 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 10.57,
+   "offExchange": false
+  },
+  "1713983": {
+   "codes": [
+    "KMPUR"
+   ],
+   "published": "2026-12-21T08:58",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713983",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 400000.0,
+     "sell": 0.0,
+     "start": 182902422.0,
+     "end": 183302422.0,
+     "startPct": 37.62,
+     "endPct": 37.7
+    }
+   ],
+   "who": "YUDA LEON MİZRAHİ",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "18.12.2026 tarihinde Kimteks Poliüretan Sanayi ve Ticaret A.Ş. payları ile ilgili olarak ortalama 10,49 TL fiyattan 400.000 adet hisse alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Kimteks Poliüretan Sanayi ve Ticaret A.Ş. sermayesindeki paylarım 18.12.2026 tarihi itibarıyla %37,70 sınırına ulaşmıştır.",
+   "price": 10.49,
+   "offExchange": false
+  },
+  "1713984": {
+   "codes": [
+    "KRPLS"
+   ],
+   "published": "2026-12-21T08:58",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713984",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 351175.0,
+     "sell": 0.0,
+     "start": 7579518.0,
+     "end": 7930693.0,
+     "startPct": 4.34,
+     "endPct": 4.54
+    }
+   ],
+   "who": "KOROZO DIŞ TİCARET ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "18/12/2026 - 18/12/2026 tarihinde KOROPLAST TEMİZLİK AMBALAJ ÜRÜNLERİ SANAYİ VE DIŞ TİCARET A.Ş. payları ile ilgili olarak 11,24 - 11,59 TL fiyat aralığından 351.175 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca /ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KOROPLAST TEMİZLİK AMBALAJ ÜRÜNLERİ SANAYİ VE DIŞ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 18/12/2026 tarihi itibariyle %4,54 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 11.59,
+   "offExchange": false
+  },
+  "1713987": {
+   "codes": [
+    "TKFEN"
+   ],
+   "published": "2026-12-21T09:04",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713987",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 45000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 43.17,
+     "endPct": 43.18
+    }
+   ],
+   "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
+   "role": "Kurum Muhasebe Müdürü",
+   "text": "18/12/2026 – 18/12/2026 Tarihinde Tekfen Holding A.Ş. payları ile ilgili olarak 183,50 TL fiyat ile toplam 45.000 adet pay karşılığı 8.257.500,00 TL tutarında alış işlemi gerçekleştirilmiştir. Bu işlemle birlikte, Tekfen Holding A.Ş. sermayesindeki doğrudan payımız 18/12 /2026 tarihi itibarıyla %0,3842’ye ulaşmıştır. Sermayesinin çoğunluğu Kurumumuza ait olan ON Investment B.V.’nin Tekfen Holding A.Ş. sermayesinde sahip olduğu %42,81 oranındaki paylar da dikkate alındığında, Kurumumuzun doğrudan ve dolaylı pay sahipliği oranı % 43,18’ye, toplam pay adedi ise 159.766.560,24’e ulaşmıştır. İşbu a",
+   "price": 183.5,
+   "offExchange": false
+  },
+  "1713990": {
+   "codes": [
+    "EFOR"
+   ],
+   "published": "2026-12-21T09:07",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713990",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 1545323.0,
+     "sell": 0.0,
+     "start": 430974873.0,
+     "end": 432520196.0,
+     "startPct": 19.79,
+     "endPct": 19.86
+    }
+   ],
+   "who": "EFOR HOLDİNG ANONİM ŞİRKETİ",
+   "role": "MALİ İŞLER DİREKTÖRÜ",
+   "text": "18/12/2026 - 18/12/2026 tarihinde EFOR YATIRIM SANAYİ TİCARET A.Ş. payları ile ilgili olarak 12,78 - 14,20 TL fiyat aralığından 1.545.323 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte EFOR YATIRIM SANAYİ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 18/12/2026 tarihi itibariyle %19,86 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 14.2,
+   "offExchange": false
+  },
+  "1713992": {
+   "codes": [
+    "DAGI"
+   ],
+   "published": "2026-12-21T09:09",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713992",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 45000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 51.12,
+     "endPct": 51.13
+    }
+   ],
+   "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "18.12.2026 tarihinde DAGI payları ile ilgili olarak 4,50 - 4,52 TL fiyat aralığından 45.000 TL toplam nominal tutarlı alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte DAGI sermayesindeki paylarım/oy haklarım 18.12.2026 tarihi itibariyle %51,13 sınırına ulaşmıştır.",
+   "price": 4.52,
+   "offExchange": false
+  },
+  "1713993": {
+   "codes": [
+    "SANEL"
+   ],
+   "published": "2026-12-21T09:11",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713993",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 39244.0,
+     "sell": 0.0,
+     "start": 3803863.0,
+     "end": 3843107.0,
+     "startPct": 20.84,
+     "endPct": 21.05
+    }
+   ],
+   "who": "ALİ YILDIRIM",
+   "role": "Yönetim Kurulu Üyesi",
+   "text": "18/12/2026 - 18/12/2026 tarihinde SAN-EL MÜHENDİSLİK ELEKTRİK TAAHHÜT SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 28,16 - 30 TL fiyat aralığından 39.244 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte SAN-EL MÜHENDİSLİK ELEKTRİK TAAHHÜT SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 18/12/2026 tarihi itibariyle %21,0519 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 30.0,
+   "offExchange": false
+  },
+  "1713994": {
+   "codes": [
+    "KOCMT"
+   ],
+   "published": "2026-12-21T09:11",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713994",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 1500000.0,
+     "sell": 0.0,
+     "start": 27350380.0,
+     "end": 28850380.0,
+     "startPct": 1.09,
+     "endPct": 1.15
+    }
+   ],
+   "who": "MNK GİRİŞİM HOLDİNG ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "18.12.2026 tarihinde KOCMT payları ile ilgili olarak 1,95 - 1,96 TL fiyat aralığından 1.500.000 TL toplam nominal tutarlı alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KOCMT sermayesindeki paylarım/oy haklarım 18.12.2026 tarihi itibariyle %1,15 sınırına ulaşmıştır.",
+   "price": 1.96,
+   "offExchange": false
+  },
+  "1713995": {
+   "codes": [
+    "ASGYO"
+   ],
+   "published": "2026-12-21T09:12",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713995",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 130949.0,
+     "sell": 0.0,
+     "start": 338264176.0,
+     "end": 338395125.0,
+     "startPct": 51.33,
+     "endPct": 51.35
+    }
+   ],
+   "who": "ABDULKADİR KONUKOĞLU",
+   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "text": "18/12/2026 - 18/12/2026 tarihinde ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 8,12 - 8,16 TL fiyat aralığından 130.949 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 18/12/2026 tarihi itibariyle %51,35 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 8.16,
+   "offExchange": false
+  },
+  "1713996": {
+   "codes": [
+    "LXGYO"
+   ],
+   "published": "2026-12-21T09:14",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713996",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 95000.0,
+     "sell": 0.0,
+     "start": 37675559.0,
+     "end": 37770559.0,
+     "startPct": 11.42,
+     "endPct": 11.45
+    }
+   ],
+   "who": "ALİ KHALIL",
+   "role": "Yönetim Kurulu Üyesi",
+   "text": "18/12/2026 - 18/12/2026 tarihinde LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 5,000 - 5,100 TL fiyat aralığından 95.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 18/12/2026 tarihi itibariyle %11,45 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 5.1,
+   "offExchange": false
+  },
+  "1714001": {
+   "codes": [
+    "LIDER"
+   ],
+   "published": "2026-12-21T09:14",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1714001",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 0.0,
+     "sell": 4006398.0,
+     "start": 627431398.0,
+     "end": 623425000.0,
+     "startPct": 76.05,
+     "endPct": 75.57
+    }
+   ],
+   "who": "METİN BAROKAS",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "18/12/2026 - 18/12/2026 tarihinde LDR TURİZM A.Ş. payları ile ilgili olarak 5,19 - 5,58 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 4.006.398 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LDR TURİZM A.Ş. sermayesindeki paylarım/oy haklarım 18/12/2026 tarihi itibariyle %85,12 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 5.58,
+   "offExchange": false
+  },
+  "1714002": {
+   "codes": [
+    "LXGYO"
+   ],
+   "published": "2026-12-21T09:15",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1714002",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 186113.0,
+     "sell": 0.0,
+     "start": 63061565.0,
+     "end": 63247678.0,
+     "startPct": 19.11,
+     "endPct": 19.17
+    }
+   ],
+   "who": "CEMAL SÜLEYMAN",
+   "role": "Yönetim Kurulu Başkan Vekili",
+   "text": "18/12/2026 - 18/12/2026 tarihinde LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 4,97 - 5,10 TL fiyat aralığından 186.113 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 18/12/2026 tarihi itibariyle %19,17 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 5.1,
+   "offExchange": false
+  },
+  "1714020": {
+   "codes": [
+    "MAGEN"
+   ],
+   "published": "2026-12-21T09:59",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1714020",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 0.0,
+     "sell": 188696633.0,
+     "start": null,
+     "end": null,
+     "startPct": 9.28,
+     "endPct": 2.89
+    }
+   ],
+   "who": "YUSUF ŞENEL",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "18/12/2026 - 18/12/2026 tarihinde MARGÜN ENERJİ ÜRETİM SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 1,97 - 3,22 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 188.696.633 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte MARGÜN ENERJİ ÜRETİM SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 18/12 /2026 tarihi itibariyle %2,89 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 3.22,
+   "offExchange": false
+  },
+  "1714145": {
+   "codes": [
+    "BALSU"
+   ],
+   "published": "2026-12-21T11:30",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1714145",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-18",
+     "buy": 1445015.0,
+     "sell": 0.0,
+     "start": 8585000.0,
+     "end": 10030015.0,
+     "startPct": 0.77,
+     "endPct": 0.9
+    }
+   ],
+   "who": "CUNEYD ZAPSU DANIŞMANLIK ANONİM ŞİRKETİ",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "18.12.2026 tarihinde BALSU GIDA SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 6,20 - 6,69 TL fiyat aralığından 1.445.015,00 TL toplam nominal tutarlı borsadan alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BALSU GIDA SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım /oy haklarım 18.12.2026 tarihi itibariyle %0,90 / %0,52 oranına ulaşmıştır.",
+   "price": 6.69,
+   "offExchange": false
   }
  }
 }
