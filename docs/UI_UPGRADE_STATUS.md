@@ -243,6 +243,8 @@ after the first CI smc run (Monday's close duty); until then the intraday interv
   refreshed a few times a day. Market map legend counts the companies on the close basis when delayed prices exist.
 - Open from the review: the weekly line is not cut at a break (the B mark and the return table state the jump); the
   52-week price line spaces points by index, so a missing week is not shown as a gap.
+- Released 20261221-104604 (undo `bash research/rollback.sh 20261221-104604`); live smoke passed, sw.js `bilanco-v22`,
+  606 live rows carry `rep.first`.
 
 ### Next, in order
 1. Phase 4: company research layout review.
