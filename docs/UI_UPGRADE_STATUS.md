@@ -330,6 +330,7 @@ wording on a real reader is still to be heard.
 - Chart: the interval and indicator menus are named ("Tüm mum aralıkları", "Göstergeler, 1 açık"; the interval
   button says the current one, "Mum aralığı: Aylık mum").
 - Tests: heatmap.test (summary), snapshot.test (pause markup), smoke (palette count). sw v28.
+- Released 20261221-213044; live smoke passed; names re-read live. Rollback `bash research/rollback.sh 20261221-213044`.
 
 ### Next, in order
 1. Hear the snapshot, palette and map on NVDA or VoiceOver (owner's device), adjust wording if needed.

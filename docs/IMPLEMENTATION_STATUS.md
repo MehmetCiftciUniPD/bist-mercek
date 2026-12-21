@@ -1719,3 +1719,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - Released 20261221-200005 (chart canvas named, focus ring; sw v26); live smoke passed after the smoke pages blocked service workers (a worker fetch skips page.route); intraday 1G/15dk live; rollback `bash research/rollback.sh 20261221-200005`.
 - Released 20261221-203959 (chart footer shows the dates on screen; sw v27); live smoke passed; rollback `bash research/rollback.sh 20261221-203959`.
 - Round 2026-12-21 21:21 UTC: health 33/34, analyses runs green. Screen-reader pass (accessibility tree): palette count announced, map text summary, heading and star names, change sign, snapshot pauses, chart menu names.
+- Released 20261221-213044 (screen-reader pass; sw v28); live smoke passed; rollback `bash research/rollback.sh 20261221-213044`.
