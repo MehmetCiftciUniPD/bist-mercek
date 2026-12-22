@@ -23,8 +23,10 @@ git push -q origin "$(git rev-parse origin/main):refs/heads/rollback/main-$stamp
 echo "rollback points: rollback/main-$stamp rollback/pages-$stamp"
 git checkout -q "$branch"
 git merge -q origin/main -m "Merge main into $branch before release" || { echo "Merge conflict: resolve on $branch, then rerun." >&2; exit 1; }
-python3 -m py_compile research/*.py
-python3 -m pytest -q tests
+PY=python3
+"$PY" -c "import sys" >/dev/null 2>&1 || PY=python
+"$PY" -m py_compile research/*.py
+"$PY" -m pytest -q tests
 node tests/frontend/valuation.test.cjs
 node tests/frontend/strategy.test.cjs
 node tests/frontend/scenario.test.cjs
@@ -40,14 +42,15 @@ node tests/frontend/heatmap.test.cjs
 node tests/frontend/provenance.test.cjs
 node tests/frontend/screens.test.cjs
 node tests/frontend/snapshot.test.cjs
+node tests/frontend/timeline.test.cjs
 node tests/frontend/indicators.test.cjs
 node tests/frontend/egitim.test.cjs
 node tests/frontend/filters.test.cjs
 node tests/frontend/freshness.test.cjs
 # Frontend smoke test on the site about to be published (skipped only when Playwright is absent).
-python3 research/site.py >/dev/null
+"$PY" research/site.py >/dev/null
 if node -e "require('playwright')" 2>/dev/null; then
-  python3 -m http.server 8798 -d site/dist >/dev/null 2>&1 & server=$!
+  "$PY" -m http.server 8798 -d site/dist >/dev/null 2>&1 & server=$!
   sleep 1
   if ! BASE_URL=http://127.0.0.1:8798 node tests/frontend/smoke.cjs; then
     kill $server; echo "Frontend smoke test failed: nothing was released." >&2; exit 1
