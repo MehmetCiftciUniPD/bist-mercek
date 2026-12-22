@@ -1724,3 +1724,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - Round 2026-12-22 03:21 UTC (health only; no release): health 33/34 (CNBC-e late at the publisher); nightly run 02:52 UTC in progress, no failed step; open items still blocked (2027 holiday notice not published, ABD-repo items, owner's screen-reader listen, Saturday run).
 - Round 2026-12-22 06:21 UTC (health only; no release): health 33/34 (CNBC-e late at the publisher); nightly run 02:52 UTC passed (1 h 24 min) and republished; live smoke passed on sw v28. Open items still blocked as at 03:21.
 - Round 2026-12-22 09:21 UTC (health only; no release): health 33/34 (CNBC-e late at the publisher); morning run 09:14 UTC in progress; open items still blocked as at 03:21.
+- Round 2026-12-22 12:21 UTC (health only; no release): health 33/34 (CNBC-e late at the publisher); morning run 09:14 UTC passed (48 min); open items still blocked as at 03:21.
