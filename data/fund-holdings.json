@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-22T07:02+03:00",
+ "generatedAt": "2026-12-22T12:44+03:00",
  "asOf": "2026-12-22",
  "sources": [
   "fonoloji.com SPK tasfiye listesi (fon portföy raporları)"
@@ -15,9 +15,9 @@
   "Fonların portföy raporlarına dayanan tahmini lotlar; rapor dönemi reports alanındadır."
  ],
  "source": "https://fonoloji.com/spk-tasfiye",
- "sourceUpdated": "22 Aralık 2026 06:31",
+ "sourceUpdated": "22 Aralık 2026 12:35",
  "reports": "Eyl 2026 – 4 Eki 2026",
- "fetchedAt": "2026-12-22T07:02+03:00",
+ "fetchedAt": "2026-12-22T12:44+03:00",
  "note": "Fonların portföy raporlarına dayanan tahmini lotlar. 'capital' şirket sermayesindeki pay (%), 'floatRatio' fonların lotunun fiili dolaşımdaki paylara oranı (%, 100'ü geçebilir).",
  "companies": {
   "IEYHO": {
@@ -26,7 +26,7 @@
    "funds": 1,
    "capital": 15.0,
    "floatRatio": 51.0,
-   "value": 624800000
+   "value": 588800000
   },
   "ISKPL": {
    "name": "Işık Plastik Sanayi ve Dış Ticaret Pazarlama A.Ş.",
@@ -34,7 +34,7 @@
    "funds": 2,
    "capital": 10.4,
    "floatRatio": 31.0,
-   "value": 386100000
+   "value": 376800000
   },
   "DAGI": {
    "name": "Dagi Giyim Sanayi ve Ticaret A.Ş.",
@@ -42,7 +42,7 @@
    "funds": 1,
    "capital": 2.5,
    "floatRatio": 8.9,
-   "value": 46900000
+   "value": 46400000
   },
   "EKSUN": {
    "name": "Eksun Gıda Tarım Sanayi ve Ticaret A.Ş.",
@@ -50,7 +50,7 @@
    "funds": 2,
    "capital": 1.8,
    "floatRatio": 8.0,
-   "value": 38700000
+   "value": 37700000
   },
   "YUNSA": {
    "name": "Yünsa Yünlü Sanayi ve Ticaret A.Ş.",
@@ -58,7 +58,7 @@
    "funds": 2,
    "capital": 1.7,
    "floatRatio": 4.1,
-   "value": 49500000
+   "value": 48800000
   },
   "PCILT": {
    "name": "Pc İletişim ve Medya Hizmetleri Sanayi Ticaret A.Ş.",
@@ -66,7 +66,7 @@
    "funds": 1,
    "capital": 1.0,
    "floatRatio": 3.5,
-   "value": 34200000
+   "value": 33000000
   },
   "METEN": {
    "name": "Metgün Enerji Yatırımları A.Ş.",
@@ -74,7 +74,7 @@
    "funds": 1,
    "capital": 0.95,
    "floatRatio": 7.7,
-   "value": 121800000
+   "value": 120700000
   },
   "ARDYZ": {
    "name": "Ard Grup Bilişim Teknolojileri A.Ş.",
@@ -82,7 +82,7 @@
    "funds": 1,
    "capital": 0.49,
    "floatRatio": 1.2,
-   "value": 74600000
+   "value": 71900000
   },
   "KOCMT": {
    "name": "Koç Metalurji A.Ş.",
@@ -90,7 +90,7 @@
    "funds": 5,
    "capital": 0.4,
    "floatRatio": 1.8,
-   "value": 19600000
+   "value": 19300000
   },
   "ORZAX": {
    "name": "Orzaks İlaç ve Kimya Sanayi Ticaret A.Ş.",
@@ -98,7 +98,7 @@
    "funds": 1,
    "capital": 0.21,
    "floatRatio": 1.5,
-   "value": 47100000
+   "value": 45800000
   },
   "EKGYO": {
    "name": "Emlak Konut Gayrimenkul Yatırım Ortaklığı A.Ş.",
@@ -106,7 +106,7 @@
    "funds": 8,
    "capital": 0.14,
    "floatRatio": 0.3,
-   "value": 78400000
+   "value": 76600000
   },
   "PGSUS": {
    "name": "Pegasus Hava Taşımacılığı A.Ş.",
@@ -114,7 +114,7 @@
    "funds": 4,
    "capital": 0.1,
    "floatRatio": 0.2,
-   "value": 89300000
+   "value": 88900000
   },
   "ULKER": {
    "name": "Ülker Bisküvi Sanayi A.Ş.",
@@ -122,7 +122,7 @@
    "funds": 3,
    "capital": 0.1,
    "floatRatio": 0.2,
-   "value": 21400000
+   "value": 20800000
   },
   "BIGEN": {
    "name": "Birleşim Grup Enerji Yatırımları A.Ş.",
@@ -130,7 +130,7 @@
    "funds": 1,
    "capital": 0.1,
    "floatRatio": 0.5,
-   "value": 18300000
+   "value": 18900000
   },
   "SAHOL": {
    "name": "Hacı Ömer Sabancı Holding A.Ş.",
@@ -138,7 +138,7 @@
    "funds": 9,
    "capital": 0.09,
    "floatRatio": 0.2,
-   "value": 147400000
+   "value": 145700000
   },
   "KRDMD": {
    "name": "Kardemir Karabük Demir Çelik Sanayi ve Ticaret A.Ş.",
@@ -146,7 +146,7 @@
    "funds": 4,
    "capital": 0.07,
    "floatRatio": 0.1,
-   "value": 20500000
+   "value": 20200000
   },
   "AKBNK": {
    "name": "Akbank T.a.ş.",
@@ -154,7 +154,7 @@
    "funds": 8,
    "capital": 0.06,
    "floatRatio": 0.1,
-   "value": 175400000
+   "value": 173800000
   },
   "YKBNK": {
    "name": "Yapı ve Kredi Bankası A.Ş.",
@@ -162,7 +162,7 @@
    "funds": 9,
    "capital": 0.06,
    "floatRatio": 0.2,
-   "value": 154700000
+   "value": 154300000
   },
   "SASA": {
    "name": "Sasa Polyester Sanayi A.Ş.",
@@ -170,7 +170,7 @@
    "funds": 3,
    "capital": 0.06,
    "floatRatio": 0.1,
-   "value": 40000000
+   "value": 39100000
   },
   "PETKM": {
    "name": "Petkim Petrokimya Holding A.Ş.",
@@ -178,7 +178,7 @@
    "funds": 3,
    "capital": 0.06,
    "floatRatio": 0.1,
-   "value": 20600000
+   "value": 20400000
   },
   "TCELL": {
    "name": "Turkcell İletişim Hizmetleri A.Ş.",
@@ -186,7 +186,7 @@
    "funds": 5,
    "capital": 0.05,
    "floatRatio": 0.1,
-   "value": 83200000
+   "value": 81600000
   },
   "MGROS": {
    "name": "Migros Ticaret A.Ş.",
@@ -194,7 +194,7 @@
    "funds": 3,
    "capital": 0.05,
    "floatRatio": 0.1,
-   "value": 37800000
+   "value": 37000000
   },
   "SELEC": {
    "name": "Selçuk Ecza Deposu Ticaret ve Sanayi A.Ş.",
@@ -202,7 +202,7 @@
    "funds": 2,
    "capital": 0.05,
    "floatRatio": 0.4,
-   "value": 33400000
+   "value": 32200000
   },
   "TAVHL": {
    "name": "Tav Havalimanları Holding A.Ş.",
@@ -210,7 +210,7 @@
    "funds": 3,
    "capital": 0.04,
    "floatRatio": 0.1,
-   "value": 41000000
+   "value": 40700000
   },
   "ALARK": {
    "name": "Alarko Holding A.Ş.",
@@ -226,7 +226,7 @@
    "funds": 8,
    "capital": 0.03,
    "floatRatio": 0.1,
-   "value": 141700000
+   "value": 140300000
   },
   "ISCTR": {
    "name": "Türkiye İş Bankası A.Ş.",
@@ -234,7 +234,7 @@
    "funds": 7,
    "capital": 0.03,
    "floatRatio": 0.1,
-   "value": 83900000
+   "value": 83600000
   },
   "TTKOM": {
    "name": "Türk Telekomünikasyon A.Ş.",
@@ -242,7 +242,7 @@
    "funds": 4,
    "capital": 0.03,
    "floatRatio": 0.2,
-   "value": 40000000
+   "value": 38900000
   },
   "SISE": {
    "name": "Türkiye Şişe ve Cam Fabrikaları A.Ş.",
@@ -250,7 +250,7 @@
    "funds": 5,
    "capital": 0.03,
    "floatRatio": 0.1,
-   "value": 31300000
+   "value": 30500000
   },
   "AKSEN": {
    "name": "Aksa Enerji Üretim A.Ş.",
@@ -258,7 +258,7 @@
    "funds": 3,
    "capital": 0.03,
    "floatRatio": 0.1,
-   "value": 21800000
+   "value": 22100000
   },
   "KTLEV": {
    "name": "Katılımevim Tasarruf Finansman A.Ş.",
@@ -266,7 +266,7 @@
    "funds": 1,
    "capital": 0.03,
    "floatRatio": 0.1,
-   "value": 20300000
+   "value": 21700000
   },
   "TUPRS": {
    "name": "Tüpraş-Türkiye Petrol Rafinerileri A.Ş.",
@@ -274,7 +274,7 @@
    "funds": 7,
    "capital": 0.02,
    "floatRatio": 0.0,
-   "value": 110900000
+   "value": 111400000
   },
   "TOASO": {
    "name": "Tofaş Türk Otomobil Fabrikası A.Ş.",
@@ -282,7 +282,7 @@
    "funds": 3,
    "capital": 0.02,
    "floatRatio": 0.1,
-   "value": 35100000
+   "value": 34800000
   },
   "ENJSA": {
    "name": "Enerjisa Enerji A.Ş.",
@@ -290,7 +290,7 @@
    "funds": 3,
    "capital": 0.02,
    "floatRatio": 0.1,
-   "value": 29700000
+   "value": 29600000
   },
   "BIMAS": {
    "name": "Bim Birleşik Mağazalar A.Ş.",
@@ -298,7 +298,7 @@
    "funds": 6,
    "capital": 0.01,
    "floatRatio": 0.0,
-   "value": 41900000
+   "value": 41500000
   },
   "GARAN": {
    "name": "Türkiye Garanti Bankası A.Ş.",
@@ -306,7 +306,7 @@
    "funds": 5,
    "capital": 0.01,
    "floatRatio": 0.0,
-   "value": 30900000
+   "value": 31000000
   },
   "KCHOL": {
    "name": "Koç Holding A.Ş.",
@@ -314,7 +314,7 @@
    "funds": 6,
    "capital": 0.01,
    "floatRatio": 0.0,
-   "value": 30100000
+   "value": 29900000
   },
   "EREGL": {
    "name": "Ereğli Demir ve Çelik Fabrikaları T.a.ş.",
@@ -322,7 +322,7 @@
    "funds": 5,
    "capital": 0.01,
    "floatRatio": 0.0,
-   "value": 21700000
+   "value": 21500000
   },
   "ASELS": {
    "name": "Aselsan Elektronik Sanayi ve Ticaret A.Ş.",
@@ -330,7 +330,7 @@
    "funds": 7,
    "capital": 0.0,
    "floatRatio": 0.0,
-   "value": 62900000
+   "value": 63300000
   },
   "ENKAI": {
    "name": "Enka İnşaat ve Sanayi A.Ş.",
@@ -338,7 +338,7 @@
    "funds": 5,
    "capital": 0.0,
    "floatRatio": 0.1,
-   "value": 22500000
+   "value": 22300000
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-22T07:06+03:00",
+ "generatedAt": "2026-12-22T12:52+03:00",
  "asOf": "2026-12-22",
  "sources": [
   "data/*.json (depodaki kesitler)"
@@ -15,7 +15,7 @@
  "limitations": [
   "Tazelik ve boyut denetimidir; değerlerin doğruluğunu ölçmez."
  ],
- "checkedAt": "2026-12-22T07:06+03:00",
+ "checkedAt": "2026-12-22T12:52+03:00",
  "checks": [
   {
    "name": "prices",
@@ -72,9 +72,9 @@
    "maxAge": 5,
    "min": 50,
    "ok": true,
-   "latest": "2026-12-21T21:32",
-   "age": 1,
-   "n": 1759,
+   "latest": "2026-12-22T08:26",
+   "age": 0,
+   "n": 1760,
    "problem": null
   },
   {
@@ -84,9 +84,9 @@
    "maxAge": 5,
    "min": 50,
    "ok": true,
-   "latest": "2026-12-21T18:46",
-   "age": 1,
-   "n": 1143,
+   "latest": "2026-12-22T10:55",
+   "age": 0,
+   "n": 1158,
    "problem": null
   },
   {
@@ -108,7 +108,7 @@
    "maxAge": 4,
    "min": 10,
    "ok": true,
-   "latest": "2026-12-22T07:02+03:00",
+   "latest": "2026-12-22T12:44+03:00",
    "age": 0,
    "n": 40,
    "problem": null
@@ -120,9 +120,9 @@
    "maxAge": 4,
    "min": 100,
    "ok": true,
-   "latest": "2026-12-21T21:10",
-   "age": 1,
-   "n": 15114,
+   "latest": "2026-12-22T12:43",
+   "age": 0,
+   "n": 15212,
    "problem": null
   },
   {
@@ -144,7 +144,7 @@
    "maxAge": 3,
    "min": 40,
    "ok": true,
-   "latest": "2026-12-22T07:05+03:00",
+   "latest": "2026-12-22T12:49+03:00",
    "age": 0,
    "n": 56,
    "problem": null
@@ -156,7 +156,7 @@
    "maxAge": 3,
    "min": 100,
    "ok": true,
-   "latest": "2026-12-22T07:05+03:00",
+   "latest": "2026-12-22T12:49+03:00",
    "age": 0,
    "n": 401,
    "problem": null
@@ -180,9 +180,9 @@
    "maxAge": 4,
    "min": 20,
    "ok": true,
-   "latest": "2026-12-22T06:55",
+   "latest": "2026-12-22T11:58",
    "age": 0,
-   "n": 2258,
+   "n": 2354,
    "problem": null
   },
   {
@@ -204,8 +204,8 @@
    "maxAge": 4,
    "min": 5,
    "ok": true,
-   "latest": "2026-12-21",
-   "age": 1,
+   "latest": "2026-12-22",
+   "age": 0,
    "n": 20,
    "problem": null
   },
@@ -228,9 +228,9 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-22T06:06+03:00",
+   "latest": "2026-12-22T12:28+03:00",
    "age": 0,
-   "n": 628,
+   "n": 627,
    "problem": null
   },
   {
@@ -240,7 +240,7 @@
    "maxAge": 3,
    "min": 500,
    "ok": true,
-   "latest": "2026-12-22T05:53+03:00",
+   "latest": "2026-12-22T12:15+03:00",
    "age": 0,
    "n": 592,
    "problem": null
@@ -252,7 +252,7 @@
    "maxAge": 3,
    "min": 450,
    "ok": true,
-   "latest": "2026-12-22T06:06+03:00",
+   "latest": "2026-12-22T12:28+03:00",
    "age": 0,
    "n": 531,
    "problem": null
@@ -264,7 +264,7 @@
    "maxAge": 3,
    "min": 15,
    "ok": true,
-   "latest": "2026-12-22T06:08+03:00",
+   "latest": "2026-12-22T12:31+03:00",
    "age": 0,
    "n": 25,
    "problem": null
@@ -276,7 +276,7 @@
    "maxAge": 4,
    "min": 50,
    "ok": true,
-   "latest": "2026-12-22T07:00+03:00",
+   "latest": "2026-12-22T12:43+03:00",
    "age": 0,
    "n": 109,
    "problem": null
@@ -300,9 +300,9 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-22T06:07+03:00",
+   "latest": "2026-12-22T12:30+03:00",
    "age": 0,
-   "n": 628,
+   "n": 627,
    "problem": null
   },
   {
@@ -312,9 +312,9 @@
    "maxAge": 3,
    "min": 5000,
    "ok": true,
-   "latest": "2026-12-22T07:00+03:00",
+   "latest": "2026-12-22T12:43+03:00",
    "age": 0,
-   "n": 10550,
+   "n": 10529,
    "problem": null
   },
   {
@@ -336,7 +336,7 @@
    "maxAge": 9,
    "min": 1,
    "ok": true,
-   "latest": "2026-12-22T07:01+03:00",
+   "latest": "2026-12-22T12:44+03:00",
    "age": 0,
    "n": 2,
    "problem": null
@@ -348,7 +348,7 @@
    "maxAge": 3,
    "min": 300,
    "ok": true,
-   "latest": "2026-12-22T06:07+03:00",
+   "latest": "2026-12-22T12:30+03:00",
    "age": 0,
    "n": 556,
    "problem": null
@@ -360,9 +360,9 @@
    "maxAge": 3,
    "min": 1,
    "ok": true,
-   "latest": "2026-12-22T07:06+03:00",
+   "latest": "2026-12-22T12:52+03:00",
    "age": 0,
-   "n": 192,
+   "n": 198,
    "problem": null
   },
   {
@@ -384,7 +384,7 @@
    "maxAge": 4,
    "min": 10000,
    "ok": true,
-   "latest": "2026-12-22T07:00+03:00",
+   "latest": "2026-12-22T12:43+03:00",
    "age": 0,
    "n": 15614,
    "problem": null
@@ -396,7 +396,7 @@
    "maxAge": 3,
    "min": 500,
    "ok": true,
-   "latest": "2026-12-22T06:06+03:00",
+   "latest": "2026-12-22T12:28+03:00",
    "age": 0,
    "n": 593,
    "problem": null
@@ -408,9 +408,9 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-22T06:06+03:00",
+   "latest": "2026-12-22T12:28+03:00",
    "age": 0,
-   "n": 628,
+   "n": 627,
    "problem": null
   },
   {
