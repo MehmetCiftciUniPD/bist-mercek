@@ -1,0 +1,66 @@
+"""Parser of full KAP notices (the markup comes escaped inside a script)."""
+import pytest
+
+
+@pytest.fixture(scope='module')
+def ks(research):
+    return research('kap-statements')
+
+
+def row(role, name, *cells, template='general'):
+    tds = ''.join(f'<td class="taxonomy-context-value col-order-class-{i}"><div>{c}</div></td>' for i, c in enumerate(cells))
+    return (f'<tr class="{template}_role_{role}-row-1 data-input-row"><td><div class="gwt-Label taxonomy-field-name">{name}|http://x</div></td>{tds}</tr>')
+
+
+def page(template='general', unit='1.000 TL', basis='Konsolide', **over):
+    v = {'ifrs-full_Assets': ('153.415.210', '162.071.285'), 'ifrs-full_CurrentLiabilities': ('62.318.541', '57.321.772'),
+         'ifrs-full_NoncurrentLiabilities': ('11.935.800', '20.077.490'), 'ifrs-full_Equity': ('79.160.869', '84.672.023'), **over.get('balance', {})}
+    body = ''.join(row('210015', k, *c, template=template) for k, c in v.items())
+    body += row('310000', 'ifrs-full_Revenue', '168.708.906', '221.659.384', '49.263.223', '75.629.994', template=template)
+    body += ''.join(row('310000', k, *c, template=template) for k, c in over.get('income', {
+        'ifrs-full_ProfitLoss': ('2.013.760', '6.551.669'), 'ifrs-full_ProfitLossAttributableToOwnersOfParent': ('2.053.494', '6.554.183')}).items())
+    body += row('520003', 'ifrs-full_CashFlowsFromUsedInOperatingActivities', '-4.395.408', '-16.131.888', template=template)
+    head = f'<div>Sunum Para Birimi</div><div>{unit}</div><div>Finansal Tablo Niteliği</div><div>{basis}</div>'
+    return (head + '<table>' + body + '</table>').replace('<', '\\u003c').replace('>', '\\u003e').replace('"', '\\"')
+
+
+@pytest.mark.parametrize('template', ['general', 'holding'])
+def test_columns_units_and_basis(ks, template):
+    r = ks.parse(page(template))
+    assert r['basis'] == 'Konsolide' and r['v']['assets'] == 153415.21 and r['c']['assets'] == 162071.285
+    assert r['v']['revenue'] == 168708.906 and r['c']['netIncome'] == 6554.183 and r['v']['ocf'] == -4395.408
+    assert 'inventories' not in r['v'] and 'fcf' not in r['v']          # a missing line stays missing
+
+
+def test_unconsolidated_and_plain_lira(ks):
+    r = ks.parse(page(unit='TL', basis='Konsolide Olmayan'))
+    assert r['basis'] == 'Konsolide olmayan' and r['v']['assets'] == 153.415
+
+
+def test_other_currency_and_open_balance_are_refused(ks):
+    assert ks.parse(page(unit='1.000 USD')) is None
+    assert ks.parse(page(balance={'ifrs-full_Equity': ('70.000.000', '1')})) is None
+
+
+def test_parent_share_left_at_zero(ks):
+    r = ks.parse(page(balance={'kap-fr_CurrentPeriodNetProfitOrLossClassifiedInEquity': ('179.100', '1')},
+                      income={'ifrs-full_ProfitLoss': ('179.100', '1'), 'ifrs-full_ProfitLossAttributableToOwnersOfParent': ('0', '0')}))
+    assert r['v']['netIncome'] == 179.1
+
+
+def test_consolidated_first_then_first_published(ks):
+    a = {'basis': 'Konsolide olmayan', 'published': '2026-11-07T01:00', 'notice': '1694499'}
+    b = {'basis': 'Konsolide', 'published': '2026-11-07T01:01', 'notice': '1694500'}
+    c = {'basis': 'Konsolide', 'published': '2026-12-01T01:01', 'notice': '1700000'}
+    assert ks.choose([a, c, b]) is b and ks.choose([]) is None
+
+
+def test_most_useful_first(ks):
+    registry = {'notices': {'1': {'codes': ['A'], 'period': '2025/12', 'published': '1'}, '2': {'codes': ['B'], 'period': '2026/9', 'published': '1'},
+                            '3': {'codes': ['A'], 'period': '2026/9', 'published': '1'}, '4': {'codes': ['N'], 'period': '2026/9', 'published': '1'},
+                            '5': {'codes': ['BANK'], 'period': '2025/12', 'published': '1'}}}
+    universe = [{'codes': [c]} for c in ('A', 'B', 'N', 'BANK')]
+    history = {c: {'group': 'XI_29', 'periods': ['2025/12', '2026/9']} for c in ('A', 'B', 'N')}
+    history['BANK'] = {'group': 'UFRS_K', 'periods': ['2025/12']}
+    got = [j[:2] for j in ks.wanted(registry, universe, history, {'B'})]
+    assert got == [('B', '2026/9'), ('A', '2025/12'), ('N', '2026/9')]   # A's interim report adds nothing, banks are out of scope

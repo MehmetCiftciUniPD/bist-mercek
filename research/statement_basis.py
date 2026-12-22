@@ -1,0 +1,335 @@
+"""Company statements in one stated purchasing power, KAP first (shared by site, scorecard, quant, screens, AI).
+
+data/history.json keeps İş Yatırım's tables exactly as read. Three things in them made ratios and
+growth wrong (all checked against KAP notices on 2026-12-22, see kap-statements.py):
+1. its 2025/12 and 2024/12 columns are multiplied by the CPI change to the following report, for
+   every industrial issuer. Growth 2025 over 2024 therefore came out 1.2432 times too high, and the
+   valuation tab inflated last year's cash flow a second time;
+2. its year-ago interim column holds restated income next to a balance sheet that is not restated,
+   so last year's return on assets and asset turnover were 1.2973 times too high in the F-score;
+3. two-report real estate trusts are unconsolidated, and KRDMD is the D class's share of the company.
+
+`build()` returns, per company, the figures AS FILED in each period's own report plus `k`, the CPI
+factor that carries a period to the purchasing power of the company's newest period:
+  mode 'tms29'    the company restates (its own comparatives moved by the CPI): v * k is comparable
+  mode 'nominal'  it does not (foreign functional currency, banks, insurers): k is 1, growth is nominal
+  mode 'unknown'  not established: k is None, no growth is computed
+2022/12 of a restating company was filed before inflation accounting; the table keeps the restated
+column of its 2023 report (`power` says so), while as_known() gives backtests the original filing or
+nothing. 2021/12 and older are nominal: k is None (not comparable), and the 2021/12 balance sheet,
+which the table carries in 2023 money next to nominal income, is left out.
+"""
+import json
+import math
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[1] / 'data'
+STOCKS = {'assets', 'currentAssets', 'noncurrentAssets', 'cash', 'currentLiabilities', 'noncurrentLiabilities', 'shortDebt',
+          'longDebt', 'equity', 'parentEquity', 'receivables', 'inventories', 'ppe', 'restrictedReserves',
+          'priorYearsEarnings', 'periodEarnings', 'loans', 'deposits'}
+FIRST_RESTATED = '2023/12'      # first reports under TMS 29
+SAME = 0.004                    # two figures of the same statement
+KAP_FIRST = 'KAP bildirimleri'
+
+
+def key(period):
+    y, m = period.split('/')
+    return int(y), int(m)
+
+
+def month(period):
+    y, m = key(period)
+    return f'{y}-{m:02d}'
+
+
+def year_before(period):
+    y, m = period.split('/')
+    return f'{int(y) - 1}/{m}'
+
+
+def near(a, b, tolerance=SAME):
+    return bool(a) and bool(b) and abs(a / b - 1) <= tolerance
+
+
+class Cpi:
+    def __init__(self, series):
+        self.v = dict(zip(series.get('m', []), series.get('v', [])))
+
+    def factor(self, a, b):
+        """CPI(b) / CPI(a) for two periods; None when either month is unknown."""
+        x, y = self.v.get(month(a)), self.v.get(month(b))
+        return y / x if x and y else None
+
+
+def raw_columns(record):
+    return {p: {f: col[i] for f, col in record['values'].items() if i < len(col) and col[i] is not None}
+            for i, p in enumerate(record['periods'])}
+
+
+def notice_columns(entry, fields):
+    """{period: {'v', 'c', ...}} of kap-statements.json with the lists turned back into dicts."""
+    out = {}
+    for p, n in (entry or {}).get('periods', {}).items():
+        out[p] = {**n, **{k: {f: x for f, x in zip(fields, n[k]) if x is not None} for k in ('v', 'c')}}
+    return out
+
+
+def detect_mode(raw, notices, cpi, filed_year_end=None):
+    """Does this company restate prior periods? From the comparatives in its own notices, else unknown.
+    `filed_year_end`: 2025/12 total assets as first filed (KAP summary), for a company whose only readable
+    notice is an interim one (new listings): the balance sheet beside it is the restated year-end or the filed one."""
+    for period in sorted((p for p in notices if p.endswith('/12') and p > FIRST_RESTATED), key=key, reverse=True):
+        before = year_before(period)
+        f = cpi.factor(before, period)
+        shown = notices[period]['c'].get('assets')
+        if not f or not shown:
+            continue
+        filed = notices.get(before, {}).get('v', {}).get('assets')
+        if filed:
+            if near(shown, filed * f):
+                return 'tms29'
+            if near(shown, filed):
+                return 'nominal'
+        # The table's year-ago column is always `filed * f`.
+        # Reclassified comparatives move single lines by a few per cent, the CPI factor all of them by 30 or more.
+        table = raw.get(before, {})
+        ratios = sorted(notices[period]['c'][k] / table[k] for k in ('assets', 'equity', 'currentAssets', 'revenue')
+                        if table.get(k) and notices[period]['c'].get(k) and notices[period]['c'][k] / table[k] > 0)
+        if ratios and f > 1.2:
+            middle = ratios[len(ratios) // 2] if len(ratios) % 2 else (ratios[len(ratios) // 2 - 1] * ratios[len(ratios) // 2]) ** .5
+            for mode, target in (('tms29', 1), ('nominal', 1 / f)):
+                if abs(math.log(middle / target)) < math.log(f) / 2.2:
+                    return mode
+    for period in (p for p in notices if p[:4] == '2026' and not p.endswith('/12')):
+        shown, f = notices[period]['c'].get('assets'), cpi.factor('2025/12', period)
+        if shown and filed_year_end and f:
+            if near(shown, filed_year_end * f):
+                return 'tms29'
+            if near(shown, filed_year_end):
+                return 'nominal'
+    return 'unknown'
+
+
+def common_factor(table, filed):
+    """One factor between two versions of the same statement (table = filed x factor), else None."""
+    ratios = [table[f] / filed[f] for f in ('assets', 'equity', 'currentAssets') if table.get(f) and filed.get(f)]
+    return sum(ratios) / len(ratios) if len(ratios) == 3 and max(ratios) - min(ratios) < 0.002 * max(ratios) else None
+
+
+def scale(values, factor):
+    return {f: round(v / factor, 3) for f, v in values.items()}
+
+
+def merge(filed, table, same_scope):
+    """KAP's figures; a line KAP leaves empty is taken from the table when that is the same statement (or a plain zero)."""
+    extra = {f: v for f, v in table.items() if f not in filed and (same_scope or v == 0)}
+    return {**extra, **filed}
+
+
+def industrial(raw, notices, cpi, off_calendar, late, filed_year_end=None):
+    """Columns as filed, their purchasing power and the mode of one Seri XI No:29 issuer.
+    `late`: periods added after the first collection (statement-update.py), whose year-ago column was not replaced."""
+    if off_calendar:
+        # Flagged from late filing dates. The label is a calendar year after all when the table's own
+        # rescaling of 2025/12 is exactly the CPI change since December.
+        seen = common_factor(raw.get('2025/12', {}), notices.get('2025/12', {}).get('v', {}))
+        off_calendar = not any(near(seen, cpi.factor('2025/12', p), 0.001) for p in ('2026/3', '2026/6', '2026/9'))
+    mode = 'unknown' if off_calendar else detect_mode(raw, notices, cpi, filed_year_end)
+    cols, power, source = {}, {}, {}
+    for p, table in raw.items():
+        filed = notices.get(p, {}).get('v')
+        f = None if off_calendar else cpi.factor(p, '2025/12' if p == '2024/12' else '2026/9')
+        # Which factor sits in the table's column? Only the two year-ends it rescales itself.
+        rescaled = p in ('2024/12', '2025/12')
+        if filed:
+            seen = common_factor(table, filed)
+            cols[p], power[p], source[p] = merge(filed, scale(table, seen) if seen else table, bool(seen)), p, 'kap'
+            continue
+        if rescaled and mode != 'unknown':
+            cols[p], power[p] = scale(table, f), p
+        elif p == '2023/12' and mode == 'tms29':
+            cols[p], power[p] = scale(table, cpi.factor(p, '2024/12')), p
+        elif p.endswith('/12') or mode != 'tms29':
+            cols[p], power[p] = dict(table), p
+        else:                                      # interim column of a restating company
+            after = f'{int(p[:4]) + 1}/{p[5:]}'
+            up = cpi.factor(p, after)
+            if after in raw and after not in late and up:
+                cols[p] = {k: v if k in STOCKS else round(v / up, 3) for k, v in table.items()}
+            else:
+                cols[p] = dict(table)
+            power[p] = p
+    if mode == 'tms29':
+        # Before the first inflation-adjusted reports: the comparable 2022 column is the one in the 2023 report.
+        if '2022/12' in cols:
+            shown = notices.get(FIRST_RESTATED, {}).get('c')
+            table = raw.get('2022/12', {})
+            if shown and shown.get('assets'):
+                cols['2022/12'] = merge(shown, table, near(table.get('assets'), shown['assets']))
+            else:
+                cols['2022/12'] = dict(table)
+            power['2022/12'], source['2022/12'] = FIRST_RESTATED, 'restated'
+        for p in cols:
+            if key(p) < key(FIRST_RESTATED) and p != '2022/12':
+                power[p] = None
+                if not notices.get(p) and p == '2021/12':
+                    cols[p] = {k: v for k, v in cols[p].items() if k not in STOCKS}
+    return mode, cols, power, source
+
+
+def build(history, kap, cpi, registry=None, differing=(), summary=None):
+    """{code: record}; a record has the keys of a history.json company plus mode, k, power and `filed`
+    (periods read from KAP). `differing`: codes whose table contradicts KAP (validation-report.json); for
+    them only KAP's own figures are used."""
+    fields = kap.get('fields', [])
+    off = {c for c, r in (registry or {}).get('companies', {}).items() if r.get('offCalendar')}
+    out = {}
+    for code, record in history['companies'].items():
+        raw, late = raw_columns(record), set(record.get('provenance') or {})
+        notices = notice_columns(kap.get('companies', {}).get(code), fields)
+        warnings = list(record.get('warnings') or [])
+        entry = {**record}
+        if code in differing:
+            short = (summary or {}).get(f'{code}:2026/9') or {}
+            fraction = class_fraction(raw, short)
+            if fraction:
+                entry['classShare'] = fraction
+            use = {p: n['v'] for p, n in notices.items() if p in raw}
+            if not use and short.get('assets'):     # no readable notice: the KAP summary's few lines
+                use = {'2026/9': {k: v for k, v in short.items() if k in record['values'] and isinstance(v, (int, float))}}
+            if use:
+                table = {p: dict(raw.get(p, {})) for p in use}
+                mode, cols, power, source = industrial({p: table[p] or v for p, v in use.items()}, {p: notices.get(p) or {'v': v, 'c': {}} for p, v in use.items()},
+                                                       cpi, code in off, late) if record['group'] == 'XI_29' else ('nominal', use, {p: p for p in use}, {})
+                entry.update(basis='Konsolide' if short.get('basis') == 'Konsolide' or any(n.get('basis') == 'Konsolide' for n in notices.values()) else record['basis'],
+                             origin='kap')
+                warnings = []
+            else:
+                mode, cols, power, source = 'unknown', raw, {p: p for p in raw}, {}
+        elif record['group'] == 'XI_29':
+            mode, cols, power, source = industrial(raw, notices, cpi, code in off, late,
+                                                   ((summary or {}).get(f'{code}:2026/9') or {}).get('previous', {}).get('assets'))
+        else:
+            mode, cols, power, source = 'nominal', raw, {p: p for p in raw}, {}
+        periods = sorted(cols, key=key)
+        last = periods[-1]
+        k = [1.0 if mode == 'nominal' else None if mode == 'unknown' or not power.get(p) else
+             1.0 if p == last else round(cpi.factor(power[p], last) or 0, 5) or None for p in periods]
+        names = sorted({f for c in cols.values() for f in c})
+        entry.update(periods=periods, values={f: [cols[p].get(f) for p in periods] for f in names}, mode=mode, k=k,
+                     power=[power.get(p) for p in periods], filed=[p for p in periods if source.get(p) == 'kap'],
+                     original={p: notices[p]['v'] for p in ('2022/12',) if p in notices and mode == 'tms29'})
+        entry.pop('warnings', None)
+        if warnings:
+            entry['warnings'] = warnings
+        out[code] = entry
+    return out
+
+
+def class_fraction(raw, short):
+    """The table holds one share class's part of the company when every line is the same fraction of KAP's."""
+    table = raw.get('2026/9', {})
+    ratios = [table[f] / short[f] for f in ('assets', 'equity', 'revenue', 'currentAssets') if table.get(f) and short.get(f)]
+    return round(sum(ratios) / len(ratios), 5) if len(ratios) == 4 and max(ratios) - min(ratios) < 1e-3 and ratios[0] < 0.95 else None
+
+
+def as_known(records):
+    """Statement columns a backtest may use: each period as first filed.
+
+    A restating company's 2022/12 is replaced by the original filing, or dropped when that has not been
+    read. For an issuer with several listed classes the figures are the quoted class's part, because
+    the price and share count in the tests are that class's."""
+    out = {}
+    for code, r in records.items():
+        keep, cols = [], {f: [] for f in r['values']}
+        part = r.get('classShare') or 1
+        for i, p in enumerate(r['periods']):
+            if r['mode'] == 'tms29' and p == '2022/12':
+                own = r['original'].get(p)
+                if not own:
+                    continue
+                column = {f: own.get(f) for f in cols}
+            else:
+                column = {f: v[i] for f, v in r['values'].items()}
+            keep.append(p)
+            for f in cols:
+                v = column.get(f)
+                cols[f].append(v * part if v is not None and part != 1 else v)
+        out[code] = {**r, 'periods': keep, 'values': cols}
+    return out
+
+
+def restated_pair(record, period):
+    """(k of `period`, k of the year before) or None when the two cannot be compared."""
+    if period not in record['periods'] or year_before(period) not in record['periods']:
+        return None
+    a, b = (record['k'][record['periods'].index(p)] for p in (period, year_before(period)))
+    return (a, b) if a and b else None
+
+
+def load(data=DATA):
+    """The records of build() from the repository's data files."""
+    read = lambda name, default: json.loads((data / name).read_text(encoding='utf-8')) if (data / name).exists() else default
+    report = read('validation-report.json', {}).get('companies', {})
+    return build(read('history.json', {'companies': {}}), read('kap-statements.json', {}), Cpi(read('tr-macro.json', {}).get('cpi') or {}),
+                 read('statement-registry.json', {}), {c for c, v in report.items() if v.get('crossSource') == 'differ'},
+                 read('kap-summary-2026-09.json', {}))
+
+
+def trailing_net_income(record):
+    """Twelve months of parent net income in the newest period's money, or None when it cannot be built."""
+    periods, last = record['periods'], record['periods'][-1]
+    value = {}
+    for p in (last, year_before(last), f'{int(last[:4]) - 1}/12'):
+        if p not in periods:
+            continue
+        i = periods.index(p)
+        v = (record['values'].get('netIncome') or [None] * len(periods))[i]
+        if v is not None and record['k'][i]:
+            value[p] = v * record['k'][i]
+    if last.endswith('/12'):
+        return value.get(last)
+    parts = [value.get(p) for p in (f'{int(last[:4]) - 1}/12', last, year_before(last))]
+    return None if any(p is None for p in parts) else parts[0] + parts[1] - parts[2]
+
+
+def issuer_cap(codes, quotes, record):
+    """(market value in million TL, million shares) of the whole issuer.
+
+    İş Yatırım quotes each class with its own market value. When the company figures are the whole
+    company's but the quote is one class (record['classShare']), the classes are added up; None if one is missing."""
+    main = max(codes, key=lambda c: quotes.get(c, {}).get('marketCap') or -1)
+    q = quotes.get(main, {})
+    cap, price = q.get('marketCap'), q.get('price')
+    if not (record or {}).get('classShare'):
+        return cap, (cap / price if cap and price else None)
+    parts = [quotes.get(c, {}) for c in codes]
+    if any(not p.get('marketCap') or not p.get('price') for p in parts):
+        return None, None
+    return round(sum(p['marketCap'] for p in parts), 1), sum(p['marketCap'] / p['price'] for p in parts)
+
+
+def multiples(record, quote, cap):
+    """P/E and P/B: İş Yatırım's, except where its figures are not the company's; and the reason of an empty P/E.
+
+    For a company without inflation accounting the source inflates last year's profit all the same, which makes its
+    P/E about 15% too low (THYAO 3.2 against 4.0). For restating companies the two agree within 0.5% (179 companies)."""
+    pe, pb = quote.get('pe'), quote.get('pb')
+    if not record:
+        return {'pe': pe, 'pb': pb}
+    trailing = trailing_net_income(record)
+    own = record.get('origin') == 'kap'
+    inflated = record['group'] == 'XI_29' and record['mode'] == 'nominal'
+    out = {'pe': None if own or inflated else pe, 'pb': None if own else pb}
+    if own and cap:
+        equity = (record['values'].get('parentEquity') or record['values'].get('equity') or [None])[-1]
+        out['pb'] = round(cap / equity, 1) if equity and equity > 0 else None
+        if out['pb'] is not None:
+            out['pbOwn'] = True
+    if not out['pe']:
+        out['pe'] = None
+        if trailing is not None and trailing <= 0:
+            out['peWhy'] = 'zarar'
+        elif trailing and cap:
+            out['pe'], out['peOwn'] = round(cap / trailing, 1), True
+    return out

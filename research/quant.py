@@ -49,6 +49,7 @@ FACTORS = ['composite', 'compositeSN', 'momentum', 'value', 'quality', 'lowvol',
 COST = 0.002        # per side, commission + spread + slippage
 DAILY = Path('/tmp/mercek-daily.json.gz')
 import point_in_time  # noqa: E402
+import statement_basis  # noqa: E402
 import stats as inference  # noqa: E402  (quant.py has its own stats())
 import execution  # noqa: E402
 AVAILABILITY = point_in_time.Availability()
@@ -494,7 +495,7 @@ def main():
     flags = price_checks.load_flags()   # weekly and daily series start after a flagged jump (price_checks.py)
     prices = price_checks.trim(load('price-history.json')['companies'], flags)
     bench = load('benchmarks.json')['series']
-    hist = load('history.json')['companies']
+    hist = statement_basis.as_known(statement_basis.load())   # each period as first filed
     market = {c['code']: c for c in load('market-latest.json')['companies']}
     grid = bench['XU100']['d']
     xu = series_on(grid, bench['XU100'])

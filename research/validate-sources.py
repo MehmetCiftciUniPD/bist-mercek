@@ -30,6 +30,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import contract
+import statement_basis
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -127,6 +128,9 @@ def main():
     reg = {c: reg_by_first.get(issuer['codes'][0]) for issuer in json.loads((DATA / 'kap-universe.json').read_text())['companies']
            for c in issuer['codes']}
     report, conf, counts = {}, {}, {}
+    # Companies whose statements were read from KAP's own notices (kap-statements.py) and what the site shows for them.
+    effective = statement_basis.load(DATA)
+    kap_read = {c for c, r in effective.items() if r.get('origin') == 'kap' and PERIOD in r['periods']}
     for code, company in sorted(hist.items()):
         k = kap.get(f'{code}:{PERIOD}')
         values = column(company, PERIOD)
@@ -141,11 +145,13 @@ def main():
             if entry['crossSource'] == 'differ':
                 ratios = [x['secondary'] / x['primary'] for x in cross.values() if x['result'] == 'differ' and x['primary']]
                 if len(ratios) >= 3 and max(ratios) - min(ratios) < 0.01:
-                    entry['why'] = f'tüm farklar aynı oranda (x{sum(ratios) / len(ratios):.3f}): birim ya da TMS 29 satın alma gücü farkı'
+                    entry['why'] = f'tüm farklar aynı oranda (x{sum(ratios) / len(ratios):.3f}): tablo tek pay grubunun payını taşıyor olabilir'
                 elif 'olmayan' in (k.get('basis') or '').lower():
                     entry['why'] = 'KAP özeti konsolide olmayan; saklı tablo konsolide olabilir'
                 else:
-                    entry['why'] = 'kalemler farklı: kaynaklardan biri düzeltilmiş ya da farklı kapsam'
+                    entry['why'] = 'kalemler farklı: tablo konsolide olmayan rapordan olabilir (KAP özeti konsolide)'
+                if code in kap_read:
+                    entry['shown'] = 'KAP bildirimi'   # statement_basis.py replaces the table for this company
         else:
             entry['crossSource'] = 'no_primary' if not k else 'no_secondary_period'
         latest_period = max(company['periods'], key=lambda p: tuple(map(int, p.split('/'))))
@@ -157,6 +163,12 @@ def main():
         report[code] = entry
         counts[entry['crossSource']] = counts.get(entry['crossSource'], 0) + 1
         counts['accounting_' + acc[0]] = counts.get('accounting_' + acc[0], 0) + 1
+        if entry.get('shown'):
+            # The site shows KAP's own figures for this company: score those, not the table they replace.
+            used = effective[code]
+            values = column(used, max(used['periods'], key=lambda p: tuple(map(int, p.split('/')))))
+            acc, cross = accounting(values), compare_sources(k, column(used, PERIOD) or {})
+            company = used
         conf[code] = confidence(company, reg.get(code), cross, acc)
     now = datetime.now(ISTANBUL).isoformat(timespec='minutes')
     compared = sum(v for k, v in counts.items() if not k.startswith('accounting_'))

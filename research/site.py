@@ -10,6 +10,7 @@ from pathlib import Path
 
 import contract
 import price_checks
+import statement_basis
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -124,7 +125,7 @@ def dedupe_insider_trades(trades):
 def companies():
     # The dated snapshot belongs to the Mercek app; the public site prefers the refreshed one.
     latest = 'market-latest.json' if (DATA / 'market-latest.json').exists() else 'market-2026-11-09.json'
-    uni, hist, market = load('kap-universe.json'), load('history.json'), load(latest)
+    uni, hist, market = load('kap-universe.json'), {**load('history.json'), 'companies': statement_basis.load()}, load(latest)
     sources = (('KAP tam rapor', load('research-2026-09.json')), ('KAP özeti', load('kap-summary-2026-09.json')),
                ('İş Yatırım şirket kartı', load('broker-summary-2026-09.json')))
     quotes = {q['code']: q for q in market['companies']}
@@ -269,7 +270,16 @@ def companies():
                 break
         h = next((hist['companies'][c] for c in codes if c in hist['companies']), None)
         if h:
-            full = {'g': h['group'], 'basis': h['basis'], 'src': h['source'], 'p': h['periods'], 'v': h['values']}
+            # Figures as filed; `k` carries a period to the newest period's money (null: not comparable).
+            full = {'g': h['group'], 'basis': h['basis'], 'src': h['source'], 'p': h['periods'], 'v': h['values'],
+                    'k': h['k'], 'm': h['mode'], 'pw': h['power'], 'kap': h['filed']}
+            if h.get('origin'):
+                full['o'] = h['origin']
+            cap, shares = statement_basis.issuer_cap(codes, quotes, h)
+            if h.get('classShare'):
+                row['mc'] = cap                    # every listed class; the source gives each class its own part
+                row['sh'] = round(shares, 3) if shares else None
+            row.update(statement_basis.multiples(h, q, cap))
             if h.get('warnings'):
                 full['w'] = h['warnings']
             if h.get('provenance'):
@@ -278,7 +288,7 @@ def companies():
             # The list needs only these fields and periods (page.html derive/spark/compare);
             # the stock file loads the full history from co/<CODE>.json.
             keep = [i for i, per in enumerate(h['periods']) if per.endswith('/12') or per == '2026/9' or i == len(h['periods']) - 1]
-            row['h'] = {'g': h['group'], 'p': [h['periods'][i] for i in keep],
+            row['h'] = {'g': h['group'], 'p': [h['periods'][i] for i in keep], 'k': [h['k'][i] for i in keep], 'm': h['mode'],
                         'v': {f: [h['values'][f][i] if i < len(h['values'][f]) else None for i in keep]
                               for f in LIST_FIELDS if f in h['values']}}
             if h.get('warnings'):
@@ -479,6 +489,17 @@ def split_windowed(row, detail, today):
             row[key] = [{k: v for k, v in x.items() if k != 'text'} for x in recs]
 
 
+def cpi_meta(series):
+    """What the valuation tab needs to carry a year-end figure to today: CPI factors to the newest published month."""
+    if not series or len(series.get('v', [])) < 13:
+        return None
+    v = dict(zip(series['m'], series['v']))
+    last = series['m'][-1]
+    return {'month': last, 'f12': round(series['v'][-1] / series['v'][-13], 5),
+            'to': {f'{m[:4]}/12': round(v[last] / x, 5) for m, x in v.items() if m.endswith('-12') and m >= '2022-12'},
+            'source': 'TÜFE (TCMB EVDS, 2025=100)'}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     compact = dict(ensure_ascii=False, separators=(',', ':'))
@@ -513,14 +534,9 @@ def main():
     (OUT / 'reports.json').write_text(json.dumps(reports, **compact), encoding='utf-8')
     data['meta']['reportsN'] = len(reports)
     data['meta']['version'] = data['meta'].get('collectedAt')
-    # TMS 29 restatement factors in the companies' own reports (statement-update.py versions): one year's
-    # CPI change as the companies applied it. The valuation tab uses it to carry last year's cash flow to today.
-    hist = json.loads((DATA / 'history.json').read_text(encoding='utf-8'))['companies']
-    factors = sorted({(c, v['period']): v['factor'] for c, h in hist.items() for v in h.get('versions', [])
-                      if v.get('reason') == 'tms29' and v.get('factor')}.values())
-    if factors:
-        data['meta']['cpi12'] = {'factor': factors[len(factors) // 2], 'n': len(factors),
-                                 'source': "şirketlerin son raporlarındaki TMS 29 yeniden ifade katsayısı (ortanca, 12 ay)"}
+    cpi = cpi_meta(json.loads((DATA / 'tr-macro.json').read_text(encoding='utf-8')).get('cpi') if (DATA / 'tr-macro.json').exists() else None)
+    if cpi:
+        data['meta']['cpi'] = cpi
     (OUT / 'data.json').write_text(json.dumps(data, **compact), encoding='utf-8')
     # AI analyses: a small index for the first load, the text of each company on demand.
     analyses = json.loads((DATA / 'ai-analyses.json').read_text(encoding='utf-8')) if (DATA / 'ai-analyses.json').exists() else {}
@@ -531,7 +547,7 @@ def main():
         old.unlink()
     for code, a in analyses.items():
         (ai_dir / f'{code}.json').write_text(json.dumps(a, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    (ai_dir / 'index.json').write_text(json.dumps({c: {'model': a.get('model'), 'generatedAt': a.get('generatedAt')} for c, a in analyses.items()},
+    (ai_dir / 'index.json').write_text(json.dumps({c: {'model': a.get('model'), 'generatedAt': a.get('generatedAt'), 'basis': a.get('basis')} for c, a in analyses.items()},
                                                   ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     page = (ROOT / 'site' / 'page.html').read_text(encoding='utf-8')
     pilot = DATA / 'madp.json'

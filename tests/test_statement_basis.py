@@ -1,0 +1,132 @@
+"""Figures as filed, one purchasing power, KAP first. The numbers are real (KAP notices, December 2026)."""
+import pytest
+
+import statement_basis as sb
+
+CPI = {'m': ['2021-12', '2022-12', '2023-12', '2024-12', '2025-09', '2025-12', '2026-06', '2026-09'],
+       'v': [15.0, 24.6, 40.65, 58.69, 73.6, 76.82, 90.46, 95.5]}
+FIELDS = ['assets', 'equity', 'currentAssets', 'revenue', 'netIncome']
+
+
+@pytest.fixture
+def cpi():
+    return sb.Cpi(CPI)
+
+
+def table(periods, **rows):
+    return {'name': 'X', 'group': 'XI_29', 'basis': 'Seri XI No:29', 'source': 's', 'periods': periods, 'values': rows}
+
+
+def notice(v, c, basis='Konsolide'):
+    return {'v': [v.get(f) for f in FIELDS], 'c': [c.get(f) for f in FIELDS], 'basis': basis}
+
+
+def company(cpi, restates, factor_2025=None):
+    """İş Yatırım's table of a company with 2024 revenue 100 and 2025 revenue 150 (assets 200 -> 300)."""
+    f24, f25 = cpi.factor('2024/12', '2025/12'), factor_2025 or cpi.factor('2025/12', '2026/9')
+    f9 = cpi.factor('2025/9', '2026/9') if restates else 1
+    record = table(['2024/12', '2025/9', '2025/12', '2026/9'],
+                   assets=[200 * f24, 260, 300 * f25, 400], equity=[100 * f24, 130, 150 * f25, 200],
+                   currentAssets=[80 * f24, 90, 120 * f25, 150], revenue=[100 * f24, 100 * f9, 150 * f25, 160],
+                   netIncome=[10 * f24, 9 * f9, 12 * f25, 14])
+    up = f24 if restates else 1
+    kap = {'fields': FIELDS, 'companies': {'AAA': {'periods': {'2025/12': notice(
+        dict(assets=300, equity=150, currentAssets=120, revenue=150, netIncome=12),
+        dict(assets=200 * up, equity=100 * up, currentAssets=80 * up, revenue=100 * up, netIncome=10 * up))}}}}
+    return {'companies': {'AAA': record}}, kap
+
+
+def test_restating_company_as_filed_and_in_one_money(cpi):
+    r = sb.build(*company(cpi, True), cpi)['AAA']
+    assert r['mode'] == 'tms29'
+    v = dict(zip(r['periods'], r['values']['revenue']))
+    assert v['2025/12'] == 150 and v['2024/12'] == pytest.approx(100, abs=.01)      # the table's own rescaling is undone
+    k = dict(zip(r['periods'], r['k']))
+    real = v['2025/12'] * k['2025/12'] / (v['2024/12'] * k['2024/12']) - 1
+    assert real == pytest.approx(1.5 / cpi.factor('2024/12', '2025/12') - 1, abs=1e-3)
+    assert r['filed'] == ['2025/12'] and k['2026/9'] == 1
+
+
+def test_interim_column_has_one_purchasing_power(cpi):
+    r = sb.build(*company(cpi, True), cpi)['AAA']
+    i = r['periods'].index('2025/9')
+    # Restated income (x CPI) next to the balance sheet as filed made last year's return on assets too high.
+    assert r['values']['netIncome'][i] == pytest.approx(9, abs=.01) and r['values']['assets'][i] == 260
+
+
+def test_company_without_inflation_accounting_is_nominal(cpi):
+    r = sb.build(*company(cpi, False), cpi)['AAA']
+    assert r['mode'] == 'nominal' and r['k'] == [1.0] * 4
+    assert r['values']['revenue'][0] == pytest.approx(100, abs=.01) and r['values']['revenue'][1] == 100
+
+
+def test_reclassified_comparatives_do_not_hide_the_mode(cpi):
+    history, kap = company(cpi, True)
+    kap['companies']['AAA']['periods']['2025/12']['c'] = [x * .92 for x in kap['companies']['AAA']['periods']['2025/12']['c']]
+    assert sb.build(history, kap, cpi)['AAA']['mode'] == 'tms29'
+
+
+def test_no_notice_no_growth(cpi):
+    history, _ = company(cpi, True)
+    r = sb.build(history, {}, cpi)['AAA']
+    assert r['mode'] == 'unknown' and r['k'] == [None] * 4
+    assert sb.trailing_net_income(r) is None
+
+
+def test_new_listing_is_judged_by_its_interim_notice(cpi):
+    history, _ = company(cpi, True)
+    f = cpi.factor('2025/12', '2026/9')
+    for up, mode in ((f, 'tms29'), (1, 'nominal')):
+        kap = {'fields': FIELDS, 'companies': {'AAA': {'periods': {'2026/9': notice(dict(assets=400, equity=200), dict(assets=300 * up))}}}}
+        assert sb.build(history, kap, cpi, summary={'AAA:2026/9': {'previous': {'assets': 300}}})['AAA']['mode'] == mode
+
+
+def test_2022_original_for_backtests_only(cpi):
+    history, kap = company(cpi, True)
+    rec = history['companies']['AAA']
+    rec['periods'] = ['2021/12', '2022/12'] + rec['periods']
+    for f, col in rec['values'].items():
+        rec['values'][f] = [50, 90] + col
+    r = sb.build(history, kap, cpi)
+    assert r['AAA']['power'][1] == '2023/12' and r['AAA']['k'][0] is None
+    assert r['AAA']['values']['assets'][0] is None and r['AAA']['values']['revenue'][0] == 50   # 2021 balance is in 2023 money
+    assert '2022/12' not in sb.as_known(r)['AAA']['periods']                                    # restated later: unknown then
+    kap['companies']['AAA']['periods']['2022/12'] = notice(dict(assets=60, equity=30, revenue=40, netIncome=4), {})
+    known = sb.as_known(sb.build(history, kap, cpi))['AAA']
+    assert known['values']['revenue'][known['periods'].index('2022/12')] == 40
+
+
+def test_share_class_table(cpi):
+    """KRDMD: the table is the D class's part of the company; the site shows the company, backtests the class."""
+    full = dict(assets=1000.0, equity=600.0, currentAssets=300.0, revenue=500.0, netIncome=50.0)
+    part = {f: v * .684 for f, v in full.items()}
+    history = {'companies': {'KRD': table(['2026/9'], **{f: [v] for f, v in part.items()})}}
+    kap = {'fields': FIELDS, 'companies': {'KRD': {'periods': {'2026/9': notice(full, {})}}}}
+    r = sb.build(history, kap, cpi, differing={'KRD'}, summary={'KRD:2026/9': {**full, 'basis': 'Konsolide'}})
+    assert r['KRD']['classShare'] == .684 and r['KRD']['values']['assets'] == [1000.0] and r['KRD']['origin'] == 'kap'
+    assert sb.as_known(r)['KRD']['values']['assets'][0] == pytest.approx(684)
+    quotes = {'KRA': {'marketCap': 60.0, 'price': 2.0}, 'KRD': {'marketCap': 140.0, 'price': 2.8}}
+    assert sb.issuer_cap(['KRA', 'KRD'], quotes, r['KRD']) == (200.0, pytest.approx(80))
+    assert sb.issuer_cap(['KRA', 'KRD'], {'KRD': quotes['KRD']}, r['KRD']) == (None, None)     # a class without a quote
+
+
+def test_unconsolidated_table_is_replaced_not_mixed(cpi):
+    history, kap = company(cpi, True)
+    kap['companies']['AAA']['periods']['2026/9'] = notice(dict(assets=500, equity=210, currentAssets=170, revenue=180, netIncome=9), {})
+    r = sb.build(history, kap, cpi, differing={'AAA'}, summary={'AAA:2026/9': {'assets': 500, 'basis': 'Konsolide'}})['AAA']
+    assert r['periods'] == ['2025/12', '2026/9'] and r['values']['netIncome'] == [12, 9]        # no column from the other report
+
+
+def test_empty_pe_has_a_reason(cpi):
+    history, kap = company(cpi, True)
+    r = sb.build(history, kap, cpi)['AAA']
+    trailing = 12 * cpi.factor('2025/12', '2026/9') + 14 - 9 * cpi.factor('2025/9', '2026/9')
+    assert sb.trailing_net_income(r) == pytest.approx(trailing, abs=.05)
+    assert sb.multiples(r, {'pe': 7.0, 'pb': 1.0}, 100) == {'pe': 7.0, 'pb': 1.0}
+    assert sb.multiples(r, {'pe': None, 'pb': 1.0}, 100)['peOwn'] is True
+    # The source inflates last year's profit of a company that does not restate: its P/E is not used.
+    n = sb.build(*company(cpi, False), cpi)['AAA']
+    assert sb.multiples(n, {'pe': 4.0, 'pb': 1.0}, 170) == {'pe': 10.0, 'pb': 1.0, 'peOwn': True}
+    r['values']['netIncome'][-1] = -100
+    assert sb.multiples(r, {'pe': None}, 100)['peWhy'] == 'zarar'
+    assert 'peWhy' not in sb.multiples({**r, 'k': [None] * 4}, {'pe': None}, 100)               # unknown is not a loss

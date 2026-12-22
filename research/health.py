@@ -65,6 +65,9 @@ CHECKS = [
      lambda d: (d.get('generatedAt'), d.get('counts', {}).get('current', 0)), 3, 500),
     ('validation', 'KAP ile İş Yatırım uyumu (2026/9 özet tablolar)', 'validation-report.json',
      lambda d: (d.get('generatedAt'), d.get('counts', {}).get('agree', 0)), 3, 450),
+    # Full statements from KAP's notices: the 2025/12 ones tell which companies use inflation accounting.
+    ('kapstatements', 'KAP mali tabloları (tam bildirim)', 'kap-statements.json',
+     lambda d: (d.get('generatedAt'), len(d.get('companies', {}))), 4, 500),
     ('screens', 'Literatür taramaları', 'screens.json', lambda d: (d.get('generatedAt'), len(d.get('screens', []))), 3, 15),
     ('signals', 'İndikatör laboratuvarı (bugünkü işaretler)', 'signal-lab.json', lambda d: (d.get('todayAt'), sum(1 for x in d.get('indicators', []) if x.get('ok'))), 4, 50),
     # The statistics come from the weekly full study; today's marks alone kept the 2026-12-05 study looking fresh for a week.
@@ -76,7 +79,8 @@ CHECKS = [
     # company's latest period is the measure, not the age of the newest one.
     ('ai', 'Yapay zekâ şirket analizleri (en son döneme dayanan)', 'ai-analyses.json',
      lambda d: (newest(v.get('generatedAt') for v in d.values() if isinstance(v, dict)), ai_current(d)), 45, 540),
-    ('macrolp', 'Makro şokların haftalık etkisi (yerel projeksiyon)', 'macro-lp.json', lambda d: (d.get('generatedAt'), len(d.get('results', {}))), 9, 1),
+    # Four shocks: USD/TRY plus Brent, VIX and the US 10-year from FRED. One means FRED was not read (2026-12).
+    ('macrolp', 'Makro şokların haftalık etkisi (yerel projeksiyon)', 'macro-lp.json', lambda d: (d.get('generatedAt'), d.get('coverage', {}).get('shocks', 0)), 9, 4),
     ('quant', 'Quant ölçüleri ve faktör testi', 'quant.json', lambda d: (d.get('generatedAt'), len(d.get('scores', {}))), 3, 300),
     ('karne', 'Kurum karnesi', 'broker-scorecard.json', lambda d: (d.get('generatedAt'), len(d['ideas'])), 3, 1),
     # Published inputs that had no freshness check (2026-12-13): the index series behind every "BIST 100'e göre" figure,

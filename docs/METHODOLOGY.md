@@ -18,9 +18,35 @@ signal; nothing is estimated silently; results that use estimates say how many.
 - **New periods and restatements.** `statement-update.py` appends newly published periods and
   never overwrites a stored value: a TMS 29 restatement or comparative is kept as a separate
   version (`statement_store.py`).
-- **Inflation (TMS 29).** Statements from 2023/12 are in the purchasing power of the period
-  end. The 12-month inflation factor shown with the valuation is the median of the companies'
-  own restatement factors (`site.py`, `meta.cpi12`).
+- **Inflation (TMS 29): figures as filed, then one purchasing power** (`statement_basis.py`, 2026-12-22).
+  - İş Yatırım's table is not as filed. For every Seri XI No:29 issuer, whether it restates or not, the 2025/12
+    column is the filed figure × CPI(2026/9) / CPI(2025/12) = 1.2432 and the 2024/12 column × 1.3089. The
+    income and cash-flow lines of 2025/9 are the comparatives of the 2026/9 report (× 1.2973 for restating
+    companies) next to a balance sheet as filed. 2023/12 and 2022/12 are the comparatives of the following
+    year's report. Checked on 498 companies' own KAP notices: total assets and equity match in all of them,
+    29 lines each, after dividing by the factor.
+  - `kap-statements.py` reads the full statements from KAP's notices (append-only, `kap-statements.json`); a
+    filed figure from there always wins. Without one, the table's known factor is divided out.
+  - `mode` per company: `tms29` (restates), `nominal` (does not: 36 industrial issuers such as THYAO and EREGL, and all banks
+    and insurers) or `unknown`. It is read from the comparatives in the company's own 2025/12 notice (or the
+    2026/9 one for a new listing), never assumed. Off-calendar issuers and those without a readable
+    notice are `unknown` and get no year-on-year growth.
+  - `k` per period carries a figure to the newest period's money (CPI: TCMB EVDS, `tr-macro.json`). Growth
+    columns, the six-year charts, trailing profit and the AI texts use value × k; for nominal
+    companies k = 1 and growth includes inflation, which the page says. Restating companies' statements
+    before the first restated report (2021/12 and earlier) have no comparable purchasing power and get no k.
+  - Backtests (`as_known`) use the figures of the original reports. Where a year-end exists only as
+    a later report's comparative (2022/12 of restating companies whose notice is not read yet), the period is left out, and
+    2021/12 balance sheets restated to 2023 money are not used.
+- **Share classes and unconsolidated tables.** İş Yatırım's KRDMD table is class D's part (0.684) of the
+  company; its tables of ten REITs come from the unconsolidated notice. The KAP statement replaces
+  the whole table for them, never line by line. An issuer's market value is the sum of its listed classes, and is
+  left empty when a class has no quote.
+- **P/E and P/B.** İş Yatırım's, except where its table is not the company's (above), where it inflated last year's
+  profit of a company that does not restate (THYAO 3.2 instead of 4.0) or where it leaves a small trailing
+  profit blank: then market value / trailing profit from the statements here, marked "hesap". For restating
+  companies the two agree within 0.5% (179 companies). An empty P/E with a trailing loss says "zarar".
+  EV/EBITDA is not shown where the source's table is unusable.
 - **Validation.** `validate-sources.py` compares KAP and İş Yatırım line by line and gives each
   company a data-confidence score of 0–100: completeness 25, freshness 25, agreement between
   sources 30, accounting checks 20. A score is capped at 60 when KAP contradicts the stored figure.
@@ -203,7 +229,7 @@ signal; nothing is estimated silently; results that use estimates say how many.
 
 `site/static/valuation.js`, every input editable:
 
-- **DCF in real terms.** Real free cash flow (reported × inflation factor), a real discount rate
+- **DCF in real terms.** Real free cash flow (as filed × CPI from that year-end to the newest month), a real discount rate
   and real growth, so a nominal rate is never mixed with real cash flows. The terminal value's
   share of the total is shown.
 - **Reverse DCF.** The explicit-period growth that makes the value equal to today's price

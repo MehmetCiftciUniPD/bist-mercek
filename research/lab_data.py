@@ -11,6 +11,7 @@ reader to enter one. The optimisation itself runs in the browser.
 import csv
 import io
 import json
+import time
 import urllib.request
 from pathlib import Path
 from datetime import date, timedelta
@@ -19,17 +20,32 @@ WEEKS = 156
 EPOCH = date(1970, 1, 1)
 
 
+def fred_rows(series, attempts=3):
+    """[(date, value)] of one FRED series; [] when it cannot be read, with the reason in the run log."""
+    for attempt in range(attempts):
+        try:
+            # No User-Agent of our own: FRED drops connections that claim to be a browser (since about 2026-12),
+            # which left the rates and three macro series empty without a word.
+            text = urllib.request.urlopen(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}', timeout=30).read().decode()
+            break
+        except Exception as error:   # network, HTTP or decoding: retried, then reported
+            if attempt == attempts - 1:
+                print(f'::warning::FRED {series} okunamadı: {type(error).__name__}', flush=True)
+                return []
+            time.sleep(2 * (attempt + 1))
+    out = []
+    for r in csv.reader(io.StringIO(text)):
+        try:
+            out.append((date.fromisoformat(r[0]), float(r[1])))
+        except (ValueError, IndexError):
+            continue   # header, or a day without a value
+    return out
+
+
 def fred(series):
-    try:
-        req = urllib.request.Request(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}', headers={'User-Agent': 'Mozilla/5.0 (research script)'})
-        rows = [r for r in csv.reader(io.StringIO(urllib.request.urlopen(req, timeout=30).read().decode())) if len(r) == 2]
-        for d, v in reversed(rows[1:]):
-            try:
-                return {'value': float(v), 'date': d, 'series': series}
-            except ValueError:
-                continue
-    except Exception:
-        return None
+    """The newest observation, or None."""
+    rows = fred_rows(series)
+    return {'value': rows[-1][1], 'date': rows[-1][0].isoformat(), 'series': series} if rows else None
 
 
 MACRO = {'brent': ('DCOILBRENTEU', 'pct'), 'vix': ('VIXCLS', 'diff'), 'us10y': ('DGS10', 'diff')}
@@ -37,19 +53,7 @@ MACRO = {'brent': ('DCOILBRENTEU', 'pct'), 'vix': ('VIXCLS', 'diff'), 'us10y': (
 
 def fred_history(series):
     """Daily FRED observations as [(day number, value)]; [] when FRED cannot be reached."""
-    try:
-        req = urllib.request.Request(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}', headers={'User-Agent': 'Mozilla/5.0 (research script)'})
-        out = []
-        for r in csv.reader(io.StringIO(urllib.request.urlopen(req, timeout=30).read().decode())):
-            if len(r) != 2:
-                continue
-            try:
-                out.append(((date.fromisoformat(r[0]) - EPOCH).days, float(r[1])))
-            except ValueError:
-                continue
-        return out
-    except Exception:
-        return []
+    return [((d - EPOCH).days, v) for d, v in fred_rows(series)]
 
 
 def macro_weekly(weeks, wk):

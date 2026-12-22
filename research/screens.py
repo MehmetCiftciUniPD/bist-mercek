@@ -41,6 +41,7 @@ COST_SIDE = 0.002   # base cost scenario per side (commission + spread); see doc
 HOLD = 21
 LIQ_CUT = 0.30
 import point_in_time  # noqa: E402
+import statement_basis  # noqa: E402
 import stats  # noqa: E402
 import execution  # noqa: E402
 AVAILABILITY = point_in_time.Availability()
@@ -565,7 +566,7 @@ def main():
     shares = {c: m['marketCap'] / m['price'] for c, m in market.items() if m.get('price') and m.get('marketCap')}
     global SHARES
     SHARES = point_in_time.Shares(AVAILABILITY_SHARES, current=shares, unit=1e6)   # shares in millions, as above
-    hist = load('history.json')['companies']
+    hist = statement_basis.as_known(statement_basis.load())   # each period as first filed
     rows_of = statements(hist)
     fin = {c for c, h in hist.items() if 'deposits' in h['values'] or 'loans' in h['values'] or (market.get(c, {}).get('sector') or '') in
            ('Bankacılık', 'Sigorta', 'Faktoring', 'Finansal Kiralama', 'Aracı Kurumlar', 'Menkul Kıymet Yatırım Ortaklıkları')}

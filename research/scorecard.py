@@ -1,4 +1,4 @@
-"""Compute the fundamental scorecard (data/scorecard.json) from data/history.json.
+"""Compute the fundamental scorecard (data/scorecard.json) from the statements as filed (statement_basis.py).
 
 Method notes are in reports/Temel analiz skor kartı yöntemleri.md. Rules:
 
@@ -22,6 +22,7 @@ import json
 import statistics
 from pathlib import Path
 
+import statement_basis
 import contract
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,7 +154,8 @@ def classify(record, sector):
 
 
 def main():
-    history = json.loads((DATA / 'history.json').read_text())['companies']
+    history = statement_basis.load()   # figures as filed on KAP, one purchasing power per column (statement_basis.py)
+    codes_of = {c: i['codes'] for i in json.loads((DATA / 'kap-universe.json').read_text())['companies'] for c in i['codes']}
     latest = DATA / 'market-latest.json'
     market = json.loads((latest if latest.exists() else DATA / 'market-2026-11-09.json').read_text())
     quotes = {q['code']: q for q in market['companies']}
@@ -177,8 +179,12 @@ def main():
         card.update(year=year, months=months)
         card['dupont'] = dupont(now, k)
         card['equityAssets'] = r(ratio(now.equity, now.assets))
-        cap = quote.get('marketCap')
-        value = {'pe': quote.get('pe'), 'pb': quote.get('pb'), 'evEbitda': quote.get('multiple')}
+        cap, _ = statement_basis.issuer_cap(codes_of.get(code, [code]), quotes, record)
+        multiples = statement_basis.multiples(record, quote, cap)
+        # The source's EV/EBITDA rests on its own table: not used where that table is not the KAP statement or
+        # where it inflated the earnings of a company that does not use inflation accounting.
+        unusable = record.get('origin') == 'kap' and not record.get('classShare') or record['group'] == 'XI_29' and record['mode'] == 'nominal'
+        value = {**multiples, 'evEbitda': None if unusable else quote.get('multiple')}
         if num(value['pe']) and num(value['pb']) and value['pe'] > 0 and value['pb'] > 0:
             value['graham'] = r(value['pe'] * value['pb'], 2)
         card['val'] = value
@@ -233,7 +239,7 @@ def main():
                 card['val'][key + 'Median'] = r(median, 2)
                 card['val'][key + 'Peers'] = len(values)
 
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/history.json (İş Yatırım, KAP)', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@2', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@3', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
     out = {**meta, 'bases': [list(b) for b in BASES], 'priceDate': market['date'],
            'report': 'reports/Temel analiz skor kartı yöntemleri.md', 'companies': dict(sorted(cards.items()))}
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

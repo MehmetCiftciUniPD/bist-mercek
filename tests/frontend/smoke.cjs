@@ -186,6 +186,24 @@ function smcFixture() {
     if (!file.includes('THYAO')) fail(`${name}: THYAO file did not open`);
     if (!/Milyon TL/.test(file)) fail(`${name}: statement history did not load`);
     if (/yüklenemedi/i.test(file)) fail(`${name}: a detail file failed to load`);
+    if (/bugünkü|taşındı/i.test(await p.locator('#tab-file h3 ~ .note').first().innerText()) || await p.locator('#tab-file [data-money]').count()) fail(`${name}: THYAO (no inflation accounting) offers a purchasing-power switch`);
+    // An industrial company that restates: the switch changes the older years, keeps the newest one and the focus.
+    const restates = await p.evaluate(async () => (await (await fetch('data.json')).json()).companies.find(r => r.h?.m === 'tms29' && r.sector !== 'Bankacılık' && r.h.k?.filter(Boolean).length > 3)?.c);
+    if (!restates) fail(`${name}: no company with a purchasing-power basis in data.json`);
+    else {
+      await p.evaluate(c => { location.hash = '#' + c; }, restates);
+      await p.waitForFunction(c => document.querySelector('#file h2')?.textContent.includes(c) && document.querySelector('#tab-file [data-money]'), restates, { timeout: 15000 }).catch(() => fail(`${name}: ${restates} has no purchasing-power switch`));
+      if (await p.locator('#tab-file').isHidden()) await p.click('#file .tab[data-tab="file"]');
+      const rowOf = () => p.locator('#tab-file tr', { hasText: 'Özkaynaklar' }).first().locator('td').allInnerTexts();
+      const real = await rowOf();
+      await p.click('#tab-file [data-money="filed"]');
+      const filed = await rowOf();
+      if (real.at(-1) !== filed.at(-1) || real.join() === filed.join()) fail(`${name}: money switch: ${real} | ${filed}`);
+      if (await p.evaluate(() => document.activeElement?.dataset?.money) !== 'filed') fail(`${name}: money switch loses the keyboard focus`);
+      await p.click('#tab-file [data-money="real"]');
+      await p.evaluate(() => { location.hash = '#THYAO'; });
+      await p.waitForFunction(() => document.querySelector('#file h2')?.textContent.includes('THYAO'));
+    }
     // Valuation tab: the DCF renders a value per share and a reverse DCF line.
     await p.click('#file .tab[data-tab="deger"]');
     const val = await p.locator('#file').innerText();

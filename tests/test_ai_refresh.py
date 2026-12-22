@@ -5,8 +5,9 @@ def test_refresh_order(research):
     ai = research('ai-analyses')
     rows = [{'c': 'A', 'h': {'p': ['2026/9']}, 'mc': 5}, {'c': 'B', 'h': {'p': ['2026/9']}, 'mc': 9},
             {'c': 'C', 'h': {'p': ['2026/9']}, 'mc': 1}, {'c': 'D', 'h': {'p': ['2026/6']}, 'mc': 3}, {'c': 'E'}]
-    done = {'A': {'periods': ['2026/6']}, 'C': {'periods': ['2026/9']}, 'D': {'periods': ['2026/6']}}
-    assert [r['c'] for r in ai.refresh_order(rows, done)] == ['B', 'A']
+    done = {'A': {'periods': ['2026/6']}, 'C': {'periods': ['2026/9'], 'basis': ai.BASIS}, 'D': {'periods': ['2026/6']}}
+    # B has none, A rests on an older period, D was written before the figures were in one purchasing power.
+    assert [r['c'] for r in ai.refresh_order(rows, done)] == ['B', 'A', 'D']
 
 
 def test_prompt_uses_the_full_history_of_a_site_row(research):

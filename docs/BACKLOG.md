@@ -7,17 +7,20 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirle"), in order:
 
-- [ ] A1 Statements, KRDMD: İş Yatırım's company card carries only the D class's share of the company (780.2 of
+- [x] (2026-12-22) A1 Statements, KRDMD: İş Yatırım's company card carries only the D class's share of the company (780.2 of
       1,140 mn shares = 0.6844; every 2026/9 item is x0.684 of KAP). The file shows them as the company's figures, and
       the market value covers class D only. Ratios are unaffected. `validate-sources.py` words the cause wrongly.
-- [ ] A2 Statements, 10 REITs (AGYO, AVGYO, EKGYO, HLGYO, KZBGY, OZGYO, PSGYO, RYGYO, SNGYO, TRGYO) and QUICK: the tables
+- [x] (2026-12-22) A2 Statements, 10 REITs (AGYO, AVGYO, EKGYO, HLGYO, KZBGY, OZGYO, PSGYO, RYGYO, SNGYO, TRGYO) and QUICK: the tables
       and scores use İş Yatırım values that differ from KAP (EKGYO 9-month net income 4,285 against 2,869 mn TL on KAP's
       own notice 1694500). Likely unconsolidated tables: every differing REIT files consolidated, all 29
       unconsolidated filers agree; not proven. KAP outranks İş Yatırım (AGENTS.md): no ratio from the wrong basis.
-- [ ] A3 FRED inputs come back empty in CI: lab.json `rf` is null (Portföy Lab falls back to a 0% rate) and macro-lp has
+- [x] (2026-12-22) A3 FRED inputs come back empty in CI: lab.json `rf` is null (Portföy Lab falls back to a 0% rate) and macro-lp has
       1 shock instead of 4. `lab_data.fred` swallows the error and health has no check for it.
-- [ ] A4 P/E blank without a reason: 272 of 302 checked companies have a trailing loss (say "zarar"); 30 have a small
+- [x] (2026-12-22) A4 P/E blank without a reason: 272 of 302 checked companies have a trailing loss (say "zarar"); 30 have a small
       trailing profit that İş Yatırım leaves blank.
+- [x] (2026-12-22) A11 Inflation columns: İş Yatırım's 2025/12 and 2024/12 columns are inflated for every issuer (x1.2432, x1.3089) and
+      were shown and compared as filed: growth 2025 about 24 points too high (DOAS +29% instead of +3.7%), DCF inflated twice, prior-year ROA and
+      asset turnover of the F-score too high. Fixed with `statement_basis.py` and `kap-statements.py` (METHODOLOGY §1).
 - [ ] A5 Ten companies lost their one-year figures to a Yahoo bad print (`source_error`: CVKMD, DITAS, FENER, KENT, KRTEK,
       MANAS, MARTI, MRGYO, SEKFK, USAK; 51 in five years). İş Yatırım's official daily closes could bridge the jump.
 - [ ] A6 List at 1440 px in Terminal mode: the Eğilim column is cut (553 px table in a 527 px pane).

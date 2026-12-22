@@ -884,6 +884,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="workspace.js"></script>
 <script src="marketstrip.js"></script>
 <script src="columns.js"></script>
+<script src="statements.js"></script>
 <script src="palette.js"></script>
 <script src="heatmap.js"></script>
 <script src="provenance.js"></script>
@@ -952,7 +953,7 @@ let DATA = null, ANALYSES = {}, LIVE_PX = null, rows = [], selected = null, aiAb
 const AI_TEXT = {};
 const AI_META = {};
 const aiText = code => AI_TEXT[code] || (AI_TEXT[code] = fetch(`ai/${encodeURIComponent(code)}.json`)
-  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => { AI_META[code] = { periods: a.periods }; return a.text || null; })
+  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => { AI_META[code] = { periods: a.periods, basis: a.basis }; return a.text || null; })
   .catch(() => { delete AI_TEXT[code]; return null; }));
 const LIVE = typeof window.claude?.use === 'function';
 const state = { q: '', sector: '', screens: new Set(), sort: 'mc', dir: -1, tab: 'ozet', view: 'list' };
@@ -1104,7 +1105,7 @@ function provHtml(r, h, lp) {
     { what: 'Son kapanış, piyasa değeri, F/K, PD/DD', source: 'İş Yatırım', url: m.priceSource, asOf: m.priceDate, note: m.priceFetchedAt ? `Alındığı an: ${Provenance.day(m.priceFetchedAt)}.` : '' },
     lp && !lp.closed && { what: 'Gecikmeli fiyat', source: 'Yahoo Finance', asOf: lp.time, note: 'Yaklaşık 15 dakika gecikmeli, gün içinde birkaç kez yenilenir; resmî kapanış değildir.' },
     rep && { what: `Son mali tablo (${rep.year} ${rep.rule || ''})`.replace(' )', ')'), source: 'KAP bildirimi', url: rep.url, asOf: rep.date, note: 'Tarih son KAP bildirimidir (düzeltme olabilir). Backtestlerde tablo ilk yayımın ertesi gününden itibaren kullanılır.' },
-    h && { what: 'Mali tablo geçmişi', source: 'İş Yatırım şirket kartı', url: h.src || m.historySource, note: 'Her dönem kendi raporundaki tutarla; 2023’ten beri TMS 29 uygulandığı için yıllar arası artışın bir kısmı fiyat etkisidir.' },
+    h && { what: 'Mali tablo geçmişi', source: h.o === 'kap' ? 'KAP finansal rapor bildirimleri' : h.kap?.length ? 'KAP bildirimleri ve İş Yatırım şirket kartı' : 'İş Yatırım şirket kartı', url: h.src || m.historySource, note: Statements.note(h, 'filed', periodLabel) },
     r.snap?.src && { what: 'KAP dönem özeti', source: 'KAP', url: r.snap.src, note: r.snap.prov || '' },
     r.dc && { what: 'Veri güveni', source: 'Mercek hesabı', note: `${r.dc.s}/100${r.dc.r?.length ? '. ' + r.dc.r.join('; ') : ''}; yatırım puanı değildir.` },
     r.br && { what: 'Aracı kurum görüşleri', source: 'İş Yatırım', url: b.sources?.isy, note: `${b.fetchedAt ? `Alındığı an: ${Provenance.day(b.fetchedAt)}. ` : ''}Konsensüs: Yahoo Finance.` },
@@ -2580,15 +2581,16 @@ function valuationInputs(r) {
   const h = r.h, m = DATA.meta;
   if (!h?.p) return { why: 'Mali tablo geçmişi yok.' };
   if (!has(r.px) || !has(r.mc) || r.px <= 0) return { why: 'Fiyat ya da piyasa değeri yok.' };
-  const shares = r.mc / r.px;                                     // million shares (market value in million TL)
+  const shares = r.sh ?? r.mc / r.px;                             // million shares (r.sh: several listed classes)
   const annual = [...h.p].reverse().find(p => p.endsWith('/12'));
   const last = h.p[h.p.length - 1];
   const v = (f, p) => { const i = h.p.indexOf(p); return i < 0 ? null : h.v[f]?.[i] ?? null; };
   if (!annual) return { why: 'Yıllık tablo yok.' };
   const months = Math.max(0, (new Date(m.priceDate) - periodEndDate(annual)) / (30.44 * 864e5));
-  const infl = m.cpi12?.factor ? Math.pow(m.cpi12.factor, months / 12) : 1;
+  const infl = m.cpi?.to?.[annual];                              // CPI from that year-end to the newest published month
+  if (!has(infl)) return { why: 'Yıl sonu tutarını bugüne taşıyacak TÜFE değeri yok.' };
   const fin = h.g !== 'XI_29';
-  const base = { shares, annual, last, months, infl, infl12: m.cpi12?.factor || 1, fin, price: r.px };
+  const base = { shares, annual, last, months, infl, infl12: m.cpi.f12, fin, price: r.px };
   if (fin) {
     const ni = v('netIncome', annual), eq = v('equity', annual), eqLast = v('equity', last);
     if (![ni, eq, eqLast].every(has) || eq <= 0) return { ...base, why: 'Net kâr ya da özkaynak eksik.' };
@@ -2619,9 +2621,9 @@ function valuationHtml(r) {
       <tr><td class="l">Yatırım harcaması ${esc(x.annual)}</td><td class="num">${N1.format(x.capex)}</td><td class="l">mali tablo</td></tr>
       <tr><td class="l">Serbest nakit akışı (fark)</td><td class="num">${N1.format(x.fcfReported)}</td><td class="l">hesap</td></tr>
       <tr><td class="l">Net borç ${esc(x.last)} (finansal borç − nakit)</td><td class="num">${N1.format(x.netDebt)}</td><td class="l">mali tablo</td></tr>
-      <tr><td class="l">Pay sayısı (piyasa değeri / fiyat)</td><td class="num">${N1.format(x.shares)} mn</td><td class="l">piyasa</td></tr></tbody></table></div>
-      <p class="note">${esc(x.annual)} tutarları o yılın sonundaki satın alma gücüyledir (TMS 29). Bugüne taşımak için ${N0.format(x.months)} aylık enflasyon katsayısı ×${N2.format(x.infl)} varsayılır (${esc(DATA.meta.cpi12?.source || 'katsayı yok')}). Kiralama yükümlülükleri borçta olduğu için serbest nakit akışı, işletme nakit akışı ile yatırım harcamasının farkıdır.${holding ? ' <b>Holding ve GYO\'larda net aktif değeri genellikle daha uygun bir yöntemdir; bu hesap yalnız fikir verir.</b>' : ''}</p>
-      <form id="valForm" class="vform" data-model="dcf" onsubmit="return false">${field('fcf0', 'Baz serbest nakit akışı (mn TL, bugünkü TL)', Math.round(x.fcfReported * x.infl), '1', 'Raporlanan × enflasyon katsayısı')}${field('growth', 'Reel büyüme, ilk yıllar (%)', '0', '0.5', 'Varsayım')}${field('years', 'Açık tahmin süresi (yıl)', '5', '1', '1–15')}${field('wacc', 'Reel iskonto oranı (%)', '11', '0.5', 'Varsayım')}${field('gTerm', 'Reel uç büyüme (%)', '2', '0.5', 'İskonto oranından küçük olmalı')}</form>`;
+      <tr><td class="l">Pay sayısı (${has(r.sh) ? 'bütün pay grupları' : 'piyasa değeri / fiyat'})</td><td class="num">${N1.format(x.shares)} mn</td><td class="l">piyasa</td></tr></tbody></table></div>
+      <p class="note">${esc(x.annual)} tutarları şirketin yayımladığı gibidir (o yılın sonundaki parayla). Bugüne taşımak için ×${N2.format(x.infl)} kullanılır: ${esc(DATA.meta.cpi.source)}, yıl sonundan ${esc(DATA.meta.cpi.month)} ayına. Kiralama yükümlülükleri borçta olduğu için serbest nakit akışı, işletme nakit akışı ile yatırım harcamasının farkıdır.${holding ? ' <b>Holding ve GYO\'larda net aktif değeri genellikle daha uygun bir yöntemdir; bu hesap yalnız fikir verir.</b>' : ''}</p>
+      <form id="valForm" class="vform" data-model="dcf" onsubmit="return false">${field('fcf0', 'Baz serbest nakit akışı (mn TL, bugünkü TL)', Math.round(x.fcfReported * x.infl), '1', 'Yayımlanan tutar × TÜFE katsayısı')}${field('growth', 'Reel büyüme, ilk yıllar (%)', '0', '0.5', 'Varsayım')}${field('years', 'Açık tahmin süresi (yıl)', '5', '1', '1–15')}${field('wacc', 'Reel iskonto oranı (%)', '11', '0.5', 'Varsayım')}${field('gTerm', 'Reel uç büyüme (%)', '2', '0.5', 'İskonto oranından küçük olmalı')}</form>`;
   }
   return html + `<div id="valOut" aria-live="polite"></div>`;
 }
@@ -2779,8 +2781,11 @@ const lastDiv = r => (r.ev_dividends || []).filter(x => x.decision === 'dağıt�
 const divYield = r => { const x = lastDiv(r), p = nowPx(r); return x && has(p) && p > 0 && comparable(r, x.date.slice(0, 10)) ? x.grossPerShare / p * 100 : null; };
 const isyUp = r => { const x = r.br?.isy; return x?.date && has(x.target) && comparable(r, x.date.slice(0, 10)) ? upside(r, x.target) : null; };
 const x100 = v => has(v) ? v * 100 : null;
+// An empty P/E says why: a loss over the last twelve months has no meaningful P/E.
+const PE_LOSS = 'Son 12 ayda zarar var; F/K hesaplanmaz';
+const peCell = r => has(r.pe) ? ratio(r.pe) : r.peWhy === 'zarar' ? `<span class="dash" title="${PE_LOSS}">zarar</span>` : DASH;
 const numCell = (v, f) => has(v) ? `<span class="num">${f(v)}</span>` : DASH;
-const growthOf = (r, f, a, b) => Columns.growth(at(r, f, a), at(r, f, b));
+const growthOf = (r, f, a, b) => Statements.growth(r.h, f, a, b);   // one purchasing power (statements.js)
 const COLDEF = {
   c: [r => r.c, r => `${starBtn(r.c)}<b>${esc(r.c)}</b>${rowFlags(r)}<span>${esc(r.sn || r.n)}</span>`, 'co'],
   s: [r => r.s || '', r => esc(r.s || ''), 'l sec'],
@@ -2794,7 +2799,7 @@ const COLDEF = {
   smcT: [r => r.smc ? r.smc.trend : null, r => trendPill(r.smc)],
   smcZ: [r => r.smc?.zone || null, r => r.smc?.zone ? ({ premium: 'Premium', discount: 'İndirim', eq: 'Denge' })[r.smc.zone] || DASH : DASH],
   mc: [r => r.mc, r => cell(r.mc)],
-  pe: [r => r.pe, r => ratio(r.pe)], pb: [r => r.pb, r => ratio(r.pb)],
+  pe: [r => r.pe, r => peCell(r)], pb: [r => r.pb, r => ratio(r.pb)],
   roe: [r => r.sc?.dupont?.roe ?? r.sc?.bank?.roe ?? r.sc?.fin?.roe ?? null, r => numCell(r.sc?.dupont?.roe ?? r.sc?.bank?.roe ?? r.sc?.fin?.roe, pct100)],
   eqa: [r => r.sc?.equityAssets ?? null, r => numCell(r.sc?.equityAssets, pct100)],
   nde: [r => r.sc?.netDebtEquity ?? null, r => numCell(r.sc?.netDebtEquity, x => N2.format(x) + '×')],
@@ -2974,6 +2979,7 @@ const FIELDS = [
 ];
 const FIRST_INCOME = 'revenue';
 
+let moneyMode = store.get('mercek.money', 'real') === 'filed' ? 'filed' : 'real';   // statement figures: today's money or as filed
 function derivedRows(h) {
   const col = f => h.p.map((_, i) => has(h.v[f]?.[i]) ? h.v[f][i] : null);
   const cash = col('cash'), sd = col('shortDebt'), ld = col('longDebt'), ni = col('netIncome'), rev = col('revenue'), eq = col('equity'), as = col('assets');
@@ -3046,7 +3052,7 @@ function renderFile(r) {
   const waiting = r.co && !r.full;
   const h = waiting ? null : r.h, m = DATA.meta;
   const lp = livePrice(r);
-  const quote = [[lp && !lp.closed ? `Fiyat (gecikmeli, ${esc(lp.time)})` : 'Son kapanış', lp ? `${N2.format(lp.p)} TL ${chgTag(lp.chg)}` : has(r.px) ? `${N2.format(r.px)} TL ${!LIVE_PX?.prices && has(r.rt) ? chgTag(r.rt) : ''}` : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
+  const quote = [[lp && !lp.closed ? `Fiyat (gecikmeli, ${esc(lp.time)})` : 'Son kapanış', lp ? `${N2.format(lp.p)} TL ${chgTag(lp.chg)}` : has(r.px) ? `${N2.format(r.px)} TL ${!LIVE_PX?.prices && has(r.rt) ? chgTag(r.rt) : ''}` : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + (r.peOwn ? '<small title="Kaynak bu oranı vermiyor; piyasa değeri ÷ son 12 ay net kârı"> hesap</small>' : '') : r.peWhy === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2 aria-labelledby="fileCode">${starBtn(r.c)}<span id="fileCode">${esc(r.c)}</span></h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="iconbtn ws-fbtn" type="button" data-ws="focus" title="Odak: şirketi tüm genişlikte aç" aria-label="Odak: şirketi tüm genişlikte aç"><svg width="16" height="16" aria-hidden="true"><use href="#i-focus"/></svg></button><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
     <div class="quote">${quote}</div><p class="note">${lp ? `Fiyat Yahoo Finance’tan, gecikmeli; değişim ${N2.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
@@ -3071,10 +3077,12 @@ function renderFile(r) {
     const fin = h.g !== 'XI_29';
     const yearsHere = YEARS.filter(y => h.p.includes(y));
     const labs = yearsHere.map(y => y.slice(0, 4));
-    const series = f => yearsHere.map(y => at(r, f, y));
+    const money2 = Statements.switchable(h), series = f => { const c = Statements.column(h, f, moneyMode); return yearsHere.map(y => c[h.p.indexOf(y)] ?? null); };
+    const moneySeg = money2 ? `<div class="seg" role="group" aria-label="Tutarların parası"><button type="button" data-money="real" aria-pressed="${moneyMode === 'real'}">Bugünkü parayla</button><button type="button" data-money="filed" aria-pressed="${moneyMode === 'filed'}">Yayımlandığı gibi</button></div>` : '';
+    const moneyNote = esc(Statements.note(h, moneyMode, periodLabel));
     if (!yearsHere.length) ozet += '<h3>Altı yılın görünümü</h3><p class="note">Yıl sonu tablosu yok; yalnızca ara dönem tabloları var.</p>';
-    else ozet += `<h3>Altı yılın görünümü</h3><div class="charts">${barChart(fin ? 'Toplam varlıklar' : 'Hasılat', labs, series(fin ? 'assets' : 'revenue'))}${barChart('Net kâr (ana ortaklık)', labs, series('netIncome'))}${barChart('Özkaynaklar', labs, series('equity'))}</div>
-      <p class="note">Yıl sonu tutarları, TL. Her grafiğin ekseni ayrıdır. Tutarlar yayımlandığı yılın parasıyladır; 2023'ten itibaren enflasyon muhasebesi (TMS 29) uygulandığı için yıllar arası artışın bir kısmı fiyat etkisidir.</p>`;
+    else ozet += `<h3>Altı yılın görünümü</h3>${moneySeg}<div class="charts">${barChart(fin ? 'Toplam varlıklar' : 'Hasılat', labs, series(fin ? 'assets' : 'revenue'))}${barChart('Net kâr (ana ortaklık)', labs, series('netIncome'))}${barChart('Özkaynaklar', labs, series('equity'))}</div>
+      <p class="note">Yıl sonu tutarları, TL. Her grafiğin ekseni ayrıdır. ${moneyNote}</p>`;
 
     const stored = ANALYSES[r.c];
     ozet += `<h3>Yapay zekâ analizi</h3><div class="ai">${LIVE ? `<div class="ai-bar"><button class="primary" id="aiBtn" type="button">${stored ? 'Claude ile yeniden analiz et' : 'Bu şirketi analiz et'}</button><span class="note" style="margin:0">Yalnızca bu dosyadaki rakamlar kullanılır.</span></div>` : ''}<div class="ai-out" id="aiOut"${stored ? '' : ' hidden'}></div>${stored || LIVE ? '' : '<p class="note" style="margin:0">Bu şirket için hazır analiz henüz yok. Analizler piyasa değeri sırasıyla ekleniyor.</p>'}<div class="ai-foot">${stored ? `<span title="Model: ${esc(stored.model.replace(':free', ''))}">Hazır analiz</span> · ${new Date(stored.generatedAt).toLocaleDateString('tr-TR')} · ` : ''}Yapay zekâ üretimidir, hata içerebilir. Rakamları aşağıdaki tabloyla karşılaştırın. Yatırım tavsiyesi değildir.</div></div>`;
@@ -3084,11 +3092,12 @@ function renderFile(r) {
     const body = FIELDS.filter(([f]) => h.v[f]?.some(has)).map(([f, label]) => {
       const sep = !seenIncome && FIELDS.findIndex(x => x[0] === f) >= FIELDS.findIndex(x => x[0] === FIRST_INCOME);
       if (sep) seenIncome = true;
-      return `<tr${sep ? ' class="sep"' : ''}><td>${label}</td>${h.p.map((_, i) => `<td>${cell(h.v[f][i], v => N1.format(v))}</td>`).join('')}</tr>`;
+      return `<tr${sep ? ' class="sep"' : ''}><td>${label}</td>${Statements.column(h, f, moneyMode).map(x => `<td>${cell(x, v => N1.format(v))}</td>`).join('')}</tr>`;
     }).join('');
-    const derived = derivedRows(h).map(([label, vals, f], i) => `<tr class="derived${i ? '' : ' sep'}"><td>${label}</td>${vals.map(v => `<td>${cell(v, f === money ? (x => N1.format(x)) : f)}</td>`).join('')}</tr>`).join('');
-    html += `<h3>Mali tablo geçmişi</h3><div class="scroll"><table class="ledger"><thead><tr><th>Milyon TL</th>${headCols}</tr></thead><tbody>${body}${derived}</tbody></table></div>
-      <p class="note">${esc(h.basis)}. Ara dönem (6A, 9A) gelir ve nakit akışı kalemleri yılbaşından itibaren kümülatiftir. Eğik satırlar bu sayfada hesaplanmıştır. Kaynak: <a href="${esc(h.src)}" target="_blank" rel="noreferrer">İş Yatırım şirket kartı ↗</a>${provNote(h.prov)}</p>`;
+    const shownH = moneyMode === 'real' && money2 ? { ...h, v: Object.fromEntries(Object.keys(h.v).map(f => [f, Statements.column(h, f, 'real')])) } : h;
+    const derived = derivedRows(shownH).map(([label, vals, f], i) => `<tr class="derived${i ? '' : ' sep'}"><td>${label}</td>${vals.map(v => `<td>${cell(v, f === money ? (x => N1.format(x)) : f)}</td>`).join('')}</tr>`).join('');
+    html += `<h3>Mali tablo geçmişi</h3>${moneySeg}<div class="scroll"><table class="ledger"><thead><tr><th>Milyon TL</th>${headCols}</tr></thead><tbody>${body}${derived}</tbody></table></div>
+      <p class="note">${esc(h.basis)}. ${moneyNote} Ara dönem (6A, 9A) gelir ve nakit akışı kalemleri yılbaşından itibaren kümülatiftir. Eğik satırlar bu sayfada hesaplanmıştır. Kaynak: ${h.kap?.length ? `KAP finansal rapor bildirimleri (${h.kap.map(periodLabel).join(', ')})${h.o === 'kap' ? '' : '; ötekiler '}` : ''}${h.o === 'kap' ? '' : `<a href="${esc(h.src)}" target="_blank" rel="noreferrer">İş Yatırım şirket kartı ↗</a>`}${provNote(h.prov)}</p>`;
   } else {
     html += `<h3>Mali tablo geçmişi</h3><p class="note">${waiting ? (r.detailFailed ? 'Mali tablo geçmişi yüklenemedi; bağlantıyı kontrol edip şirketi yeniden açın.' : 'Mali tablo geçmişi yükleniyor…') : `Bu şirket için geçmiş mali tablo bulunamadı. Kaynakta tablo yok ya da bilanço toplamı tutmuyor.`}</p>`;
   }
@@ -3128,6 +3137,11 @@ function renderFile(r) {
       if (done?.length && now?.length && done[done.length - 1] !== now[now.length - 1]) {
         const n = document.createElement('p'); n.className = 'note';
         n.textContent = `Bu analiz ${done[done.length - 1]} dönemine kadarki tablolarla yazıldı; ${now[now.length - 1]} dönemi henüz analize girmedi.`;
+        $('aiOut').prepend(n);
+      } else if (!AI_META[code]?.basis) {
+        // Written before the figures were put in one purchasing power (2026-12-22): its growth rates are too high.
+        const n = document.createElement('p'); n.className = 'note';
+        n.textContent = 'Bu metin 22.12.2026 enflasyon düzeltmesinden önceki rakamlarla yazıldı; büyüme oranlarını yukarıdaki grafik ve tablodan okuyun. Metin sırayla yenileniyor.';
         $('aiOut').prepend(n);
       }
     });
@@ -3733,14 +3747,14 @@ function buildPrompt(r) {
   L.push(`Şirket: ${r.c} · ${r.n}`, `Sektör: ${r.s || 'eksik'}`);
   L.push(`Piyasa (${DATA.meta.priceDate}): fiyat ${has(r.px) ? r.px + ' TL' : 'eksik'}, piyasa değeri ${has(r.mc) ? N0.format(r.mc) + ' mn TL' : 'eksik'}, F/K ${has(r.pe) ? r.pe : 'eksik'}, PD/DD ${has(r.pb) ? r.pb : 'eksik'}`);
   L.push('', `Mali tablo geçmişi (milyon TL; ${h.basis}; şablon: ${h.g === 'XI_29' ? 'sanayi/ticaret' : 'finansal kuruluş'})`, `Dönemler: ${h.p.map(periodLabel).join(' | ')}`);
-  for (const [f, label] of FIELDS) if (h.v[f]?.some(has)) L.push(`${label}: ${h.v[f].map(v => has(v) ? N1.format(v) : 'eksik').join(' | ')}`);
+  for (const [f, label] of FIELDS) if (h.v[f]?.some(has)) L.push(`${label}: ${Statements.column(h, f, 'real').map(v => has(v) ? N1.format(v) : 'eksik').join(' | ')}`);
   for (const [label, vals, f] of derivedRows(h)) L.push(`${label} [hesaplanan]: ${vals.map(v => has(v) ? (f === money ? N1.format(v) : pct(v)) : 'eksik').join(' | ')}`);
   if (h.w) L.push('', 'Veri uyarıları:', ...h.w.map(w => '- ' + w));
   if (r.snap) L.push('', `2026/9 resmî özet (${r.snap.prov}, ${r.snap.basis || 'kapsam belirtilmemiş'}): ${Object.entries(r.snap.v).map(([k, v]) => `${k}=${N1.format(v)}`).join(', ')}`);
   return [
     'Titiz bir hisse senedi araştırma asistanısın. Türkçe yaz.',
     'YALNIZCA aşağıdaki sayıları kullan; dışarıdan rakam veya haber ekleme. "eksik" kalemleri eksik olarak an, tahmin etme.',
-    'Tutarlar her dönemin kendi raporundaki nominal tutarlardır. 2023 ve sonrası TMS 29 (enflasyon muhasebesi) ile hazırlanmıştır; öncesiyle doğrudan kıyaslanamaz. Büyüme yorumunda bunu açıkça söyle.',
+    Statements.note(r.h, 'real', periodLabel) + ' Büyüme yorumunda tutarların hangi parayla olduğunu açıkça söyle; "eksik" yazan dönem için büyüme verme.',
     'Ara dönem (6A, 9A) gelir ve nakit akışı kümülatiftir; tam yılla büyüme olarak kıyaslama.',
     'Veri uyarısı varsa ilgili rakamı yorumlarken çekince olarak belirt.',
     'Biçim: "## Başlık" satırları ve "- " ile maddeler. Başlıklar: Özet, Büyüme, Kârlılık, Borç ve likidite, Nakit üretimi, Riskler, Sırada neye bakmalı. 250-400 kelime. Tablo kullanma.',
@@ -3884,6 +3898,13 @@ $('file').addEventListener('click', e => {
   if (e.target.id === 'aiBtn' && selected) analyze(selected);
   const tab = e.target.closest('.tab');
   if (tab) { state.tab = tab.dataset.tab; showTab(); }
+  const mon = e.target.closest('[data-money]');
+  if (mon && selected) {
+    moneyMode = mon.dataset.money; store.set('mercek.money', moneyMode);
+    const t = state.tab, y = scrollY, box = $('file').scrollTop; renderFile(selected); state.tab = t; showTab(); scrollTo(0, y); $('file').scrollTop = box;
+    $('file').querySelector(`#tab-${t} [data-money="${moneyMode}"]`)?.focus({ preventScroll: true });
+    return;
+  }
   const go = e.target.closest('[data-snap-tab]');
   if (go) {
     state.tab = go.dataset.snapTab; showTab();

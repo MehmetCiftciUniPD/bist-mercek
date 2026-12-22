@@ -913,3 +913,13 @@ Not merged to `main` and not published to Sites.
   (traded value, liquidity, capacity, market cap); use `c` for returns and technical levels.
 - BIST 100 stays a price index; pages state that comparisons with it are optimistic.
 
+## 2026-12-22: statements as filed and in one purchasing power
+- Read statements through `statement_basis.load()`, never `history.json` directly: İş Yatırım's year-end columns
+  are inflated (METHODOLOGY §1). `values` are as filed; multiply by `k` before comparing two periods; `k` null
+  means not comparable. Backtests use `statement_basis.as_known()`.
+- `data/kap-statements.json` is written only by `kap-statements.py` (append-only). It was seeded by running that
+  script in a session because the first pass is about 2,300 notices; the workflow adds up to 80 a run.
+- `history.json` keeps İş Yatırım's columns unchanged (the private app reads it).
+- AI texts written before this carry no `basis`; the page says so, and `ai-analyses.py` rewrites them after
+  companies with a new period.
+- FRED drops requests whose User-Agent looks like a browser; send Python's own.

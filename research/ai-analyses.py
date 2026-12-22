@@ -37,10 +37,11 @@ FIELDS = [
     ('groupNetIncome', 'Net kâr (toplam)'), ('depreciation', 'Amortisman'), ('ocf', 'İşletme nakit akışı'),
     ('capex', 'Yatırım harcaması'), ('fcf', 'Serbest nakit akışı'),
 ]
+BASIS = 'kap-power@1'   # which figures a text was written from (statement_basis.py); older texts are rewritten
 RULES = [
     'Titiz bir hisse senedi araştırma asistanısın. Türkçe yaz.',
     'YALNIZCA aşağıdaki sayıları kullan; dışarıdan rakam veya haber ekleme. "eksik" kalemleri eksik olarak an, tahmin etme.',
-    'Tutarlar her dönemin kendi raporundaki nominal tutarlardır. 2023 ve sonrası TMS 29 (enflasyon muhasebesi) ile hazırlanmıştır; öncesiyle doğrudan kıyaslanamaz. Büyüme yorumunda bunu açıkça söyle.',
+    'Her dönem başlığında tutarların hangi parayla olduğu yazar. "Bugünkü parayla" yazan dönemler birbiriyle doğrudan kıyaslanabilir (reel büyüme). "Nominal" ya da "kıyaslanamaz" yazan dönemler için büyüme oranı verme ya da nominal olduğunu açıkça söyle.',
     'Ara dönem (6A, 9A) gelir ve nakit akışı kümülatiftir; tam yılla büyüme olarak kıyaslama.',
     'Veri uyarısı varsa ilgili rakamı yorumlarken çekince olarak belirt.',
     'Biçim: "## Başlık" satırları ve "- " ile maddeler. Başlıklar: Özet, Büyüme, Kârlılık, Borç ve likidite, Nakit üretimi, Riskler, Sırada neye bakmalı. 250-400 kelime. Tablo kullanma.',
@@ -78,8 +79,12 @@ def prompt(row, meta):
              f"Piyasa ({meta['priceDate']}): fiyat {row.get('px') or 'eksik'} TL, piyasa değeri {fmt(row.get('mc'))} milyon TL, "
              f"F/K {row.get('pe') or 'eksik'}, PD/DD {row.get('pb') or 'eksik'}", '',
              f"Mali tablolar (tüm tutarlar milyon TL; {h['basis']}; şablon: {'sanayi/ticaret' if h['g'] == 'XI_29' else 'finansal kuruluş'})"]
+    last = h['p'][-1]
     for i, period in enumerate(h['p']):
-        get = lambda f: h['v'].get(f, [None] * len(h['p']))[i]
+        k = (h.get('k') or [None] * len(h['p']))[i]
+        restated = h.get('m') == 'tms29' and k
+        money = lambda v: v * k if restated and num(v) else v
+        get = lambda f: money(h['v'].get(f, [None] * len(h['p']))[i])
         parts = [f'{name}={fmt(get(key))}' for key, name in FIELDS if any(num(v) for v in h['v'].get(key, []))]
         cash, sd, ld, ni, rev, eq, assets = (get(f) for f in ('cash', 'shortDebt', 'longDebt', 'netIncome', 'revenue', 'equity', 'assets'))
         if all(num(x) for x in (cash, sd, ld)):
@@ -88,7 +93,8 @@ def prompt(row, meta):
             parts.append(f'Net kâr marjı [hesaplanan]=%{ni / rev * 100:.1f}')
         if num(eq) and num(assets) and assets > 0:
             parts.append(f'Özkaynak/varlık [hesaplanan]=%{eq / assets * 100:.1f}')
-        lines += ['', f'[{label(period)}]', '; '.join(parts)]
+        unit = f'bugünkü parayla ({last} satın alma gücü)' if restated else 'nominal TL' if h.get('m') == 'nominal' else 'o dönemin parası, diğer dönemlerle kıyaslanamaz'
+        lines += ['', f'[{label(period)}] · {unit}', '; '.join(parts)]
     if h.get('w'):
         lines += ['', 'Veri uyarıları:'] + ['- ' + w for w in h['w']]
     if row.get('snap'):
@@ -116,7 +122,8 @@ def ask(key, model, text):
 
 def refresh_order(companies, done):
     """Companies to (re)write: first those without an analysis, then those whose analysis rests on an older
-    latest period than the company now has (a new statement came out), each group by market value."""
+    latest period than the company now has (a new statement came out), then those written before the figures
+    were put in one purchasing power (`basis` missing, 2026-12-22), each group by market value."""
     def stale(r):
         old = (done.get(r['c']) or {}).get('periods') or []
         return bool(old) and old[-1] != history(r)['p'][-1]
@@ -124,7 +131,8 @@ def refresh_order(companies, done):
     missing = [r for r in rows if r['c'] not in done]
     outdated = [r for r in rows if r['c'] in done and stale(r)]
     key = lambda r: -(r.get('mc') or 0)
-    return sorted(missing, key=key) + sorted(outdated, key=key)
+    early = [r for r in rows if r['c'] in done and not stale(r) and done[r['c']].get('basis') != BASIS]
+    return sorted(missing, key=key) + sorted(outdated, key=key) + sorted(early, key=key)
 
 
 def save(done):
@@ -132,7 +140,7 @@ def save(done):
     OUT.write_text(json.dumps(dict(sorted(done.items())), ensure_ascii=False, indent=1) + '\n')
     contract.write_sidecar(OUT, contract.envelope(
         'BIST', as_of=max(a['generatedAt'] for a in done.values())[:10],
-        sources=['OpenRouter ücretsiz modeller', 'KAP ve İş Yatırım mali tabloları (history.json)'],
+        sources=['OpenRouter ücretsiz modeller', 'KAP ve İş Yatırım mali tabloları (statement_basis.py)'],
         coverage={'companies': len(done), 'models': len({a['model'] for a in done.values()})},
         validation='not_validated', methodology='ai-analyses@1',
         limitations=['Yapay zekâ metnidir; sayılar girdideki tablolardan alınır ama metin denetlenmez.',
@@ -190,7 +198,7 @@ def main():
         # The period tags were only there to keep the model on the right column.
         answer = re.sub(r' ?\[[^\]\n]*(?:yıl sonu, 12 ay|kümülatif|Piyasa)[^\]\n]*\]', '', answer)
         done[row['c']] = {'text': answer, 'model': used, 'generatedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-                          'periods': history(row)['p']}
+                          'periods': history(row)['p'], 'basis': BASIS}
         save(done)
         made += 1
         print(f"{made}/{args.limit} · {row['c']} · {len(answer)} karakter · {used}", flush=True)
