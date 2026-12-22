@@ -1731,3 +1731,7 @@ Financial and statistical correctness first (master prompt §27); states use §2
   with all ten sections, calmer dark theme, pressed buttons marked). All checked live, no page errors. The browser test runs its parts side by
   side: 1 min 56 s instead of about 6 min, same checks. Kripto, Eğitim and the Markov page now load IBM Plex like the other pages.
   Next: A9 (UI 2.0 parts for ABD), A12 (bridge in the backtests, with a before/after comparison).
+- Round 2026-12-22 18:21 UTC: health 33/36; the close run of 18:17 in progress. Another session had released A12, the screener metrics, the
+  timeline and the ABD panels at 17:42–17:50 UTC; this round reviewed its financial parts. Fixed: 52-week low (minimum since 1999 on all 604
+  companies, 459 of them more than 5% off), ROIC tax rate (215 of 449 values changed, 105 by more than a point), two unbridged jumps in the
+  weekly backtest series, relative volume no longer red. Tests: pytest 406, all Node tests, smoke with axe.

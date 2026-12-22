@@ -30,13 +30,16 @@ Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirl
 - [x] (2026-12-22) A5 Ten companies lost their one-year figures to a Yahoo bad print (`source_error`: CVKMD, DITAS, FENER, KENT, KRTEK,
       MANAS, MARTI, MRGYO, SEKFK, USAK; 51 in five years). Bridged in price-history.py with the official move of the day
       (`price_checks.bridge`), kept only when İş Yatırım's adjusted closes around it agree; the rest stay marked breaks.
-- [x] (2026-12-23) A12 Backtests (quant, lab) still start a flagged share after its last flag (`trim`). `trim` now keeps a
-      bridged share's earlier history (`price_checks.trim`: a flag whose weekly close is in `brg` no longer cuts the
-      series); 43 shares get 7,315 weeks back, no window crosses an unbridged jump (checked: no weekly move >2.5x/0.4x
-      remains in the trimmed series). Lab coverage 514 → 543 series; test `test_price_checks.py`.
+- [x] (2026-12-22) A12 Backtests (quant, lab): a bridged week no longer cuts a share's history (`price_checks.trim`). Reviewed and
+      corrected in the 18:21 UTC round: the first version looked at the last flag only and let two unbridged jumps back in
+      (FENER 2024-12-13 -60%, HEKTS 2022-10-14 +32%); now every flag counts, with a test on the published series. Before / after on
+      the same inputs: 125,353 → 132,173 weeks; Q5-Q1 spread a year (t): composite 28.8% (2.15) → 31.0% (2.32), sector-neutral 35.1%
+      (2.84) → 35.7% (2.93), momentum 10.2% (1.15) → 10.7% (1.19), value 21.8% (1.89) → 21.2% (1.85), quality 8.0% (0.82) → 8.4%
+      (0.86), low volatility 13.8% (0.94) → 13.1% (0.87). No conclusion changes.
 - [x] (2026-12-23) Screener fields with no data: relative volume (last session ÷ mean of the 20 before, from `smc/<CODE>.json`),
-      52-week low (the lowest close on file; the daily bars cover about 130 sessions, named as such), ROIC (NOPAT / invested
-      capital: equity + interest-bearing debt − cash; tax from pretax and net income over the trailing twelve months, the
+      52-week low (corrected 2026-12-22: it was the minimum of all daily bars since 1999, ASELS 0.02 TL; now the lowest weekly
+      close of the 52 weeks `hi52` uses), ROIC (NOPAT / invested
+      capital: equity + interest-bearing debt − cash; tax from the period's own pretax and net income (corrected 2026-12-22), the
       statutory 25% where unreadable and flagged `roicTax`) and free cash flow yield as list columns
       (`research/site.py` `daily_metrics`, `research/scorecard.py` `return_on_capital`; tests `test_site_daily_metrics.py`,
       `test_scorecard_roic.py`; columns `lo52`, `rv20`, `roic`, `dc`).
@@ -52,6 +55,10 @@ Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirl
 - [x] (2026-12-22) A7 ABD on a phone: 37 px of the 680 px main menu is visible, so nine of the ten sections look absent.
 - [x] (2026-12-22) A8 `risk-flags.json` (fund investigation list) is hand-made and dated 2026-11-11; health check `riskflags` (60 days) and the compile date in the file.
 - [ ] A9 ABD and Kripto/Eğitim have not received UI 2.0 (panels, palette, snapshot, comparison). Done 2026-12-22: same palette and typeface on every page, ABD phone menu. Done 2026-12-23: ABD research snapshot and "Veri ve yöntem" fold in Özet Done 2026-12-23 (second part): ABD command palette (Ctrl+K) and Karşılaştır tab (up to 5 companies). Remaining: Kripto/Eğitim panels.
+- [ ] A9b ABD panels, found in review 2026-12-22: levels carry a plus sign in the snapshot ("ROIC +%96,8", "Günlük VaR +%2,50", VaR is a
+      loss); `earnings[0].avgMove` does not exist, so that figure never shows; sector medians there mix S&P 500 and Nasdaq while
+      "Kısaca" uses the list's own; Karşılaştır paints net cash (negative net debt/EBITDA) red; the palette's "Klavye kısayolları"
+      does nothing and Karşılaştır is missing from it; `sw.js` still `abd-mercek-v3`; no smoke check opens the palette or Karşılaştır.
 - [x] (2026-12-22) A10 The audit table in UI_UPGRADE_STATUS.md still says "Eksik" for finished items.
 
 - [x] (2026-12-09) Indicator lab: per-indicator chart of monthly excess (cards; data from the next full run).

@@ -55,6 +55,10 @@ def test_a_bridged_flag_keeps_the_earlier_history():
     t = pc.trim(s, {'A': 3, 'B': 2})
     assert t['A'] is s['A'] and t['A']['d'] == [1, 2, 3, 4]
     assert t['B']['d'] == [2, 3, 4]                         # cut at the flag day, as before
+    # An older flag that is not bridged still cuts the series, whatever the last one is (FENER, HEKTS).
+    s3 = {'A': {'d': [1, 2, 3, 4], 'c': [25, 10, 10, 10], 'brg': [[4, 0.9]]}}
+    assert pc.trim(s3, {'A': [2, 4]})['A']['d'] == [2, 3, 4]
+    assert pc.trim(s3, {'A': [4]})['A'] is s3['A']
     # A bridge in another week does not rescue a different flag.
     s2 = {'A': {'d': [1, 2, 3, 4], 'c': [10, 10, 10, 10], 'brg': [[4, 0.9]]}}
     assert pc.trim(s2, {'A': 3})['A']['d'] == [3, 4]
@@ -146,3 +150,16 @@ def test_bridge_is_kept_only_when_the_official_adjusted_closes_agree():
     assert pc.bridge_agrees(out, 21, {'d': [6, 7, 27], 'a': [9.0, 50.0, 50.5]})
     assert not pc.bridge_agrees(out, 21, {'d': [6, 7, 27], 'a': [9.0, 50.0, 60.0]})
     assert not pc.bridge_agrees(out, 21, None)
+
+
+def test_no_flagged_break_is_left_in_the_trimmed_published_series():
+    import json
+    path = pc.ROOT / 'data' / 'price-history.json' if hasattr(pc, 'ROOT') else pc.DATA / 'price-history.json'
+    weekly = json.loads(path.read_text())['companies']
+    moves = pc.load_moves()
+    left = {}
+    for code, s in pc.trim(weekly, pc.load_flags()).items():
+        found = pc.weekly_breaks(s, moves.get(code, [])) if s['d'] else []
+        if found:
+            left[code] = found
+    assert left == {}
