@@ -42,3 +42,12 @@ eq(F.lastWeekdayClose(at('2027-04-23T20:00:00+03:00')), '2027-04-22');          
 // Istanbul day boundary: 23:30 UTC is the next day in Istanbul
 assert.strictEqual(F.istDay(at('2026-12-10T23:30:00Z')), '2026-12-11');
 console.log('freshness tests passed');
+
+// 2027 religious holidays (Diyanet): Ramazan 9-11 Mart, Kurban 16-19 Mayıs; both close the exchange.
+// 9 Mar 2027 is a Tuesday, so Monday 8 Mar (arife, half session) is the latest close.
+eq(F.lastWeekdayClose(at('2027-03-11T20:00:00+03:00')), '2027-03-08');
+eq(F.lastWeekdayClose(at('2027-05-19T20:00:00+03:00')), '2027-05-14');   // Friday before the 16-19 May break
+// 2027-05-19 is a Wednesday; the break runs Sun 16 - Wed 19, so Friday 14 May is the latest session.
+eq(F.lastWeekdayClose(at('2027-05-19T20:00:00+03:00')), '2027-05-14');
+// 2026 Ramazan 20-22 Mar: 20 Mar 2026 is a Friday, so Thursday's close is the latest.
+eq(F.lastWeekdayClose(at('2026-03-22T20:00:00+03:00')), '2026-03-19');

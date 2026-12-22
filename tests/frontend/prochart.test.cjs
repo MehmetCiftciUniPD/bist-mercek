@@ -232,3 +232,27 @@ console.log('prochart tests passed');
   assert.equal(P.spanText(bars, null), '18.12.2026 – 21.12.2026', 'several sessions: days');
   assert.equal(P.spanText([], null), '');
 }
+
+// Benchmark comparison line: BIST 100 rebased to the share's first bar; missing benchmark days stay null.
+{
+  const ts = d => Date.parse(d + 'T00:00:00Z'), day = d => Math.floor(ts(d) / 864e5);
+  const bars = [{ timestamp: ts('2026-01-05'), open: 100, high: 100, low: 100, close: 100 },
+                { timestamp: ts('2026-01-08'), open: 110, high: 110, low: 110, close: 110 },
+                { timestamp: ts('2026-01-12'), open: 120, high: 120, low: 120, close: 120 }];
+  const bench = { XU100: { d: [day('2026-01-05'), day('2026-01-12')], c: [1000, 1100] } };
+  const line = P.relativeLine(bars, bench, 'XU100');
+  assert.equal(line.length, 3);
+  assert.equal(line[0].value, 100, 'first bar: share close (benchmark base)');
+  assert.equal(line[1].value, 100, 'carried from the last weekly close on or before the day');
+  assert.ok(Math.abs(line[2].value - 110) < 1e-9, 'second weekly print rebases the share');
+  assert.equal(P.relativeLine(bars, {}), null, 'no benchmark: no line');
+  assert.equal(P.relativeLine([], bench), null);
+  // A day long after the benchmark's last print (stale) gets no value rather than a flat line.
+  const late = [...bars, { timestamp: ts('2026-02-01'), open: 130, high: 130, low: 130, close: 130 }];
+  assert.equal(P.relativeLine(late, bench, 'XU100')[3].value, null);
+  // A day before the benchmark's first print: no value, never 0.
+  const early = [{ timestamp: ts('2025-12-01'), open: 90, high: 90, low: 90, close: 90 }, ...bars];
+  const e = P.relativeLine(early, bench, 'XU100');
+  assert.equal(e[0].value, null);
+  assert.equal(e[1].value, 100);
+}

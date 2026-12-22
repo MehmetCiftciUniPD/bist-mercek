@@ -47,6 +47,7 @@
     const quality = [
       f && it('F-Skor', `${f.score}/${f.n}`, '', f.n < 9 ? `${f.n} ölçüt değerlendirilebildi` : 'Piotroski, dokuz ölçüt'),
       fin(sc.dupont?.roe) && it('Özkaynak kârlılığı', signed(sc.dupont.roe * 100)),
+      fin(sc.roic) && it('ROIC', signed(sc.roic * 100), '', 'NOPAT / yatırılan sermaye (özkaynak + finansal borç − nakit).' + (sc.roicTax === 'statutory' ? ' Vergi oranı okunamadığı için yasal oran kullanıldı.' : ' Vergi, dönemin geçerli oranıdır.')),
       rank(q, 'quality'),
     ];
     const vs = md => (fin(md) ? `sektör ${num(md)}` : '');
@@ -58,6 +59,7 @@
     const off = fin(r.px) && fin(r.hi52) && r.hi52 > 0 ? (r.px / r.hi52 - 1) * 100 : null;
     const momentum = [
       fin(r.perf?.tl) && it('1 yıl', signed(r.perf.tl * 100), tone(r.perf.tl)),
+      fin(r.rv20) && it('Göreli hacim', `${num(r.rv20, 1)}×`, '', 'Son seansın hacmi, önceki 20 seansın ortalamasına göre.'),
       fin(r.perf?.rel) && it('BIST 100’e göre', signed(r.perf.rel * 100), tone(r.perf.rel)),
       fin(off) && it('52 hafta zirvesinden', signed(off), tone(off), 'Son kapanışın 52 haftanın en yüksek haftalık kapanışına uzaklığı.'),
       rank(q, 'momentum'),

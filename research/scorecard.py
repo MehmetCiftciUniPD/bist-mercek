@@ -53,6 +53,7 @@ def basis_for(periods, newest):
     year_ends = sorted((p for p in fresh if p.endswith('/12')), key=period_key)
     return (year_ends[-1], None, 12) if year_ends else None
 HOLDING_SECTORS = {'Holdingler', 'GYO', 'Yatırım Ortaklıkları'}
+STATUTORY_TAX = 0.25   # Turkish corporate tax rate (2026); used only when the effective rate cannot be read
 BANK_SECTORS = {'Bankacılık'}
 FINANCIAL_SECTORS = {'Aracı Kurumlar', 'Fin.Kiralama ve Faktoring', 'Sigorta', 'Varlık Yönetim'}
 MIN_PEERS = 5
@@ -136,6 +137,35 @@ def altman(now, k=1):
             'x': [r(x1), r(x2), r(x3), r(x4)]}
 
 
+def return_on_capital(now, before, scale=lambda v: v):
+    """(roic, rate_source) for one period and its year-earlier match (or None).
+
+    EBIT x (1 - tax) / invested capital, invested capital being equity plus interest-bearing debt less cash.
+    The effective tax rate is (pretax - net income) / pretax over the trailing twelve months when a year-earlier
+    period is given, else this period alone; a negative rate reads as zero (a deferred-tax gain), a rate over
+    100% or a loss-making period falls back to the statutory 25% and says so ('statutory'). Missing inputs give
+    (None, None) rather than a guessed ratio.
+    """
+    ebit = scale(now.operating)
+    invested = add(now.equity, now.shortDebt, now.longDebt, -now.cash if num(now.cash) else None)
+    pretax, net = now.pretax, now.netIncome
+    if before and num(before.pretax) and num(before.netIncome):
+        pretax = add(pretax, before.pretax)
+        net = add(net, before.netIncome)
+    rate, source = None, None
+    if num(pretax) and num(net) and pretax > 0:
+        r0 = (pretax - net) / pretax
+        if r0 <= 1:
+            rate, source = max(0.0, r0), 'effective'
+    if rate is None:
+        rate, source = STATUTORY_TAX, 'statutory'
+    if num(ebit) and num(invested) and invested > 0:
+        value = ratio(ebit * (1 - rate), invested)
+        if num(value):
+            return r(value), source
+    return None, None
+
+
 def dupont(now, k=1):
     margin, turnover, multiplier = ratio(now.netIncome, now.revenue), ratio(now.revenue * k if num(now.revenue) else None, now.assets), ratio(now.assets, now.equity)
     if not all(num(x) for x in (margin, turnover, multiplier)):
@@ -216,6 +246,15 @@ def main():
             capital = add(max(working, 0) if num(working) else None, now.ppe)
             ebit = scale(now.operating)
             card['magic'] = {'yield': r(ratio(ebit, ev)), 'roc': r(ratio(ebit, capital))}
+            # Return on invested capital in the common form: EBIT x (1 - tax) / invested capital, the
+            # calculation in return_on_capital() above. Greenblatt's roc (net working capital + fixed assets) is
+            # a different measure and keeps its own field.
+            roic, roic_tax = return_on_capital(now, before, scale)
+            if num(roic):
+                card['roic'] = roic
+                if roic_tax == 'statutory':
+                    card['roicTax'] = 'statutory'
+            card['fcfYield'] = value.get('fcfYield')
         cards[code] = card
 
     # Greenblatt rank: each measure ranked best-first, ranks summed, lowest total is best.

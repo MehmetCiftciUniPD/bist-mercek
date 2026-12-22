@@ -619,6 +619,7 @@ async function mount(box, opts) {
         // OBV with a missing volume left empty, not counted as 0 (indicators.js obv), and without the extra MAOBV line.
         ...(k === 'OBV' && MI ? { calcParams: [], precision: 0, shouldFormatBigNumber: true, figures: MI.OBV_FIG, regenerateFigures: () => MI.OBV_FIG, calc: list => MI.obv(list) } : {}),
         ...(k === 'RSI' ? { regenerateFigures: () => [{ key: 'rsi1', title: 'RSI: ', type: 'line' }], figures: [{ key: 'rsi1', title: 'RSI: ', type: 'line' }] } : {}),
+        ...(k === 'BENCH' ? { extendData: { line: relativeLine(data, opts.bench, opts.benchKey || 'XU100') } } : {}),
         ...(d.kind === 'builtin' && MI && MI.LEVELS[k] ? { draw: ({ ctx, bounding, yAxis }) => { MI.levels(ctx, MI.LEVELS[k], bounding, yAxis, pal()); return false; } } : {}) };
       const id = main ? chart.createIndicator({ name: k, paneId: 'candle_pane', ...extra }, true)
         : chart.createIndicator({ name: k, paneId: 'pane_' + k, ...extra, ...(k === 'VOL' ? volume() : {}) });
@@ -711,6 +712,8 @@ async function mount(box, opts) {
     loading = true;
     chart.removeOverlay(); styleOf.clear(); select(null);
     data = series(iv);
+    // The comparison line is aligned to the bars of the interval in view: refresh it when the interval changes.
+    if (on.has('BENCH')) { try { chart.overrideIndicator({ name: 'BENCH', extendData: { line: relativeLine(data, opts.bench, opts.benchKey || 'XU100') } }); } catch { } }
     chart.setStyles(styles(opts.colors(), tone(), titleText()));
     chart.setPeriod(ivDef(iv)[6]);
     for (const d of loadDrawings(store, code)) add(d);
@@ -806,7 +809,45 @@ async function mount(box, opts) {
   };
 }
 
-const ProChart = { spanText, placeMarks, MARK_KIND, LIB, TOOLS, IVS, FAV, RANGES, SWATCH, formatDate, formatBigNumber, MAIN, SUB, toBars, closeBars, intraBars, groupIntra, aggregate, rangeStart, rangeInterval, trNumber, alpha, styles, drawStyle, drawStyles, cleanDrawings, loadDrawings, saveDrawings, precision, mount };
+// Benchmark line on the price scale: the benchmark's weekly closes, rebased to the share's first visible bar and
+// carried to a value per daily bar (the last weekly close on or before that day). Weekly closes are what the
+// site publishes (benchmarks.json), so the line steps at each week's print rather than moving daily; it is a
+// comparison of trend, not a tradable price. A day before the benchmark's first print gets no value (never 0),
+// and a day more than 10 days after the last print (the series is stale or the day is outside it) also gets none.
+// Returns [{ timestamp, value }] aligned to the bars (null value = no benchmark that day) or null.
+function relativeLine(bars, bench, key = 'XU100') {
+  const s = bench && bench[key];
+  if (!Array.isArray(bars) || !bars.length || !s || !Array.isArray(s.d) || !Array.isArray(s.c) || s.d.length < 2) return null;
+  const daily = d => (d > 1e11 ? Math.floor(d / 864e5) : d);   // ms or days since the epoch
+  const d = s.d.map(daily), c = s.c;
+  let first = null;
+  for (const b of bars) { if (b && b.close > 0) { first = b; break; } }
+  if (!first) return null;
+  const dayOf = t => Math.floor(t / 864e5);
+  const at = (day, lo = 0) => {
+    let a = lo, z = d.length - 1, best = -1;
+    while (a <= z) { const m = (a + z) >> 1; if (d[m] <= day) { best = m; a = m + 1; } else z = m - 1; }
+    return best;
+  };
+  // The rebase starts at the first bar that has a benchmark print: an earlier bar is left out (null), never 0.
+  let firstAlign = -1;
+  for (let k = 0; k < bars.length; k++) {
+    const day = dayOf(bars[k].timestamp), i = at(day);
+    if (i >= 0 && c[i] > 0 && day - d[i] <= 10) { firstAlign = k; break; }
+  }
+  if (firstAlign < 0) return null;
+  const base = c[at(dayOf(bars[firstAlign].timestamp))], share = bars[firstAlign].close;
+  let lo = at(dayOf(bars[firstAlign].timestamp));
+  const out = bars.map(b => {
+    const day = dayOf(b.timestamp);
+    const i = at(day, lo); lo = Math.max(0, i);
+    if (i < 0 || !(c[i] > 0) || day - d[i] > 10) return { timestamp: b.timestamp, value: null };
+    return { timestamp: b.timestamp, value: share * (c[i] / base) };
+  });
+  return out.some(p => p.value !== null) ? out : null;
+}
+
+const ProChart = { spanText, placeMarks, MARK_KIND, LIB, TOOLS, IVS, FAV, RANGES, SWATCH, formatDate, formatBigNumber, MAIN, SUB, toBars, closeBars, intraBars, groupIntra, aggregate, rangeStart, rangeInterval, trNumber, alpha, styles, drawStyle, drawStyles, cleanDrawings, loadDrawings, saveDrawings, precision, relativeLine, mount };
 if (typeof window !== 'undefined') window.ProChart = ProChart;
 if (typeof module !== 'undefined') module.exports = ProChart;
 })();

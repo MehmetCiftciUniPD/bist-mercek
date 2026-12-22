@@ -86,6 +86,31 @@ def last_split(splits):
     return (datetime(1970, 1, 1) + timedelta(days=max(days))).date().isoformat() if days else None
 
 
+def daily_metrics(bars):
+    """52-week low and relative volume from the last year of daily bars (smc/<CODE>.json).
+
+    The weekly series gives `hi52` (the highest weekly close); the daily bars give the lowest close, which a
+    long lull can leave far above a weekly print. The range only covers the bars the file holds (about 130
+    sessions), so it is named as such on the page: 'son 52 haftanın en düşük kapanışı' would overstate it.
+
+    Relative volume is the last session's volume over the mean of the 20 sessions before it; None when the
+    last bar has no volume (the session's bar may be still being written) or fewer than 20 clean sessions come
+    before it. Never counted as zero.
+    """
+    d, c, v = bars.get('d') or [], bars.get('c') or [], bars.get('v') or []
+    out = {}
+    if len(c) >= 20 and len(d) == len(c):
+        out['lo52'] = min(c)
+    if v and len(v) == len(c) and len(v) >= 21:
+        last = v[-1]
+        window = v[-21:-1]
+        if isinstance(last, (int, float)) and last > 0 and all(isinstance(x, (int, float)) and x > 0 for x in window):
+            mean = sum(window) / len(window)
+            if mean > 0:
+                out['rv20'] = round(last / mean, 3)
+    return out
+
+
 def price_breaks(weekly):
     """{code: break} for weekly series that contain a flagged, unadjusted jump (price_checks.py)."""
     path = DATA / 'price-anomalies.json'
@@ -131,6 +156,7 @@ def companies():
     quotes = {q['code']: q for q in market['companies']}
     scorecard = load('scorecard.json') if (DATA / 'scorecard.json').exists() else {'companies': {}}
     smc = load('smc-summary.json')['companies'] if (DATA / 'smc-summary.json').exists() else {}
+    smc_dir = DATA / 'smc'
     weekly = load('price-history.json')['companies'] if (DATA / 'price-history.json').exists() else {}
     breaks = price_breaks(weekly)
     # Why a priced issuer has no weekly series (a failed check, not missing data): shown in its price box.
@@ -298,6 +324,17 @@ def companies():
             row['sc'] = card
         if code in smc:
             row['smc'] = smc[code]
+        # Daily-bar measures for the list: the lowest close of the bars on file and the last session's
+        # volume against the 20 before it (smc/<CODE>.json). Absent file or measure: the field stays out,
+        # and the page shows an em dash rather than a zero.
+        smc_path = smc_dir / f'{code}.json'
+        if smc_path.exists():
+            try:
+                bars = json.loads(smc_path.read_text(encoding='utf-8')).get('bars') or {}
+            except (OSError, ValueError):
+                bars = {}
+            for key, value in daily_metrics(bars).items():
+                row[key] = value
         if statement:
             # Statement period of the data shown vs the latest on KAP, with first publication times.
             per = statement['periods']
@@ -468,7 +505,7 @@ def list_card(card):
             sub = {k: part[k] for k in fields if k in part}
             if sub:
                 out[key] = sub
-    for key in ('equityAssets', 'netDebtEquity'):
+    for key in ('equityAssets', 'netDebtEquity', 'roic', 'fcfYield'):
         if isinstance(card.get(key), (int, float)) and not isinstance(card.get(key), bool):
             out[key] = card[key]
     return out

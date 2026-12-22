@@ -280,15 +280,27 @@ def adjusted_splits(series, splits, breaks):
 
 def trim(series, flags):
     """Series dict with each flagged share starting at its last flagged day (that day's close is kept
-    as the first point, so the move into it is not a return). Unflagged shares are unchanged."""
+    as the first point, so the move into it is not a return). Unflagged shares are unchanged.
+
+    A share whose flagged day was bridged (price_checks.bridge: Yahoo's scale error, corrected by the official
+    close of the day; recorded in the series' 'brg' [[week, factor]]) keeps its earlier history: the week the
+    bridge fixed no longer breaks a window that starts before it. Only a share whose break is *not* in 'brg' is
+    still cut at its flag day, the same rule as before. Nothing else about the series changes (A12).
+    """
     out = {}
     for code, s in series.items():
         since = flags.get(code)
         if since is None:
             out[code] = s
             continue
-        k = next((i for i, d in enumerate(s['d']) if d >= since), len(s['d']))
-        out[code] = {key: (v[k:] if isinstance(v, list) and len(v) == len(s['d']) and key not in ('splits', 'divs') else v)
+        bridged = {b[0] for b in s.get('brg') or [] if isinstance(b, (list, tuple)) and b}
+        # The first weekly close at or after a flagged day is where the break shows; if it is in 'brg' the
+        # flag is bridged and the history before it can be used.
+        k0 = next((i for i, d in enumerate(s['d']) if d >= since), len(s['d']))
+        if k0 < len(s['d']) and s['d'][k0] in bridged:
+            out[code] = s
+            continue
+        out[code] = {key: (v[k0:] if isinstance(v, list) and len(v) == len(s['d']) and key not in ('splits', 'divs') else v)
                      for key, v in s.items()}
     return out
 

@@ -47,6 +47,19 @@ def test_trim_starts_after_the_last_flag_and_keeps_others():
     assert pc.trim(s, {'A': 99})['A']['d'] == []        # flagged after the end: nothing usable
 
 
+def test_a_bridged_flag_keeps_the_earlier_history():
+    # The flagged week was bridged (price_checks.bridge: Yahoo's scale error, fixed by the official close), so
+    # the series starts at its first point again instead of at the flag (A12).
+    s = {'A': {'d': [1, 2, 3, 4], 'c': [10, 10, 10, 10], 'brg': [[3, 0.9]]},
+         'B': {'d': [1, 2, 3, 4], 'c': [10, 3, 3, 3]}}        # a real break, not bridged
+    t = pc.trim(s, {'A': 3, 'B': 2})
+    assert t['A'] is s['A'] and t['A']['d'] == [1, 2, 3, 4]
+    assert t['B']['d'] == [2, 3, 4]                         # cut at the flag day, as before
+    # A bridge in another week does not rescue a different flag.
+    s2 = {'A': {'d': [1, 2, 3, 4], 'c': [10, 10, 10, 10], 'brg': [[4, 0.9]]}}
+    assert pc.trim(s2, {'A': 3})['A']['d'] == [3, 4]
+
+
 def test_weekly_break_needs_the_same_jump_in_the_weekly_series():
     weekly = {'d': [7, 14, 21, 28], 'c': [10.0, 10.0, 4.0, 4.2]}
     moves = [{'d': 17, 'r': -0.6, 'kind': 'unexplained'}, {'d': 3, 'r': 0.5, 'kind': 'split_day'}, {'d': 25, 'r': -0.3, 'kind': 'stale'}]

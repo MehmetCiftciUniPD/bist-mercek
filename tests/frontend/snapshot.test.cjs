@@ -13,7 +13,8 @@ assert.equal(med.get('Ulaştırma').pe, 6); assert.equal(med.get('Ulaştırma').
 
 const r = {
   c: 'THYAO', s: 'Ulaştırma', px: 337.75, hi52: 347.75, pe: 3.2, pb: 0.4,
-  sc: { f: { n: 9, score: 4 }, z: { z: 1.58, zone: 'grey' }, dupont: { roe: 0.0944 }, netDebtEquity: 0.8163 },
+  sc: { f: { n: 9, score: 4 }, z: { z: 1.58, zone: 'grey' }, dupont: { roe: 0.0944 }, netDebtEquity: 0.8163, roic: 0.0878 },
+  rv20: 0.63,
   q: { r: { vol1: 0.38, beta1: 0.874, maxDD3: -0.304 }, s: { momentum: 90, value: 81, quality: 64 } },
   perf: { tl: 0.2182, rel: -0.05 },
   rep: { first: [['2026-11-04T08:00', 2026, 3]] },
@@ -23,11 +24,11 @@ const r = {
 const L = S.lines(r, med), by = Object.fromEntries(L.map(l => [l.k, l]));
 assert.equal(L.map(l => l.k).join(), 'quality,value,momentum,risk,agenda,trust');
 const txt = l => l.items.map(x => `${x.t}=${x.v}`).join(' | ');
-assert.equal(txt(by.quality), 'F-Skor=4/9 | Özkaynak kârlılığı=+%9,4 | Sıra=64/100');
+assert.equal(txt(by.quality), 'F-Skor=4/9 | Özkaynak kârlılığı=+%9,4 | ROIC=+%8,8 | Sıra=64/100');
 assert.equal(txt(by.value), 'F/K=3,2 | PD/DD=0,4 | Sıra=81/100');
 assert.equal(by.value.items.map(x => x.s).join(), 'sektör 6,0,sektör 1,5,');
-assert.equal(txt(by.momentum), '1 yıl=+%21,8 | BIST 100’e göre=−%5,0 | 52 hafta zirvesinden=−%2,9 | Sıra=90/100');
-assert.equal(by.momentum.items[1].c, 'down');
+assert.equal(txt(by.momentum), '1 yıl=+%21,8 | Göreli hacim=0,6× | BIST 100’e göre=−%5,0 | 52 hafta zirvesinden=−%2,9 | Sıra=90/100');
+assert.equal(by.momentum.items[2].c, 'down');
 assert.equal(txt(by.risk), 'Oynaklık=%38 | Beta=0,87 | 3 yılda en büyük düşüş=−%30,4 | Altman Z″=1,58 | Net borç/özkaynak=0,82');
 assert.equal(txt(by.agenda), 'Son mali tablo=04.11.2026 | Kâr payı bildirimi=brüt 0,26 TL/pay, 03.11.2026 | Geri alım=son 30 günde 1 bildirim | İş Yatırım=AL, hedef 584,50 TL (+%73)');
 assert.equal(by.agenda.items[0].s, '2026 9 aylık');

@@ -24,12 +24,28 @@ Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirl
 - [x] (2026-12-22) A5 Ten companies lost their one-year figures to a Yahoo bad print (`source_error`: CVKMD, DITAS, FENER, KENT, KRTEK,
       MANAS, MARTI, MRGYO, SEKFK, USAK; 51 in five years). Bridged in price-history.py with the official move of the day
       (`price_checks.bridge`), kept only when İş Yatırım's adjusted closes around it agree; the rest stay marked breaks.
-- [ ] A12 Backtests (quant, lab) still start a flagged share after its last flag (`trim`); the bridge could give that history back
-      after a before/after comparison of the results.
+- [x] (2026-12-23) A12 Backtests (quant, lab) still start a flagged share after its last flag (`trim`). `trim` now keeps a
+      bridged share's earlier history (`price_checks.trim`: a flag whose weekly close is in `brg` no longer cuts the
+      series); 43 shares get 7,315 weeks back, no window crosses an unbridged jump (checked: no weekly move >2.5x/0.4x
+      remains in the trimmed series). Lab coverage 514 → 543 series; test `test_price_checks.py`.
+- [x] (2026-12-23) Screener fields with no data: relative volume (last session ÷ mean of the 20 before, from `smc/<CODE>.json`),
+      52-week low (the lowest close on file; the daily bars cover about 130 sessions, named as such), ROIC (NOPAT / invested
+      capital: equity + interest-bearing debt − cash; tax from pretax and net income over the trailing twelve months, the
+      statutory 25% where unreadable and flagged `roicTax`) and free cash flow yield as list columns
+      (`research/site.py` `daily_metrics`, `research/scorecard.py` `return_on_capital`; tests `test_site_daily_metrics.py`,
+      `test_scorecard_roic.py`; columns `lo52`, `rv20`, `roic`, `dc`).
+- [x] (2026-12-23) Chart: BIST 100 comparison line on the price scale (`prochart.relativeLine`, indicator `BENCH` in
+      `indicators.js`); weekly closes rebased to the first bar in view, missing/stale days left null. Test `prochart.test.cjs`.
+- [x] (2026-12-23) Company file: 52-week range (low–high) in the quote header; "Zaman tüneli" tab merges KAP notices, insider
+      trades, buybacks, statements and broker views into one dated list (`site/static/timeline.js`, test `timeline.test.cjs`).
+- [x] (2026-12-23) 2027 religious holidays (Ramazan 9-11 Mar, Kurban 16-19 May, Diyanet) and 2029 NYSE closures (ICE
+      calendar of 2026-12-22) added to `freshness.js` and ABD `NYSE_CLOSED`; tests in `freshness.test.cjs`.
+- [x] (2026-12-23) ABD UI 2.0: research snapshot (`site/static/snapshot.js`, test) and "Veri ve yöntem" fold
+      (`site/static/provenance.js`) at the top/end of Özet, as on BIST.
 - [x] (2026-12-22) A6 List at 1440 px in Terminal mode: the Eğilim column is cut (553 px table in a 527 px pane).
 - [x] (2026-12-22) A7 ABD on a phone: 37 px of the 680 px main menu is visible, so nine of the ten sections look absent.
 - [x] (2026-12-22) A8 `risk-flags.json` (fund investigation list) is hand-made and dated 2026-11-11; health check `riskflags` (60 days) and the compile date in the file.
-- [ ] A9 ABD and Kripto/Eğitim have not received UI 2.0 (panels, palette, snapshot, comparison). Done 2026-12-22: same palette and typeface on every page, ABD phone menu.
+- [ ] A9 ABD and Kripto/Eğitim have not received UI 2.0 (panels, palette, snapshot, comparison). Done 2026-12-22: same palette and typeface on every page, ABD phone menu. Done 2026-12-23: ABD research snapshot and "Veri ve yöntem" fold in Özet Done 2026-12-23 (second part): ABD command palette (Ctrl+K) and Karşılaştır tab (up to 5 companies). Remaining: Kripto/Eğitim panels.
 - [x] (2026-12-22) A10 The audit table in UI_UPGRADE_STATUS.md still says "Eksik" for finished items.
 
 - [x] (2026-12-09) Indicator lab: per-indicator chart of monthly excess (cards; data from the next full run).

@@ -15,16 +15,26 @@
   const MIN_SHARES = 20;           // trades of at least this many shares mark a real session, not a stray stamp
 
   const FIXED_HOLIDAYS = new Set(['01-01', '04-23', '05-01', '05-19', '07-15', '08-30', '10-29']);
+  // Religious holidays move every year (Diyanet calendar); Borsa İstanbul closes on the full bayram days and
+  // trades a half session on the eve (arife). Only the years whose dates were published are listed; a year not
+  // here falls back to the fixed-holiday answer (unsure, as the comment above says).
+  const RELIGIOUS_FULL = new Set([
+    '2025-03-31', '2025-04-01', '2025-06-06', '2025-06-07', '2025-06-08', '2025-06-09',   // Ramazan 2025, Kurban 2025
+    '2026-03-20', '2026-03-21', '2026-03-22', '2026-05-27', '2026-05-28', '2026-05-29', '2026-05-30',   // 2026
+    '2027-03-09', '2027-03-10', '2027-03-11', '2027-05-16', '2027-05-17', '2027-05-18', '2027-05-19',   // 2027 (Diyanet)
+  ]);
+  const RELIGIOUS_HALF = new Set(['2025-03-30', '2025-06-05', '2026-03-19', '2026-05-26', '2027-03-08', '2027-05-15']);
 
   const istDay = ms => new Date(ms + IST).toISOString().slice(0, 10);
 
-  // The latest Istanbul weekday, not a fixed national holiday, whose session has ended by `now`.
+  // The latest Istanbul weekday, not a closed national or religious holiday, whose session has ended by `now`.
   function lastWeekdayClose(now) {
     const minutes = ((now + IST) % 864e5) / 6e4;
     let t = now - (minutes < DONE ? 864e5 : 0);
     for (let i = 0; i < 10; i++, t -= 864e5) {
       const wd = new Date(t + IST).getUTCDay();
-      if (wd !== 0 && wd !== 6 && !FIXED_HOLIDAYS.has(istDay(t).slice(5))) return istDay(t);
+      const day = istDay(t);
+      if (wd !== 0 && wd !== 6 && !FIXED_HOLIDAYS.has(day.slice(5)) && !RELIGIOUS_FULL.has(day)) return day;
     }
     return null;
   }

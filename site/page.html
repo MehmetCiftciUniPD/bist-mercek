@@ -899,6 +899,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="provenance.js"></script>
 <script src="screens.js"></script>
 <script src="snapshot.js"></script>
+<script src="timeline.js"></script>
 <script>
 (() => {
 'use strict';
@@ -2715,6 +2716,20 @@ const ipoRecent = r => !!r.ipo && r.ipo.date >= daysAgo(365);
 const dividendDecision = r => (r.ev_dividends || []).some(x => x.decision === 'dağıtım' && x.grossPerShare !== 0);
 const bonusDecision = r => (r.ev_capital || []).some(x => x.type === 'bedelsiz');
 const funds3 = r => !!r.ev_funds3?.length;
+// Zaman tüneli (timeline.js): one dated list of the notices, insider trades, buybacks, statements and broker views.
+const TL_GROUPS = { kap: ['kap', 'capital', 'div', 'spk', 'funds3', 'rep'], patron: ['bb', 'ins'], kurum: ['ti', 'rp', 'tgt'] };
+let tlFilter = '';
+function timelineHtml(r) {
+  if (typeof Timeline === 'undefined') return '';
+  const all = Timeline.build(r), chips = Timeline.chips(all);
+  if (!all.length) return '<p class="note">Bu şirket için tarihli bir kayıt yok.</p>';
+  const show = tlFilter ? all.filter(x => (TL_GROUPS[tlFilter] || []).includes(x.k)) : all;
+  const tag = x => Timeline.KINDS[x.k]?.label || x.k;
+  const when = x => new Date(x.d + 'T12:00:00Z').toLocaleDateString('tr-TR');
+  return `<div class="seg" role="group" aria-label="Kaynak türü"><button type="button" data-tlf="" aria-pressed="${!tlFilter}">Tümü ${all.length}</button>${chips.map(([k, n, label]) => `<button type="button" data-tlf="${k}" aria-pressed="${tlFilter === k}">${label} ${n}</button>`).join('')}</div>`
+    + `<div class="scroll feed-ev"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">Tür</th><th class="l">Kayıt</th><th><span class="sr">Bağlantı</span></th></tr></thead><tbody>${show.slice(0, 200).map(x => `<tr><td class="l num nowrap">${esc(when(x))}</td><td class="l">${esc(tag(x))}</td><td class="l wrap">${esc(x.text)}</td><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noreferrer">KAP ↗</a>` : ''}</td></tr>`).join('') || '<tr><td class="l" colspan="4">Bu türde kayıt yok.</td></tr>'}</tbody></table></div>`
+    + `<p class="note">${show.length > 200 ? 'En yeni 200 kayıt gösteriliyor. ' : ''}Tarihler KAP bildirim ve işlem günlerinden; saat varsa gösterilmez. Kurum hedefi ve raporları KAP dışı kaynaklardır (Foreks, Paratic).</p>`;
+}
 function eventsHtml(r) {
   const parts = [];
   const d = x => esc(new Date(x.slice(0, 10)).toLocaleDateString('tr-TR'));
@@ -2808,11 +2823,14 @@ const COLDEF = {
   usd: [r => r.perf?.usd ?? null, r => has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">${sPct(r.perf.usd * 100, 0)}</span>` : DASH],
   rel: [r => x100(r.perf?.rel), r => pctCell(x100(r.perf?.rel))],
   dd: [r => drawdown(r), r => has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">${sPct(drawdown(r), 0).replace('+', '')}</span>` : DASH],
+  lo52: [r => r.lo52 ?? null, r => numCell(r.lo52, x => N2.format(x))],
+  rv20: [r => r.rv20 ?? null, r => has(r.rv20) ? `<span class="num${r.rv20 >= 2 ? ' neg' : ''}">${N1.format(r.rv20)}×</span>` : DASH],
   smcT: [r => r.smc ? r.smc.trend : null, r => trendPill(r.smc)],
   smcZ: [r => r.smc?.zone || null, r => r.smc?.zone ? ({ premium: 'Premium', discount: 'İndirim', eq: 'Denge' })[r.smc.zone] || DASH : DASH],
   mc: [r => r.mc, r => cell(r.mc)],
   pe: [r => r.pe, r => peCell(r)], pb: [r => r.pb, r => ratio(r.pb)],
   roe: [r => r.sc?.dupont?.roe ?? r.sc?.bank?.roe ?? r.sc?.fin?.roe ?? null, r => numCell(r.sc?.dupont?.roe ?? r.sc?.bank?.roe ?? r.sc?.fin?.roe, pct100)],
+  roic: [r => r.sc?.roic ?? null, r => numCell(r.sc?.roic, pct100)],
   eqa: [r => r.sc?.equityAssets ?? null, r => numCell(r.sc?.equityAssets, pct100)],
   nde: [r => r.sc?.netDebtEquity ?? null, r => numCell(r.sc?.netDebtEquity, x => N2.format(x) + '×')],
   lev: [r => r.sc?.lev?.ratio ?? null, r => numCell(r.sc?.lev?.ratio, x => N2.format(x) + '×')],
@@ -2832,6 +2850,7 @@ const COLDEF = {
   beta1: [r => r.q?.r?.beta1 ?? null, r => numCell(r.q?.r?.beta1, N2.format)],
   mdd3: [r => r.q?.r?.maxDD3 ?? null, r => numCell(r.q?.r?.maxDD3, x => sPct(x * 100, 0))],
   adv: [r => r.q?.l?.adv20 ?? null, r => numCell(r.q?.l?.adv20, x => N1.format(x) + ' mn')],
+  dc: [r => r.dc?.s ?? null, r => has(r.dc?.s) ? `<span class="num${r.dc.s < 60 ? ' neg' : ''}" title="${esc((r.dc.r || []).join('; ') || 'Kaynakların uyumu, dönem tazeliği, kalem eksiksizliği ve bilanço tutarlılığı')}; yatırım puanı değildir.">${N0.format(r.dc.s)}</span>` : DASH],
   bbr: [r => recentBuyback(r) ? r.bbr ?? null : null, r => recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH],
   ins: [r => r.ins ? insiderNet(r) : null, r => r.ins && has(insiderNet(r)) ? `<span class="num ${insiderNet(r) >= 0 ? 'up' : 'down'}">${N0.format(insiderNet(r))}</span>` : DASH],
   fhc: [r => r.fh ? r.fh.capital : null, r => has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH],
@@ -3065,7 +3084,7 @@ function renderFile(r) {
   const waiting = r.co && !r.full;
   const h = waiting ? null : r.h, m = DATA.meta;
   const lp = livePrice(r);
-  const quote = [[lp && !lp.closed ? `Fiyat (gecikmeli, ${esc(lp.time)})` : 'Son kapanış', lp ? `${N2.format(lp.p)} TL ${chgTag(lp.chg)}` : has(r.px) ? `${N2.format(r.px)} TL ${!LIVE_PX?.prices && has(r.rt) ? chgTag(r.rt) : ''}` : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + '' : r.peWhy === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
+  const quote = [[lp && !lp.closed ? `Fiyat (gecikmeli, ${esc(lp.time)})` : 'Son kapanış', lp ? `${N2.format(lp.p)} TL ${chgTag(lp.chg)}` : has(r.px) ? `${N2.format(r.px)} TL ${!LIVE_PX?.prices && has(r.rt) ? chgTag(r.rt) : ''}` : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + '' : r.peWhy === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['52 hafta aralığı', has(r.lo52) && has(r.hi52) ? `${N2.format(r.lo52)} – ${N2.format(r.hi52)}` : has(r.hi52) ? N2.format(r.hi52) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2 aria-labelledby="fileCode">${starBtn(r.c)}<span id="fileCode">${esc(r.c)}</span></h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="iconbtn ws-fbtn" type="button" data-ws="focus" title="Odak: şirketi tüm genişlikte aç" aria-label="Odak: şirketi tüm genişlikte aç"><svg width="16" height="16" aria-hidden="true"><use href="#i-focus"/></svg></button><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
     <div class="quote">${quote}</div><p class="note">${lp ? `Fiyat Yahoo Finance’tan, gecikmeli; değişim ${N2.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.peOwn ? '. F/K bu sitede hesaplandı: piyasa değeri ÷ son 12 ayın net kârı' : r.peWhy === 'zarar' ? '. Son 12 ayda zarar olduğu için F/K yok' : ''}${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
@@ -3074,7 +3093,8 @@ function renderFile(r) {
   const kapPanel = eventsHtml(r) + insiderHtml(r) + buybackHtml(r);
   const instPanel = brokerHtml(r) + foreignHtml(r) + fundHtml(r) + holdingHtml(r);
   const quantBody = quantHtml(r), quantPanel = quantBody && quantBody + '<div id="sigBox"></div>';
-  const TABS = [['ozet', 'Özet'], ['file', 'Mali tablolar'], ['score', 'Skor kartı'], ['deger', 'Değerleme'], ['quant', 'Quant', quantPanel], ['kap', 'KAP olayları', kapPanel],
+  const TL = timelineHtml(r);
+  const TABS = [['ozet', 'Özet'], ['file', 'Mali tablolar'], ['score', 'Skor kartı'], ['deger', 'Değerleme'], ['quant', 'Quant', quantPanel], ['kap', 'KAP olayları', kapPanel], ['zaman', 'Zaman tüneli', TL],
     ['inst', 'Kurumlar', instPanel], ['smc', 'Smart money'], ['risk', 'Risk', riskPanel]].filter(t => t.length < 3 || t[2]);
   if (!TABS.some(t => t[0] === state.tab)) state.tab = 'ozet';
   // Compact identity for the sticky tab bar (workspace.js idLine), shown once the header has scrolled away.
@@ -3127,7 +3147,10 @@ function renderFile(r) {
   }
   ozet += '<div id="alarmBox"></div>' + provHtml(r, h, lp);   // the alert form after the analysis, before the sources
   const panel = (k, body) => TABS.some(t => t[0] === k) ? `<div id="tab-${k}\" role="tabpanel" aria-labelledby="tabBtn-${k}" tabindex="0">${body}</div>` : '';
-  el.innerHTML = `${head}${panel('ozet', ozet)}${panel('file', `<div id="tabFile">${html}</div>`)}${panel('score', `<div id="tabScore">${scoreHtml(r)}</div>`)}${panel('deger', `<div id="valBox">${waiting ? '<p class="note">Yükleniyor…</p>' : valuationHtml(r)}</div>`)}${panel('quant', quantPanel)}${panel('kap', kapPanel)}${panel('inst', instPanel)}${panel('smc', '<div id="tabSmc"><p class="note">Yükleniyor…</p></div>')}${panel('risk', riskPanel)}`;
+  el.innerHTML = `${head}${panel('ozet', ozet)}${panel('file', `<div id="tabFile">${html}</div>`)}${panel('score', `<div id="tabScore">${scoreHtml(r)}</div>`)}${panel('deger', `<div id="valBox">${waiting ? '<p class="note">Yükleniyor…</p>' : valuationHtml(r)}</div>`)}${panel('quant', quantPanel)}${panel('kap', kapPanel)}${panel('zaman', `<div id="tabTimeline">${TL}</div>`)}${panel('inst', instPanel)}${panel('smc', '<div id="tabSmc"><p class="note">Yükleniyor…</p></div>')}${panel('risk', riskPanel)}`;
+  // Timeline filter chips: re-render the timeline panel in place, keeping the tab.
+  const tlBox = el.querySelector('#tabTimeline');
+  if (tlBox) tlBox.onclick = e => { const b = e.target.closest('[data-tlf]'); if (!b) return; tlFilter = b.dataset.tlf; tlBox.innerHTML = timelineHtml(r); };
   // The sticky tab bar carries the company line once the header is out of view (scrolled in the file or the page).
   if (headSeen) { headSeen.disconnect(); headSeen = null; }
   el.classList.remove('stuck');
@@ -3517,7 +3540,11 @@ function proMount(r, s, p) {
   const start = async () => {
     if (selected !== r || $('proBox') !== box) return;
     let c = null;
-    try { c = await ProChart.mount(box, { code: r.c, bars, line, store: proStore, colors: proColors, start: store.get('mercek.pc', {}), marks: chartMarks(r, p),
+    try {
+      const bench = await benchGet();   // BIST 100 weekly closes for the comparison line (BENCH indicator)
+      if (selected !== r || $('proBox') !== box) return;
+      c = await ProChart.mount(box, { code: r.c, bars, line, store: proStore, colors: proColors, start: store.get('mercek.pc', {}), marks: chartMarks(r, p),
+      bench: bench || null, benchKey: 'XU100',
       intraday: () => fetch(`intraday/${r.c}.json`).then(x => x.ok ? x.json() : null),
       onChange: st => store.set('mercek.pc', st),
       note: 'Mumlar Yahoo’nun günlük verisi; bölünmelere göre düzeltilmiş, temettü düzeltmesi yok. Son kapanış İş Yatırım’la %3 içinde tutmalı; fiyat sınırını aşan tek günlük sıçramadan (düzeltilmemiş bölünme ya da 2005 YTL geçişi olabilir) önceki mumlar çıkarılır, onarılmaz. Haftalık ve aylık mumlar günlüklerden kurulur. ' + PRO_TV,
@@ -3718,6 +3745,8 @@ function scoreHtml(r) {
       ${tile("Altman Z''", z ? N2.format(z.z) : '—', zBand, '2,60 üstü güvenli, 1,10 altı sıkıntı')}
       ${tile('Net borç / FAVÖK', has(lev.ratio) ? N2.format(lev.ratio) + '×' : '—', levBand, 'Bantlar gayriresmî pratik kuraldır')}
       ${tile('Greenblatt sırası', m.rank ? `${m.rank} / ${m.of}` : '—', m.rank ? pill(m.rank <= m.of * 0.2 ? 'good' : '', m.rank <= m.of * 0.2 ? '▲ İlk %20' : `İlk %${Math.ceil(m.rank / m.of * 100)}`) : '', 'Kazanç verimi + sermaye getirisi')}
+      ${tile('ROIC', has(sc.roic) ? pct100(sc.roic) : '—', sc.roic != null && sc.roic > 0.15 ? pill('good', '▲ Yüksek getiri') : '', sc.roicTax === 'statutory' ? 'NOPAT / yatırılan sermaye; vergi oranı okunamadığı için %25 yasal oran kullanıldı' : 'NOPAT / yatırılan sermaye (özkaynak + finansal borç − nakit)')}
+      ${tile('Serbest nakit akışı verimi', has(sc.fcfYield) ? pct100(sc.fcfYield) : '—', '', 'Son dönemin FCF’si ÷ güncel piyasa değeri')}
     </div>`;
     if (f?.items) {
       html += `<h3>Piotroski F-Skor: ${f.score} / ${f.n}</h3><div class="scroll"><table class="ledger"><thead><tr><th>Ölçüt</th><th>${esc(periodLabel(sc.year))}</th><th>${esc(periodLabel(sc.prev))}</th><th class="l">Sonuç</th></tr></thead><tbody>${f.items.map(i => {

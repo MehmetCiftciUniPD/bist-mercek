@@ -188,6 +188,15 @@ const CALC = {
       return { mom: mom[i], on: lb > lk && ub < uk ? 1 : lb < lk && ub > uk ? 0 : 2 };
     });
   },
+  // Benchmark on the price scale: BIST 100 rebased to the first bar in view. It needs the benchmark's weekly
+  // closes and the chart's own bars; both arrive as the indicator's extendData { bench, key, bars } (prochart.js
+  // builds them through relativeLine), so the calculation here is just the alignment the chart gives it.
+  BENCH(b, _params, ind) {
+    const e = ind && ind.extendData;
+    if (!e || !e.line) return b.map(() => ({ bench: null }));
+    const at = new Map(e.line.map(p => [p.timestamp, p.value]));
+    return b.map(x => ({ bench: at.has(x.timestamp) ? at.get(x.timestamp) : null }));
+  },
 };
 
 // Menu, in TradingView's groups. kind: 'builtin' (KLineChart's own, with these parameters) or 'custom' (CALC above).
@@ -219,6 +228,7 @@ const DEFS = [
   { k: 'MFI', name: 'MFI (para akışı endeksi)', cat: 'Hacim', kind: 'custom', params: [14], needs: 'v' },
   { k: 'CMF', name: 'Chaikin para akışı', cat: 'Hacim', kind: 'custom', params: [20], needs: 'v' },
   { k: 'VWAP', name: 'VWAP (kayan, 20 mum)', cat: 'Hacim', main: true, kind: 'custom', params: [20], needs: 'v' },
+  { k: 'BENCH', name: 'Karşılaştırma: BIST 100', cat: 'Karşılaştırma', main: true, kind: 'custom', params: [] },
 ];
 
 // Figures (legend titles and line kinds) of the custom indicators, and the reference levels drawn as dashed lines.
@@ -237,12 +247,13 @@ const FIG = {
   MFI: [['mfi', 'MFI']],
   CMF: [['cmf', 'CMF']],
   SQZ: [['mom', 'Momentum', 'bar']],
+  BENCH: [['bench', 'BIST 100']],
 };
 // Line colours like TradingView's defaults (index = figure order); 'up'/'down' are the candle colours.
 const LINES = {
   SUPERTREND: ['up', 'down'], ICHIMOKU: ['#2962ff', '#b71c1c', '#43a047', '#e57373', '#9c27b0'], KC: ['#2962ff', '#ff6d00', '#2962ff'],
   DC: ['#2962ff', '#ff6d00', '#2962ff'], HMA: ['#ff6d00'], VWAP: ['#2962ff'], ATR: ['#b71c1c'], ADX: ['#ff6d00', 'up', 'down'],
-  AROON: ['up', 'down'], STOCHRSI: ['#2962ff', '#ff6d00'], WPR: ['#7e57c2'], MFI: ['#7e57c2'], CMF: ['#43a047'],
+  AROON: ['up', 'down'], STOCHRSI: ['#2962ff', '#ff6d00'], WPR: ['#7e57c2'], MFI: ['#7e57c2'], CMF: ['#43a047'], BENCH: ['accent'],
 };
 const LEVELS = { RSI: [30, 70], STOCHRSI: [20, 80], MFI: [20, 80], WPR: [-20, -80], CCI: [-100, 100], CMF: [0], ADX: [25], AROON: [30, 70] };
 
@@ -274,6 +285,7 @@ const HELP = {
   MFI: { what: 'Hacimle ağırlıklandırılmış RSI: tipik fiyat × hacim akışının yükselen ve düşen günler arasındaki oranı (14).', read: '80 üstü aşırı alım, 20 altı aşırı satım; fiyat ile MFI’ın ayrışması dikkat çekicidir.', watch: 'Hacmi eksik bir gün olan pencerede değer boş bırakılır.', src: 'Gene Quong ve Avrum Soudack (1989).' },
   CMF: { what: 'Son 20 mumda kapanışların mum aralığının üst yarısında mı alt yarısında mı olduğunu hacimle ağırlıklandırır; −1 ile +1 arası.', read: 'Sıfırın üstü alım baskısı (birikim), altı satış baskısı (dağıtım) olarak okunur.', watch: 'Boşluklu açılışları görmez (yalnızca gün içi aralığa bakar).', src: 'Marc Chaikin.' },
   VWAP: { what: 'Son 20 mumun hacim ağırlıklı ortalama fiyatı; son 20 mumda alanların ortalama maliyetine yakın bir ölçü.', read: 'Fiyat VWAP’ın üstündeyse son dönemde alanlar kârda; geri çekilmelerde destek olarak izlenir.', watch: 'Gün içi VWAP değildir: burada günlük mumlarla 20 mumluk kayan bir hesap kullanılır. Hacmi eksik gün varsa o pencere boş kalır.', src: 'Hacim ağırlıklı ortalama fiyat; kayan pencere biçimi.' },
+  BENCH: { what: 'BIST 100 endeksinin bu hisseyle aynı başlangıç fiyatına getirilmiş haftalık kapanış çizgisi.', read: 'Çizgi hissenin mumlarının üstündeyse endeks o dönemde daha çok kazandırmıştır; altındaysa hisse endeksten iyi performans göstermiştir.', watch: 'Endeks haftalık kapanışlarla yayımlanır, günlük hareket etmez; çizgi bir eğilim karşılaştırmasıdır, işlem gören fiyat değildir. BIST 100 fiyat endeksidir, temettü dahil değildir.', src: 'Yahoo Finance haftalık kapanış (benchmarks.json).' },
 };
 
 // Registers the custom indicators with KLineChart (once). colors(): the chart's palette.
@@ -284,10 +296,11 @@ function register(lib, colors) {
   const alpha = (hex, a) => { const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex || '').trim()); return m ? `rgba(${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)}, ${a})` : hex; };
   for (const d of DEFS) {
     if (d.kind !== 'custom') continue;
-    const figs = FIG[d.k].map(([key, title, type]) => ({ key, title: title + ': ', type: type || 'line' }));
+    const figs = (FIG[d.k] || []).map(([key, title, type]) => ({ key, title: title + ': ', type: type || 'line' }));
     const def = { name: d.k, shortName: d.k === 'STOCHRSI' ? 'Stoch RSI' : d.k, calcParams: d.params, figures: figs, series: d.main ? 'price' : 'normal',
-      calc: (list, ind) => CALC[d.k](list, ind.calcParams) };
+      calc: (list, ind) => CALC[d.k](list, ind.calcParams, ind) };
     if (!d.main) def.precision = d.k === 'CMF' ? 3 : 2;   // price-pane lines take the share's own price precision
+    if (d.k === 'BENCH') def.figures = [{ key: 'bench', title: 'BIST 100: ', type: 'line', styles: ({ data }) => ({ color: colors().accent || colors().muted }) }];
     if (d.k === 'SQZ') {
       def.figures = [{ key: 'mom', title: 'Momentum: ', type: 'bar', baseValue: 0,
         styles: ({ data }) => { const p = data.prev?.mom, c = data.current?.mom, cs = colors(); if (!fin(c)) return { color: 'transparent' };
@@ -304,6 +317,21 @@ function drawer(k, colors, alpha) {
   return ({ ctx, chart, indicator, bounding, xAxis, yAxis }) => {
     const cs = colors(), res = indicator.result || [], vr = chart.getVisibleRange ? chart.getVisibleRange() : { from: 0, to: res.length };
     const from = Math.max(0, vr.from - 1), to = Math.min(res.length, vr.to + 1);
+    if (k === 'BENCH' && indicator.extendData && indicator.extendData.line) {
+      // A plain line on the price scale: weekly closes are a step, so join the points day by day. Missing days
+      // (before the benchmark's first print) start a new segment rather than drawing through the gap.
+      ctx.save(); ctx.strokeStyle = cs.accent || cs.muted; ctx.lineWidth = 1.5; ctx.setLineDash([]);
+      let started = false;
+      for (let i = from; i < to; i++) {
+        const v = res[i] && fin(res[i].bench) ? res[i].bench : null;
+        if (v === null) { if (started) { ctx.stroke(); started = false; } continue; }
+        const x = xAxis.convertToPixel(i), y = yAxis.convertToPixel(v);
+        if (!started) { ctx.beginPath(); ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      }
+      if (started) ctx.stroke();
+      ctx.restore();
+      return false;
+    }
     if (k === 'ICHIMOKU') {
       for (let i = from + 1; i < to; i++) {
         const a0 = res[i - 1], a1 = res[i];
