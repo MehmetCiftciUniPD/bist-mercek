@@ -47,3 +47,34 @@ assert.equal(A.intervalFor(at('2026-12-26T11:00:00+03:00')), 180000, 'Saturday')
 assert.equal(A.intervalFor(at('2026-12-22T09:00:00+03:00')), 180000, 'before the open');
 
 console.log('live-agent tests passed');
+
+// The market strip's instruments: one scanner group each (turkey, forex, cfd), the day's change carried.
+{
+  const bodies = A.instrumentBodies();
+  const scans = bodies.map(g => g.scan).sort();
+  assert.deepEqual(scans, ['cfd', 'forex', 'turkey'], 'one POST per scanner group');
+  assert.ok(bodies.find(g => g.scan === 'turkey').tickers.includes('BIST:XU100'));
+  assert.ok(bodies.find(g => g.scan === 'forex').tickers.includes('FX_IDC:USDTRY'));
+  assert.ok(bodies.find(g => g.scan === 'cfd').tickers.includes('TVC:GOLD'));
+  const fired = [];
+  const fake = async (url, opts) => {
+    const b = JSON.parse(opts.body); fired.push(url);
+    return { ok: true, json: async () => ({ data: b.symbols.tickers.map(t => ({ s: t, d: [100, -1.5, 1797919200] })) }) };
+  };
+  A.pollInstruments(fake, Date.parse('2026-12-23T01:00:00+03:00')).then(r => {
+    assert.equal(fired.length, 3, 'three requests, one per group');
+    assert.equal(r.XU100.chg, -1.5);
+    assert.equal(r.USDTRY.p, 100);
+    assert.equal(r.GOLD.kind, 'fx');
+  });
+  // A group that fails does not sink the others; all failing gives null.
+  const halfFailed = async (url, opts) => {
+    if (url.includes('/forex/')) return { ok: false };
+    const b = JSON.parse(opts.body);
+    return { ok: true, json: async () => ({ data: b.symbols.tickers.map(t => ({ s: t, d: [100, 1.2, 1797919200] })) }) };
+  };
+  A.pollInstruments(halfFailed).then(r => { assert.ok(r && r.XU100 && !r.USDTRY); });
+  A.pollInstruments(async () => ({ ok: false })).then(r => assert.equal(r, null));
+  // A row without a finite change is left out (never zero-filled).
+  assert.deepEqual(A.parseInstruments({ data: [{ s: 'BIST:XU100', d: [100, null, 1] }, { s: 'BIST:XU030', d: [0, 1, 1] }] }, ['XU100', 'XU030'], [], 1000), {});
+}

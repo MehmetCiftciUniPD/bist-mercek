@@ -3260,7 +3260,7 @@ function applyLive(d) {
   const changed = !LIVE_PX || LIVE_PX.fetchedAt !== d.fetchedAt;
   LIVE_PX = d;
   checkAlarms();
-  if (changed && rows.length) { renderScreens(); syncChips(); renderRegister(); renderLiveStamp(); renderTape(); renderPulse(); renderStrip(); if (state.view === 'sectors') renderSectors(); if (state.view === 'watch') renderWatch(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); if (t === 'ozet') loadPrice(selected); } }
+  if (changed && rows.length) { renderScreens(); syncChips(); renderRegister(); renderLiveStamp(); renderTape(); renderPulse(); renderStrip(); benchGet().then(renderIdx); if (state.view === 'sectors') renderSectors(); if (state.view === 'watch') renderWatch(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); if (t === 'ozet') loadPrice(selected); } }
 }
 function loadLive() {
   fetch('live.json', { cache: 'no-store' }).then(x => x.ok ? x.json() : null).then(applyLive).catch(() => {});
@@ -3278,13 +3278,16 @@ function startLiveAgent() {
     if (busy) { schedule(); return; }
     busy = true;
     try {
-      const p = await LiveAgent.poll(tickers, closes);
-      failed = !p;
+      const [p, ins] = await Promise.all([LiveAgent.poll(tickers, closes), LiveAgent.pollInstruments()]);
+      failed = !p && !ins;
       if (p) {
         const prevT = LIVE_PX?.agentAt || 0;
         if (Date.now() > prevT) {
-          applyLive({ ...p, fetchedAt: new Date().toISOString(), agentAt: Date.now(), source: 'TradingView Scanner (gecikmeli)' });
+          applyLive({ ...p, instruments: ins || LIVE_PX?.instruments || {}, fetchedAt: new Date().toISOString(), agentAt: Date.now(), source: 'TradingView Scanner (gecikmeli)' });
         }
+      } else if (ins && LIVE_PX) {
+        // The share poll failed but the strip's instruments arrived: keep them without touching the prices.
+        applyLive({ ...LIVE_PX, instruments: ins, fetchedAt: new Date().toISOString() });
       }
     } finally { busy = false; schedule(); }
   };
@@ -3293,14 +3296,26 @@ function startLiveAgent() {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tick(); else schedule(); });
   tick();
 }
-// Top bar: XU100, USD/TRY and gold, last weekly close and weekly change.
+// Top bar: XU100, USD/TRY and gold — the day's change from the live agent when it has one, else the weekly.
+function renderIdx(S) {
+  if (!S) return;
+  const inst = LIVE_PX?.instruments || {};
+  const item = (label, s, d, key) => {
+    const q = inst[key];
+    const daily = q && q.p > 0 && Number.isFinite(q.chg);
+    const last = daily ? q.p : s && s.c.length ? s.c[s.c.length - 1] : null;
+    if (last == null) return '';
+    const ch = daily ? q.chg : s && s.c.length > 1 ? (s.c[s.c.length - 1] / s.c[s.c.length - 2] - 1) * 100 : null;
+    if (ch == null) return '';
+    const cls = ch > 0 ? 'up' : ch < 0 ? 'down' : '';
+    return `<span title="${daily ? 'Günün değişimi, önceki kapanışa göre (TradingView, ~15 dk gecikmeli)' : 'Haftalık değişim, son haftalık kapanışa göre (Yahoo)'}">${label} <b>${nf(d).format(last)}</b> <span class="${cls}">${ch > 0 ? '▲' : ch < 0 ? '▼' : ''}${N1.format(Math.abs(ch))}%</span></span>`;
+  };
+  const daily = ['XU100', 'USDTRY', 'GOLD'].some(k => inst[k] && Number.isFinite(inst[k].chg));
+  $('idx').innerHTML = item('XU100', S.XU100, 0, 'XU100') + item('USD/TRY', S.USDTRY, 2, 'USDTRY') + item('Altın $', S.GOLD, 0, 'GOLD')
+    + `<span title="${daily ? 'İşaretli değişimler günün (TradingView, ~15 dk gecikmeli), verisi olmayan haftalık (Yahoo)' : 'Değişimler son haftalık kapanışa göre'}">${daily ? 'günlük' : 'haftalık'} değişim</span>`;
+}
 function renderBar() {
-  benchGet().then(S => {
-    renderStrip();
-    if (!S) return;
-    const item = (label, s, d) => { if (!s || s.c.length < 2) return ''; const a = s.c[s.c.length - 2], b = s.c[s.c.length - 1], ch = (b / a - 1) * 100; return `<span>${label} <b>${nf(d).format(b)}</b> <span class="${ch >= 0 ? 'up' : 'down'}">${ch >= 0 ? '▲' : '▼'}${N1.format(Math.abs(ch))}%</span></span>`; };
-    $('idx').innerHTML = item('XU100', S.XU100, 0) + item('USD/TRY', S.USDTRY, 2) + item('Altın $', S.GOLD, 0) + '<span title="Değişimler son haftalık kapanışa göre">haftalık değişim</span>';
-  });
+  benchGet().then(S => { renderIdx(S); renderStrip(); });
 }
 // Market strip above the list: weekly closes (benchmarks.json) and the breadth of the latest change of every listed company.
 function renderStrip() {
@@ -3315,7 +3330,7 @@ function renderStrip() {
     // The list's own rule (Günlük column, sector table): with live.json the delayed change or the close's change
     // (livePrice), a company missing from it has none; without live.json the last close's change (r.rt).
     const chg = rows.map((r, i) => LIVE_PX?.prices ? (lp[i]?.chg ?? null) : has(r.rt) ? r.rt : null);
-    const strip = S ? MarketStrip.html(S, Date.now(), LIVE_PX?.index?.XU100) : '';
+    const strip = S ? MarketStrip.html(S, Date.now(), LIVE_PX?.instruments || null) : '';
     el.innerHTML = strip + MarketStrip.breadthHtml(MarketStrip.breadth(chg), basis, scope);
     document.body.classList.toggle('has-strip', !!strip);
     tabFade(el.querySelector('.mlist'));

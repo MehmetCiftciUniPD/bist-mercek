@@ -14,7 +14,19 @@
 (function (root) {
   'use strict';
   const SCAN = 'https://scanner.tradingview.com/turkey/scan';
+  const SCAN_FX = 'https://scanner.tradingview.com/forex/scan';
+  const SCAN_CFD = 'https://scanner.tradingview.com/cfd/scan';
   const COLS = ['close', 'change', 'time', 'update_mode'];
+  // The market strip's instruments on the scanner, with the ticker each one has there (`BIST:` on the turkey
+  // scan, `FX_IDC:` on the forex scan, `TVC:` on the cfd scan; all three answer this site's origin). The strip
+  // shows the DAY's change from `change` (percent against the previous close; basis points for a yield).
+  // Indices and FX have a daily quote; XUSIN and US10Y are not on the scanner and stay on the weekly close.
+  const INSTRUMENTS = {
+    XU100: ['turkey', 'BIST:XU100', 'eq'], XU030: ['turkey', 'BIST:XU030', 'eq'], XBANK: ['turkey', 'BIST:XBANK', 'eq'],
+    USDTRY: ['forex', 'FX_IDC:USDTRY', 'fx'], EURTRY: ['forex', 'FX_IDC:EURTRY', 'fx'],
+    GOLD: ['cfd', 'TVC:GOLD', 'fx'], BRENT: ['cfd', 'TVC:UKOIL', 'fx'], VIX: ['cfd', 'TVC:VIX', 'fx'],
+  };
+  const SCAN_FOR = { turkey: SCAN, forex: SCAN_FX, cfd: SCAN_CFD };
   const DELAY_SECONDS = 900;            // BIST free delay, stated by the source (update_mode delayed_streaming_900)
   const MAX_MOVE = 0.11;                // BIST daily limit ±10%, checked loosely like live.py
 
@@ -75,6 +87,45 @@
     } catch { return null; }
   }
 
+  // Instruments for the strip: one POST per scanner group, each with that group's tickers.
+  // Returns { KEY: { p, chg, t, kind } } (chg in percent, or basis points for a yield; never null-filled).
+  function instrumentBodies() {
+    const groups = {};
+    for (const [key, [scan, ticker, kind]] of Object.entries(INSTRUMENTS)) (groups[scan] = groups[scan] || []).push([key, ticker, kind]);
+    return Object.entries(groups).map(([scan, list]) => ({ scan, tickers: list.map(x => x[1]), keys: list.map(([k]) => k), kinds: list.map(x => x[2]),
+      body: JSON.stringify({ symbols: { tickers: list.map(x => x[1]) }, columns: ['close', 'change', 'time'] }) }));
+  }
+
+  function parseInstruments(json, keys, kinds, now = Date.now()) {
+    const rows = (json && json.data) || [], out = {};
+    const today = istDay(now / 1000);
+    for (const row of rows) {
+      const sym = String(row.s || '');
+      const key = keys.find(k => INSTRUMENTS[k][1] === sym);
+      if (!key) continue;
+      const kind = INSTRUMENTS[key][2], d = row.d || [];
+      const p = d[0], chg = d[1], bar = d[2];
+      if (typeof p !== 'number' || !(p > 0) || typeof chg !== 'number' || !Number.isFinite(chg)) continue;
+      const t = typeof bar === 'number' && bar > 0 ? (istDay(bar) === today ? Math.floor(now / 1000) : bar) : Math.floor(now / 1000);
+      out[key] = { p, chg, t, kind };
+    }
+    return out;
+  }
+
+  async function pollInstruments(fetchImpl, now = Date.now()) {
+    const f = fetchImpl || (typeof fetch === 'function' ? fetch : null);
+    if (!f) return null;
+    const out = {};
+    await Promise.all(instrumentBodies().map(async g => {
+      try {
+        const res = await f(SCAN_FOR[g.scan], { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: g.body });
+        if (!res || !res.ok) return;
+        Object.assign(out, parseInstruments(await res.json(), g.keys, g.kinds, now));
+      } catch { /* this group failed; the others still count */ }
+    }));
+    return Object.keys(out).length ? out : null;
+  }
+
   // Poll cadence: every `fast` ms while the tab is visible and a session can be live, slower when hidden.
   // A session can be live on weekdays 09:45–18:15 Istanbul (the auction ends 18:00 + a margin); outside that the
   // quotes do not change and the poll backs off to `slow`.
@@ -86,7 +137,7 @@
     return session && !hidden ? fast : slow;
   }
 
-  const api = { SCAN, COLS, DELAY_SECONDS, MAX_MOVE, body, parse, check, poll, intervalFor, istDay };
+  const api = { SCAN, SCAN_FX, SCAN_CFD, COLS, DELAY_SECONDS, MAX_MOVE, INSTRUMENTS, body, parse, check, poll, instrumentBodies, parseInstruments, pollInstruments, intervalFor, istDay };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.LiveAgent = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -35,7 +35,7 @@ function smcFixture() {
     const strip = await p.evaluate(() => ({ cells: document.querySelectorAll('#mstrip .mi').length, note: document.querySelector('#mstrip .mnote')?.textContent || '',
       sum: [...document.querySelectorAll('#mstrip .mbt b')].reduce((a, x) => a + Number(x.textContent.replace(/\./g, '')), 0) }));
     if (strip.cells < 3) fail(`${name}: market strip shows ${strip.cells} instruments`);
-    if (!/Haftalık kapanış/.test(strip.note) || !/anlık değil/.test(strip.note)) fail(`${name}: market strip note does not say weekly / not real-time`);
+    if (!/(günün|haftalık)/i.test(strip.note) || !/Yahoo Finance/.test(strip.note) || !/anlık değil|gecikmeli/i.test(strip.note)) fail(`${name}: market strip note does not say the basis / source / delay`);
     const listed = await p.evaluate(() => document.querySelectorAll('#register tbody tr').length);
     if (strip.sum < listed) fail(`${name}: breadth counts ${strip.sum} companies, the list has ${listed}`);
     if (name === 'phone') {

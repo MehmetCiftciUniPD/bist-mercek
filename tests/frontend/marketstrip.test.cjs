@@ -39,18 +39,25 @@ const now = (20806 + 0.5) * 864e5;
 const series = { XU100: { label: 'BIST 100 endeksi', symbol: 'XU100.IS', d: [20798, 20805], c: [10800, 11010] },
                  US10Y: { label: 'ABD 10 yıllık', symbol: '^TNX', d: [20798, 20805], c: [4.1, 4.25] } };
 const html = M.html(series, now, null);
-assert.match(html, /Haftalık kapanış/); assert.match(html, /anlık değil/); assert.match(html, /Yahoo Finance/);
+assert.match(html, /Haftalık kapanış/); assert.match(html, /Yahoo Finance/);
 assert.doesNotMatch(html, /gerçek zamanlı|canlı/i);
 assert.match(html, /\+15 bp/);
 assert.match(html, /Henüz verisi gelmeyenler: BIST 30/);
 assert.doesNotMatch(html, /late/);
 // A close older than ten days is marked late.
 assert.match(M.html(series, (20805 + 12) * 864e5, null), /class="mi late"/);
-// The delayed BIST 100 level shows only when it is after the weekly close, and is called delayed.
-const live = { p: 11050.4, t: (20808 * 864e5 + 11 * 36e5) / 1000 };
-assert.match(M.html(series, now, live), /gecikmeli 11\.050/);
-assert.doesNotMatch(M.html(series, now, { p: 11050, t: 20805 * 86400 }), /gecikmeli/);
-assert.doesNotMatch(M.html(series, now, { p: 0, t: live.t }), /gecikmeli/);
+// With the live agent's daily quote the change shown is the DAY's (percent, previous close), labelled so.
+const day = { XU100: { p: 11050.4, chg: -1.5, t: 20808 * 86400 + 11 * 3600 } };
+const withDay = M.html(series, now, day);
+assert.match(withDay, /günün değişimi/); assert.match(withDay, /−1,5%/); assert.match(withDay, /11\.050/);
+assert.match(withDay, /TradingView gecikmeli/);
+// US10Y has no daily quote: its change stays the weekly one (basis points), and the note says both are present.
+assert.match(withDay, /\+15 bp/);
+assert.match(withDay, /haftalık değişim/);
+assert.match(withDay, /bir kısmı günün \(TradingView, gecikmeli\), bir kısmı haftalık/);
+// A missing/zero daily quote falls back to the weekly value, never to zero.
+assert.doesNotMatch(M.html(series, now, { XU100: { p: 0, chg: -1.5 } }), /günün değişimi/);
+assert.doesNotMatch(M.html(series, now, { XU100: { p: 11050, chg: null } }), /günün değişimi/);
 assert.equal(M.html({}, now, null), '');
 
 // Breadth bar text includes the basis and the "no price" count only when present.

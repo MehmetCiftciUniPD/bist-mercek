@@ -5,6 +5,9 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
+- [x] (2026-12-23) Market strip and top bar: daily change (günlük) instead of the weekly one wherever the scanner has
+      a quote (XU100, XU030, XBANK, USD/TRY, EUR/TRY, altın, Brent (TVC:UKOIL), VIX); Sınai and ABD 10Y stay weekly
+      and say so. Cell titles and the strip note state the basis and the source; sparkline unchanged (26 weeks).
 - [x] (2026-12-23) Live price agent (`site/static/live-agent.js`, test `live-agent.test.cjs`): the page POSTs one
       request to TradingView's scanner for every share + XU100, polls every 20 s in session / 3 min out of it,
       checks each quote against the ±10% limit band like `live.py`, falls back to `live.json`, and the stamp and

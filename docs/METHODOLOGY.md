@@ -307,5 +307,9 @@ Yahoo Finance) and, more recently, asks the source itself:
 - **Time stamp**: TradingView's `time` is the session bar time (09:00), not the last trade; when that day
   is today the quote time is stamped from the receive moment, and after the session / on a weekend the bar
   day is kept, so a quote equal to the official close is shown as the close, not as a live price.
-- The market strip (XU100, USD/TRY, gold, banks, industrials) and the weekly benchmarks still come from
-  `benchmarks.json` (`price-history.py`).
+- **Market strip and top bar** now show the DAY's change for every instrument the scanner carries (BIST 100,
+  BIST 30, Banka, USD/TRY, EUR/TRY, Altın, Brent, VIX: `change` = percent against the previous close, on the
+  turkey/forex/cfd scans) — three more POSTs per poll, same origin allowance. Instruments the scanner does not
+  carry (Sınai endeksi, ABD 10 yıllık getirisi) keep the weekly change from `benchmarks.json`; the strip's note
+  and each cell's title say which basis is shown. The sparkline is still the last 26 weekly closes, the value is
+  the day's quote when there is one. Brent is TradingView's UKOIL, gold is TVC:GOLD, VIX is TVC:VIX.
