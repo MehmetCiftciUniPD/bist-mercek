@@ -22,13 +22,13 @@
   --bar-h: 48px; --tape-h: 30px; --side-w: 244px; --bnav-h: calc(52px + env(safe-area-inset-bottom, 0px));
 }
 :root[data-theme="dark"] {
-  --bg: #0d1420; --surface: #152032; --sunk: #1c2940; --raised: #24334d;
-  --ink: #f1f5fb; --ink2: #c3cfe2; --muted: #9db0cc; --violet: #be95ff; --line: #26364f; --line-strong: #5d7397;
-  --accent: #78a9ff; --accent-hover: #a6c8ff; --accent-ink: #0d1420; --accent-soft: #001d6c; --focus: #ffffff;
-  --pos: #3ddc84; --neg: #ff6b74; --info: #4589ff;
-  --k1: #a56eff; --k2: #33b1ff; --k3: #08bdba; --k4: #ff7eb6; --k5: #d2a106;
-  --warn-bg: #302400; --warn-ink: #f1c21b; --warn-line: #8e6a00;
-  --good: #3ddc84; --good-bg: #022d0d; --bad: #ff6b74; --bad-bg: #2d0709;
+  --bg: #0e131b; --surface: #151c27; --sunk: #1b2431; --raised: #232e3e;
+  --ink: #dfe5ee; --ink2: #b3bfd0; --muted: #94a2b7; --violet: #ab98db; --line: #273243; --line-strong: #56657d;
+  --accent: #82a9dd; --accent-hover: #a5c2e8; --accent-ink: #0e131b; --accent-soft: #1d324f; --focus: #ffffff;
+  --pos: #5ab58a; --neg: #de8086; --info: #7a9fd4;
+  --k1: #9d8ad2; --k2: #62a9cd; --k3: #52a8a4; --k4: #cb87a9; --k5: #b99f5b;
+  --warn-bg: #2a2414; --warn-ink: #d9b85c; --warn-line: #7d672a;
+  --good: #5ab58a; --good-bg: #14291f; --bad: #de8086; --bad-bg: #2e1a1d;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -378,7 +378,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .card { border: 1px solid var(--line); border-radius: 0; padding: 12px; min-width: 0; }
 .card h4 { margin: 0 0 6px; font: 600 14px var(--body); color: var(--ink2); }
 .codes { display: flex; flex-wrap: wrap; gap: 6px; }
-.codes button.up { color: var(--pos); } .codes button.up::after { content: ' ▲' / ''; font-size: 8px; } .codes button.down { color: var(--neg); } .codes button.down::after { content: ' ▼' / ''; font-size: 8px; }
+.codes small { font-size: 11px; color: var(--ink2); } .codes small.up { color: var(--pos); } .codes small.down { color: var(--neg); }
 .codes button { background: var(--sunk); border: 1px solid var(--line); border-radius: 0; padding: 3px 8px; cursor: pointer; font: 500 12.5px var(--mono); color: var(--ink); }
 .ai-text p { margin: 6px 0; max-width: 75ch; }
 .sec-link { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
@@ -600,11 +600,12 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 .tm-per button:hover { color: var(--ink); background: var(--sunk); }
 .tm-per button[aria-pressed=true] { background: var(--sunk); color: var(--ink); box-shadow: inset 0 -2px var(--accent); }
 .tm-per button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-.tm-box { position: relative; width: 100%; background: var(--bg); overflow: hidden; --tm-max: 50%; }
-:root[data-theme=light] .tm-box { --tm-max: 60%; }
+.tm-box { position: relative; width: 100%; background: var(--bg); overflow: hidden; --tm-max: 92%; --tm-u: #2a6a4c; --tm-d: #8b3f48; }
+:root[data-theme=light] .tm-box, :root[data-theme=light] .tm-leg { --tm-u: #55c78e; --tm-d: #f4949c; }
+.tm-leg { --tm-u: #2a6a4c; --tm-d: #8b3f48; }
 .tm-t { position: absolute; box-sizing: border-box; border: 1px solid var(--bg); overflow: hidden; cursor: pointer; padding: 3px 5px; color: var(--ink); line-height: 1.2; font-size: 12px; background: var(--sunk); }
-.tm-t.hp { background: color-mix(in srgb, var(--pos) calc(var(--a) * var(--tm-max)), var(--sunk)); }
-.tm-t.hn { background: color-mix(in srgb, var(--neg) calc(var(--a) * var(--tm-max)), var(--sunk)); }
+.tm-t.hp { background: color-mix(in srgb, var(--tm-u) calc(var(--a) * var(--tm-max)), var(--sunk)); }
+.tm-t.hn { background: color-mix(in srgb, var(--tm-d) calc(var(--a) * var(--tm-max)), var(--sunk)); }
 .tm-t.hx { background: repeating-linear-gradient(135deg, var(--sunk) 0 4px, var(--surface) 4px 8px); color: var(--ink2); }
 .tm-t:hover { outline: 2px solid var(--ink); outline-offset: -2px; z-index: 2; }
 .tm-read { min-height: 1.5em; margin: 6px 0 0; font: 12.5px var(--mono); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -617,7 +618,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; line-height: 1
 .tm-s > span { position: absolute; pointer-events: auto; left: 0; top: 0; right: 0; height: 16px; padding: 0 5px; font-size: 11px; line-height: 16px; color: var(--ink2); background: var(--surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tm-leg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; font-size: 12px; color: var(--ink2); }
 .tm-scale { display: inline-flex; align-items: center; gap: 6px; }
-.tm-scale i { display: inline-block; width: 140px; height: 10px; background: linear-gradient(90deg, color-mix(in srgb, var(--neg) 55%, var(--sunk)), var(--sunk), color-mix(in srgb, var(--pos) 55%, var(--sunk))); border: 1px solid var(--line); }
+.tm-scale i { display: inline-block; width: 140px; height: 10px; background: linear-gradient(90deg, var(--tm-d), color-mix(in srgb, var(--tm-d) 65%, var(--sunk)) 25%, var(--sunk), color-mix(in srgb, var(--tm-u) 65%, var(--sunk)) 75%, var(--tm-u)); border: 1px solid var(--line); }
 .tm-sw { display: inline-block; width: 14px; height: 10px; vertical-align: -1px; margin-right: 4px; border: 1px solid var(--line); background: repeating-linear-gradient(135deg, var(--sunk) 0 3px, var(--surface) 3px 6px); }
 /* Veri ve yöntem (provenance.js): a closed fold at the end of Özet. */
 details.prov { margin: 24px 0 8px; border-top: 1px solid var(--line); padding-top: 12px; }
@@ -655,7 +656,7 @@ details.prov summary:focus-visible { outline: 2px solid var(--focus); outline-of
 body.v-list.has-strip .idx { visibility: hidden; }
 .mlist { display: flex; list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); background: var(--surface); overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x proximity; }
 .mlist.more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
-.mi { flex: 1 0 118px; min-width: 118px; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "l l" "v c" "s s" "x x"; align-items: baseline; gap: 1px 8px; padding: 7px 10px 6px; border-right: 1px solid var(--line); scroll-snap-align: start; }
+.mi { flex: 1 0 128px; min-width: 128px; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "l l" "v c" "s s" "x x"; align-items: baseline; gap: 1px 8px; padding: 7px 10px 6px; border-right: 1px solid var(--line); scroll-snap-align: start; }
 .mi:last-child { border-right: 0; }
 .mi:first-child { flex-grow: 1.3; background: var(--raised); } .mi:first-child .mv { font-size: 17px; }
 .ml { grid-area: l; font-size: 12px; color: var(--ink2); white-space: nowrap; }
@@ -684,7 +685,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 .mbt i { display: inline-block; width: 8px; height: 8px; align-self: center; }
 .mbt b { color: var(--ink); font-weight: 500; } .mbt small { color: var(--muted); }
 .mbt .mbs { margin-left: auto; color: var(--muted); }
-@media (max-width: 760px) { .mi { flex-basis: 108px; min-width: 108px; padding: 6px 8px 5px; } .mmiss { display: none; } .mbt { gap: 4px 12px; } .mbt .mbs { margin-left: 0; flex-basis: 100%; } }
+@media (max-width: 760px) { .mi { flex-basis: 128px; min-width: 128px; padding: 6px 8px 5px; } .mmiss { display: none; } .mbt { gap: 4px 12px; } .mbt .mbs { margin-left: 0; flex-basis: 100%; } }
 .ws-focus .mstrip { display: none; }
 /* Column views (columns.js): a preset select and a panel to pick and order columns. */
 #colView { max-width: 190px; }
@@ -1132,7 +1133,7 @@ function toggleCompare(code) {
   $('cmpCount').textContent = CMP.length ? `(${CMP.length})` : '';
 }
 // Codes show the share's latest daily move: green up, red down (title has the figure); no colour without one.
-const codeBtn = c => { const r = rows.find(x => x.c === c), v = r && (livePrice(r)?.chg ?? r.rt); return `<button type="button" data-open="${esc(c)}"${has(v) && v ? ` class="${v > 0 ? 'up' : 'down'}" title="Günlük ${esc(sPct(v))}"` : ''}>${esc(c)}</button>`; };
+const codeBtn = c => { const r = rows.find(x => x.c === c), v = r && (livePrice(r)?.chg ?? r.rt); return `<button type="button" data-open="${esc(c)}">${esc(c)}${has(v) ? ` <small class="${dirCls(v)}">${v > 0 ? '▲' : v < 0 ? '▼' : ''}${sPct(v, 1)}</small>` : ''}</button>`; };
 const codeBtnsAll = list => list.length ? `<div class="codes">${list.map(codeBtn).join('')}</div>` : '<span class="dash">Bu dönemde kayıt yok.</span>';
 const codeBtns = codeBtnsAll;
 // Row badges: risk and data warnings first, at most two shown; the rest fold into "+N" with their names in the title.
@@ -1226,7 +1227,7 @@ function renderFeed() {
   const S = DATA.meta.summary, f = S?.facts;
   let html = '<h2>Akış</h2>';
   if (f) {
-    html += `<p class="note">${esc(new Date(f.date).toLocaleDateString('tr-TR'))} kapanışına göre. Son 7 günün olayları.</p>`;
+    html += `<p class="note">${esc(new Date(f.date).toLocaleDateString('tr-TR'))} kapanışına göre. Son 7 günün olayları. Kodun yanındaki ok ve yüzde hissenin günlük fiyat değişimidir, kartın olayı değil.</p>`;
     if (S.text) { const box = document.createElement('div'); renderMd(box, S.text); html += `<div class="ai-text">${box.innerHTML}</div><p class="ai-foot"><span title="Model: ${esc((S.model || '').replace(':free', ''))}">Yapay zekâ özeti</span> · yalnızca aşağıdaki verilerden yazıldı; yatırım tavsiyesi değildir.</p>`; }
     html += `<h3 class="sr">Günün özeti</h3><div class="cards">
       <div class="card"><h4>Piyasa genişliği</h4><p class="num">${f.breadth.up} yükselen, ${f.breadth.down} düşen, ${f.breadth.flat} yatay</p><p class="note" style="margin:0">Ortanca günlük değişim ${has(f.breadth.median) ? sPct(f.breadth.median, 2) : DASH}</p></div>
@@ -1356,7 +1357,7 @@ function drawTmap() {
     const a = Heatmap.tone(t.chg, clip), cls = a === null ? 'hx' : a > 0 ? 'hp' : a < 0 ? 'hn' : '';
     const big = t.w >= 120 && t.h >= 64, show = t.w >= t.code.length * (big ? 9.2 : 7.4) + 10 && t.h >= 22, two = show && t.h >= (big ? 50 : 36);
     const title = `${t.code} · ${t.name} · ${t.sector || 'Diğer'} · ${label}: ${t.chg === null ? 'veri yok' : pct(t.chg)} · piyasa değeri ${money(t.mc)} TL`;
-    return `<div class="tm-t ${cls}${big ? ' lg' : ''}" data-open="${esc(t.code)}" title="${esc(title)}" style="left:${t.x.toFixed(1)}px;top:${t.y.toFixed(1)}px;width:${t.w.toFixed(1)}px;height:${t.h.toFixed(1)}px${a ? `;--a:${Math.abs(a).toFixed(2)}` : ''}">`
+    return `<div class="tm-t ${cls}${big ? ' lg' : ''}" data-open="${esc(t.code)}" title="${esc(title)}" style="left:${t.x.toFixed(1)}px;top:${t.y.toFixed(1)}px;width:${t.w.toFixed(1)}px;height:${t.h.toFixed(1)}px${a ? `;--a:${Math.sqrt(Math.abs(a)).toFixed(2)}` : ''}">`
       + (show ? `<b>${esc(t.code)}</b>${two ? `<span>${t.chg === null ? '—' : pct(t.chg)}</span>` : ''}` : '') + '</div>';
   }).join('') + L.sectors.map(s => `<div class="tm-s" style="left:${s.x.toFixed(1)}px;top:${s.y.toFixed(1)}px;width:${s.w.toFixed(1)}px;height:${s.h.toFixed(1)}px">${s.head ? `<span title="${esc(s.name)} · ${s.n} şirket">${esc(s.name)}</span>` : ''}</div>`).join('');
   const lp = rows.map(livePrice), delayed = lp.filter(x => x && !x.closed);
@@ -2067,7 +2068,7 @@ const FACTOR_NOTE = {
   size: 'Piyasa değeri; küçük olan yüksek puan alır.' };
 let QUANT = null, quantFactor = 'compositeSN';
 const qGet = () => QUANT || (QUANT = fetch('quant.json').then(x => x.ok ? x.json() : null).catch(() => null));
-const scoreBar = v => has(v) ? `<span class="qbar"><i style="width:${v}%;background:${v >= 70 ? 'var(--pos)' : v <= 30 ? 'var(--neg)' : 'var(--ink3, #999)'}"></i></span><span class="num">${v}</span>` : DASH;
+const scoreBar = v => has(v) ? `<span class="qbar"><i style="width:${v}%;background:${v >= 70 ? 'var(--pos)' : v <= 30 ? 'var(--neg)' : 'var(--info)'}"></i></span><span class="num">${v}</span>` : DASH;
 function quantHtml(r) {
   const q = r.q; if (!q) return '';
   const s = q.s || {}, k = q.r || {};
@@ -2079,7 +2080,8 @@ function quantHtml(r) {
 }
 function qChart(series, labels, colors) {
   const all = series.flat().filter(has), hi = Math.max(...all) * 1.05, lo = Math.min(...all) * 0.95;
-  const W = 720, H = 260, L = 46, R = 10, T = 10, B = 22, n = series[0].length;
+  const small = innerWidth <= 640;   // drawn at phone width, so the axis text keeps its size
+  const W = small ? 360 : 720, H = small ? 240 : 260, L = small ? 34 : 46, R = 10, T = 10, B = 22, n = series[0].length;
   const X = i => L + i / ((n - 1) || 1) * (W - L - R), Y = v => T + (Math.log(hi) - Math.log(v)) / ((Math.log(hi) - Math.log(lo)) || 1) * (H - T - B);
   let g = '';
   // Round log-axis ticks: 25, 50, 100, 200, 400 … (start = 100); every other one when there are too many.
@@ -2091,7 +2093,7 @@ function qChart(series, labels, colors) {
   }
   for (const v of ticks) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"></line><text x="${L - 6}" y="${Y(v) + 3.5}" text-anchor="end">${N0.format(v * 100)}</text>`;
   labels.forEach((d, i) => { if (i > 0 && d.slice(0, 4) !== labels[i - 1].slice(0, 4)) g += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle">${d.slice(0, 4)}</text>`; });
-  series.forEach((s, j) => { g += `<path d="M${s.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('L')}" fill="none" stroke="${colors[j]}" stroke-width="${j === 0 || j === 4 ? 2.2 : 1.2}"${j === 5 ? ' stroke-dasharray="4 3"' : ''}></path>`; });
+  series.forEach((s, j) => { g += `<path d="M${s.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('L')}" fill="none" stroke="${colors[j]}" stroke-width="${j === 0 || j === 4 ? 2.2 : 1.2}"${small && j > 0 && j < 4 ? ' opacity=".4"' : ''}${j === 5 ? ' stroke-dasharray="4 3"' : ''}></path>`; });
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Faktör portföylerinin birikimli getirisi">${g}</svg>`;
 }
 // Liquid = average daily traded value above the 30th percentile, the backtest's screen.
@@ -2211,7 +2213,7 @@ const evGet = () => EVT || (EVT = fetch('event-study.json').then(x => x.ok ? x.j
 function evChart(C) {
   const lines = [['all', 'Tüm açıklamalar', 'var(--accent)'], ['q5', 'En iyi tepki (üst %20)', 'var(--good)'], ['q1', 'En kötü tepki (alt %20)', 'var(--bad)']].filter(([k]) => C[k]?.car?.length);
   if (!lines.length) return '';
-  const W = 640, H = 220, L = 40, R = 8, T = 8, B = 22, n = C[lines[0][0]].car.length, d0 = -20;
+  const small = innerWidth <= 640, W = small ? 360 : 640, H = 220, L = 40, R = 8, T = 8, B = 22, n = C[lines[0][0]].car.length, d0 = -20;
   const all = lines.flatMap(([k]) => C[k].car).concat([0]);
   const lo = Math.min(...all), hi = Math.max(...all), span = (hi - lo) || 1;
   const x = i => L + i / (n - 1) * (W - L - R), y = v => T + (hi - v) / span * (H - T - B);
@@ -2800,7 +2802,7 @@ const COLDEF = {
   c: [r => r.c, r => `${starBtn(r.c)}<b>${esc(r.c)}</b>${rowFlags(r)}<span>${esc(r.sn || r.n)}</span>`, 'co'],
   s: [r => r.s || '', r => esc(r.s || ''), 'l sec'],
   px: [r => livePrice(r)?.p ?? r.px, priceCell, 'live'],
-  chg: [r => livePrice(r)?.chg ?? null, chgCell, 'chg'],
+  chg: [r => livePrice(r)?.chg ?? r.rt ?? null, chgCell, 'chg'],
   wk: [r => r.wk, r => pctCell(r.wk)], mo: [r => r.mo, r => pctCell(r.mo)], ytd: [r => r.ytd, r => pctCell(r.ytd)],
   tl1: [r => x100(r.perf?.tl), r => pctCell(x100(r.perf?.tl))],
   usd: [r => r.perf?.usd ?? null, r => has(r.perf?.usd) ? `<span class="num ${r.perf.usd >= 0 ? 'up' : 'down'}">${sPct(r.perf.usd * 100, 0)}</span>` : DASH],
@@ -2957,7 +2959,7 @@ function renderRegister() {
   const list = visible(), gen = ++REG_GEN;
   $('count').textContent = `${N0.format(list.length)} şirket`;
   // No daily change for any share (no delayed prices yet, no session since the last close): the column is left out.
-  $('register').classList.toggle('no-chg', !rows.some(r => has(livePrice(r)?.chg)));
+  $('register').classList.toggle('no-chg', !rows.some(r => has(livePrice(r)?.chg ?? r.rt)));
   const cols = activeCols();
   const thCls = c => c.k === 'c' ? 'l' : c.k === 's' ? 'l ' + c.cls.replace(/\b(l|sec)\b/g, '').trim() : c.cls.replace(/\b(co|live|chg|sec|num)\b/g, '').trim();
   const head = cols.map(c =>
@@ -3218,8 +3220,8 @@ function priceCell(r) {
   return has(r.px) ? `<span class="num">${N2.format(r.px)}</span>` : DASH;
 }
 function chgCell(r) {
-  const lp = livePrice(r);
-  return lp ? `<span class="num ${lp.chg >= 0 ? 'up' : 'down'}">${sPct(lp.chg, 2)}</span>` : DASH;
+  const v = livePrice(r)?.chg ?? r.rt;
+  return has(v) ? `<span class="num ${dirCls(v)}">${sPct(v, 2)}</span>` : DASH;
 }
 function trendPill(x) {
   if (!x || !x.trend) return DASH;
@@ -3267,7 +3269,7 @@ function renderStrip() {
 function renderTape() {
   const el = $('tape'); if (!el || !rows.length) return;
   const list = (WATCHLIST.size ? rows.filter(r => WATCHLIST.has(r.c)) : [...rows].filter(r => has(r.mc)).sort((a, b) => b.mc - a.mc).slice(0, 25));
-  const px = list.map(r => { const lp = livePrice(r), p = lp?.p ?? r.px, ch = lp?.chg; return has(p) ? `<a class="t" href="#${esc(r.c)}"><b>${esc(r.c)}</b> ${N2.format(p)} ${has(ch) ? `<span class="${ch >= 0 ? 'up' : 'down'}">${sPct(ch, 1)}</span>` : ''}</a>` : ''; });
+  const px = list.map(r => { const lp = livePrice(r), p = lp?.p ?? r.px, ch = lp?.chg ?? r.rt; return has(p) ? `<a class="t" href="#${esc(r.c)}"><b>${esc(r.c)}</b> ${N2.format(p)} ${has(ch) ? `<span class="${dirCls(ch)}">${sPct(ch, 1)}</span>` : ''}</a>` : ''; });
   const since = daysAgo(3), ev = [];
   for (const r of rows) {
     for (const x of r.bb || []) if (x.d.slice(0, 10) >= since) ev.push([x.d, r.c, 'geri alım']);
@@ -3427,6 +3429,7 @@ function lookup(series, day) {
 // split, or a data error), confirmed by price_checks.py; site.py adds it as `brk` {d, r, k}. Returns
 // that start before the break are not real returns, so they are not computed.
 const afterBreak = p => { if (!p?.brk) return p; const k = p.d.findIndex(d => d >= p.brk.d); return k <= 0 ? p : { ...p, d: p.d.slice(k), c: p.c.slice(k) }; };
+const brgText = brg => `Fiyat kaynağının (Yahoo) ${brg.map(x => new Date(x[0] * 864e5).toLocaleDateString('tr-TR')).join(', ')} ${brg.length > 1 ? 'haftalarındaki' : 'haftasındaki'} ölçek hatası, o günün resmî İş Yatırım kapanışıyla düzeltildi; sonuç resmî düzeltilmiş fiyatla tutuyor.`;
 const brkText = brk => `Fiyat serisinde ${new Date(brk.d * 864e5).toLocaleDateString('tr-TR')} haftasında ${sPct(brk.r * 100, 0)} sıçrama var: günlük ±%10 sınırıyla açıklanamıyor, büyük olasılıkla düzeltilmemiş bir sermaye artırımı ya da bölünme (veya veri hatası). Bu tarihten önceye uzanan getiriler hesaplanmaz.`;
 function inMode(p, b, mode) {
   if (mode === 'tl' || !b) return p;
@@ -3461,7 +3464,7 @@ function perfTable(p, b) {
     const tl = p0 ? last / p0 - 1 : null;
     return `<tr><td>${label}</td><td>${f(tl)}</td><td>${f(p0 && u0 && u1 ? (last / u1) / (p0 / u0) - 1 : null)}</td><td>${f(p0 && x0 && x1 ? (last / p0) / (x1 / x0) - 1 : null)}</td><td>${f(p0 && g0 && g1 ? (last / p0) / (g1 / g0) - 1 : null)}</td></tr>`;
   }).join('');
-  return `<h3>Getiri karşılaştırması</h3><div class="scroll"><table class="ledger"><thead><tr><th>Dönem</th><th>TL</th><th>Dolar bazında</th><th>BIST 100'e göre</th><th>Altına göre</th></tr></thead><tbody>${rowsP}</tbody></table></div>${p.brk ? `<p class="note">${esc(brkText(p.brk))}</p>` : ''}<p class="note">Haftalık kapanışlarla, son resmî kapanışa kadar; temettü dahil değil. "BIST 100'e göre" ve "Altına göre", hissenin o varlıktan ne kadar fazla ya da az kazandırdığını gösterir. Yüksek enflasyonda TL getirisi yanıltıcı olabilir; dolar ve altın karşılaştırması daha anlamlıdır. Kaynak: Yahoo Finance.</p>`;
+  return `<h3>Getiri karşılaştırması</h3><div class="scroll"><table class="ledger"><thead><tr><th>Dönem</th><th>TL</th><th>Dolar bazında</th><th>BIST 100'e göre</th><th>Altına göre</th></tr></thead><tbody>${rowsP}</tbody></table></div>${p.brk ? `<p class="note">${esc(brkText(p.brk))}</p>` : ''}${p.brg?.length ? `<p class="note">${esc(brgText(p.brg))}</p>` : ''}<p class="note">Haftalık kapanışlarla, son resmî kapanışa kadar; temettü dahil değil. "BIST 100'e göre" ve "Altına göre", hissenin o varlıktan ne kadar fazla ya da az kazandırdığını gösterir. Yüksek enflasyonda TL getirisi yanıltıcı olabilir; dolar ve altın karşılaştırması daha anlamlıdır. Kaynak: Yahoo Finance.</p>`;
 }
 function loadPrice(r) {
   const get = priceCache[r.c] || (priceCache[r.c] = fetch(`prices/${r.c}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
@@ -3653,11 +3656,12 @@ function riskHtml(r) {
   const meta = DATA.meta.risk || {}, flags = r.risk || [], watch = r.seg?.includes(WATCH);
   if (!flags.length && !watch) return '';
   const link = id => { const s = meta.sources?.[id]; return s ? `<a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.title.split(':')[0])} ↗</a>` : ''; };
+  const age = meta.asOf ? `Elle derlenen liste; son derleme ${esc(meta.asOf.split('-').reverse().join('.'))}, sonraki gelişmeler burada olmayabilir. ` : '';
   const item = f => `<li>${f.date ? `<span class="num">${esc(f.date.split('-').reverse().join('.'))}</span> · ` : ''}${esc(f.text)} ${f.sources.map(link).join(' ')}</li>`;
   const strong = flags.filter(f => f.level !== 'tek'), weak = flags.filter(f => f.level === 'tek');
   let html = '';
-  if (strong.length || watch) html += `<div class="risk"><b>⚠ Yüksek risk işareti</b><ul>${watch ? "<li>Borsa İstanbul Yakın İzleme Pazarı'nda işlem görüyor.</li>" : ''}${strong.map(item).join('')}</ul>${strong.length ? `<small>${esc(meta.note || '')}</small>` : ''}</div>`;
-  if (weak.length) html += `<div class="risk soft"><b>İzleme notu</b><ul>${weak.map(item).join('')}</ul>${strong.length ? '' : `<small>${esc(meta.note || '')}</small>`}</div>`;
+  if (strong.length || watch) html += `<div class="risk"><b>⚠ Yüksek risk işareti</b><ul>${watch ? "<li>Borsa İstanbul Yakın İzleme Pazarı'nda işlem görüyor.</li>" : ''}${strong.map(item).join('')}</ul>${strong.length ? `<small>${age}${esc(meta.note || '')}</small>` : ''}</div>`;
+  if (weak.length) html += `<div class="risk soft"><b>İzleme notu</b><ul>${weak.map(item).join('')}</ul>${strong.length ? '' : `<small>${age}${esc(meta.note || '')}</small>`}</div>`;
   return html;
 }
 

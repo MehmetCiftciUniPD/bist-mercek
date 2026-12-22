@@ -1,5 +1,5 @@
 /* Colours: IBM Carbon Design System v11 themes g100 (default) and white (@carbon/themes, Apache 2.0), as on the BIST page. */
-:root{color-scheme:dark;--base:#0d1420;--pane:#152032;--line:#26364f;--ink:#f1f5fb;--muted:#b4c2d8;--accent:#78a9ff;--up:#3ddc84;--down:#ff6b74;--flat:#7f93b2}
+:root{color-scheme:dark;--base:#0e131b;--pane:#151c27;--line:#273243;--ink:#dfe5ee;--muted:#a9b6c8;--accent:#82a9dd;--up:#5ab58a;--down:#de8086;--flat:#7f93b2}
 :root.light{color-scheme:light;--base:#f1f5fb;--pane:white;--line:#d6e0ee;--ink:#101c30;--muted:#4a5c7a;--accent:#0f62fe;--up:#0f7a35;--down:#cf1322;--flat:#7f93b2}
 *{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:15px/1.48 'IBM Plex Sans',system-ui,sans-serif}
 header{background:var(--pane);border-bottom:1px solid var(--line)}.top,main{max-width:1220px;margin:auto;padding:0 24px}.top,.toolbar,.filters,.line,#periods{display:flex;align-items:center;gap:12px;flex-wrap:wrap}

@@ -913,6 +913,14 @@ Not merged to `main` and not published to Sites.
   (traded value, liquidity, capacity, market cap); use `c` for returns and technical levels.
 - BIST 100 stays a price index; pages state that comparisons with it are optimistic.
 
+## 2026-12-22: colour (owner's requests, same day)
+- "yükselme düşme yeşil veya kırmızıyla … çok fazla gri ton oluyor", then "çok canlı olmuş … karanlık moda uygun olsun".
+  Result on both sites, Kripto, Eğitim and the Markov page: dark #0e131b / #151c27 / #1b2431 / #232e3e, ink #dfe5ee, rise #5ab58a, fall
+  #de8086, accent #82a9dd, every text pair at least 4.9:1. Do not go back to saturated greens and reds (#3ddc84, #ff6b74).
+- Green and red mean the direction over the period drawn, always with a sign or arrow. Market map tiles use their own fills
+  (`--tm-u`, `--tm-d`; strength is the square root of the clipped change). The technical chart takes the page's colours (`proColors`).
+- Older palettes further down (#0f1620, up #3fb68b) are history.
+
 ## 2026-12-22: statements as filed and in one purchasing power
 - Read statements through `statement_basis.load()`, never `history.json` directly: İş Yatırım's year-end columns
   are inflated (METHODOLOGY §1). `values` are as filed; multiply by `k` before comparing two periods; `k` null

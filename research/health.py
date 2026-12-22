@@ -49,6 +49,7 @@ CHECKS = [
     ('funds', 'Fondan borsa dışı alımlar (KAP)', 'fund-transfers.json', lambda d: (newest(v['date'] for v in d['items'].values()), len(d['items'])), 30, 1),
     ('holdings', 'Tasfiyedeki fon portföyleri (Fonoloji)', 'fund-holdings.json', lambda d: (d.get('fetchedAt'), len(d.get('companies', {}))), 4, 10),
     ('events', 'Şirket olayları, devre kesici (KAP)', 'market-events.json', lambda d: (newest(v.get('date') for v in d['events'].values()), len(d['events'])), 4, 100),
+    ('riskflags', 'Fon soruşturması kayıtları (elle derlenir)', 'risk-flags.json', lambda d: (d.get('asOf'), len(d.get('flags', {}))), 60, 1),
     ('spk', 'SPK bültenleri', 'spk-actions.json', lambda d: (newest(d['bulletins'].values()), len(d['actions'])), 14, 10),
     ('isy', 'İş Yatırım tavsiyeleri ve konsensüs', 'broker-reports.json', lambda d: (d.get('fetchedAt'), len(d.get('isy', {}))), 3, 40),
     ('calls', 'Kurum hedefleri (CNBC-e) ve teknik öneriler (Paratic)', 'broker-calls.json',

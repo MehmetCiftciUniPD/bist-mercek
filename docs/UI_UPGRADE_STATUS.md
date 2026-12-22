@@ -8,16 +8,16 @@ A row says *released* only after `research/release.sh` and *live* only after a c
 Audit baseline: commit e8a21bed plus the uncommitted chart v2 work (intraday intervals, drawing styles), screenshots
 at 1920/1440/1024/390 px of the local build (no console errors).
 
-## Audit (2026-12-21)
+## Audit (2026-12-21; statuses corrected 2026-12-22)
 
 ### 3. Workspace
 | Requirement | Status | Notes |
 |---|---|---|
 | Sidebar, screener, company panel split | Önceden vardı | `.app` grid + `.desk` (11fr/10fr from 1180 px). |
-| Collapsible / icon-only sidebar | Eksik | |
-| Resizable panels, draggable splitter, keyboard, double-click reset, remembered | Eksik | |
+| Collapsible / icon-only sidebar | Round 1 | |
+| Resizable panels, draggable splitter, keyboard, double-click reset, remembered | Round 1 | |
 | Screener mode (table full width) | Kısmen | Container queries (`cq1`–`cq9`) already add columns as the table widens; no mode to give it the width. |
-| Focus mode, previous/next company, return to the same list state | Eksik | Below 1180 px the file already opens full screen with a back button. |
+| Focus mode, previous/next company, return to the same list state | Round 1 | Below 1180 px the file already opens full screen with a back button. |
 | State kept across modes (filters, search, sort, scroll, tab, chart) | Kısmen | Filters, sort, tab and chart settings live in `state` / localStorage; register scroll is not restored. |
 | Versioned, namespaced preferences | Kısmen | Keys are `mercek.*` but not versioned. |
 
@@ -54,7 +54,7 @@ at 1920/1440/1024/390 px of the local build (no console errors).
 | Price alert, focus control, sticky header, last update | Kısmen | Alerts exist inside Özet; no sticky header or focus button. |
 | Research snapshot (quality, valuation, momentum, risk, catalysts, confidence) | Round 11 | `snapshot.js` above the chart; figures the file holds, links to tabs. |
 | Technical chart: candles D/W/M, ranges, line, volume, log, %, indicators, drawings, crosshair, fullscreen, saved prefs, resize | Önceden vardı | Chart v2 adds intraday 15dk–4sa, 3Ay, Yıl and drawing styles. |
-| Benchmark comparison, statement and corporate-action markers, SMC overlay on the chart | Eksik | Data exist (KAP dates, splits, SMC zones). |
+| Benchmark comparison, statement and corporate-action markers, SMC overlay on the chart | Kısmen: KAP marks on the chart; no benchmark line or SMC overlay | Data exist (KAP dates, splits, SMC zones). |
 | Financial overview charts, annual / quarterly / TTM | Kısmen | Statement tables and small charts exist; TMS 29 noted. |
 | Research tabs without wrapping, grouped, overflow | Yeniden tasarım | Tabs wrap to a second line at 1440 / 1920 px. |
 | "Veri ve Metodoloji" section | Kısmen | Source notes are inline. |
@@ -62,8 +62,8 @@ at 1920/1440/1024/390 px of the local build (no console errors).
 ### 7–10
 | Requirement | Status | Notes |
 |---|---|---|
-| Sector heatmap | Kısmen | Sector table heatmap (`.heatmap`) exists; no treemap. |
-| Command palette Ctrl+K | Eksik | `/` focuses search; `?` shows shortcuts. |
+| Sector heatmap | Done | Table heatmap and market map (`heatmap.js`). |
+| Command palette Ctrl+K | Round 3 of the phases (`palette.js`) | `/` focuses search; `?` shows shortcuts. |
 | Comparison 2–5 companies | Kısmen | Up to 3 companies. |
 | Benim Ekranım | Eksik | Watchlist and portfolio lab exist separately. |
 
@@ -71,7 +71,7 @@ at 1920/1440/1024/390 px of the local build (no console errors).
 | Requirement | Status | Notes |
 |---|---|---|
 | Carbon tokens, Plex Sans / Mono, tabular figures, light and dark | Önceden vardı | |
-| Mercek palette (#0B0F14 …) | Eksik | Current dark is Carbon Gray 100. |
+| Mercek palette (#0B0F14 …) | Done 2026-12-22 | Calm navy-black dark theme (#0e131b / #151c27), muted green and red. |
 | Logo, favicon, app icon | Kısmen | `icon.svg`, PNG icons and manifest exist. |
 | Mobile bottom nav | Kısmen | Hisseler, Akış, Haftalık, Faktörler, Menü (brief asks Piyasa, İzleme, Ara, Portföy, Menü). |
 | Bottom-sheet filters, sticky company header on phone | Kısmen | Filter panel is a side sheet. |

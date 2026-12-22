@@ -358,23 +358,24 @@ function trNumber(str) {
   return m[1] + m[2].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (m[3] !== undefined ? ',' + m[3] : '') + m[4];
 }
 
-// TradingView's default colours (teal up, red down) on the site's surfaces; the legend shows open, high, low, close
+// The site's rise and fall colours (TradingView's defaults when a page gives none); the legend shows open, high, low, close
 // and the change from the previous close, coloured by the candle.
 const TV = { up: '#089981', down: '#f23645' };
+// area: false for candles, true or the change over the shown range for a line (coloured by its sign).
 function styles(c, area = false, title = '') {
-  const line = c.accent || c.muted, up = TV.up, down = TV.down;
+  const up = c.up || TV.up, down = c.down || TV.down, line = area > 0 && area !== true ? up : area < 0 ? down : c.accent || c.muted;
   const axis = { axisLine: { color: c.line }, tickLine: { show: false }, tickText: { color: c.muted, size: 11 } };
   const legend = ({ current }) => {
-    const col = area ? c.ink || c.muted : current.close >= current.open ? up : down;
+    const col = area !== false ? c.ink || c.muted : current.close >= current.open ? up : down;
     const v = t => ({ text: t, color: col });
-    return area ? [{ title: 'K ', value: v('{close}') }, { title: '', value: '{change}' }]
+    return area !== false ? [{ title: 'K ', value: v('{close}') }, { title: '', value: '{change}' }]
       : [{ title: 'A ', value: v('{open}') }, { title: 'Y ', value: v('{high}') }, { title: 'D ', value: v('{low}') }, { title: 'K ', value: v('{close}') }, { title: '', value: '{change}' }];
   };
   const crossText = { backgroundColor: c.ink || '#131722', borderColor: c.ink || '#131722', color: c.bg || '#fff', size: 11 };
   return {
     grid: { horizontal: { color: alpha(c.grid, 0.6) || c.grid, style: 'solid' }, vertical: { color: alpha(c.grid, 0.6) || c.grid, style: 'solid' } },
     candle: {
-      type: area ? 'area' : 'candle_solid',
+      type: area !== false ? 'area' : 'candle_solid',
       area: { lineSize: 2, lineColor: line, value: 'close', backgroundColor: [{ offset: 0, color: alpha(line, 0.02) }, { offset: 1, color: alpha(line, 0.22) }] },
       bar: { upColor: up, downColor: down, noChangeColor: c.muted, upBorderColor: up, downBorderColor: down, noChangeBorderColor: c.muted, upWickColor: up, downWickColor: down, noChangeWickColor: c.muted },
       priceMark: { high: { show: false }, low: { show: false }, last: { upColor: up, downColor: down, noChangeColor: c.muted, line: { style: 'dashed', dashedValue: [2, 2] }, text: { size: 11 } } },
@@ -540,8 +541,16 @@ async function mount(box, opts) {
   // The chosen range fills the plot: bar width = plot width / bars in the range, then the chart is scrolled to the latest
   // candle, so the first bar of the range sits at the left edge ('Tümü': the first bar of the data).
   const plotW = () => { const s = chart.getSize && chart.getSize('candle_pane', 'main'); return (s && s.width > 50 ? s.width : (host.clientWidth || 600) - 64) - RIGHT; };
+  // The line's colour: up or down over the chosen range (hoisted with fit; false for candles).
+  function tone() {
+    if (!area) return false;
+    if (!data?.length) return true;
+    const from = rangeStart(data[data.length - 1].timestamp, range, data), first = data.find(b => b.timestamp >= from);
+    return first ? data[data.length - 1].close - first.close : true;
+  }
   function fit() {
     const from = rangeStart(data[data.length - 1].timestamp, range, data), n = Math.max(2, data.filter(b => b.timestamp >= from).length);
+    if (area) chart.setStyles(styles(opts.colors(), tone(), titleText()));
     chart.setBarSpace(Math.max(1, Math.min(50, plotW() / n)));
     chart.scrollToRealTime();
   }
@@ -549,13 +558,13 @@ async function mount(box, opts) {
   // Volume bars in the candle's colour at half strength, titled in Turkish (the library's own title is "VOLUME: ").
   const volume = () => {
     const fig = [{ key: 'volume', title: '', type: 'bar', baseValue: 0,
-      styles: ({ data }) => { const x = data.current; return { color: alpha(!x || x.close === x.open ? opts.colors().muted : x.close > x.open ? TV.up : TV.down, 0.5) }; } }];
+      styles: ({ data }) => { const x = data.current; return { color: alpha(!x || x.close === x.open ? opts.colors().muted : x.close > x.open ? pal().up : pal().down, 0.5) }; } }];
     // A day without a volume stays without one (the library would count it as 0).
     return { shortName: 'Hacim', calcParams: [], figures: fig, regenerateFigures: () => fig,
       calc: list => list.map(x => ({ open: x.open, close: x.close, ...(typeof x.volume === 'number' ? { volume: x.volume } : {}) })) };
   };
   const panes = {}, on = new Set();
-  const pal = () => { const c = opts.colors(); return { up: TV.up, down: TV.down, muted: c.muted, ink: c.ink || c.muted, accent: c.accent || c.muted }; };
+  const pal = () => { const c = opts.colors(); return { up: c.up || TV.up, down: c.down || TV.down, muted: c.muted, ink: c.ink || c.muted, accent: c.accent || c.muted }; };
   if (MI) MI.register(lib, pal);
   // Event marks (placeMarks): a price-pane indicator without lines, so stored drawings and the indicator menu are untouched.
   let markData = null;
@@ -593,7 +602,7 @@ async function mount(box, opts) {
     try { chart.setPaneOptions({ id: 'candle_pane', axis: { gap: { bottom: 30 } } }); } catch { }
     wrap.dataset.marks = String(marks.length);
   }
-  const lineStyles = k => { const l = MI && MI.LINES[k]; return l ? { lines: l.map(x => ({ color: x === 'up' ? TV.up : x === 'down' ? TV.down : x })) } : undefined; };
+  const lineStyles = k => { const l = MI && MI.LINES[k]; return l ? { lines: l.map(x => ({ color: x === 'up' ? pal().up : x === 'down' ? pal().down : x })) } : undefined; };
   const setInd = (k, want) => {
     const d = DEFS.find(x => x.k === k);
     if (!d) return;
@@ -702,7 +711,7 @@ async function mount(box, opts) {
     loading = true;
     chart.removeOverlay(); styleOf.clear(); select(null);
     data = series(iv);
-    chart.setStyles(styles(opts.colors(), area, titleText()));
+    chart.setStyles(styles(opts.colors(), tone(), titleText()));
     chart.setPeriod(ivDef(iv)[6]);
     for (const d of loadDrawings(store, code)) add(d);
     loading = false;
@@ -790,7 +799,7 @@ async function mount(box, opts) {
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => chart.resize()) : null;
   if (ro) ro.observe(host);
   return {
-    theme: () => { chart.setStyles(styles(opts.colors(), area, titleText())); if (markData) { try { chart.overrideIndicator({ name: 'MERCEK_MARKS', extendData: markData() }); } catch { } } for (const o of chart.getOverlays()) chart.overrideOverlay({ id: o.id, styles: drawStyles(styleOf.get(o.id), bgc()) }); },
+    theme: () => { chart.setStyles(styles(opts.colors(), tone(), titleText())); if (markData) { try { chart.overrideIndicator({ name: 'MERCEK_MARKS', extendData: markData() }); } catch { } } for (const o of chart.getOverlays()) chart.overrideOverlay({ id: o.id, styles: drawStyles(styleOf.get(o.id), bgc()) }); },
     state: () => ({ range, iv, scale }),
     dispose: () => { if (spot.parentNode) { spot.remove(); wrap.remove(); } if (ro) ro.disconnect(); document.removeEventListener('keydown', esc, true); document.removeEventListener('click', closeMenu); document.documentElement.classList.remove('pc-noscroll'); lib.dispose(host); box.innerHTML = ''; },
     chart,

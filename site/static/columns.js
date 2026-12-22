@@ -17,7 +17,7 @@
     rel: ['1 yıl XU100', "1 yıllık değişim, BIST 100'e göre"],
     dd: ['Zirveden', '52 haftalık zirveye uzaklık'],
     pspk: ['52 hafta', 'Haftalık kapanış çizgisi, son 52 hafta (fiyat serisindeki kırılmadan sonrası); kesikli çizgi başladığı düzey. Satır ekrana gelince indirilir.'],
-    smcT: ['Eğilim', 'Smart money yapısı (yükseliş / düşüş)'],
+    smcT: ['Fiyat yapısı', 'Smart money yapısı (yükseliş / düşüş)'],
     smcZ: ['Bölge', 'Smart money bölgesi (premium / indirim / denge)'],
     mc: ['Piyasa değeri', 'TL'],
     pe: ['F/K', 'Fiyat / kazanç'],

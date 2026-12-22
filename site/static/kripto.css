@@ -1,5 +1,5 @@
 /* Kripto sayfası: madp.css üstüne yalnızca bu sayfanın parçaları. */
-:root{--s20:#33b1ff;--s50:#f1c21b;--s200:#be95ff}
+:root{--s20:#62a9cd;--s50:#d9b85c;--s200:#ab98db}
 :root.light{--s20:#0072c3;--s50:#8e6a00;--s200:#8a3ffc}
 .mkt{display:flex;border:1px solid var(--line);border-radius:0;overflow:hidden;font-size:13px}
 .mkt a{padding:3px 9px;color:var(--muted);text-decoration:none;font:500 13px/1.4 'IBM Plex Sans',system-ui,sans-serif}

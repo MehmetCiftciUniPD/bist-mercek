@@ -108,6 +108,11 @@ assert.equal(st.candle.priceMark.high.show, false);
 const leg = st.candle.tooltip.legend.template({ current: { open: 10, close: 9 } });
 assert.equal(leg[0].value.color, '#f23645');
 assert.equal(leg.at(-1).value, '{change}');
+// the page's own rise and fall colours win; a line takes the colour of its change, 0 the accent
+const own = { up: '#0f0', down: '#f00', accent: '#00f', muted: '#888', line: '#ccc', grid: '#ccc' };
+assert.equal(P.styles(own).candle.bar.upColor, '#0f0');
+assert.deepEqual([2, -2, 0, true].map(x => P.styles(own, x).candle.area.lineColor), ['#0f0', '#f00', '#00f', '#00f']);
+assert.equal(P.styles(own, 0).candle.type, 'area');
 
 // drawing styles: known colours, widths 1-4, dashed; stored with the drawing
 assert.deepEqual(JSON.parse(JSON.stringify(P.drawStyle({ color: '#f23645', size: 3, dashed: true }))), { color: '#f23645', size: 3, dashed: true });

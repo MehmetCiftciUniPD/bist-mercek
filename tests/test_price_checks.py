@@ -108,3 +108,28 @@ def test_source_error_is_a_flag_like_the_other_kinds():
     moves = [{'d': 17, 'r': -0.99, 'kind': 'source_error'}]
     assert pc.flagged({'A': moves}) == {'A': 17}
     assert pc.weekly_break({'d': [7, 14, 21], 'c': [10.0, 10.0, 0.1]}, moves) == {'d': 21, 'r': -0.99, 'k': 'source_error'}
+
+
+def test_bridge_uses_the_official_move_of_the_bad_day():
+    s = {'d': [7, 14, 21, 28], 'c': [10.0, 10.0, 5.25, 5.0]}
+    moves = [{'d': 18, 'r': -0.5, 'kind': 'source_error', 'isy': 0.0}]
+    out = pc.bridge(s, moves)
+    assert out['c'] == [5.0, 5.0, 5.25, 5.0] and out['brg'] == [[21, 0.5]] and s['c'][0] == 10.0
+    assert pc.weekly_break(out, moves) is None and pc.bridge(out, moves) is out      # done once, no longer a break
+    # the ledger's traded prices: the recorded split of that week is replaced by the bridge factor
+    assert pc.adjusted_splits(out, [[18, 2.0], [26, 3.0]], []) == [[21, 2.0], [26, 3.0]]
+
+
+def test_bridge_leaves_real_and_unconfirmed_breaks():
+    s = {'d': [7, 14, 21], 'c': [10.0, 10.0, 5.0]}
+    assert pc.bridge(s, [{'d': 18, 'r': -0.5, 'kind': 'capital_event', 'isy': -0.5}]) is s
+    assert pc.bridge(s, [{'d': 18, 'r': -0.5, 'kind': 'source_error'}]) is s
+    both = [{'d': 17, 'r': -0.3, 'kind': 'source_error', 'isy': 0.0}, {'d': 18, 'r': -0.3, 'kind': 'unexplained', 'isy': -0.3}]
+    assert pc.bridge(s, both) is s
+
+
+def test_bridge_is_kept_only_when_the_official_adjusted_closes_agree():
+    out = {'d': [7, 14, 21, 28], 'c': [5.0, 5.0, 5.25, 5.0], 'brg': [[21, 0.5]]}
+    assert pc.bridge_agrees(out, 21, {'d': [6, 7, 27], 'a': [9.0, 50.0, 50.5]})
+    assert not pc.bridge_agrees(out, 21, {'d': [6, 7, 27], 'a': [9.0, 50.0, 60.0]})
+    assert not pc.bridge_agrees(out, 21, None)

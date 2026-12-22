@@ -202,12 +202,57 @@ def weekly_breaks(series, moves, confirm=0.2):
     out = []
     for m in sorted((m for m in moves if m['kind'] in FLAG), key=lambda m: m['d'], reverse=True):
         i = next((k for k, x in enumerate(d) if x >= m['d']), None)
-        if not i or not c[i - 1] or not c[i]:
-            continue
+        if not i or not c[i - 1] or not c[i] or any(b[0] == d[i] for b in series.get('brg') or []):
+            continue   # bridged weeks are no break
         r = c[i] / c[i - 1] - 1
         if abs(r) >= confirm and (r > 0) == (m['r'] > 0) and all(b['d'] != d[i] for b in out):
             out.append({'d': d[i], 'r': round(r, 4), 'k': m['kind']})
     return out
+
+
+def bridge(series, moves, confirm=0.2):
+    """The weekly series with every week that breaks only through Yahoo bad prints (source_error) bridged.
+
+    On such a day İş Yatırım's official close moved within the limit, so the whole jump beyond that move is
+    an error of scale in Yahoo's earlier (split-adjusted) closes; most are a rights or bonus issue that Yahoo
+    applied some days before the real ex-date. Every close before that week is multiplied by
+    (1 + Yahoo's move) / (1 + İş Yatırım's move); no price is made up. A week that holds any other flagged
+    move, or a move without an official return, stays a break. Bridged weeks are recorded in 'brg'
+    [[week, factor]] and never bridged twice. price-history.py keeps a bridge only when bridge_agrees()."""
+    d = series.get('d') or []
+    done = [list(x) for x in series.get('brg') or []]
+    c = list(series.get('c') or [])
+    for b in weekly_breaks(series, moves, confirm):
+        i = d.index(b['d'])
+        week = [m for m in moves if m['kind'] in FLAG and d[i - 1] < m['d'] <= d[i]]
+        if any(x[0] == b['d'] for x in done) or not week or any(m['kind'] != 'source_error' or m.get('isy') is None for m in week):
+            continue
+        f = 1.0
+        for m in week:
+            f *= (1 + m['r']) / (1 + m['isy'])
+        c = [round(v * f, 4) if k < i and v is not None else v for k, v in enumerate(c)]
+        done.append([b['d'], round(f, 6)])
+    return {**series, 'c': c, 'brg': sorted(done)} if len(done) > len(series.get('brg') or []) else series
+
+
+def bridge_agrees(series, week, official, before=3, after=4, tolerance=0.03):
+    """True when the bridged series' return from `before` weeks before the bridged week to `after` weeks after it is
+    within `tolerance` of the return of İş Yatırım's adjusted closes (isyatirim.py, 'a') over the same days. The window
+    is wide enough to hold the real ex-date, so a wrong factor or a second unadjusted event in it shows. Checked on
+    2026-12-22 over 53 bridges: 47 agree; the other 6 stay breaks."""
+    d, c = series['d'], series['c']
+    if not official or week not in d:
+        return False
+    i = d.index(week)
+    j, k = max(0, i - before), min(len(d) - 1, i + after)
+    at = lambda day: next((a for x, a in zip(reversed(official['d']), reversed(official['a'])) if x <= day and a), None)
+    a0, a1 = at(d[j]), at(d[k])
+    return bool(j < k and a0 and a1 and c[j] and abs(c[k] / c[j] - a1 / a0) <= tolerance)
+
+
+def load_moves(path=OUT):
+    """{code: flagged and other moves} of price-anomalies.json ({} without the file)."""
+    return {c: v.get('moves', []) for c, v in json.loads(path.read_text()).get('companies', {}).items()} if path.exists() else {}
 
 
 def weekly_break(series, moves, confirm=0.2):
@@ -219,7 +264,7 @@ def weekly_break(series, moves, confirm=0.2):
 def adjusted_splits(series, splits, breaks):
     """Recorded splits [[day, ratio]] that the weekly series is adjusted for: every split except
     one inside a break week (the series still jumps there, so its prices are already the traded
-    ones). Multiplying a weekly close by the ratios of later adjusted splits gives the price as
+    ones). A bridged week counts with the inverse of its factor, in place of a recorded split there. Multiplying a weekly close by the ratios of later adjusted splits gives the price as
     traded that week, which is what a ledger of actual buys and bonus shares needs."""
     d = series.get('d') or []
     out = []
@@ -227,10 +272,10 @@ def adjusted_splits(series, splits, breaks):
         if not ratio or ratio <= 0 or ratio == 1:
             continue
         i = next((k for k, x in enumerate(d) if x >= day), None)
-        if i is not None and any(b['d'] == d[i] for b in breaks):
+        if i is not None and (any(b['d'] == d[i] for b in breaks) or any(b[0] == d[i] for b in series.get('brg') or [])):
             continue
         out.append([day, ratio])
-    return out
+    return sorted(out + [[day, round(1 / f, 4)] for day, f in series.get('brg') or []])
 
 
 def trim(series, flags):

@@ -123,3 +123,13 @@ def test_failing_optional_benchmark_does_not_block_required(ph, monkeypatch):
     monkeypatch.setattr(ph, 'benchmark', broken)
     with pytest.raises(OSError):
         ph.collect_benchmarks(0)
+
+
+def test_two_points_on_the_same_monday_keep_the_later_one(ph, monkeypatch):
+    # MEGAP, 2026-12-21: the week's bar and the latest session carried the same day; the series was refused as broken.
+    weeks = [(int(datetime(2026, 10, 12, tzinfo=IST).timestamp()) + k * 7 * 86400, 10 + k * .1) for k in range(10)]
+    bars = list(weeks)
+    bars.append((weeks[-1][0] + 7 * 86400, 11.4)); bars.append((weeks[-1][0] + 7 * 86400 + 10 * 3600, 11.6))
+    monkeypatch.setattr(ph, 'fetch', lambda code, url=ph.API: payload(bars))
+    out, reason = ph.series('MEGAP', 11.6, day(2026, 12, 21))
+    assert reason is None and out['c'][-1] == 11.6 and len(out['d']) == 11

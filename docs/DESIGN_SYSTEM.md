@@ -113,3 +113,6 @@ are used; no Carbon code is vendored.
 
 Visual changes beyond this table need the owner's review and a `tasarim-elestirmeni` pass
 (screenshots in both themes, desktop and phone).
+
+Since 2026-12-22 the dark theme is a calm navy-black with muted green / red (values: HANDOVER 2026-12-22, `:root[data-theme=dark]`);
+green and red mark direction only and always carry a sign or an arrow.

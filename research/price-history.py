@@ -17,7 +17,10 @@ is touched. Safeguards against bad series:
   matches the ratio); Yahoo has usually adjusted it already;
 - a weekly move above x2.5 or below x0.4 usually means a split or bonus issue
   Yahoo did not adjust for; the series is cut so that it starts after the last
-  such move, and the cut date is stored. Nothing is rescaled or estimated;
+  such move, and the cut date is stored; a jump that İş Yatırım's official
+  closes do not show (price_checks.py, source_error) is bridged first with the
+  official return of that day ('brg') when the result agrees with İş Yatırım's
+  adjusted closes around it; nothing else is rescaled;
 - if fewer than 80% of the priced issuers pass, the previous file is kept.
 
 Closes are split-adjusted, in nominal TL, not adjusted for dividends.
@@ -28,13 +31,15 @@ import json
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import contract
+import isyatirim
+import price_checks
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -50,6 +55,7 @@ BENCHMARKS = {'XU100': ('XU100.IS', 'TRY', 'BIST 100 endeksi'), 'USDTRY': ('USDT
 OPTIONAL = {'EURTRY', 'XU030', 'XBANK', 'XUSIN', 'BRENT', 'VIX', 'US10Y'}
 # A week-on-week move outside (1/x, x) rejects the series as broken; VIX can double in a week (Feb 2018, Mar 2020).
 JUMP = {'VIX': 4.0}
+EPOCH = date(1970, 1, 1)
 OUT, GAPS = DATA / 'price-history.json', DATA / 'price-history-gaps.json'
 DAILY = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?period1={}&period2={}&interval=1d'
 TOLERANCE = 0.03
@@ -98,7 +104,26 @@ def fetch(code, url=API):
             time.sleep(2 * (attempt + 1))
 
 
-def series(code, reference, reference_day, bonuses=()):
+def checked_bridge(code, weekly, moves):
+    """price_checks.bridge() with only the bridges that agree with İş Yatırım's adjusted closes; the rest stay breaks."""
+    fixed = price_checks.bridge(weekly, moves)
+    d, bad = fixed['d'], set()
+    for week, _ in fixed.get('brg') or []:
+        i = d.index(week)
+        try:
+            official = isyatirim.history(code, EPOCH + timedelta(days=d[max(0, i - 3)] - 9), EPOCH + timedelta(days=d[min(len(d) - 1, i + 4)] + 1), cache={})
+        except Exception as error:      # no second opinion: the break stays
+            print(f'{code}: köprü denetlenemedi ({error})')
+            official = None
+        if not price_checks.bridge_agrees(fixed, week, official):
+            bad.add(i)
+    if not bad:
+        return fixed
+    print(f'{code}: resmî fiyatla tutmayan köprü yok sayıldı ({len(bad)})')
+    return price_checks.bridge(weekly, [m for m in moves if not any(d[i - 1] < m['d'] <= d[i] for i in bad)])
+
+
+def series(code, reference, reference_day, bonuses=(), moves=None):
     """Return ({'d': day numbers, 'c': closes}, None) or (None, reason)."""
     try:
         payload = fetch(code)
@@ -112,7 +137,7 @@ def series(code, reference, reference_day, bonuses=()):
         return None, 'Para birimi TL değil'
     stamps = result.get('timestamp') or []
     closes = (result.get('indicators', {}).get('quote') or [{}])[0].get('close') or []
-    points, last_day = [], None
+    points, last_day, bridged = [], None, None
     for stamp, close in zip(stamps, closes):
         if close is None:
             continue
@@ -120,7 +145,7 @@ def series(code, reference, reference_day, bonuses=()):
         if start > reference_day:
             # A bar after the reference close holds a session still in progress.
             break
-        if close <= 0 or (last_day is not None and start <= last_day):
+        if close <= 0 or (last_day is not None and start < last_day):   # the same day twice: the later point replaces it below
             return None, 'Seri bozuk (tarih sırası veya sıfır/negatif fiyat)'
         day = week_end(stamp, reference_day)
         if points and start - last_day < 6:
@@ -141,6 +166,9 @@ def series(code, reference, reference_day, bonuses=()):
             continue
         points = [(d, round(c * factor, 4)) if d < day else (d, c) for d, c in points]
         adjusted.append({'day': day, 'factor': round(factor, 6), 'url': url})
+    if moves:   # a jump the official series does not show is Yahoo's scale error, not a break
+        fixed = checked_bridge(code, {'d': [d for d, _ in points], 'c': [c for _, c in points]}, moves)
+        bridged, points = fixed.get('brg'), list(zip(fixed['d'], fixed['c']))
     cut = None
     for i in range(len(points) - 1, 0, -1):
         move = points[i][1] / points[i - 1][1]
@@ -156,6 +184,8 @@ def series(code, reference, reference_day, bonuses=()):
     if gap > TOLERANCE:
         return None, f'Son fiyat İş Yatırım ile tutmuyor (Yahoo {points[-1][1]}, İş Yatırım {reference})'
     out = {'d': [d for d, _ in points], 'c': [c for _, c in points]}
+    if bridged:
+        out['brg'] = [b for b in bridged if b[0] > out['d'][0]]
     if cut:
         out['cut'] = cut
     if adjusted:
@@ -223,9 +253,9 @@ def main():
     codes = [max(i['codes'], key=lambda c: quotes.get(c, {}).get('marketCap') or -1) for i in universe]
     if args.limit:
         codes = codes[:args.limit]
-    kept, gaps = {}, {}
+    kept, gaps, moves = {}, {}, price_checks.load_moves()
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(series, code, prices.get(code), reference_day, sorted(bonuses.get(code, ()))): code for code in codes}
+        futures = {pool.submit(series, code, prices.get(code), reference_day, sorted(bonuses.get(code, ())), moves.get(code)): code for code in codes}
         for count, future in enumerate(as_completed(futures), start=1):
             code = futures[future]
             data, reason = future.result()
@@ -243,7 +273,7 @@ def main():
                              validation='partial' if args.limit or len(gaps) > 0.05 * max(priced, 1) else 'passed',
                              methodology='price-history@1',
                              limitations=['Bölünmelere göre düzeltilmiş, temettüye göre düzeltilmemiş haftalık kapanış.',
-                                          'Fiyat sınırı dışı sıçramalar backtest\'lerde price_checks.py ile ayıklanır; grafiklerde ham seri görünür.'])
+                                          'Fiyat sınırı dışı sıçramalar backtest\'lerde price_checks.py ile ayıklanır; yalnızca Yahoo\'nun hatalı kaydından gelen sıçrama haftalık seride o günün resmî İş Yatırım getirisiyle köprülenir (brg).'])
     out = {**meta, 'source': 'https://finance.yahoo.com', 'fetchedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
            'interval': '1wk', 'reference': market['date'],
            'note': 'Haftalık kapanış, bölünmelere göre düzeltilmiş, nominal TL; temettüye göre düzeltilmemiştir. Tarihler 1970-01-01 gününden itibaren gün sayısıdır.',

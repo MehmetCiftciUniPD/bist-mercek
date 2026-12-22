@@ -21,14 +21,17 @@ Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirl
 - [x] (2026-12-22) A11 Inflation columns: İş Yatırım's 2025/12 and 2024/12 columns are inflated for every issuer (x1.2432, x1.3089) and
       were shown and compared as filed: growth 2025 about 24 points too high (DOAS +29% instead of +3.7%), DCF inflated twice, prior-year ROA and
       asset turnover of the F-score too high. Fixed with `statement_basis.py` and `kap-statements.py` (METHODOLOGY §1).
-- [ ] A5 Ten companies lost their one-year figures to a Yahoo bad print (`source_error`: CVKMD, DITAS, FENER, KENT, KRTEK,
-      MANAS, MARTI, MRGYO, SEKFK, USAK; 51 in five years). İş Yatırım's official daily closes could bridge the jump.
+- [x] (2026-12-22) A5 Ten companies lost their one-year figures to a Yahoo bad print (`source_error`: CVKMD, DITAS, FENER, KENT, KRTEK,
+      MANAS, MARTI, MRGYO, SEKFK, USAK; 51 in five years). Bridged in price-history.py with the official move of the day
+      (`price_checks.bridge`), kept only when İş Yatırım's adjusted closes around it agree; the rest stay marked breaks.
+- [ ] A12 Backtests (quant, lab) still start a flagged share after its last flag (`trim`); the bridge could give that history back
+      after a before/after comparison of the results.
 - [x] (2026-12-22) A6 List at 1440 px in Terminal mode: the Eğilim column is cut (553 px table in a 527 px pane).
-- [ ] A7 ABD on a phone: 37 px of the 680 px main menu is visible, so nine of the ten sections look absent.
-- [ ] A8 `risk-flags.json` (fund investigation list) is hand-made and dated 2026-11-11; the health check does not cover it.
+- [x] (2026-12-22) A7 ABD on a phone: 37 px of the 680 px main menu is visible, so nine of the ten sections look absent.
+- [x] (2026-12-22) A8 `risk-flags.json` (fund investigation list) is hand-made and dated 2026-11-11; health check `riskflags` (60 days) and the compile date in the file.
 - [ ] A9 ABD and Kripto/Eğitim have not received UI 2.0 (panels, palette, snapshot, comparison; Kripto and Eğitim use a
       different typeface).
-- [ ] A10 The audit table in UI_UPGRADE_STATUS.md still says "Eksik" for finished items.
+- [x] (2026-12-22) A10 The audit table in UI_UPGRADE_STATUS.md still says "Eksik" for finished items.
 
 - [x] (2026-12-09) Indicator lab: per-indicator chart of monthly excess (cards; data from the next full run).
 - [x] (2026-12-08) Indicator lab: today's marks with the look-ahead verdict in
