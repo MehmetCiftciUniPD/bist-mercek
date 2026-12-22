@@ -1735,3 +1735,5 @@ Financial and statistical correctness first (master prompt §27); states use §2
   timeline and the ABD panels at 17:42–17:50 UTC; this round reviewed its financial parts. Fixed: 52-week low (minimum since 1999 on all 604
   companies, 459 of them more than 5% off), ROIC tax rate (215 of 449 values changed, 105 by more than a point), two unbridged jumps in the
   weekly backtest series, relative volume no longer red. Tests: pytest 406, all Node tests, smoke with axe.
+- Released 20261222-182730 (52-week low, ROIC tax rate, trim); the 18:17 UTC run, started on the old code, stored the old ROIC again; scorecard
+  recomputed and released 20261222-230855. A run that is in progress during a release overwrites data the release recomputed: check after it ends.
