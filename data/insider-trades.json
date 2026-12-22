@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-22T12:45+03:00",
+ "generatedAt": "2026-12-22T22:12+03:00",
  "asOf": "2026-12-22",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1158
+  "records": 1169
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -29244,6 +29244,265 @@
    "role": "YÖNETİM KURULU ÜYESİ",
    "text": "GÜRİŞ HOLDİNG A.Ş. olarak ; MOGAN Enerji Yatırım Holding A.Ş.’nin paylarından 22.12.2026 tarihinde ortalama 7,17- TL fiyatından toplam 139.451- TL nominal değerli (139.451 adet) hisse alış işlemi gerçekleştirmiştir. İşleme konu toplam tutar 1.000.329,-TL. (Birmilyonüçyüzyirmidokuz Türk Lirası) olup bu işlemle birlikte MOGAN Enerji Yatırım Holding A.Ş. sermayesindeki payı 22.12.2026 tarihi itibarıyla %0,2897 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false
+  },
+  "1715302": {
+   "codes": [
+    "RUZYE"
+   ],
+   "published": "2026-12-22T18:00",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1715302",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "buy": 700000.0,
+     "sell": 0.0,
+     "start": 96630940.0,
+     "end": 97330940.0,
+     "startPct": 35.14,
+     "endPct": 35.39
+    }
+   ],
+   "who": "MEHMED NUREDDİN ÇEVİK",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "22/12/2026 - 22/12/2026 tarihinde RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 5,07 - 5,51 TL fiyat aralığından 700.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 22/12/2026 tarihi itibariyle %35,39 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 5.51,
+   "offExchange": false
+  },
+  "1715315": {
+   "codes": [
+    "NTHOL"
+   ],
+   "published": "2026-12-22T18:09",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1715315",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "buy": 100000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 38.45,
+     "endPct": 38.47
+    }
+   ],
+   "who": "BESİM TİBUK",
+   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "text": "22/12/2026 - 22/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 26,44 - 26,84 TL fiyat aralığından 100.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 22/12/2026 tarihi itibariyle %38,47 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 26.84,
+   "offExchange": false
+  },
+  "1715341": {
+   "codes": [
+    "DOFRB"
+   ],
+   "published": "2026-12-22T18:22",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1715341",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "buy": 50000.0,
+     "sell": 0.0,
+     "start": 88690390.0,
+     "end": 88740390.0,
+     "startPct": 57.22,
+     "endPct": 57.25
+    }
+   ],
+   "text": "Şirket ortağımız ve Yönetim Kurulu Başkanımız Sayın Mustafa Mertcan, 22.12.2026 tarihinde DOF Robotik Sanayi A.Ş. (DOFRB) paylarından 48,20 TL fiyattan 50.000 TL nominal değerli payı, toplam 2.410.000,00 TL işlem bedeli karşılığında satın aldığını Şirketimize bildirmiştir.Sayın Mustafa Mertcan tarafından daha önce 09.10.2026 tarihinde 50.000 TL, 23.10.2026 tarihinde 100.000 TL, 20.11.2026 tarihinde 191.500 TL, 04.12.2026 tarihinde 55.000 TL, 10.12.2026 tarihinde 200.000 TL, 11.12.2026 tarihinde 40.000 TL ve 15.12.2026 tarihinde 53.890 TL nominal değerli pay alımı gerçekleştirilmiş olup, bugünk",
+   "price": 48.2,
+   "amount": 2410000.0
+  },
+  "1715350": {
+   "codes": [
+    "EUYO"
+   ],
+   "published": "2026-12-22T18:29",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1715350",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "buy": 50000.0,
+     "sell": 0.0,
+     "start": 200000.0,
+     "end": 250000.0,
+     "startPct": 0.13,
+     "endPct": 0.17
+    }
+   ],
+   "text": "22.12.2026 tarihi itibariyle Euro Yatırım Holding A.Ş (EUHOL) payları ile ilgili olarak 3,80 fiyattan 50.000 TL nominal tutarlı alım işlemi şirketimizce gerçekleşmiştir. Bu işlemle birlikte Euro Yatırım Holding A.Ş sermayesindeki payımız %0,17 olmuştur. İşlem detayları aşağıdaki tabloda sunulmuştur. Bu özel durum açıklaması Türkçe ve İngilizce dillerinde hazırlanmıştır.İki metin arasında herhangi bir farklılık veya çelişki olması durumunda,Türkçe açıklama esas alınacaktır. On December 22, 2026, our company executed a purchase of shares in Euro Yatırım Holding A.Ş. (EUHOL) with a nominal value ",
+   "targets": [
+    "EUHOL"
+   ]
+  },
+  "1715354": {
+   "codes": [
+    "ETYAT"
+   ],
+   "published": "2026-12-22T18:30",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1715354",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "buy": 50000.0,
+     "sell": 0.0,
+     "start": 200000.0,
+     "end": 250000.0,
+     "startPct": 0.13,
+     "endPct": 0.17
+    }
+   ],
+   "text": "22.12.2026 tarihi itibariyle Euro Yatırım Holding A.Ş (EUHOL) payları ile ilgili olarak 3,80 fiyattan 50.000 TL nominal tutarlı alım işlemi şirketimizce gerçekleşmiştir. Bu işlemle birlikte Euro Yatırım Holding A.Ş sermayesindeki payımız %0,17 olmuştur. İşlem detayları aşağıdaki tabloda sunulmuştur. Bu özel durum açıklaması Türkçe ve İngilizce dillerinde hazırlanmıştır.İki metin arasında herhengi bir farklılık veya çelişki olması durumunda,Türkçe açıklama esas alınacaktır. On December 22, 2026, our company executed a purchase of shares in Euro Yatırım Holding A.Ş. (EUHOL) with a nominal value ",
+   "targets": [
+    "EUHOL"
+   ]
+  },
+  "1715357": {
+   "codes": [
+    "EUKYO"
+   ],
+   "published": "2026-12-22T18:31",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1715357",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "buy": 50000.0,
+     "sell": 0.0,
+     "start": 200000.0,
+     "end": 250000.0,
+     "startPct": 0.13,
+     "endPct": 0.17
+    }
+   ],
+   "text": "22.12.2026 tarihi itibariyle Euro Yatırım Holding A.Ş (EUHOL) payları ile ilgili olarak 3,80 fiyattan 50.000 TL nominal tutarlı alım işlemi şirketimizce gerçekleşmiştir. Bu işlemle birlikte Euro Yatırım Holding A.Ş sermayesindeki payımız %0,17 olmuştur. İşlem detayları aşağıdaki tabloda sunulmuştur. Bu özel durum açıklaması Türkçe ve İngilizce dillerinde hazırlanmıştır.İki metin arasında herhangi bir farklılık veya çelişki olması durumunda,Türkçe açıklama esas alınacaktır. On December 22, 2026, our company executed a purchase of shares in Euro Yatırım Holding A.Ş. (EUHOL) with a nominal value ",
+   "targets": [
+    "EUHOL"
+   ]
+  },
+  "1715359": {
+   "codes": [
+    "QUICK"
+   ],
+   "published": "2026-12-22T18:32",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1715359",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "buy": 219860.0,
+     "sell": 0.0,
+     "start": 1233343438.75,
+     "end": 1233563298.75,
+     "startPct": 66.28,
+     "endPct": 66.29
+    }
+   ],
+   "text": "22.12.2026 tarihinde bağlı ortaklığımız MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 2,17 TL - 2,29 TL fiyat aralığından 219.860 TL nominal tutarlı pay alış işlemi Şirketimiz tarafından gerçekleştirilmiştir. MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.'ndeki pay oranımız, bu işlemlerle birlikte %66,28'den %66,29 'a ulaşmıştır.",
+   "price": 2.29,
+   "targets": [
+    "MHRGY"
+   ]
+  },
+  "1715397": {
+   "codes": [
+    "ECZYT"
+   ],
+   "published": "2026-12-22T18:47",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1715397",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "buy": 60350.0,
+     "sell": 0.0,
+     "start": 211366060.39,
+     "end": 211426410.39,
+     "startPct": 30.84,
+     "endPct": 30.85
+    }
+   ],
+   "text": "22.12.2026 tarihinde EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. (ECILC) payları ile ilgili olarak 41,40-41,62 TL fiyat aralığından 60.350 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir. Bu işlemle birlikte EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. sermayesindeki payımız 22.12.2026 tarihi itibarıyla %30,85 olmuştur. Alım işlemine ilişkin detaylı bilgilere aşağıdaki tabloda yer verilmiştir. On 22.12.2026, our Company executed a purchase transaction regarding the shares of our affiliate, EİS Eczacıbaşı İlaç, Sın",
+   "price": -41.62,
+   "targets": [
+    "ECILC"
+   ]
+  },
+  "1715460": {
+   "codes": [
+    "PNLSN"
+   ],
+   "published": "2026-12-22T21:30",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1715460",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "buy": 0.0,
+     "sell": 6300000.0,
+     "start": 14771807.0,
+     "end": 8471807.0,
+     "startPct": 19.7,
+     "endPct": 11.3
+    },
+    {
+     "date": "2026-12-22",
+     "buy": 0.0,
+     "sell": 6300000.0,
+     "start": 14771807.0,
+     "end": 8471807.0,
+     "startPct": 19.7,
+     "endPct": 11.3
+    }
+   ],
+   "text": "Şirketimiz ortaklarından Azimut Portföy Yönetimi A.Ş.'den pay alım satımı ile ilgili olarak şirketimize gönderilen açıklama aşağıdaki gibidir. Kamuoyuna saygıyla duyurulur: 22.12.2026 tarihinde PANELSAN ÇATI CEPHE SİSTEMLERİ SANAYİ VE TİCARET A.Ş. ile ilgili olarak, ortalama 27,12 TL fiyat seviyesinden 6,300,000 adet satış işlemi Kurucusu olduğumuz fonlar tarafından gerçekleştirilmiştir. Bu işlemle birlikte; PANELSAN ÇATI CEPHE SİSTEMLERİ SANAYİ VE TİCARET A.Ş. sermayesinde kurucusu olduğumuz fonların toplam pay oranı 22.12.2026 tarihi itibariyle %11,30 olmuştur. The statement received by our ",
+   "price": 27.12
+  },
+  "1715461": {
+   "codes": [
+    "PNLSN"
+   ],
+   "published": "2026-12-22T21:31",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1715461",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "buy": 3190080.0,
+     "sell": 0.0,
+     "start": 7384.0,
+     "end": 3197464.0,
+     "startPct": 0.01,
+     "endPct": 4.26
+    }
+   ],
+   "text": "Şirketimiz ortağı ve Yönetim Kurulu Başkanı Serhat Maşlak'ın şirketimize göndermiş olduğu açıklama aşağıdaki şekildedir. Kamuoyuna saygıyla duyurulur: \"28.08.2026 tarih ve 52/1589 sayılı Sermaye Piyasası Kurul Kararına istinaden Yatırım Fonlarına İlişkin Rehber değişikliğiyle yatırım fonlarında taşınan hisse senetlerine getirilen fiili dolaşım oranına bağlı yoğunlaşma sınırları uygulaması kapsamında 22/12/2026 - 22/12/2026 tarihinde PANELSAN ÇATI CEPHE SİSTEMLERİ SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 27,12 - 27,12 TL fiyat aralığından 3.190.080 TL toplam nominal tutarlı alış işlemi ",
+   "price": 27.12
+  },
+  "1715462": {
+   "codes": [
+    "PNLSN"
+   ],
+   "published": "2026-12-22T21:31",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1715462",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "buy": 2969896.0,
+     "sell": 0.0,
+     "start": 7500.0,
+     "end": 2977396.0,
+     "startPct": 0.01,
+     "endPct": 3.97
+    }
+   ],
+   "text": "Şirketimiz ortağı ve Yönetim Kurulu Başkan Yardımcısı Recep Kaan Maşlak'ın şirketimize göndermiş olduğu açıklama aşağıdaki şekildedir. Kamuoyuna saygıyla duyurulur: \"28.08.2026 tarih ve 52/1589 sayılı Sermaye Piyasası Kurul Kararına istinaden Yatırım Fonlarına İlişkin Rehber değişikliğiyle yatırım fonlarında taşınan hisse senetlerine getirilen fiili dolaşım oranına bağlı yoğunlaşma sınırları uygulaması kapsamında 22/12/2026 - 22/12/2026 tarihinde PANELSAN ÇATI CEPHE SİSTEMLERİ SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 27,12 - 27,12 TL fiyat aralığından 2.969.896 TL toplam nominal tutarl",
+   "price": 27.12
   }
  }
 }

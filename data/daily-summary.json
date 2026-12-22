@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-22T07:06+03:00",
- "asOf": "2026-12-21",
+ "generatedAt": "2026-12-22T22:21+03:00",
+ "asOf": "2026-12-22",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,60 +16,60 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "breadth": {
-   "up": 273,
-   "down": 322,
-   "flat": 34,
-   "median": -0.17
+   "up": 64,
+   "down": 551,
+   "flat": 14,
+   "median": -2.96
   },
   "gainers": [
    {
-    "c": "SVGYO",
+    "c": "BVSAN",
     "r": 10.0
    },
    {
-    "c": "SANEL",
-    "r": 10.0
-   },
-   {
-    "c": "OZYSR",
+    "c": "POLHO",
     "r": 9.99
    },
    {
-    "c": "BANVT",
-    "r": 9.99
+    "c": "ANGEN",
+    "r": 9.97
    },
    {
-    "c": "TKNKA",
-    "r": 9.98
+    "c": "RTALB",
+    "r": 9.96
+   },
+   {
+    "c": "NETGL",
+    "r": 9.95
    }
   ],
   "losers": [
    {
-    "c": "BTCIM",
+    "c": "CEMZY",
     "r": -10.0
    },
    {
-    "c": "KARTN",
+    "c": "DSTKF",
     "r": -10.0
    },
    {
-    "c": "ASTOR",
-    "r": -9.99
+    "c": "KGYO",
+    "r": -10.0
    },
    {
-    "c": "GZNMI",
-    "r": -9.99
+    "c": "ODINE",
+    "r": -10.0
    },
    {
-    "c": "KAPLM",
-    "r": -9.99
+    "c": "OZATD",
+    "r": -10.0
    }
   ],
   "buybacks": {
-   "notices": 168,
-   "companies": 63
+   "notices": 185,
+   "companies": 73
   },
   "fundPurchases": [
    "CITAS"
@@ -77,28 +77,29 @@
   "insiderBuyers": [
    "BALSU",
    "KRSTL",
-   "MHRGY",
-   "ENTRA",
-   "LXGYO",
+   "RUZYE",
    "EFOR",
    "KOCMT",
-   "RUZYE"
+   "LXGYO",
+   "KRPLS",
+   "KMPUR"
   ],
   "insiderSellers": [
    "MAGEN",
    "DERHL",
    "CELHA",
+   "PNLSN",
    "LIDER"
   ],
   "choch": {
    "up": [
     "AGESA",
-    "ANGEN",
-    "DZGYO",
+    "BANVT",
+    "DMRGD",
     "FLAP",
     "KRPLS",
     "MERKO",
-    "PGSUS"
+    "RTALB"
    ],
    "down": [
     "CVKMD",
@@ -106,10 +107,11 @@
     "GUNDG",
     "HUBVC",
     "KARTN",
+    "KATMR",
     "QUAGR"
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \nBorsa İstanbul’da 21 Aralık 2026 oturumu, satış baskısının ağır bastığı bir seyir izledi. Düşen hisse sayısı 322, yükselen ise 273 olarak gerçekleşirken 34 hisse değişimsiz kaldı. Ortanca günlük getiri -%0,17 seviyesinde tamamlanarak geniş piyasadaki zayıf gidişi yansıttı.\n\n**Öne Çıkan Hareketler**  \nYükselenler listesinde SVGYO ve SANEL %10,0 ile tavan yaparken, OZYSR %9,99, BANVT %9,99 ve TKNKA %9,98 ile takip etti. Düşenler tarafında BTCIM ve KARTN -%10,0 ile taban çekti; ASTOR, GZNMI ve KAPLM de -%9,99 kaybetti.\n\n**Şirket İçi İşlemler ve Yapısal Sinyaller**  \nGeri alım ilan sayısı 168, bunu yapan şirket sayısı 63 olarak bildirildi. Tasfiyedeki fonlardan CITAS alım gerçekleştirdi. Yönetici/hakim ortak alımlı şirketler: BALSU, KRSTL, MHRGY, ENTRA, LXGYO, EFOR, KOCMT, RUZYE; satış yapanlar: MAGEN, DERHL, CELHA, LIDER. CHoCH yapı değişimi sinyalleri yukarı yönlü AGESA, ANGEN, DZGYO, FLAP, KRPLS, MERKO, PGSUS'te; aşağı yönlü CVKMD, DMSAS, GUNDG, HUBVC, KARTN, QUAGR'da gözlendi.",
+ "text": "**Piyasa Genel Görünümü**  \n22 Aralık 2026 tarihli oturumda Borsa İstanbul’a satış baskısı hâkim oldu. Yükselen hisse sayısı 64 iken, düşenler 551’e çıktı; 14 hisse değişimsiz kaldi. Ortanca günlük getiri -%2,96 seviyesinde gerçekleşerek geniş tabanlı bir gerilemeyi işaret etti.\n\n**Öne Çıkan Hareketler**  \nEn çok kazananlarda BVSAN (%10,0), POLHO (%9,99), ANGEN (%9,97), RTALB (%9,96) ve NETGL (%9,95) yer aldı. Ters yönde CEMZY, DSTKF, KGYO, ODINE ve OZATD hisseleri her biri %10,0 kayıpla günü kapattı.\n\n**Şirket İçi İşlemler ve Yapı Değişimleri**  \nGeri alma ilanı veren şirket sayısı 73, toplam ilan adedi 185 olarak bildirildi. Tasfiyedeki fonlardan CITAS alım yaparken; yönetici/hakim ortak alımlı şirketler BALSU, KRSTL, RUZYE, EFOR, KOCMT, LXGYO, KRPLS ve KMPUR oldu. Satış yapanlarda MAGEN, DERHL, CELHA, PNLSN ve LIDER yer aldı. CHoCH sinyalleriAGESA, BANVT, DMRGD, FLAP, KRPLS, MERKO, RTALB hisselerinde yukarı; CVKMD, DMSAS, GUNDG, HUBVC, KARTN, KATMR, QUAGR hisselerinde aşağı yönlü kırılım gösterdi.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
