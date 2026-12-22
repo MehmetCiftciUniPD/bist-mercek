@@ -5,6 +5,12 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
+- [x] (2026-12-23) Live price agent (`site/static/live-agent.js`, test `live-agent.test.cjs`): the page POSTs one
+      request to TradingView's scanner for every share + XU100, polls every 20 s in session / 3 min out of it,
+      checks each quote against the ±10% limit band like `live.py`, falls back to `live.json`, and the stamp and
+      "Veri ve yöntem" say the source and the ~15 min delay (free BIST data is never real-time). Same-day quotes
+      are stamped at receive time; other days keep the bar day. METHODOLOGY §9.
+
 Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirle"), in order:
 
 - [x] (2026-12-22) A1 Statements, KRDMD: İş Yatırım's company card carries only the D class's share of the company (780.2 of

@@ -275,3 +275,29 @@ few to rank the methods reliably, and the page says so.
 - Survivorship bias for shares delisted from BIST.
 
 These limits are stated on the pages they affect.
+
+## 9. Prices and the live price agent
+
+Official closes come from İş Yatırım (`market-latest.json`, `data.json` `px`) and are what every ratio,
+market value and score uses. The page also shows a **delayed price** (`live.json`, built by `live.py` from
+Yahoo Finance) and, more recently, asks the source itself:
+
+- **Live price agent** (`site/static/live-agent.js`): the page sends one POST to TradingView's public
+  scanner (`scanner.tradingview.com/turkey/scan`) with every listed share and XU100, and reads back the
+  last price and change. One request covers the whole list; the page polls every 20 s while a session can
+  be live and the tab is visible (9:45–18:15 Istanbul on weekdays), otherwise every 3 minutes. A failed or
+  malformed answer keeps the previous state and falls back to `live.json`, and a fresh agent state is not
+  overwritten by an older `live.json`.
+- **What "anlık" means here**: the free BIST data is **at least 15 minutes delayed** (the source says so:
+  `update_mode` `delayed_streaming_900`; İş Yatırım's own pages carry the same notice). The agent shortens
+  the delay's tail — the CI-scheduled `live.json` could be hours old — it does not make the exchange
+  real-time. Real-time BIST needs a Borsa İstanbul licence (or a broker/TradingView paid feed); the page
+  says "gecikmeli" wherever it shows such a price.
+- **Sanity checks, same as `live.py`**: a quote is kept only when it is inside BIST's daily limit band
+  (±10%, checked loosely at ±11%) of the last official close; anything else is dropped. A share without an
+  official close to compare against is kept as is. Missing prices are left empty, never zero.
+- **Time stamp**: TradingView's `time` is the session bar time (09:00), not the last trade; when that day
+  is today the quote time is stamped from the receive moment, and after the session / on a weekend the bar
+  day is kept, so a quote equal to the official close is shown as the close, not as a live price.
+- The market strip (XU100, USD/TRY, gold, banks, industrials) and the weekly benchmarks still come from
+  `benchmarks.json` (`price-history.py`).

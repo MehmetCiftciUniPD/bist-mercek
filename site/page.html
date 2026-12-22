@@ -900,6 +900,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="screens.js"></script>
 <script src="snapshot.js"></script>
 <script src="timeline.js"></script>
+<script src="live-agent.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1113,7 +1114,7 @@ function provHtml(r, h, lp) {
   const m = DATA.meta, b = m.broker || {}, rep = r.rep;
   return Provenance.html([
     { what: 'Son kapanış, piyasa değeri, F/K, PD/DD', source: 'İş Yatırım', url: m.priceSource, asOf: m.priceDate, note: m.priceFetchedAt ? `Alındığı an: ${Provenance.day(m.priceFetchedAt)}.` : '' },
-    lp && !lp.closed && { what: 'Gecikmeli fiyat', source: 'Yahoo Finance', asOf: lp.time, note: 'Yaklaşık 15 dakika gecikmeli, gün içinde birkaç kez yenilenir; resmî kapanış değildir.' },
+    lp && !lp.closed && { what: 'Gecikmeli fiyat', source: LIVE_PX?.agentAt ? (LIVE_PX.source || 'TradingView Scanner') : 'Yahoo Finance', asOf: lp.time, note: LIVE_PX?.agentAt ? 'BIST’in ücretsiz verisi en az 15 dakika gecikmelidir; bu sayfa fiyatı doğrudan kaynaktan sorgular (dakikalar içinde tazelenir), borsanın kendi anlık yayını değildir; resmî kapanış değildir.' : 'Yaklaşık 15 dakika gecikmeli, gün içinde birkaç kez yenilenir; resmî kapanış değildir.' },
     rep && { what: `Son mali tablo (${rep.year} ${rep.rule || ''})`.replace(' )', ')'), source: 'KAP bildirimi', url: rep.url, asOf: rep.date, note: 'Tarih son KAP bildirimidir (düzeltme olabilir). Backtestlerde tablo ilk yayımın ertesi gününden itibaren kullanılır.' },
     h && { what: 'Mali tablo geçmişi', source: h.o === 'kap' ? 'KAP finansal rapor bildirimleri' : h.kap?.length ? 'KAP bildirimleri ve İş Yatırım şirket kartı' : 'İş Yatırım şirket kartı', url: h.src || m.historySource, note: Statements.note(h, 'filed', periodLabel) },
     r.snap?.src && { what: 'KAP dönem özeti', source: 'KAP', url: r.snap.src, note: r.snap.prov || '' },
@@ -3250,15 +3251,45 @@ function trendPill(x) {
   if (!x || !x.trend) return DASH;
   return x.trend === 1 ? '<span class="trend up">▲ Yükseliş</span>' : '<span class="trend down">▼ Düşüş</span>';
 }
+// Apply a live-price state (live.json or the browser agent): update LIVE_PX and redraw what shows prices.
+// A poll from the agent (newer, carries agentAt) is never overwritten by an older live.json (CI-fetched);
+// when the agent has stopped (a failed poll, the tab closed), live.json still applies and the stamp says so.
+function applyLive(d) {
+  if (!d || !d.prices) return;
+  if (LIVE_PX?.agentAt && !d.agentAt && Date.now() - LIVE_PX.agentAt < 10 * 60 * 1000) return;   // agent state is fresh: keep it
+  const changed = !LIVE_PX || LIVE_PX.fetchedAt !== d.fetchedAt;
+  LIVE_PX = d;
+  checkAlarms();
+  if (changed && rows.length) { renderScreens(); syncChips(); renderRegister(); renderLiveStamp(); renderTape(); renderPulse(); renderStrip(); if (state.view === 'sectors') renderSectors(); if (state.view === 'watch') renderWatch(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); if (t === 'ozet') loadPrice(selected); } }
+}
 function loadLive() {
-  fetch('live.json', { cache: 'no-store' }).then(x => x.ok ? x.json() : null).then(d => {
-    if (!d || !d.prices) return;
-    const changed = !LIVE_PX || LIVE_PX.fetchedAt !== d.fetchedAt;
-    LIVE_PX = d;
-    checkAlarms();
-    // Screens that use the price (e.g. distance from the 52-week high) recount with the live price, like the list.
-    if (changed && rows.length) { renderScreens(); syncChips(); renderRegister(); renderLiveStamp(); renderTape(); renderPulse(); renderStrip(); if (state.view === 'sectors') renderSectors(); if (state.view === 'watch') renderWatch(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); if (t === 'ozet') loadPrice(selected); } }
-  }).catch(() => {});
+  fetch('live.json', { cache: 'no-store' }).then(x => x.ok ? x.json() : null).then(applyLive).catch(() => {});
+}
+// Live price agent (live-agent.js): the page polls the source itself for fresh BIST quotes, so the delay is the
+// source's (~15 min) and not the CI schedule's (hours). Falls back to live.json when the poll fails; never
+// overwrites a newer state with an older one. The state carries `source`/`delay` so the stamp can say which.
+let LIVE_AGENT_TIMER = null;
+function startLiveAgent() {
+  if (typeof LiveAgent === 'undefined' || !rows.length) return;
+  const tickers = rows.map(r => r.c);
+  const closes = Object.fromEntries(rows.map(r => [r.c, r.px]));
+  let busy = false;
+  const tick = async () => {
+    if (busy) return;
+    busy = true;
+    try {
+      const p = await LiveAgent.poll(tickers, closes);
+      if (p) {
+        const prevT = LIVE_PX?.agentAt || 0;
+        if (Date.now() > prevT) {
+          applyLive({ ...p, fetchedAt: new Date().toISOString(), agentAt: Date.now(), source: 'TradingView Scanner (gecikmeli)' });
+        }
+      }
+    } finally { busy = false; schedule(); }
+  };
+  const schedule = () => { if (LIVE_AGENT_TIMER) clearTimeout(LIVE_AGENT_TIMER); LIVE_AGENT_TIMER = setTimeout(tick, LiveAgent.intervalFor(Date.now())); };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tick(); else schedule(); });
+  tick();
 }
 // Top bar: XU100, USD/TRY and gold, last weekly close and weekly change.
 function renderBar() {
@@ -3333,7 +3364,13 @@ function renderLiveStamp() {
   if (!el || !LIVE_PX?.prices) return;
   const ts = Math.max(...Object.values(LIVE_PX.prices).map(x => x.t));
   const bars = Object.keys(LIVE_PX.bars || {}).length;
-  el.textContent = `Gecikmeli fiyatlar · son işlem ${new Date(ts * 1000).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' })}${bars ? ` · ${bars} hissede 5 dakikalık seans içi fiyat` : ''} · günde birkaç kez yenilenir (GitHub zamanlamasına bağlı, saatlerce gecikebilir)`;
+  const when = new Date(ts * 1000).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' });
+  if (LIVE_PX.agentAt) {
+    const age = Math.max(0, Math.round((Date.now() - LIVE_PX.agentAt) / 1000));
+    el.textContent = `Gecikmeli fiyatlar: sayfa kendisi sorguluyor (${LIVE_PX.source || 'TradingView'}) · son işlem ${when} · ~15 dakika gecikmeli · ${age < 90 ? age + ' sn' : Math.round(age / 60) + ' dk'} önce alındı`;
+    return;
+  }
+  el.textContent = `Gecikmeli fiyatlar · son işlem ${when}${bars ? ` · ${bars} hissede 5 dakikalık seans içi fiyat` : ''} · günde birkaç kez yenilenir (GitHub zamanlamasına bağlı, saatlerce gecikebilir)`;
 }
 
 // --- Smart money ---------------------------------------------------------------
@@ -4185,6 +4222,7 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
   renderRegister();
   $('cmpCount').textContent = CMP.length ? `(${CMP.length})` : '';
   loadLive();
+  startLiveAgent();
   setInterval(loadLive, 5 * 60 * 1000);
   if (location.hash.length > 1) fromHash();
   if (!selected) {   // open the largest company so the desk is never empty on wide screens
