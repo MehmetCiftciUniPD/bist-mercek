@@ -2,6 +2,8 @@
 # Build the static site and push it to the gh-pages branch (served by GitHub Pages).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
+PY=python3
+"$PY" -c "import sys" >/dev/null 2>&1 || PY=python
 # In CI, a run that started before a release would otherwise publish its older code: fast-forward to the
 # latest main first when that is possible (it is not when this run holds unpushed commits).
 if [ "${GITHUB_ACTIONS:-}" = "true" ] && git -C "$root" fetch -q --depth 50 origin main 2>/dev/null; then
@@ -9,7 +11,7 @@ if [ "${GITHUB_ACTIONS:-}" = "true" ] && git -C "$root" fetch -q --depth 50 orig
     git -C "$root" merge -q --ff-only FETCH_HEAD && echo "publish: fast-forwarded to the latest main before building"
   fi
 fi
-python3 "$root/research/site.py"
+"$PY" "$root/research/site.py"
 work="$(mktemp -d)"
 cp -a "$root/site/dist/." "$work/"
 # The live site, fetched once and pinned to its commit: the SMC merge, live.json and the guard below all
@@ -28,7 +30,7 @@ if [ -n "$live" ]; then
   pub="$(mktemp -d)"
   if git -C "$root" archive "$live" smc > "$pub/smc.tar" && tar -x -C "$pub" -f "$pub/smc.tar"; then
     mkdir -p "$work/smc"
-    python3 "$root/research/smc_merge.py" "$work/smc" "$pub/smc" "$root/data/smc-summary.json"
+    "$PY" "$root/research/smc_merge.py" "$work/smc" "$pub/smc" "$root/data/smc-summary.json"
   else
     echo "publish: smc/ could not be read from the live site; the guard decides" >&2
   fi
@@ -39,7 +41,7 @@ fi
 if [ -n "$live" ]; then
   pub="$(mktemp -d)"
   if git -C "$root" archive "$live" intraday > "$pub/intraday.tar" 2>/dev/null && tar -x -C "$pub" -f "$pub/intraday.tar"; then
-    python3 "$root/research/intraday_merge.py" "$work/intraday" "$pub/intraday"
+    "$PY" "$root/research/intraday_merge.py" "$work/intraday" "$pub/intraday"
   else
     echo "publish: intraday/ is not on the live site yet"
   fi
@@ -49,10 +51,10 @@ fi
 if [ -n "$live" ]; then
   pub="$(mktemp -d)"
   if git -C "$root" archive "$live" madp > "$pub/madp.tar" 2>/dev/null && tar -x -C "$pub" -f "$pub/madp.tar"; then
-    python3 "$root/research/madp_merge.py" "$work" "$pub/madp"
+    "$PY" "$root/research/madp_merge.py" "$work" "$pub/madp"
   else
     echo "publish: madp/ is not on the live site yet"
-    python3 "$root/research/madp_merge.py" "$work" "$pub/none"
+    "$PY" "$root/research/madp_merge.py" "$work" "$pub/none"
   fi
   rm -rf "$pub"
 fi
@@ -60,17 +62,17 @@ fi
 if [ -n "$live" ]; then
   pub="$(mktemp -d)"
   if git -C "$root" archive "$live" crypto > "$pub/crypto.tar" 2>/dev/null && tar -x -C "$pub" -f "$pub/crypto.tar"; then
-    python3 "$root/research/crypto_merge.py" "$work" "$pub/crypto"
+    "$PY" "$root/research/crypto_merge.py" "$work" "$pub/crypto"
   else
     echo "publish: crypto/ is not on the live site yet"
-    python3 "$root/research/crypto_merge.py" "$work" "$pub/none"
+    "$PY" "$root/research/crypto_merge.py" "$work" "$pub/none"
   fi
   rm -rf "$pub"
 fi
 # Delayed prices (live.json) are not committed: a hand publish from a checkout
 # with an old copy must not replace the newer one CI already published.
 if [ -n "$live" ] && git -C "$root" show "$live:live.json" > "$work/.published-live.json" 2>/dev/null; then
-  python3 - "$work/live.json" "$work/.published-live.json" <<'PY'
+  "$PY" - "$work/live.json" "$work/.published-live.json" <<'PY'
 import json, shutil, sys
 mine, published = sys.argv[1], sys.argv[2]
 def stamp(p):
@@ -90,7 +92,7 @@ if [ -z "$live" ]; then
   echo "publish: the live site could not be read; keeping it" >&2
   rm -rf "$work"; exit 1
 fi
-python3 "$root/research/publish_guard.py" "$work" "git:$root:$live" || { rm -rf "$work"; exit 1; }
+"$PY" "$root/research/publish_guard.py" "$work" "git:$root:$live" || { rm -rf "$work"; exit 1; }
 cd "$work"
 git init -q -b gh-pages
 git add -A
