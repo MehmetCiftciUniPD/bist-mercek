@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercek • Kripto teknik analiz</title>
+<meta name="description" content="En büyük kripto paraların günlük teknik analizi, yeni listelenen coinler ve coin kurucularının geçmişi.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="madp.css">
+<link rel="stylesheet" href="kripto.css">
+</head>
+<body>
+<header><div class="top"><a href="./" id="home">Mercek <i>Kripto</i></a><nav class="mkt" aria-label="Piyasa"><a href="./" title="Mercek BIST: Borsa İstanbul">BIST</a><a href="../abd-mercek/" title="ABD Mercek: S&amp;P 500 ve Nasdaq">ABD</a><a aria-current="page">Kripto</a><a href="egitim.html" title="Eğitim: piyasalar, mali tablolar ve göstergeler">Eğitim</a></nav><h1>Teknik analiz, yeni coinler ve kurucular</h1><button id="theme" type="button" class="themebtn">Açık tema</button></div></header>
+<main>
+<p id="status" role="status">Veriler yükleniyor…</p>
+<div id="desk" hidden>
+<section aria-labelledby="marketTitle"><h2 id="marketTitle">Piyasa görünümü</h2><p class="lead">Kripto piyasasının genel durumu: büyüklük, BTC hakimiyeti, duyarlılık ve kaç coinin yükseliş eğiliminde olduğu.</p><div id="market"></div><p id="asof"></p><p class="live"><label><input type="checkbox" id="liveOn" checked> Canlı fiyatlar</label> <span id="liveStatus" role="status"></span></p></section>
+
+<section class="toolbar" aria-label="Coin seçimi">
+<label>Coin <input id="ticker" list="codes" autocomplete="off" spellcheck="false" size="8"></label><datalist id="codes"></datalist>
+<div id="periods" role="group" aria-label="Grafik dönemi"></div>
+<label><input type="checkbox" id="show-sma" checked> Ortalamalar</label>
+<label><input type="checkbox" id="show-bb" checked> Bollinger</label>
+</section>
+<section aria-labelledby="lcTitle" id="lcBox"><h2 id="lcTitle">Canlı grafik</h2><p class="lead">Seçili coinin grafiği: çizim araçları, göstergeler ve zaman aralıkları. Günlük mumlar beş yılla açılır; yakınlaştırmak için kaydırın.</p>
+<p id="tvNote" class="muted" hidden>TradingView grafiği yüklenemedi (reklam engelleyici ya da bağlantı sorunu olabilir); borsalardan okunan yedek grafik gösteriliyor.</p>
+<div class="filters" id="lcTools" hidden><div id="lcIntervals" role="group" aria-label="Mum aralığı"></div><a id="lcTv" target="_blank" rel="noopener noreferrer nofollow" hidden>TradingView’da aç</a></div>
+<div id="tvChart" hidden></div>
+<div id="lcChart" hidden></div>
+<p id="lcStatus"></p>
+<p class="note">Son mum henüz kapanmadı ve her güncellemede değişir. Teknik özet, göstergeler ve grafik olayları bu grafiği değil, kapanmış günlük mumları kullanır. Saatler Türkiye saatidir.</p>
+</section>
+<div class="grid wide">
+<section>
+<h2 id="coinTitle"></h2>
+<p id="coinLine"></p>
+<div id="chart"></div>
+<p id="readout" class="readout"></p>
+<p class="legend"><i class="s20"></i> 20 gün <i class="s50"></i> 50 gün <i class="s200"></i> 200 gün <i class="bb"></i> Bollinger (20, 2σ)</p>
+</section>
+<section>
+<h2>Teknik özet</h2>
+<div id="summary" class="scroll" tabindex="0" role="region" aria-label="Teknik özet"></div>
+<h3>Son 30 günün grafik olayları</h3>
+<div id="signals"></div>
+<h3>Kurucular</h3>
+<div id="founders"></div>
+</section>
+</div>
+
+<section aria-labelledby="listTitle"><h2 id="listTitle">Coin taraması</h2><p class="lead">Büyük coinleri eğilime, RSI’a ve getiriye göre süzüp sıralamak için. Bir coine tıklayınca yukarıdaki grafik ve özet o coine geçer.</p>
+<div class="filters">
+<label>Ara <input id="filter" type="search" size="9" autocomplete="off" spellcheck="false"></label>
+<label>Eğilim <select id="trend"><option value="">Tümü</option><option value="up">Yükseliş</option><option value="mixed">Kararsız</option><option value="down">Düşüş</option><option value="short">Kısa geçmiş</option></select></label>
+<label>RSI <select id="rsiZone"><option value="">Tümü</option><option value="low">30 ve altı</option><option value="mid">30–70</option><option value="high">70 ve üstü</option></select></label>
+<label>Sırala <select id="sort"><option value="rank">Piyasa değeri</option><option value="r7">7 günlük getiri</option><option value="r30">30 günlük getiri</option><option value="r90">90 günlük getiri</option><option value="rel30">BTC’ye göre güç (30 gün)</option><option value="vs200">SMA200’e uzaklık</option><option value="rsi">En düşük RSI</option><option value="rsiHigh">En yüksek RSI</option><option value="adx">En güçlü eğilim (ADX)</option><option value="vol">En oynak</option></select></label>
+<span id="count" class="count"></span>
+</div>
+<div class="scroll" id="list" tabindex="0" role="region" aria-label="Coin taraması tablosu"></div>
+</section>
+<section aria-labelledby="newTitle"><h2 id="newTitle">Yeni coinler</h2><p class="lead">Borsalara yeni gelen coinleri keşfetmek için. Öneri değildir; yeni coinlerin çoğu ilk aylarında sert düşer.</p>
+<p id="newScope" class="muted"></p>
+<div class="filters">
+<label>Ara <input id="newFilter" type="search" size="9" autocomplete="off" spellcheck="false"></label>
+<label>Tür <select id="newKind"><option value="">Tümü</option><option value="new">Yeni coin</option><option value="older">Borsaya yeni, daha eski coin</option></select></label>
+<label>Sırala <select id="newSort"><option value="listed">Listelenme tarihi</option><option value="cap">Piyasa değeri</option><option value="since">Listelenmeden beri getiri</option><option value="fromHigh">Zirvesine en yakın</option></select></label>
+<span id="newCount" class="count"></span>
+</div>
+<div class="scroll" id="newList" tabindex="0" role="region" aria-label="Yeni coinler tablosu"></div>
+<p class="note" id="newLegend"></p>
+<p class="note">Keşif listesidir, öneri değildir. Yeni coinlerin çoğu ilk aylarında sert değer kaybeder; liste yalnızca bugün işlem gören ve ilk 500’e girmiş ya da Binance’te listelenmiş olanları gösterir, batanları göstermez. “Dikkat” sütunundaki eşikler betimseldir: düşük dolaşımdaki arz ileride piyasaya çıkacak tokenleri, düşük hacim alım satımın zor olabileceğini gösterir.</p>
+</section>
+<section aria-labelledby="peopleTitle"><h2 id="peopleTitle">Kurucular ve geçmişleri</h2><p class="lead">Coinlerin arkasındaki kişilerin daha önce kurduğu projeleri görmek için.</p>
+<p id="peopleScope" class="muted"></p>
+<div class="filters">
+<label>Ara <input id="peopleFilter" type="search" size="9" autocomplete="off" spellcheck="false"></label>
+<label><input type="checkbox" id="peopleMulti"> Yalnızca birden fazla proje kuranlar</label>
+<label>Sırala <select id="peopleSort"><option value="projects">Proje sayısı</option><option value="cap">Coinlerinin piyasa değeri</option></select></label>
+<span id="peopleCount" class="count"></span>
+</div>
+<div class="scroll" id="peopleList" tabindex="0" role="region" aria-label="Kurucular tablosu"></div>
+<p class="note">Bir kurucunun başka projeler kurmuş olması o coinin iyi gideceğini göstermez; tablo yalnızca kaydedilmiş geçmişi gösterir. Sıra, 1 yıllık getiri ve zirveden uzaklık bugünün piyasasını anlatır; bütün piyasa düşerken her coin düşer, bu bir kurucu başarı puanı değildir. Yeni coinlerde 1 yıllık getiri yerine listelenmeden beri getiri ve listelenme sonrası zirveden uzaklık yazar. Kişiler adlarıyla eşleştirilir. Wikidata ve Wikipedia herkesin düzenleyebildiği kaynaklardır; her adın kaynağına bağlantı verilir.</p>
+</section>
+<details><summary>Yöntem, kaynaklar ve sınırlar</summary>
+<p id="scope"></p>
+<p>Günlük mumlar Binance spot USDT paritelerinden alınır; gün 00:00 UTC’de kapanır ve henüz bitmemiş gün kullanılmaz. Binance’te USDT paritesi olmayan coinler için aynı sıra Bybit, OKX, KuCoin ve Gate’te aranır — her coin tek bir borsanın serisine dayanır (Bybit: MNT, KAS, CC, FLR, XDC; OKX: OKB, LEO, PI, CRO). Fiyatlar USDT cinsindendir; USDT dolara çok yakın işlem görür ama birebir aynı değildir. Bir coinin borsadaki son fiyatı CoinGecko fiyatından %5’ten fazla ayrışıyorsa alınmaz; aynı sembolü taşıyan başka bir coinin geçmişi böylece karışmaz. BTC ve ETH’nin son kapanışı her çalışmada Coinbase ile karşılaştırılır.</p>
+<p>Göstergeler: basit hareketli ortalamalar (20, 50, 200 gün), RSI 14 ve ADX 14 (Wilder yumuşatması), MACD (12, 26, 9), Bollinger bandı (20 gün, 2 standart sapma), ATR 14. Eğilim etiketi yalnızca fiyatın 50 ve 200 günlük ortalamalara göre konumunu anlatır. Geçmişi yetmeyen göstergeler boş bırakılır.</p>
+<p>Bu sayfa betimseldir: göstergelerin ve grafik olaylarının kripto paralarda getiri öngördüğü burada sınanmadı. Liste bugünkü büyük coinlerden oluşur; çöken ya da listeden çıkan coinler yoktur (hayatta kalanlar yanlılığı). Kripto paralar çok oynaktır. Bilgi amaçlıdır; yatırım tavsiyesi değildir.</p>
+<p>Yeni coinler: Binance’te bir paritenin listelenme günü ilk günlük mumunun günüdür; diğer borsalarda serinin ilk günü alınır. CoinGecko’nun ilk 500 coini içinde tüm zamanların zirvesi ve dibi son 180 güne düşen ve borsa serisi de bu sürede başlayan coinler eklenir. Coin CoinGecko’da aynı sembol ve %5 içinde fiyatla eşleşmezse alınmaz. Sabit coinler, sarılı tokenler ve hisse, fon, hazine bonosu ya da emtia izleyen tokenler çıkarılır (CoinGecko kategorileri; fiyatı hep 1 dolar çevresinde kalanlar da). CoinGecko coini listelenmeden 30 günden önce de izliyorsa coin “borsaya yeni, daha eski coin” sayılır. Listelenmeden beri getiri ilk günün açılışından, zirve listelenmeden sonraki en yüksek fiyattan hesaplanır.</p>
+<p>Kurucular: Wikidata’nın kurucu, yaratıcı ve mucit kayıtları ile coini geliştiren kuruluşun kurucuları; Wikidata’da kaydı olmayan büyük coinlerde, kurucuları adıyla yazan İngilizce Wikipedia makalesi. Wikipedia’dan alınan her ad makale metninde bir kurma fiiliyle birlikte aranır ve ayda bir yeniden denetlenir; bulunmazsa yayımlanmaz. “Kurduğu diğer projeler” Wikidata’da o kişinin kurucusu olarak geçen kuruluşlardır.</p>
+<p>Canlı fiyatlar: KuCoin ve Bybit fiyatları tarayıcıdan okunamaz, o coinlerde canlı fiyat yoktur. Tarayıcınız sayfayı açtığınızda doğrudan borsaların herkese açık piyasa verisine bağlanır (anahtar ya da sunucu yok). Binance’te önce tüm fiyatlar bir kez okunur, sonra saniyede bir gelen anlık akış izlenir; akış kesilirse 20 saniyede bir yoklanır. OKX ve Gate 30 saniyede bir yoklanır. KuCoin ve Bybit tarayıcıdan okumaya izin vermediği için o coinlerde canlı fiyat yoktur. 90 saniyeden eski fiyat soluk gösterilir. Canlı fiyat yalnızca yanında gösterilir; göstergeler, eğilim ve grafik olayları kapanmış günlük mumlarla hesaplanır, bitmemiş gün hiçbir hesaba girmez. Sekme arka plandayken bağlantı durur.</p>
+<p>Canlı grafik: TradingView’in ücretsiz gömülebilir grafiğidir (çizim araçları, göstergeler, zaman aralıkları). Bölüme gelince TradingView’dan yüklenir; tarayıcınız o zaman TradingView’a bağlanır ve TradingView’in gizlilik koşulları geçerlidir. Grafiğin verisi TradingView’dandır ve bu sayfanın hiçbir hesabına girmez; bu sayfa çizimleri saklamaz. Coinin paritesi kendi borsasından gösterilir (örneğin BINANCE:BTCUSDT). Grafik “Canlı fiyatlar” kapatılınca kaldırılır.</p>
+<p>Yedek grafik: TradingView grafiği yüklenemezse (ya da adres <code>?grafik=basit</code> ile açılırsa) açık coinin mumları aynı borsadan tarayıcınıza gelir (Binance’te önce son 500 mum, sonra paritenin anlık mum akışı; OKX ve Gate’te son 300–500 mum, sonra 10 saniyede bir son iki mum). Son mum henüz kapanmamıştır. Açılışı, yükseği, düşüğü ve kapanışı birbiriyle tutarsız mumlar atılır, düzeltilmez. KuCoin ve Bybit coinlerinde canlı grafik yoktur; “TradingView’da aç” bağlantısı coinin paritesini TradingView’in kendi sitesinde açar, bu sayfa TradingView’dan veri almaz. Grafik çizimi TradingView’in açık kaynaklı Lightweight Charts kütüphanesiyle yapılır (Apache 2.0, sitede barındırılır; lisans: <a href="lightweight-charts-LICENSE.txt">lightweight-charts-LICENSE.txt</a>).</p>
+<p>Kaynaklar: Binance, Bybit, OKX, KuCoin, Gate (günlük mumlar, listelenme günü; Binance, OKX ve Gate canlı fiyatlar), CoinGecko (sıralama, piyasa değeri, arz, kategoriler, tüm zamanların zirvesi, toplam piyasa değeri ve hakimiyet), alternative.me (Korku ve Açgözlülük Endeksi), Coinbase (kapanış denetimi), Wikidata ve Wikipedia (kurucular).</p>
+</details>
+</div>
+<footer>Araştırma amaçlıdır. Geçmiş fiyat hareketleri gelecekteki getiriyi garanti etmez.</footer>
+</main>
+<script src="lightweight-charts-5.3.0.js"></script>
+<script src="kripto.live.js"></script>
+<script src="kripto.chart.js"></script>
+<script src="kripto.tv.js"></script>
+<script src="kripto.js"></script>
+</body>
+</html>
