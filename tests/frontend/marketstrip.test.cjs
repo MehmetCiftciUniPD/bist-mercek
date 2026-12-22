@@ -57,9 +57,9 @@ assert.equal(M.html({}, now, null), '');
 assert.match(M.breadthHtml(b, '18 Ara kapanışı'), /Gözlem yok <b class="num">3/);
 assert.doesNotMatch(M.breadthHtml({ up: 1, flat: 0, down: 0, none: 0 }, 'x'), /Gözlem yok/);
 assert.equal(M.breadthHtml({ up: 0, flat: 0, down: 0, none: 0 }, 'x'), '');
-// Colour only for share indices: a falling VIX or a rising dollar is shown with an arrow, not red / green.
+// Colour is direction for every instrument, with an arrow beside it.
 const vix = M.html({ VIX: { d: [20798, 20805], c: [23.25, 17.39] } }, now, null);
-assert.doesNotMatch(vix, /class="mc (up|down)"/); assert.match(vix, /▼−25,2%/);
+assert.match(vix, /class="mc down"/); assert.match(vix, /class="msp (up|down)"/); assert.match(vix, /▼−25,2%/);
 assert.match(M.html({ XU100: series.XU100 }, now, null), /class="mc up"/);
 // The scope goes into the title, the basis is shown.
 assert.match(M.breadthHtml(b, '18 Ara kapanışı', '607 şirket'), /title="607 şirket\. 18 Ara kapanışı"/);

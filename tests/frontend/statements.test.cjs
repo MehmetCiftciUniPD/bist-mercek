@@ -28,3 +28,5 @@ assert.strictEqual(S.column(u, 'revenue', 'real')[1], 2);                       
 assert.match(S.note(h, 'filed'), /yayımlandığı/);
 assert.strictEqual(S.growth(null, 'revenue', 'a', 'b'), null);
 console.log('statements.js ok');
+// A period without one figure in the chosen money is left out of the table and the charts.
+assert.ok(S.periods(h, 'filed').length > S.periods(h, 'real').length && S.periods(h, 'real').at(-1) === h.p.at(-1));

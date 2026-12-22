@@ -3,8 +3,8 @@
 // Nothing here is real-time: the series are weekly Yahoo closes, refreshed on Saturdays.
 (function (root) {
   'use strict';
-  // [key, short label, decimals, kind]; kind 'yield' shows the change in basis points, not percent; 'eq' marks the
-  // share indices, the only ones whose change is coloured up / down (a rising dollar or VIX is not "good").
+  // [key, short label, decimals, kind]; kind 'yield' shows the change in basis points, not percent. Colour is
+  // direction only (green up, red down), for every instrument; it does not say good or bad (the note says so).
   const INSTR = [
     ['XU100', 'BIST 100', 0, 'eq'], ['XU030', 'BIST 30', 0, 'eq'], ['XBANK', 'Banka', 0, 'eq'], ['XUSIN', 'Sınai', 0, 'eq'],
     ['USDTRY', 'USD/TRY', 2], ['EURTRY', 'EUR/TRY', 2], ['GOLD', 'Altın $/ons', 0], ['BRENT', 'Brent $', 2],
@@ -66,22 +66,23 @@
       const late = now / DAY - st.day > STALE_DAYS;
       const dir = st.chg > 0 ? 'up' : st.chg < 0 ? 'down' : '';
       const ch = st.chg === null ? '<span class="mc">—</span>'
-        : `<span class="mc${kind === 'eq' && dir ? ' ' + dir : ''}">${kind === 'eq' ? '' : dir === 'up' ? '▲' : dir === 'down' ? '▼' : ''}${signed(st.chg, st.unit === 'bp' ? 0 : 1)}${st.unit === 'bp' ? ' bp' : '%'}</span>`;
+        : `<span class="mc${dir ? ' ' + dir : ''}">${dir === 'up' ? '▲' : dir === 'down' ? '▼' : ''}${signed(st.chg, st.unit === 'bp' ? 0 : 1)}${st.unit === 'bp' ? ' bp' : '%'}</span>`;
       const pts = spark(st.spark, 64, 18), y0 = pts ? pts.split(' ')[0].split(',')[1] : null, end = pts ? pts.split(' ').pop().split(',') : null;
-      const title = `${s.label || label}: ${dayText(st.day)} haftalık kapanışı${st.chg === null ? '' : st.unit === 'bp' ? ', değişim baz puan, önceki haftaya göre' : ', değişim önceki haftaya göre'}. Çizgi son ${st.spark.length} hafta, kesikli çizgi başladığı düzey. Kaynak: Yahoo Finance ${s.symbol || ''}.${late ? ' Güncel değil.' : ''}`;
+      const n = st.spark.length, trend = n > 1 ? (st.spark[n - 1] > st.spark[0] ? ' up' : st.spark[n - 1] < st.spark[0] ? ' down' : '') : '';   // the line's own period
+      const title = `${s.label || label}: ${dayText(st.day)} haftalık kapanışı${st.chg === null ? '' : st.unit === 'bp' ? ', değişim baz puan, önceki haftaya göre' : ', değişim önceki haftaya göre'}. Çizgi son ${st.spark.length} hafta, kesikli çizgi başladığı düzey; rengi bu dönemin yönü. Kaynak: Yahoo Finance ${s.symbol || ''}.${late ? ' Güncel değil.' : ''}`;
       let extra = '';
       if (key === 'XU100' && live && fin(live.p) && live.p > 0 && fin(live.t) && live.t * 1000 > (st.day + 1) * DAY) {
         const t = new Date(live.t * 1000).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
         extra = `<span class="mlive" title="Yahoo Finance gecikmeli BIST 100 (yaklaşık 15 dakika); resmî kapanış değildir">gecikmeli ${fmt(live.p, 0)}, ${esc(t)}</span>`;
       }
       cells.push(`<li class="mi${late ? ' late' : ''}" title="${esc(title)}"><span class="ml">${esc(label)}${late ? ' <em>eski</em>' : ''}</span><b class="mv num">${fmt(st.last, dec)}</b>${ch}`
-        + (pts ? `<svg class="msp" viewBox="0 0 64 18" width="64" height="18" aria-hidden="true" preserveAspectRatio="none"><line class="m0" x1="0" x2="64" y1="${y0}" y2="${y0}"/><polyline points="${pts}"/><circle cx="${end[0]}" cy="${end[1]}" r="1.6"/></svg>` : '')
+        + (pts ? `<svg class="msp${trend}" viewBox="0 0 64 18" width="64" height="18" aria-hidden="true" preserveAspectRatio="none"><line class="m0" x1="0" x2="64" y1="${y0}" y2="${y0}"/><polygon class="ma" points="0,18 ${pts} 64,18"/><polyline points="${pts}"/><circle cx="${end[0]}" cy="${end[1]}" r="1.6"/></svg>` : '')
         + extra + '</li>');
     }
     if (!cells.length) return '';
     const note = `Haftalık kapanış${newest === null ? '' : `, ${dayText(newest)}`}, Yahoo Finance; anlık değil.`
       + (missing.length ? `<span class="mmiss"> Henüz verisi gelmeyenler: ${missing.map(esc).join(', ')}.</span>` : '');
-    const more = `Değişim önceki haftanın kapanışına göre; çizgiler son ${SPARK_WEEKS} hafta. Renk yalnızca hisse endekslerinde.`;
+    const more = `Değişim önceki haftanın kapanışına göre; çizgiler son ${SPARK_WEEKS} hafta. Yeşil yükseliş, kırmızı düşüş; çizginin rengi çizilen dönemin tamamına bakar. Renk iyi ya da kötü demek değildir.`;
     return `<ul class="mlist" tabindex="0" aria-label="Haftalık kapanışlar">${cells.join('')}</ul><p class="mnote" title="${esc(more)}">${note}</p>`;
   }
 

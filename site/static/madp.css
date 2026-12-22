@@ -1,6 +1,6 @@
 /* Colours: IBM Carbon Design System v11 themes g100 (default) and white (@carbon/themes, Apache 2.0), as on the BIST page. */
-:root{color-scheme:dark;--base:#161616;--pane:#262626;--line:#393939;--ink:#f4f4f4;--muted:#c6c6c6;--accent:#78a9ff;--up:#42be65;--down:#ff8389;--flat:#8d8d8d}
-:root.light{color-scheme:light;--base:#f4f4f4;--pane:white;--line:#e0e0e0;--ink:#161616;--muted:#525252;--accent:#0f62fe;--up:#198038;--down:#da1e28;--flat:#8d8d8d}
+:root{color-scheme:dark;--base:#0d1420;--pane:#152032;--line:#26364f;--ink:#f1f5fb;--muted:#b4c2d8;--accent:#78a9ff;--up:#3ddc84;--down:#ff6b74;--flat:#7f93b2}
+:root.light{color-scheme:light;--base:#f1f5fb;--pane:white;--line:#d6e0ee;--ink:#101c30;--muted:#4a5c7a;--accent:#0f62fe;--up:#0f7a35;--down:#cf1322;--flat:#7f93b2}
 *{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:15px/1.48 'IBM Plex Sans',system-ui,sans-serif}
 header{background:var(--pane);border-bottom:1px solid var(--line)}.top,main{max-width:1220px;margin:auto;padding:0 24px}.top,.toolbar,.filters,.line,#periods{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .top{min-height:62px}h1,h2,.top a{font:600 19px/1.25 'IBM Plex Sans',system-ui,sans-serif;margin:0}h1{font-size:17px}.top a{font-size:23px;text-decoration:none}.top button,#stamp{margin-left:auto}

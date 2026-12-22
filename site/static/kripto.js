@@ -195,7 +195,7 @@ function boot(data) {
   const mk = data.market || {}, br = data.breadth || {}, fg = mk.fearGreed || [];
   const fact = (label, value, note = '') => `<div class="fact"><span>${label}</span><b class="num">${value}</b>${note ? `<small>${note}</small>` : ''}</div>`;
   el('market').innerHTML = `<div class="facts">
-    ${fact('Toplam piyasa değeri', money(mk.cap), has(mk.capChange24h) ? '24 saatte ' + pct(mk.capChange24h / 100) : '')}
+    ${fact('Toplam piyasa değeri', money(mk.cap), has(mk.capChange24h) ? `24 saatte <span class="${mk.capChange24h > 0 ? 'up' : mk.capChange24h < 0 ? 'down' : ''}">${pct(mk.capChange24h / 100)}</span>` : '')}
     ${fact('BTC hakimiyeti', has(mk.btcDominance) ? '%' + fmt(mk.btcDominance, 1) : '—', has(mk.ethDominance) ? 'ETH %' + fmt(mk.ethDominance, 1) : '')}
     ${fact('Korku ve açgözlülük', fg[0] ? String(fg[0].v) : '—', fg[0] ? esc(FEAR[fg[0].label] || fg[0].label) + ' · ' + date(fg[0].d) : '')}
     ${fact('200 günlük ortalamanın üstünde', br.above200 ? '%' + fmt(br.above200.share * 100, 0) : '—', br.above200 ? br.above200.n + ' coin' : '')}

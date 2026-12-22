@@ -25,6 +25,8 @@
   const switchable = h => !!h && h.m === 'tms29' && (h.k || []).some(k => fin(k) && k !== 1);
   /** One column of values for the table or a chart. mode: 'real' or 'filed'. */
   const column = (h, field, mode) => h.p.map(p => mode === 'real' && switchable(h) ? real(h, field, p) : filed(h, field, p));
+  /** Periods with at least one figure in this mode (2021 and earlier have none in one purchasing power). */
+  const periods = (h, mode) => h.p.filter((_, i) => Object.keys(h.v).some(f => column(h, f, mode)[i] !== null));
   /** One sentence on what the figures are. `label` formats a period. */
   function note(h, mode, label) {
     const f = label || (x => x);
@@ -33,9 +35,9 @@
     if (h.m === 'nominal') return h.g === 'XI_29'
       ? 'Bu şirket enflasyon muhasebesi (TMS 29) uygulamıyor; tutarlar nominal TL, büyüme oranları enflasyonu içerir.'
       : 'Tutarlar nominal TL; büyüme oranları enflasyonu içerir.';
-    if (mode === 'real') return `Tutarlar ${f(h.p[h.p.length - 1])} döneminin parasıyla (TÜFE ile taşındı); dönemler doğrudan kıyaslanabilir. 2021 ve öncesi enflasyon muhasebesinden önce yayımlandığı için gösterilmez.`;
+    if (mode === 'real') return `Bütün dönemler TÜFE ile ${f(h.p[h.p.length - 1]).split(' ')[0]} parasına getirildi; doğrudan kıyaslanabilir.${h.k.some(k => k === null) ? ' Enflasyon muhasebesinden önceki yıllar gösterilmez.' : ''}`;
     return `Tutarlar her dönemin kendi raporunda yayımlandığı gibidir${h.p.includes('2022/12') ? '; 2022 sütunu 2023 raporundaki düzeltilmiş tutardır' : ''}. Enflasyon nedeniyle dönemler arası artış gerçek büyüme değildir.`;
   }
-  const api = { filed, real, growth, switchable, column, note };
+  const api = { filed, real, growth, switchable, column, periods, note };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Statements = api;
 })(typeof window !== 'undefined' ? window : globalThis);

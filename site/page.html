@@ -8,27 +8,27 @@
   /* Colours follow IBM Carbon Design System v11 themes (white and g100; @carbon/themes, Apache 2.0):
      background, layer, border and text tokens as published; gain and loss text uses the darker steps
      (green 60, red 60) on white so it passes 4.5:1. */
-  --bg: #f4f4f4; --surface: #ffffff; --sunk: #f4f4f4; --raised: #e0e0e0;
-  --ink: #161616; --ink2: #525252; --muted: #6f6f6f; --violet: #8a3ffc; --line: #e0e0e0; --line-strong: #8d8d8d;
+  --bg: #f1f5fb; --surface: #ffffff; --sunk: #edf2fa; --raised: #e4ecf7;
+  --ink: #101c30; --ink2: #3f5170; --muted: #566885; --violet: #8a3ffc; --line: #d6e0ee; --line-strong: #7f93b2;
   --accent: #0f62fe; --accent-hover: #0043ce; --accent-ink: #ffffff; --accent-soft: #d0e2ff; --focus: #0f62fe;
-  --pos: #198038; --neg: #da1e28; --info: #0043ce;
+  --pos: #0f7a35; --neg: #cf1322; --info: #0043ce;
   /* Series colours for comparisons (Carbon categorical; no green or red, which mean up and down here). */
   --k1: #6929c4; --k2: #1192e8; --k3: #005d5d; --k4: #9f1853; --k5: #b28600;
   --warn-bg: #fcf4d6; --warn-ink: #483700; --warn-line: #f1c21b;
-  --good: #198038; --good-bg: #defbe6; --bad: #da1e28; --bad-bg: #fff1f1;
+  --good: #0f7a35; --good-bg: #defbe6; --bad: #cf1322; --bad-bg: #fff1f1;
   --display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --bar-h: 48px; --tape-h: 30px; --side-w: 244px; --bnav-h: calc(52px + env(safe-area-inset-bottom, 0px));
 }
 :root[data-theme="dark"] {
-  --bg: #161616; --surface: #262626; --sunk: #333333; --raised: #393939;
-  --ink: #f4f4f4; --ink2: #c6c6c6; --muted: #a8a8a8; --violet: #be95ff; --line: #393939; --line-strong: #6f6f6f;
-  --accent: #78a9ff; --accent-hover: #a6c8ff; --accent-ink: #161616; --accent-soft: #001d6c; --focus: #ffffff;
-  --pos: #42be65; --neg: #ff8389; --info: #4589ff;
+  --bg: #0d1420; --surface: #152032; --sunk: #1c2940; --raised: #24334d;
+  --ink: #f1f5fb; --ink2: #c3cfe2; --muted: #9db0cc; --violet: #be95ff; --line: #26364f; --line-strong: #5d7397;
+  --accent: #78a9ff; --accent-hover: #a6c8ff; --accent-ink: #0d1420; --accent-soft: #001d6c; --focus: #ffffff;
+  --pos: #3ddc84; --neg: #ff6b74; --info: #4589ff;
   --k1: #a56eff; --k2: #33b1ff; --k3: #08bdba; --k4: #ff7eb6; --k5: #d2a106;
   --warn-bg: #302400; --warn-ink: #f1c21b; --warn-line: #8e6a00;
-  --good: #42be65; --good-bg: #022d0d; --bad: #ff8389; --bad-bg: #2d0709;
+  --good: #3ddc84; --good-bg: #022d0d; --bad: #ff6b74; --bad-bg: #2d0709;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -153,7 +153,7 @@ a { color: var(--accent); }
 .fp-i .n { font-size: 12px; color: var(--muted); padding-top: 2px; }
 .fp-clear { margin: 2px 16px 10px; font-size: 12.5px; }
 .fp-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--line); }
-.fp-scrim { position: fixed; z-index: 34; inset: var(--bar-h) 0 var(--tape-h) 0; background: rgba(22, 22, 22, .5); }
+.fp-scrim { position: fixed; z-index: 34; inset: var(--bar-h) 0 var(--tape-h) 0; background: rgba(8, 13, 22, .6); }
 @media (max-width: 899px) { .fp-scrim { bottom: var(--bnav-h); } .fpanel { bottom: var(--bnav-h); width: 100vw; border-left: 0; } }
 .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 6px 12px; cursor: pointer; font-size: 13px; }
 .chip[aria-pressed=true], .chip.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -214,7 +214,7 @@ table { border-collapse: collapse; width: 100%; }
 .back { display: none; background: var(--sunk); border: 1px solid var(--line); border-radius: 0; padding: 7px 12px; cursor: pointer; }
 .quote { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; padding: 10px 0; border-block: 1px solid var(--line); }
 .quote div { display: flex; flex-direction: column; }
-.quote span { font-size: 12px; color: var(--muted); }
+.quote div > span { font-size: 12px; color: var(--muted); } .quote b span { font-size: 14px; }
 .quote b { font: 500 16px var(--mono); }
 .quote b small { font-size: 12px; margin-left: 4px; }
 /* Research snapshot (snapshot.js): one line per theme, label column, figures wrap, a quiet link to the tab. */
@@ -255,6 +255,9 @@ table { border-collapse: collapse; width: 100%; }
 .flag.more { background: var(--sunk); color: var(--ink2); border-color: var(--line); }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 0; overflow: hidden; margin: 4px 0 8px; }
 .seg button { background: var(--surface); border: 0; padding: 5px 10px; cursor: pointer; font-size: 12.5px; color: var(--ink2); }
+@media (max-width: 640px) { .seg button { min-height: 40px; } }
+.money { margin: 0 0 8px; }
+.chart h4 .cg { float: right; font: 12px var(--mono); }
 .seg button[aria-pressed=true] { background: var(--ink); color: var(--surface); }
 /* Chart with drawing tools (prochart.js) */
 #proBox { margin: 6px 0 12px; }
@@ -375,6 +378,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .card { border: 1px solid var(--line); border-radius: 0; padding: 12px; min-width: 0; }
 .card h4 { margin: 0 0 6px; font: 600 14px var(--body); color: var(--ink2); }
 .codes { display: flex; flex-wrap: wrap; gap: 6px; }
+.codes button.up { color: var(--pos); } .codes button.up::after { content: ' ▲' / ''; font-size: 8px; } .codes button.down { color: var(--neg); } .codes button.down::after { content: ' ▼' / ''; font-size: 8px; }
 .codes button { background: var(--sunk); border: 1px solid var(--line); border-radius: 0; padding: 3px 8px; cursor: pointer; font: 500 12.5px var(--mono); color: var(--ink); }
 .ai-text p { margin: 6px 0; max-width: 75ch; }
 .sec-link { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
@@ -404,11 +408,11 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .price { position: relative; }
 .price svg { display: block; width: 100%; height: auto; touch-action: none; }
 .price text { font: 10.5px var(--mono); fill: var(--muted); }
-.price .line { fill: none; stroke: var(--pos); stroke-width: 2; stroke-linejoin: round; }
-.price .area { fill: var(--pos); opacity: .1; }
-.price .vol rect { fill: var(--muted); opacity: .45; }
+.price .line { fill: none; stroke: var(--d, var(--k2)); stroke-width: 2; stroke-linejoin: round; }
+.price .area { fill: var(--d, var(--k2)); opacity: .14; }
+.price .vol rect { fill: var(--muted); opacity: .5; } .price .vol .vu { fill: var(--pos); } .price .vol .vd { fill: var(--neg); }
 .price .cross { stroke: var(--muted); stroke-width: 1; }
-.price .dot { fill: var(--pos); stroke: var(--surface); stroke-width: 2; }
+.price .dot { fill: var(--d, var(--k2)); stroke: var(--surface); stroke-width: 2; }
 .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 12px var(--mono); padding: 4px 7px; border-radius: 0; white-space: nowrap; transform: translate(-50%, -100%); z-index: 2; }
 .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 0; }
 .ledger th, .ledger td { padding: 6px 10px; text-align: right; white-space: nowrap; border-top: 1px solid var(--line); }
@@ -419,7 +423,7 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .ledger tr.sep td { border-top: 2px solid var(--line); }
 .neg { color: var(--neg); }
 .snap { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 18px; }
-.snap div span { display: block; font-size: 12px; color: var(--muted); }
+.snap div > span { display: block; font-size: 12px; color: var(--muted); }
 .snap div b { font: 500 15px var(--mono); }
 .snap div small { color: var(--ink2); font: 12px var(--mono); }
 .ai { border: 1px solid var(--line); border-radius: 0; padding: 14px; background: var(--sunk); }
@@ -501,6 +505,8 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 @container reg (max-width: 838px) { .cq3 { display: none; } }
 @container reg (max-width: 777px) { .cq2 { display: none; } }
 @container reg (max-width: 668px) { .cq1 { display: none; } }
+/* Terminal mode's narrow list with the daily change on: tighter cells, so the last column is not cut. */
+@container reg (max-width: 580px) { .register th, .register td { padding-inline: 5px; } .register th:first-child, .register td:first-child { padding-left: 10px; } .register td.co { max-width: 176px; overflow: hidden; text-overflow: ellipsis; } }
 /* List beside the open file on small laptops: wrap the company cell as on phones so the visible columns fit. */
 @media (min-width: 1180px) and (max-width: 1399px) { .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 0 0 5px; } }
 @media (max-width: 760px) { .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); } .tabs > * { flex: 0 0 auto; } .hide-s { display: none; } .file-head { flex-direction: column-reverse; align-items: stretch; gap: 10px; } .file-act { justify-content: space-between; } .file-act .back { order: -1; } .file-head h2 { font-size: 28px; } .co span { max-width: 15ch; } .register td { padding: 6px 7px; } .register td.co { white-space: normal; max-width: 168px; } .co span.flag { margin: 2px 0 0 5px; } }
@@ -657,9 +663,11 @@ body.v-list.has-strip .idx { visibility: hidden; }
 .mc { grid-area: c; justify-self: end; min-width: 5ch; text-align: right; font: 12px var(--mono); white-space: nowrap; color: var(--ink2); }
 .mc.up { color: var(--good); } .mc.down { color: var(--bad); }
 .msp { grid-area: s; width: 100%; height: 18px; margin-top: 3px; overflow: visible; }
-.msp polyline { fill: none; stroke: var(--ink2); stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.msp { --d: var(--k2); } .msp.up, .price.up { --d: var(--pos); } .msp.down, .price.down { --d: var(--neg); }
+.msp .ma { fill: var(--d); opacity: .16; }
+.msp polyline { fill: none; stroke: var(--d); stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .msp .m0 { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
-.msp circle { fill: var(--ink); }
+.msp circle { fill: var(--d); }
 .psk { display: inline-block; width: 72px; height: 18px; vertical-align: middle; } .psk .msp { margin: 0; display: block; } .psk .msp.old { opacity: .4; }
 .mlive { grid-area: x; font-size: 11px; color: var(--muted); white-space: nowrap; }
 .mi.late { box-shadow: inset 3px 0 var(--warn-line); }
@@ -1123,7 +1131,9 @@ function toggleCompare(code) {
   document.querySelectorAll(`.cmp-add[data-cmp]`).forEach(b => b.setAttribute('aria-pressed', CMP.includes(b.dataset.cmp)));
   $('cmpCount').textContent = CMP.length ? `(${CMP.length})` : '';
 }
-const codeBtnsAll = list => list.length ? `<div class="codes">${list.map(c => `<button type="button" data-open="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : '<span class="dash">Bu dönemde kayıt yok.</span>';
+// Codes show the share's latest daily move: green up, red down (title has the figure); no colour without one.
+const codeBtn = c => { const r = rows.find(x => x.c === c), v = r && (livePrice(r)?.chg ?? r.rt); return `<button type="button" data-open="${esc(c)}"${has(v) && v ? ` class="${v > 0 ? 'up' : 'down'}" title="Günlük ${esc(sPct(v))}"` : ''}>${esc(c)}</button>`; };
+const codeBtnsAll = list => list.length ? `<div class="codes">${list.map(codeBtn).join('')}</div>` : '<span class="dash">Bu dönemde kayıt yok.</span>';
 const codeBtns = codeBtnsAll;
 // Row badges: risk and data warnings first, at most two shown; the rest fold into "+N" with their names in the title.
 function rowFlags(r) {
@@ -1306,7 +1316,7 @@ function renderSectors() {
     ['Şirket', x => `<td class="num">${x.n}</td>`],
     live && ['Günlük (ortanca)', x => `<td>${pctCell(x.chg)}</td>`],
     ['1 yıl $ (ortanca)', x => `<td>${pctCell(x.usd)}</td>`],
-    ['F/K', x => `<td>${ratio(x.pe)}</td>`], ['PD/DD', x => `<td>${ratio(x.pb)}</td>`],
+    ['F/K', x => `<td>${peCell(x)}</td>`], ['PD/DD', x => `<td>${ratio(x.pb)}</td>`],
     ['Yükseliş yapısı', x => `<td>${has(x.upPct) ? `<span class="num">%${N0.format(x.upPct)}</span>` : DASH}</td>`],
     ['Geri alım', x => `<td class="num">${x.bb || ''}</td>`], ['Patron alımı', x => `<td class="num">${x.ins || ''}</td>`],
     ['Aday', x => `<td class="num">${x.cand || ''}</td>`],
@@ -1386,7 +1396,7 @@ function renderCompare() {
   const v = r => r.sc?.val || {};
   const metrics = [
     ['Fiyat', r => livePrice(r)?.p ?? r.px, x => N2.format(x)], ['Günlük', r => livePrice(r)?.chg, x => pctCell(x)],
-    ['Piyasa değeri', r => r.mc, money], ['F/K', r => r.pe, x => N1.format(x)], ['PD/DD', r => r.pb, x => N1.format(x)],
+    ['Piyasa değeri', r => r.mc, money], ['F/K', r => r.pe ?? (r.peWhy === 'zarar' ? 'zarar' : null), x => x === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : N1.format(x)], ['PD/DD', r => r.pb, x => N1.format(x)],
     ['1 yıl getiri (TL)', r => has(r.perf?.tl) ? r.perf.tl * 100 : null, x => pctCell(x)], ['1 yıl getiri ($)', r => has(r.perf?.usd) ? r.perf.usd * 100 : null, x => pctCell(x)],
     ["1 yıl BIST 100'e göre", r => has(r.perf?.rel) ? r.perf.rel * 100 : null, x => pctCell(x)], ['Zirveden', r => drawdown(r), x => pctCell(x)],
     ['2026/9 hasılat', r => r.d.rev, money], ['2026/9 net kâr', r => r.d.ni, money],
@@ -2008,7 +2018,7 @@ async function renderLabView() {
     for (let v = 0; v <= x1; v += st) g += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--line)"/><text x="${X(v)}" y="${H - 10}" text-anchor="middle" class="ax">%${N0.format(v * 100)}</text>`;
     const ys = (y1 - y0) > 1.2 ? 0.5 : (y1 - y0) > 0.6 ? 0.2 : 0.1;
     for (let v = Math.ceil(y0 / ys) * ys; v <= y1; v += ys) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 4}" y="${Y(v) + 4}" text-anchor="end" class="ax">%${N0.format(v * 100)}</text>`;
-    g += rnd.map(p => `<circle cx="${X(p.vol).toFixed(1)}" cy="${Y(p.r).toFixed(1)}" r="1.6" fill="var(--muted)" fill-opacity=".35"/>`).join('');
+    g += rnd.map(p => `<circle cx="${X(p.vol).toFixed(1)}" cy="${Y(p.r).toFixed(1)}" r="1.6" fill="var(--accent)" fill-opacity=".4"/>`).join('');
     g += `<path d="${opt.frontier.map((p, i) => (i ? 'L' : 'M') + X(p.vol).toFixed(1) + ' ' + Y(p.r).toFixed(1)).join('')}" fill="none" stroke="#eb6834" stroke-width="2"/>`;
     g += assets.map(a => `<circle cx="${X(a.vol)}" cy="${Y(a.r)}" r="3" fill="var(--ink2)"><title>${esc(plLab(a.c))}</title></circle><text x="${X(a.vol) + 5}" y="${Y(a.r) + 4}" class="ax">${esc(plLab(a.c))}</text>`).join('');
     g += PL_METHODS.map(([k, t, d, c]) => `<circle cx="${X(MS[k].vol)}" cy="${Y(MS[k].r)}" r="${k === PL.method ? 7 : 5}" fill="${c}" stroke="var(--surface)" stroke-width="2"><title>${esc(t)}: getiri ${plPct(MS[k].r)}, dalgalanma ${plPct(MS[k].vol)}</title></circle>`).join('');
@@ -2022,7 +2032,7 @@ async function renderLabView() {
     let g = ''; const st = (hi - lo) > 300 ? 100 : (hi - lo) > 120 ? 50 : 20;
     for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 4}" y="${Y(v) + 4}" text-anchor="end" class="ax">${N0.format(v)}</text>`;
     [0, Math.floor(T / 2), T - 1].forEach(i => { g += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" class="ax">${esc(D.dates[idx[i]].slice(0, 7))}</text>`; });
-    if (bb) g += `<path d="${bb.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    if (bb) g += `<path d="${bb.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--k5)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
     g += `<path d="${p.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('')}" fill="none" stroke="${sel[3]}" stroke-width="2"/>`;
     $('plHist').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Portföyün geçmiş değeri" style="width:100%">${g}</svg><div class="legend"><span><span class="legend-dot" style="background:${sel[3]}"></span>${esc(sel[1])}</span>${bb ? '<span><span class="legend-dot" style="background:var(--muted)"></span>BIST 100</span>' : ''}</div>`;
     const svg = $('plHist').querySelector('svg');
@@ -2105,13 +2115,13 @@ async function renderFactors() {
   const Q = await qGet();
   if (!Q?.backtest) { el.innerHTML = '<h2>Faktörler</h2><p class="note">Faktör verisi yok.</p>'; return; }
   const B = Q.backtest, F = B.factors[quantFactor], q = F.quintiles;
-  const colors = ['var(--neg)', '#d99a6c', '#b9b9b9', '#7fb3a0', 'var(--pos)', 'var(--ink2)'];
+  const colors = ['var(--neg)', '#f08a3c', '#e3bf3a', '#5fbfa8', 'var(--pos)', 'var(--accent)'];
   const pct = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPct(v * 100, 1)}</span>` : DASH;
   let html = `<h2>Faktörler</h2><p class="note">ABD'de yaygın faktör yaklaşımı BIST'e uygulandı: her 4 haftada bir hisseler bir faktöre göre beş dilime ayrılır, eşit ağırlıklı tutulur. ${esc(B.dates[0].split('-').reverse().join('.'))}–${esc(B.dates[B.dates.length - 1].split('-').reverse().join('.'))} (${N1.format(B.years)} yıl), her tarihte ortalama ${B.avgStocks} hisse.</p>
   <div class="chips">${Object.keys(FACTOR_LABEL).map(f => `<button type="button" class="chip" data-qf="${f}" aria-pressed="${f === quantFactor}">${FACTOR_LABEL[f]}</button>`).join('')}</div>
   <p style="margin:8px 0">${esc(FACTOR_NOTE[quantFactor])}</p>
   <div class="price">${qChart([1, 2, 3, 4, 5].map(i => q[i].curve).concat([B.xu100.curve]), B.dates, colors)}</div>
-  <p class="note"><span class="legend-dot" style="background:var(--pos)"></span>En iyi dilim (Q5) · <span class="legend-dot" style="background:var(--neg)"></span>en kötü dilim (Q1) · ara dilimler soluk · kesikli çizgi BIST 100. Başlangıç = 100, logaritmik ölçek, TL; ${B.benchmark ? 'dilimler brüt nakit temettü dahil, BIST 100\'e tahmini temettü eklendi' : Q.method?.dividends ? 'dilimler brüt nakit temettü dahil, BIST 100 fiyat endeksi (temettüsüz)' : 'temettü hariç'}.</p>
+  <p class="note"><span class="legend-dot" style="background:var(--pos)"></span>En iyi dilim (Q5) · <span class="legend-dot" style="background:var(--neg)"></span>en kötü dilim (Q1) · ara dilimler turuncudan yeşile (Q2–Q4) · kesikli mavi çizgi BIST 100. Başlangıç = 100, logaritmik ölçek, TL; ${B.benchmark ? 'dilimler brüt nakit temettü dahil, BIST 100\'e tahmini temettü eklendi' : Q.method?.dividends ? 'dilimler brüt nakit temettü dahil, BIST 100 fiyat endeksi (temettüsüz)' : 'temettü hariç'}.</p>
   <div class="scroll"><table class="ledger"><thead><tr><th class="l">Portföy</th><th>Toplam</th><th>Yıllık (TL)</th><th>Maliyet sonrası</th><th>Yıllık ($)</th><th>Oynaklık</th><th>En büyük düşüş</th></tr></thead><tbody>
   ${[5, 4, 3, 2, 1].map(i => `<tr><td class="l">Q${i}${i === 5 ? ' (en iyi)' : i === 1 ? ' (en kötü)' : ''}</td><td>${pct(q[i].total)}</td><td>${pct(q[i].cagr)}</td><td>${pct(q[i].net?.cagr)}</td><td>${pct(q[i].cagrUsd)}</td><td class="num">%${N0.format(q[i].vol * 100)}</td><td>${pct(q[i].maxDD)}</td></tr>`).join('')}
   <tr><td class="l">Eşit ağırlıklı tüm hisseler</td><td>${pct(B.universe.total)}</td><td>${pct(B.universe.cagr)}</td><td></td><td>${pct(B.universe.cagrUsd)}</td><td class="num">%${N0.format(B.universe.vol * 100)}</td><td>${pct(B.universe.maxDD)}</td></tr>
@@ -2156,7 +2166,7 @@ function litCum(bt) {
   const x = i => L + i / (n - 1) * (W - L - R), y = v => T + (hi - v) / span * (H - T - B);
   const line = (v, col, dash) => `<polyline points="${v.map((p, i) => `${x(i).toFixed(1)},${y(p).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="1.6"${dash ? ' stroke-dasharray="3 2"' : ''}/>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Aylık birikimli aşırı getiri: brüt ${sPct(c.gross[n - 1] * 100, 0)}, net ${sPct(c.net[n - 1] * 100, 0)}" style="width:100%;max-width:360px;height:auto;font-size:10px;fill:var(--muted)">
-    <line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>${line(c.gross, 'var(--ink2)', true)}${line(c.net, 'var(--accent)')}
+    <line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>${line(c.gross, 'var(--k5)', true)}${line(c.net, 'var(--accent)')}
     <text x="${L - 4}" y="${y(hi) + 4}" text-anchor="end">${sPct(hi * 100, 0)}</text><text x="${L - 4}" y="${y(lo) + 4}" text-anchor="end">${sPct(lo * 100, 0)}</text>
     <text x="${L}" y="${H - 3}">${esc(c.d[0].slice(0, 7))}</text><text x="${W - R}" y="${H - 3}" text-anchor="end">${esc(c.d[n - 1].slice(0, 7))}</text></svg>
     <p class="note" style="margin:0">Evrene göre birikimli fark, aylık (her nokta elde tutma döneminin sonunda): kesikli brüt, düz çizgi maliyet sonrası. ${litClass(bt)}</p>`;
@@ -2199,7 +2209,7 @@ const SIG_Q = 0.05; // Benjamini-Hochberg false discovery rate
 let EVT = null;
 const evGet = () => EVT || (EVT = fetch('event-study.json').then(x => x.ok ? x.json() : null).catch(() => null));
 function evChart(C) {
-  const lines = [['all', 'Tüm açıklamalar', 'var(--ink2)'], ['q5', 'En iyi tepki (üst %20)', 'var(--good)'], ['q1', 'En kötü tepki (alt %20)', 'var(--bad)']].filter(([k]) => C[k]?.car?.length);
+  const lines = [['all', 'Tüm açıklamalar', 'var(--accent)'], ['q5', 'En iyi tepki (üst %20)', 'var(--good)'], ['q1', 'En kötü tepki (alt %20)', 'var(--bad)']].filter(([k]) => C[k]?.car?.length);
   if (!lines.length) return '';
   const W = 640, H = 220, L = 40, R = 8, T = 8, B = 22, n = C[lines[0][0]].car.length, d0 = -20;
   const all = lines.flatMap(([k]) => C[k].car).concat([0]);
@@ -2356,7 +2366,7 @@ function stChart(res) {
   const y1 = (H - 6 - (0 - lo) / span * (H - 12)).toFixed(1);
   return `<figure class="stchart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Strateji ve al-tut değer eğrisi, logaritmik ölçek">
     <line x1="0" x2="${W}" y1="${y1}" y2="${y1}" stroke="var(--line)" stroke-dasharray="3 3"/>
-    <path d="${path(res.bh)}" fill="none" stroke="var(--muted)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    <path d="${path(res.bh)}" fill="none" stroke="var(--k5)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
     <path d="${path(res.eq)}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
     <figcaption><span style="color:var(--accent)">━ Strateji</span> · <span style="color:var(--muted)">━ Al-tut</span> · logaritmik ölçek, ${stDate(res.dates[0])} – ${stDate(res.dates[n - 1])}</figcaption></figure>`;
 }
@@ -2622,8 +2632,8 @@ function valuationHtml(r) {
       <tr><td class="l">Serbest nakit akışı (fark)</td><td class="num">${N1.format(x.fcfReported)}</td><td class="l">hesap</td></tr>
       <tr><td class="l">Net borç ${esc(x.last)} (finansal borç − nakit)</td><td class="num">${N1.format(x.netDebt)}</td><td class="l">mali tablo</td></tr>
       <tr><td class="l">Pay sayısı (${has(r.sh) ? 'bütün pay grupları' : 'piyasa değeri / fiyat'})</td><td class="num">${N1.format(x.shares)} mn</td><td class="l">piyasa</td></tr></tbody></table></div>
-      <p class="note">${esc(x.annual)} tutarları şirketin yayımladığı gibidir (o yılın sonundaki parayla). Bugüne taşımak için ×${N2.format(x.infl)} kullanılır: ${esc(DATA.meta.cpi.source)}, yıl sonundan ${esc(DATA.meta.cpi.month)} ayına. Kiralama yükümlülükleri borçta olduğu için serbest nakit akışı, işletme nakit akışı ile yatırım harcamasının farkıdır.${holding ? ' <b>Holding ve GYO\'larda net aktif değeri genellikle daha uygun bir yöntemdir; bu hesap yalnız fikir verir.</b>' : ''}</p>
-      <form id="valForm" class="vform" data-model="dcf" onsubmit="return false">${field('fcf0', 'Baz serbest nakit akışı (mn TL, bugünkü TL)', Math.round(x.fcfReported * x.infl), '1', 'Yayımlanan tutar × TÜFE katsayısı')}${field('growth', 'Reel büyüme, ilk yıllar (%)', '0', '0.5', 'Varsayım')}${field('years', 'Açık tahmin süresi (yıl)', '5', '1', '1–15')}${field('wacc', 'Reel iskonto oranı (%)', '11', '0.5', 'Varsayım')}${field('gTerm', 'Reel uç büyüme (%)', '2', '0.5', 'İskonto oranından küçük olmalı')}</form>`;
+      <p class="note">${esc(x.annual)} tutarları şirketin yayımladığı gibidir (o yılın sonundaki parayla). ${esc(DATA.meta.cpi.month.split('-').reverse().join('.'))} parasına ×${N2.format(x.infl)} ile taşınır (TÜFE, TCMB). Kiralama yükümlülükleri borçta olduğu için serbest nakit akışı, işletme nakit akışı ile yatırım harcamasının farkıdır.${holding ? ' <b>Holding ve GYO\'larda net aktif değeri genellikle daha uygun bir yöntemdir; bu hesap yalnız fikir verir.</b>' : ''}</p>
+      <form id="valForm" class="vform" data-model="dcf" onsubmit="return false">${field('fcf0', `Baz serbest nakit akışı (mn TL, ${DATA.meta.cpi.month.split('-').reverse().join('.')} parasıyla)`, Math.round(x.fcfReported * x.infl), '1', 'Yayımlanan tutar × TÜFE katsayısı')}${field('growth', 'Reel büyüme, ilk yıllar (%)', '0', '0.5', 'Varsayım')}${field('years', 'Açık tahmin süresi (yıl)', '5', '1', '1–15')}${field('wacc', 'Reel iskonto oranı (%)', '11', '0.5', 'Varsayım')}${field('gTerm', 'Reel uç büyüme (%)', '2', '0.5', 'İskonto oranından küçük olmalı')}</form>`;
   }
   return html + `<div id="valOut" aria-live="polite"></div>`;
 }
@@ -2917,6 +2927,7 @@ function visible() {
 // Price line column (pspk): weekly closes from prices/<code>.json, fetched only when a row comes near the screen,
 // then kept (PSK). No series or fewer than 8 weeks: a dash. Drawn like the market strip's lines.
 const PSK = {};
+const dirCls = v => v > 0 ? 'up' : v < 0 ? 'down' : '';   // green for a rise, red for a fall
 let pskIO = null;
 function pskHtml(p) {
   const pl = Columns.priceLine(p, Date.now() / 864e5);
@@ -2924,7 +2935,7 @@ function pskHtml(p) {
   if (!L || !L.parts.length) return `<span class="none" title="Haftalık fiyat serisi yok ya da 8 haftadan kısa">${DASH}</span>`;
   const day = d => new Date(d * 864e5).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' });
   const title = `Haftalık kapanış ${day(pl.from)} – ${day(pl.to)}: ${nf(2).format(pl.c[0])} → ${nf(2).format(pl.c[pl.c.length - 1])} TL${L.gaps ? `. ${L.gaps} yerde eksik hafta, çizgi orada kesik` : ''}${pl.old ? '. Seri güncel değil.' : ''}`;
-  return `<svg class="msp${pl.old ? ' old' : ''}" viewBox="0 0 72 18" width="72" height="18" role="img" aria-label="${esc(title)}" preserveAspectRatio="none"><title>${esc(title)}</title><line class="m0" x1="0" x2="72" y1="${L.y0}" y2="${L.y0}"/>${L.parts.map(x => `<polyline points="${x}"/>`).join('')}<circle cx="${L.end[0]}" cy="${L.end[1]}" r="1.6"/></svg>`;
+  return `<svg class="msp ${dirCls(pl.c[pl.c.length - 1] - pl.c[0])}${pl.old ? ' old' : ''}" viewBox="0 0 72 18" width="72" height="18" role="img" aria-label="${esc(title)}" preserveAspectRatio="none"><title>${esc(title)}</title><line class="m0" x1="0" x2="72" y1="${L.y0}" y2="${L.y0}"/>${L.parts.map(x => `<polyline points="${x}"/>`).join('')}<circle cx="${L.end[0]}" cy="${L.end[1]}" r="1.6"/></svg>`;
 }
 function pskLoad(code) {
   if (code in PSK) return;
@@ -2993,7 +3004,7 @@ function derivedRows(h) {
   return out.filter(r => r[1].some(has));
 }
 
-function barChart(title, labels, values, unitNote) {
+function barChart(title, labels, values, unitNote = '', chg = null) {
   const W = 300, H = 170, L = 64, R = 6, T = 10, B = 22;
   const present = values.filter(has);
   if (!present.length) return '';
@@ -3014,7 +3025,7 @@ function barChart(title, labels, values, unitNote) {
       : `M${x},${top}V${top + h - r}a${r},${r} 0 0 0 ${r},${r}h${bw - 2 * r}a${r},${r} 0 0 0 ${r},${-r}V${top}Z`;
     return `${lab}<rect class="hit" x="${cx - slot / 2}" y="${T}" width="${slot}" height="${H - T - B}" data-tip="${esc(labels[i] + ': ' + money(v) + ' TL')}" data-x="${cx / W}" data-y="${top / H}"></rect><path class="bar" d="${d}" fill="var(${v >= 0 ? '--pos' : '--neg'})" pointer-events="none"></path>`;
   }).join('');
-  return `<div class="chart"><h4>${esc(title)}${unitNote ? ' · ' + esc(unitNote) : ''}</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)} yıllık sütun grafiği">${grid}${bars}</svg></div>`;
+  return `<div class="chart"><h4>${esc(title)}${unitNote ? ' · ' + esc(unitNote) : ''}${has(chg) ? `<span class="cg ${dirCls(chg)}">${sPct(chg, 1)}</span>` : ''}</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)} yıllık sütun grafiği">${grid}${bars}</svg></div>`;
 }
 
 // Full statement history and the KAP summary of one company (co/<CODE>.json), loaded once.
@@ -3052,10 +3063,10 @@ function renderFile(r) {
   const waiting = r.co && !r.full;
   const h = waiting ? null : r.h, m = DATA.meta;
   const lp = livePrice(r);
-  const quote = [[lp && !lp.closed ? `Fiyat (gecikmeli, ${esc(lp.time)})` : 'Son kapanış', lp ? `${N2.format(lp.p)} TL ${chgTag(lp.chg)}` : has(r.px) ? `${N2.format(r.px)} TL ${!LIVE_PX?.prices && has(r.rt) ? chgTag(r.rt) : ''}` : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + (r.peOwn ? '<small title="Kaynak bu oranı vermiyor; piyasa değeri ÷ son 12 ay net kârı"> hesap</small>' : '') : r.peWhy === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
+  const quote = [[lp && !lp.closed ? `Fiyat (gecikmeli, ${esc(lp.time)})` : 'Son kapanış', lp ? `${N2.format(lp.p)} TL ${chgTag(lp.chg)}` : has(r.px) ? `${N2.format(r.px)} TL ${!LIVE_PX?.prices && has(r.rt) ? chgTag(r.rt) : ''}` : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + '' : r.peWhy === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2 aria-labelledby="fileCode">${starBtn(r.c)}<span id="fileCode">${esc(r.c)}</span></h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="iconbtn ws-fbtn" type="button" data-ws="focus" title="Odak: şirketi tüm genişlikte aç" aria-label="Odak: şirketi tüm genişlikte aç"><svg width="16" height="16" aria-hidden="true"><use href="#i-focus"/></svg></button><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
-    <div class="quote">${quote}</div><p class="note">${lp ? `Fiyat Yahoo Finance’tan, gecikmeli; değişim ${N2.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
+    <div class="quote">${quote}</div><p class="note">${lp ? `Fiyat Yahoo Finance’tan, gecikmeli; değişim ${N2.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.peOwn ? '. F/K bu sitede hesaplandı: piyasa değeri ÷ son 12 ayın net kârı' : r.peWhy === 'zarar' ? '. Son 12 ayda zarar olduğu için F/K yok' : ''}${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
   // Grouped panels (tabs) instead of one long column of boxes.
   const riskPanel = (h?.w ? `<div class="warn"><b>Veri uyarısı</b>${h.w.map(esc).join('<br>')}</div>` : '') + riskHtml(r) + spkHtml(r);
   const kapPanel = eventsHtml(r) + insiderHtml(r) + buybackHtml(r);
@@ -3075,29 +3086,32 @@ function renderFile(r) {
   let ozet = snap + `<div id="proBox"${has(r.px) ? ' class="hold"' : ''}></div><div id="priceBox"></div><div id="perfBox"></div>`;
   if (h) {
     const fin = h.g !== 'XI_29';
-    const yearsHere = YEARS.filter(y => h.p.includes(y));
+    const money2 = Statements.switchable(h), shownP = Statements.periods(h, moneyMode);   // no period without a single figure
+    const yearsHere = YEARS.filter(y => shownP.includes(y));
     const labs = yearsHere.map(y => y.slice(0, 4));
-    const money2 = Statements.switchable(h), series = f => { const c = Statements.column(h, f, moneyMode); return yearsHere.map(y => c[h.p.indexOf(y)] ?? null); };
-    const moneySeg = money2 ? `<div class="seg" role="group" aria-label="Tutarların parası"><button type="button" data-money="real" aria-pressed="${moneyMode === 'real'}">Bugünkü parayla</button><button type="button" data-money="filed" aria-pressed="${moneyMode === 'filed'}">Yayımlandığı gibi</button></div>` : '';
+    const series = f => { const c = Statements.column(h, f, moneyMode); return yearsHere.map(y => c[h.p.indexOf(y)] ?? null); };
+    const moneySeg = money2 ? `<div class="seg" role="group" aria-label="Tutarlar hangi parayla"><button type="button" data-money="real" aria-pressed="${moneyMode === 'real'}">${esc(periodLabel(h.p[h.p.length - 1]).split(' ')[0])} parasıyla</button><button type="button" data-money="filed" aria-pressed="${moneyMode === 'filed'}">Yayımlandığı gibi</button></div>` : '';
     const moneyNote = esc(Statements.note(h, moneyMode, periodLabel));
     if (!yearsHere.length) ozet += '<h3>Altı yılın görünümü</h3><p class="note">Yıl sonu tablosu yok; yalnızca ara dönem tabloları var.</p>';
-    else ozet += `<h3>Altı yılın görünümü</h3>${moneySeg}<div class="charts">${barChart(fin ? 'Toplam varlıklar' : 'Hasılat', labs, series(fin ? 'assets' : 'revenue'))}${barChart('Net kâr (ana ortaklık)', labs, series('netIncome'))}${barChart('Özkaynaklar', labs, series('equity'))}</div>
-      <p class="note">Yıl sonu tutarları, TL. Her grafiğin ekseni ayrıdır. ${moneyNote}</p>`;
+    else ozet += `<h3>Altı yılın görünümü</h3>${moneySeg}<div class="charts">${[[fin ? 'Toplam varlıklar' : 'Hasılat', fin ? 'assets' : 'revenue'], ['Net kâr (ana ortaklık)', 'netIncome'], ['Özkaynaklar', 'equity']].map(([t, f]) => barChart(t, labs, series(f), '', yearsHere.length > 1 && (moneyMode === 'real' || !money2) ? growthOf(r, f, yearsHere[yearsHere.length - 2], yearsHere[yearsHere.length - 1]) : null)).join('')}</div>
+      <p class="note">Yıl sonu tutarları, TL. Her grafiğin ekseni ayrıdır; yüzde, son yılın bir önceki yıla göre değişimidir. ${moneyNote}</p>`;
 
     const stored = ANALYSES[r.c];
     ozet += `<h3>Yapay zekâ analizi</h3><div class="ai">${LIVE ? `<div class="ai-bar"><button class="primary" id="aiBtn" type="button">${stored ? 'Claude ile yeniden analiz et' : 'Bu şirketi analiz et'}</button><span class="note" style="margin:0">Yalnızca bu dosyadaki rakamlar kullanılır.</span></div>` : ''}<div class="ai-out" id="aiOut"${stored ? '' : ' hidden'}></div>${stored || LIVE ? '' : '<p class="note" style="margin:0">Bu şirket için hazır analiz henüz yok. Analizler piyasa değeri sırasıyla ekleniyor.</p>'}<div class="ai-foot">${stored ? `<span title="Model: ${esc(stored.model.replace(':free', ''))}">Hazır analiz</span> · ${new Date(stored.generatedAt).toLocaleDateString('tr-TR')} · ` : ''}Yapay zekâ üretimidir, hata içerebilir. Rakamları aşağıdaki tabloyla karşılaştırın. Yatırım tavsiyesi değildir.</div></div>`;
 
-    const headCols = h.p.map(p => `<th>${esc(periodLabel(p))}</th>`).join('');
+    const at = shownP.map(p => h.p.indexOf(p)), pick = xs => at.map(i => xs[i]);
+    const fig = moneyMode === 'real' && money2 ? N0 : N1;   // figures carried by an index are not exact to a decimal
+    const headCols = shownP.map(p => `<th>${esc(periodLabel(p))}</th>`).join('');
     let seenIncome = false;
     const body = FIELDS.filter(([f]) => h.v[f]?.some(has)).map(([f, label]) => {
       const sep = !seenIncome && FIELDS.findIndex(x => x[0] === f) >= FIELDS.findIndex(x => x[0] === FIRST_INCOME);
       if (sep) seenIncome = true;
-      return `<tr${sep ? ' class="sep"' : ''}><td>${label}</td>${Statements.column(h, f, moneyMode).map(x => `<td>${cell(x, v => N1.format(v))}</td>`).join('')}</tr>`;
+      return `<tr${sep ? ' class="sep"' : ''}><td>${label}</td>${pick(Statements.column(h, f, moneyMode)).map(x => `<td>${cell(x, v => fig.format(v))}</td>`).join('')}</tr>`;
     }).join('');
     const shownH = moneyMode === 'real' && money2 ? { ...h, v: Object.fromEntries(Object.keys(h.v).map(f => [f, Statements.column(h, f, 'real')])) } : h;
-    const derived = derivedRows(shownH).map(([label, vals, f], i) => `<tr class="derived${i ? '' : ' sep'}"><td>${label}</td>${vals.map(v => `<td>${cell(v, f === money ? (x => N1.format(x)) : f)}</td>`).join('')}</tr>`).join('');
-    html += `<h3>Mali tablo geçmişi</h3>${moneySeg}<div class="scroll"><table class="ledger"><thead><tr><th>Milyon TL</th>${headCols}</tr></thead><tbody>${body}${derived}</tbody></table></div>
-      <p class="note">${esc(h.basis)}. ${moneyNote} Ara dönem (6A, 9A) gelir ve nakit akışı kalemleri yılbaşından itibaren kümülatiftir. Eğik satırlar bu sayfada hesaplanmıştır. Kaynak: ${h.kap?.length ? `KAP finansal rapor bildirimleri (${h.kap.map(periodLabel).join(', ')})${h.o === 'kap' ? '' : '; ötekiler '}` : ''}${h.o === 'kap' ? '' : `<a href="${esc(h.src)}" target="_blank" rel="noreferrer">İş Yatırım şirket kartı ↗</a>`}${provNote(h.prov)}</p>`;
+    const derived = derivedRows(shownH).map(([label, vals, f], i) => `<tr class="derived${i ? '' : ' sep'}"><td>${label}</td>${pick(vals).map(v => `<td>${cell(v, f === money ? (x => fig.format(x)) : f)}</td>`).join('')}</tr>`).join('');
+    html += `<h3>Mali tablo geçmişi</h3>${moneySeg}<p class="note money">${moneyNote}</p><div class="scroll"><table class="ledger"><thead><tr><th>Milyon TL${money2 ? `<small> · ${moneyMode === 'real' ? esc(periodLabel(h.p[h.p.length - 1]).split(' ')[0]) + ' parasıyla' : 'yayımlandığı gibi'}</small>` : ''}</th>${headCols}</tr></thead><tbody>${body}${derived}</tbody></table></div>
+      <p class="note">Ara dönem (6A, 9A) gelir ve nakit akışı kalemleri yılbaşından itibaren kümülatiftir. Eğik satırlar bu sayfada hesaplanmıştır.</p><p class="note">Kaynak (${esc(h.basis)}): ${h.kap?.length ? `KAP finansal rapor bildirimleri (${h.kap.map(periodLabel).join(', ')})${h.o === 'kap' ? '' : '; ötekiler '}` : ''}${h.o === 'kap' ? '' : `<a href="${esc(h.src)}" target="_blank" rel="noreferrer">İş Yatırım şirket kartı ↗</a>`}${provNote(h.prov)}</p>`;
   } else {
     html += `<h3>Mali tablo geçmişi</h3><p class="note">${waiting ? (r.detailFailed ? 'Mali tablo geçmişi yüklenemedi; bağlantıyı kontrol edip şirketi yeniden açın.' : 'Mali tablo geçmişi yükleniyor…') : `Bu şirket için geçmiş mali tablo bulunamadı. Kaynakta tablo yok ya da bilanço toplamı tutmuyor.`}</p>`;
   }
@@ -3559,7 +3573,7 @@ function drawIntraday(sess, r, spans, alarms) {
   const seg = (spans ? `<div class="seg" role="group" aria-label="Grafik aralığı">${spans.map(([k, t]) => `<button type="button" data-span="${k}" aria-pressed="${k === 'g'}">${t}</button>`).join('')}</div> ` : '');
   const last = cs[n - 1], first = base ? (cs[0] / base - 1) * 100 : null, chg = base ? (last / base - 1) * 100 : null;
   const dayLabel = isToday ? 'Bugün' : sess.day.split('-').reverse().join('.');
-  box.innerHTML = `<h3>Fiyat, seans içi · ${dayLabel}</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Seans içi 5 dakikalık fiyat grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(m1)},${H - B}L${x(m0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${isToday ? 'Bugünün seansı' : esc(dayLabel) + ' seansı'}, 5 dakikalık barlar (${n} bar, ${esc(bars[0][0])}–${esc(bars[n - 1][0])}); Yahoo'nun intraday verisi, yaklaşık 15 dakika gecikmeli. Kesikli çizgi ${isToday ? 'son kapanış' : 'önceki seansın son fiyatı'} ${base ? N2.format(base) + ' TL' : '—'}; son bar ${N2.format(last)} TL${has(chg) ? ` (<span class="num ${chg >= 0 ? 'up' : 'down'}">${sPct(chg, 2)}</span>${has(first) ? `, açılışta ${sPct(first, 2)}` : ''})` : ''}.${al.length ? ` Kesikli mavi ${al.length > 1 ? 'çizgiler' : 'çizgi'} bu tarayıcıda kurduğunuz fiyat ${al.length > 1 ? 'alarmlarıdır' : 'alarmıdır'}.` : ''}${away ? ` ${away} alarm grafiğin aralığından uzak olduğu için çizilmedi.` : ''} Sayfayı yenileyin: fiyat dosyası günde birkaç kez güncellenir.</p>`;
+  box.innerHTML = `<h3>Fiyat, seans içi · ${dayLabel}</h3>${seg}<div class="price ${dirCls(has(chg) ? chg : last - cs[0])}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Seans içi 5 dakikalık fiyat grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(m1)},${H - B}L${x(m0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${isToday ? 'Bugünün seansı' : esc(dayLabel) + ' seansı'}, 5 dakikalık barlar (${n} bar, ${esc(bars[0][0])}–${esc(bars[n - 1][0])}); Yahoo'nun intraday verisi, yaklaşık 15 dakika gecikmeli. Kesikli çizgi ${isToday ? 'son kapanış' : 'önceki seansın son fiyatı'} ${base ? N2.format(base) + ' TL' : '—'}; son bar ${N2.format(last)} TL${has(chg) ? ` (<span class="num ${chg >= 0 ? 'up' : 'down'}">${sPct(chg, 2)}</span>${has(first) ? `, açılışta ${sPct(first, 2)}` : ''})` : ''}.${al.length ? ` Kesikli mavi ${al.length > 1 ? 'çizgiler' : 'çizgi'} bu tarayıcıda kurduğunuz fiyat ${al.length > 1 ? 'alarmlarıdır' : 'alarmıdır'}.` : ''}${away ? ` ${away} alarm grafiğin aralığından uzak olduğu için çizilmedi.` : ''} Sayfayı yenileyin: fiyat dosyası günde birkaç kez güncellenir.</p>`;
   const wrap = box.querySelector('.price'), svg = wrap.querySelector('svg'), cross = svg.querySelector('.cross'), dot = svg.querySelector('.dot');
   let tipEl = null;
   const hide = () => { cross.setAttribute('hidden', ''); dot.setAttribute('hidden', ''); tipEl?.remove(); tipEl = null; };
@@ -3597,7 +3611,7 @@ function drawPrice(p, mode = 'tl', modes = false, o = {}) {
   if (vol) {
     const band = (H - T - B) * 0.2, bw = Math.max(1, (W - L - R) / n * 0.7);
     // Missing volume is drawn as no bar (never a zero-height stand-in).
-    ticks += `<g class="vol">${vol.map((v, i) => has(v) && v > 0 ? `<rect x="${(x(p.d[i]) - bw / 2).toFixed(1)}" y="${(H - B - v / vmax * band).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v / vmax * band).toFixed(1)}"></rect>` : '').join('')}</g>`;
+    ticks += `<g class="vol">${vol.map((v, i) => has(v) && v > 0 ? `<rect class="${i && has(p.c[i]) && has(p.c[i - 1]) ? (p.c[i] > p.c[i - 1] ? 'vu' : p.c[i] < p.c[i - 1] ? 'vd' : '') : ''}" x="${(x(p.d[i]) - bw / 2).toFixed(1)}" y="${(H - B - v / vmax * band).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v / vmax * band).toFixed(1)}"></rect>` : '').join('')}</g>`;
   }
   const k0 = p.brk && p.brk.d > d0 ? Math.max(0, p.d.findIndex(d => d >= p.brk.d)) : 0;   // no change across a break
   const change = (p.c[n - 1] / p.c[k0] - 1) * 100;
@@ -3608,8 +3622,8 @@ function drawPrice(p, mode = 'tl', modes = false, o = {}) {
   const awayNote = away ? ` ${away} alarm grafiğin aralığından uzak olduğu için çizilmedi.` : '';
   const months = Math.max(1, Math.round((d1 - d0) / 30.4));
   const unit = mode === 'usd' ? 'Dolar cinsinden haftalık kapanış.' : mode === 'rel' ? "BIST 100'e göre, başlangıç = 100. 100'ün üstü endeksten iyi, altı kötü." : 'Haftalık kapanış, TL.';
-  if (o.daily) box.innerHTML = `<h3>Fiyat, son ${months} ay</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Günlük kapanış fiyatı grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(d1)},${H - B}L${x(d0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">Günlük kapanış, TL: son ${n} seans, son çubuk ${date(d1).toLocaleDateString('tr-TR')}. Temettü ve enflasyon düzeltmesi yok.${vol ? ` Gri çubuklar günlük hacim (adet); en yüksek ${volFmt(vmax)}${vol.some(v => !has(v)) ? ', hacmi gelmeyen günlerde çubuk yok' : ''}.` : ''} Bir günde %25'ten büyük bir hareket (düzeltilmemiş bölünme izi) varsa seri o günden başlar; son kapanış İş Yatırım kapanışıyla en çok %3 farkla doğrulanır. İlk noktadan son kapanışa değişim <span class="num">${sPct(change, Math.abs(change) < 10 ? 1 : 0)}</span> (nominal).${alarmNote}${awayNote} Kaynak: Yahoo Finance günlük çubukları (Smart money sekmesiyle aynı).</p>`;
-  else box.innerHTML = `<h3>Fiyat, son ${Math.max(1, Math.round((d1 - d0) / 365))} yıl</h3>${seg}<div class="price"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Haftalık kapanış fiyatı grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(d1)},${H - B}L${x(d0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${unit} Bölünmelere göre düzeltilmiş; temettü ve enflasyon düzeltmesi yok. ${k0 ? esc(brkText(p.brk)) + ' Kesikli çizgi o haftayı gösterir. ' + date(p.d[k0]).toLocaleDateString('tr-TR') + ' kapanışından' : 'İlk noktadan'} son kapanışa değişim <span class="num">${sPct(change, Math.abs(change) < 10 ? 1 : 0)}</span>${mode === 'tl' ? ' (nominal)' : ''}. ${p.adj?.length ? ` ${p.adj.map(x => `${date(x.day).toLocaleDateString('tr-TR')} öncesi fiyatlar KAP'ta açıklanan bedelsiz artırım oranına göre düzeltildi`).join('; ')}.` : ''}${p.cut ? ` ${date(p.cut).toLocaleDateString('tr-TR')} öncesi gösterilmiyor: o hafta kaynakta düzeltilmemiş bir bölünme ya da bedelsiz artırım izi var.` : ''} Kaynak: Yahoo Finance; son fiyat İş Yatırım kapanışıyla karşılaştırılarak doğrulanır.${alarmNote}${awayNote}</p>`;
+  if (o.daily) box.innerHTML = `<h3>Fiyat, son ${months} ay</h3>${seg}<div class="price ${dirCls(change)}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Günlük kapanış fiyatı grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(d1)},${H - B}L${x(d0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">Günlük kapanış, TL: son ${n} seans, son çubuk ${date(d1).toLocaleDateString('tr-TR')}. Temettü ve enflasyon düzeltmesi yok.${vol ? ` Alttaki çubuklar günlük hacim (adet): yeşil yükselen, kırmızı düşen gün; en yüksek ${volFmt(vmax)}${vol.some(v => !has(v)) ? ', hacmi gelmeyen günlerde çubuk yok' : ''}.` : ''} Bir günde %25'ten büyük bir hareket (düzeltilmemiş bölünme izi) varsa seri o günden başlar; son kapanış İş Yatırım kapanışıyla en çok %3 farkla doğrulanır. İlk noktadan son kapanışa değişim <span class="num">${sPct(change, Math.abs(change) < 10 ? 1 : 0)}</span> (nominal).${alarmNote}${awayNote} Kaynak: Yahoo Finance günlük çubukları (Smart money sekmesiyle aynı).</p>`;
+  else box.innerHTML = `<h3>Fiyat, son ${Math.max(1, Math.round((d1 - d0) / 365))} yıl</h3>${seg}<div class="price ${dirCls(change)}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Haftalık kapanış fiyatı grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(d1)},${H - B}L${x(d0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${unit} Bölünmelere göre düzeltilmiş; temettü ve enflasyon düzeltmesi yok. ${k0 ? esc(brkText(p.brk)) + ' Kesikli çizgi o haftayı gösterir. ' + date(p.d[k0]).toLocaleDateString('tr-TR') + ' kapanışından' : 'İlk noktadan'} son kapanışa değişim <span class="num">${sPct(change, Math.abs(change) < 10 ? 1 : 0)}</span>${mode === 'tl' ? ' (nominal)' : ''}. ${p.adj?.length ? ` ${p.adj.map(x => `${date(x.day).toLocaleDateString('tr-TR')} öncesi fiyatlar KAP'ta açıklanan bedelsiz artırım oranına göre düzeltildi`).join('; ')}.` : ''}${p.cut ? ` ${date(p.cut).toLocaleDateString('tr-TR')} öncesi gösterilmiyor: o hafta kaynakta düzeltilmemiş bir bölünme ya da bedelsiz artırım izi var.` : ''} Kaynak: Yahoo Finance; son fiyat İş Yatırım kapanışıyla karşılaştırılarak doğrulanır.${alarmNote}${awayNote}</p>`;
   const wrap = box.querySelector('.price'), svg = wrap.querySelector('svg'), cross = svg.querySelector('.cross'), dot = svg.querySelector('.dot');
   let tipEl = null;
   const hide = () => { cross.setAttribute('hidden', ''); dot.setAttribute('hidden', ''); tipEl?.remove(); tipEl = null; };
@@ -3901,8 +3915,17 @@ $('file').addEventListener('click', e => {
   const mon = e.target.closest('[data-money]');
   if (mon && selected) {
     moneyMode = mon.dataset.money; store.set('mercek.money', moneyMode);
-    const t = state.tab, y = scrollY, box = $('file').scrollTop; renderFile(selected); state.tab = t; showTab(); scrollTo(0, y); $('file').scrollTop = box;
-    $('file').querySelector(`#tab-${t} [data-money="${moneyMode}"]`)?.focus({ preventScroll: true });
+    // The same column stays in view and the switch stays where it was pressed.
+    const t = state.tab, was = mon.getBoundingClientRect().top, side = $(`tab-${t}`).querySelector('.scroll')?.scrollLeft || 0, box = $('file').scrollTop, y = scrollY;
+    renderFile(selected); state.tab = t; showTab(); scrollTo(0, y); $('file').scrollTop = box;
+    const now = $('file').querySelector(`#tab-${t} [data-money="${moneyMode}"]`), wrap = $(`tab-${t}`).querySelector('.scroll');
+    if (wrap) wrap.scrollLeft = side;
+    if (now) {
+      now.focus({ preventScroll: true });
+      const d = () => now.getBoundingClientRect().top - was;
+      if (Math.abs(d()) > 1) $('file').scrollTop += d();
+      if (Math.abs(d()) > 1) scrollBy(0, d());
+    }
     return;
   }
   const go = e.target.closest('[data-snap-tab]');

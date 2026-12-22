@@ -11,7 +11,7 @@ Borsa İstanbul'daki 607 şirketi, halka açık verilerle tek ekranda inceleyen 
 | Bölüm | İçerik |
 |---|---|
 | Hisseler | 607 şirket; süzgeçler, seçilebilir sütunlar, sektör ısı haritası, yan yana karşılaştırma |
-| Şirket dosyası | Teknik grafik ve çizim araçları, mali tablolar (yayımlandığı gibi ya da bugünkü parayla), skor kartı, düzenlenebilir değerleme, KAP olayları |
+| Şirket dosyası | Teknik grafik ve çizim araçları, mali tablolar (yayımlandığı gibi ya da son dönemin parasıyla), skor kartı, düzenlenebilir değerleme, KAP olayları |
 | Akış | Geri alımlar, yönetici ve ortak işlemleri, SPK bültenleri, devre kesiciler, kurum önerileri |
 | Araştırma | Literatür taramaları, indikatör laboratuvarı, olay çalışması, faktörler, strateji kurucu, portföy laboratuvarı |
 | [Kripto](https://mehmetciftciunipd.github.io/bist-mercek/kripto.html) | Coin listesi, canlı fiyat ve grafik, yeni coinler, kurucular |

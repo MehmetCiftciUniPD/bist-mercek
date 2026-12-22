@@ -23,7 +23,7 @@ Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirl
       asset turnover of the F-score too high. Fixed with `statement_basis.py` and `kap-statements.py` (METHODOLOGY §1).
 - [ ] A5 Ten companies lost their one-year figures to a Yahoo bad print (`source_error`: CVKMD, DITAS, FENER, KENT, KRTEK,
       MANAS, MARTI, MRGYO, SEKFK, USAK; 51 in five years). İş Yatırım's official daily closes could bridge the jump.
-- [ ] A6 List at 1440 px in Terminal mode: the Eğilim column is cut (553 px table in a 527 px pane).
+- [x] (2026-12-22) A6 List at 1440 px in Terminal mode: the Eğilim column is cut (553 px table in a 527 px pane).
 - [ ] A7 ABD on a phone: 37 px of the 680 px main menu is visible, so nine of the ten sections look absent.
 - [ ] A8 `risk-flags.json` (fund investigation list) is hand-made and dated 2026-11-11; the health check does not cover it.
 - [ ] A9 ABD and Kripto/Eğitim have not received UI 2.0 (panels, palette, snapshot, comparison; Kripto and Eğitim use a
