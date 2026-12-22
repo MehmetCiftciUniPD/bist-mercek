@@ -3273,12 +3273,13 @@ function startLiveAgent() {
   if (typeof LiveAgent === 'undefined' || !rows.length) return;
   const tickers = rows.map(r => r.c);
   const closes = Object.fromEntries(rows.map(r => [r.c, r.px]));
-  let busy = false;
+  let busy = false, failed = false;
   const tick = async () => {
-    if (busy) return;
+    if (busy) { schedule(); return; }
     busy = true;
     try {
       const p = await LiveAgent.poll(tickers, closes);
+      failed = !p;
       if (p) {
         const prevT = LIVE_PX?.agentAt || 0;
         if (Date.now() > prevT) {
@@ -3287,7 +3288,8 @@ function startLiveAgent() {
       }
     } finally { busy = false; schedule(); }
   };
-  const schedule = () => { if (LIVE_AGENT_TIMER) clearTimeout(LIVE_AGENT_TIMER); LIVE_AGENT_TIMER = setTimeout(tick, LiveAgent.intervalFor(Date.now())); };
+  // A failed poll retries in 15 s (transient network), the cadence rule applies otherwise.
+  const schedule = () => { if (LIVE_AGENT_TIMER) clearTimeout(LIVE_AGENT_TIMER); LIVE_AGENT_TIMER = setTimeout(tick, failed ? 15000 : LiveAgent.intervalFor(Date.now())); };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tick(); else schedule(); });
   tick();
 }
