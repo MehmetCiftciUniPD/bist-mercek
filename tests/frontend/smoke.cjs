@@ -18,7 +18,9 @@ function smcFixture() {
 }
 (async () => {
   const b = await chromium.launch();
-  for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
+  // The parts share nothing (each page has its own context), so they run side by side: first the two main walks, the
+  // failed request and the education page, then the accessibility views in four groups.
+  const main = async ([name, vp]) => {
     // Service workers blocked: a worker's own fetch skips page.route, so the routed test files below would not apply.
     const p = await b.newPage({ viewport: vp, serviceWorkers: 'block' });
     p.on('pageerror', e => fail(`${name}: page error ${e.message}`));
@@ -331,9 +333,10 @@ function smcFixture() {
       } catch (e) { fail(`${name}: workspace check failed (${e.message.split('\n')[0]})`); }
     }
     await p.close();
-  }
+  };
   // A failed detail request must show a message, not break the page.
   // Service workers off: a request the worker makes itself would bypass the blocked route.
+  const offline = async () => {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
   const p = await ctx.newPage();
   p.on('pageerror', e => fail(`offline detail: page error ${e.message}`));
@@ -343,10 +346,11 @@ function smcFixture() {
   await p.click('#file .tab[data-tab="file"]');
   if (!/yüklenemedi/.test(await p.locator('#file').innerText())) fail('failed detail request shows no message');
   await ctx.close();
+  };
   // Education page: indicator notes from indicators.js, read marks, a chart link (#g-KEY) opens its note.
   let axeSrc = null;
   try { axeSrc = require('fs').readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'); } catch (e) { console.log('axe-core not installed: accessibility check skipped'); }
-  for (const [name, vp] of [['education desktop', { width: 1440, height: 900 }], ['education phone', { width: 390, height: 844 }]]) {
+  const education = async ([name, vp]) => {
     const e = await b.newPage({ viewport: vp });
     e.on('pageerror', x => fail(`${name}: page error ${x.message}`));
     await e.goto(BASE + '/egitim.html#g-RSI');
@@ -370,12 +374,15 @@ function smcFixture() {
       }
     }
     await e.close();
-  }
+  };
+  await Promise.all([main(['desktop', { width: 1440, height: 900 }]), main(['phone', { width: 390, height: 844 }]), offline(),
+    education(['education desktop', { width: 1440, height: 900 }]).then(() => education(['education phone', { width: 390, height: 844 }]))]);
   // Accessibility (axe-core): every view on desktop (light) and the main ones on a phone (dark).
   // Serious and critical violations fail; moderate and minor ones are printed. Skipped when axe-core is absent.
   if (axeSrc) {
     const views = ['', '#/akis', '#/sektorler', '#/haftalik', '#/faktorler', '#/literatur', '#/indikator-lab', '#/portfoy-lab', '#/karsilastir', '#/strateji', '#/olay-calismasi', '#THYAO'];
-    for (const [name, vp, scheme, list] of [['desktop', { width: 1440, height: 900 }, 'light', views], ['phone', { width: 390, height: 844 }, 'dark', ['', '#/akis', '#/portfoy-lab', '#THYAO']]]) {
+    const wide = { width: 1440, height: 900 };
+    await Promise.all([...[0, 1, 2].map(k => ['desktop', wide, 'light', views.filter((_, i) => i % 3 === k)]), ['phone', { width: 390, height: 844 }, 'dark', ['', '#/akis', '#/portfoy-lab', '#THYAO']]].map(async ([name, vp, scheme, list]) => {
       const page = await b.newPage({ viewport: vp, colorScheme: scheme });
       for (const v of list) {
         await page.goto(BASE + '/' + v);
@@ -388,7 +395,7 @@ function smcFixture() {
         }
       }
       await page.close();
-    }
+    }));
   }
   await b.close();
   console.log(failures.length ? `${failures.length} failure(s)` : 'smoke test passed');

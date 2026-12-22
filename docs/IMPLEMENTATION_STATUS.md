@@ -1725,3 +1725,9 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - Round 2026-12-22 06:21 UTC (health only; no release): health 33/34 (CNBC-e late at the publisher); nightly run 02:52 UTC passed (1 h 24 min) and republished; live smoke passed on sw v28. Open items still blocked as at 03:21.
 - Round 2026-12-22 09:21 UTC (health only; no release): health 33/34 (CNBC-e late at the publisher); morning run 09:14 UTC in progress; open items still blocked as at 03:21.
 - Round 2026-12-22 12:21 UTC (health only; no release): health 33/34 (CNBC-e late at the publisher); morning run 09:14 UTC passed (48 min); open items still blocked as at 03:21.
+- 2026-12-22, owner's session (audit items A1–A8, A10, A11; colours). BIST releases 20261222-144919 (statements as filed, one purchasing
+  power), 20261222-145635 (colour, first version), 20261222-151446 (calmer dark theme, daily change in the list, Yahoo scale errors bridged:
+  47 of 53 agree with İş Yatırım's adjusted closes, the rest stay breaks); ABD 20261222-150256 and 20261222-151258 (green gains, phone menu
+  with all ten sections, calmer dark theme, pressed buttons marked). All checked live, no page errors. The browser test runs its parts side by
+  side: 1 min 56 s instead of about 6 min, same checks. Kripto, Eğitim and the Markov page now load IBM Plex like the other pages.
+  Next: A9 (UI 2.0 parts for ABD), A12 (bridge in the backtests, with a before/after comparison).

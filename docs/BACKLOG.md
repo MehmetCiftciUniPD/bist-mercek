@@ -29,8 +29,7 @@ Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirl
 - [x] (2026-12-22) A6 List at 1440 px in Terminal mode: the Eğilim column is cut (553 px table in a 527 px pane).
 - [x] (2026-12-22) A7 ABD on a phone: 37 px of the 680 px main menu is visible, so nine of the ten sections look absent.
 - [x] (2026-12-22) A8 `risk-flags.json` (fund investigation list) is hand-made and dated 2026-11-11; health check `riskflags` (60 days) and the compile date in the file.
-- [ ] A9 ABD and Kripto/Eğitim have not received UI 2.0 (panels, palette, snapshot, comparison; Kripto and Eğitim use a
-      different typeface).
+- [ ] A9 ABD and Kripto/Eğitim have not received UI 2.0 (panels, palette, snapshot, comparison). Done 2026-12-22: same palette and typeface on every page, ABD phone menu.
 - [x] (2026-12-22) A10 The audit table in UI_UPGRADE_STATUS.md still says "Eksik" for finished items.
 
 - [x] (2026-12-09) Indicator lab: per-indicator chart of monthly excess (cards; data from the next full run).
