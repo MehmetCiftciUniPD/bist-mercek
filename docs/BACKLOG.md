@@ -5,6 +5,28 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 
 ## Sıradaki
 
+Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirle"), in order:
+
+- [ ] A1 Statements, KRDMD: İş Yatırım's company card carries only the D class's share of the company (780.2 of
+      1,140 mn shares = 0.6844; every 2026/9 item is x0.684 of KAP). The file shows them as the company's figures, and
+      the market value covers class D only. Ratios are unaffected. `validate-sources.py` words the cause wrongly.
+- [ ] A2 Statements, 10 REITs (AGYO, AVGYO, EKGYO, HLGYO, KZBGY, OZGYO, PSGYO, RYGYO, SNGYO, TRGYO) and QUICK: the tables
+      and scores use İş Yatırım values that differ from KAP (EKGYO 9-month net income 4,285 against 2,869 mn TL on KAP's
+      own notice 1694500). Likely unconsolidated tables: every differing REIT files consolidated, all 29
+      unconsolidated filers agree; not proven. KAP outranks İş Yatırım (AGENTS.md): no ratio from the wrong basis.
+- [ ] A3 FRED inputs come back empty in CI: lab.json `rf` is null (Portföy Lab falls back to a 0% rate) and macro-lp has
+      1 shock instead of 4. `lab_data.fred` swallows the error and health has no check for it.
+- [ ] A4 P/E blank without a reason: 272 of 302 checked companies have a trailing loss (say "zarar"); 30 have a small
+      trailing profit that İş Yatırım leaves blank.
+- [ ] A5 Ten companies lost their one-year figures to a Yahoo bad print (`source_error`: CVKMD, DITAS, FENER, KENT, KRTEK,
+      MANAS, MARTI, MRGYO, SEKFK, USAK; 51 in five years). İş Yatırım's official daily closes could bridge the jump.
+- [ ] A6 List at 1440 px in Terminal mode: the Eğilim column is cut (553 px table in a 527 px pane).
+- [ ] A7 ABD on a phone: 37 px of the 680 px main menu is visible, so nine of the ten sections look absent.
+- [ ] A8 `risk-flags.json` (fund investigation list) is hand-made and dated 2026-11-11; the health check does not cover it.
+- [ ] A9 ABD and Kripto/Eğitim have not received UI 2.0 (panels, palette, snapshot, comparison; Kripto and Eğitim use a
+      different typeface).
+- [ ] A10 The audit table in UI_UPGRADE_STATUS.md still says "Eksik" for finished items.
+
 - [x] (2026-12-09) Indicator lab: per-indicator chart of monthly excess (cards; data from the next full run).
 - [x] (2026-12-08) Indicator lab: today's marks with the look-ahead verdict in
       the stock file (Quant tab); contrarian reading tested out of sample
