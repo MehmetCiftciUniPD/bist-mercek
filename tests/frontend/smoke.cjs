@@ -198,7 +198,8 @@ function smcFixture() {
       const real = await rowOf();
       await p.click('#tab-file [data-money="filed"]');
       const filed = await rowOf();
-      if (real.at(-1) !== filed.at(-1) || real.join() === filed.join()) fail(`${name}: money switch: ${real} | ${filed}`);
+      const whole = t => Math.round(+t.replace(/\./g, '').replace(',', '.').replace('−', '-'));   // carried figures have no decimals
+      if (whole(real.at(-1)) !== whole(filed.at(-1)) || real.at(-2) === filed.at(-2)) fail(`${name}: money switch: ${real} | ${filed}`);
       if (await p.evaluate(() => document.activeElement?.dataset?.money) !== 'filed') fail(`${name}: money switch loses the keyboard focus`);
       await p.click('#tab-file [data-money="real"]');
       await p.evaluate(() => { location.hash = '#THYAO'; });
