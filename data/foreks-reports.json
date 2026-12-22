@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-21T22:46+03:00",
- "asOf": "2026-12-21",
+ "generatedAt": "2026-12-22T07:06+03:00",
+ "asOf": "2026-12-22",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 2256,
+  "records": 2258,
   "ideas": 80
  },
  "validationStatus": "passed",
@@ -15,7 +15,7 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-21T22:46+03:00",
+ "fetchedAt": "2026-12-22T07:06+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
   "6b05332895131d72027e2e25": {
@@ -18198,6 +18198,22 @@
    "url": "https://www.foreks.com/haber/detay/6b29469202cc4f6e734a6626/FRKS/tr/analiz-aciga-satis-raporu-ahlatci-yatirim-21-12-26/",
    "codes": [],
    "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179786700196.278739.1507772551111578882%40ahlatciyatirim.com.tr/Aciga%2520Satis%2520Raporu%2520-%252021.12.2026.pdf"
+  },
+  "6b29f44c5623134edb2e024f": {
+   "title": "ANALİZ- Yurt İçi Piyasalarda Bugün (ÜNLÜ & Co / DAHA)",
+   "broker": "ÜNLÜ & Co / DAHA",
+   "date": "2026-12-22T06:53",
+   "url": "https://www.foreks.com/haber/detay/6b29f44c5623134edb2e024f/FRKS/tr/analiz-yurt-ici-piyasalarda-bugun-unlu-co-daha-22-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-22/40d147bbfa1a4971924335b486964372_Comment-20261222.pdf"
+  },
+  "6b29f4b45623134edb2e0250": {
+   "title": "ANALİZ- BİST100 Teknik Bülten (A1 Capital)",
+   "broker": "A1 Capital",
+   "date": "2026-12-22T06:55",
+   "url": "https://www.foreks.com/haber/detay/6b29f4b45623134edb2e0250/FRKS/tr/analiz-bist100-teknik-bulten-a1-capital-22-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-22/67943276d89f46f9930467c8362a5ca3_22ARALIKBIST100TEKNKBLTEN.PDF"
   }
  },
  "ideas": {

@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-21T22:47+03:00",
+ "generatedAt": "2026-12-22T07:06+03:00",
  "asOf": "2026-12-21",
  "sources": [
   "KAP pay geri alım bildirimleri"
@@ -17377,7 +17377,8 @@
    "kind": "islem",
    "date": "2026-12-21T17:54",
    "summary": "21.12.2026 Tarihli Pay Geri Alım İşlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1714490"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1714490",
+   "ratio": 0.03788
   },
   "1714510": {
    "codes": [
@@ -17386,7 +17387,8 @@
    "kind": "islem",
    "date": "2026-12-21T18:01",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1714510"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1714510",
+   "ratio": 7.1549
   },
   "1714524": {
    "codes": [
@@ -17395,7 +17397,8 @@
    "kind": "islem",
    "date": "2026-12-21T18:14",
    "summary": "21.12.2026 Tarihli Pay Geri Alım İşlemleri",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1714524"
+   "url": "https://www.kap.org.tr/tr/Bildirim/1714524",
+   "ratio": 1.48989
   },
   "1714526": {
    "codes": [

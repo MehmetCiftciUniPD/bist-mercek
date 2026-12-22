@@ -1,14 +1,14 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-21T22:45+03:00",
+ "generatedAt": "2026-12-22T07:02+03:00",
  "asOf": "2026-12-21",
  "sources": [
   "KAP bildirimleri (borsa dışı alımlar)"
  ],
  "coverage": {
   "records": 118,
-  "checked": 5054
+  "checked": 5001
  },
  "validationStatus": "passed",
  "methodologyVersion": "fund-transfers@1",
@@ -1872,7 +1872,6 @@
   }
  },
  "checked": [
-  "1673666",
   "1673667",
   "1673668",
   "1673670",
@@ -6871,6 +6870,7 @@
   "1714604",
   "1714605",
   "1714606",
-  "1714616"
+  "1714616",
+  "1714620"
  ]
 }
