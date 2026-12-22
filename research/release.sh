@@ -25,6 +25,7 @@ git checkout -q "$branch"
 git merge -q origin/main -m "Merge main into $branch before release" || { echo "Merge conflict: resolve on $branch, then rerun." >&2; exit 1; }
 PY=python3
 "$PY" -c "import sys" >/dev/null 2>&1 || PY=python
+export PYTHONUTF8=1
 "$PY" -m py_compile research/*.py
 "$PY" -m pytest -q tests
 node tests/frontend/valuation.test.cjs
