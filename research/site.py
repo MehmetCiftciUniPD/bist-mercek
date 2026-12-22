@@ -87,28 +87,14 @@ def last_split(splits):
 
 
 def daily_metrics(bars):
-    """52-week low and relative volume from the last year of daily bars (smc/<CODE>.json).
-
-    The weekly series gives `hi52` (the highest weekly close); the daily bars give the lowest close, which a
-    long lull can leave far above a weekly print. The range only covers the bars the file holds (about 130
-    sessions), so it is named as such on the page: 'son 52 haftanın en düşük kapanışı' would overstate it.
-
-    Relative volume is the last session's volume over the mean of the 20 sessions before it; None when the
-    last bar has no volume (the session's bar may be still being written) or fewer than 20 clean sessions come
-    before it. Never counted as zero.
-    """
-    d, c, v = bars.get('d') or [], bars.get('c') or [], bars.get('v') or []
-    out = {}
-    if len(c) >= 20 and len(d) == len(c):
-        out['lo52'] = min(c)
-    if v and len(v) == len(c) and len(v) >= 21:
-        last = v[-1]
-        window = v[-21:-1]
-        if isinstance(last, (int, float)) and last > 0 and all(isinstance(x, (int, float)) and x > 0 for x in window):
-            mean = sum(window) / len(window)
-            if mean > 0:
-                out['rv20'] = round(last / mean, 3)
-    return out
+    """Relative volume from the daily bars of smc/<CODE>.json: the last session's volume over the mean of the 20
+    sessions before it. Left out when the last bar has no volume (it may still be being written) or one of the 20
+    is missing; never counted as zero. (The bars go back to 1999, so no 52-week figure is taken from them here:
+    `lo52` comes from the same weekly closes as `hi52`.)"""
+    c, v = bars.get('c') or [], bars.get('v') or []
+    if len(v) < 21 or len(v) != len(c) or not all(isinstance(x, (int, float)) and x > 0 for x in v[-21:]):
+        return {}
+    return {'rv20': round(v[-1] / (sum(v[-21:-1]) / 20), 3)}
 
 
 def price_breaks(weekly):
@@ -324,9 +310,7 @@ def companies():
             row['sc'] = card
         if code in smc:
             row['smc'] = smc[code]
-        # Daily-bar measures for the list: the lowest close of the bars on file and the last session's
-        # volume against the 20 before it (smc/<CODE>.json). Absent file or measure: the field stays out,
-        # and the page shows an em dash rather than a zero.
+        # Relative volume for the list (smc/<CODE>.json); absent file or measure: the field stays out.
         smc_path = smc_dir / f'{code}.json'
         if smc_path.exists():
             try:
@@ -357,8 +341,8 @@ def companies():
         if series:
             last = series['d'][-1]
             year = [(d, c) for d, c in zip(series['d'], series['c']) if d > last - 365]
-            if len(year) >= 40 and not (brk and year[0][0] < brk['d']):   # no 52-week high across a break
-                row['hi52'] = max(c for _, c in year)
+            if len(year) >= 40 and not (brk and year[0][0] < brk['d']):   # no 52-week range across a break
+                row['hi52'], row['lo52'] = max(c for _, c in year), min(c for _, c in year)
             if marks:
                 perf = performance(series, marks, brk)
                 if perf:

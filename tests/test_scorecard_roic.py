@@ -15,25 +15,25 @@ def period(sc, **kw):
 
 def test_invested_capital_is_equity_plus_debt_less_cash(scorecard):
     # 400 + 100 + 100 - 100 = 500; tax 25% -> 100 x 0.75 / 500 = 0.15
-    roic, source = scorecard.return_on_capital(period(scorecard), None)
+    roic, source = scorecard.return_on_capital(period(scorecard))
     assert roic == 0.15 and source == 'effective'
 
 
-def test_tax_rate_is_read_over_the_trailing_twelve_months(scorecard):
-    before = period(scorecard, pretax=80.0, netIncome=60.0)
-    now = period(scorecard, pretax=80.0, netIncome=100.0)   # this period alone: a negative rate (reads as 0% tax)
-    roic, source = scorecard.return_on_capital(now, before)
-    # combined 160 pretax, 160 net -> 0% rate; without the year-earlier period it is also 0% here
-    assert source == 'effective' and roic == pytest.approx(100.0 / 500.0)
+def test_tax_rate_is_the_period_s_own_and_ebit_is_scaled(scorecard):
+    # nine months: EBIT x 12/9; the tax rate is a ratio of the same nine months, no other period enters
+    roic, source = scorecard.return_on_capital(period(scorecard, pretax=80.0, netIncome=40.0), lambda v: v * 12 / 9)
+    assert source == 'effective' and roic == pytest.approx(100.0 * 12 / 9 * 0.5 / 500.0, abs=1e-4)
+    # a deferred-tax gain (net above pretax) reads as no tax, not as a negative one
+    assert scorecard.return_on_capital(period(scorecard, netIncome=100.0)) == (0.2, 'effective')
 
 
 def test_loss_making_period_falls_back_to_the_statutory_rate(scorecard):
-    roic, source = scorecard.return_on_capital(period(scorecard, pretax=-10.0, netIncome=-20.0), None)
+    roic, source = scorecard.return_on_capital(period(scorecard, pretax=-10.0, netIncome=-20.0))
     assert source == 'statutory' and roic == pytest.approx(100.0 * 0.75 / 500.0)
 
 
 def test_missing_inputs_give_no_ratio(scorecard):
-    assert scorecard.return_on_capital(period(scorecard, equity=None, shortDebt=None, longDebt=None, cash=None), None) == (None, None)
-    assert scorecard.return_on_capital(period(scorecard, operating=None), None) == (None, None)
+    assert scorecard.return_on_capital(period(scorecard, equity=None, shortDebt=None, longDebt=None, cash=None)) == (None, None)
+    assert scorecard.return_on_capital(period(scorecard, operating=None)) == (None, None)
     # negative invested capital: no ratio rather than a meaningless sign
-    assert scorecard.return_on_capital(period(scorecard, equity=-500.0), None) == (None, None)
+    assert scorecard.return_on_capital(period(scorecard, equity=-500.0)) == (None, None)

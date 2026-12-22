@@ -2,6 +2,13 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-22 · Claude Code · Review of the screener metrics and the bridged trim (A12)
+- `smc/<CODE>.json` bars are the full daily history (up to 6,800 bars, from 1999), not 130 sessions: never take a windowed figure from
+  them without cutting by date. `lo52` now comes from the weekly closes, beside `hi52`, with the same break guard.
+- `price_checks.load_flags()` returns every flagged day of a share (a list), and `trim` starts the series at the last one that is not
+  bridged. Checking the last flag alone lets older jumps back in; `test_no_flagged_break_is_left_in_the_trimmed_published_series` guards it.
+- `return_on_capital(now, scale)`: the tax rate is the period's own. Adding the year-earlier nine months is not a trailing twelve months.
+
 ## 2026-12-21 · Claude Code · UI 2.0 Phase 4: research snapshot
 - `snapshot.js` reads row fields only (`sc`, `q`, `perf`, `hi52`, `rep.first`, `ev_dividends`, `cb`, `br.isy`, `dc`);
   page.html computes sector medians once (`SNAP_MED`, `Snapshot.sectorMedians(rows)`) and inserts the block before

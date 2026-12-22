@@ -1,4 +1,4 @@
-"""Daily-bar measures for the list: the lowest close on file and the last session's relative volume."""
+"""Relative volume of the list, from the daily bars (site.daily_metrics)."""
 import pytest
 
 
@@ -11,10 +11,9 @@ def bars(c, v=None, d=None):
     return {'d': d if d is not None else list(range(len(c))), 'c': list(c), **({'v': list(v)} if v is not None else {})}
 
 
-def test_low_is_the_lowest_close_on_file(site):
-    assert site.daily_metrics(bars(list(range(100, 130))))['lo52'] == 100
-    # fewer than 20 bars: no 52-week figure rather than a claim from a handful
-    assert site.daily_metrics(bars([5, 6, 7])) == {}
+def test_no_52_week_figure_from_bars_that_go_back_decades(site):
+    # smc/<CODE>.json holds up to 6,800 bars (ASELS: 0.02 TL in 1999): a minimum over them is not a 52-week low.
+    assert 'lo52' not in site.daily_metrics(bars([0.02] * 5000 + [226.0] * 250, [10] * 5250))
 
 
 def test_relative_volume_is_last_over_the_20_before_it(site):
@@ -36,4 +35,4 @@ def test_missing_volume_is_left_out_not_zero(site):
 
 
 def test_no_volume_series_leaves_relative_volume_out(site):
-    assert site.daily_metrics(bars(list(range(25)))) == {'lo52': 0}
+    assert site.daily_metrics(bars(list(range(25)))) == {}

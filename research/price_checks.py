@@ -184,10 +184,17 @@ def flagged(anomalies):
 
 
 def load_flags(path=OUT):
+    """{code: every flagged day, oldest first} of price-anomalies.json ({} without the file)."""
     if not path.exists():
         return {}
-    doc = json.loads(path.read_text())
-    return {c: v['since'] for c, v in doc.get('companies', {}).items() if v.get('since') is not None}
+    out = {}
+    for code, v in json.loads(path.read_text()).get('companies', {}).items():
+        days = {m['d'] for m in v.get('moves', []) if m['kind'] in FLAG}
+        if v.get('since') is not None:
+            days.add(v['since'])
+        if days:
+            out[code] = sorted(days)
+    return out
 
 
 def weekly_breaks(series, moves, confirm=0.2):
@@ -279,29 +286,26 @@ def adjusted_splits(series, splits, breaks):
 
 
 def trim(series, flags):
-    """Series dict with each flagged share starting at its last flagged day (that day's close is kept
-    as the first point, so the move into it is not a return). Unflagged shares are unchanged.
+    """Series dict with each flagged share starting at its last flagged day that is not bridged (that day's close
+    is kept as the first point, so the move into it is not a return). Unflagged shares are unchanged.
 
-    A share whose flagged day was bridged (price_checks.bridge: Yahoo's scale error, corrected by the official
-    close of the day; recorded in the series' 'brg' [[week, factor]]) keeps its earlier history: the week the
-    bridge fixed no longer breaks a window that starts before it. Only a share whose break is *not* in 'brg' is
-    still cut at its flag day, the same rule as before. Nothing else about the series changes (A12).
-    """
+    `flags` is load_flags(): every flagged day of a share (a single day is accepted too). A flagged day is bridged
+    when the first close at or after it is a week in the series' own 'brg' (bridge(): Yahoo's scale error corrected
+    with the official return). Every flag counts, not only the last: a share whose last flag is bridged but which
+    has an older, unbridged one (FENER 2024-12, HEKTS 2022-10) still starts at that one. Daily series carry no
+    'brg' and are cut at the last flag."""
     out = {}
     for code, s in series.items():
-        since = flags.get(code)
-        if since is None:
-            out[code] = s
-            continue
-        bridged = {b[0] for b in s.get('brg') or [] if isinstance(b, (list, tuple)) and b}
-        # The first weekly close at or after a flagged day is where the break shows; if it is in 'brg' the
-        # flag is bridged and the history before it can be used.
-        k0 = next((i for i, d in enumerate(s['d']) if d >= since), len(s['d']))
-        if k0 < len(s['d']) and s['d'][k0] in bridged:
-            out[code] = s
-            continue
-        out[code] = {key: (v[k0:] if isinstance(v, list) and len(v) == len(s['d']) and key not in ('splits', 'divs') else v)
-                     for key, v in s.items()}
+        days = flags.get(code)
+        days = [] if days is None else [days] if isinstance(days, (int, float)) else days
+        bridged = {b[0] for b in s.get('brg') or []}
+        k = 0
+        for since in days:
+            i = next((i for i, d in enumerate(s['d']) if d >= since), len(s['d']))
+            if i == len(s['d']) or s['d'][i] not in bridged:
+                k = max(k, i)
+        out[code] = s if not k else {key: (v[k:] if isinstance(v, list) and len(v) == len(s['d']) and key not in ('splits', 'divs', 'brg') else v)
+                                     for key, v in s.items()}
     return out
 
 

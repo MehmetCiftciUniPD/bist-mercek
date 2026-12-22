@@ -137,33 +137,21 @@ def altman(now, k=1):
             'x': [r(x1), r(x2), r(x3), r(x4)]}
 
 
-def return_on_capital(now, before, scale=lambda v: v):
-    """(roic, rate_source) for one period and its year-earlier match (or None).
+def return_on_capital(now, scale=lambda v: v):
+    """(roic, rate_source) for one period: EBIT x (1 - tax) / (equity + interest-bearing debt - cash).
 
-    EBIT x (1 - tax) / invested capital, invested capital being equity plus interest-bearing debt less cash.
-    The effective tax rate is (pretax - net income) / pretax over the trailing twelve months when a year-earlier
-    period is given, else this period alone; a negative rate reads as zero (a deferred-tax gain), a rate over
-    100% or a loss-making period falls back to the statutory 25% and says so ('statutory'). Missing inputs give
-    (None, None) rather than a guessed ratio.
-    """
+    The tax rate is that period's own (pretax - net income) / pretax, the period the EBIT comes from. A negative
+    rate reads as zero (a deferred-tax gain); a loss before tax or a rate over 100% falls back to the statutory 25%
+    and says so ('statutory'). `scale` turns the period's EBIT into a yearly figure. Missing inputs give
+    (None, None) rather than a guessed ratio."""
     ebit = scale(now.operating)
     invested = add(now.equity, now.shortDebt, now.longDebt, -now.cash if num(now.cash) else None)
-    pretax, net = now.pretax, now.netIncome
-    if before and num(before.pretax) and num(before.netIncome):
-        pretax = add(pretax, before.pretax)
-        net = add(net, before.netIncome)
-    rate, source = None, None
-    if num(pretax) and num(net) and pretax > 0:
-        r0 = (pretax - net) / pretax
-        if r0 <= 1:
-            rate, source = max(0.0, r0), 'effective'
-    if rate is None:
-        rate, source = STATUTORY_TAX, 'statutory'
-    if num(ebit) and num(invested) and invested > 0:
-        value = ratio(ebit * (1 - rate), invested)
-        if num(value):
-            return r(value), source
-    return None, None
+    if not num(ebit) or not num(invested) or invested <= 0:
+        return None, None
+    rate, source = STATUTORY_TAX, 'statutory'
+    if num(now.pretax) and num(now.netIncome) and now.pretax > 0 and now.netIncome >= 0:
+        rate, source = max(0.0, (now.pretax - now.netIncome) / now.pretax), 'effective'
+    return r(ebit * (1 - rate) / invested), source
 
 
 def dupont(now, k=1):
@@ -249,7 +237,7 @@ def main():
             # Return on invested capital in the common form: EBIT x (1 - tax) / invested capital, the
             # calculation in return_on_capital() above. Greenblatt's roc (net working capital + fixed assets) is
             # a different measure and keeps its own field.
-            roic, roic_tax = return_on_capital(now, before, scale)
+            roic, roic_tax = return_on_capital(now, scale)
             if num(roic):
                 card['roic'] = roic
                 if roic_tax == 'statutory':

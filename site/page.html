@@ -2824,7 +2824,7 @@ const COLDEF = {
   rel: [r => x100(r.perf?.rel), r => pctCell(x100(r.perf?.rel))],
   dd: [r => drawdown(r), r => has(drawdown(r)) ? `<span class="num${drawdown(r) <= -30 ? ' neg' : ''}">${sPct(drawdown(r), 0).replace('+', '')}</span>` : DASH],
   lo52: [r => r.lo52 ?? null, r => numCell(r.lo52, x => N2.format(x))],
-  rv20: [r => r.rv20 ?? null, r => has(r.rv20) ? `<span class="num${r.rv20 >= 2 ? ' neg' : ''}">${N1.format(r.rv20)}×</span>` : DASH],
+  rv20: [r => r.rv20 ?? null, r => has(r.rv20) ? `<span class="num">${N1.format(r.rv20)}×</span>` : DASH],
   smcT: [r => r.smc ? r.smc.trend : null, r => trendPill(r.smc)],
   smcZ: [r => r.smc?.zone || null, r => r.smc?.zone ? ({ premium: 'Premium', discount: 'İndirim', eq: 'Denge' })[r.smc.zone] || DASH : DASH],
   mc: [r => r.mc, r => cell(r.mc)],
@@ -3746,7 +3746,7 @@ function scoreHtml(r) {
       ${tile('Net borç / FAVÖK', has(lev.ratio) ? N2.format(lev.ratio) + '×' : '—', levBand, 'Bantlar gayriresmî pratik kuraldır')}
       ${tile('Greenblatt sırası', m.rank ? `${m.rank} / ${m.of}` : '—', m.rank ? pill(m.rank <= m.of * 0.2 ? 'good' : '', m.rank <= m.of * 0.2 ? '▲ İlk %20' : `İlk %${Math.ceil(m.rank / m.of * 100)}`) : '', 'Kazanç verimi + sermaye getirisi')}
       ${tile('ROIC', has(sc.roic) ? pct100(sc.roic) : '—', sc.roic != null && sc.roic > 0.15 ? pill('good', '▲ Yüksek getiri') : '', sc.roicTax === 'statutory' ? 'NOPAT / yatırılan sermaye; vergi oranı okunamadığı için %25 yasal oran kullanıldı' : 'NOPAT / yatırılan sermaye (özkaynak + finansal borç − nakit)')}
-      ${tile('Serbest nakit akışı verimi', has(sc.fcfYield) ? pct100(sc.fcfYield) : '—', '', 'Son dönemin FCF’si ÷ güncel piyasa değeri')}
+      ${tile('Serbest nakit akışı verimi', has(sc.fcfYield) ? pct100(sc.fcfYield) : '—', '', 'Yıllığa çevrilmiş serbest nakit akışı ÷ güncel piyasa değeri')}
     </div>`;
     if (f?.items) {
       html += `<h3>Piotroski F-Skor: ${f.score} / ${f.n}</h3><div class="scroll"><table class="ledger"><thead><tr><th>Ölçüt</th><th>${esc(periodLabel(sc.year))}</th><th>${esc(periodLabel(sc.prev))}</th><th class="l">Sonuç</th></tr></thead><tbody>${f.items.map(i => {

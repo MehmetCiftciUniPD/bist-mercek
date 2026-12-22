@@ -53,6 +53,10 @@ signal; nothing is estimated silently; results that use estimates say how many.
 - **Scorecard basis.** `scorecard.py` uses the newest annual or trailing basis per company and
   never a basis more than 12 months older than the newest period.
 
+ROIC (`scorecard.return_on_capital`, industrial template only): EBIT, turned into a yearly figure for a nine-month period, × (1 − tax) ÷
+(equity + interest-bearing debt − cash). Tax is the same period's (pretax − net income) / pretax, zero for a negative rate; after a loss or
+with a rate above 100% it is the statutory 25%, and the page says so. Net income is the parent's share, so minorities count as tax.
+
 ## 2. Point in time
 
 - **Shares outstanding.** `share-history.py` reads paid-in capital (1 TL nominal per share) per
@@ -159,6 +163,10 @@ signal; nothing is estimated silently; results that use estimates say how many.
   high while further below the traded high.
 - The browser strategy builder (`site/static/strategy.js`) uses weekly closes with the same
   rule: a signal at a week's close fills at the next week's close.
+
+Weekly series start at the last flagged jump that is not bridged (`price_checks.trim`): a week in which only Yahoo's scale was wrong, and
+which was corrected with İş Yatırım's official return, does not cut a share's history; any other flagged move does. Daily series are not
+bridged and start at the last flag. The 52-week high and low are weekly closes of the last 365 days, and are left out across a break.
 
 ## 4. Statistical inference
 
