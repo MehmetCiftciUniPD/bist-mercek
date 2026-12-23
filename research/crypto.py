@@ -274,6 +274,64 @@ def check_bars(df):
     return df
 
 
+SAMPLE, MIN_DAYS, MIN_RANGE = 2, 20, 0.03   # coins read per exchange; days they need; usual high-low range that makes a mix-up visible
+BODY_GAP, WICK_GAP = 0.10, 0.25             # largest median difference, as a share of that range: open and close, high and low
+
+
+def daily_from(rows):
+    """{UTC day number: [open, high, low, close]} of CoinGecko's 4-hour candles ([close time ms, o, h, l, c]); full days only."""
+    days = {}
+    for t, o, h, l, c in rows:
+        days.setdefault((int(t) - 1) // 86400000, []).append((t, o, h, l, c))
+    out = {}
+    for day, bars in days.items():
+        if len(bars) == 6:
+            bars.sort()
+            out[day] = [bars[0][1], max(b[2] for b in bars), min(b[3] for b in bars), bars[-1][4]]
+    return out
+
+
+def column_gaps(df, rows):
+    """Median difference of open, high, low and close from CoinGecko's own candles, as shares of the usual daily range;
+    None with fewer than MIN_DAYS common days. Measured 2026-12-23 on 11 coins with a range above MIN_RANGE or near it:
+    at most 0.05 for open and close and 0.13 for high and low when read rightly; KuCoin's swap gave 0.19 and more for
+    the close, Gate's mix-up about 1 for the high. The 7- and 30-day changes cannot tell a one-day shift (1.9% against 2.0%)."""
+    theirs = daily_from(rows)
+    own = {int(t.timestamp()) // 86400: r for t, r in zip(df.index, df[['o', 'h', 'l', 'c']].to_numpy(float))}
+    common = sorted(set(theirs) & set(own))
+    if len(common) < MIN_DAYS:
+        return None
+    a, b = np.log([theirs[d] for d in common]), np.log([own[d] for d in common])
+    span = float(np.median(a[:, 1] - a[:, 2]))
+    return [float(x) / span for x in np.median(abs(a - b), axis=0)] if span > 0 else None
+
+
+def verify(coins, frames, fetch=None, pause=6):
+    """{exchange: {ok, coins, gaps}}: the largest coins of each exchange against CoinGecko's candles. ok is False when every
+    coin read disagrees (one alone may be a thin market), None when CoinGecko gave nothing to compare with."""
+    fetch = fetch or (lambda cid: get(f'{GECKO}/coins/{cid}/ohlc?vs_currency=usd&days=30'))
+    out = {}
+    for c in coins:
+        df, seen = frames.get(c['sym']), out.setdefault(c['exchange'], dict(ok=None, coins=[], gaps=[]))
+        if df is None or len(seen['coins']) >= SAMPLE or len(df) < 30:
+            continue
+        last = df[['o', 'h', 'l', 'c']].iloc[-30:]                 # the range whatever the columns are called: they are on trial
+        if np.log(last.max(axis=1) / last.min(axis=1)).median() < MIN_RANGE:
+            continue
+        seen['coins'].append(c['sym'])
+        try:
+            gaps = column_gaps(df, fetch(c['id']))
+        except (RuntimeError, ValueError, TypeError) as e:
+            print(f"{c['sym']}: CoinGecko mumu okunamadi ({str(e)[:60]})")
+            gaps = None
+        seen['gaps'].append(gaps and [num(g, 2) for g in gaps])
+        if gaps:
+            fits = max(gaps[0], gaps[3]) <= BODY_GAP and max(gaps[1], gaps[2]) <= WICK_GAP
+            seen['ok'] = bool(seen['ok']) or fits
+        time.sleep(pause)
+    return out
+
+
 def klines(pair, today, exchange='binance'):
     rows = candles(exchange, pair)
     df = pd.DataFrame([[r[0], *map(float, r[1:6])] for r in rows], columns=['t', 'o', 'h', 'l', 'c', 'v'])
@@ -500,6 +558,11 @@ def main():
         except (RuntimeError, ValueError) as e:
             skipped[c['sym']] = 'mum verisi alınamadı: ' + str(e)[:80]
         time.sleep(.05)
+    checks = verify(coins, frames)
+    print('CoinGecko candles:', {x: v['ok'] for x, v in checks.items()})
+    for c in coins:
+        if checks[c['exchange']]['ok'] is False and frames.pop(c['sym'], None) is not None:
+            skipped[c['sym']] = f"{c['exchange']} mumları CoinGecko ile uyuşmuyor"
     btc = frames.get('BTC')
     if btc is None or 'ETH' not in frames:
         sys.exit('BTC or ETH bars missing: previous files kept')
@@ -524,7 +587,7 @@ def main():
     for c in rows:
         by_exchange[c['exchange']] = by_exchange.get(c['exchange'], 0) + 1
     doc = dict(version=VERSION, fetchedAt=now.isoformat(timespec='seconds'), asOf=day, market=context,
-               breadth=breadth(rows), coins=rows, skipped=skipped, excluded=excluded, exchanges=by_exchange,
+               breadth=breadth(rows), coins=rows, skipped=skipped, excluded=excluded, exchanges=by_exchange, checks=checks,
                sources=dict(bars='Binance spot USDT günlük mumları (data-api.binance.vision); paritesi olmayanlarda Bybit, OKX, KuCoin, Gate spot USDT mumları',
                             universe='CoinGecko piyasa değeri sıralaması', check='Coinbase Exchange BTC-USD ve ETH-USD kapanışları',
                             sentiment='alternative.me Crypto Fear & Greed'))

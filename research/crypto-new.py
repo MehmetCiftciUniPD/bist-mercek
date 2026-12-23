@@ -319,7 +319,9 @@ def main():
         if pair in pairs:
             exchange, px = 'binance', prices.get(pair)
         else:
-            fallback = crypto.others() if fallback is None else fallback
+            if fallback is None:                                   # without the exchanges crypto.py found misread this night
+                bad = {x for x, v in (ta.get('checks') or {}).items() if v.get('ok') is False}
+                fallback = {x: v for x, v in crypto.others().items() if x not in bad}
             exchange, px, dv24 = crypto.pick(pair, m.get('current_price'), fallback, was.get(m['id']))
         if exchange is None and px is None:
             skipped[f"{sym} ({m['id']})"] = 'USDT paritesi yok (Binance, ' + ', '.join(crypto.EXCHANGES) + ')'

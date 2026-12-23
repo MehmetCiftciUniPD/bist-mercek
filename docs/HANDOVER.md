@@ -956,4 +956,6 @@ Not merged to `main` and not published to Sites.
 ## 2026-12-23: an exchange's candle columns are never taken on trust
 - KuCoin sends open, close, high, low; Gate sends quote volume, close, high, low, open. Both were misread for five days and the
   unit test repeated the mistake, because its rows were invented. Test a new source with a real row, and pass its bars through
-  `crypto.check_bars`. An outside check that finds this at once: 7- and 30-day changes against CoinGecko's.
+  `crypto.check_bars`. `crypto.verify` compares every exchange's open, high, low and
+  close with daily candles built from CoinGecko's 4-hour ones each night. The 7- and 30-day changes do not show a one-day shift
+  (median difference 1.9% read rightly, 2.0% shifted), contrary to what this note first said.

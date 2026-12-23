@@ -117,7 +117,7 @@ jobs:
           git add data/run-plan.json
           if ! git diff --cached --quiet; then
             git commit -q -m "Görev geri alındı: close (fiyat adımı başarısız)"
-            if ! { git pull -q --rebase origin main && git push -q origin HEAD:main; }; then
+            if ! { git pull -q --rebase --autostash origin main && git push -q origin HEAD:main; }; then
               git rebase --abort 2>/dev/null || true
               echo "::warning::Görev geri alması hemen gönderilemedi; çalışmanın sonundaki kayıtla yazılacak."
             fi

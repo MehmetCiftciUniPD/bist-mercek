@@ -196,6 +196,45 @@ class TestSources(unittest.TestCase):
         self.assertEqual(crypto.pick('BUSDT', 9.0, f), (None, None, None))
 
 
+class TestVerify(unittest.TestCase):
+    """The nightly comparison with CoinGecko's own candles must catch both mix-ups of 18-23 December 2026."""
+
+    def setUp(self):
+        import crypto_fixture
+        self.good = crypto_fixture.bars(5, 120)
+        rows = []                                                  # six 4-hour candles a day that add up to the daily one
+        for t, r in self.good.iterrows():
+            t0 = int(t.timestamp() * 1000)
+            path = [r.o, r.h, r.l, r.c, r.c, r.c]
+            rows += [[t0 + (i + 1) * 14400000, r.o if i == 0 else p, p if i != 0 else r.o, p if i != 0 else r.o, p] for i, p in enumerate(path)]
+        self.rows = rows
+        self.coins = [dict(sym=s, id=s.lower(), exchange=x) for s, x in (('A', 'gate'), ('B', 'gate'), ('C', 'gate'), ('D', 'okx'))]
+
+    def test_daily_candles_from_four_hour_ones(self):
+        days = crypto.daily_from(self.rows[:-1])                   # the last day has five candles: not finished
+        self.assertEqual(len(days), 119)
+        first = self.good.iloc[0]
+        self.assertEqual(days[int(self.good.index[0].timestamp()) // 86400], [first.o, first.h, first.l, first.c])
+
+    def test_right_columns_pass_and_mixed_up_ones_fail(self):
+        self.assertLess(max(crypto.column_gaps(self.good, self.rows)), 1e-9)
+        kucoin = self.good.rename(columns=dict(o='c', c='o'))
+        gate = self.good.rename(columns=dict(o='h', h='l', l='o'))
+        shifted = self.good.shift(1).dropna()
+        for name, bad in (('kucoin', kucoin), ('gate', gate), ('shifted', shifted)):
+            got = crypto.verify(self.coins, {c['sym']: bad for c in self.coins}, lambda cid: self.rows, 0)
+            self.assertIs(got['gate']['ok'], False, name)
+            self.assertEqual(got['gate']['coins'], ['A', 'B'])
+
+    def test_one_thin_coin_or_a_silent_source_does_not_condemn_an_exchange(self):
+        frames = dict(A=self.good.shift(1).dropna(), B=self.good, C=self.good, D=self.good)
+        got = crypto.verify(self.coins, frames, lambda cid: self.rows, 0)
+        self.assertEqual((got['gate']['ok'], got['okx']['ok']), (True, True))
+        def silent(cid):
+            raise RuntimeError('429')
+        self.assertIsNone(crypto.verify(self.coins, frames, silent, 0)['gate']['ok'])
+
+
 class TestBuildAndMerge(unittest.TestCase):
     def test_fixture_build_and_publish_merge(self):
         from crypto_merge import merge

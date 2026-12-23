@@ -6,9 +6,11 @@ Runs on GitHub's servers from the daily workflow, so it costs no assistant
 usage. If the page cannot be read or looks incomplete, the previous file is
 kept and the script exits with an error.
 """
+import gzip
 import json
 import sys
 import time
+import zlib
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from http.client import HTTPException
@@ -120,17 +122,23 @@ WAITS = (30, 90)   # seconds before the 2nd and 3rd attempt
 def fetch(url, opener=urlopen, sleep=time.sleep):
     """The page's HTML. A timeout, connection error or cut-off body is retried after WAITS (2026-12-04: one read timeout
     lost the day's prices and score card); the last error is raised when every attempt fails."""
-    request = Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'tr-TR,tr;q=0.9'})
+    # Compressed since 2026-12-23: 0.28 instead of 1.70 MB. The source sends slowly and cut the plain page three times
+    # in December (4, 10 and 23), each time losing the close.
+    request = Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'tr-TR,tr;q=0.9', 'Accept-Encoding': 'gzip'})
     for attempt, wait in enumerate((0,) + WAITS):
         if wait:
             print(f'{attempt + 1}. deneme {wait} sn sonra', file=sys.stderr)
             sleep(wait)
         try:
             with opener(request, timeout=90) as response:
-                return response.read().decode('utf-8', 'replace')
+                body = response.read()
+                if body[:2] == b'\x1f\x8b':
+                    body = gzip.decompress(body)
+                return body.decode('utf-8', 'replace')
         # URLError and socket timeouts are OSError; a connection cut mid-body is http.client.IncompleteRead,
         # an HTTPException (2026-12-10: the close run lost the day's prices to one after 1.36 of 1.70 MB).
-        except (TimeoutError, OSError, HTTPException) as error:
+        # A compressed body that ends early is EOFError or zlib.error.
+        except (TimeoutError, OSError, HTTPException, EOFError, zlib.error) as error:
             last = error
     raise last
 

@@ -44,6 +44,20 @@ def test_fetch_retries_a_body_cut_off_mid_read(research):
     assert len(calls) == 2
 
 
+def test_fetch_asks_for_the_page_compressed_and_retries_a_short_one(research):
+    # 2026-12-23: the plain 1.70 MB page was cut a third time; compressed it is 0.28 MB.
+    import gzip
+    pr = research('prices')
+    packed, asked = gzip.compress('<table>İş</table>'.encode() * 200), []
+
+    def opener(request, timeout):
+        asked.append(request.get_header('Accept-encoding'))
+        return Page(packed[:-40] if len(asked) == 1 else packed)      # the first answer ends early without an error
+
+    assert pr.fetch('https://example.invalid/', opener, lambda s: None) == '<table>İş</table>' * 200
+    assert asked == ['gzip', 'gzip']
+
+
 def test_fetch_raises_after_the_last_attempt(research):
     pr = research('prices')
 

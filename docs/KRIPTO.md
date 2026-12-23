@@ -26,6 +26,10 @@ forecast and is not advice. Two further sections: new coins (`crypto-new.py`) an
    differ from CoinGecko's by a median 3% (the windows end at different hours); ADX, ATR and the distance from the one-year
    high changed for about 30 coins, no Binance coin changed. The current UTC day is dropped (unfinished bar). A coin needs at least 30 bars and a last bar
    equal to the common last day, or it is skipped. The BTC/ETH Coinbase check still uses Binance bars.
+   Each night `verify` also compares the two largest coins of every exchange (usual daily range at least 3%) with daily candles
+   built from CoinGecko's 4-hour ones (`/coins/{id}/ohlc?days=30`): median differences up to 10% of the daily range for open and
+   close and 25% for high and low pass. An exchange whose coins all fail is left out that night; the result is in `checks` and in
+   the health list (`cryptocheck`), which also warns when CoinGecko gave nothing to compare with.
 4. Check: BTC and ETH closes are compared with Coinbase BTC-USD / ETH-USD daily closes; more than 1.5% apart, or no
    Coinbase close, stops the run. Fewer than 80% of the previous run's coin count also stops it. In both cases the
    previous files stay.
