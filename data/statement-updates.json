@@ -547,18 +547,27 @@
 "offCalendar": true,
 "result": "skipped",
 "reason": "İş Yatırım tablosunda dönem yok ya da bilanço tutmuyor"
+},
+{
+"code": "KAYSE",
+"period": "2026/6",
+"at": "2026-12-23T19:52+03:00",
+"kapPublished": "2026-12-21T21:10",
+"offCalendar": true,
+"result": "failed",
+"reason": "İş Yatırım okunamadı: TimeoutError"
 }
 ],
 "schemaVersion": 1,
 "market": "BIST",
-"generatedAt": "2026-12-23T12:25+03:00",
+"generatedAt": "2026-12-23T19:53+03:00",
 "asOf": "2026-12-23",
 "sources": [
 "KAP Finansal Rapor kaydı",
 "İş Yatırım mali tablolar"
 ],
 "coverage": {
-"entries": 61
+"entries": 62
 },
 "validationStatus": "passed",
 "methodologyVersion": "statement-update@1",
