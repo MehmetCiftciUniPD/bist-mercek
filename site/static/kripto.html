@@ -8,6 +8,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="madp.css">
+<link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="kripto.css">
 </head>
 <body>
@@ -35,9 +36,11 @@
 <section>
 <h2 id="coinTitle"></h2>
 <p id="coinLine"></p>
+<p class="acts"><button type="button" id="cmpAdd">Karşılaştırmaya ekle</button> <span id="cmpSaid" class="muted" role="status"></span></p>
 <div id="chart"></div>
 <p id="readout" class="readout"></p>
 <p class="legend"><i class="s20"></i> 20 gün <i class="s50"></i> 50 gün <i class="s200"></i> 200 gün <i class="bb"></i> Bollinger (20, 2σ)</p>
+<div id="sources"></div>
 </section>
 <section>
 <h2>Teknik özet</h2>
@@ -48,6 +51,19 @@
 <div id="founders"></div>
 </section>
 </div>
+
+<section aria-labelledby="cmpTitle" id="cmpBox"><h2 id="cmpTitle">Karşılaştır</h2><p class="lead">En çok dört coini aynı ilk günden başlatıp yan yana görmek için. Kapanmış günlük mumlar kullanılır; canlı fiyat girmez.</p>
+<form class="filters" id="cmpForm">
+<label>Coin ekle <input id="cmpInput" list="codes" autocomplete="off" spellcheck="false" size="9"></label>
+<button type="submit">Ekle</button>
+<div id="cmpDays" role="group" aria-label="Karşılaştırma dönemi"></div>
+<span id="cmpNote" class="count" role="status"></span>
+</form>
+<div id="cmpKey" class="cmpkey" role="group" aria-label="Seçili coinler"></div>
+<div id="cmpChart" tabindex="0" role="group" aria-label="Karşılaştırma grafiği; ok tuşlarıyla günler arasında gezilir"></div>
+<p id="cmpWhy" class="note"></p>
+<div id="cmpTable" class="scroll" tabindex="0" role="region" aria-label="Karşılaştırma tablosu"></div>
+</section>
 
 <section aria-labelledby="listTitle"><h2 id="listTitle">Coin taraması</h2><p class="lead">Büyük coinleri eğilime, RSI’a ve getiriye göre süzüp sıralamak için. Bir coine tıklayınca yukarıdaki grafik ve özet o coine geçer.</p>
 <div class="filters">
@@ -87,6 +103,7 @@
 <p>Günlük mumlar Binance spot USDT paritelerinden alınır; gün 00:00 UTC’de kapanır ve henüz bitmemiş gün kullanılmaz. Binance’te USDT paritesi olmayan coinler için aynı sıra Bybit, OKX, KuCoin ve Gate’te aranır — her coin tek bir borsanın serisine dayanır (Bybit: MNT, KAS, CC, FLR, XDC; OKX: OKB, LEO, PI, CRO). Fiyatlar USDT cinsindendir; USDT dolara çok yakın işlem görür ama birebir aynı değildir. Bir coinin borsadaki son fiyatı CoinGecko fiyatından %5’ten fazla ayrışıyorsa alınmaz; aynı sembolü taşıyan başka bir coinin geçmişi böylece karışmaz. BTC ve ETH’nin son kapanışı her çalışmada Coinbase ile karşılaştırılır.</p>
 <p>Göstergeler: basit hareketli ortalamalar (20, 50, 200 gün), RSI 14 ve ADX 14 (Wilder yumuşatması), MACD (12, 26, 9), Bollinger bandı (20 gün, 2 standart sapma), ATR 14. Eğilim etiketi yalnızca fiyatın 50 ve 200 günlük ortalamalara göre konumunu anlatır. Geçmişi yetmeyen göstergeler boş bırakılır.</p>
 <p>Bu sayfa betimseldir: göstergelerin ve grafik olaylarının kripto paralarda getiri öngördüğü burada sınanmadı. Liste bugünkü büyük coinlerden oluşur; çöken ya da listeden çıkan coinler yoktur (hayatta kalanlar yanlılığı). Kripto paralar çok oynaktır. Bilgi amaçlıdır; yatırım tavsiyesi değildir.</p>
+<p>Karşılaştırma: seçilen coinlerin hepsinde kapanışı olan ilk gün başlangıç alınır; geçmişi kısa olan coin dönemi kısaltır ve bu, grafiğin altında yazar. Eksik gün doldurulmaz, çizgi orada kesilir. En büyük düşüş, dönem içindeki kapanışlarla ölçülür (gün içi dipler dahil değildir). BTC ile korelasyon, iki coinin ortak günlük logaritmik getirilerinden hesaplanır; 30 ortak günden azsa boş kalır. Seçiminiz yalnızca tarayıcınızda saklanır.</p>
 <p>Yeni coinler: Binance’te bir paritenin listelenme günü ilk günlük mumunun günüdür; diğer borsalarda serinin ilk günü alınır. CoinGecko’nun ilk 500 coini içinde tüm zamanların zirvesi ve dibi son 180 güne düşen ve borsa serisi de bu sürede başlayan coinler eklenir. Coin CoinGecko’da aynı sembol ve %5 içinde fiyatla eşleşmezse alınmaz. Sabit coinler, sarılı tokenler ve hisse, fon, hazine bonosu ya da emtia izleyen tokenler çıkarılır (CoinGecko kategorileri; fiyatı hep 1 dolar çevresinde kalanlar da). CoinGecko coini listelenmeden 30 günden önce de izliyorsa coin “borsaya yeni, daha eski coin” sayılır. Listelenmeden beri getiri ilk günün açılışından, zirve listelenmeden sonraki en yüksek fiyattan hesaplanır.</p>
 <p>Kurucular: Wikidata’nın kurucu, yaratıcı ve mucit kayıtları ile coini geliştiren kuruluşun kurucuları; Wikidata’da kaydı olmayan büyük coinlerde, kurucuları adıyla yazan İngilizce Wikipedia makalesi. Wikipedia’dan alınan her ad makale metninde bir kurma fiiliyle birlikte aranır ve ayda bir yeniden denetlenir; bulunmazsa yayımlanmaz. “Kurduğu diğer projeler” Wikidata’da o kişinin kurucusu olarak geçen kuruluşlardır.</p>
 <p>Canlı fiyatlar: KuCoin ve Bybit fiyatları tarayıcıdan okunamaz, o coinlerde canlı fiyat yoktur. Tarayıcınız sayfayı açtığınızda doğrudan borsaların herkese açık piyasa verisine bağlanır (anahtar ya da sunucu yok). Binance’te önce tüm fiyatlar bir kez okunur, sonra saniyede bir gelen anlık akış izlenir; akış kesilirse 20 saniyede bir yoklanır. OKX ve Gate 30 saniyede bir yoklanır. KuCoin ve Bybit tarayıcıdan okumaya izin vermediği için o coinlerde canlı fiyat yoktur. 90 saniyeden eski fiyat soluk gösterilir. Canlı fiyat yalnızca yanında gösterilir; göstergeler, eğilim ve grafik olayları kapanmış günlük mumlarla hesaplanır, bitmemiş gün hiçbir hesaba girmez. Sekme arka plandayken bağlantı durur.</p>
@@ -101,6 +118,10 @@
 <script src="kripto.live.js"></script>
 <script src="kripto.chart.js"></script>
 <script src="kripto.tv.js"></script>
+<script src="palette.js"></script>
+<script src="palette.box.js"></script>
+<script src="provenance.js"></script>
+<script src="kripto.compare.js"></script>
 <script src="kripto.js"></script>
 </body>
 </html>

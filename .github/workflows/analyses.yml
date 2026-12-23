@@ -340,6 +340,8 @@ jobs:
           node tests/frontend/live-agent.test.cjs
           node tests/frontend/indicators.test.cjs
           node tests/frontend/egitim.test.cjs
+          node tests/frontend/kripto.test.cjs
+          node tests/frontend/kripto-compare.test.cjs
           node tests/frontend/filters.test.cjs
           # Frontend smoke test on the site about to be published.
           python research/site.py

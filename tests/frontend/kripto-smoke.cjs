@@ -4,6 +4,8 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8803';
 const live = process.env.KRIPTO_LIVE === 'yes';
+let axeSrc = null;
+try { axeSrc = require('node:fs').readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'); } catch { console.log('axe-core not installed: accessibility check skipped'); }
 (async () => {
   const b = await chromium.launch();
   try {
@@ -125,8 +127,58 @@ const live = process.env.KRIPTO_LIVE === 'yes';
         assert.match(await p.locator('#peopleList').innerText(), /1\. sıra · 1 yıl/, 'track record facts');
         assert.ok(await p.locator('#newList tbody tr').count() >= 1, 'new coins');
       }
+      // Comparison, sources of the open coin and the command palette
+      const say = async re => { await p.waitForFunction(x => new RegExp(x).test(document.querySelector('#cmpNote').innerText), re); };
+      await p.locator('#cmpBox').scrollIntoViewIfNeeded();
+      await p.waitForSelector('#cmpChart svg');
+      if (!live) {
+        assert.equal(await p.locator('#cmpKey .chip').count(), 2, 'BTC and ETH to start with (no SOL here)');
+        await p.fill('#cmpInput', 'yok'); await p.press('#cmpInput', 'Enter'); await say('“YOK” listede yok');
+        await p.fill('#cmpInput', 'new'); await p.press('#cmpInput', 'Enter'); await say('NEW eklendi');
+        await p.waitForFunction(() => document.querySelectorAll('#cmpChart path.ln').length === 3);
+        assert.match(await p.locator('#cmpWhy').innerText(), /NEW geçmişi daha kısa olduğu için 180 günlük dönem bu tarihten başlıyor/);
+        await p.locator('#cmpDays button', { hasText: '90 gün' }).click();
+        await p.waitForFunction(() => !/daha kısa/.test(document.querySelector('#cmpWhy').innerText));
+        const cells = async label => p.locator('#cmpTable tr', { has: p.locator('th[scope=row]', { hasText: label }) }).first().locator('td').allInnerTexts();
+        assert.deepEqual(await cells('Dönem değişimi'), await cells('90 gün'), 'the 90-day window ends in the 90-day return');
+        assert.equal((await cells('BTC ile korelasyon'))[0], '—');
+        assert.doesNotMatch(await p.locator('#cmpBox').innerText(), /NaN|undefined|Infinity/);
+        await p.locator('#cmpChart').focus(); await p.keyboard.press('Home');
+        assert.match(await p.locator('#cmpKey').innerText(), /BTC[\s\S]*%0,0/, 'every coin starts at zero');
+        await p.locator('#cmpKey [data-out="ETH"]').click(); await say('ETH çıkarıldı');
+        await p.waitForFunction(() => document.querySelectorAll('#cmpChart path.ln').length === 2);
+        assert.equal(await p.locator('#cmpChart path.ln.k2').count(), 1, 'a coin keeps its colour when another leaves');
+        await p.locator('#ticker').fill('ETH'); await p.locator('#ticker').dispatchEvent('change');
+        await p.locator('#cmpAdd').click();
+        assert.match(await p.locator('#cmpSaid').innerText(), /ETH eklendi/);
+        await p.locator('#ticker').fill('BTC'); await p.locator('#ticker').dispatchEvent('change');
+        assert.equal(await p.locator('#cmpSaid').innerText(), '', 'the note belongs to the coin it was about');
+        if (width > 1000) assert.deepEqual(await (async () => { await p.locator('#cmpDays button', { hasText: '365 gün' }).click(); await p.locator('#cmpKey [data-out="NEW"]').click(); await p.waitForFunction(() => document.querySelectorAll('#cmpChart path.ln').length === 2); const a = (await cells('Dönem değişimi')), b = (await cells('1 yıl')); await p.fill('#cmpInput', 'NEW'); await p.press('#cmpInput', 'Enter'); return a.map((x, i) => x === b[i]); })(), [true, true], 'the 365-day window ends in the 1-year return');
+        await p.reload(); await p.waitForSelector('#chart svg'); await p.locator('#cmpBox').scrollIntoViewIfNeeded();
+        await p.waitForFunction(() => document.querySelectorAll('#cmpKey .chip').length === 3);   // the choice is kept
+      }
+      assert.ok(await p.locator('#sources dt').count() >= 5, 'sources of the open coin');
+      await p.keyboard.press('Control+k');
+      assert.equal(await p.locator('#pal').isVisible(), true, 'Ctrl+K opens the palette');
+      await p.keyboard.type('ethe');
+      assert.match(await p.locator('#palList [aria-selected=true]').innerText(), /ETH[\s\S]*Coin/);
+      await p.keyboard.press('Enter');
+      await p.waitForFunction(() => /ETH\/USDT/.test(document.querySelector('#coinTitle').innerText));
+      assert.equal(await p.locator('#pal').isVisible(), false);
+      await p.keyboard.press('Control+k'); await p.keyboard.type('zzqq');
+      assert.match(await p.locator('#palList').innerText(), /Eşleşme yok/);
+      await p.keyboard.press('Escape');
+      await p.keyboard.press('Control+k'); await p.keyboard.type('dusus egilimindekiler'); await p.keyboard.press('Enter');
+      assert.equal(await p.inputValue('#trend'), 'down', 'a filter from the palette');
+      await p.selectOption('#trend', '');
       await p.click('#theme');
       assert.equal(await p.evaluate(() => document.documentElement.classList.contains('light')), true);
+      if (axeSrc) for (const theme of ['light', 'dark']) {
+        if (theme === 'dark') await p.click('#theme');
+        await p.addScriptTag({ content: axeSrc });
+        const found = await p.evaluate(async () => (await axe.run({ exclude: [['#tvChart'], ['#lcChart']] }, { resultTypes: ['violations'] })).violations.filter(x => ['serious', 'critical'].includes(x.impact)).map(x => [x.id, x.nodes.slice(0, 3).map(n => n.target.join(' '))]));
+        assert.deepEqual(found, [], `accessibility, ${theme}, ${width}px`);
+      }
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width, 'no horizontal page scroll');
       assert.deepEqual(errors, []);
       if (!live && width === 1440) {

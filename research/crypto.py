@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = 'crypto@1'
 BINANCE = 'https://data-api.binance.vision/api/v3'
 GECKO = 'https://api.coingecko.com/api/v3'
-SHOW = 365                     # days of chart series per coin
+SHOW = 365                     # days of chart series per coin (one more close is written: day 0 of a 365-day change)
 BARS = 1000                    # daily klines fetched (Binance maximum per request)
 MATCH = .05                    # Binance vs CoinGecko price tolerance
 CHECK = .015                   # Binance vs Coinbase close tolerance (USDT vs USD)
@@ -213,8 +213,8 @@ def signals(df, ind, last, days=30):
 
 
 def series(df, ind):
-    """Chart series of the last SHOW days: OHLCV and the indicator lines (one list per field)."""
-    tail, it = df.iloc[-SHOW:], ind.iloc[-SHOW:]
+    """Chart series of the last SHOW days and the close before them: OHLCV and the indicator lines (one list per field)."""
+    tail, it = df.iloc[-SHOW - 1:], ind.iloc[-SHOW - 1:]
     cols = dict(d=[d.date().isoformat() for d in tail.index], o=tail.o, h=tail.h, l=tail.l, c=tail.c, v=tail.v * tail.c,
                 sma20=it.sma20, sma50=it.sma50, sma200=it.sma200, bbUp=it.bbUp, bbLo=it.bbLo, rsi=it.rsi,
                 macd=it.macd, signal=it.signal, hist=it['hist'])

@@ -361,6 +361,11 @@ function smcFixture() {
     if (!/1 \/ \d+/.test(await e.locator('#prog').innerText())) fail(`${name}: read mark not counted`);
     await e.reload(); await e.waitForSelector('details.ind');
     if (await e.getAttribute('button[data-done="risk"]', 'aria-pressed') !== 'true') fail(`${name}: read mark not kept`);
+    // Command palette: an indicator opens its note, a topic is brought into view.
+    await e.keyboard.press('Control+k'); await e.keyboard.type('supert'); await e.keyboard.press('Enter');
+    if (!await e.locator('#g-SUPERTREND[open]').count()) fail(`${name}: the palette did not open the Supertrend note`);
+    await e.keyboard.press('Control+k'); await e.keyboard.type('tavan'); await e.keyboard.press('Enter');
+    if (!/Tavan/.test(await e.evaluate(() => document.activeElement.textContent))) fail(`${name}: the palette did not go to the topic`);
     const w = await e.evaluate(() => document.documentElement.scrollWidth);
     if (w > vp.width) fail(`${name}: page scrolls sideways (${w}px)`);
     if (!await e.locator('.mkt a[aria-current="page"]', { hasText: 'Eğitim' }).count()) fail(`${name}: market switcher does not mark Eğitim`);

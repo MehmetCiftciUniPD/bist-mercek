@@ -186,7 +186,7 @@ class TestBuildAndMerge(unittest.TestCase):
             self.assertEqual(index['coins'][3]['exchange'], 'bybit')
             self.assertEqual(index['exchanges'], {'binance': 3, 'bybit': 1})
             detail = json.loads((build / 'crypto' / 'ETH.json').read_text())
-            self.assertEqual(len(detail['c']), crypto.SHOW)
+            self.assertEqual(len(detail['c']), crypto.SHOW + 1)
             self.assertEqual(detail['date'], index['asOf'])
             pub.mkdir()
             (pub / 'BTC.json').write_text((build / 'crypto' / 'BTC.json').read_text())

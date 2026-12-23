@@ -111,8 +111,9 @@ function chart(s, days, show = { sma: true, bb: true }) {
   for (const [k, label] of [['vol', 'Hacim'], ['rsi', 'RSI 14'], ['macd', 'MACD 12-26-9']]) g += `<text x="${L + 2}" y="${PANELS[k][0] + 11}" class="lab">${label}</text>`;
   const months = [];
   for (let i = from; i < n; i++) if (i === from || s.d[i].slice(5, 7) !== s.d[i - 1].slice(5, 7)) months.push(i);
+  if (months.length > 1 && x(months[1]) - x(from) < 42) months.shift();   // a short first month would print over the next
   const step = Math.ceil(months.length / 8);
-  months.filter((_, k) => k % step === 0).forEach(i => { g += `<text x="${x(i).toFixed(1)}" y="${H - 2}" text-anchor="middle">${s.d[i].slice(5, 7)}.${s.d[i].slice(2, 4)}</text>`; });
+  months.filter((_, k) => k % step === 0).forEach(i => { g += `<text x="${x(i).toFixed(1)}" y="${H - 2}" text-anchor="${i === from ? 'start' : 'middle'}">${s.d[i].slice(5, 7)}.${s.d[i].slice(2, 4)}</text>`; });
   const last = n - 1;
   const label = `${days} günlük fiyat grafiği: son kapanış ${price(s.c[last])} USDT (${date(s.d[last])})`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${g}<rect class="hit" x="${L}" y="0" width="${W - L - R}" height="${H}"/></svg>`;
@@ -183,6 +184,22 @@ function coinFacts(x) {
   return out;
 }
 
+// "Veri ve yöntem" of the open coin (provenance.js): what the page has, from where and as of when.
+function coinSources(c, { asOf, fetchedAt, founders = [], foundersAt = null, liveVenue = '', liveOn = true } = {}) {
+  const missing = [['vs200', '200 günlük ortalama'], ['vs50', '50 günlük ortalama'], ['adx', 'ADX'], ['rsi', 'RSI'], ['r90', '90 günlük getiri'], ['r365', '1 yıllık getiri'], ['hi365', '1 yıllık zirve']]
+    .filter(([k]) => !has(c[k])).map(x => x[1]);
+  const who = [...new Set(founders.map(p => p.source))].map(x => (x === 'wikidata' ? 'Wikidata' : 'Wikipedia')).join(' ve ');
+  return [
+    { what: 'Günlük mumlar', source: `${EXCHANGE[c.exchange] || c.exchange} spot, ${c.pair}`, asOf,
+      note: `Alınan geçmiş ${TR.format(c.bars)} kapanmış gün, ${date(c.first)} tarihinden bu yana. Gün 00:00 UTC’de kapanır; fiyatlar USDT cinsindendir.` },
+    { what: 'Göstergeler ve eğilim', source: 'Mercek hesabı', asOf, note: 'Yalnızca kapanmış günlerden.' + (missing.length ? ` Geçmişi yetmediği için boş: ${missing.join(', ')}.` : '') },
+    { what: 'Sıra, piyasa değeri, arz, zirve', source: 'CoinGecko', asOf: fetchedAt, url: /^[a-z0-9._-]+$/i.test(c.id || '') ? 'https://www.coingecko.com/en/coins/' + c.id : '' },
+    (c.sym === 'BTC' || c.sym === 'ETH') && { what: 'Kapanış denetimi', source: `Coinbase ${c.sym}-USD`, asOf, note: 'Son kapanış %1,5’ten fazla ayrışırsa veri yayımlanmaz.' },
+    { what: 'Canlı fiyat', source: liveVenue || 'Yok', note: liveVenue && !liveOn ? 'Canlı fiyatlar kapalı; açılınca tarayıcınız doğrudan borsadan okur.' : liveVenue ? 'Tarayıcınız doğrudan borsadan okur; hiçbir hesaba girmez.' : 'Coinin borsası tarayıcıdan okumaya izin vermiyor.' },
+    who && { what: 'Kurucular', source: who, asOf: foundersAt, note: 'Herkesin düzenleyebildiği kaynaklardır.' },
+  ].filter(Boolean);
+}
+
 function boot(data) {
   if (data?.version !== 'crypto@1' || !Array.isArray(data.coins) || !data.coins.length) throw Error('missing data');
   const el = id => document.getElementById(id);
@@ -232,6 +249,7 @@ function boot(data) {
     el('coinLine').innerHTML = `Kapanış <b class="num">${esc(price(c.close))}</b> · 1 gün ${pct(c.r1)} · 7 gün ${pct(c.r7)} · 30 gün ${pct(c.r30)}${has(c.rank) ? ` · piyasa değerinde ${c.rank}. sıra (${money(c.cap)})` : ''}<br><span id="coinLive">${coinLive(c)}</span>`;
     el('summary').innerHTML = summaryTable(c);
     el('founders').innerHTML = founderBlock(c.id);
+    drawSources(c);
     el('signals').innerHTML = c.signals?.length ? `<ul class="plain">${c.signals.map(x => `<li><span class="num">${date(x.d)}</span> <span class="${signalClass(x.k)}">${esc(SIGNAL[x.k] || x.k)}</span></li>`).join('')}</ul>` : '<p>Son 30 günde klasik grafik olayı yok.</p>';
     for (const b of el('periods').children) b.setAttribute('aria-pressed', String(+b.dataset.days === days));
     if (detail === null) { el('chart').innerHTML = '<p>Grafik yükleniyor…</p>'; return; }
@@ -244,6 +262,14 @@ function boot(data) {
       if (f >= 0 && f <= 1) readout(hoverIndex(detail, days, f));
     });
     svg.addEventListener('pointerleave', () => readout(detail.d.length - 1));
+  }
+  function drawSources(c) {
+    const box = el('sources');
+    if (typeof Provenance === 'undefined') return;
+    const vk = LV ? LV.venueKey(c) : null, was = box.dataset.sym === c.sym && box.querySelector('details')?.open;
+    box.innerHTML = Provenance.html(coinSources(c, { asOf: data.asOf, fetchedAt: data.fetchedAt, founders: F ? foundersOf(c.id, F) : [], foundersAt: F ? F.fetchedAt : null, liveVenue: vk ? LV.VENUES[vk.venue] : '', liveOn: el('liveOn').checked }));
+    box.dataset.sym = c.sym;
+    if (was) box.querySelector('details').open = true;
   }
   function coinRef(id, text) {
     const x = coinIndex[id];
@@ -309,12 +335,148 @@ function boot(data) {
   }
   function select(k) {
     if (!bySym[k]) return;
-    sym = k; detail = null;
+    sym = k; detail = null; el('cmpSaid').textContent = '';
     if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
     drawCoin(); drawList(); syncChart();
-    if (!cache[k]) cache[k] = fetch('crypto/' + encodeURIComponent(k) + '.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-    cache[k].then(d => { if (sym === k) { detail = d && d.date === data.asOf && Array.isArray(d.c) ? d : false; drawCoin(); } });
+    series(k).then(d => { if (sym === k) { detail = d; drawCoin(); } });
   }
+  // The coin's daily series, or false when it is missing or from another day than the page's figures.
+  function series(k) {
+    if (!cache[k]) cache[k] = fetch('crypto/' + encodeURIComponent(k) + '.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+      .then(d => d && d.date === data.asOf && Array.isArray(d.c) ? d : false);
+    return cache[k];
+  }
+
+  // Comparison (kripto.compare.js): read when its section comes near; the choice stays in this browser.
+  const KC = typeof KriptoCompare !== 'undefined' ? KriptoCompare : null;
+  let slots = [], cmpDays = 180, cmpSeen = false, cmpAl = null, cmpRun = 0;
+  const cmpOf = k => slots.indexOf(k);
+  function cmpLoad() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KC.KEY)); } catch { }
+    slots = KC.clean(Array.isArray(saved) ? saved : ['BTC', 'ETH', 'SOL'], k => !!bySym[k]);
+  }
+  function cmpSave() { try { localStorage.setItem(KC.KEY, JSON.stringify(slots)); } catch { } }
+  function cmpAdd(k) {
+    const r = KC.add(slots, k);
+    if (r.result === 'added') { slots = r.slots; cmpSave(); cmpSeen = true; drawCompare(); }
+    return r.result === 'added' ? `${k} eklendi.` : r.result === 'there' ? `${k} zaten karşılaştırmada.` : 'Dört yer de dolu; önce bir coini çıkarın.';
+  }
+  // The chosen coins with the change on the read day (the last day unless the reader is on another).
+  function cmpKey(i = null) {
+    const n = cmpAl ? cmpAl.dates.length : 0, at = i === null ? n - 1 : i;
+    const box = el('cmpKey'), now = slots.join();
+    // The chips are built once per choice and only their figures change after that: rebuilding them while the reader
+    // leaves the chart would swallow the click on ×.
+    if (box.dataset.now !== now) {
+      box.innerHTML = slots.map((s, k) => s ? `<span class="chip"><i class="k${k}"></i><b>${esc(s)}</b> <span data-chg="${esc(s)}"></span><button type="button" data-out="${esc(s)}" aria-label="${esc(bySym[s].name)} coinini karşılaştırmadan çıkar">×</button></span>` : '').join('') + '<span class="cmpday num"></span>';
+      box.dataset.now = now;
+    }
+    for (const x of box.querySelectorAll('[data-chg]')) { const l = cmpAl && cmpAl.lines.find(y => y.sym === x.dataset.chg); x.innerHTML = l ? pct(l.chg[at]) : ''; }
+    box.querySelector('.cmpday').textContent = cmpAl ? date(cmpAl.dates[at]) : '';
+  }
+  function cmpTable(list, btc) {
+    const line = s => cmpAl && cmpAl.lines.find(x => x.sym === s), txt = (x, f) => has(x) ? f(x) : '—';
+    const from = cmpAl ? date(cmpAl.start) : '', big = x => money(x).replace(/\u00a0\$$/, '');
+    const rows = [
+      cmpAl && [`Dönem değişimi <small>${from} kapanışından</small>`, c => pct(line(c.sym)?.chg.at(-1))],
+      cmpAl && ['Dönemdeki en büyük düşüş <small>kapanışlarla</small>', c => { const l = line(c.sym); return pct(l ? KC.maxDrawdown(l.close) : null); }],
+      cmpAl && ['BTC ile korelasyon <small>günlük getiriler, aynı dönem</small>', c => c.sym === 'BTC' || !btc || !line(c.sym) ? '—' : txt(KC.correlation(line(c.sym).close, cmpAl.dates.map(d => btc.get(d) ?? null)), x => fmt(x, 2))],
+      ['Kapanış ($)', c => esc(price(c.close))], ['7 gün', c => pct(c.r7)], ['30 gün', c => pct(c.r30)], ['90 gün', c => pct(c.r90)], ['1 yıl', c => pct(c.r365)],
+      ['Eğilim', c => `<span class="${c.trend === 'up' ? 'up' : c.trend === 'down' ? 'down' : ''}">${(TREND[c.trend] || '—').replace(' eğilimi', '')}</span>`],
+      ['200 günlük ortalamaya göre', c => pct(c.vs200)], ['RSI (14)', c => txt(c.rsi, x => fmt(x, 0))], ['ADX (14)', c => txt(c.adx, x => fmt(x, 0))],
+      ['Oynaklık <small>30 gün, yıllık</small>', c => txt(c.vol30, x => '%' + fmt(x * 100, 0))], ['Tüm zamanların zirvesinden', c => pct(c.athPct)],
+      ['Piyasa değeri ($)', c => big(c.cap)], ['Tam seyreltilmiş değer ($)', c => big(c.fdv)],
+    ].filter(Boolean);
+    return `<table class="cmp"><thead><tr><th>Ölçü</th>${list.map(c => `<th><i class="k${cmpOf(c.sym)}"></i>${esc(c.sym)}</th>`).join('')}</tr></thead><tbody>${rows.map(([lab, f]) => `<tr><th scope="row">${lab}</th>${list.map(c => `<td>${f(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  async function drawCompare() {
+    if (!KC) return;
+    const list = slots.filter(Boolean).map(s => bySym[s]), run = ++cmpRun;
+    for (const b of el('cmpDays').children) b.setAttribute('aria-pressed', String(+b.dataset.days === cmpDays));
+    if (!list.length) { cmpAl = null; el('cmpKey').innerHTML = ''; el('cmpKey').dataset.now = ''; el('cmpChart').innerHTML = ''; el('cmpChart').hidden = true; el('cmpTable').innerHTML = ''; el('cmpWhy').textContent = 'Henüz coin seçilmedi. Yukarıdan bir kod ekleyin.'; return; }
+    const got = await Promise.all([...list.map(c => series(c.sym)), bySym.BTC ? series('BTC') : false]);
+    if (run !== cmpRun) return;                              // a newer choice is being drawn
+    const btcFile = got.pop(), files = got.filter(Boolean), lost = list.filter((c, i) => !got[i]).map(c => c.sym);
+    cmpAl = files.length ? KC.align(files, cmpDays) : null;
+    el('cmpChart').hidden = !cmpAl;
+    cmpDraw(); cmpKey();
+    el('cmpTable').innerHTML = cmpTable(list, btcFile ? new Map(btcFile.d.map((d, i) => [d, btcFile.c[i]])) : null);
+    el('cmpWhy').textContent = [
+      cmpAl ? `Değişim ${date(cmpAl.start)} kapanışına göre, son gün ${date(cmpAl.end)}; USDT cinsinden.` : 'Seçilen coinlerin ortak fiyat dönemi yok.',
+      cmpAl && cmpAl.late.length ? `${cmpAl.late.join(', ')} geçmişi daha kısa olduğu için ${cmpDays} günlük dönem bu tarihten başlıyor.` : '',
+      lost.length ? `${lost.join(', ')} grafik verisi yüklenemedi; grafikte yok.` : '',
+    ].filter(Boolean).join(' ');
+  }
+  function cmpDraw() {
+    if (!cmpAl) { el('cmpChart').innerHTML = ''; return; }
+    const w = Math.max(280, Math.round(el('cmpChart').clientWidth));
+    el('cmpChart').innerHTML = KC.chart(cmpAl, cmpOf, w, w < 520 ? 260 : 320);
+    cmpAt = null;
+  }
+  let cmpAt = null;
+  function cmpRead(i) {
+    if (!cmpAl) return;
+    cmpAt = i;
+    const svg = el('cmpChart').querySelector('svg'), line = svg && svg.querySelector('.cross');
+    if (line) { if (i === null) line.classList.remove('on'); else { const x = KC.xAt(i, svg.viewBox.baseVal.width, cmpAl.dates.length).toFixed(1); line.setAttribute('x1', x); line.setAttribute('x2', x); line.classList.add('on'); } }
+    cmpKey(i);
+  }
+  if (KC) {
+    cmpLoad();
+    el('cmpDays').innerHTML = [30, 90, 180, 365].map(d => `<button type="button" data-days="${d}" aria-pressed="${d === cmpDays}">${d} gün</button>`).join('');
+    el('cmpDays').addEventListener('click', e => { if (e.target.dataset.days) { cmpDays = +e.target.dataset.days; drawCompare(); } });
+    el('cmpForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const k = el('cmpInput').value.trim().toUpperCase();
+      el('cmpNote').textContent = !k ? 'Bir coin kodu yazın.' : bySym[k] ? cmpAdd(k) : `“${k}” listede yok.`;
+      if (bySym[k]) el('cmpInput').value = '';
+    });
+    el('cmpKey').addEventListener('click', e => {
+      const b = e.target.closest('[data-out]'); if (!b) return;
+      slots = KC.remove(slots, b.dataset.out); cmpSave(); el('cmpSaid').textContent = ''; el('cmpNote').textContent = `${b.dataset.out} çıkarıldı.`;
+      drawCompare(); el('cmpInput').focus({ preventScroll: true });
+    });
+    el('cmpAdd').addEventListener('click', () => { el('cmpSaid').textContent = cmpAdd(sym); });
+    const box = el('cmpChart');
+    box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); if (cmpAl) cmpRead(KC.indexAt(e.clientX - r.left, r.width, cmpAl.dates.length)); });
+    box.addEventListener('pointerleave', () => cmpRead(null));
+    box.addEventListener('blur', () => cmpRead(null));
+    box.addEventListener('keydown', e => {
+      if (!cmpAl || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      const n = cmpAl.dates.length, i = cmpAt === null ? n - 1 : cmpAt;
+      cmpRead(e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : Math.max(0, Math.min(n - 1, i + (e.key === 'ArrowLeft' ? -1 : 1))));
+    });
+    if (typeof ResizeObserver !== 'undefined') { let w = 0; new ResizeObserver(() => { const now = box.clientWidth; if (now && now !== w) { w = now; if (cmpAl) { cmpDraw(); cmpKey(); } } }).observe(box); }
+    if (typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!cmpSeen) { cmpSeen = true; drawCompare(); } } }, { rootMargin: '400px' });
+      io.observe(el('cmpBox'));
+    } else drawCompare();
+  } else el('cmpBox').hidden = el('cmpAdd').hidden = true;
+
+  // Command palette (palette.box.js): coins, sections, ready filters, commands and the other pages.
+  function paletteItems() {
+    const out = [], go = id => () => PaletteBox.goTo(el(id));
+    const act = (id, label, keys, run) => out.push({ kind: 'act', id, label, keys, run });
+    for (const [id, label, keys] of [['marketTitle', 'Piyasa görünümü', 'korku acgozluluk hakimiyet'], ['lcTitle', 'Canlı grafik', 'tradingview mum cizim'], ['coinTitle', 'Teknik özet ve günlük grafik', 'rsi adx kurucu sinyal'], ['cmpTitle', 'Karşılaştır', 'kiyasla yan yana'], ['listTitle', 'Coin taraması', 'liste tablo'], ['newTitle', 'Yeni coinler', 'kesif listelenen'], ['peopleTitle', 'Kurucular ve geçmişleri', 'founder kisiler']])
+      out.push({ kind: 'view', id: 'v:' + id, label, keys, run: go(id) });
+    const filter = (id, label, keys, trend, rsi, sort) => out.push({ kind: 'filter', id: 'f:' + id, label, keys, run: () => { el('filter').value = ''; el('trend').value = trend; el('rsiZone').value = rsi; el('sort').value = sort; drawList(); PaletteBox.goTo(el('listTitle')); } });
+    filter('up', 'Yükseliş eğilimindekiler', 'trend', 'up', '', 'rank'); filter('down', 'Düşüş eğilimindekiler', 'trend', 'down', '', 'rank');
+    filter('low', 'RSI 30 ve altı', 'asiri satim', '', 'low', 'rsi'); filter('high', 'RSI 70 ve üstü', 'asiri alim', '', 'high', 'rsiHigh');
+    filter('rel', 'BTC’ye göre en güçlüler (30 gün)', 'goreli guc', '', '', 'rel30'); filter('all', 'Süzgeçleri temizle', 'sifirla tumu', '', '', 'rank');
+    if (KC) act('a:cmp', `${sym} coinini karşılaştırmaya ekle`, 'karsilastir kiyasla', () => { el('cmpNote').textContent = cmpAdd(sym); PaletteBox.goTo(el('cmpTitle')); });
+    act('a:live', el('liveOn').checked ? 'Canlı fiyatları kapat' : 'Canlı fiyatları aç', 'anlik', () => el('liveOn').click());
+    act('a:theme', 'Açık / koyu tema', 'tema degistir koyu acik karanlik renk', () => el('theme').click());
+    for (const [id, label, href] of [['m:bist', 'BIST Mercek (Borsa İstanbul)', './'], ['m:abd', 'ABD Mercek (S&P 500, Nasdaq)', '../abd-mercek/'], ['m:egitim', 'Eğitim', 'egitim.html']])
+      out.push({ kind: 'page', id, label, keys: 'sayfa git', run: () => { location.href = href; } });
+    for (const c of coins) out.push({ kind: 'co', id: 'co:' + c.sym, code: c.sym, label: c.name, hint: has(c.rank) ? c.rank + '. sıra' : '', run: () => { select(c.sym); PaletteBox.goTo(el('coinTitle')); } });
+    return out;
+  }
+  if (typeof PaletteBox !== 'undefined' && typeof Palette !== 'undefined') PaletteBox.mount(document, window, Palette, {
+    build: paletteItems, kinds: { co: 'Coin', filter: 'Süzgeç' }, button: el('theme'), title: 'Komut paleti: coin, bölüm, süzgeç',
+    placeholder: 'Coin kodu ya da adı, bölüm, süzgeç…', short: 'Coin, bölüm ya da komut…', none: 'Coin kodu, coin adı ya da bölüm adı deneyin.' });
+
   // Live prices (kripto.live.js): shown beside the daily analysis, never used in it.
   const LV = typeof KriptoLive !== 'undefined' ? KriptoLive : null;
   const unsupported = LV ? coins.filter(c => !LV.venueKey(c)).length : coins.length;
@@ -448,10 +610,10 @@ function boot(data) {
   let liveWanted = true;
   try { liveWanted = localStorage.getItem('mercek.kriptoLive') !== 'off'; } catch { }
   if (/[?&]canli=0\b/.test(location.search)) liveWanted = false;
-  el('liveOn').checked = liveWanted;
+  el('liveOn').checked = liveWanted; drawSources(bySym[sym]);
   el('liveOn').addEventListener('change', e => {
     try { localStorage.setItem('mercek.kriptoLive', e.target.checked ? 'on' : 'off'); } catch { }
-    setLive(e.target.checked);
+    setLive(e.target.checked); drawSources(bySym[sym]);
   });
   document.addEventListener('visibilitychange', () => { if (el('liveOn').checked) setLive(!document.hidden); });
   setLive(liveWanted && !document.hidden);
@@ -483,4 +645,4 @@ if (typeof document !== 'undefined') {
     document.getElementById('status').textContent = 'Kripto verisi yüklenemedi. BIST ya da ABD sayfasına dönebilirsiniz.';
   });
 }
-if (typeof module !== 'undefined') module.exports = { price, pct, money, listing, chart, extent, path, hoverIndex, rsiZone, signalClass, esc, date, SIGNAL, TREND, safeUrl, extLink, noteLabels, newRows, foundersOf, peopleRows, capOf, coinFacts };
+if (typeof module !== 'undefined') module.exports = { price, pct, money, listing, chart, extent, path, hoverIndex, rsiZone, signalClass, esc, date, SIGNAL, TREND, safeUrl, extLink, noteLabels, newRows, foundersOf, peopleRows, capOf, coinFacts, coinSources };

@@ -160,11 +160,25 @@ Sourced facts, no judgement and no score. Coins come from `crypto.json` and `cry
   facts about today's market, not a score of the founder; the page says so.
 - A Wikidata failure keeps the previous Wikidata part.
 
+## Comparison, sources, command palette (browser only, 2026-12-23)
+
+- `site/static/kripto.compare.js` (test `kripto-compare.test.cjs`): up to four coins from their `crypto/<SYM>.json` files.
+  Day 0 is the first day on or after `last day - period` on which all chosen coins have a close; a coin with a shorter
+  history moves it and is named under the chart. A missing day breaks the line. The 90-day window equals `r90`
+  and the 365-day window `r365` (both tested); for that the files hold 366 closes.
+  Largest fall uses closes. Correlation with BTC uses shared daily log returns, empty under 30.
+  A coin keeps its place and colour until removed; four places because a fifth line colour could not be told apart by
+  colour-blind readers next to the others. The choice is in `localStorage` (`mercek.kriptoCmp`).
+- "Veri ve yöntem" under the daily chart (`coinSources` in `kripto.js`, drawn by `provenance.js`): exchange and pair, bars and
+  first day taken, indicators left empty for want of history, CoinGecko, the Coinbase check (BTC, ETH), live venue, founders.
+- Command palette Ctrl/⌘+K on `kripto.html` and `egitim.html`: ranking in `palette.js`, dialog in `palette.box.js`, styles in
+  `palette.css`. Each page passes its items. `index.html` still has its own dialog code inside the page.
+
 ## Files
 
 - `data/crypto.json` (index, about 80 KB), `data/crypto-new.json` and `data/crypto-founders.json` are committed. The site
   copies drop the caches (`listed`, `gecko`, `meta`, `skipped`; `checks`, `wikidata`, `wikidataOthers`, `unverified`).
-- `data/crypto/<SYM>.json` (365 days of OHLCV plus indicator series, about 5 MB in total) is gitignored.
+- `data/crypto/<SYM>.json` (366 days of OHLCV plus indicator series, about 5 MB in total) is gitignored.
   `publish-site.sh` restores published files with `crypto_merge.py` when their version and date match the index.
   `crypto` is in the publish guard's directory list.
 
@@ -181,6 +195,7 @@ node tests/frontend/kripto.test.cjs
 node tests/frontend/kripto-live.test.cjs
 node tests/frontend/kripto-chart.test.cjs
 node tests/frontend/kripto-tv.test.cjs
-python3 tests/crypto_fixture.py /tmp/kripto-input && cp site/static/kripto.* site/static/madp.css site/static/icon.svg /tmp/kripto-input/
+node tests/frontend/kripto-compare.test.cjs
+python3 tests/crypto_fixture.py /tmp/kripto-input && cp site/static/kripto.* site/static/palette.* site/static/provenance.js site/static/lightweight-charts-5.3.0.js site/static/madp.css site/static/icon.svg /tmp/kripto-input/
 python3 -m http.server 8803 -d /tmp/kripto-input   # then: BASE_URL=http://127.0.0.1:8803 node tests/frontend/kripto-smoke.cjs
 ```

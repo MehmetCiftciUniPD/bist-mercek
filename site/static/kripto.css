@@ -73,3 +73,35 @@ button.more{display:block;width:100%;margin-top:8px;padding:9px;background:var(-
 button.more:hover{border-color:var(--accent)}
 @media(max-width:640px){section.toolbar{position:static;box-shadow:none}}
 section>h2{font-size:17px}
+/* Comparison: four places, each with its own colour (checked for colour-blind readers against both surfaces). */
+:root{--k0:#4a97cf;--k1:#b48f2e;--k2:#8f70d8;--k3:#c56a4e}:root.light{--k0:#0072c3;--k1:#a87a00;--k2:#8a3ffc;--k3:#d02670}
+i.k0{--c:var(--k0)}i.k1{--c:var(--k1)}i.k2{--c:var(--k2)}i.k3{--c:var(--k3)}
+.acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.acts button{font-size:14px}
+#cmpDays{display:flex;gap:4px;flex-wrap:wrap}#cmpDays button{font-size:14px}
+.cmpkey{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:34px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:0 0 0 10px;font-size:14px}.chip b{font:600 13px 'IBM Plex Mono',monospace}
+/* A fixed width: the × must not move under the pointer when the figure changes. */
+.chip [data-chg]{min-width:8ch;font:14px/1.45 'IBM Plex Mono',monospace;text-align:right}
+.chip i,table.cmp th i{display:inline-block;width:14px;height:3px;background:var(--c)}table.cmp th i{margin-right:6px;vertical-align:middle}
+.chip button{border:0;background:none;color:var(--muted);min-width:32px;min-height:32px;padding:0;font-size:16px}.chip button:hover{color:var(--ink)}
+.cmpday{margin-left:auto;font-size:13px;color:var(--muted)}
+#cmpChart{margin-top:10px;touch-action:pan-y}#cmpChart[hidden]{display:none}#cmpChart svg{display:block;max-width:100%}
+#cmpChart text{fill:var(--muted);font:12px 'IBM Plex Mono',monospace}#cmpChart text.lab{fill:var(--ink)}
+#cmpChart .grid{stroke:var(--line);stroke-width:1}#cmpChart .zero{stroke:var(--flat);stroke-width:1}
+#cmpChart .ln{fill:none;stroke-width:2;stroke-linejoin:round}#cmpChart .lead{fill:none;stroke-width:1}
+#cmpChart path.k0{stroke:var(--k0)}#cmpChart path.k1{stroke:var(--k1)}#cmpChart path.k2{stroke:var(--k2)}#cmpChart path.k3{stroke:var(--k3)}
+#cmpChart .cross{display:none;stroke:var(--muted);stroke-width:1}#cmpChart .cross.on{display:block}
+#cmpTable{margin-top:12px}table.cmp tbody th{text-align:left;font-weight:400;font-size:14px;color:var(--ink);white-space:normal}table.cmp th small{display:block;color:var(--muted);font-size:12px}
+@media(max-width:540px){table.cmp th:first-child{position:sticky;left:0;background:var(--pane);max-width:112px;min-width:112px;padding-right:6px}table.cmp tbody th{font-size:13px}table.cmp td{padding-left:6px}}
+/* Phone header: brand and buttons first, the page name on its own line. */
+@media(max-width:640px){.top h1{order:5;flex-basis:100%}}
+/* "Veri ve yöntem" of the open coin (provenance.js). */
+details.prov{border:0;border-top:1px solid var(--line);background:none;padding:12px 0 0;margin-top:16px}details.prov summary small{font-weight:400;color:var(--muted)}
+.prov-l{margin:10px 0 8px}.prov-l>div{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:2px 16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.prov-l dd{margin:0}.prov-l dd .src{font-size:14px;color:var(--ink)}.prov-l dd .num{margin-left:6px;font-size:13px;color:var(--muted);white-space:nowrap}.prov-l dd small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+@media(max-width:480px){.prov-l>div{grid-template-columns:1fr}.prov-l dd .num{display:block;margin:2px 0 0}}
+h2[tabindex]:focus{outline:none}h2[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+main h2{scroll-margin-top:72px}
+/* The open coin in the scan: ink on the tinted row (the accent alone falls under 4.5:1 there in the light theme). */
+#list tr.active button{color:var(--ink)}
+@media(max-width:540px){.cmpkey{display:grid;grid-template-columns:1fr 1fr}.chip{justify-content:space-between;gap:6px;padding-left:8px}.chip [data-chg]{min-width:0;flex:1}.cmpday{grid-column:1/-1;justify-self:end}}

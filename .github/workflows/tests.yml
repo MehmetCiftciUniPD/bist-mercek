@@ -77,8 +77,10 @@ jobs:
           node tests/frontend/kripto-live.test.cjs
           node tests/frontend/kripto-chart.test.cjs
           node tests/frontend/kripto-tv.test.cjs
+          node tests/frontend/kripto-compare.test.cjs
           python tests/crypto_fixture.py /tmp/kripto-input
-          cp site/static/kripto.* site/static/lightweight-charts-5.3.0.js site/static/madp.css site/static/icon.svg /tmp/kripto-input/
+          cp site/static/kripto.* site/static/palette.* site/static/provenance.js site/static/lightweight-charts-5.3.0.js site/static/madp.css site/static/icon.svg /tmp/kripto-input/
           python -m http.server 8803 -d /tmp/kripto-input >/dev/null 2>&1 &
           sleep 2
+          (cd /tmp/pw && npm i -q axe-core@4.11.4)
           BASE_URL=http://127.0.0.1:8803 NODE_PATH=/tmp/pw/node_modules node tests/frontend/kripto-smoke.cjs

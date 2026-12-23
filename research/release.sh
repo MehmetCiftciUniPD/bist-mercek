@@ -47,6 +47,8 @@ node tests/frontend/timeline.test.cjs
 node tests/frontend/live-agent.test.cjs
 node tests/frontend/indicators.test.cjs
 node tests/frontend/egitim.test.cjs
+node tests/frontend/kripto.test.cjs
+node tests/frontend/kripto-compare.test.cjs
 node tests/frontend/filters.test.cjs
 node tests/frontend/freshness.test.cjs
 # Frontend smoke test on the site about to be published (skipped only when Playwright is absent).

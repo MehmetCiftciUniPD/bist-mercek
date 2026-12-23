@@ -945,3 +945,10 @@ Not merged to `main` and not published to Sites.
 - AI texts written before this carry no `basis`; the page says so, and `ai-analyses.py` rewrites them after
   companies with a new period.
 - FRED drops requests whose User-Agent looks like a browser; send Python's own.
+
+## 2026-12-23: Kripto and Eğitim got the UI 2.0 parts that fit them
+- Shared pieces for the small pages: `palette.box.js` + `palette.css` (dialog; needs `palette.js`), `provenance.js`. A new page
+  mounts the palette with its own item list; do not copy the dialog code again.
+- A figure that changes while the pointer moves needs a fixed width when a button follows it: the button moved between press
+  and release and the click was lost (`.chip [data-chg]`).
+- No snapshot on Kripto: "Teknik özet" already is one.

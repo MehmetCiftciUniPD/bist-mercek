@@ -94,4 +94,12 @@ assert.match(facts[2], /^zirveden .*%45/);
 assert.match(k.coinFacts({ since: 0.3, ath: -0.1, ta: false }).join(' '), /listelenmeden beri .*%30.*listelenme sonrası zirveden/);
 assert.equal(k.coinFacts({ sym: 'X' }).length, 0, 'missing values are left out');
 assert.equal(k.coinFacts(undefined).length, 0);
+// Sources of the open coin: what is empty for want of history is said; no live venue, no claim of one.
+const src = k.coinSources({ sym: 'NEW', id: 'new', pair: 'NEWUSDT', exchange: 'bybit', bars: 120, first: '2026-08-01', vs50: .1, rsi: 50, adx: 20, r90: .1, vs200: null, r365: null, hi365: null }, { asOf: '2026-12-21', fetchedAt: '2026-12-22T03:00:00+00:00' });
+assert.equal(src[0].source, 'Bybit spot, NEWUSDT');
+assert.match(src[0].note, /120 kapanmış gün, 01\.08\.2026/);
+assert.match(src[1].note, /boş: 200 günlük ortalama, 1 yıllık getiri, 1 yıllık zirve\./);
+assert.equal(src.find(x => x.what === 'Canlı fiyat').source, 'Yok');
+assert.ok(!src.some(x => x.what === 'Kurucular' || x.what === 'Kapanış denetimi'));
+assert.equal(k.coinSources({ sym: 'BTC', id: '"><x', pair: 'BTCUSDT', exchange: 'binance', bars: 999, first: '2024-03-28' }, {}).find(x => x.source === 'CoinGecko').url, '');
 console.log('kripto tests passed');

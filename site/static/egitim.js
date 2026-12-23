@@ -45,6 +45,25 @@ function indicatorList(doc, MI) {
   return frag;
 }
 
+// Command palette items: modules, their topics, every indicator note, theme and the other pages.
+function paletteItems(doc, win, MI, goTo) {
+  const out = [];
+  for (const s of doc.querySelectorAll('[data-mod]')) {
+    const h = s.querySelector('h2'), name = h.textContent.replace(/^\s*\d+\s*/, '').trim();
+    out.push({ kind: 'view', id: 'v:' + s.id, label: name, keys: 'modul ders', run: () => goTo(h) });
+    s.querySelectorAll('h3').forEach((t, i) => out.push({ kind: 'cols', id: `t:${s.id}:${i}`, label: t.textContent.trim(), hint: name, run: () => goTo(t) }));
+  }
+  for (const d of MI ? MI.DEFS : []) if (doc.getElementById('g-' + d.k))
+    out.push({ kind: 'co', id: 'g:' + d.k, code: d.k, label: d.name, hint: d.cat, keys: 'gosterge indikator', run: () => {
+      const box = doc.getElementById('g-' + d.k); box.open = true;
+      const sum = box.querySelector('summary'); sum.scrollIntoView({ block: 'start' }); sum.focus({ preventScroll: true });
+    } });
+  out.push({ kind: 'act', id: 'a:theme', label: 'Açık / koyu tema', keys: 'tema degistir koyu acik karanlik renk', run: () => doc.getElementById('theme').click() });
+  for (const [id, label, href] of [['m:bist', 'BIST Mercek (Borsa İstanbul)', './'], ['m:abd', 'ABD Mercek (S&P 500, Nasdaq)', '../abd-mercek/'], ['m:kripto', 'Kripto: teknik analiz', 'kripto.html']])
+    out.push({ kind: 'page', id, label, keys: 'sayfa git', run: () => { win.location.href = href; } });
+  return out;
+}
+
 function init(doc, win) {
   const store = (() => { try { return win.localStorage; } catch { return null; } })() || { getItem: () => null, setItem: () => { } };
   const root = doc.documentElement, theme = doc.getElementById('theme');
@@ -92,9 +111,12 @@ function init(doc, win) {
   };
   win.addEventListener('hashchange', open);
   open();
+  if (win.PaletteBox && win.Palette) win.PaletteBox.mount(doc, win, win.Palette, {
+    build: () => paletteItems(doc, win, win.MercekInd, win.PaletteBox.goTo), kinds: { co: 'Gösterge', view: 'Modül', cols: 'Konu' }, button: theme,
+    title: 'Komut paleti: modül, konu, gösterge', placeholder: 'Modül, konu ya da gösterge…', none: 'Konu adı ya da gösterge adı deneyin (örn. RSI).' });
 }
 
-const api = { groups, loadDone, saveDone, progressText, indicatorList, init, KEY };
+const api = { groups, loadDone, saveDone, progressText, indicatorList, paletteItems, init, KEY };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 if (typeof window !== 'undefined') {
   window.MercekEgitim = api;
