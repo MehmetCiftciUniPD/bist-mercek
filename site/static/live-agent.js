@@ -6,7 +6,7 @@
 // with Access-Control-Allow-Origin for this site, so a browser can call it directly (application/json would
 // need a preflight the server does not allow). BIST data on the free source is ~15 minutes delayed
 // (update_mode "delayed_streaming_900"): this makes the DELAY short again, it does not make the exchange
-// real-time. The scanner's timestamp is the quote time and is carried through as `t`.
+// real-time. The scanner gives no trade time (`time` is the day's bar, 09:00), so `t` is worked out: see quoteTime.
 //
 // Shape matches live.json's: { fetchedAt, source, delay, prices: {CODE: {p, t}}, index: {XU100: {p, t}} }.
 // Each price is checked against the previous close (inside the ±10% band, loosely ±11%) exactly as live.py
@@ -37,15 +37,36 @@
     return JSON.stringify({ symbols: { tickers: tickers.map(c => 'BIST:' + c) }, columns: COLS });
   }
 
+  // The time a BIST quote can stand for: 15 minutes before it was received (the source's delay), and never after its
+  // session's end (18:10; 12:40 on a half day). Stamping the receive moment wrote "son işlem 23:00" on an evening and
+  // let an alarm set after the close fire on a price from before it.
+  function quoteTime(bar, nowSec) {
+    const midnight = Date.parse(istDay(bar) + 'T00:00:00+03:00') / 1000;
+    const half = root.Freshness && root.Freshness.halfDay && root.Freshness.halfDay(istDay(bar));
+    return Math.max(bar, Math.min(nowSec - DELAY_SECONDS, midnight + (half ? 12 * 60 + 40 : 18 * 60 + 10) * 60));
+  }
+
+  // The 5-minute bars of the session (live.json: `s` per share, `bars`) kept on the agent's prices, which have none.
+  function withBars(state, from) {
+    if (!from || !from.bars || state.bars === from.bars) return state;
+    const prices = {};
+    for (const [c, q] of Object.entries(state.prices)) { const s = from.prices && from.prices[c] && from.prices[c].s; prices[c] = s ? { ...q, s } : q; }
+    return { ...state, prices, bars: from.bars };
+  }
+
+  // Did any price, index level or strip quote change? (Times move on every poll; they alone are no news after the close.)
+  function changed(a, b) {
+    if (!a || !b) return true;
+    const sig = d => JSON.stringify([Object.entries(d.prices || {}).map(([c, q]) => [c, q.p, istDay(q.t)]).sort((x, y) => (x[0] < y[0] ? -1 : 1)),
+      Object.values(d.index || {}).map(q => q.p), Object.entries(d.instruments || {}).map(([k, q]) => [k, q.p, q.chg]).sort((x, y) => (x[0] < y[0] ? -1 : 1))]);
+    return sig(a) !== sig(b);
+  }
+
   // Scanner answer -> { prices: {CODE: {p, t}}, index: {XU100: {p, t}}, delay } (no close check here).
-  // TradingView's `time` is the session's bar time (09:00 Istanbul), not the last trade: when that day is today
-  // (the session is under way) the quote time is stamped from the receive moment, so the page shows a time that
-  // moves during the day; otherwise (weekend, after midnight) the bar day is kept, which is what decides
-  // 'closed' vs 'delayed' on the page.
   function parse(json, tickers, now = Date.now()) {
     const rows = (json && json.data) || [];
     const out = { prices: {}, index: {}, delay: DELAY_SECONDS };
-    const today = istDay(now / 1000), nowSec = Math.floor(now / 1000);
+    const nowSec = Math.floor(now / 1000);
     for (const row of rows) {
       const sym = String(row.s || '');
       if (!sym.startsWith('BIST:')) continue;
@@ -53,7 +74,7 @@
       const d = row.d || [];
       const p = d[0], bar = d[2];
       if (typeof p !== 'number' || !(p > 0) || typeof bar !== 'number' || !(bar > 0)) continue;
-      const t = istDay(bar) === today ? nowSec : bar;
+      const t = quoteTime(bar, nowSec);
       if (code === 'XU100') out.index.XU100 = { p, t };
       else out.prices[code] = { p, t };
     }
@@ -98,7 +119,7 @@
 
   function parseInstruments(json, keys, kinds, now = Date.now()) {
     const rows = (json && json.data) || [], out = {};
-    const today = istDay(now / 1000);
+    const nowSec = Math.floor(now / 1000);
     for (const row of rows) {
       const sym = String(row.s || '');
       const key = keys.find(k => INSTRUMENTS[k][1] === sym);
@@ -106,7 +127,7 @@
       const kind = INSTRUMENTS[key][2], d = row.d || [];
       const p = d[0], chg = d[1], bar = d[2];
       if (typeof p !== 'number' || !(p > 0) || typeof chg !== 'number' || !Number.isFinite(chg)) continue;
-      const t = typeof bar === 'number' && bar > 0 ? (istDay(bar) === today ? Math.floor(now / 1000) : bar) : Math.floor(now / 1000);
+      const t = typeof bar === 'number' && bar > 0 ? (kind === 'eq' ? quoteTime(bar, nowSec) : bar) : null;   // elsewhere: the day's bar
       out[key] = { p, chg, t, kind };
     }
     return out;
@@ -137,7 +158,7 @@
     return session && !hidden ? fast : slow;
   }
 
-  const api = { SCAN, SCAN_FX, SCAN_CFD, COLS, DELAY_SECONDS, MAX_MOVE, INSTRUMENTS, body, parse, check, poll, instrumentBodies, parseInstruments, pollInstruments, intervalFor, istDay };
+  const api = { SCAN, SCAN_FX, SCAN_CFD, COLS, DELAY_SECONDS, MAX_MOVE, INSTRUMENTS, quoteTime, withBars, changed, body, parse, check, poll, instrumentBodies, parseInstruments, pollInstruments, intervalFor, istDay };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.LiveAgent = api;
 })(typeof window !== 'undefined' ? window : globalThis);

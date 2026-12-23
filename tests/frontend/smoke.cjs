@@ -376,6 +376,7 @@ function smcFixture() {
     await e.close();
   };
   await Promise.all([main(['desktop', { width: 1440, height: 900 }]), main(['phone', { width: 390, height: 844 }]), offline(),
+    require('./live-update.cjs')(b, BASE, fail),   // a session with the live price agent
     education(['education desktop', { width: 1440, height: 900 }]).then(() => education(['education phone', { width: 390, height: 844 }]))]);
   // Accessibility (axe-core): every view on desktop (light) and the main ones on a phone (dark).
   // Serious and critical violations fail; moderate and minor ones are printed. Skipped when axe-core is absent.

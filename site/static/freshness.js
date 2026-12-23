@@ -25,6 +25,9 @@
   ]);
   const RELIGIOUS_HALF = new Set(['2025-03-30', '2025-06-05', '2026-03-19', '2026-05-26', '2027-03-08', '2027-05-15']);
 
+  // Half sessions: the eves of the religious holidays and of 29 October.
+  const halfDay = day => RELIGIOUS_HALF.has(day) || day.slice(5) === '10-28';
+
   const istDay = ms => new Date(ms + IST).toISOString().slice(0, 10);
 
   // The latest Istanbul weekday, not a closed national or religious holiday, whose session has ended by `now`.
@@ -62,7 +65,7 @@
     return days.length ? days[days.length - 1] : null;
   }
 
-  const api = { missedClose, lastWeekdayClose, istDay };
+  const api = { missedClose, lastWeekdayClose, halfDay, istDay };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Freshness = api;
 })(typeof window !== 'undefined' ? window : globalThis);

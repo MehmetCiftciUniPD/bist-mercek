@@ -1057,7 +1057,7 @@ function renderAlarmBox(r) {
   const mine = ALARMS.filter(a => a.c === r.c);
   box.innerHTML = `<h3>Fiyat alarmı</h3><form class="alarm" id="alarmForm"><label for="alarmPrice">Fiyat</label><input id="alarmPrice" type="number" step="0.01" min="0" inputmode="decimal" required placeholder="${has(livePrice(r)?.p ?? r.px) ? N2.format(livePrice(r)?.p ?? r.px) : ''}"><label for="alarmDir" class="dash">TL</label><select id="alarmDir"><option value="below">altına inerse</option><option value="above">üstüne çıkarsa</option></select><button class="primary" type="submit">Alarm kur</button></form>
     ${mine.length ? `<ul class="alarms">${mine.map(a => `<li><span class="num">${N2.format(a.p)} TL</span> ${a.dir === 'below' ? 'altına inerse' : 'üstüne çıkarsa'} <button type="button" data-del="${a.id}" aria-label="Alarmı sil">Sil</button></li>`).join('')}</ul>` : ''}
-    <p class="note">Alarm bu tarayıcıda saklanır ve sayfa açıkken çalışır; fiyatlar gecikmelidir ve günde birkaç kez yenilenir. Sayfa kapalıyken bildirim gelmez.</p>`;
+    <p class="note">Alarm bu tarayıcıda saklanır ve sayfa açıkken çalışır; fiyatlar en az 15 dakika gecikmelidir. Sayfa kapalıyken bildirim gelmez.</p>`;
 }
 function buybackHtml(r) {
   if (!r.bb?.length) return '';
@@ -3072,6 +3072,11 @@ function loadDetail(r) {
     .catch(() => { delete DETAIL[r.c]; return false; }));
 }
 let headSeen = null;
+const quoteCell = (r, lp) => `<div><span>${lp && !lp.closed ? `Fiyat (gecikmeli, ${esc(lp.time)})` : 'Son kapanış'}</span><b>${lp ? `${N2.format(lp.p)} TL ${chgTag(lp.chg)}` : has(r.px) ? `${N2.format(r.px)} TL ${!LIVE_PX?.prices && has(r.rt) ? chgTag(r.rt) : ''}` : '—'}</b></div>`;
+const idQuote = (r, lp) => {
+  const d = DATA.meta.priceDate, dd = d ? `${d.slice(8, 10)}.${d.slice(5, 7)}` : '';
+  return lp ? { p: lp.p, chg: lp.chg, delayed: !lp.closed, time: lp.time, date: dd } : has(r.px) ? { p: r.px, chg: has(r.rt) ? r.rt : null, date: dd } : null;
+};
 function renderFile(r) {
   const el = $('file');
   if (aiAbort) { aiAbort.abort(); aiAbort = null; }
@@ -3085,10 +3090,10 @@ function renderFile(r) {
   const waiting = r.co && !r.full;
   const h = waiting ? null : r.h, m = DATA.meta;
   const lp = livePrice(r);
-  const quote = [[lp && !lp.closed ? `Fiyat (gecikmeli, ${esc(lp.time)})` : 'Son kapanış', lp ? `${N2.format(lp.p)} TL ${chgTag(lp.chg)}` : has(r.px) ? `${N2.format(r.px)} TL ${!LIVE_PX?.prices && has(r.rt) ? chgTag(r.rt) : ''}` : null], ['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + '' : r.peWhy === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['52 hafta aralığı', has(r.lo52) && has(r.hi52) ? `${N2.format(r.lo52)} – ${N2.format(r.hi52)}` : has(r.hi52) ? N2.format(r.hi52) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
+  const quote = quoteCell(r, lp) + [['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + '' : r.peWhy === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['52 hafta aralığı', has(r.lo52) && has(r.hi52) ? `${N2.format(r.lo52)} – ${N2.format(r.hi52)}` : has(r.hi52) ? N2.format(r.hi52) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2 aria-labelledby="fileCode">${starBtn(r.c)}<span id="fileCode">${esc(r.c)}</span></h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="iconbtn ws-fbtn" type="button" data-ws="focus" title="Odak: şirketi tüm genişlikte aç" aria-label="Odak: şirketi tüm genişlikte aç"><svg width="16" height="16" aria-hidden="true"><use href="#i-focus"/></svg></button><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
-    <div class="quote">${quote}</div><p class="note">${lp ? `Fiyat Yahoo Finance’tan, gecikmeli; değişim ${N2.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.peOwn ? '. F/K bu sitede hesaplandı: piyasa değeri ÷ son 12 ayın net kârı' : r.peWhy === 'zarar' ? '. Son 12 ayda zarar olduğu için F/K yok' : ''}${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
+    <div class="quote">${quote}</div><p class="note">${lp && !lp.closed ? `Fiyat ${LIVE_PX?.agentAt ? 'TradingView’den' : 'Yahoo Finance’tan'}, gecikmeli; değişim ${N2.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.peOwn ? '. F/K bu sitede hesaplandı: piyasa değeri ÷ son 12 ayın net kârı' : r.peWhy === 'zarar' ? '. Son 12 ayda zarar olduğu için F/K yok' : ''}${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${statementNote(r)}`;
   // Grouped panels (tabs) instead of one long column of boxes.
   const riskPanel = (h?.w ? `<div class="warn"><b>Veri uyarısı</b>${h.w.map(esc).join('<br>')}</div>` : '') + riskHtml(r) + spkHtml(r);
   const kapPanel = eventsHtml(r) + insiderHtml(r) + buybackHtml(r);
@@ -3099,8 +3104,7 @@ function renderFile(r) {
     ['inst', 'Kurumlar', instPanel], ['smc', 'Smart money'], ['risk', 'Risk', riskPanel]].filter(t => t.length < 3 || t[2]);
   if (!TABS.some(t => t[0] === state.tab)) state.tab = 'ozet';
   // Compact identity for the sticky tab bar (workspace.js idLine), shown once the header has scrolled away.
-  const dd = m.priceDate ? `${m.priceDate.slice(8, 10)}.${m.priceDate.slice(5, 7)}` : '';
-  const idq = lp ? { p: lp.p, chg: lp.chg, delayed: !lp.closed, time: lp.time, date: dd } : has(r.px) ? { p: r.px, chg: has(r.rt) ? r.rt : null, date: dd } : null;
+  const idq = idQuote(r, lp);
   const tabId = typeof Workspace !== 'undefined' ? `<span class="tabid" aria-hidden="true">${Workspace.idLine(r.c, idq)}</span>` : '';
   const head = html + `<div class="tabs" role="tablist" aria-label="Şirket dosyası">${tabId}${TABS.map(([k, label]) => `<button class="tab" type="button" role="tab" id="tabBtn-${k}" aria-controls="tab-${k}" data-tab="${k}">${label}${k === 'risk' && riskPanel.includes('class="risk') ? ' <span class="dot" aria-hidden="true"></span>' : ''}</button>`).join('')}</div>`;
   html = '';
@@ -3256,11 +3260,51 @@ function trendPill(x) {
 // when the agent has stopped (a failed poll, the tab closed), live.json still applies and the stamp says so.
 function applyLive(d) {
   if (!d || !d.prices) return;
-  if (LIVE_PX?.agentAt && !d.agentAt && Date.now() - LIVE_PX.agentAt < 10 * 60 * 1000) return;   // agent state is fresh: keep it
-  const changed = !LIVE_PX || LIVE_PX.fetchedAt !== d.fetchedAt;
+  const was = LIVE_PX, shown = selected && fileQuoteKind(selected), bars = was?.bars;
+  if (was?.agentAt && !d.agentAt && Date.now() - was.agentAt < 10 * 60 * 1000) d = LiveAgent.withBars(was, d);   // the agent's prices are fresh: take only the 5-minute bars
+  else if (d.agentAt && was) d = LiveAgent.withBars(d, was);
+  const news = !was || typeof LiveAgent === 'undefined' || LiveAgent.changed(was, d);
   LIVE_PX = d;
   checkAlarms();
-  if (changed && rows.length) { renderScreens(); syncChips(); renderRegister(); renderLiveStamp(); renderTape(); renderPulse(); renderStrip(); benchGet().then(renderIdx); if (state.view === 'sectors') renderSectors(); if (state.view === 'watch') renderWatch(); if (selected) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); if (t === 'ozet') loadPrice(selected); } }
+  if (!rows.length) return;
+  renderLiveStamp();
+  if (news) {
+    // The first prices draw everything; later ones only touch what shows a price, so a poll every 20 s does not
+    // move the list, restart the ticker or rebuild the open company file (chart, typed alarm).
+    if (was) { keepFocus($('fpanel'), syncChips); patchRegister(); patchTape(); } else { renderScreens(); syncChips(); renderRegister(); renderTape(); }
+    renderPulse(); renderStrip(); benchGet().then(renderIdx);
+    if (state.view === 'sectors') keepFocus($('viewSectors'), renderSectors);
+    if (state.view === 'watch') keepFocus($('viewWatch'), renderWatch);
+  }
+  if (!selected) return;
+  if (fileQuoteKind(selected) !== shown) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); }   // closed <-> delayed
+  else { if (news) patchFileQuote(selected); if (d.bars !== bars && state.tab === 'ozet') loadPrice(selected); }
+}
+const fileQuoteKind = r => { const lp = livePrice(r); return lp ? (lp.closed ? 'kapanış' : 'gecikmeli') : ''; };
+// Redraw a view and give the keyboard focus back to the same control.
+function keepFocus(box, draw) {
+  const all = () => [...box.querySelectorAll('button, a[href], input, select, [tabindex]')], n = all(), i = box.contains(document.activeElement) ? n.indexOf(document.activeElement) : -1;
+  draw();
+  const m = all();
+  if (i >= 0 && m.length === n.length) m[i].focus({ preventScroll: true });
+}
+// New prices in the list: only the price and change cells. The rows are put in order again (a sort by price or change,
+// a filter that uses the price) only while the list is at its top and nobody is in it.
+function patchRegister() {
+  const box = $('register'), trs = [...box.querySelectorAll('tbody tr')], cols = activeCols();
+  const list = visible(), same = trs.length === list.length && trs.every((tr, i) => tr.dataset.c === list[i].c);
+  const top = [box, ...(function* () { for (let e = box.parentElement; e; e = e.parentElement) yield e; })()].every(e => e.scrollTop < 8);
+  if (!same && top && !box.contains(document.activeElement)) { renderRegister(); return; }
+  const by = new Map(rows.map(r => [r.c, r])), live = cols.map((c, i) => [c, i]).filter(([c]) => c.k === 'px' || c.k === 'chg');
+  box.classList.toggle('no-chg', !rows.some(r => has(livePrice(r)?.chg ?? r.rt)));
+  for (const tr of trs) { const r = by.get(tr.dataset.c); if (r) for (const [c, i] of live) { const h = c.cell(r), td = tr.cells[i]; if (td && td.dataset.h !== h) { td.dataset.h = h; td.innerHTML = h; } } }
+}
+// The open file's price, its change and the sticky line, in place.
+function patchFileQuote(r) {
+  const q = document.querySelector('#file .quote'), id = document.querySelector('#file .tabid'), lp = livePrice(r);
+  if (!q || !lp) return;
+  q.firstElementChild.outerHTML = quoteCell(r, lp);
+  if (id && typeof Workspace !== 'undefined') id.innerHTML = Workspace.idLine(r.c, idQuote(r, lp));
 }
 function loadLive() {
   fetch('live.json', { cache: 'no-store' }).then(x => x.ok ? x.json() : null).then(applyLive).catch(() => {});
@@ -3337,7 +3381,8 @@ function renderStrip() {
   } finally { $('viewList').removeAttribute('data-boot'); } });
 }
 // Bottom tape: watchlist (or the largest companies) with delayed prices, then the latest KAP events.
-function renderTape() {
+const patchTape = () => renderTape(true);
+function renderTape(patch) {
   const el = $('tape'); if (!el || !rows.length) return;
   const list = (WATCHLIST.size ? rows.filter(r => WATCHLIST.has(r.c)) : [...rows].filter(r => has(r.mc)).sort((a, b) => b.mc - a.mc).slice(0, 25));
   const px = list.map(r => { const lp = livePrice(r), p = lp?.p ?? r.px, ch = lp?.chg ?? r.rt; return has(p) ? `<a class="t" href="#${esc(r.c)}"><b>${esc(r.c)}</b> ${N2.format(p)} ${has(ch) ? `<span class="${dirCls(ch)}">${sPct(ch, 1)}</span>` : ''}</a>` : ''; });
@@ -3349,6 +3394,7 @@ function renderTape() {
   }
   ev.sort((a, b) => b[0].localeCompare(a[0]));
   const kap = ev.slice(0, 30).map(([, c, t]) => `<a class="t" href="#${esc(c)}"><span class="k">KAP</span> <b>${esc(c)}</b> ${t}</a>`);
+  if (patch) { [...el.querySelectorAll('.lane > a')].forEach((a, i, all) => { const h = px[i % (all.length / 2)]; if (h && a.outerHTML !== h) a.innerHTML = h.replace(/^<a[^>]*>|<\/a>$/g, ''); }); return; }   // same shares: keep the ticker running
   const lane = [...px, ...kap].join('');
   el.innerHTML = `<div class="lane" style="--tape-s:${Math.max(60, (px.length + kap.length) * 4)}s">${lane}${lane}</div>`;
 }

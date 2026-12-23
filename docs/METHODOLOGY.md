@@ -304,9 +304,13 @@ Yahoo Finance) and, more recently, asks the source itself:
 - **Sanity checks, same as `live.py`**: a quote is kept only when it is inside BIST's daily limit band
   (±10%, checked loosely at ±11%) of the last official close; anything else is dropped. A share without an
   official close to compare against is kept as is. Missing prices are left empty, never zero.
-- **Time stamp**: TradingView's `time` is the session bar time (09:00), not the last trade; when that day
-  is today the quote time is stamped from the receive moment, and after the session / on a weekend the bar
-  day is kept, so a quote equal to the official close is shown as the close, not as a live price.
+- **Time stamp**: TradingView's `time` is the session bar time (09:00), not the last trade, so the time shown is
+  worked out (`quoteTime`): 15 minutes before the quote was received, never after the session's end (18:10; 12:40
+  on a half day). It is the latest moment the price can stand for, not the time of a trade. An alarm fires only on a
+  price whose time is after the alarm was set.
+- **On the page** a poll changes prices in place (list cells, ticker, the open file's price); the open file is
+  rebuilt only when its price turns from a close into a delayed price or back. The 5-minute bars of `live.json`
+  stay with the agent's prices.
 - **Market strip and top bar** now show the DAY's change for every instrument the scanner carries (BIST 100,
   BIST 30, Banka, USD/TRY, EUR/TRY, Altın, Brent, VIX: `change` = percent against the previous close, on the
   turkey/forex/cfd scans) — three more POSTs per poll, same origin allowance. Instruments the scanner does not

@@ -1,6 +1,7 @@
 // Live price agent (site/static/live-agent.js): one POST for every share, prices checked against the close.
 const assert = require('node:assert');
 require('../../site/static/live-agent.js');
+require('../../site/static/freshness.js');   // half sessions
 const A = globalThis.LiveAgent || require('../../site/static/live-agent.js');
 
 // Request body: every code as BIST:CODE, the columns the scanner is read with.
@@ -14,11 +15,27 @@ const json = { totalCount: 2, data: [
   { s: 'BIST:XU100', d: [10700, -0.5, 1797919200, 'delayed_streaming_900'] }] };
 const NOW = Date.parse('2026-12-22T12:00:00+03:00');   // same Istanbul day as the bar (09:00)
 const parsed = A.parse(json, ['THYAO'], NOW);
-assert.deepEqual(parsed.prices.THYAO, { p: 333.5, t: Math.floor(NOW / 1000) }, 'same day: quote stamped at the receive moment');
-assert.deepEqual(parsed.index.XU100, { p: 10700, t: Math.floor(NOW / 1000) });
-// Another day (after midnight, or the weekend): the bar day is kept, which tells the page it is the close.
+assert.deepEqual(parsed.prices.THYAO, { p: 333.5, t: Math.floor(NOW / 1000) - 900 }, 'in the session: 15 minutes before it was received');
+assert.deepEqual(parsed.index.XU100, { p: 10700, t: Math.floor(NOW / 1000) - 900 });
+// After the session (evening, after midnight, the weekend): its end, never a later moment.
 const otherDay = A.parse(json, ['THYAO'], Date.parse('2026-12-23T01:00:00+03:00'));
-assert.equal(otherDay.prices.THYAO.t, 1797919200, 'different day: the session bar time stays');
+const end = Date.parse('2026-12-22T18:10:00+03:00') / 1000;
+assert.equal(otherDay.prices.THYAO.t, end);
+assert.equal(A.parse(json, ['THYAO'], Date.parse('2026-12-22T23:00:00+03:00')).prices.THYAO.t, end, 'an evening poll is not a trade at 23:00');
+assert.equal(A.quoteTime(1797919200, 1797919200 + 60), 1797919200, 'never before the bar itself');
+const eve = Date.parse('2026-10-28T09:00:00+03:00') / 1000;
+assert.equal(A.quoteTime(eve, eve + 9 * 3600), Date.parse('2026-10-28T12:40:00+03:00') / 1000, 'half session on 28 October');
+
+// The agent's prices keep live.json's 5-minute bars; a price of a share without bars stays as it is.
+const file = { prices: { THYAO: { p: 1, t: 1, s: [['10:00', 1, 0]] } }, bars: { THYAO: { day: '2026-12-22', count: 1 } } };
+const both = A.withBars({ prices: { THYAO: { p: 2, t: 2 }, X: { p: 3, t: 2 } } }, file);
+assert.deepEqual([both.prices.THYAO, both.prices.X, both.bars], [{ p: 2, t: 2, s: [['10:00', 1, 0]] }, { p: 3, t: 2 }, file.bars]);
+assert.equal(A.withBars(both, file), both, 'the same bars again: nothing to do');
+// A poll with the same prices is no news; a price, a strip quote or a new day is.
+const s0 = { prices: { A: { p: 1, t: end } }, index: {}, instruments: { VIX: { p: 17, chg: 1 } } }, with_ = x => ({ ...s0, ...x });
+assert.equal(A.changed(s0, with_({ prices: { A: { p: 1, t: end - 600 } } })), false);
+assert.ok(A.changed(null, s0) && A.changed(s0, with_({ prices: { A: { p: 1.01, t: end } } })) && A.changed(s0, with_({ prices: { A: { p: 1, t: end + 86400 } } }))
+  && A.changed(s0, with_({ instruments: { VIX: { p: 17, chg: 1.1 } } })));
 assert.equal(parsed.delay, 900, 'the BIST free delay is stated, not hidden');
 
 // A row without a positive price or a timestamp is left out, never zero-filled.

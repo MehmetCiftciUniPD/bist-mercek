@@ -1737,3 +1737,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
   weekly backtest series, relative volume no longer red. Tests: pytest 406, all Node tests, smoke with axe.
 - Released 20261222-182730 (52-week low, ROIC tax rate, trim); the 18:17 UTC run, started on the old code, stored the old ROIC again; scorecard
   recomputed and released 20261222-230855. A run that is in progress during a release overwrites data the release recomputed: check after it ends.
+- Live price agent reviewed (2026-12-23): quote time, in-place updates, 5-minute bars kept (METHODOLOGY 9; `tests/frontend/live-update.cjs`, fails on the version before).

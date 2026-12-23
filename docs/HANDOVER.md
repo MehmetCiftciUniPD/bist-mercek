@@ -2,6 +2,13 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-23 · Claude Code · Review of the live price agent
+- `applyLive` draws everything only for the first prices; later polls go through `patchRegister`, `patchTape`, `patchFileQuote`. Do not call
+  `renderFile` from a poll: it disposes the chart and clears what the visitor typed.
+- `quoteTime` gives the time of a quote (receive time minus 15 minutes, at most the session's end). `withBars` keeps the 5-minute bars of
+  `live.json`. Half sessions come from `Freshness.halfDay`; extend `RELIGIOUS_HALF` yearly.
+- `package.json` is `type: module`: in a Node test `require()` of a `site/static` file returns nothing, read the global it sets.
+
 ## 2026-12-22 · Claude Code · Review of the screener metrics and the bridged trim (A12)
 - `smc/<CODE>.json` bars are the full daily history (up to 6,800 bars, from 1999), not 130 sessions: never take a windowed figure from
   them without cutting by date. `lo52` now comes from the weekly closes, beside `hi52`, with the same break guard.

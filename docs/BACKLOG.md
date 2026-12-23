@@ -8,6 +8,8 @@ Worked by the `site-gelistir` skill, one item per round, top first.
 - [x] (2026-12-23) Market strip and top bar: daily change (günlük) instead of the weekly one wherever the scanner has
       a quote (XU100, XU030, XBANK, USD/TRY, EUR/TRY, altın, Brent (TVC:UKOIL), VIX); Sınai and ABD 10Y stay weekly
       and say so. Cell titles and the strip note state the basis and the source; sparkline unchanged (26 weeks).
+- [x] (2026-12-23) Live price agent, review: quotes were stamped with the receive moment, every poll (20 s) rebuilt the open
+      company file and restarted the ticker, and the 5-minute day chart vanished; fixed, `live-update.cjs` in the smoke test.
 - [x] (2026-12-23) Live price agent (`site/static/live-agent.js`, test `live-agent.test.cjs`): the page POSTs one
       request to TradingView's scanner for every share + XU100, polls every 20 s in session / 3 min out of it,
       checks each quote against the ±10% limit band like `live.py`, falls back to `live.json`, and the stamp and
@@ -83,7 +85,7 @@ Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirl
       shares about 2026-12-03; new periods have them null. Check whether Yahoo
       restores them; otherwise SEC Company Facts once `SEC_USER_AGENT` is set
       (before the February 2027 annual reports).
-- [ ] ABD (2026-12-14): a close run that succeeds while Yahoo has not yet posted
+- [x] (2026-12-23, `prices.missing_session`) ABD (2026-12-14): a close run that succeeds while Yahoo has not yet posted
       the session's bar marks the duty with a stale close. Consider unmarking when
       `prices.json` asOf is older than the last NYSE session (failure case done:
       ABD 20261214-212301).
