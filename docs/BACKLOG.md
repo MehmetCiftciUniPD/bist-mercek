@@ -89,6 +89,9 @@ Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirl
       the session's bar marks the duty with a stale close. Consider unmarking when
       `prices.json` asOf is older than the last NYSE session (failure case done:
       ABD 20261214-212301).
+- [x] (2026-12-23) Literature screens: low beta (Frazzini, Pedersen 2014) and cash
+      capital increases (Loughran, Ritter 1995), screens@8. Neither holds on BIST: NW t
+      0.52 and 0.28 over 46 months, both change sign between the halves.
 - [ ] Literature screens, next: gap-and-go only with a citable source; Mohanram
       G-score blocked (2026-12-09): the statements carry marketingExpense
       (sales, marketing and distribution together) but no R&D line, so the

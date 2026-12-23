@@ -79,6 +79,8 @@ SCREENS = [
      S('Wilder', 1978, 'New Concepts in Technical Trading Systems (Trend Research)', 'ADX trendin gücünü, +DI/−DI yönünü ölçer; 25 üstü güçlü trend sayılır (uygulayıcı kitabı, akademik test değil).')),
     ('lowvol', 'Teknik', 'Düşük oynaklık', 'Son 252 günün günlük getiri oynaklığı en düşük %20.',
      S('Ang, Hodrick, Xing, Zhang', 2006, 'The Cross-Section of Volatility and Expected Returns (Journal of Finance)', 'Yüksek oynaklıklı hisseler beklenenin tersine düşük getirdi; düşük oynaklık riske göre daha iyi.')),
+    ('beta', 'Teknik', 'Düşük beta (BAB)', 'Son 252 günde piyasayla birlikte hareketi (beta) en düşük %20. Korelasyon 3 günlük, oynaklık günlük getirilerden; piyasa, BIST hisselerinin eşit ağırlıklı ortalaması.',
+     S('Frazzini, Pedersen', 2014, 'Betting Against Beta (Journal of Financial Economics)', 'ABD\'de ve incelenen 20 hisse piyasasının çoğunda düşük betalı hisseler, taşıdıkları riske göre yüksek betalılardan daha çok getirdi. Makale düşük betayı borçla büyütüp yüksek betayı açığa satar; buradaki sınama yalnızca düşük beta hisselerini alır.')),
     ('max', 'Teknik', 'Piyango hisseleri (MAX)', 'Son 21 işlem gününün en yüksek günlük getirisi en yüksek %20 (bu bir kaçınma listesidir; BIST\'te günlük getiri ±%10 ile sınırlıdır).',
      S('Bali, Cakici, Whitelaw', 2011, 'Maxing Out: Stocks as Lotteries and the Cross-Section of Expected Returns (Journal of Financial Economics)', 'Son ayda en yüksek günlük getirisi büyük olan hisseler sonraki ay belirgin düşük getirdi; yatırımcıların piyango benzeri getiriye fazla ödediği yorumlanır.')),
     ('dogs', 'Temel', 'Temettü köpekleri', 'Piyasa değeri en büyük 30 likit hisse içinde son 12 ayın temettü verimi en yüksek 10 hisse (hak düşüm günündeki tutarlar / bugünkü kapanış).',
@@ -95,6 +97,8 @@ SCREENS = [
      S('Novy-Marx', 2013, 'The Other Side of Value: The Gross Profitability Premium (Journal of Financial Economics)', 'Brüt kârlı şirketler, değer faktörü kadar güçlü bir getiri primi verdi.')),
     ('accrual', 'Temel', 'Düşük tahakkuk', '(Net kâr − faaliyet nakit akışı) / toplam varlık en düşük %20.',
      S('Sloan', 1996, 'Do Stock Prices Fully Reflect Information in Accruals and Cash Flows About Future Earnings? (The Accounting Review)', 'Kârı nakde dayanan şirketler, tahakkuku yüksek olanlardan yılda ~%10 fazla getirdi.')),
+    ('issue', 'Temel', 'Nakit sermaye artıranlar', 'Son yıllık nakit akış tablosunda sermaye artırımından giren nakit toplam varlıkların %1\'inden fazla (halka arz ya da bedelli; bedelsiz sayılmaz; bu bir kaçınma listesidir).',
+     S('Loughran, Ritter', 1995, 'The New Issues Puzzle (Journal of Finance)', 'ABD\'de 1970–1990 arasında hisse satarak para toplayan şirketler sonraki beş yılda benzerlerinden belirgin az getirdi (halka arzlarda yılda ortalama %5, sonraki ihraçlarda %7).')),
     ('graham', 'Temel', 'Graham değeri', 'F/K < 15, PD/DD < 1,5, F/K × PD/DD < 22,5 ve cari oran > 1,5.',
      S('Graham', 1949, 'The Intelligent Investor (Harper)', 'Savunmacı yatırımcı için ölçülü fiyat ve sağlam bilanço kriterleri.')),
     ('buyback', 'Olay', 'Geri alım ve ucuzluk', 'Son 1 ayda pay geri alımı ve PD/DD piyasanın en ucuz %40\'ında.',
@@ -211,6 +215,55 @@ def indicators(s):
             'hi': hi, 'lo': lo, 'hmax252': rolling(hi, 252, np.max) if hi is not None else None}
 
 
+BETA_WIN, BETA_LAG = 252, 3
+
+
+def market_index(ind):
+    """(days, log level) of an equal-weighted index of every share in the cache: the mean of the daily returns of
+    the shares with a bar that day. Built from the same prices as the test, so no outside series can be missing."""
+    total, count = {}, {}
+    for x in ind.values():
+        for d, r in zip(x['d'][1:], x['r'][1:]):
+            if np.isfinite(r):
+                total[int(d)] = total.get(int(d), 0.0) + float(r)
+                count[int(d)] = count.get(int(d), 0) + 1
+    days = np.array(sorted(total))
+    return days, np.cumsum(np.log1p([total[d] / count[d] for d in days]))
+
+
+def rolling_corr_sd(a, b, n):
+    """Rolling correlation of a and b, and the standard deviation of each, over the last n values."""
+    out = [np.full(len(a), np.nan) for _ in range(3)]
+    if len(a) >= n:
+        s = lambda x: (lambda c: c[n:] - c[:-n])(np.cumsum(np.insert(x, 0, 0.0))) / n
+        a, b = a - a.mean(), b - b.mean()
+        ma, mb = s(a), s(b)
+        va, vb = np.clip(s(a * a) - ma ** 2, 0, None), np.clip(s(b * b) - mb ** 2, 0, None)
+        with np.errstate(invalid='ignore', divide='ignore'):
+            out[0][n - 1:] = np.where((va > 1e-12) & (vb > 1e-12), (s(a * b) - ma * mb) / np.sqrt(va * vb), np.nan)
+        out[1][n - 1:], out[2][n - 1:] = np.sqrt(va), np.sqrt(vb)
+    return out
+
+
+def beta_series(d, c, market, n=BETA_WIN, lag=BETA_LAG):
+    """Beta as Frazzini and Pedersen estimate it: correlation (overlapping `lag`-day log returns, against prices that
+    react late) times the ratio of daily volatilities. One window of n days for both (the paper uses five years for the
+    correlation; the cache holds five years in all). Market returns span the share's own bars, halts included."""
+    days, level = market
+    out = np.full(len(c), np.nan)
+    if len(c) < n + lag or not np.all(c > 0):
+        return out
+    own = np.log(c)
+    k = np.searchsorted(days, d, side='right') - 1
+    mkt = np.where(k >= 0, level[np.clip(k, 0, None)], 0.0)
+    _, sd, sdm = rolling_corr_sd(np.diff(own), np.diff(mkt), n)
+    rho, _, _ = rolling_corr_sd(own[lag:] - own[:-lag], mkt[lag:] - mkt[:-lag], n - lag + 1)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        out[lag:] = rho * (sd / sdm)[lag - 1:]
+    return out
+
+
+ISSUE_MIN = 0.01      # cash from a capital increase, share of total assets: below this it is a rounding of the statement
 DARVAS_DAYS, DARVAS_SPAN = 3, 60
 
 
@@ -358,6 +411,8 @@ def fundamentals(rows, when, mcap):
         out['gp'] = a['grossProfit'] / ta
     if ni is not None and cfo is not None:
         out['acc'] = (ni - cfo) / ta
+    if g(a, 'capitalIncrease') is not None:
+        out['issue'] = a['capitalIncrease'] / ta
     if mcap and ebit is not None and debt is not None and cash is not None and g(a, 'currentAssets') is not None \
             and g(a, 'currentLiabilities') is not None and g(a, 'cash') is not None and g(a, 'ppe') is not None:
         ev = mcap + debt - cash
@@ -507,6 +562,8 @@ def members_at(day, ind, rows_of, shares, fin, buy_days=None, insider_days=None)
             m['piotroski'][c] = f['f']
         if f.get('z') is not None and f['z'] > 2.6:
             m['altman'][c] = f['z']
+        if f.get('issue') is not None and f['issue'] > ISSUE_MIN:
+            m['issue'][c] = f['issue']
         pe, pb, cr = f.get('pe'), f.get('pb'), f.get('cr')
         if pe and pb and cr and pe < 15 and pb < 1.5 and pe * pb < 22.5 and cr > 1.5:
             m['graham'][c] = pe * pb
@@ -522,6 +579,10 @@ def members_at(day, ind, rows_of, shares, fin, buy_days=None, insider_days=None)
     for c, q in pct_rank(vol).items():
         if q <= 0.2:
             m['lowvol'][c] = vol[c]
+    beta = {c: ind[c]['beta'][at[c]] for c in liquid if 'beta' in ind[c] and np.isfinite(ind[c]['beta'][at[c]])}
+    for c, q in pct_rank(beta).items():
+        if q <= 0.2:
+            m['beta'][c] = beta[c]
     mx = {c: ind[c]['max21'][at[c]] for c in liquid if np.isfinite(ind[c]['max21'][at[c]])}
     for c, q in pct_rank(mx).items():
         if q >= 0.8:
@@ -571,6 +632,9 @@ def main():
     fin = {c for c, h in hist.items() if 'deposits' in h['values'] or 'loans' in h['values'] or (market.get(c, {}).get('sector') or '') in
            ('Bankacılık', 'Sigorta', 'Faktoring', 'Finansal Kiralama', 'Aracı Kurumlar', 'Menkul Kıymet Yatırım Ortaklıkları')}
     ind = {c: indicators(s) for c, s in daily.items() if len(s['d']) > 260}
+    index = market_index(ind)
+    for x in ind.values():
+        x['beta'] = beta_series(x['d'], x['c'], index)
     day_of = lambda s: (datetime.fromisoformat(s[:10]).date() - EPOCH).days
     buy_days = {}
     for x in load('buybacks.json', {'items': {}})['items'].values():
@@ -687,7 +751,7 @@ def main():
                                                                  ('from2025', [x for x in r if x[3] >= SPLIT_DAY]))},
                   'from': (EPOCH + timedelta(days=r[0][3])).isoformat(), 'to': (EPOCH + timedelta(days=r[-1][3])).isoformat(),
                   'cum': cumulative(r, cost)}
-        ranked = sorted(mem.items(), key=lambda kv: kv[1], reverse=sid not in ('lowvol', 'accrual', 'squeeze', 'rsi2', 'graham'))
+        ranked = sorted(mem.items(), key=lambda kv: kv[1], reverse=sid not in ('lowvol', 'beta', 'accrual', 'squeeze', 'rsi2', 'graham'))
         out.append({'id': sid, 'group': group, 'name': name, 'rule': rule, 'source': src,
                     'members': [{'c': c, 'v': round(float(v), 4) if v is not None else None} for c, v in ranked],
                     'bt': bt})
@@ -698,7 +762,7 @@ def main():
     meta = contract.envelope('BIST', as_of=(EPOCH + timedelta(days=last_day)), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'screens': len(out), 'tested': len(tested), 'universe': len(liquid or [])},
                              validation='passed' if len(tested) == sum(1 for x in out if x['bt']) and tested else 'partial',
-                             methodology='screens@7',
+                             methodology='screens@8',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Mali tablolar KAP ilk yayımından bir gün sonra kullanılır; 2021 öncesi tarih tahminidir.',
                                           'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).',

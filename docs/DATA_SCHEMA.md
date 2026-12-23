@@ -1573,9 +1573,9 @@ Contract: valid · `scorecard@3` · validation `passed` · as of 2026-12-22
     - `val`: object
     - `fin`: object
 
-## `screens.json` (79 KB)
+## `screens.json` (87 KB)
 
-Contract: valid · `screens@7` · validation `passed` · as of 2026-12-22
+Contract: valid · `screens@8` · validation `passed` · as of 2026-12-22
 
 - `schemaVersion`: number
 - `market`: string
@@ -1633,7 +1633,7 @@ Contract: valid · `screens@7` · validation `passed` · as of 2026-12-22
   - `steps`: number
   - `rule`: string
 - `screens`: array<object>
-  - item (25 items):
+  - item (27 items):
     - `id`: string
     - `group`: string
     - `name`: string
