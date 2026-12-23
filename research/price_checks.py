@@ -282,7 +282,11 @@ def adjusted_splits(series, splits, breaks):
         if i is not None and (any(b['d'] == d[i] for b in breaks) or any(b[0] == d[i] for b in series.get('brg') or [])):
             continue
         out.append([day, ratio])
-    return sorted(out + [[day, round(1 / f, 4)] for day, f in series.get('brg') or []])
+    # Yahoo sometimes divides the closes from a day before the split it records (CCOLA 2024: closes from 1 August, split
+    # 13 August; ADEL: January, split September). The bridge then divided the older closes by that same split: one event.
+    bridges = [[day, round(1 / f, 4)] for day, f in series.get('brg') or []
+               if not any(d > day and abs(ratio * f - 1) < 0.02 for d, ratio in out)]
+    return sorted(out + bridges)
 
 
 def trim(series, flags):

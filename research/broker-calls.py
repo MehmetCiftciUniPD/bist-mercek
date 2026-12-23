@@ -1,17 +1,13 @@
-"""Brokerage target prices and weekly trade ideas compiled from public news pages.
+"""Weekly trade ideas of brokerages compiled from public news pages.
 
-- CNBC-e's weekly gallery "Borsada N hisseye M hedef fiyat" (id g40478; the
-  short link redirects to the current week): per share, every broker's target
-  price and recommendation, plus tables of brokers' revised targets (old and
-  new target).
-- Paratic's weekly articles on brokers' technical lists: per broker, share,
-  last/entry price, targets (1-3) and stop-loss. New articles are found in
-  Paratic's news sitemap and RSS feed by their address; known article
-  addresses can be given with --url for a backfill.
+Paratic's weekly articles on brokers' technical lists: per broker, share, last/entry price, targets (1-3) and
+stop-loss. New articles are found in Paratic's news sitemap and RSS feed by their address; known article addresses
+can be given with --url for a backfill.
 
-Only the figures (code, broker, levels, recommendation) and the article link
-are stored. Output: data/broker-calls.json. Ideas older than 60 days and
-targets older than 120 days are dropped. Figures a table does not give stay null.
+Only the figures (code, broker, levels) and the article link are stored. Output: data/broker-calls.json. Ideas older
+than 60 days are dropped. Figures a table does not give stay null. CNBC-e's weekly list of target prices was a second
+source until 2026-12-24: the site refused the collector (HTTP 403) and its last list was of 10 November; the owner
+had it removed.
 """
 import argparse
 import html
@@ -27,7 +23,6 @@ import contract
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'broker-calls.json'
-CNBCE = 'https://www.cnbce.com/borsa/borsada-hedef-fiyat-g40478'
 PARATIC_LISTS = ['https://paratic.com/news-sitemap.xml', 'https://paratic.com/feed/']
 PARATIC_INDEX = 'https://paratic.com/sitemap_index.xml'
 IDEA_URL = re.compile(r'https://paratic\.com/[a-z0-9-]*(?:stop-loss|zarar-kes|zarar-durdur|takip-listesi|takipteki-hisseler|hisse-onerileri|oneri-listesi|kritik-seviyeler|teknik-seviyeler|destek-ve-direnc|islem-stratejisi|haftanin-yildizlari|haftalik-hedef|hisse-rehberi|teknik-hisse)[a-z0-9-]*/')
@@ -108,45 +103,6 @@ def turkish_date(text):
     return f'{m[3]}-{MONTHS.index(m[2].lower()) + 1:02d}-{int(m[1]):02d}'
 
 
-def cnbce(known):
-    url, page = get(CNBCE)
-    day = published(page)
-    targets = []
-    heading = None
-    for kind, value in blocks(page):
-        if kind == 'text':
-            if re.search(r'\(([A-Z0-9]{3,6})\)\s*$', value) or broker_from(value):
-                heading = value
-            continue
-        head = [h.lower() for h in value[0]]
-        body = value[1:]
-        code_in_heading = re.search(r'\(([A-Z0-9]{3,6})\)\s*$', heading or '')
-        if 'aracı kurum' in head and code_in_heading and code_in_heading[1] in known:
-            ib, it, ir = head.index('aracı kurum'), next((i for i, h in enumerate(head) if 'hedef' in h), None), next((i for i, h in enumerate(head) if 'tavsiye' in h), None)
-            for r in body:
-                if len(r) == len(head) and r[ib]:
-                    targets.append({'code': code_in_heading[1], 'broker': canon(r[ib]), 'target': num(r[it]) if it is not None else None,
-                                    'rec': r[ir] if ir is not None else None})
-        elif 'hisse' in head and broker_from(heading or ''):
-            broker = broker_from(heading)
-            ih = head.index('hisse')
-            iold = next((i for i, h in enumerate(head) if 'eski' in h), None)
-            inew = next((i for i, h in enumerate(head) if 'yeni' in h or (h.startswith('hedef') and 'eski' not in h)), None)
-            ir = next((i for i, h in enumerate(head) if 'tavsiye' in h), None)
-            for r in body:
-                code = (re.search(r'\b([A-Z0-9]{3,6})\b', r[ih]) or [None, None])[1] if len(r) == len(head) else None
-                if code in known:
-                    targets.append({'code': code, 'broker': broker, 'target': num(r[inew]) if inew is not None else None,
-                                    'prev': num(r[iold]) if iold is not None else None, 'rec': r[ir] if ir is not None else None})
-    # One line per (code, broker): broker tables carry the revision, keep the richer one.
-    merged = {}
-    for t in targets:
-        key = (t['code'], t['broker'].lower())
-        if key not in merged or t.get('prev') is not None:
-            merged[key] = {**merged.get(key, {}), **{k: v for k, v in t.items() if v is not None}}
-    return url, day, list(merged.values())
-
-
 COLS = [('stop', r'stop|zarar'), ('target', r'hedef|direnç|satış|satım|takip seviyesi'), ('entry', r'alış|alım|giriş|kapanış|son fiyat|son \(|^son$|fiyat'), ('support', r'destek')]
 
 
@@ -197,20 +153,9 @@ def main():
     parser.add_argument('--url', action='append', default=[], help='Paratic article to read (backfill)')
     args = parser.parse_args()
     known = {c for i in json.loads((DATA / 'kap-universe.json').read_text())['companies'] for c in i['codes']}
-    old = json.loads(OUT.read_text()) if OUT.exists() else {'targets': {}, 'ideas': {}}
+    old = json.loads(OUT.read_text()) if OUT.exists() else {'ideas': {}}
     today = datetime.now(ISTANBUL).strftime('%Y-%m-%d')
-    targets, ideas = old['targets'], old['ideas']
-    checked = old.get('checked', {})
-    try:
-        url, day, rows = cnbce(known)
-        if rows:
-            targets[day or today] = {'url': url, 'rows': rows}
-        # What the source itself offers now: lets health.py tell a publisher that has not issued a new list
-        # from a collector that failed.
-        checked['targets'] = {'at': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'url': url, 'sourceLatest': day, 'rows': len(rows)}
-        print(f'CNBC-e: {len(rows)} hedef fiyat ({day})')
-    except OSError as e:
-        print('CNBC-e okunamadı:', e)
+    ideas = old['ideas']
     found = set(args.url)
     try:
         posts = re.findall(r'https://paratic\.com/post-sitemap(\d+)\.xml', get(PARATIC_INDEX)[1])
@@ -230,27 +175,25 @@ def main():
             continue
         ideas[url] = {'date': day, 'rows': rows}
         print(f'{url} · {day} · {len(rows)} öneri')
-    t_cut = (datetime.now(ISTANBUL) - timedelta(days=120)).strftime('%Y-%m-%d')
     i_cut = (datetime.now(ISTANBUL) - timedelta(days=60)).strftime('%Y-%m-%d')
-    targets = {k: v for k, v in targets.items() if k >= t_cut}
     ideas = {k: v for k, v in ideas.items() if (v.get('date') or today) >= i_cut}
     OUT.write_text(json.dumps({'fetchedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
-                               'sources': {'targets': CNBCE, 'ideas': 'https://paratic.com'},
-                               'checked': checked, 'targets': dict(sorted(targets.items())), 'ideas': ideas}, ensure_ascii=False, indent=1) + '\n')
-    write_meta(targets, ideas)
-    print(f'{len(targets)} haftalık hedef derlemesi · {sum(len(v["rows"]) for v in ideas.values())} teknik öneri, {len(ideas)} yazı')
+                               'sources': {'ideas': 'https://paratic.com'},
+                               'ideas': ideas}, ensure_ascii=False, indent=1) + '\n')
+    write_meta(ideas)
+    print(f'{sum(len(v["rows"]) for v in ideas.values())} teknik öneri, {len(ideas)} yazı')
 
 
 
-def write_meta(targets, ideas):
-    """Contract sidecar (broker-calls.meta.json): the file's own `sources` key names its two sources."""
-    days = list(targets) + [v['date'] for v in ideas.values() if v.get('date')]
+def write_meta(ideas):
+    """Contract sidecar (broker-calls.meta.json): the file's own `sources` key names its source."""
+    days = [v['date'] for v in ideas.values() if v.get('date')]
     contract.write_sidecar(OUT, contract.envelope(
-        'BIST', as_of=max(days) if days else datetime.now(ISTANBUL).date(), sources=[CNBCE, 'https://paratic.com'],
-        coverage={'targetLists': len(targets), 'ideaArticles': len(ideas), 'ideas': sum(len(v['rows']) for v in ideas.values())},
-        validation='not_validated', methodology='broker-calls@1',
-        limitations=['Basında yayımlanan kurum hedefleri ve teknik seviyeler; kurumların kendi raporları okunmaz.',
-                     'Hedef derlemeleri 120, teknik öneriler 60 gün tutulur; isabetleri broker-scorecard.json ölçer.']))
+        'BIST', as_of=max(days) if days else datetime.now(ISTANBUL).date(), sources=['https://paratic.com'],
+        coverage={'ideaArticles': len(ideas), 'ideas': sum(len(v['rows']) for v in ideas.values())},
+        validation='not_validated', methodology='broker-calls@2',
+        limitations=['Basında yayımlanan kurum teknik seviyeleri; kurumların kendi raporları okunmaz.',
+                     'Teknik öneriler 60 gün tutulur; isabetleri broker-scorecard.json ölçer.']))
 
 
 if __name__ == '__main__':

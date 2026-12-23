@@ -185,11 +185,7 @@ def companies():
     latest_day = max((v.get('date') or '') for v in events.values())[:10] if events else ''
     risk = load('risk-flags.json') if (DATA / 'risk-flags.json').exists() else {'flags': {}}
     brokers = load('broker-reports.json') if (DATA / 'broker-reports.json').exists() else {}
-    calls = load('broker-calls.json') if (DATA / 'broker-calls.json').exists() else {'targets': {}, 'ideas': {}}
-    tg_day = max(calls['targets'], default=None)
-    tg_by_code = {}
-    for t in (calls['targets'][tg_day]['rows'] if tg_day else []):
-        tg_by_code.setdefault(t['code'], []).append({'b': t['broker'], 't': t.get('target'), 'r': (t.get('rec') or '').rstrip('*') or None, 'p': t.get('prev')})
+    calls = load('broker-calls.json') if (DATA / 'broker-calls.json').exists() else {'ideas': {}}
     idea_by_code = {}
     for url, art in calls['ideas'].items():
         for x in art['rows']:
@@ -416,9 +412,6 @@ def companies():
                                 ('cons', next((brokers.get('consensus', {})[c] for c in codes if c in brokers.get('consensus', {})), None))) if v}
         if br:
             row['br'] = br
-        tg = next((tg_by_code[c] for c in codes if c in tg_by_code), None)
-        if tg:
-            row['tg'] = tg
         ti = sorted((x for c in codes for x in idea_by_code.get(c, [])), key=lambda x: x['d'] or '', reverse=True)
         if ti:
             row['ti'] = ti[:10]
@@ -463,7 +456,6 @@ def companies():
                     for x in (load('signal-lab.json') or {'indicators': []})['indicators']
                     if x.get('ok') and (x.get('t21') or 0) >= 2 and x['today']][:6] if (DATA / 'signal-lab.json').exists() else [],
             'health': load('health.json') if (DATA / 'health.json').exists() else None,
-            'calls': {'targetsDate': tg_day, 'targetsUrl': calls['targets'][tg_day]['url'] if tg_day else None, 'fetchedAt': calls.get('fetchedAt')},
             'holdings': {k: holdings.get(k) for k in ('source', 'sourceUpdated', 'reports', 'note')}, 'universeDate': uni['date'], 'universeSource': uni['source']}
     return {'meta': meta, 'companies': rows}
 

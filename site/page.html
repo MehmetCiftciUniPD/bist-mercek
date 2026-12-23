@@ -1447,17 +1447,7 @@ function brokerChange(r) {
   if (x.date && x.date >= daysAgo(7)) return prev || {};
   return null;
 }
-// --- All brokers' targets and short-term trade ideas ---------------------------
-const recKind = r => !r ? null : /^al|üstü/i.test(r) ? 'al' : /sat|altı/i.test(r) ? 'sat' : /tut|nötr|paralel/i.test(r) ? 'tut' : null;
-const recShort = r => ({ al: pill('good', 'AL'), tut: pill('', 'TUT'), sat: pill('bad', 'SAT') })[recKind(r)] || (r ? esc(r) : DASH);
-const median = a => { const v = a.filter(has).sort((x, y) => x - y); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : null; };
-function tgSummary(r) {
-  const list = (r.tg || []).filter(x => has(x.t) && x.t > 0);
-  if (!list.length) return null;
-  const t = list.map(x => x.t), m = median(t);
-  return { n: list.length, al: list.filter(x => recKind(x.r) === 'al').length, tut: list.filter(x => recKind(x.r) === 'tut').length, sat: list.filter(x => recKind(x.r) === 'sat').length,
-    med: m, lo: Math.min(...t), hi: Math.max(...t), up: upside(r, m), rev: list.filter(x => has(x.p) && x.p !== x.t) };
-}
+// --- Short-term trade ideas of brokerages -----------------------------------
 // Where the price stands now against a trade idea's levels.
 const OUTCOME = { hedef: ['good', 'hedefe ulaştı'], stop: ['bad', 'stop oldu'], süre: ['', 'süre doldu'], belirsiz: ['', 'aynı gün hedef ve stop'] };
 function ideaStatus(r, x) {
@@ -1479,8 +1469,6 @@ function ideaRow(r, x, withCode) {
 const IDEA_HEAD = withCode => `<thead><tr>${withCode ? '<th class="l">Hisse</th>' : ''}<th class="l">Tarih</th><th class="l">Kurum</th><th>Referans</th><th>Hedef / direnç</th><th>Stop</th><th>Şimdi</th><th class="l">Durum</th><th><span class="sr">Bağlantı</span></th></tr></thead>`;
 function callsHtml(r) {
   let out = '';
-  const s = tgSummary(r);
-  if (s) out += `<p style="margin:6px 0 4px"><b>Tüm kurumların hedefleri (${s.n} kurum):</b> <span class="num"><span class="up">${s.al} AL</span> · ${s.tut} TUT · <span class="down">${s.sat} SAT</span></span> · ortanca hedef <span class="num">${N2.format(s.med)} TL</span> (${N2.format(s.lo)}–${N2.format(s.hi)}) ${pctCell(s.up)}</p><div class="scroll"><table class="ledger"><thead><tr><th class="l">Kurum</th><th class="l">Tavsiye</th><th>Hedef</th><th>Önceki hedef</th><th>Potansiyel</th></tr></thead><tbody>${[...r.tg].sort((a, b) => (b.t || 0) - (a.t || 0)).map(x => `<tr><td class="l">${esc(x.b)}</td><td class="l">${recShort(x.r)}${recKind(x.r) && !/^(al|tut|sat)$/i.test(x.r || '') ? ` <small>${esc(x.r)}</small>` : ''}</td><td class="num">${lv(x.t)}</td><td class="num">${has(x.p) && x.p !== x.t ? `${lv(x.p)} ${pctCell((x.t / x.p - 1) * 100)}` : ''}</td><td>${pctCell(upside(r, x.t))}</td></tr>`).join('')}</tbody></table></div>`;
   if (r.rp?.length) out += `<p style="margin:10px 0 4px"><b>Bu hisse hakkındaki kurum raporları</b></p><ul>${r.rp.map(x => `<li><span class="num">${x.d ? esc(new Date(x.d.slice(0, 10)).toLocaleDateString('tr-TR')) : ''}</span> · ${esc(x.t.replace(/^ANALİZ-\s*/, ''))} <a href="${esc(x.u)}" target="_blank" rel="noreferrer">Foreks ↗</a></li>`).join('')}</ul>`;
   if (r.ti?.length) out += `<p style="margin:10px 0 4px"><b>Kısa vadeli teknik öneriler</b></p><div class="scroll"><table class="ledger">${IDEA_HEAD(false)}<tbody>${r.ti.map(x => ideaRow(r, x, false)).join('')}</tbody></table></div>`;
   return out;
@@ -1500,7 +1488,7 @@ function foreignHtml(r) {
   return `<div class="risk soft"><b>Yabancı payı${r.tk ? ' ve kurumsal takas' : ''}</b><p style="margin:2px 0 6px">Sermayedeki yabancı payı <b class="num" style="display:inline;color:inherit">%${N2.format(f.now)}</b> · günlük ${pts(f.d1)} · haftalık ${pts(f.w)}${f.streak ? ` · <b>${Math.abs(f.streak)}${Math.abs(f.streak) >= 10 ? '+' : ''} gündür sürekli ${f.streak > 0 ? 'artıyor' : 'azalıyor'}</b>` : ''}</p>${takasHtml(r)}<small>İş Yatırım'ın Günlük Yabancı Oranları Tablosu (${F.date ? esc(new Date(F.date).toLocaleDateString('tr-TR')) : ''}, Foreks üzerinden). Tablo yabancı payı yaklaşık %4'ün üstündeki payları içerir.${r.tk ? ` Kurumsal takas: QNB Invest'in Foreks'te görsel olarak yayımlanan raporu, OCR ile okunur; yalnızca sağlamalardan (yabancı + fon = toplam, iki tablodaki toplamın eşitliği) geçen değerler gösterilir.` : ''}</small></div>`;
 }
 function brokerHtml(r) {
-  const b = r.br || {}; if (!r.br && !r.tg && !r.ti && !r.rp) return '';
+  const b = r.br || {}; if (!r.br && !r.ti && !r.rp) return '';
   const parts = [];
   if (b.isy) {
     const x = b.isy, u = x.date && !comparable(r, x.date.slice(0, 10)) ? null : upside(r, x.target);
@@ -1514,8 +1502,7 @@ function brokerHtml(r) {
   }
   const extra = callsHtml(r);
   if (!parts.length && !extra) return '';
-  const C = DATA.meta.calls || {};
-  return `<div class="risk soft" style="border-color:var(--violet)"><b style="color:var(--violet)">Aracı kurum görüşleri</b>${parts.length ? `<ul>${parts.join('')}</ul>` : ''}${extra}<small>Kaynaklar: İş Yatırım tavsiye listesi, Yahoo Finance konsensüsü, kurumların hedef fiyatları için CNBC-e'nin haftalık derlemesi${C.targetsDate ? ` (${esc(new Date(C.targetsDate).toLocaleDateString('tr-TR'))})` : ''}, teknik öneriler ve raporlar için kurum bültenlerini yayımlayan Foreks ile Paratic haberleri. "Durum" bugünkü fiyata göredir; gün içinde stop ya da hedefe değip dönmüş olabilir. Hedef ve stop seviyeleri kurumların görüşüdür.</small></div>`;
+  return `<div class="risk soft" style="border-color:var(--violet)"><b style="color:var(--violet)">Aracı kurum görüşleri</b>${parts.length ? `<ul>${parts.join('')}</ul>` : ''}${extra}<small>Kaynaklar: İş Yatırım tavsiye listesi, Yahoo Finance konsensüsü, teknik öneriler ve raporlar için kurum bültenlerini yayımlayan Foreks ile Paratic haberleri. "Durum" bugünkü fiyata göredir; gün içinde stop ya da hedefe değip dönmüş olabilir. Hedef ve stop seviyeleri kurumların görüşüdür.</small></div>`;
 }
 let weeklySort = 'cons', reportBroker = '', reportStockOnly = false;
 let REPORTS = null, reportsP = null;
@@ -1568,7 +1555,6 @@ function renderWeekly() {
     <div class="card"><h4>Haftada en çok azalan</h4><ul class="plain">${FM.week.down.slice(0, 8).map(x => `<li><button class="cmp-add" type="button" data-open="${esc(x.c)}">${esc(x.c)}</button> %${N2.format(x.prev)} → %${N2.format(x.now)}</li>`).join('')}</ul></div>
     <div class="card"><h4>10 gündür sürekli artan</h4>${codeBtns(rows.filter(r => (r.fr?.streak ?? 0) >= 10).map(r => r.c))}</div>
     <div class="card"><h4>10 gündür sürekli azalan</h4>${codeBtns(rows.filter(r => (r.fr?.streak ?? 0) <= -10).map(r => r.c))}</div></div><p class="note">İş Yatırım'ın Günlük Yabancı Oranları Tablosu, Foreks üzerinden. Değişim yüzde puan.</p>`;
-  const C = DATA.meta.calls || {};
   const ideas = rows.flatMap(r => (r.ti || []).filter(x => (x.d || '') >= daysAgo(10) || x.st === 'açık').map(x => [r, x])).sort((a, b) => (b[1].d || '').localeCompare(a[1].d || '') || a[0].c.localeCompare(b[0].c));
   const stopped = ideas.filter(([r, x]) => has(x.s));
   html += `<h4 style="margin:18px 0 6px">Haftalık trade önerileri (stoplu) <span class="dash">(${stopped.length})</span></h4>`;
@@ -1584,11 +1570,6 @@ function renderWeekly() {
     html += `<h4 style="margin:18px 0 6px">Kurum raporları akışı <span class="dash">(son 7 gün, ${feed.length} rapor, ${kurumlar.length} kurum)</span></h4><form class="alarm"><label for="rpBroker">Kurum</label><select id="rpBroker"><option value="">Tümü</option>${kurumlar.map(k => `<option${k === reportBroker ? ' selected' : ''}>${esc(k)}</option>`).join('')}</select><label><input type="checkbox" id="rpStock"${reportStockOnly ? ' checked' : ''}> yalnızca hisse adı geçenler</label></form>
     <div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">Kurum</th><th class="l">Rapor</th><th class="l">Hisse</th><th><span class="sr">Bağlantı</span></th></tr></thead><tbody>${feed.filter(x => (!reportBroker || x.b === reportBroker) && (!reportStockOnly || x.c.length)).slice(0, 200).map(x => `<tr><td class="l num">${x.d ? esc(new Date(x.d.slice(0, 10)).toLocaleDateString('tr-TR')) + ' ' + esc(x.d.slice(11, 16)) : ''}</td><td class="l">${esc(x.b || '')}</td><td class="l wrap">${esc(x.t.replace(/^ANALİZ-\s*/, '').replace(/\s*\([^()]*\)\s*$/, ''))}</td><td class="l">${x.c.length ? codeBtns(x.c) : ''}</td><td><a href="${esc(x.u)}" target="_blank" rel="noreferrer">Foreks ↗</a></td></tr>`).join('')}</tbody></table></div>`;
   }
-  const tgRows = rows.filter(r => tgSummary(r)).map(r => [r, tgSummary(r)]);
-  const revs = tgRows.flatMap(([r, s]) => s.rev.map(x => [r, x]));
-  html += `<h4 style="margin:18px 0 6px">Tüm aracı kurumların hedef fiyatları <span class="dash">(${tgRows.length} hisse, ${tgRows.reduce((a, [, s]) => a + s.n, 0)} hedef)</span></h4><p class="note">CNBC-e'nin haftalık derlemesi${C.targetsDate ? `, ${esc(new Date(C.targetsDate).toLocaleDateString('tr-TR'))}` : ''}. "Endeks üstü getiri" AL, "endekse paralel" ve "nötr" TUT sayılır. <a href="${esc(C.targetsUrl || '#')}" target="_blank" rel="noreferrer">Derleme ↗</a></p>
-  <div class="scroll"><table class="ledger"><thead><tr><th class="l">Hisse</th><th>Fiyat</th><th>Kurum</th><th class="l">AL / TUT / SAT</th><th>Ortanca hedef</th><th>Aralık</th><th>Potansiyel</th></tr></thead><tbody>${tgRows.sort((a, b) => (b[1].up ?? -1e9) - (a[1].up ?? -1e9)).map(([r, s]) => `<tr><td class="l"><button class="cmp-add" type="button" data-open="${esc(r.c)}">${esc(r.c)}</button></td><td class="num">${lv(nowPx(r))}</td><td class="num">${s.n}</td><td class="l num"><span class="up">${s.al}</span> / ${s.tut} / <span class="down">${s.sat}</span></td><td class="num">${N2.format(s.med)}</td><td class="num">${N2.format(s.lo)}–${N2.format(s.hi)}</td><td>${pctCell(s.up)}</td></tr>`).join('')}</tbody></table></div>`;
-  if (revs.length) html += `<h4 style="margin:18px 0 6px">Hedef fiyat revizyonları <span class="dash">(${revs.length})</span></h4><div class="scroll"><table class="ledger"><thead><tr><th class="l">Hisse</th><th class="l">Kurum</th><th>Eski</th><th>Yeni</th><th>Değişim</th><th class="l">Tavsiye</th></tr></thead><tbody>${revs.sort((a, b) => (b[1].t / b[1].p) - (a[1].t / a[1].p)).map(([r, x]) => `<tr><td class="l"><button class="cmp-add" type="button" data-open="${esc(r.c)}">${esc(r.c)}</button></td><td class="l">${esc(x.b)}</td><td class="num">${lv(x.p)}</td><td class="num">${lv(x.t)}</td><td>${pctCell((x.t / x.p - 1) * 100)}</td><td class="l">${recShort(x.r)}</td></tr>`).join('')}</tbody></table></div>`;
   const model = rows.filter(r => r.br?.model).sort((a, b) => b.br.model.weight - a.br.model.weight);
   if (model.length) html += `<h4 style="margin:18px 0 6px">İş Yatırım model portföyü</h4><div class="scroll"><table class="ledger"><thead><tr><th class="l">Hisse</th><th>Ağırlık</th><th class="l">Giriş</th><th>Hedef</th><th>Potansiyel</th><th>Girişten beri (TL)</th><th>($)</th><th>(BIST'e göre)</th></tr></thead><tbody>${model.map(r => { const m = r.br.model; return `<tr><td class="l"><button class="cmp-add" type="button" data-open="${esc(r.c)}">${esc(r.c)}</button></td><td class="num">%${N0.format(m.weight)}</td><td class="l num">${m.since ? esc(new Date(m.since).toLocaleDateString('tr-TR')) : ''}</td><td class="num">${has(m.target) ? N2.format(m.target) : ''}</td><td>${pctCell(upside(r, m.target))}</td><td>${pctCell(m.retTl)}</td><td>${pctCell(m.retUsd)}</td><td>${pctCell(m.retRel)}</td></tr>`; }).join('')}</tbody></table></div>`;
   const cov = rows.filter(r => r.br?.isy || consN(r.br?.cons));
@@ -2132,6 +2113,7 @@ async function renderFactors() {
   <tr><td class="l">BIST 100${B.benchmark ? ' + tahmini temettü' : ''}</td><td>${pct(B.xu100.total)}</td><td>${pct(B.xu100.cagr)}</td><td></td><td>${pct(B.xu100.cagrUsd)}</td><td class="num">%${N0.format(B.xu100.vol * 100)}</td><td>${pct(B.xu100.maxDD)}</td></tr></tbody></table></div>
   <p class="note">Maliyet sonrası: her dengelemede alınıp satılan ağırlık başına %${N1.format((B.cost || 0.002) * 100)} (komisyon, alış-satış farkı, fiyat kayması). Q5 her dengelemede portföyün ortalama %${N0.format((F.turnover || 0) * 100)}'ini değiştiriyor.${has(B.rejectedBuys) ? ` Portföye yeni girecek hisse o seans tavanda kapandıysa ya da işlem görmediyse alınamaz ve sonraki dengelemeye kadar dışarıda kalır (yeni alımların %${N1.format(B.rejectedBuys * 100)} kadarı).${has(B.delayedSells) ? ` Dilimden çıkan hisse tabanda kapandıysa ya da işlem görmediyse tabandan çıktığı ya da yeniden işlem gördüğü ilk kapanışta satılır (satışların %${N1.format(B.delayedSells * 100)} kadarı)${B.unsoldSells ? `; veri bitene kadar satılamayan ${N0.format(B.unsoldSells)} pozisyon son kapanıştan değerlenir` : ''}; aradaki fark o dönemin getirisine yazılır.` : ''} Her dilim yalnızca alım yapan bir portföydür, açığa satış varsayılmaz.` : ''}</p>
   <p class="note">Q5–Q1 farkı yıllık ${pct(F.spread.annual)}; t-istatistiği ${has(F.spread.tstat) ? N2.format(F.spread.tstat) : '—'} ${has(F.spread.tstat) && Math.abs(F.spread.tstat) >= 2 ? '(istatistiksel olarak anlamlı)' : '(2’nin altında: fark şansla açıklanabilir; 4 yıl bu sınama için kısa)'}. Q5, 4 haftalık dönemlerin %${N0.format((F.spread.hitVsXu100 || 0) * 100)}'ünde BIST 100'ü geçti.</p>
+  <p class="note"><b>Düzeltme (24.12.2026):</b> 17–23 Aralık arasında geçmiş piyasa değerleri, sonradan bedelsiz veren şirketlerde olduğundan düşük hesaplandı; bu şirketler geçmişte ucuz ve küçük göründü. Yeniden hesaplanınca değer faktörünün t değeri 1,84’ten 1,16’ya, birleşik skorunki 2,48’den 2,10’a indi. Momentum, kalite, oynaklık ve bugünkü skorlar değişmedi.</p>
   <h3>Faktörlerin özeti</h3><div class="scroll"><table class="ledger"><thead><tr><th class="l">Faktör</th><th>Q5 yıllık (TL)</th><th>Maliyet sonrası</th><th>Q5 yıllık ($)</th><th>Q1 yıllık</th><th>Q5–Q1 yıllık</th><th>t (NW)</th><th>q</th><th>Devir</th><th class="l">Sınıf</th></tr></thead><tbody>${Object.entries(B.factors).map(([f, v]) => `<tr><td class="l"><button class="cmp-add" type="button" data-qf="${f}">${FACTOR_LABEL[f]}</button></td><td>${pct(v.quintiles[5].cagr)}</td><td>${pct(v.quintiles[5].net?.cagr)}</td><td>${pct(v.quintiles[5].cagrUsd)}</td><td>${pct(v.quintiles[1].cagr)}</td><td>${pct(v.spread.annual)}</td><td class="num">${has(v.spread.tNW ?? v.spread.tstat) ? N2.format(v.spread.tNW ?? v.spread.tstat) : ''}</td><td class="num">${has(v.spread.q) ? (v.spread.q <= 0.05 ? `<b>${fq(v.spread.q)}</b>` : fq(v.spread.q)) : ''}</td><td class="num">${has(v.turnover) ? '%' + N0.format(v.turnover * 100) : ''}</td><td class="l">${v.spread.class ? litClass(v.spread) : ''}</td></tr>`).join('')}</tbody></table></div><p class="note">Sınıf: Q5–Q1 farkı 2025 öncesinde seçilir (faktörler arasında BH q ≤ 0,05) ve 2025'ten sonra aynı yönde, seçilenler arasında yine q ≤ 0,05 ile doğrulanırsa örneklem dışı; maliyet sonrası da yönü korunursa sağlamlık sınandı; 2025 öncesinde seçilmeyip yalnızca tüm dönemde anlamlıysa örneklem içi, değilse keşif.</p><p class="note">Sekiz faktör aynı veride denendiği için anlamlılık q değeriyle okunur (Benjamini-Hochberg; q ≤ 0,05 kalın). t, Newey-West hatasıyla hesaplanır. Puanlar hafta sonu kapanışıyla hesaplanır, alım satım bir sonraki seansın kapanışından yapılır. Bilançolar KAP'taki ilk yayın gününden sonra kullanılır.</p>`;
   html += readyLists();
   const ranked = rows.filter(r => has(r.q?.s?.[quantFactor]) && liquid(r)).sort((a, b) => b.q.s[quantFactor] - a.q.s[quantFactor]);
@@ -2197,7 +2179,7 @@ async function renderLit() {
     }
     html += '</div>';
   }
-  html += `<p class="note">Kaynaklardaki bulgular kendi örneklemlerine aittir; BIST sonucu ayrıca hesaplanmıştır.</p>`;
+  html += `<p class="note">Kaynaklardaki bulgular kendi örneklemlerine aittir; BIST sonucu ayrıca hesaplanmıştır. <b>Düzeltme (24.12.2026):</b> 17–23 Aralık arasında geçmiş piyasa değerleri, sonradan bedelsiz veren şirketlerde düşük hesaplandı. Yeniden hesaplanınca sihirli formülün aylık farkı +%0,43’ten −%0,03’e, temettü köpeklerininki +%1,19’dan +%0,91’e indi; Graham taramasından geçen ortalama hisse sayısı 45’ten 31’e düştü.</p>`;
   el.innerHTML = html;
   el.querySelectorAll('[data-litgo]').forEach(b => b.addEventListener('click', () => { showView('list'); state.screens = new Set(['lit_' + b.dataset.litgo]); syncChips(); renderRegister(); }));
   el.querySelectorAll('a[href^="#lit-"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth' }); }));

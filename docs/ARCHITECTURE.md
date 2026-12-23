@@ -2,7 +2,7 @@
 
 ## Public static site (production)
 ```
-KAP, İş Yatırım, Yahoo, Foreks (public), Paratic, CNBC-e, QNB, TCMB/Şeker/Bizim
+KAP, İş Yatırım, Yahoo, Foreks (public), Paratic, QNB, TCMB/Şeker/Bizim
         │  research/*.py  (GitHub Actions: .github/workflows/analyses.yml)
         ▼
 data/*.json  (committed; data/smc/ and the daily price cache are not)

@@ -59,7 +59,13 @@ with a rate above 100% it is the statutory 25%, and the page says so. Net income
 
 ## 2. Point in time
 
-- **Shares outstanding.** `share-history.py` reads paid-in capital (1 TL nominal per share) per
+- **Shares outstanding, daily counts.** For 626 shares İş Yatırım's daily paid-in capital (`steps`) gives the count in
+  force on the day; `point_in_time.Shares` multiplies it by every split and bonus ratio after that day, because the
+  closes are divided by the same ratios. The weekly closes carry their own list (`quant.weekly_ratios`): bridged weeks
+  with their factor, each issue once, and no split after the file was fetched. Checked against İş Yatırım's traded close
+  x count on the 457 companies whose count changed since 2021: 39% of days were more than 5% off without the ratios
+  (17-23 December 2026), 2.7% with them. Four ratios Yahoo records wrongly are replaced in `daily-prices.py` (TNZTP 763,587); the rest are rights issues Yahoo adjusts for without recording them (FRIGO, ENTRA, HLGYO).
+- **Shares outstanding, statement counts (without a daily series).** `share-history.py` reads paid-in capital (1 TL nominal per share) per
   period; `point_in_time.Shares` scales it by Yahoo split and bonus-issue ratios after the
   period end and checks it against today's share count (within 2%). Market value at a past
   date = that date's close × that date's shares. Bonus timing: when two consecutive statements have

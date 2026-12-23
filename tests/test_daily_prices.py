@@ -61,3 +61,13 @@ def test_unsettled_bar_is_still_left_out(monkeypatch):
     assert s['d'][-1] == 20793
     _, s = dp.fetch('X')                                        # no official close given
     assert s['d'][-1] == 20793
+
+
+def test_wrong_split_records_are_replaced(research):
+    dp = research('daily-prices')
+    # TNZTP 2025-03-06 (measured) and an unknown share whose record contradicts the share count.
+    assert dp.checked_splits('TNZTP', [[20153, 763587.12]], []) == [[20153, 1.707024]]
+    assert dp.checked_splits('XXX', [[20153, 50.0]], [[19000, 100.0], [20152, 200.0]]) == [[20153, 2.0]]
+    # A bonus with a rights issue on the same day (KCAER 2.52 against 2.91) and a split without a count stay as recorded.
+    assert dp.checked_splits('KCAER', [[20055, 2.517841]], [[19000, 100.0], [20054, 291.2]]) == [[20055, 2.517841]]
+    assert dp.checked_splits('YYY', [[20055, 3.0]], []) == [[20055, 3.0]]

@@ -29,10 +29,31 @@ OUT = DATA / 'liquidity.json'
 CACHE = Path('/tmp/mercek-daily.json.gz')
 CHART = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?range=5y&interval=1d&events=split%7Cdiv'
 SPLITS = DATA / 'splits.json'
+SHARE_COUNTS = DATA / 'share-history.json'
+# Ratios Yahoo records wrongly although its closes are divided by the right one: measured on 2026-12-24 as İş Yatırım's
+# traded close / Yahoo's close before the day over the same after it, equal to the change of the share count.
+RATIO_FIX = {('ESEN', '2023-11-29'): 4.0625, ('YEOTK', '2024-11-28'): 3.697917, ('TNZTP', '2025-03-06'): 1.707024, ('KTLEV', '2025-06-04'): 11.5}
 ISTANBUL = timezone(timedelta(hours=3))
 
 
 SESSION_DONE = (18, 30)   # Istanbul time after the closing auction: a bar from earlier today is not a close yet
+
+
+def checked_splits(code, splits, steps):
+    """Yahoo's split list with wrong ratios replaced: the measured ones (RATIO_FIX), and any ratio more than twice or less
+    than half the change of the share count within five days (TNZTP: 763,587 against 1.707). A smaller difference
+    stays as recorded, because a rights issue on the same day also changes the count."""
+    out = []
+    for d, ratio in splits:
+        day = str((datetime(1970, 1, 1) + timedelta(days=d)).date())
+        change = [b[1] / a[1] for a, b in zip(steps, steps[1:]) if abs(b[0] - d) <= 5 and a[1]]
+        if (code, day) in RATIO_FIX:
+            ratio = RATIO_FIX[code, day]
+        elif change and not 0.5 <= ratio / change[0] <= 2:
+            print(f'::warning::{code} {day}: Yahoo bölünme oranı {ratio}, pay sayısı değişimi {change[0]:.4f}; pay sayısı kullanıldı.')
+            ratio = round(change[0], 6)
+        out.append([d, ratio])
+    return out
 
 
 def drop_unfinished(series, now=None):
@@ -134,6 +155,9 @@ def main():
                     rejected.append(code)
                     continue
             series[code] = s
+    steps = json.loads(SHARE_COUNTS.read_text()).get('steps', {}) if SHARE_COUNTS.exists() else {}
+    for code, s in series.items():
+        s['splits'] = checked_splits(code, s.get('splits') or [], steps.get(code, []))
     with gzip.open(CACHE, 'wt') as f:
         json.dump(series, f, separators=(',', ':'))
     newest = max((max(s['d']) for s in series.values() if s['d']), default=None)
@@ -141,7 +165,7 @@ def main():
     with_splits = sum(1 for s in series.values() if s.get('splits'))
     SPLITS.write_text(json.dumps({**contract.envelope('BIST', as_of=as_of, sources=['Yahoo Finance (events=split)'],
                                                       coverage={'shares': len(series), 'withSplits': with_splits},
-                                                      validation='passed', methodology='splits@1',
+                                                      validation='passed', methodology='splits@2',
                                                       limitations=['Yahoo\'nun kaydettiği bölünme ve bedelsizler; eksik ya da yanlış oran price_checks.py ile yakalanır.']),
                                   'source': 'Yahoo Finance (events=split)', 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
                                   'note': 'gün numarası (1970-01-01 sonrası), oran = sonrası/öncesi pay',

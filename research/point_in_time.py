@@ -74,14 +74,17 @@ def period_end_day(period):
 
 
 MAX_SHRINK = 2.0   # a stored count above twice a later one (same split-adjusted scale) is inconsistent
+STEP_LAG = 5        # days between a bonus issue's ex-date and the day İş Yatırım records the new count (374 issues: at most a session)
 
 
 class Shares:
     """Point-in-time share count in today's split-adjusted units.
 
     value(code, day) = the share count in force on `day`. Two sources, in order:
-      steps    İş Yatırım's daily paid-in capital (share-history.json 'steps'): the exact count in force
-               from each change point on, no split ratio applied (share-history@2)
+      steps    İş Yatırım's daily paid-in capital (share-history.json 'steps'), the count really in force on
+               the day, x every split/bonus ratio after that day: the prices are divided by those ratios
+               too. From 2026-12-17 to 23 the ratios were left out, so a company that later gave a bonus
+               issue looked cheaper and smaller in the past than it was (ONCSM 1/13 of its value)
       periods  paid-in capital of the latest statement usable at `day` (1 TL nominal per share) x
                every split/bonus ratio after that period's end
     Multiplied by a split-adjusted price it gives the market value of the
@@ -90,13 +93,16 @@ class Shares:
     caller decides the fallback and counts it.
     """
 
-    def __init__(self, availability=None, path=DATA / 'share-history.json', splits=DATA / 'splits.json', current=None, unit=1.0):
+    def __init__(self, availability=None, path=DATA / 'share-history.json', splits=DATA / 'splits.json', current=None, unit=1.0, ratios=None):
+        # ratios: {code: [[day, ratio]]} the caller's price series is divided by, where they differ from splits.json
         self.unit = unit   # e.g. 1e6 when callers count shares in millions
         self.avail = availability or Availability()
         doc = json.loads(path.read_text()) if path.exists() else {}
         hist = doc.get('companies', {})
         self.steps = {c: sorted((int(d), n) for d, n in v) for c, v in (doc.get('steps') or {}).items() if v}
         self.splits = json.loads(splits.read_text())['companies'] if splits.exists() else {}
+        self.splits.update(ratios or {})
+        self.steps = {c: self._on_ex_dates(c, v) for c, v in self.steps.items()}
         self.rows = {c: sorted(((p, n) for p, n in v.items()), key=lambda x: tuple(map(int, x[0].split('/'))))
                      for c, v in hist.items() if c not in self.steps}
         self.used = self.missing = 0
@@ -170,6 +176,18 @@ class Shares:
                 else:
                     later = min(later, scaled)
 
+    def _on_ex_dates(self, code, pts):
+        """Steps with a bonus issue's change moved to its ex-date: İş Yatırım records some a session early, when the
+        price has not been divided yet. Only a change in the direction of the split, STEP_LAG days around it."""
+        out = [list(p) for p in pts]
+        for d, ratio in self.splits.get(code, []):
+            near = [k for k in range(1, len(out)) if 0 < abs(pts[k][0] - d) <= STEP_LAG and (pts[k][1] - pts[k - 1][1]) * (ratio - 1) > 0]
+            if near and not any(p[0] == d for p in pts):
+                k = min(near, key=lambda k: abs(pts[k][0] - d))
+                if (k == 1 or out[k - 1][0] < d) and (k + 1 == len(out) or d < out[k + 1][0]):
+                    out[k][0] = d
+        return [tuple(p) for p in out]
+
     def _factor(self, code, period):
         end = period_end_day(period)
         factor = self.correction.get(code, {}).get(period, 1.0) if hasattr(self, 'correction') else 1.0
@@ -188,7 +206,8 @@ class Shares:
                 self.missing += 1
                 return None
             self.used += 1
-            return pts[i][1] / self.unit
+            number = (when - date(1970, 1, 1)).days
+            return pts[i][1] * math.prod(ratio for d, ratio in self.splits.get(code, []) if d > number) / self.unit
         known = [(p, n) for p, n in self.rows.get(code, []) if self.avail(code, p) <= when]
         if not known:
             self.missing += 1
@@ -205,4 +224,4 @@ class Shares:
                 'corrected': {c: {p: round(r, 4) for p, r in sorted(v.items())} for c, v in sorted(self.correction.items())},
                 'inconsistent': {c: sorted(v) for c, v in sorted(self.inconsistent.items())},
                 'steps': len(self.steps),
-                'rule': 'günlük SERMAYE değişim noktaları (steps); yoksa son bilinen bilançonun ödenmiş sermayesi x dönem sonundan sonraki bölünme/bedelsiz oranları; yoksa bugünkü pay sayısı'}
+                'rule': 'günlük SERMAYE değişim noktaları (steps) x o günden sonraki bölünme/bedelsiz oranları; yoksa son bilinen bilançonun ödenmiş sermayesi x dönem sonundan sonraki bölünme/bedelsiz oranları; yoksa bugünkü pay sayısı'}

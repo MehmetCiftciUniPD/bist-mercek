@@ -959,3 +959,11 @@ Not merged to `main` and not published to Sites.
   `crypto.check_bars`. `crypto.verify` compares every exchange's open, high, low and
   close with daily candles built from CoinGecko's 4-hour ones each night. The 7- and 30-day changes do not show a one-day shift
   (median difference 1.9% read rightly, 2.0% shifted), contrary to what this note first said.
+
+## 2026-12-24: share counts and prices must be on the same split scale
+- A dated share count (İş Yatırım SERMAYE) times a split-adjusted close is not a market value: `Shares.value` now applies the
+  ratios after the day. Before, companies that later gave a bonus issue looked cheap and small in the past: look-ahead in every
+  value and size test (value t 1.84 -> 1.16, composite 2.48 -> 2.10, magic formula +0.43% -> -0.03% a month). The old unit test
+  had encoded the mistake. When changing this, compare with HG_KAPANIS x SERMAYE from `isyatirim.fetch`.
+- Yahoo's split record can be wrong while its closes are right (TNZTP 763,587:1 for 1.707): `daily-prices.checked_splits`.
+- CNBC-e's target list was removed at the owner's request (HTTP 403 since 17 December, last list 10 November).

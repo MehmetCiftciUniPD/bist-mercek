@@ -1,21 +1,21 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-24T01:34+03:00",
+ "generatedAt": "2026-12-24T01:42+03:00",
  "asOf": "2026-12-24",
  "sources": [
   "data/*.json (depodaki kesitler)"
  ],
  "coverage": {
-  "checks": 38,
+  "checks": 37,
   "ok": 37
  },
- "validationStatus": "partial",
+ "validationStatus": "passed",
  "methodologyVersion": "health@1",
  "limitations": [
   "Tazelik ve boyut denetimidir; değerlerin doğruluğunu ölçmez."
  ],
- "checkedAt": "2026-12-24T01:34+03:00",
+ "checkedAt": "2026-12-24T01:42+03:00",
  "checks": [
   {
    "name": "prices",
@@ -163,27 +163,15 @@
   },
   {
    "name": "calls",
-   "label": "Kurum hedefleri (CNBC-e) ve teknik öneriler (Paratic)",
+   "label": "Kurumların teknik önerileri (Paratic)",
    "file": "broker-calls.json",
    "maxAge": 3,
-   "min": 100,
+   "min": 20,
    "ok": true,
    "latest": "2026-12-24T01:32+03:00",
    "age": 0,
-   "n": 401,
+   "n": 77,
    "problem": null
-  },
-  {
-   "name": "cnbce",
-   "label": "CNBC-e haftalık hedef derlemesi",
-   "file": "broker-calls.json",
-   "maxAge": 21,
-   "min": 1,
-   "ok": false,
-   "latest": "2026-11-10",
-   "age": 44,
-   "n": 1,
-   "problem": "44 gündür güncellenmedi"
   },
   {
    "name": "foreks",
@@ -241,7 +229,7 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-24T00:55+03:00",
+   "latest": "2026-12-24T01:41+03:00",
    "age": 0,
    "n": 628,
    "problem": null
@@ -313,7 +301,7 @@
    "maxAge": 3,
    "min": 15,
    "ok": true,
-   "latest": "2026-12-24T00:56+03:00",
+   "latest": "2026-12-24T01:42+03:00",
    "age": 0,
    "n": 27,
    "problem": null
@@ -349,7 +337,7 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-24T00:56+03:00",
+   "latest": "2026-12-24T01:41+03:00",
    "age": 0,
    "n": 628,
    "problem": null
@@ -397,7 +385,7 @@
    "maxAge": 3,
    "min": 300,
    "ok": true,
-   "latest": "2026-12-24T00:56+03:00",
+   "latest": "2026-12-24T01:41+03:00",
    "age": 0,
    "n": 566,
    "problem": null
@@ -409,7 +397,7 @@
    "maxAge": 3,
    "min": 1,
    "ok": true,
-   "latest": "2026-12-24T01:32+03:00",
+   "latest": "2026-12-24T01:42+03:00",
    "age": 0,
    "n": 212,
    "problem": null
@@ -457,7 +445,7 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-24T00:55+03:00",
+   "latest": "2026-12-24T01:41+03:00",
    "age": 0,
    "n": 628,
    "problem": null

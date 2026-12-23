@@ -76,6 +76,15 @@ def series_on(grid, s):
     return out
 
 
+def weekly_ratios(history, splits, moves):
+    """{code: [[day, ratio]]} the weekly closes are really divided by: a bridged week counts with its own factor, a split
+    the series still jumps at does not, nor one after the file was fetched (weekly closes are read on Saturdays, splits
+    every night: on 2026-12-11 a 13:1 issue of the day before made ONCSM's market value 13 times too large)."""
+    fetched = (datetime.fromisoformat(history['fetchedAt']).astimezone(ISTANBUL).date() - EPOCH).days
+    return {c: [r for r in price_checks.adjusted_splits(s, splits.get(c), price_checks.weekly_breaks(s, moves.get(c, []))) if r[0] <= fetched]
+            for c, s in history['companies'].items()}
+
+
 def returns(px):
     return [(b / a - 1) if a and b else None for a, b in zip(px, px[1:])]
 
@@ -493,7 +502,9 @@ def classify(spreads, q_max=0.05):
 
 def main():
     flags = price_checks.load_flags()   # weekly and daily series start after a flagged jump (price_checks.py)
-    prices = price_checks.trim(load('price-history.json')['companies'], flags)
+    history = load('price-history.json')
+    ratios = weekly_ratios(history, load('splits.json')['companies'], price_checks.load_moves())
+    prices = price_checks.trim(history['companies'], flags)
     bench = load('benchmarks.json')['series']
     hist = statement_basis.as_known(statement_basis.load())   # each period as first filed
     market = {c['code']: c for c in load('market-latest.json')['companies']}
@@ -503,7 +514,7 @@ def main():
     px = {c: series_on(grid, s) for c, s in prices.items()}
     shares = {c: market[c]['marketCap'] / market[c]['price'] for c in px if c in market and market[c].get('price') and market[c].get('marketCap')}
     global SHARES
-    SHARES = point_in_time.Shares(AVAILABILITY_SHARES, current=shares, unit=1e6)   # shares in millions, as above
+    SHARES = point_in_time.Shares(AVAILABILITY_SHARES, current=shares, unit=1e6, ratios=ratios)   # shares in millions, as above
     rows_of = statements(hist)
     codes = sorted(px)
     sector = {c: m.get('sector') for c, m in market.items()}
@@ -566,7 +577,7 @@ def main():
     meta = contract.envelope('BIST', as_of=day(grid[last]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'risk': len(risk), 'scores': len(today), 'backtestYears': bt.get('years')},
                              validation='passed' if len(risk) >= 400 and (bt.get('years') or 0) >= 3 else 'partial',
-                             methodology='quant@7',
+                             methodology='quant@8',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.',
                                           'Elde tutma getirileri brüt nakit temettü dahildir; XU100\'e tahmini temettü eklenir (en büyük 100 hisse), Borsa İstanbul getiri endeksi değildir.'])

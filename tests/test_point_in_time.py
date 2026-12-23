@@ -105,16 +105,33 @@ def test_wrong_split_ratio_is_scaled_to_the_next_statement(tmp_path):
 
 
 def test_daily_share_count_steps_take_precedence(tmp_path):
-    """İş Yatırım's daily SERMAYE change points give the exact count in force on a day: no split ratio is
-    applied and the statement periods are not consulted (POLHO 2025-09-16 reverse split 3.77 bn -> 758.5 mn)."""
+    """İş Yatırım's daily SERMAYE change points give the count in force; the statement periods are not consulted. A
+    split Yahoo does not list left its closes undivided, so nothing is applied (POLHO 2025-09-16, 3.77 bn -> 758.5 mn)."""
     import json
     sh = tmp_path / 's.json'; sp = tmp_path / 'p.json'
     sh.write_text(json.dumps({'companies': {'AAA': {'2024/12': 100.0}},
                               'steps': {'AAA': [[19000, 3774776170.0], [20347, 758500000.0]]}}))   # 2025-09-16
-    sp.write_text(json.dumps({'companies': {'AAA': [[20347, 0.2009]]}}))
+    sp.write_text(json.dumps({'companies': {}}))
     s = pit.Shares(pit.Availability(pubs={}), sh, sp, unit=1e6)
     assert s.value('AAA', date(2025, 9, 10)) == 3774.77617
     assert s.value('AAA', date(2025, 9, 16)) == 758.5
-    assert s.value('AAA', date(2025, 9, 20)) == 758.5
     assert s.value('AAA', date(2020, 1, 1)) is None            # before the first known count
     assert s.summary()['steps'] == 1 and s.summary()['rejected'] == []
+
+
+def test_steps_are_on_the_scale_of_the_split_adjusted_price(tmp_path):
+    """ONCSM 2026-12-10, 13:1: the close before it is divided by 13, so the count before it is multiplied by 13. Until
+    2026-12-23 it was not, and the past market value was 1/13 of the real one: look-ahead in every value and size test."""
+    import json
+    sh = tmp_path / 's.json'; sp = tmp_path / 'p.json'
+    ex = 20797                                                 # 2026-12-10
+    sh.write_text(json.dumps({'companies': {}, 'steps': {'AAA': [[19361, 23.85e6], [ex, 310.05e6]],
+                                                         'EARLY': [[19361, 100e6], [ex - 1, 200e6]],
+                                                         'RIGHTS': [[19361, 100e6], [ex - 1, 150e6]]}}))
+    sp.write_text(json.dumps({'companies': {'AAA': [[ex, 13.0]], 'EARLY': [[ex, 2.0]]}}))
+    s = pit.Shares(pit.Availability(pubs={}), sh, sp, unit=1e6)
+    raw_before, raw_after = 91.0, 7.0                          # the same value on both sides of the issue
+    for day, close in ((ex - 1, raw_before / 13), (ex, raw_after)):
+        assert abs(close * s.value('AAA', day) - 91.0 * 23.85) < 1e-6
+    assert s.value('EARLY', ex - 2) == s.value('EARLY', ex - 1) == s.value('EARLY', ex) == 200.0   # recorded a session early
+    assert s.value('RIGHTS', ex - 2) == 100.0 and s.value('RIGHTS', ex - 1) == 150.0               # new money, no split

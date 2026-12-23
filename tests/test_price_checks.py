@@ -135,6 +135,8 @@ def test_bridge_uses_the_official_move_of_the_bad_day():
     assert pc.weekly_break(out, moves) is None and pc.bridge(out, moves) is out      # done once, no longer a break
     # the ledger's traded prices: the recorded split of that week is replaced by the bridge factor
     assert pc.adjusted_splits(out, [[18, 2.0], [26, 3.0]], []) == [[21, 2.0], [26, 3.0]]
+    # CCOLA 2024: the closes were divided from 1 August, the split is recorded on the 13th. One 2:1 issue, counted once.
+    assert pc.adjusted_splits(out, [[26, 2.0]], []) == [[26, 2.0]]
 
 
 def test_bridge_leaves_real_and_unconfirmed_breaks():

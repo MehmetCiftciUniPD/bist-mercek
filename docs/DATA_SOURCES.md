@@ -8,7 +8,7 @@ Every research script, what it reads from outside the repository, which data fil
 |---|---|---|---|---|
 | `ai-analyses.py` | Pre-generate Turkish company analyses with a free OpenRouter model. | openrouter.ai | `ai-analyses.json` | analyses: Analizleri üret |
 | `bank_enrichment.py` | Reviewed BDDK tables and dipnotes for the 2026/09 bank snapshot. | kap.org.tr, www.borsaistanbul.com, www.halkbank.com.tr, www.kap.org.tr, www.sekeryatirim.com.tr | — | manual / imported |
-| `broker-calls.py` | Brokerage target prices and weekly trade ideas compiled from public news pages. | paratic.com, www.cnbce.com | `broker-calls.json`, `kap-universe.json` | manual / imported |
+| `broker-calls.py` | Weekly trade ideas of brokerages compiled from public news pages. | paratic.com | `broker-calls.json`, `kap-universe.json` | manual / imported |
 | `broker-reports.py` | Brokerage research: recommendations, target prices and analyst consensus. | www.isyatirim.com.tr | `broker-reports.json`, `kap-universe.json`, `market-latest.json` | manual / imported |
 | `broker-scorecard.py` | Broker scorecard: how brokers' stop-loss trade ideas actually played out. | query1.finance.yahoo.com | `broker-calls.json`, `broker-scorecard.json`, `foreks-reports.json` | manual / imported |
 | `broker-summary.py` | Fill missing 2026/09 snapshots with İş Yatırım's published TRY company tables. | www.isyatirim.com.tr | `broker-summary-2026-09.json`, `kap-summary-2026-09.json`, `kap-universe.json`, `market-2026-11-09.json`, `research-2026-09.json` | manual / imported |
@@ -19,7 +19,7 @@ Every research script, what it reads from outside the repository, which data fil
 | `crypto-new.py` | New coins for the Kripto page (data/crypto-new.json): coins Binance listed in the last NEW_DAYS days, and coins of CoinGecko's top TOP whose whole price history is that short. | — | `crypto-new.json`, `crypto.json` | analyses: Yeni coinler ve kurucular |
 | `crypto.py` | Crypto technical analysis for the Kripto page (data/crypto.json and data/crypto/<SYMBOL>.json). | api.alternative.me, api.bybit.com, api.coingecko.com, api.exchange.coinbase.com, api.gateio.ws, api.kucoin.com, data-api.binance.vision, www.okx.com | `crypto.json` | analyses: Kripto teknik analiz |
 | `crypto_merge.py` | Merge the published crypto chart files into a new build (called by publish-site.sh). | — | `crypto.json` | manual / imported |
-| `daily-prices.py` | Daily prices and traded value for every listed share, from Yahoo Finance. | query1.finance.yahoo.com | `liquidity.json`, `market-latest.json`, `splits.json` | analyses: Quant ölçülerini ve faktör testini hesapla |
+| `daily-prices.py` | Daily prices and traded value for every listed share, from Yahoo Finance. | query1.finance.yahoo.com | `liquidity.json`, `market-latest.json`, `share-history.json`, `splits.json` | analyses: Quant ölçülerini ve faktör testini hesapla |
 | `daily-summary.py` | Daily market summary: facts from the data files plus a short free-model comment. | openrouter.ai | `buybacks.json`, `daily-summary.json`, `fund-transfers.json`, `insider-trades.json`, `market-2026-11-09.json`, `market-latest.json`, `smc-summary.json` | analyses: Günlük özeti yaz |
 | `dividends.py` | Total-return (dividend-adjusted) daily series for the backtests. | — | — | manual / imported |
 | `docs-index.py` | Write docs/DATA_SOURCES.md and docs/DATA_SCHEMA.md from the code and the data files. | — | — | manual / imported |
@@ -65,7 +65,7 @@ Every research script, what it reads from outside the repository, which data fil
 | `price_checks.py` | Price-series checks: daily moves that the exchange's price limit cannot explain. | — | `market-events.json`, `price-anomalies.json` | analyses: Quant ölçülerini ve faktör testini hesapla |
 | `prices.py` | Refresh prices and multiples for every issuer in one request. | www.isyatirim.com.tr | `market-2026-11-09.json`, `market-latest.json` | analyses: Fiyatları yenile |
 | `publish_guard.py` | Publish guard: refuse to replace the live site with a build that looks incomplete. | — | `data-nasdaq.json`, `data.json` | manual / imported |
-| `quant.py` | Quantitative layer for BIST: risk metrics, factor scores and factor backtests. | — | `benchmarks.json`, `market-latest.json`, `price-history.json`, `quant.json` | analyses: Quant ölçülerini ve faktör testini hesapla |
+| `quant.py` | Quantitative layer for BIST: risk metrics, factor scores and factor backtests. | — | `benchmarks.json`, `market-latest.json`, `price-history.json`, `quant.json`, `splits.json` | analyses: Quant ölçülerini ve faktör testini hesapla |
 | `run_plan.py` | Which duties a scheduled run should do (called by the first job of analyses.yml). | — | `health.json`, `price-history.json`, `run-plan.json`, `smc-summary.json` | analyses; analyses: Sırada ne var; analyses: Görevleri işaretle (hemen kaydedilir); analyses: Kapanış fiyatı alınamadı, görevi sonraki tetiklemeye bırak |
 | `run_summary.py` | Run summary for GitHub Actions: collection, recording, validation and publication kept apart. | — | `health.json` | analyses: Çalışma özeti (toplama, kayıt, doğrulama, yayın) |
 | `scorecard.py` | Compute the fundamental scorecard (data/scorecard.json) from the statements as filed (statement_basis.py). | — | `kap-universe.json`, `market-2026-11-09.json`, `market-latest.json`, `scorecard.json` | analyses: Fiyatları yenile |
