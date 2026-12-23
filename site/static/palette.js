@@ -7,7 +7,8 @@
   const KINDS = { co: 'Şirket', view: 'Bölüm', cols: 'Sütun görünümü', filter: 'Filtre', act: 'Komut', page: 'Sayfa' };
   const KIND_ORDER = { co: 0, view: 1, cols: 2, filter: 3, act: 4, page: 5 };
 
-  // Score of one item for a folded query; 0 = no match. Items: { kind, id, label, hint?, code?, keys? }.
+  // Score of one item for a folded query; 0 = no match. Items: { kind, id, label, hint?, code?, keys?, order? }
+  // (order: smaller first among equal matches, before the alphabet).
   function score(item, q) {
     if (!q) return 0;
     const code = fold(item.code), label = fold(item.label), keys = fold(item.keys);
@@ -34,7 +35,7 @@
       }
       if (s) scored.push([s, it]);
     }
-    scored.sort((a, b) => b[0] - a[0] || KIND_ORDER[a[1].kind] - KIND_ORDER[b[1].kind] || String(a[1].label).localeCompare(String(b[1].label), 'tr'));
+    scored.sort((a, b) => b[0] - a[0] || KIND_ORDER[a[1].kind] - KIND_ORDER[b[1].kind] || (a[1].order || 0) - (b[1].order || 0) || String(a[1].label).localeCompare(String(b[1].label), 'tr'));
     return scored.slice(0, limit).map(x => x[1]);
   }
   // Next active index for arrow keys (wraps); -1 when the list is empty.

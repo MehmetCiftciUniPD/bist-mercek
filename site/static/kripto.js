@@ -470,7 +470,7 @@ function boot(data) {
     act('a:theme', 'Açık / koyu tema', 'tema degistir koyu acik karanlik renk', () => el('theme').click());
     for (const [id, label, href] of [['m:bist', 'BIST Mercek (Borsa İstanbul)', './'], ['m:abd', 'ABD Mercek (S&P 500, Nasdaq)', '../abd-mercek/'], ['m:egitim', 'Eğitim', 'egitim.html']])
       out.push({ kind: 'page', id, label, keys: 'sayfa git', run: () => { location.href = href; } });
-    for (const c of coins) out.push({ kind: 'co', id: 'co:' + c.sym, code: c.sym, label: c.name, hint: has(c.rank) ? c.rank + '. sıra' : '', run: () => { select(c.sym); PaletteBox.goTo(el('coinTitle')); } });
+    for (const c of coins) out.push({ kind: 'co', id: 'co:' + c.sym, code: c.sym, label: c.name, hint: has(c.rank) ? c.rank + '. sıra' : '', order: has(c.rank) ? c.rank : 1e6, run: () => { select(c.sym); PaletteBox.goTo(el('coinTitle')); } });
     return out;
   }
   if (typeof PaletteBox !== 'undefined' && typeof Palette !== 'undefined') PaletteBox.mount(document, window, Palette, {

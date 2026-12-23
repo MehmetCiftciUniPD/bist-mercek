@@ -86,7 +86,7 @@ try { axeSrc = require('node:fs').readFileSync(require.resolve('axe-core/axe.min
         await p.waitForFunction(() => /1 saatlik mumlar · 10 saniyede/.test(document.querySelector('#lcStatus').innerText));
       } else {
         await p.waitForFunction(() => [...document.querySelectorAll('#list td[data-live]')].some(td => /\d/.test(td.innerText)), null, { timeout: 30000 });
-        assert.match(await p.locator('#liveStatus').innerText(), /Binance \d+ coin/);
+        await p.waitForFunction(() => /Binance \d+ \((anlık|yoklama)\)/.test(document.querySelector('#liveStatus').innerText), null, { timeout: 30000 });
         await p.locator('#lcBox').scrollIntoViewIfNeeded();
         await p.waitForSelector('#tvChart iframe[src^="https://www.tradingview-widget.com/"]', { timeout: 30000 });
         assert.match(await p.locator('#lcStatus').innerText(), /TradingView grafiği \(BINANCE:BTCUSDT\)/);

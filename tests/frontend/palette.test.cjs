@@ -35,4 +35,8 @@ assert.equal(ids(P.rank(items, 'abd')), 'm:abd');
 assert.equal(P.rank(items, 'a', 2).length, 2);
 // Arrow keys wrap.
 assert.equal(P.step(0, 3, -1), 2); assert.equal(P.step(2, 3, 1), 0); assert.equal(P.step(0, 0, 1), -1);
+// Equal matches: `order` (market rank on the crypto page) before the alphabet.
+const eth = [{ kind: 'co', id: 'ENA', code: 'ENA', label: 'Ethena', order: 46 }, { kind: 'co', id: 'ETH', code: 'ETH', label: 'Ethereum', order: 2 }];
+assert.equal(ids(P.rank(eth, 'ethe')), 'ETH,ENA');
+assert.equal(ids(P.rank(eth.map(x => ({ ...x, order: undefined })), 'ethe')), 'ENA,ETH');
 console.log('palette tests passed');
