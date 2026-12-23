@@ -1739,3 +1739,4 @@ Financial and statistical correctness first (master prompt §27); states use §2
   recomputed and released 20261222-230855. A run that is in progress during a release overwrites data the release recomputed: check after it ends.
 - Live price agent reviewed (2026-12-23): quote time, in-place updates, 5-minute bars kept (METHODOLOGY 9; `tests/frontend/live-update.cjs`, fails on the version before).
 - Released BIST 20261223-003015 (live prices), ABD 20261223-003542 (late or absent session bar: stop, retry, report). Next: A9 (Kripto/Eğitim panels).
+- Round 2026-12-23 06:21 UTC: ABD runs of 02:33 and 02:41 UTC stopped, Yahoo left the 22 December bar unpriced; the close now comes from its own closing quote, ex-dividend shares stay missing (ABD 20261223-064151). Check at the next round that the ABD run stored 2026-12-22. Next: A9 (Kripto/Eğitim panels).
