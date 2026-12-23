@@ -233,6 +233,8 @@ def main():
     if not excluded:
         sys.exit('crypto.json has no excluded categories: run crypto.py first (previous file kept)')
     in_ta = {c['sym'] for c in ta.get('coins') or []}
+    # The exchange each coin was read from: today's technical list first, so a coin is on one venue on the whole page.
+    was = {c['id']: c.get('exchange') for c in (prior.get('coins') or []) + (ta.get('coins') or [])}
 
     pairs = {s['symbol']: s['baseAsset'] for s in crypto.get(f'{crypto.BINANCE}/exchangeInfo?permissions=SPOT')['symbols']
              if s['quoteAsset'] == 'USDT' and s['status'] == 'TRADING'}
@@ -303,7 +305,7 @@ def main():
         time.sleep(.05)
 
     # 2. Young coins of CoinGecko's top TOP: all-time high and low both inside the window, and an exchange history
-    #    (Binance, else the first fallback exchange with a matching price) that starts inside it too
+    #    (Binance, else the exchange crypto.pick takes) that starts inside it too
     top = []
     for page in range(1, TOP // 250 + 1):
         top += crypto.get(f'{crypto.GECKO}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page={page}')
@@ -318,16 +320,12 @@ def main():
             exchange, px = 'binance', prices.get(pair)
         else:
             fallback = crypto.others() if fallback is None else fallback
-            for name in crypto.EXCHANGES:
-                xs = fallback.get(name) or {}
-                if pair in xs.get('prices', {}):
-                    exchange, px, dv24 = name, xs['prices'][pair], (xs.get('volume') or {}).get(pair)
-                    break
-        if exchange is None:
+            exchange, px, dv24 = crypto.pick(pair, m.get('current_price'), fallback, was.get(m['id']))
+        if exchange is None and px is None:
             skipped[f"{sym} ({m['id']})"] = 'USDT paritesi yok (Binance, ' + ', '.join(crypto.EXCHANGES) + ')'
             continue
-        if not px or not m.get('current_price') or abs(px / m['current_price'] - 1) > crypto.MATCH:
-            skipped[f'{pair} ({exchange})'] = f'{exchange} fiyatı CoinGecko ile uyuşmuyor (başka bir coin olabilir)'
+        if not exchange or not px or not m.get('current_price') or abs(px / m['current_price'] - 1) > crypto.MATCH:
+            skipped[f'{pair} ({exchange or "borsa"})'] = f'{exchange or "borsa"} fiyatı CoinGecko ile uyuşmuyor (başka bir coin olabilir)'
             continue
         try:
             if exchange == 'binance':

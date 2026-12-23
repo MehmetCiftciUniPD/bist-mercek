@@ -48,7 +48,7 @@ EXCLUDED = ('stablecoins', 'wrapped-tokens', 'tokenized-gold', 'tokenized-silver
             'tokenized-stock', 'tokenized-pre-ipo-stocks', 'bstocks-ecosystem', 'xstocks-ecosystem')
 SYMBOL = re.compile('[A-Z0-9]{1,15}')   # tickers used in file names and links
 # Fallback exchanges (public, keyless): coin -> candles and the 24 h ticker of every USDT pair, used only when
-# Binance has no USDT pair for the coin. Put the one that listed a coin most recently first when in doubt.
+# Binance has no USDT pair for the coin. Among those with a matching price the one that trades most is read (`pick`).
 EXCHANGES = ('bybit', 'okx', 'kucoin', 'gate')
 
 
@@ -225,8 +225,9 @@ def series(df, ind):
 
 def candles(exchange, pair):
     """Daily [time (ms), o, h, l, c, volume] rows of one spot USDT pair, oldest first. 1000 days where the
-    exchange allows it. Gate puts the volume before the prices and KuCoin returns newest first; both are
-    normalised here."""
+    exchange allows it. The volume is in the coin everywhere (the page multiplies it by the close). Field orders as the
+    exchanges document them, and as `klines` checks them: until 2026-12-23 KuCoin's open was read as its close and
+    Gate's open, high and low were mixed up."""
     if exchange == 'binance':
         return get(f'{BINANCE}/klines?symbol={pair}&interval=1d&limit={BARS}')
     if exchange == 'bybit':
@@ -243,16 +244,34 @@ def candles(exchange, pair):
             after = page[-1][0]
             if len(page) < 100:
                 break
-        return [[int(r[0]), r[1], r[2], r[3], r[4], r[7]] for r in rows]     # ms int; volCcy is the quote (USDT) volume
+        return [[int(r[0]), r[1], r[2], r[3], r[4], r[5]] for r in rows]     # t (ms), o, h, l, c, vol, volCcy, volCcyQuote, confirm
     if exchange == 'kucoin':
         now = datetime.now(timezone.utc).timestamp()
         rows = get(f'https://api.kucoin.com/api/v1/market/candles?type=1day&symbol={pair.replace("USDT", "-USDT")}'
                    f'&startAt={int(now - 1000 * 86400)}&endAt={int(now)}')['data']
-        return [[int(r[0]) * 1000, r[2], r[3], r[4], r[1], r[6]] for r in rows]   # KuCoin: c, o, h, l, volume, turnover
+        return [[int(r[0]) * 1000, r[1], r[3], r[4], r[2], r[5]] for r in rows]   # t (s), open, close, high, low, volume, turnover
     if exchange == 'gate':
         rows = get(f'https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair={pair.replace("USDT", "_USDT")}&interval=1d&limit=1000')
-        return [[int(r[0]) * 1000, r[3], r[4], r[5], r[2], r[6]] for r in rows]   # ts in s, vol, close, high, low, open, quote vol
+        return [[int(r[0]) * 1000, r[5], r[3], r[4], r[2], r[6]] for r in rows]   # t (s), quote volume, close, high, low, open, volume, closed
     raise ValueError(f'unknown exchange {exchange}')
+
+
+BAD_BARS = 0.01      # share of bars with a high below, or a low above, their own open or close: more means misread fields
+
+
+def check_bars(df):
+    """The bars without the few impossible ones; ValueError when the columns themselves look misread. Crypto trades
+    around the clock, so a day opens where the last one closed: when the typical gap between them is not well
+    under the typical daily move, open and close are not what they are taken for."""
+    good = (df.h >= df[['o', 'c']].max(axis=1)) & (df.l <= df[['o', 'c']].min(axis=1))
+    if len(df) and (~good).mean() > BAD_BARS:
+        raise ValueError(f'{int((~good).sum())} of {len(df)} bars have a high or low inside their body')
+    df = df[good]
+    move = (df.c / df.c.shift() - 1).abs().median()
+    gap = (df.o / df.c.shift() - 1).abs().median()
+    if len(df) >= 30 and move > .005 and gap > move / 2:
+        raise ValueError(f'opens are {gap:.1%} from the previous close against a {move:.1%} daily move')
+    return df
 
 
 def klines(pair, today, exchange='binance'):
@@ -263,7 +282,7 @@ def klines(pair, today, exchange='binance'):
     df = df[~df.index.duplicated(keep='last')].sort_index()
     if not df.index.is_monotonic_increasing or (df[['o', 'h', 'l', 'c']] <= 0).any().any():
         raise ValueError('invalid bars')
-    return df[df.v > 0]
+    return check_bars(df[df.v > 0])
 
 
 def others():
@@ -272,27 +291,45 @@ def others():
     out = {}
     for name in EXCHANGES:
         try:
-            if name == 'bybit':
-                rows = get('https://api.bybit.com/v5/market/tickers?category=spot')['result']['list']
-                prices = {x['symbol']: float(x['lastPrice']) for x in rows if x['symbol'].endswith('USDT')}
-                volumes = {x['symbol']: float(x.get('turnover24h') or 0) for x in rows}
-            elif name == 'okx':
-                rows = get('https://www.okx.com/api/v5/market/tickers?instType=SPOT')['data']
-                prices = {x['instId'].replace('-', ''): float(x['last']) for x in rows if x['instId'].endswith('-USDT')}
-                volumes = {x['instId'].replace('-', ''): float(x.get('volCcy24h') or 0) for x in rows}
-            elif name == 'kucoin':
-                rows = get('https://api.kucoin.com/api/v1/market/allTickers')['data']['ticker']
-                prices = {x['symbol'].replace('-', ''): float(x['last']) for x in rows if x['symbol'].endswith('-USDT')}
-                volumes = {x['symbol'].replace('-', ''): float(x.get('volValue') or 0) for x in rows}
-            else:
-                rows = get('https://api.gateio.ws/api/v4/spot/tickers')
-                prices = {x['currency_pair'].replace('_', ''): float(x['last']) for x in rows if x['currency_pair'].endswith('_USDT')}
-                volumes = {x['currency_pair'].replace('_', ''): float(x.get('quote_volume') or 0) for x in rows}
-            out[name] = dict(prices=prices, volume=volumes)
-            print(f'{name}: {len(prices)} USDT pairs')
+            rows = get(TICKERS[name][0])
+            for key in TICKERS[name][1]:
+                rows = rows[key]
+            out[name] = tickers(rows, *TICKERS[name][2:])
+            print(f"{name}: {len(out[name]['prices'])} USDT pairs")
         except (RuntimeError, KeyError, ValueError, TypeError) as e:
             print(f'{name}: ticker okunamadi ({str(e)[:60]})')
     return out
+
+
+# Spot ticker of each fallback exchange: address, path to the list, then the fields pair, last price, 24 h USDT volume.
+TICKERS = {
+    'bybit': ('https://api.bybit.com/v5/market/tickers?category=spot', ('result', 'list'), 'symbol', 'lastPrice', 'turnover24h'),
+    'okx': ('https://www.okx.com/api/v5/market/tickers?instType=SPOT', ('data',), 'instId', 'last', 'volCcy24h'),
+    'kucoin': ('https://api.kucoin.com/api/v1/market/allTickers', ('data', 'ticker'), 'symbol', 'last', 'volValue'),
+    'gate': ('https://api.gateio.ws/api/v4/spot/tickers', (), 'currency_pair', 'last', 'quote_volume'),
+}
+
+
+def tickers(rows, pair, last, volume):
+    """{'prices': {SYMBOLUSDT: last}, 'volume': {SYMBOLUSDT: 24 h USDT volume}} of the pairs quoted in USDT. A pair
+    without a price is left out by itself (2026-12-23: one empty KuCoin price dropped the whole exchange)."""
+    prices, volumes = {}, {}
+    for x in rows:
+        name = x[pair].replace('-', '').replace('_', '')
+        if not x[pair].endswith('USDT'):
+            continue
+        try:
+            price = float(x[last])
+        except (TypeError, ValueError, KeyError):
+            continue
+        if not price > 0:
+            continue
+        prices[name] = price
+        try:
+            volumes[name] = float(x.get(volume) or 0)
+        except (TypeError, ValueError):
+            volumes[name] = 0.0
+    return dict(prices=prices, volume=volumes)
 
 
 REFRESH_DAYS = 7     # the excluded categories change slowly: refreshed weekly, 9 of CoinGecko's 11 calls a day
@@ -320,9 +357,26 @@ def exclusions(previous, today):
     return dict(asOf=prev['asOf'] if stale else today, categories=out)
 
 
-def universe(limit, excluded, fallback=None):
+KEEP = 3             # a coin stays on last run's exchange until another trades this many times as much
+
+
+def pick(pair, ref, fallback, previous=None):
+    """(exchange, price, 24 h USDT volume) of the fallback exchange to read, or (None, price or None, None): price is
+    then one that does not match `ref` (another asset behind the ticker), None when no exchange lists the pair.
+    A thin market leaves its last trade standing as the close (2026-12-23: 1,302 USDT a day), so the most traded
+    one is taken; the previous one is kept unless clearly thinner, so a history does not change venue nightly."""
+    listed = [(name, xs['prices'][pair], (xs.get('volume') or {}).get(pair) or 0.0)
+              for name in EXCHANGES for xs in [fallback.get(name) or {}] if pair in xs.get('prices', {})]
+    fits = [x for x in listed if x[1] and ref and abs(x[1] / ref - 1) <= MATCH]
+    if not fits:
+        return None, listed[0][1] if listed else None, None
+    best = max(fits, key=lambda x: x[2])
+    return next((x for x in fits if x[0] == previous and x[2] * KEEP >= best[2]), best)
+
+
+def universe(limit, excluded, fallback=None, previous=None):
     """Coins to analyse: CoinGecko top 250 by market cap without `excluded` ids, with a matching USDT pair -
-    Binance first, else the first fallback exchange that lists the ticker at a price within MATCH of CoinGecko's."""
+    Binance first, else the fallback exchange `pick` takes. previous: {CoinGecko id: exchange} of the last run."""
     markets = get(f'{GECKO}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=1')
     pairs = {s['baseAsset']: s['symbol'] for s in get(f'{BINANCE}/exchangeInfo?permissions=SPOT')['symbols']
              if s['quoteAsset'] == 'USDT' and s['status'] == 'TRADING'}
@@ -345,16 +399,13 @@ def universe(limit, excluded, fallback=None):
         if pair:
             px, exchange = prices.get(pair), 'binance'
         else:                                                       # Binance has no USDT pair: try the others
-            for name in EXCHANGES:
-                xs = fallback.get(name) or {}
-                if sym + 'USDT' in xs.get('prices', {}):
-                    pair, px, exchange = sym + 'USDT', xs['prices'][sym + 'USDT'], name
-                    break
-            if not pair:
+            pair = sym + 'USDT'
+            exchange, px, _ = pick(pair, ref, fallback, (previous or {}).get(m['id']))
+            if exchange is None and px is None:
                 skipped[sym] = 'USDT paritesi yok (Binance, ' + ', '.join(EXCHANGES) + ')'
                 continue
-        if not px or not ref or abs(px / ref - 1) > MATCH:
-            skipped[sym] = f'{exchange} fiyatı CoinGecko ile uyuşmuyor (başka bir coin olabilir)'
+        if not exchange or not px or not ref or abs(px / ref - 1) > MATCH:
+            skipped[sym] = f'{exchange or "borsa"} fiyatı CoinGecko ile uyuşmuyor (başka bir coin olabilir)'
             continue
         seen.add(sym)
         coins.append(dict(sym=sym, pair=pair, exchange=exchange, id=m['id'], name=m['name'], rank=m.get('market_cap_rank'),
@@ -440,7 +491,8 @@ def main():
     index_path, folder = args.out / 'crypto.json', args.out / 'crypto'
     prior = json.loads(index_path.read_text(encoding='utf-8')) if index_path.exists() else {}
     excluded = exclusions(prior.get('excluded'), today)
-    coins, skipped = universe(args.limit, {i for ids in excluded['categories'].values() for i in ids})
+    coins, skipped = universe(args.limit, {i for ids in excluded['categories'].values() for i in ids},
+                              previous={c['id']: c.get('exchange') for c in prior.get('coins') or []})
     frames = {}
     for c in coins:
         try:

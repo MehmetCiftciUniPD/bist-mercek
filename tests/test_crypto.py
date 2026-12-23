@@ -145,32 +145,55 @@ class TestSources(unittest.TestCase):
         self.assertEqual(len(df), 3)
 
     def test_candles_of_each_exchange_are_normalised(self):
-        """Bybit ([t,o,h,l,c,vol]), OKX (history pages, [t,o,h,l,c,vol,volCcy,...]), KuCoin (newest first, c/o/h/l/v/vol),
-        Gate ([t,vol,c,h,l,o,quoteVol]) all come back as [t, o, h, l, c, volume] oldest first with positive prices."""
-        t = 1797379200000
+        """Real rows of 2026-12-22 UTC as each exchange sent them: all come back as [t, o, h, l, c, coin volume]. The
+        page of 18-23 December read KuCoin's open as its close and mixed Gate's open, high and low."""
+        t = 1797897600000
         saved = crypto.get
+        def one(exchange, body):
+            crypto.get = lambda url: body
+            return [int(x) if i == 0 else float(x) for i, x in enumerate(crypto.candles(exchange, 'MNTUSDT')[0])]
         try:
-            crypto.get = lambda url: dict(result=dict(list=[[str(t), '1', '2', '0.5', '1.5', '10', '11']]))
-            bybit_rows = crypto.candles('bybit', 'MNTUSDT')
-            crypto.get = lambda url: dict(data=[[str(t), '1', '2', '0.5', '1.5', '10', '11', '11', '0']])
-            okx_rows = crypto.candles('okx', 'CROUSDT')
-            crypto.get = lambda url: dict(data=[[str(t // 1000), '1.5', '1', '2', '0.5', 'vol', 'turn']])   # c, o, h, l
-            kucoin_rows = crypto.candles('kucoin', 'CROUSDT')
-            crypto.get = lambda url: [[str(t // 1000), 'turn', '1.5', '2', '0.5', '1', 'true']]   # ts, vol, close, high, low, open
-            gate_rows = crypto.candles('gate', 'GTUSDT')
+            self.assertEqual(one('kucoin', dict(data=[[str(t // 1000), '0.1913', '0.1932', '0.2031', '0.1829', '208014.7538', '40186.35741601']])),
+                             [t, .1913, .2031, .1829, .1932, 208014.7538])          # open, close, high, low, volume, turnover
+            self.assertEqual(one('gate', [[str(t // 1000), '186181.84689000', '0.19533', '0.20349', '0.18471', '0.19297', '969732.00000000', 'true']]),
+                             [t, .19297, .20349, .18471, .19533, 969732.0])         # quote volume, close, high, low, open, volume
+            self.assertEqual(one('okx', dict(data=[[str(t), '78.64', '82.87', '77.73', '81.91', '99725.32166', '7975971.88', '7975971.88', '1']])),
+                             [t, 78.64, 82.87, 77.73, 81.91, 99725.32166])
+            self.assertEqual(one('bybit', dict(result=dict(list=[[str(t), '1', '2', '0.5', '1.5', '10', '11']]))), [t, 1, 2, .5, 1.5, 10])
         finally:
             crypto.get = saved
-        for rows in (bybit_rows, okx_rows):
-            self.assertEqual(int(rows[0][0]), t)
-            self.assertEqual(list(map(float, rows[0][1:5])), [1, 2, 0.5, 1.5])      # o, h, l, c
-        self.assertEqual(int(kucoin_rows[0][0]), t)
-        self.assertEqual(list(map(float, kucoin_rows[0][1:5])), [1, 2, 0.5, 1.5])   # KuCoin: o, h, l, c after reordering
-        self.assertEqual(int(gate_rows[0][0]), t)
-        self.assertEqual(list(map(float, gate_rows[0][1:5])), [2, 0.5, 1, 1.5])     # Gate: open, high, low, close
-        self.assertEqual(float(bybit_rows[0][5]), 10)
-        self.assertEqual(float(okx_rows[0][5]), 11)          # volCcy: quote volume
-        self.assertEqual(kucoin_rows[0][5], 'turn')
-        self.assertEqual(gate_rows[0][5], 'true')            # quote volume (the last Gate field is a flag)
+
+    def test_misread_columns_stop_the_coin(self):
+        """Swapped columns are caught from the bars alone, whichever way they are swapped; a single bad bar is dropped."""
+        import crypto_fixture
+        good = crypto_fixture.bars(5, 300)
+        self.assertEqual(len(crypto.check_bars(good)), 300)
+        for swap in (dict(o='c', c='o'), dict(o='h', h='l', l='o'), dict(h='l', l='h'), dict(c='h', h='c')):
+            with self.assertRaises(ValueError, msg=str(swap)):
+                crypto.check_bars(good.rename(columns=swap)[['o', 'h', 'l', 'c', 'v']])
+        one = good.copy()
+        one.iloc[100, one.columns.get_loc('h')] = one.l.iloc[100] * .9
+        self.assertEqual(len(crypto.check_bars(one)), 299)
+        flat = good.copy()                                        # a coin that hardly moves is not judged by its gaps
+        flat[['o', 'h', 'l', 'c']] = 1.0
+        self.assertEqual(len(crypto.check_bars(flat)), 300)
+
+    def test_one_empty_price_does_not_drop_the_exchange(self):
+        rows = [dict(symbol='KCS-USDT', last='10.5', volValue='1000'), dict(symbol='OLD-USDT', last=None, volValue='0'),
+                dict(symbol='KCS-BTC', last='0.0001', volValue='5'), dict(symbol='NOVOL-USDT', last='2', volValue=None)]
+        self.assertEqual(crypto.tickers(rows, 'symbol', 'last', 'volValue'),
+                         dict(prices={'KCSUSDT': 10.5, 'NOVOLUSDT': 2.0}, volume={'KCSUSDT': 1000.0, 'NOVOLUSDT': 0.0}))
+
+    def test_pick_takes_the_most_traded_matching_exchange(self):
+        xs = lambda price, volume: dict(prices={'AUSDT': price}, volume={'AUSDT': volume})
+        f = {'kucoin': xs(1.0, 1300), 'gate': xs(1.01, 5e6), 'okx': xs(1.5, 9e9)}      # OKX lists another asset
+        self.assertEqual(crypto.pick('AUSDT', 1.0, f), ('gate', 1.01, 5e6))
+        self.assertEqual(crypto.pick('AUSDT', 1.0, f, 'kucoin')[0], 'gate')            # kept only while it trades enough
+        f['kucoin'] = xs(1.0, 2e6)
+        self.assertEqual(crypto.pick('AUSDT', 1.0, f, 'kucoin')[0], 'kucoin')
+        self.assertEqual(crypto.pick('AUSDT', 1.0, f, 'okx')[0], 'gate')
+        self.assertEqual(crypto.pick('AUSDT', 9.0, f), (None, 1.5, None))
+        self.assertEqual(crypto.pick('BUSDT', 9.0, f), (None, None, None))
 
 
 class TestBuildAndMerge(unittest.TestCase):
