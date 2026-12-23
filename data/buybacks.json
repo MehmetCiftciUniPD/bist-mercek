@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-23T21:23+03:00",
+ "generatedAt": "2026-12-24T01:33+03:00",
  "asOf": "2026-12-23",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1841
+  "records": 1845
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -18476,6 +18476,46 @@
    "summary": "23 Aralık 2026 tarihli pay geri alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716239",
    "ratio": 4.13
+  },
+  "1716242": {
+   "codes": [
+    "BKRGY"
+   ],
+   "kind": "islem",
+   "date": "2026-12-23T21:44",
+   "summary": "Pay Geri Alımına İlişkin Yönetim Kurulu Kararı Alınması",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1716242",
+   "ratio": null
+  },
+  "1716243": {
+   "codes": [
+    "DOFER"
+   ],
+   "kind": "islem",
+   "date": "2026-12-23T21:46",
+   "summary": "Payların Geri Alınması İşlemi hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1716243",
+   "ratio": 0.7297
+  },
+  "1716248": {
+   "codes": [
+    "KLYPV"
+   ],
+   "kind": "islem",
+   "date": "2026-12-23T22:29",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1716248",
+   "ratio": 1.365
+  },
+  "1716249": {
+   "codes": [
+    "BULGS"
+   ],
+   "kind": "islem",
+   "date": "2026-12-23T22:32",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1716249",
+   "ratio": 1.02
   }
  }
 }

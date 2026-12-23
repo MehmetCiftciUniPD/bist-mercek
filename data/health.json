@@ -1,21 +1,21 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-23T21:26+03:00",
- "asOf": "2026-12-23",
+ "generatedAt": "2026-12-24T01:34+03:00",
+ "asOf": "2026-12-24",
  "sources": [
   "data/*.json (depodaki kesitler)"
  ],
  "coverage": {
-  "checks": 37,
-  "ok": 35
+  "checks": 38,
+  "ok": 37
  },
  "validationStatus": "partial",
  "methodologyVersion": "health@1",
  "limitations": [
   "Tazelik ve boyut denetimidir; değerlerin doğruluğunu ölçmez."
  ],
- "checkedAt": "2026-12-23T21:26+03:00",
+ "checkedAt": "2026-12-24T01:34+03:00",
  "checks": [
   {
    "name": "prices",
@@ -23,11 +23,11 @@
    "file": "market-latest.json",
    "maxAge": 4,
    "min": 400,
-   "ok": false,
-   "latest": "2026-12-22",
+   "ok": true,
+   "latest": "2026-12-23",
    "age": 1,
    "n": 629,
-   "problem": "son kapanıştan sonra okunmadı (son okuma 23.12 12:35)"
+   "problem": null
   },
   {
    "name": "history",
@@ -37,7 +37,7 @@
    "min": 400,
    "ok": true,
    "latest": "2026-12-22T15:12:18+00:00",
-   "age": 1,
+   "age": 2,
    "n": 604,
    "problem": null
   },
@@ -48,9 +48,9 @@
    "maxAge": 4,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-22",
+   "latest": "2026-12-23",
    "age": 1,
-   "n": 604,
+   "n": 592,
    "problem": null
   },
   {
@@ -60,7 +60,7 @@
    "maxAge": 4,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-22",
+   "latest": "2026-12-23",
    "age": 1,
    "n": 593,
    "problem": null
@@ -72,9 +72,9 @@
    "maxAge": 5,
    "min": 50,
    "ok": true,
-   "latest": "2026-12-23T20:23",
-   "age": 0,
-   "n": 1841,
+   "latest": "2026-12-23T22:32",
+   "age": 1,
+   "n": 1845,
    "problem": null
   },
   {
@@ -85,7 +85,7 @@
    "min": 50,
    "ok": true,
    "latest": "2026-12-23T18:42",
-   "age": 0,
+   "age": 1,
    "n": 1191,
    "problem": null
   },
@@ -97,7 +97,7 @@
    "min": 1,
    "ok": true,
    "latest": "2026-12-21T18:17",
-   "age": 2,
+   "age": 3,
    "n": 118,
    "problem": null
   },
@@ -108,7 +108,7 @@
    "maxAge": 4,
    "min": 10,
    "ok": true,
-   "latest": "2026-12-23T21:19+03:00",
+   "latest": "2026-12-24T01:28+03:00",
    "age": 0,
    "n": 40,
    "problem": null
@@ -121,8 +121,8 @@
    "min": 100,
    "ok": true,
    "latest": "2026-12-23T20:09",
-   "age": 0,
-   "n": 15743,
+   "age": 1,
+   "n": 15741,
    "problem": null
   },
   {
@@ -133,7 +133,7 @@
    "min": 1,
    "ok": true,
    "latest": "2026-11-11",
-   "age": 42,
+   "age": 43,
    "n": 37,
    "problem": null
   },
@@ -145,7 +145,7 @@
    "min": 10,
    "ok": true,
    "latest": "2026-12-22",
-   "age": 1,
+   "age": 2,
    "n": 134,
    "problem": null
   },
@@ -156,7 +156,7 @@
    "maxAge": 3,
    "min": 40,
    "ok": true,
-   "latest": "2026-12-23T21:22+03:00",
+   "latest": "2026-12-24T01:32+03:00",
    "age": 0,
    "n": 56,
    "problem": null
@@ -168,7 +168,7 @@
    "maxAge": 3,
    "min": 100,
    "ok": true,
-   "latest": "2026-12-23T21:22+03:00",
+   "latest": "2026-12-24T01:32+03:00",
    "age": 0,
    "n": 401,
    "problem": null
@@ -181,9 +181,9 @@
    "min": 1,
    "ok": false,
    "latest": "2026-11-10",
-   "age": 43,
+   "age": 44,
    "n": 1,
-   "problem": "43 gündür güncellenmedi"
+   "problem": "44 gündür güncellenmedi"
   },
   {
    "name": "foreks",
@@ -193,7 +193,7 @@
    "min": 20,
    "ok": true,
    "latest": "2026-12-23T18:47",
-   "age": 0,
+   "age": 1,
    "n": 2497,
    "problem": null
   },
@@ -205,9 +205,10 @@
    "min": 100,
    "ok": true,
    "latest": "2026-12-18",
-   "age": 5,
+   "age": 6,
    "n": 241,
-   "problem": null
+   "problem": null,
+   "note": "kaynak 2026-12-18 tarihinden beri yeni liste yayımlamadı (son denetim 2026-12-24)"
   },
   {
    "name": "takas",
@@ -217,7 +218,7 @@
    "min": 5,
    "ok": true,
    "latest": "2026-12-23",
-   "age": 0,
+   "age": 1,
    "n": 20,
    "problem": null
   },
@@ -229,7 +230,7 @@
    "min": 1,
    "ok": true,
    "latest": "2026-12-11",
-   "age": 12,
+   "age": 13,
    "n": 4,
    "problem": null
   },
@@ -240,9 +241,9 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-23T20:29+03:00",
+   "latest": "2026-12-24T00:55+03:00",
    "age": 0,
-   "n": 627,
+   "n": 628,
    "problem": null
   },
   {
@@ -252,7 +253,7 @@
    "maxAge": 3,
    "min": 500,
    "ok": true,
-   "latest": "2026-12-23T19:53+03:00",
+   "latest": "2026-12-24T00:34+03:00",
    "age": 0,
    "n": 592,
    "problem": null
@@ -264,7 +265,7 @@
    "maxAge": 3,
    "min": 450,
    "ok": true,
-   "latest": "2026-12-23T20:19+03:00",
+   "latest": "2026-12-24T00:51+03:00",
    "age": 0,
    "n": 531,
    "problem": null
@@ -276,7 +277,7 @@
    "maxAge": 4,
    "min": 500,
    "ok": true,
-   "latest": "2026-12-23T20:19+03:00",
+   "latest": "2026-12-24T00:51+03:00",
    "age": 0,
    "n": 576,
    "problem": null
@@ -289,8 +290,20 @@
    "min": 100,
    "ok": true,
    "latest": "2026-12-22",
-   "age": 1,
+   "age": 2,
    "n": 148,
+   "problem": null
+  },
+  {
+   "name": "cryptocheck",
+   "label": "Kripto mumlarının CoinGecko ile doğrulanması (her borsa)",
+   "file": "crypto.json",
+   "maxAge": 3,
+   "min": 1,
+   "ok": true,
+   "latest": "2026-12-22",
+   "age": 2,
+   "n": 1,
    "problem": null
   },
   {
@@ -300,7 +313,7 @@
    "maxAge": 3,
    "min": 15,
    "ok": true,
-   "latest": "2026-12-23T20:35+03:00",
+   "latest": "2026-12-24T00:56+03:00",
    "age": 0,
    "n": 27,
    "problem": null
@@ -312,7 +325,7 @@
    "maxAge": 4,
    "min": 50,
    "ok": true,
-   "latest": "2026-12-23T21:19+03:00",
+   "latest": "2026-12-24T01:28+03:00",
    "age": 0,
    "n": 109,
    "problem": null
@@ -325,7 +338,7 @@
    "min": 50,
    "ok": true,
    "latest": "2026-12-18",
-   "age": 5,
+   "age": 6,
    "n": 109,
    "problem": null
   },
@@ -336,9 +349,9 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-23T20:34+03:00",
+   "latest": "2026-12-24T00:56+03:00",
    "age": 0,
-   "n": 627,
+   "n": 628,
    "problem": null
   },
   {
@@ -348,9 +361,9 @@
    "maxAge": 3,
    "min": 5000,
    "ok": true,
-   "latest": "2026-12-23T21:19+03:00",
+   "latest": "2026-12-24T01:28+03:00",
    "age": 0,
-   "n": 10530,
+   "n": 10550,
    "problem": null
   },
   {
@@ -361,7 +374,7 @@
    "min": 540,
    "ok": true,
    "latest": "2026-12-23T08:30",
-   "age": 0,
+   "age": 1,
    "n": 593,
    "problem": null
   },
@@ -372,7 +385,7 @@
    "maxAge": 9,
    "min": 4,
    "ok": true,
-   "latest": "2026-12-23T21:19+03:00",
+   "latest": "2026-12-24T01:28+03:00",
    "age": 0,
    "n": 4,
    "problem": null
@@ -384,7 +397,7 @@
    "maxAge": 3,
    "min": 300,
    "ok": true,
-   "latest": "2026-12-23T20:34+03:00",
+   "latest": "2026-12-24T00:56+03:00",
    "age": 0,
    "n": 566,
    "problem": null
@@ -396,7 +409,7 @@
    "maxAge": 3,
    "min": 1,
    "ok": true,
-   "latest": "2026-12-23T21:23+03:00",
+   "latest": "2026-12-24T01:32+03:00",
    "age": 0,
    "n": 212,
    "problem": null
@@ -409,7 +422,7 @@
    "min": 4,
    "ok": true,
    "latest": "2026-12-21",
-   "age": 2,
+   "age": 3,
    "n": 10,
    "problem": null
   },
@@ -420,7 +433,7 @@
    "maxAge": 4,
    "min": 10000,
    "ok": true,
-   "latest": "2026-12-23T21:19+03:00",
+   "latest": "2026-12-24T01:28+03:00",
    "age": 0,
    "n": 15614,
    "problem": null
@@ -432,7 +445,7 @@
    "maxAge": 3,
    "min": 500,
    "ok": true,
-   "latest": "2026-12-23T20:19+03:00",
+   "latest": "2026-12-24T00:51+03:00",
    "age": 0,
    "n": 593,
    "problem": null
@@ -444,9 +457,9 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-23T20:29+03:00",
+   "latest": "2026-12-24T00:55+03:00",
    "age": 0,
-   "n": 627,
+   "n": 628,
    "problem": null
   },
   {
@@ -456,7 +469,7 @@
    "maxAge": 3,
    "min": 1,
    "ok": true,
-   "latest": "2026-12-23T21:26+03:00",
+   "latest": "2026-12-24T01:33+03:00",
    "age": 0,
    "n": 1,
    "problem": null

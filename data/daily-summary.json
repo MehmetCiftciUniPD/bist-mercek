@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-23T21:26+03:00",
- "asOf": "2026-12-22",
+ "generatedAt": "2026-12-24T01:33+03:00",
+ "asOf": "2026-12-23",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,60 +16,60 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "breadth": {
-   "up": 64,
-   "down": 551,
-   "flat": 14,
-   "median": -2.96
+   "up": 187,
+   "down": 412,
+   "flat": 30,
+   "median": -0.97
   },
   "gainers": [
    {
-    "c": "BVSAN",
+    "c": "ISSEN",
     "r": 10.0
    },
    {
-    "c": "POLHO",
+    "c": "KARTN",
     "r": 9.99
+   },
+   {
+    "c": "ATSYH",
+    "r": 9.98
    },
    {
     "c": "ANGEN",
     "r": 9.97
    },
    {
-    "c": "RTALB",
+    "c": "CUSAN",
     "r": 9.96
-   },
-   {
-    "c": "NETGL",
-    "r": 9.95
    }
   ],
   "losers": [
    {
-    "c": "CEMZY",
+    "c": "BALSU",
     "r": -10.0
    },
    {
-    "c": "DSTKF",
+    "c": "SANFM",
     "r": -10.0
    },
    {
-    "c": "KGYO",
-    "r": -10.0
+    "c": "GUNDG",
+    "r": -9.99
    },
    {
-    "c": "ODINE",
-    "r": -10.0
+    "c": "PSDTC",
+    "r": -9.99
    },
    {
-    "c": "OZATD",
-    "r": -10.0
+    "c": "NETGL",
+    "r": -9.98
    }
   ],
   "buybacks": {
-   "notices": 220,
-   "companies": 76
+   "notices": 186,
+   "companies": 75
   },
   "fundPurchases": [
    "CITAS"
@@ -82,19 +82,17 @@
    "KOCMT",
    "KRSTL",
    "RUZYE",
-   "KMPUR"
+   "KRPLS"
   ],
   "insiderSellers": [
    "MAGEN",
    "DERHL",
-   "CELHA",
    "LIDER",
    "PNLSN"
   ],
   "choch": {
    "up": [
     "AGESA",
-    "BANVT",
     "DMRGD",
     "FLAP",
     "KRPLS",
@@ -102,9 +100,7 @@
     "RTALB"
    ],
    "down": [
-    "CVKMD",
-    "DMSAS",
-    "GUNDG",
+    "AKSA",
     "HUBVC",
     "KARTN",
     "KATMR",
@@ -112,6 +108,6 @@
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \n22 Aralık 2026 tarihli seansda Borsa İstanbul’a satış baskısı hâkim oldu. 551 hisse düştü, 64 hisse yükseldi ve 14 hisse değişmez kaldı. Ortanca günlük getiri -%2,96 seviyesinde gerçekleşerek geniş tabanlı bir gerilemeyi işaret etti.\n\n**Öne Çıkan Hareketler**  \nEn çok kazananlarda BVSAN (%10,0), POLHO (%9,99), ANGEN (%9,97), RTALB (%9,96) ve NETGL (%9,95) yer aldı. Düşüş liderlerinde ise CEMZY, DSTKF, KGYO, ODINE ve OZATD hisseleri her biri -%10,0 ile alt limitte işlem gördü.\n\n**Şirket İçi İşlemler ve Yapı Değişimleri**  \nGeri alma programları kapsamında 76 şirketten 220 bildirim yapıldı. Tasfiyedeki fonlardan CITAS alım gerçekleştirdi. Yönetici/hakim ortak alımlı şirketler: BALSU, EFOR, MHRGY, LXGYO, KOCMT, KRSTL, RUZYE, KMPUR; satış yapanlarda ise MAGEN, DERHL, CELHA, LIDER, PNLSN yer aldı. CHoCH (yapı değişimi) sinyalleri yukarı yönlü AGESA, BANVT, DMRGD, FLAP, KRPLS, MERKO, RTALB; aşağı yönlü CVKMD, DMSAS, GUNDG, HUBVC, KARTN, KATMR, QUAGR hisselerinde gözlendi.",
- "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+ "text": null,
+ "model": null
 }

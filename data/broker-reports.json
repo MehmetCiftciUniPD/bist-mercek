@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-23T21:22+03:00",
+ "fetchedAt": "2026-12-24T01:32+03:00",
  "sources": {
   "isy": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "model": "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -14,7 +14,7 @@
    "close": 14.09,
    "w1": {
     "rec": "AL",
-    "target": 31.26
+    "target": 32.0
    },
    "m1": {
     "rec": "AL",
@@ -72,7 +72,7 @@
    "close": 55.2,
    "w1": {
     "rec": "TUT",
-    "target": 108.44
+    "target": 98.16
    },
    "m1": {
     "rec": "TUT",
@@ -105,17 +105,17 @@
   },
   "AYGAZ": {
    "rec": "AL",
-   "target": 450.0,
-   "upside": 91.0,
+   "target": 445.35,
+   "upside": 89.0,
    "date": "2026-11-09",
    "close": 235.7,
    "w1": {
     "rec": "AL",
-    "target": 450.0
+    "target": 445.35
    },
    "m1": {
     "rec": "AL",
-    "target": 450.0
+    "target": 445.35
    },
    "m3": {
     "rec": "AL",
@@ -208,7 +208,7 @@
    "close": 76.45,
    "w1": {
     "rec": "AL",
-    "target": 120.0
+    "target": 130.0
    },
    "m1": {
     "rec": "AL",
@@ -228,7 +228,7 @@
    "close": 38.38,
    "w1": {
     "rec": "AL",
-    "target": 80.28
+    "target": 69.33
    },
    "m1": {
     "rec": "AL",
@@ -248,7 +248,7 @@
    "close": 96.9,
    "w1": {
     "rec": "TUT",
-    "target": 205.1
+    "target": 148.7
    },
    "m1": {
     "rec": "TUT",
@@ -286,7 +286,7 @@
    "date": "2026-12-17",
    "close": 30.74,
    "w1": {
-    "rec": "TUT",
+    "rec": "AL",
     "target": 45.0
    },
    "m1": {
@@ -306,8 +306,8 @@
    "date": "2026-12-17",
    "close": 60.7,
    "w1": {
-    "rec": "AL",
-    "target": 149.43
+    "rec": "TUT",
+    "target": 112.0
    },
    "m1": {
     "rec": "AL",
@@ -346,7 +346,7 @@
    "close": 115.3,
    "w1": {
     "rec": "AL",
-    "target": 227.56
+    "target": 200.26
    },
    "m1": {
     "rec": "AL",
@@ -444,7 +444,7 @@
    "close": 281.25,
    "w1": {
     "rec": "AL",
-    "target": 403.09
+    "target": 470.0
    },
    "m1": {
     "rec": "AL",
@@ -464,7 +464,7 @@
    "close": 80.75,
    "w1": {
     "rec": "AL",
-    "target": 163.64
+    "target": 124.05
    },
    "m1": {
     "rec": "AL",
@@ -484,7 +484,7 @@
    "close": 339.0,
    "w1": {
     "rec": "AL",
-    "target": 490.0
+    "target": 584.5
    },
    "m1": {
     "rec": "AL",
@@ -542,7 +542,7 @@
    "close": 40.42,
    "w1": {
     "rec": "AL",
-    "target": 88.75
+    "target": 71.06
    },
    "m1": {
     "rec": "AL",
@@ -561,8 +561,8 @@
    "date": "2026-12-17",
    "close": 346.75,
    "w1": {
-    "rec": "TUT",
-    "target": 639.99
+    "rec": "AL",
+    "target": 500.0
    },
    "m1": {
     "rec": "TUT",
@@ -582,7 +582,7 @@
    "close": 55.45,
    "w1": {
     "rec": "AL",
-    "target": 160.7
+    "target": 151.01
    },
    "m1": {
     "rec": "AL",
@@ -640,7 +640,7 @@
    "close": 17.35,
    "w1": {
     "rec": "AL",
-    "target": 48.39
+    "target": 37.78
    },
    "m1": {
     "rec": "AL",
@@ -699,7 +699,7 @@
    "close": 441.25,
    "w1": {
     "rec": "AL",
-    "target": 700.24
+    "target": 735.42
    },
    "m1": {
     "rec": "AL",
@@ -758,7 +758,7 @@
    "close": 17.01,
    "w1": {
     "rec": "AL",
-    "target": 39.0
+    "target": 32.35
    },
    "m1": {
     "rec": "AL",
@@ -778,7 +778,7 @@
    "close": 14.9,
    "w1": {
     "rec": "AL",
-    "target": 40.3
+    "target": 30.14
    },
    "m1": {
     "rec": "AL",
@@ -798,7 +798,7 @@
    "close": 22.4,
    "w1": {
     "rec": "AL",
-    "target": 60.22
+    "target": 51.7
    },
    "m1": {
     "rec": "AL",
@@ -821,8 +821,8 @@
     "target": 399.33
    },
    "m1": {
-    "rec": null,
-    "target": null
+    "rec": "AL",
+    "target": 399.33
    },
    "m3": {
     "rec": null,
@@ -876,7 +876,7 @@
    "close": 2.52,
    "w1": {
     "rec": "AL",
-    "target": 4.53
+    "target": 3.57
    },
    "m1": {
     "rec": "AL",
@@ -915,7 +915,7 @@
    "close": 31.5,
    "w1": {
     "rec": "TUT",
-    "target": 68.35
+    "target": 40.23
    },
    "m1": {
     "rec": "TUT",
@@ -935,7 +935,7 @@
    "close": 166.8,
    "w1": {
     "rec": "AL",
-    "target": 411.41
+    "target": 337.58
    },
    "m1": {
     "rec": "AL",
@@ -955,7 +955,7 @@
    "close": 6.82,
    "w1": {
     "rec": "AL",
-    "target": 16.6
+    "target": 10.96
    },
    "m1": {
     "rec": "AL",
@@ -975,7 +975,7 @@
    "close": 4.57,
    "w1": {
     "rec": "AL",
-    "target": 7.27
+    "target": 6.7
    },
    "m1": {
     "rec": "AL",
@@ -995,7 +995,7 @@
    "close": 7.2,
    "w1": {
     "rec": "AL",
-    "target": 26.62
+    "target": 18.37
    },
    "m1": {
     "rec": "AL",
@@ -1015,7 +1015,7 @@
    "close": 17.3,
    "w1": {
     "rec": "AL",
-    "target": 51.5
+    "target": 42.0
    },
    "m1": {
     "rec": "AL",
@@ -1035,7 +1035,7 @@
    "close": 291.75,
    "w1": {
     "rec": "AL",
-    "target": 442.45
+    "target": 450.0
    },
    "m1": {
     "rec": "AL",
@@ -1366,6 +1366,18 @@
    "high": 208.0,
    "price": 55.2
   },
+  "ARMGD": {
+   "strongBuy": 0,
+   "buy": 0,
+   "hold": 0,
+   "sell": 0,
+   "strongSell": 0,
+   "mean": 109.6,
+   "median": 109.6,
+   "low": 109.6,
+   "high": 109.6,
+   "price": 41.38
+  },
   "ASELS": {
    "strongBuy": 0,
    "buy": 7,
@@ -1588,10 +1600,10 @@
    "hold": 5,
    "sell": 0,
    "strongSell": 0,
-   "mean": 116.27703,
-   "median": 107.99804,
-   "low": 99.401436,
-   "high": 145.21567,
+   "mean": 116.145874,
+   "median": 107.87622,
+   "low": 99.289314,
+   "high": 145.05186,
    "price": 78.6
   },
   "ENTRA": {
@@ -1708,10 +1720,10 @@
    "hold": 1,
    "sell": 0,
    "strongSell": 0,
-   "mean": 63.917027,
-   "median": 62.6471,
-   "low": 60.12474,
-   "high": 68.97873,
+   "mean": 63.831898,
+   "median": 62.56366,
+   "low": 60.04466,
+   "high": 68.886856,
    "price": 22.4
   },
   "ISCTR": {
@@ -1792,10 +1804,10 @@
    "hold": 4,
    "sell": 0,
    "strongSell": 0,
-   "mean": 50.533096,
-   "median": 50.215485,
-   "low": 45.505367,
-   "high": 56.109562,
+   "mean": 50.46579,
+   "median": 50.1486,
+   "low": 45.44476,
+   "high": 56.034832,
    "price": 34.46
   },
   "LILAK": {
@@ -2008,10 +2020,10 @@
    "hold": 0,
    "sell": 0,
    "strongSell": 0,
-   "mean": 427.02994,
-   "median": 425.28693,
-   "low": 368.71054,
-   "high": 500.70374,
+   "mean": 427.1487,
+   "median": 425.40518,
+   "low": 368.81308,
+   "high": 500.843,
    "price": 281.25
   },
   "TCELL": {
@@ -2772,6 +2784,20 @@
     "target": 450.0
    },
    "date": "2026-12-16",
+   "source": "İş Yatırım"
+  },
+  {
+   "seen": "2026-12-24",
+   "code": "AYGAZ",
+   "from": {
+    "rec": "AL",
+    "target": 450.0
+   },
+   "to": {
+    "rec": "AL",
+    "target": 445.35
+   },
+   "date": "2026-11-09",
    "source": "İş Yatırım"
   }
  ]

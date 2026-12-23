@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-23T21:22+03:00",
- "asOf": "2026-12-23",
+ "generatedAt": "2026-12-24T01:32+03:00",
+ "asOf": "2026-12-24",
  "sources": [
   "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -11,7 +11,7 @@
  "coverage": {
   "isy": 56,
   "model": 9,
-  "consensus": 88
+  "consensus": 89
  },
  "validationStatus": "passed",
  "methodologyVersion": "broker-reports@1",
