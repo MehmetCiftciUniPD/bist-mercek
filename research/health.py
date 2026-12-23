@@ -69,6 +69,7 @@ CHECKS = [
     # Full statements from KAP's notices: the 2025/12 ones tell which companies use inflation accounting.
     ('kapstatements', 'KAP mali tabloları (tam bildirim)', 'kap-statements.json',
      lambda d: (d.get('generatedAt'), len(d.get('companies', {}))), 4, 500),
+    ('crypto', 'Kripto günlük kapanışları', 'crypto.json', lambda d: (d.get('asOf'), len(d.get('coins', []))), 3, 100),
     ('screens', 'Literatür taramaları', 'screens.json', lambda d: (d.get('generatedAt'), len(d.get('screens', []))), 3, 15),
     ('signals', 'İndikatör laboratuvarı (bugünkü işaretler)', 'signal-lab.json', lambda d: (d.get('todayAt'), sum(1 for x in d.get('indicators', []) if x.get('ok'))), 4, 50),
     # The statistics come from the weekly full study; today's marks alone kept the 2026-12-05 study looking fresh for a week.

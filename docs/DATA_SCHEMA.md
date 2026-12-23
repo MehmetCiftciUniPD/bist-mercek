@@ -6,9 +6,9 @@ Structure of every committed data file, read from the files themselves. Amounts 
 
 Shared contract (`research/contract.py`, same file in abd-mercek): research outputs carry `schemaVersion`, `market`, `generatedAt`, `asOf`, `sources`, `coverage`, `validationStatus`, `methodologyVersion` and `limitations`. Each section says whether its file already does.
 
-## `ai-analyses.json` (1,977 KB)
+## `ai-analyses.json` (1,985 KB)
 
-Contract: valid in sidecar `ai-analyses.meta.json` · `ai-analyses@1` · validation `not_validated` · as of 2026-12-16
+Contract: valid in sidecar `ai-analyses.meta.json` · `ai-analyses@1` · validation `not_validated` · as of 2026-12-23
 
 - `<key>` × 593 (e.g. `A1CAP`): object
   - `text`: string
@@ -16,9 +16,9 @@ Contract: valid in sidecar `ai-analyses.meta.json` · `ai-analyses@1` · validat
   - `generatedAt`: string
   - `periods`: array<string>
 
-## `benchmarks.json` (15 KB)
+## `benchmarks.json` (37 KB)
 
-Contract: valid · `benchmarks@1` · validation `passed` · as of 2026-12-18
+Contract: valid · `benchmarks@1` · validation `passed` · as of 2026-12-21
 
 - `schemaVersion`: number
 - `market`: string
@@ -33,22 +33,7 @@ Contract: valid · `benchmarks@1` · validation `passed` · as of 2026-12-18
 - `source`: string
 - `interval`: string
 - `series`: object
-  - `XU100`: object
-    - `label`: string
-    - `symbol`: string
-    - `d`: array<number>
-    - `c`: array<number>
-  - `USDTRY`: object
-    - `label`: string
-    - `symbol`: string
-    - `d`: array<number>
-    - `c`: array<number>
-  - `GOLD`: object
-    - `label`: string
-    - `symbol`: string
-    - `d`: array<number>
-    - `c`: array<number>
-  - `EURTRY`: object
+  - `<key>` × 10 (e.g. `XU100`): object
     - `label`: string
     - `symbol`: string
     - `d`: array<number>
@@ -79,7 +64,7 @@ Contract: valid in sidecar `broker-calls.meta.json` · `broker-calls@1` · valid
 
 ## `broker-reports.json` (59 KB)
 
-Contract: valid in sidecar `broker-reports.meta.json` · `broker-reports@1` · validation `passed` · as of 2026-12-22
+Contract: valid in sidecar `broker-reports.meta.json` · `broker-reports@1` · validation `passed` · as of 2026-12-23
 
 - `fetchedAt`: string
 - `sources`: object
@@ -119,9 +104,9 @@ Contract: valid in sidecar `broker-reports.meta.json` · `broker-reports@1` · v
     - `date`: string
     - `source`: string
 
-## `broker-scorecard.json` (91 KB)
+## `broker-scorecard.json` (97 KB)
 
-Contract: valid · `broker-scorecard@1` · validation `passed` · as of 2026-12-22
+Contract: valid · `broker-scorecard@1` · validation `passed` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string
@@ -136,10 +121,10 @@ Contract: valid · `broker-scorecard@1` · validation `passed` · as of 2026-12-
 - `limitations`: array<string>
 - `source`: string
 - `brokers`: object
-  - `<key>` × 8 (e.g. `Şeker Yatırım`): object
+  - `<key>` × 9 (e.g. `Şeker Yatırım`): object
     - `<key>` × 9 (e.g. `n`): number
 - `ideas`: object
-  - `<key>` × 198 (e.g. `İş Yatırım|SASA|2026-07-13|2.49`): object
+  - `<key>` × 212 (e.g. `İş Yatırım|SASA|2026-07-13|2.49`): object
     - `broker`: string
     - `code`: string
     - `date`: string
@@ -186,9 +171,9 @@ Contract: valid in sidecar `broker-summary-2026-09.meta.json` · `broker-summary
   - `groupNetIncome`: number
   - `netIncome`: number
 
-## `buybacks.json` (412 KB)
+## `buybacks.json` (423 KB)
 
-Contract: valid · `buybacks@1` · validation `passed` · as of 2026-12-22
+Contract: valid · `buybacks@1` · validation `passed` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string
@@ -203,7 +188,7 @@ Contract: valid · `buybacks@1` · validation `passed` · as of 2026-12-22
 - `source`: string
 - `since`: string
 - `items`: object
-  - `<key>` × 1760 (e.g. `1683391`): object
+  - `<key>` × 1809 (e.g. `1683391`): object
     - `codes`: array<string>
     - `kind`: string
     - `date`: string
@@ -281,7 +266,7 @@ Contract: not yet (see `research/contract.py`)
   - `small`: number
   - `older`: number
 - `coins`: array<object>
-  - item (18 items):
+  - item (17 items):
     - `sym`: string
     - `pair`: string
     - `exchange`: string
@@ -318,12 +303,12 @@ Contract: not yet (see `research/contract.py`)
   - `kucoin`: number
   - `okx`: number
 - `skipped`: object
-  - `<key>` × 144 (e.g. `币安人生USDT`): string
+  - `<key>` × 147 (e.g. `币安人生USDT`): string
 - `pairs`: number
 - `listed`: object
-  - `<key>` × 536 (e.g. `0GUSDT`): string
+  - `<key>` × 539 (e.g. `0GUSDT`): string
 - `gecko`: object
-  - `<key>` × 129 (e.g. `AAOIB`): object
+  - `<key>` × 132 (e.g. `AAOIB`): object
     - `ids`: array<string>
     - `at`: string
 - `meta`: object
@@ -338,7 +323,7 @@ Contract: not yet (see `research/contract.py`)
   - `bars`: string
   - `market`: string
 
-## `crypto.json` (127 KB)
+## `crypto.json` (128 KB)
 
 Contract: not yet (see `research/contract.py`)
 
@@ -404,7 +389,7 @@ Contract: not yet (see `research/contract.py`)
     - `volRatio`: number
     - `signals`: array<object>
 - `skipped`: object
-  - `<key>` × 48 (e.g. `FIGR_HELOC`): string
+  - `<key>` × 46 (e.g. `FIGR_HELOC`): string
 - `excluded`: object
   - `asOf`: string
   - `categories`: object
@@ -422,7 +407,7 @@ Contract: not yet (see `research/contract.py`)
 
 ## `daily-summary.json` (3 KB)
 
-Contract: valid · `daily-summary@1` · validation `passed` · as of 2026-12-21
+Contract: valid · `daily-summary@1` · validation `passed` · as of 2026-12-22
 
 - `schemaVersion`: number
 - `market`: string
@@ -463,7 +448,7 @@ Contract: valid · `daily-summary@1` · validation `passed` · as of 2026-12-21
 
 ## `data-confidence.json` (69 KB)
 
-Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-22
+Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string
@@ -502,7 +487,7 @@ Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12
 
 ## `event-study-codebook.json` (2 KB)
 
-Contract: INVALID (market 'Eşit ağırlıklı piyasa getirisi: o gün getirisi olan tüm hisselerin ortalaması; ±%25 üstü günlük hareketler veri hatası sayılır.' not in ('BIST', 'US', 'US-NASDAQ')) · `event-study@2` · validation `passed` · as of 2026-12-21
+Contract: INVALID (market 'Eşit ağırlıklı piyasa getirisi: o gün getirisi olan tüm hisselerin ortalaması; ±%25 üstü günlük hareketler veri hatası sayılır.' not in ('BIST', 'US', 'US-NASDAQ')) · `event-study@2` · validation `passed` · as of 2026-12-22
 
 - `schemaVersion`: number
 - `market`: string
@@ -527,7 +512,7 @@ Contract: INVALID (market 'Eşit ağırlıklı piyasa getirisi: o gün getirisi 
 
 ## `event-study.json` (10 KB)
 
-Contract: valid · `event-study@2` · validation `passed` · as of 2026-12-21
+Contract: valid · `event-study@2` · validation `passed` · as of 2026-12-22
 
 - `schemaVersion`: number
 - `market`: string
@@ -684,9 +669,9 @@ Contract: valid · `foreign-ratios@1` · validation `passed` · as of 2026-12-18
   - `at`: string
   - `sourceLatest`: string
 
-## `foreks-reports.json` (1,145 KB)
+## `foreks-reports.json` (1,204 KB)
 
-Contract: valid · `foreks-reports@1` · validation `passed` · as of 2026-12-22
+Contract: valid · `foreks-reports@1` · validation `passed` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string
@@ -702,7 +687,7 @@ Contract: valid · `foreks-reports@1` · validation `passed` · as of 2026-12-22
 - `fetchedAt`: string
 - `source`: string
 - `items`: object
-  - `<key>` × 2354 (e.g. `6b05332895131d72027e2e25`): object
+  - `<key>` × 2471 (e.g. `6b05332895131d72027e2e25`): object
     - `title`: string
     - `broker`: string
     - `date`: string
@@ -710,7 +695,7 @@ Contract: valid · `foreks-reports@1` · validation `passed` · as of 2026-12-22
     - `codes`: array<empty>
     - `file`: string
 - `ideas`: object
-  - `<key>` × 84 (e.g. `6b067b59be0e554ba40e27e8`): object
+  - `<key>` × 90 (e.g. `6b067b59be0e554ba40e27e8`): object
     - `date`: string
     - `broker`: string
     - `title`: string
@@ -719,7 +704,7 @@ Contract: valid · `foreks-reports@1` · validation `passed` · as of 2026-12-22
 
 ## `fund-holdings.json` (7 KB)
 
-Contract: valid · `fund-holdings@1` · validation `passed` · as of 2026-12-22
+Contract: valid · `fund-holdings@1` · validation `passed` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string
@@ -737,7 +722,7 @@ Contract: valid · `fund-holdings@1` · validation `passed` · as of 2026-12-22
 - `fetchedAt`: string
 - `note`: string
 - `companies`: object
-  - `<key>` × 40 (e.g. `IEYHO`): object
+  - `<key>` × 40 (e.g. `DAGI`): object
     - `name`: string
     - `lots`: number
     - `funds`: number
@@ -777,9 +762,9 @@ Contract: valid · `fund-transfers@1` · validation `passed` · as of 2026-12-21
     - `url`: string
 - `checked`: array<string>
 
-## `health.json` (8 KB)
+## `health.json` (9 KB)
 
-Contract: valid · `health@1` · validation `partial` · as of 2026-12-22
+Contract: valid · `health@1` · validation `partial` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string
@@ -794,7 +779,7 @@ Contract: valid · `health@1` · validation `partial` · as of 2026-12-22
 - `limitations`: array<string>
 - `checkedAt`: string
 - `checks`: array<object>
-  - item (34 items):
+  - item (36 items):
     - `name`: string
     - `label`: string
     - `file`: string
@@ -844,9 +829,9 @@ Contract: valid · `history@2` · validation `not_validated` · as of 2026-09-30
     - `values`: object
 - `updatedAt`: string
 
-## `insider-trades.json` (1,198 KB)
+## `insider-trades.json` (1,226 KB)
 
-Contract: valid · `insider-trades@1` · validation `passed` · as of 2026-12-22
+Contract: valid · `insider-trades@1` · validation `passed` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string
@@ -860,7 +845,7 @@ Contract: valid · `insider-trades@1` · validation `passed` · as of 2026-12-22
 - `limitations`: array<string>
 - `source`: string
 - `items`: object
-  - `<key>` × 1158 (e.g. `1659839`): object
+  - `<key>` × 1186 (e.g. `1659839`): object
     - `codes`: array<string>
     - `published`: string
     - `url`: string
@@ -872,9 +857,9 @@ Contract: valid · `insider-trades@1` · validation `passed` · as of 2026-12-22
     - `price`: number
     - `offExchange`: bool
 
-## `kap-statements.json` (1,159 KB)
+## `kap-statements.json` (1,290 KB)
 
-Contract: valid · `kap-statements@1` · validation `passed` · as of 2026-12-22
+Contract: valid · `kap-statements@1` · validation `passed` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string
@@ -950,7 +935,7 @@ Contract: not yet (see `research/contract.py`)
 
 ## `liquidity.json` (66 KB)
 
-Contract: valid · `liquidity@1` · validation `passed` · as of 2026-12-21
+Contract: valid · `liquidity@1` · validation `passed` · as of 2026-12-22
 
 - `schemaVersion`: number
 - `market`: string
@@ -975,9 +960,9 @@ Contract: valid · `liquidity@1` · validation `passed` · as of 2026-12-21
     - `firstDay`: string
     - `firstClose`: number
 
-## `macro-lp.json` (2 KB)
+## `macro-lp.json` (4 KB)
 
-Contract: valid · `macro-lp@1` · validation `partial` · as of 2026-12-11
+Contract: valid · `macro-lp@1` · validation `passed` · as of 2026-12-18
 
 - `schemaVersion`: number
 - `market`: string
@@ -999,18 +984,33 @@ Contract: valid · `macro-lp@1` · validation `partial` · as of 2026-12-11
   - `fx`: object
     - `label`: string
     - `size`: string
+  - `brent`: object
+    - `label`: string
+    - `size`: string
+  - `vix`: object
+    - `label`: string
+    - `size`: string
+  - `us10y`: object
+    - `label`: string
+    - `size`: string
 - `responses`: object
   - `tl`: string
   - `usd`: string
-- `missingShocks`: array<string>
+- `missingShocks`: array<empty>
 - `results`: object
   - `tl`: object
     - `fx`: object
+    - `brent`: object
+    - `vix`: object
+    - `us10y`: object
   - `usd`: object
     - `fx`: object
+    - `brent`: object
+    - `vix`: object
+    - `us10y`: object
 - `method`: string
 
-## `madp-panel.json` (148 KB)
+## `madp-panel.json` (53 KB)
 
 Contract: not yet (see `research/contract.py`)
 
@@ -1034,7 +1034,7 @@ Contract: not yet (see `research/contract.py`)
     - `horizons`: array<object>
     - `latest`: object
 
-## `madp.json` (456 KB)
+## `madp.json` (457 KB)
 
 Contract: not yet (see `research/contract.py`)
 
@@ -1096,9 +1096,9 @@ Contract: not yet (see `research/contract.py`)
     - `models`: array<string>
     - `horizons`: array<object>
 - `skipped`: object
-  - `<key>` × 382 (e.g. `LILAK.US`): string
+  - `<key>` × 381 (e.g. `LILAK.US`): string
 - `companies`: object
-  - `<key>` × 1597 (e.g. `A`): object
+  - `<key>` × 1598 (e.g. `A`): object
     - `m`: string
     - `d`: string
     - `n`: number
@@ -1128,9 +1128,9 @@ Contract: not yet (see `research/contract.py`)
     - `monthReturn`: number
     - `ytdReturn`: number
 
-## `market-events.json` (3,307 KB)
+## `market-events.json` (3,386 KB)
 
-Contract: valid · `market-events@1` · validation `passed` · as of 2026-12-22
+Contract: valid · `market-events@1` · validation `passed` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string
@@ -1144,16 +1144,16 @@ Contract: valid · `market-events@1` · validation `passed` · as of 2026-12-22
 - `limitations`: array<string>
 - `source`: string
 - `events`: object
-  - `<key>` × 15212 (e.g. `1517822`): object
+  - `<key>` × 15580 (e.g. `1517822`): object
     - `kind`: string
     - `codes`: array<string>
     - `date`: string
     - `summary`: string
     - `url`: string
 
-## `market-latest.json` (197 KB)
+## `market-latest.json` (198 KB)
 
-Contract: valid · `prices@1` · validation `passed` · as of 2026-12-21
+Contract: valid · `prices@1` · validation `passed` · as of 2026-12-22
 
 - `schemaVersion`: number
 - `market`: string
@@ -1245,7 +1245,7 @@ Contract: valid · `panel@1` · validation `passed` · as of 2026-11-01
 
 ## `price-anomalies.json` (38 KB)
 
-Contract: valid · `price-checks@3` · validation `passed` · as of 2026-12-21
+Contract: valid · `price-checks@3` · validation `passed` · as of 2026-12-22
 
 - `schemaVersion`: number
 - `market`: string
@@ -1266,15 +1266,15 @@ Contract: valid · `price-checks@3` · validation `passed` · as of 2026-12-21
 
 ## `price-history-gaps.json` (0 KB)
 
-Contract: valid in sidecar `price-history-gaps.meta.json` · `price-history@1` · validation `passed` · as of 2026-12-18
+Contract: valid in sidecar `price-history-gaps.meta.json` · `price-history@1` · validation `passed` · as of 2026-12-21
 
 - `DUNYH`: string
 - `PKART`: string
 - `TERA`: string
 
-## `price-history.json` (1,530 KB)
+## `price-history.json` (1,572 KB)
 
-Contract: valid · `price-history@1` · validation `passed` · as of 2026-12-18
+Contract: valid · `price-history@1` · validation `passed` · as of 2026-12-21
 
 - `schemaVersion`: number
 - `market`: string
@@ -1298,9 +1298,9 @@ Contract: valid · `price-history@1` · validation `passed` · as of 2026-12-18
     - `d`: array<number>
     - `c`: array<number>
 
-## `quant.json` (149 KB)
+## `quant.json` (151 KB)
 
-Contract: valid · `quant@7` · validation `passed` · as of 2026-12-18
+Contract: valid · `quant@7` · validation `passed` · as of 2026-12-21
 
 - `schemaVersion`: number
 - `market`: string
@@ -1336,10 +1336,10 @@ Contract: valid · `quant@7` · validation `passed` · as of 2026-12-18
     - `skipped`: number
     - `source`: string
 - `risk`: object
-  - `<key>` × 577 (e.g. `A1CAP`): object
+  - `<key>` × 580 (e.g. `A1CAP`): object
     - `<key>` × 7 (e.g. `vol1`): number
 - `scores`: object
-  - `<key>` × 556 (e.g. `A1CAP`): object
+  - `<key>` × 566 (e.g. `A1CAP`): object
     - `<key>` × 8 (e.g. `momentum`): number
 - `backtest`: object
   - `cost`: number
@@ -1522,7 +1522,7 @@ Contract: valid in sidecar `risk-flags.meta.json` · `risk-flags@1` · validatio
 
 ## `run-plan.json` (1 KB)
 
-Contract: valid · `run-plan@1` · validation `not_validated` · as of 2026-12-22T09:14+00:00
+Contract: valid · `run-plan@1` · validation `not_validated` · as of 2026-12-23T09:25+00:00
 
 - `schemaVersion`: number
 - `market`: string
@@ -1545,9 +1545,9 @@ Contract: valid · `run-plan@1` · validation `not_validated` · as of 2026-12-2
   - `noon`: string
   - `saturday`: string
 
-## `scorecard.json` (527 KB)
+## `scorecard.json` (547 KB)
 
-Contract: valid · `scorecard@3` · validation `passed` · as of 2026-12-21
+Contract: valid · `scorecard@3` · validation `passed` · as of 2026-12-22
 
 - `schemaVersion`: number
 - `market`: string
@@ -1573,9 +1573,9 @@ Contract: valid · `scorecard@3` · validation `passed` · as of 2026-12-21
     - `val`: object
     - `fin`: object
 
-## `screens.json` (82 KB)
+## `screens.json` (79 KB)
 
-Contract: valid · `screens@7` · validation `passed` · as of 2026-12-21
+Contract: valid · `screens@7` · validation `passed` · as of 2026-12-22
 
 - `schemaVersion`: number
 - `market`: string
@@ -1644,7 +1644,7 @@ Contract: valid · `screens@7` · validation `passed` · as of 2026-12-21
 
 ## `share-history.json` (184 KB)
 
-Contract: valid · `share-history@2` · validation `passed` · as of 2026-12-22
+Contract: valid · `share-history@2` · validation `passed` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string
@@ -1670,9 +1670,9 @@ Contract: valid · `share-history@2` · validation `passed` · as of 2026-12-22
 - `steps`: object
   - `<key>` × 626 (e.g. `A1CAP`): array<array>
 
-## `signal-lab.json` (157 KB)
+## `signal-lab.json` (154 KB)
 
-Contract: valid · `signal-lab@7` · validation `passed` · as of 2026-12-21
+Contract: valid · `signal-lab@7` · validation `passed` · as of 2026-12-22
 
 - `schemaVersion`: number
 - `market`: string
@@ -1771,9 +1771,9 @@ Contract: valid · `signal-lab@7` · validation `passed` · as of 2026-12-21
     - `status`: string
     - `class`: string
 
-## `smc-summary.json` (45 KB)
+## `smc-summary.json` (46 KB)
 
-Contract: valid · `smc@1` · validation `passed` · as of 2026-12-21
+Contract: valid · `smc@1` · validation `passed` · as of 2026-12-22
 
 - `schemaVersion`: number
 - `market`: string
@@ -1789,16 +1789,16 @@ Contract: valid · `smc@1` · validation `passed` · as of 2026-12-21
 - `date`: string
 - `swing`: number
 - `companies`: object
-  - `<key>` × 595 (e.g. `A1CAP`): object
+  - `<key>` × 597 (e.g. `A1CAP`): object
     - `trend`: number
     - `zone`: string
     - `last`: object
 - `gaps`: object
-  - `<key>` × 12 (e.g. `ADEL`): string
+  - `<key>` × 10 (e.g. `AKFIS`): string
 
 ## `spk-actions.json` (82 KB)
 
-Contract: valid · `spk-actions@1` · validation `passed` · as of 2026-12-22
+Contract: valid · `spk-actions@1` · validation `passed` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string
@@ -1813,7 +1813,7 @@ Contract: valid · `spk-actions@1` · validation `passed` · as of 2026-12-22
 - `limitations`: array<string>
 - `source`: string
 - `bulletins`: object
-  - `<key>` × 89 (e.g. `2026-1`): string
+  - `<key>` × 90 (e.g. `2026-1`): string
 - `actions`: array<object>
   - item (134 items):
     - `bulletin`: string
@@ -1827,7 +1827,7 @@ Contract: valid · `spk-actions@1` · validation `passed` · as of 2026-12-22
 
 ## `splits.json` (8 KB)
 
-Contract: valid · `splits@1` · validation `passed` · as of 2026-12-21
+Contract: valid · `splits@1` · validation `passed` · as of 2026-12-22
 
 - `schemaVersion`: number
 - `market`: string
@@ -1891,10 +1891,10 @@ Contract: valid · `statement-registry@1` · validation `passed` · as of 2026-1
 
 ## `statement-updates.json` (18 KB)
 
-Contract: valid · `statement-update@1` · validation `passed` · as of 2026-12-22
+Contract: valid · `statement-update@1` · validation `passed` · as of 2026-12-23
 
 - `entries`: array<object>
-  - item (58 items):
+  - item (61 items):
     - `code`: string
     - `period`: string
     - `at`: string
@@ -1914,9 +1914,9 @@ Contract: valid · `statement-update@1` · validation `passed` · as of 2026-12-
 - `methodologyVersion`: string
 - `limitations`: array<string>
 
-## `takas.json` (98 KB)
+## `takas.json` (105 KB)
 
-Contract: valid · `takas@3` · validation `passed` · as of 2026-12-22
+Contract: valid · `takas@3` · validation `passed` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string
@@ -1930,14 +1930,14 @@ Contract: valid · `takas@3` · validation `passed` · as of 2026-12-22
 - `limitations`: array<string>
 - `source`: string
 - `days`: object
-  - `<key>` × 16 (e.g. `2026-11-25`): object
+  - `<key>` × 17 (e.g. `2026-11-25`): object
     - `url`: string
     - `rows`: object
     - `method`: string
 
 ## `tr-macro.json` (4 KB)
 
-Contract: valid · `evds@1` · validation `passed` · as of 2026-12-21
+Contract: valid · `evds@1` · validation `passed` · as of 2026-12-22
 
 - `schemaVersion`: number
 - `market`: string
@@ -1962,7 +1962,7 @@ Contract: valid · `evds@1` · validation `passed` · as of 2026-12-21
 
 ## `validation-report.json` (487 KB)
 
-Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-22
+Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string

@@ -12,12 +12,19 @@ forecast and is not advice. Two further sections: new coins (`crypto-new.py`) an
 2. Each coin must have a Binance spot `<SYMBOL>USDT` pair in TRADING status (`data-api.binance.vision`, the public
    market-data host). The symbol must be Latin letters and digits. The Binance last price must be within 5% of
    CoinGecko's price, or the pair is taken to be a different asset with the same ticker. Duplicate tickers keep the
-   higher-ranked coin. When Binance has no USDT pair the same test is made on the fallback exchanges, in order:
-   Bybit, OKX, KuCoin, Gate (public spot tickers, 2026-12-18: 113 -> 148 coins; Bybit 22, KuCoin 15, Gate 7, OKX 6).
+   higher-ranked coin. When Binance has no USDT pair the same test is made on Bybit, OKX, KuCoin and Gate (public spot
+   tickers); of those that pass, the one with the largest 24-hour USDT volume is read (`pick`), and last run's exchange
+   stays unless another trades more than three times as much. Until 2026-12-23 the first in a fixed order was taken,
+   which read pairs with about 1,000 USDT of trades a day. Bybit answers 403 to GitHub's runners (seen 2026-12-23).
    Each coin keeps one exchange (`exchange` in its row; `exchanges` counts them), and the fallback price must also be
    within 5% of CoinGecko's. Every skipped coin is listed with its reason (`skipped`).
-3. Prices: 1,000 daily klines per pair on its exchange (OKX: 10 pages of 100 candles; KuCoin: newest first, reordered;
-   Gate: volume first). The current UTC day is dropped (unfinished bar). A coin needs at least 30 bars and a last bar
+3. Prices: 1,000 daily klines per pair on its exchange (OKX: 10 pages of 100 candles). Field orders: KuCoin `t, open,
+   close, high, low, volume, turnover`; Gate `t, quote volume, close, high, low, open, volume`; volume is in the coin for all.
+   `check_bars` tests the columns from the bars alone: more than 1% of bars with a high or low inside the body, or opens
+   as far from the previous close as a usual day moves, stops the coin. Correction 2026-12-23: from 18 December KuCoin's
+   open was read as its close and Gate's open, high and low were mixed up. After the fix the 30-day changes of the 148 coins
+   differ from CoinGecko's by a median 3% (the windows end at different hours); ADX, ATR and the distance from the one-year
+   high changed for about 30 coins, no Binance coin changed. The current UTC day is dropped (unfinished bar). A coin needs at least 30 bars and a last bar
    equal to the common last day, or it is skipped. The BTC/ETH Coinbase check still uses Binance bars.
 4. Check: BTC and ETH closes are compared with Coinbase BTC-USD / ETH-USD daily closes; more than 1.5% apart, or no
    Coinbase close, stops the run. Fewer than 80% of the previous run's coin count also stops it. In both cases the

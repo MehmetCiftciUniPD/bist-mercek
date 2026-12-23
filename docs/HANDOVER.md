@@ -952,3 +952,8 @@ Not merged to `main` and not published to Sites.
 - A figure that changes while the pointer moves needs a fixed width when a button follows it: the button moved between press
   and release and the click was lost (`.chip [data-chg]`).
 - No snapshot on Kripto: "Teknik özet" already is one.
+
+## 2026-12-23: an exchange's candle columns are never taken on trust
+- KuCoin sends open, close, high, low; Gate sends quote volume, close, high, low, open. Both were misread for five days and the
+  unit test repeated the mistake, because its rows were invented. Test a new source with a real row, and pass its bars through
+  `crypto.check_bars`. An outside check that finds this at once: 7- and 30-day changes against CoinGecko's.
