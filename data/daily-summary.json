@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-22T22:21+03:00",
+ "generatedAt": "2026-12-23T12:21+03:00",
  "asOf": "2026-12-22",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,7 +68,7 @@
    }
   ],
   "buybacks": {
-   "notices": 185,
+   "notices": 188,
    "companies": 73
   },
   "fundPurchases": [
@@ -76,20 +76,20 @@
   ],
   "insiderBuyers": [
    "BALSU",
+   "EFOR",
+   "LXGYO",
+   "KOCMT",
    "KRSTL",
    "RUZYE",
-   "EFOR",
-   "KOCMT",
-   "LXGYO",
-   "KRPLS",
-   "KMPUR"
+   "KMPUR",
+   "KRPLS"
   ],
   "insiderSellers": [
    "MAGEN",
    "DERHL",
    "CELHA",
-   "PNLSN",
-   "LIDER"
+   "LIDER",
+   "PNLSN"
   ],
   "choch": {
    "up": [
@@ -112,6 +112,6 @@
    ]
   }
  },
- "text": "**Piyasa Genel Görünümü**  \n22 Aralık 2026 tarihli oturumda Borsa İstanbul’a satış baskısı hâkim oldu. Yükselen hisse sayısı 64 iken, düşenler 551’e çıktı; 14 hisse değişimsiz kaldi. Ortanca günlük getiri -%2,96 seviyesinde gerçekleşerek geniş tabanlı bir gerilemeyi işaret etti.\n\n**Öne Çıkan Hareketler**  \nEn çok kazananlarda BVSAN (%10,0), POLHO (%9,99), ANGEN (%9,97), RTALB (%9,96) ve NETGL (%9,95) yer aldı. Ters yönde CEMZY, DSTKF, KGYO, ODINE ve OZATD hisseleri her biri %10,0 kayıpla günü kapattı.\n\n**Şirket İçi İşlemler ve Yapı Değişimleri**  \nGeri alma ilanı veren şirket sayısı 73, toplam ilan adedi 185 olarak bildirildi. Tasfiyedeki fonlardan CITAS alım yaparken; yönetici/hakim ortak alımlı şirketler BALSU, KRSTL, RUZYE, EFOR, KOCMT, LXGYO, KRPLS ve KMPUR oldu. Satış yapanlarda MAGEN, DERHL, CELHA, PNLSN ve LIDER yer aldı. CHoCH sinyalleriAGESA, BANVT, DMRGD, FLAP, KRPLS, MERKO, RTALB hisselerinde yukarı; CVKMD, DMSAS, GUNDG, HUBVC, KARTN, KATMR, QUAGR hisselerinde aşağı yönlü kırılım gösterdi.",
+ "text": "**Piyasa Genel Görünümü**  \n22 Aralık 2026 tarihli oturumda Borsa İstanbul’a satış baskısı hâkim oldu. 64 hisse yükselirken 551 hisse düştü, 14 hisse ise düz seyretti. Ortanca günlük getiri -%2,96 seviyesinde gerçekleşerek geniş çaplı bir gerilemeyi işaret etti.\n\n**Öne Çıkan Hareketler**  \nYükselenler listesinde BVSAN %10,0 ile öncü oldu; POLHO %9,99, ANGEN %9,97, RTALB %9,96 ve NETGL %9,95 takip etti. Düşenler tarafında CEMZY, DSTKF, KGYO, ODINE ve OZATD hepsi -%10,0 ile alt limitte işlem gördü.\n\n**Şirket İçi İşlemler ve Geri Alımlar**  \nGeri alım kapsamında 73 şirketten 188 bildirim yapıldı. Tasfiyedeki fonlardan CITAS alım gerçekleştirdi. Yönetici/hakim ortak alımı BALSU, EFOR, LXGYO, KOCMT, KRSTL, RUZYE, KMPUR ve KRPLS’te (8 şirket) olumlu; MAGEN, DERHL, CELHA, LIDER ve PNLSN’de (5 şirket) olumsyu yönde kaydedildi.\n\n**Yapı Değişimi (CHoCH) Sinyalleri**  \nYukarı yönlü yapı kırılımı AGESA, BANVT, DMRGD, FLAP, KRPLS, MERKO ve RTALB’de (7 hisse) gözlemlendi. Aşağı yönlü kırılım ise CVKMD, DMSAS, GUNDG, HUBVC, KARTN, KATMR ve QUAGR’da (7 hisse) oluştu.",
  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
 }
