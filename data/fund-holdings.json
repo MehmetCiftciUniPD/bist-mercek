@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-23T12:13+03:00",
+ "generatedAt": "2026-12-23T12:55+03:00",
  "asOf": "2026-12-23",
  "sources": [
   "fonoloji.com SPK tasfiye listesi (fon portföy raporları)"
@@ -15,9 +15,9 @@
   "Fonların portföy raporlarına dayanan tahmini lotlar; rapor dönemi reports alanındadır."
  ],
  "source": "https://fonoloji.com/spk-tasfiye",
- "sourceUpdated": "23 Aralık 2026 12:13",
+ "sourceUpdated": "23 Aralık 2026 12:55",
  "reports": "Eyl 2026 – 4 Eki 2026",
- "fetchedAt": "2026-12-23T12:13+03:00",
+ "fetchedAt": "2026-12-23T12:55+03:00",
  "note": "Fonların portföy raporlarına dayanan tahmini lotlar. 'capital' şirket sermayesindeki pay (%), 'floatRatio' fonların lotunun fiili dolaşımdaki paylara oranı (%, 100'ü geçebilir).",
  "companies": {
   "DAGI": {
@@ -26,7 +26,7 @@
    "funds": 1,
    "capital": 2.5,
    "floatRatio": 8.9,
-   "value": 44700000
+   "value": 44400000
   },
   "MERIT": {
    "name": "Merit Turizm Yatırım ve İşletme A.Ş.",
@@ -42,7 +42,7 @@
    "funds": 4,
    "capital": 0.4,
    "floatRatio": 1.8,
-   "value": 18500000
+   "value": 18400000
   },
   "PEKGY": {
    "name": "Peker Gayrimenkul Yatırım Ortaklığı A.Ş.",
@@ -58,7 +58,7 @@
    "funds": 1,
    "capital": 0.2,
    "floatRatio": 0.9,
-   "value": 13500000
+   "value": 13200000
   },
   "IZENR": {
    "name": "İzdemir Enerji Elektrik Üretim A.Ş.",
@@ -74,7 +74,7 @@
    "funds": 1,
    "capital": 0.1,
    "floatRatio": 0.2,
-   "value": 87300000
+   "value": 87700000
   },
   "BIGEN": {
    "name": "Birleşim Grup Enerji Yatırımları A.Ş.",
@@ -98,7 +98,7 @@
    "funds": 3,
    "capital": 0.07,
    "floatRatio": 0.1,
-   "value": 37600000
+   "value": 37700000
   },
   "SAHOL": {
    "name": "Hacı Ömer Sabancı Holding A.Ş.",
@@ -106,7 +106,7 @@
    "funds": 2,
    "capital": 0.06,
    "floatRatio": 0.1,
-   "value": 91300000
+   "value": 91400000
   },
   "PETKM": {
    "name": "Petkim Petrokimya Holding A.Ş.",
@@ -114,7 +114,7 @@
    "funds": 1,
    "capital": 0.06,
    "floatRatio": 0.1,
-   "value": 20300000,
+   "value": 20400000,
    "floatShareBefore": 48.4
   },
   "KRDMD": {
@@ -131,7 +131,7 @@
    "funds": 4,
    "capital": 0.04,
    "floatRatio": 0.1,
-   "value": 106400000
+   "value": 105800000
   },
   "TCELL": {
    "name": "Turkcell İletişim Hizmetleri A.Ş.",
@@ -147,7 +147,7 @@
    "funds": 1,
    "capital": 0.04,
    "floatRatio": 0.4,
-   "value": 28900000
+   "value": 29200000
   },
   "MGROS": {
    "name": "Migros Ticaret A.Ş.",
@@ -163,7 +163,7 @@
    "funds": 2,
    "capital": 0.04,
    "floatRatio": 0.1,
-   "value": 16100000
+   "value": 16000000
   },
   "AKBNK": {
    "name": "Akbank T.a.ş.",
@@ -171,7 +171,7 @@
    "funds": 2,
    "capital": 0.03,
    "floatRatio": 0.0,
-   "value": 80100000
+   "value": 79800000
   },
   "TTKOM": {
    "name": "Türk Telekomünikasyon A.Ş.",
@@ -211,7 +211,7 @@
    "funds": 1,
    "capital": 0.03,
    "floatRatio": 0.2,
-   "value": 11100000
+   "value": 11000000
   },
   "THYAO": {
    "name": "Türk Hava Yolları A.o.",
@@ -219,7 +219,7 @@
    "funds": 3,
    "capital": 0.02,
    "floatRatio": 0.0,
-   "value": 93100000
+   "value": 93700000
   },
   "ISCTR": {
    "name": "Türkiye İş Bankası A.Ş.",
@@ -227,7 +227,7 @@
    "funds": 2,
    "capital": 0.02,
    "floatRatio": 0.1,
-   "value": 63500000
+   "value": 63100000
   },
   "TOASO": {
    "name": "Tofaş Türk Otomobil Fabrikası A.Ş.",
@@ -235,7 +235,7 @@
    "funds": 1,
    "capital": 0.02,
    "floatRatio": 0.1,
-   "value": 34900000
+   "value": 35000000
   },
   "ENJSA": {
    "name": "Enerjisa Enerji A.Ş.",
@@ -259,7 +259,7 @@
    "funds": 2,
    "capital": 0.02,
    "floatRatio": 0.1,
-   "value": 13500000
+   "value": 13400000
   },
   "TKFEN": {
    "name": "Tekfen Holding A.Ş.",
@@ -291,7 +291,7 @@
    "funds": 1,
    "capital": 0.01,
    "floatRatio": 0.0,
-   "value": 17000000
+   "value": 16900000
   },
   "FROTO": {
    "name": "Ford Otomotiv Sanayi A.Ş.",
@@ -323,7 +323,7 @@
    "funds": 2,
    "capital": 0.0,
    "floatRatio": 0.0,
-   "value": 28600000
+   "value": 28500000
   },
   "GARAN": {
    "name": "Türkiye Garanti Bankası A.Ş.",
@@ -331,7 +331,7 @@
    "funds": 1,
    "capital": 0.0,
    "floatRatio": 0.0,
-   "value": 22600000
+   "value": 22500000
   },
   "ENKAI": {
    "name": "Enka İnşaat ve Sanayi A.Ş.",
