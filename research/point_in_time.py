@@ -85,6 +85,8 @@ class Shares:
                the day, x every split/bonus ratio after that day: the prices are divided by those ratios
                too. From 2026-12-17 to 23 the ratios were left out, so a company that later gave a bonus
                issue looked cheaper and smaller in the past than it was (ONCSM 1/13 of its value)
+               Where price-scale.json has the share, its measured multiplier (traded close / Yahoo close) takes the
+               place of the recorded ratios: it also holds the rights issues Yahoo adjusts for without a record
       periods  paid-in capital of the latest statement usable at `day` (1 TL nominal per share) x
                every split/bonus ratio after that period's end
     Multiplied by a split-adjusted price it gives the market value of the
@@ -93,8 +95,9 @@ class Shares:
     caller decides the fallback and counts it.
     """
 
-    def __init__(self, availability=None, path=DATA / 'share-history.json', splits=DATA / 'splits.json', current=None, unit=1.0, ratios=None):
+    def __init__(self, availability=None, path=DATA / 'share-history.json', splits=DATA / 'splits.json', current=None, unit=1.0, ratios=None, scale=DATA / 'price-scale.json'):
         # ratios: {code: [[day, ratio]]} the caller's price series is divided by, where they differ from splits.json
+        # scale: price-scale.json for callers that use Yahoo's daily closes; None for another price series
         self.unit = unit   # e.g. 1e6 when callers count shares in millions
         self.avail = availability or Availability()
         doc = json.loads(path.read_text()) if path.exists() else {}
@@ -102,6 +105,7 @@ class Shares:
         self.steps = {c: sorted((int(d), n) for d, n in v) for c, v in (doc.get('steps') or {}).items() if v}
         self.splits = json.loads(splits.read_text())['companies'] if splits.exists() else {}
         self.splits.update(ratios or {})
+        self.scale = json.loads(scale.read_text())['companies'] if scale and scale.exists() else {}
         self.steps = {c: self._on_ex_dates(c, v) for c, v in self.steps.items()}
         self.rows = {c: sorted(((p, n) for p, n in v.items()), key=lambda x: tuple(map(int, x[0].split('/'))))
                      for c, v in hist.items() if c not in self.steps}
@@ -180,7 +184,9 @@ class Shares:
         """Steps with a bonus issue's change moved to its ex-date: İş Yatırım records some a session early, when the
         price has not been divided yet. Only a change in the direction of the split, STEP_LAG days around it."""
         out = [list(p) for p in pts]
-        for d, ratio in self.splits.get(code, []):
+        m = self.scale.get(code, {}).get('m', [])
+        measured = [[b[0], a[1] / b[1]] for a, b in zip(m, m[1:])]
+        for d, ratio in self.splits.get(code, []) + [x for x in measured if x[0] not in {d for d, _ in self.splits.get(code, [])}]:
             near = [k for k in range(1, len(out)) if 0 < abs(pts[k][0] - d) <= STEP_LAG and (pts[k][1] - pts[k - 1][1]) * (ratio - 1) > 0]
             if near and not any(p[0] == d for p in pts):
                 k = min(near, key=lambda k: abs(pts[k][0] - d))
@@ -196,6 +202,18 @@ class Shares:
                 factor *= ratio
         return factor
 
+    def multiplier(self, code, number):
+        """Traded close / split-adjusted close on a day number: measured, else the product of the later recorded ratios."""
+        got = self.scale.get(code)
+        after = max(number, got['to']) if got else number
+        later = math.prod(ratio for d, ratio in self.splits.get(code, []) if d > after)
+        if not got:
+            return later
+        i = bisect_right(got['m'], [number, float('inf')]) - 1
+        if i < 0:       # before the first measured day: its multiplier x the splits recorded in between
+            later *= math.prod(ratio for d, ratio in self.splits.get(code, []) if number < d <= got['m'][0][0])
+        return got['m'][max(i, 0)][1] * later
+
     def value(self, code, day):
         """day: datetime.date or day number."""
         when = day if isinstance(day, date) else date(1970, 1, 1) + timedelta(days=int(day))
@@ -207,7 +225,7 @@ class Shares:
                 return None
             self.used += 1
             number = (when - date(1970, 1, 1)).days
-            return pts[i][1] * math.prod(ratio for d, ratio in self.splits.get(code, []) if d > number) / self.unit
+            return pts[i][1] * self.multiplier(code, number) / self.unit
         known = [(p, n) for p, n in self.rows.get(code, []) if self.avail(code, p) <= when]
         if not known:
             self.missing += 1
@@ -223,5 +241,5 @@ class Shares:
         return {'pointInTime': self.used, 'fallbackCurrent': self.missing, 'rejected': sorted(self.rejected),
                 'corrected': {c: {p: round(r, 4) for p, r in sorted(v.items())} for c, v in sorted(self.correction.items())},
                 'inconsistent': {c: sorted(v) for c, v in sorted(self.inconsistent.items())},
-                'steps': len(self.steps),
-                'rule': 'günlük SERMAYE değişim noktaları (steps) x o günden sonraki bölünme/bedelsiz oranları; yoksa son bilinen bilançonun ödenmiş sermayesi x dönem sonundan sonraki bölünme/bedelsiz oranları; yoksa bugünkü pay sayısı'}
+                'steps': len(self.steps), 'measuredScale': len(self.scale),
+                'rule': 'günlük SERMAYE değişim noktaları (steps) x işlem gören kapanış / düzeltilmiş kapanış (price-scale.json; ölçülmemişse sonraki bölünme oranları); yoksa son bilinen bilançonun ödenmiş sermayesi x dönem sonundan sonraki bölünme/bedelsiz oranları; yoksa bugünkü pay sayısı'}

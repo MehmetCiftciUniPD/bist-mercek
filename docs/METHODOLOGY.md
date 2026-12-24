@@ -60,11 +60,13 @@ with a rate above 100% it is the statutory 25%, and the page says so. Net income
 ## 2. Point in time
 
 - **Shares outstanding, daily counts.** For 626 shares İş Yatırım's daily paid-in capital (`steps`) gives the count in
-  force on the day; `point_in_time.Shares` multiplies it by every split and bonus ratio after that day, because the
-  closes are divided by the same ratios. The weekly closes carry their own list (`quant.weekly_ratios`): bridged weeks
-  with their factor, each issue once, and no split after the file was fetched. Checked against İş Yatırım's traded close
-  x count on the 457 companies whose count changed since 2021: 39% of days were more than 5% off without the ratios
-  (17-23 December 2026), 2.7% with them. Four ratios Yahoo records wrongly are replaced in `daily-prices.py` (TNZTP 763,587); the rest are rights issues Yahoo adjusts for without recording them (FRIGO, ENTRA, HLGYO).
+  force on the day; `point_in_time.Shares` puts it on the scale of the split-adjusted close. The scale is measured
+  (`price-scale.py`: İş Yatırım's traded close / Yahoo's close, as change points), because Yahoo also divides by rights issues
+  it does not record; shares whose count and splits never changed in five years, and splits after the last measured day,
+  use the recorded ratios. `quant.py` takes market value from the daily close, and from the weekly one only without it
+  (`quant.weekly_ratios`). Checked on 457 shares: days with market value more than 5% off the traded close x count were
+  39% without ratios (17-23 December 2026), 2.7% with the recorded ones, 0.05% measured. Independent check: 8,141 market
+  values stored from 7 to 23 December agree within 5% except DUNYH, whose Yahoo price is frozen.
 - **Shares outstanding, statement counts (without a daily series).** `share-history.py` reads paid-in capital (1 TL nominal per share) per
   period; `point_in_time.Shares` scales it by Yahoo split and bonus-issue ratios after the
   period end and checks it against today's share count (within 2%). Market value at a past

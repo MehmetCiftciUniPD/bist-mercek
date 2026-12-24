@@ -31,6 +31,7 @@ import json
 import math
 import statistics
 import numpy as np
+from bisect import bisect_right
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import contract
@@ -54,6 +55,8 @@ import stats as inference  # noqa: E402  (quant.py has its own stats())
 import execution  # noqa: E402
 AVAILABILITY = point_in_time.Availability()
 SHARES = None   # point_in_time.Shares, set in main() once today's share counts are known
+WEEKLY_SHARES = None   # the same on the scale of the weekly closes, for days without a daily close
+DAILY_CLOSE = {}   # {code: (days, closes before dividends)} of the daily cache, uncut: only for market value
 AVAILABILITY_SHARES = point_in_time.Availability()   # separate counter: share lookups must not inflate statement counts
 
 
@@ -152,6 +155,16 @@ def fundamentals_at(rows, when):
     return out
 
 
+def market_value(code, number, weekly, current):
+    """Market value (millions) on a day: the daily close of that day (at most 6 days old) x the share count on the same
+    scale; without one the weekly close x the count on the weekly scale; without a dated count today's count."""
+    days, closes = DAILY_CLOSE.get(code, ((), ()))
+    k = bisect_right(days, number) - 1
+    if k >= 0 and number - days[k] <= 6 and closes[k]:
+        return closes[k] * ((SHARES.value(code, days[k]) if SHARES else None) or current or 0) or None
+    return weekly * ((WEEKLY_SHARES.value(code, number) if WEEKLY_SHARES else None) or current or 0) or None
+
+
 def factor_values(i, codes, px, grid, rows_of, shares, adv=None):
     """Raw factor values for each code at grid index i."""
     when = day(grid[i])
@@ -161,8 +174,7 @@ def factor_values(i, codes, px, grid, rows_of, shares, adv=None):
         window = p[max(0, i - 52):i + 1]
         if p[i] is None or sum(x is not None for x in window) < 45 or p[i - 52] is None or p[i - 4] is None:
             continue
-        pit_shares = SHARES.value(code, when) if SHARES else None
-        mcap = p[i] * (pit_shares or shares.get(code) or 0) or None
+        mcap = market_value(code, grid[i], p[i], shares.get(code))
         if not mcap:
             continue
         r = returns(window)
@@ -513,8 +525,9 @@ def main():
     usd = series_on(grid, bench['USDTRY'])
     px = {c: series_on(grid, s) for c, s in prices.items()}
     shares = {c: market[c]['marketCap'] / market[c]['price'] for c in px if c in market and market[c].get('price') and market[c].get('marketCap')}
-    global SHARES
-    SHARES = point_in_time.Shares(AVAILABILITY_SHARES, current=shares, unit=1e6, ratios=ratios)   # shares in millions, as above
+    global SHARES, WEEKLY_SHARES
+    SHARES = point_in_time.Shares(AVAILABILITY_SHARES, current=shares, unit=1e6)   # shares in millions, as above
+    WEEKLY_SHARES = point_in_time.Shares(AVAILABILITY_SHARES, current=shares, unit=1e6, ratios=ratios, scale=None)
     rows_of = statements(hist)
     codes = sorted(px)
     sector = {c: m.get('sector') for c, m in market.items()}
@@ -522,6 +535,7 @@ def main():
     if DAILY.exists():
         with gzip.open(DAILY, 'rt') as f:
             daily, div_info = dividends.adjust_all(price_checks.on_market_days(json.load(f)))   # holding returns include dividends (dividends.py)
+        DAILY_CLOSE.update({c: (s['d'], s.get('craw', s['c'])) for c, s in daily.items()})
         daily = price_checks.trim(daily, flags)
         traded = {c: (s['d'], [x * v / 1e6 for x, v in zip(s.get('craw', s['c']), s['v'])]) for c, s in daily.items()}
 
@@ -577,7 +591,7 @@ def main():
     meta = contract.envelope('BIST', as_of=day(grid[last]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'risk': len(risk), 'scores': len(today), 'backtestYears': bt.get('years')},
                              validation='passed' if len(risk) >= 400 and (bt.get('years') or 0) >= 3 else 'partial',
-                             methodology='quant@8',
+                             methodology='quant@9',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.',
                                           'Elde tutma getirileri brüt nakit temettü dahildir; XU100\'e tahmini temettü eklenir (en büyük 100 hisse), Borsa İstanbul getiri endeksi değildir.'])

@@ -9,3 +9,21 @@ def test_only_the_splits_the_weekly_file_knows(research):
     assert qt.weekly_ratios(h, {'AAA': [[20780, 2.0], [20797, 13.0]]}, {}) == {'AAA': [[20780, 2.0]]}
     h['fetchedAt'] = '2026-12-12T07:06:00+00:00'
     assert qt.weekly_ratios(h, {'AAA': [[20780, 2.0], [20797, 13.0]]}, {}) == {'AAA': [[20780, 2.0], [20797, 13.0]]}
+
+
+def test_market_value_prefers_the_daily_close(research, monkeypatch):
+    qt = research('quant')
+
+    class Fixed:
+        def __init__(self, n):
+            self.n = n
+
+        def value(self, code, day):
+            return self.n
+    monkeypatch.setattr(qt, 'SHARES', Fixed(10.0))
+    monkeypatch.setattr(qt, 'WEEKLY_SHARES', Fixed(3.0))
+    monkeypatch.setattr(qt, 'DAILY_CLOSE', {'AAA': ([100, 101], [5.0, 6.0])})
+    assert qt.market_value('AAA', 102, 9.0, 1.0) == 60.0
+    assert qt.market_value('AAA', 120, 9.0, 1.0) == 27.0        # no daily close near: weekly close x weekly scale
+    monkeypatch.setattr(qt, 'WEEKLY_SHARES', None)
+    assert qt.market_value('BBB', 102, 9.0, None) is None

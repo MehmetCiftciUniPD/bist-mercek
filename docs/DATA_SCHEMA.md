@@ -785,7 +785,7 @@ Contract: valid · `health@1` · validation `passed` · as of 2026-12-24
 - `limitations`: array<string>
 - `checkedAt`: string
 - `checks`: array<object>
-  - item (37 items):
+  - item (38 items):
     - `name`: string
     - `label`: string
     - `file`: string
@@ -1304,9 +1304,31 @@ Contract: valid · `price-history@1` · validation `passed` · as of 2026-12-21
     - `d`: array<number>
     - `c`: array<number>
 
+## `price-scale.json` (28 KB)
+
+Contract: valid · `price-scale@1` · validation `passed` · as of 2026-12-23
+
+- `schemaVersion`: number
+- `market`: string
+- `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `shares`: number
+  - `due`: number
+  - `read`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
+- `note`: string
+- `companies`: object
+  - `<key>` × 458 (e.g. `A1CAP`): object
+    - `to`: number
+    - `m`: array<array>
+
 ## `quant.json` (151 KB)
 
-Contract: valid · `quant@8` · validation `passed` · as of 2026-12-21
+Contract: valid · `quant@9` · validation `passed` · as of 2026-12-21
 
 - `schemaVersion`: number
 - `market`: string
@@ -1335,6 +1357,7 @@ Contract: valid · `quant@8` · validation `passed` · as of 2026-12-21
     - `corrected`: object
     - `inconsistent`: object
     - `steps`: number
+    - `measuredScale`: number
     - `rule`: string
   - `dividends`: object
     - `shares`: number
@@ -1581,7 +1604,7 @@ Contract: valid · `scorecard@3` · validation `passed` · as of 2026-12-23
 
 ## `screens.json` (88 KB)
 
-Contract: valid · `screens@9` · validation `passed` · as of 2026-12-23
+Contract: valid · `screens@10` · validation `passed` · as of 2026-12-23
 
 - `schemaVersion`: number
 - `market`: string
@@ -1637,6 +1660,7 @@ Contract: valid · `screens@9` · validation `passed` · as of 2026-12-23
   - `corrected`: object
   - `inconsistent`: object
   - `steps`: number
+  - `measuredScale`: number
   - `rule`: string
 - `screens`: array<object>
   - item (27 items):

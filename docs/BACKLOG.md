@@ -92,9 +92,7 @@ Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirl
 - [x] (2026-12-23) Literature screens: low beta (Frazzini, Pedersen 2014) and cash
       capital increases (Loughran, Ritter 1995), screens@8. Neither holds on BIST: NW t
       0.52 and 0.28 over 46 months, both change sign between the halves.
-- [ ] Past market value (2026-12-24): rights issues Yahoo adjusts the closes for without a recorded split leave
-      about 3% of days of split companies 15-50% low (FRIGO, ENTRA, HLGYO, DERHL, GEDIK, HUBVC). Store the ratio
-      İş Yatırım raw close / Yahoo close next to the daily counts in `share-history.py` and use it.
+- [x] Past market value: rights issues Yahoo adjusts for without a record (2026-12-24, `price-scale.py`).
 - [ ] Factor scores (2026-12-24): weekly closes are read on Saturdays, so the scores use a price up to a week old.
       Consider bringing the last point to the day with the daily cache.
 - [ ] Literature screens, next: gap-and-go only with a citable source; Mohanram

@@ -966,4 +966,8 @@ Not merged to `main` and not published to Sites.
   value and size test (value t 1.84 -> 1.16, composite 2.48 -> 2.10, magic formula +0.43% -> -0.03% a month). The old unit test
   had encoded the mistake. When changing this, compare with HG_KAPANIS x SERMAYE from `isyatirim.fetch`.
 - Yahoo's split record can be wrong while its closes are right (TNZTP 763,587:1 for 1.707): `daily-prices.checked_splits`.
+- Later that day: `price-scale.py` measures traded close / Yahoo close per day (`data/price-scale.json`), because Yahoo also
+  divides by rights issues it does not record. `Shares` uses it before `splits.json`, and quant takes market value from the
+  daily close. Days more than 5% off: 2.7% -> 0.05% (what is left is İş Yatırım recording a bonus a session early). Value t is
+  1.09, composite 2.07, magic formula +0.01%. The multiplier belongs to Yahoo's daily closes only: pass `scale=None` otherwise.
 - CNBC-e's target list was removed at the owner's request (HTTP 403 since 17 December, last list 10 November).

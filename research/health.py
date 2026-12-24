@@ -93,6 +93,7 @@ CHECKS = [
     ('panel', 'Davranışsal panel regresyonu', 'panel.json', lambda d: (d.get('generatedAt'), d.get('coverage', {}).get('observations', 0)), 4, 10000),
     ('confidence', 'Şirket başına veri güveni', 'data-confidence.json', lambda d: (d.get('generatedAt'), len(d.get('companies', {}))), 3, 500),
     ('splits', 'Bölünme ve bedelsiz kayıtları', 'splits.json', lambda d: (d.get('generatedAt'), d.get('coverage', {}).get('shares', 0)), 3, 400),
+    ('scale', 'İşlem gören / düzeltilmiş fiyat çarpanı', 'price-scale.json', lambda d: (d.get('generatedAt'), d.get('coverage', {}).get('shares', 0)), 3, 400),
     ('summary', 'Günlük özet', 'daily-summary.json', lambda d: (d.get('generatedAt'), 1 if d.get('facts') else 0), 3, 1),
 ]
 
