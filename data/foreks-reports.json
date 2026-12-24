@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-24T01:32+03:00",
- "asOf": "2026-12-23",
+ "generatedAt": "2026-12-24T08:04+03:00",
+ "asOf": "2026-12-24",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 2497,
+  "records": 2510,
   "ideas": 90
  },
  "validationStatus": "passed",
@@ -15,7 +15,7 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-24T01:32+03:00",
+ "fetchedAt": "2026-12-24T08:04+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
   "6b05332895131d72027e2e25": {
@@ -20138,6 +20138,110 @@
    "url": "https://www.foreks.com/haber/detay/6b2bed1b02cc4f6e734a7c52/FRKS/tr/analiz-aciga-satis-raporu-ahlatci-yatirim-23-12-26/",
    "codes": [],
    "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179803980191.328313.17844239977759498061%40ahlatciyatirim.com.tr/Aciga%2520Satis%2520Raporu%2520-%252023.12.2026.pdf"
+  },
+  "6b2c97a502cc4f6e734a80dc": {
+   "title": "ANALİZ- Yurt İçi Piyasalarda Bugün (ÜNLÜ & Co / DAHA)",
+   "broker": "ÜNLÜ & Co / DAHA",
+   "date": "2026-12-24T06:55",
+   "url": "https://www.foreks.com/haber/detay/6b2c97a502cc4f6e734a80dc/FRKS/tr/analiz-yurt-ici-piyasalarda-bugun-unlu-co-daha-24-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-24/8d0882eaac87417ea2c61544ab745ce6_Comment-20261224.pdf"
+  },
+  "6b2c9afe5623134edb2e187a": {
+   "title": "ANALİZ- BİST100 Teknik Bülten (A1 Capital)",
+   "broker": "A1 Capital",
+   "date": "2026-12-24T07:09",
+   "url": "https://www.foreks.com/haber/detay/6b2c9afe5623134edb2e187a/FRKS/tr/analiz-bist100-teknik-bulten-a1-capital-24-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-24/9bd5f10aafdc4adb967b30c315d325c5_24ARALIKBIST100TEKNKBLTEN.PDF"
+  },
+  "6b2c9b2902cc4f6e734a80e5": {
+   "title": "ANALİZ- VİOP - BİST 30 Teknik Analiz Bülten (Yapı Kredi Yatırım)",
+   "broker": "Yapı Kredi Yatırım",
+   "date": "2026-12-24T07:10",
+   "url": "https://www.foreks.com/haber/detay/6b2c9b2902cc4f6e734a80e5/FRKS/tr/analiz-viop-bist-30-teknik-analiz-bulten-yapi-kredi-yatirim-24-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-24/33c101acc65340d2bb52af7ffe6a4064_ca3a2fcf-7b9e-488e-906f-9274f51b3865.pdf"
+  },
+  "6b2c9b465623134edb2e187f": {
+   "title": "ANALİZ- BIST Günlük Teknik Analiz Bülten (Yapı Kredi Yatırım)",
+   "broker": "Yapı Kredi Yatırım",
+   "date": "2026-12-24T07:10",
+   "url": "https://www.foreks.com/haber/detay/6b2c9b465623134edb2e187f/FRKS/tr/analiz-bist-gunluk-teknik-analiz-bulten-yapi-kredi-yatirim-24-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-24/b8578e6f67c24c1da61e846b23edfa9b_94c3c342-64ff-43db-8880-47ec40182777.pdf"
+  },
+  "6b2c9b875623134edb2e1881": {
+   "title": "ANALİZ- Uluslararası Piyasalar Kapanış Raporu (İş Yatırım)",
+   "broker": "İş Yatırım",
+   "date": "2026-12-24T07:11",
+   "url": "https://www.foreks.com/haber/detay/6b2c9b875623134edb2e1881/FRKS/tr/analiz-uluslararasi-piyasalar-kapanis-raporu-is-yatirim-24-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-24/8c76362c06ea4393a4c407faa3f13916_KapanisRaporu23-12-2026.pdf"
+  },
+  "6b2c9d265623134edb2e1888": {
+   "title": "ANALİZ- Günlük Bülten (Yapı Kredi Bankası)",
+   "broker": "Yapı Kredi Bankası",
+   "date": "2026-12-24T08:02",
+   "url": "https://www.foreks.com/haber/detay/6b2c9d265623134edb2e1888/FRKS/tr/analiz-gunluk-bulten-yapi-kredi-bankasi-24-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/64bb64c2fcc24056884ddff32928a9df%40yapikredi.com.tr/Yat%25C4%25B1r%25C4%25B1m%25C4%25B1n%2520G%25C3%25BCnl%25C3%25BCk%2520Rotas%25C4%25B1%252020261224.pdf"
+  },
+  "6b2c9d585623134edb2e1889": {
+   "title": "ANALİZ- Analitik Bülten (A1 Capital)",
+   "broker": "A1 Capital",
+   "date": "2026-12-24T07:19",
+   "url": "https://www.foreks.com/haber/detay/6b2c9d585623134edb2e1889/FRKS/tr/analiz-analitik-bulten-a1-capital-24-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-24/1a7b364529524f00b77c71cacba10630_24ARALIKANALTKBLTEN.PDF"
+  },
+  "6b2ca6b302cc4f6e734a8119": {
+   "title": "ANALİZ- Yurt Dışı Sabah Teknik Analiz Bülteni (IKON Menkul)",
+   "broker": "İkon Menkul",
+   "date": "2026-12-24T07:59",
+   "url": "https://www.foreks.com/haber/detay/6b2ca6b302cc4f6e734a8119/FRKS/tr/analiz-yurt-disi-sabah-teknik-analiz-bulteni-ikon-menkul-24-12-26/",
+   "codes": [],
+   "file": "https://www.ikonmenkul.com.tr/storage/documents/research/ydstb-24122026.pdf"
+  },
+  "6b2ca6b802cc4f6e734a811a": {
+   "title": "ANALİZ- Teknik Bülteni (İnfo Yatırım)",
+   "broker": "İnfo Yatırım",
+   "date": "2026-12-24T07:59",
+   "url": "https://www.foreks.com/haber/detay/6b2ca6b802cc4f6e734a811a/FRKS/tr/analiz-teknik-bulteni-info-yatirim-24-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b2ca6cf5623134edb2e18b4": {
+   "title": "ANALİZ- Piyasalarda Bugün (QNB Invest)",
+   "broker": "QNB Invest",
+   "date": "2026-12-24T07:59",
+   "url": "https://www.foreks.com/haber/detay/6b2ca6cf5623134edb2e18b4/FRKS/tr/analiz-piyasalarda-bugun-qnb-invest-24-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b2ca70802cc4f6e734a811c": {
+   "title": "ANALİZ-Yurt Dışı Sabah Bülteni (IKON Menkul)",
+   "broker": "İkon Menkul",
+   "date": "2026-12-24T08:00",
+   "url": "https://www.foreks.com/haber/detay/6b2ca70802cc4f6e734a811c/FRKS/tr/analiz-yurt-disi-sabah-bulteni-ikon-menkul-24-12-26/",
+   "codes": [],
+   "file": "https://www.ikonmenkul.com.tr/storage/documents/research/ydsb-24122026.pdf"
+  },
+  "6b2ca70c5623134edb2e18b5": {
+   "title": "ANALİZ- Destek/Direnç Tablosu (Ahlatcı Yatırım)",
+   "broker": "Ahlatcı Yatırım",
+   "date": "2026-12-24T08:01",
+   "url": "https://www.foreks.com/haber/detay/6b2ca70c5623134edb2e18b5/FRKS/tr/analiz-destek-direnc-tablosu-ahlatci-yatirim-24-12-26/",
+   "codes": [],
+   "file": "https://ahly.tr/k2u3pS"
+  },
+  "6b2ca7aa5623134edb2e18b7": {
+   "title": "ANALİZ- Günlük Bülten (BFRC)",
+   "broker": "BFRC",
+   "date": "2026-12-24T08:03",
+   "url": "https://www.foreks.com/haber/detay/6b2ca7aa5623134edb2e18b7/FRKS/tr/analiz-gunluk-bulten-bfrc-24-12-26/",
+   "codes": [],
+   "file": null
   }
  },
  "ideas": {

@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-24T01:33+03:00",
+ "generatedAt": "2026-12-24T08:04+03:00",
  "asOf": "2026-12-23",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -108,6 +108,6 @@
    ]
   }
  },
- "text": null,
- "model": null
+ "text": "23 Aralık 2026 tarihi Borsa İstanbul özeti: 187 hisse yükseldi, 412 düştü ve 30 değişmedi. Ortanca günlük getiri -%0,97 olarak gerçekleşti. Piyasa genel olarak düşüş yönünde seyretti.\n\nÖne çıkan yükselenlerde ISSEN %10,0, KARTN %9,99, ATSYH %9,98, ANGEN %9,97 ve CUSAN %9,96 getiri kaydetti. Düşenlerde BALSU ve SANFM -%10,0, GUNDG ve PSDTC -%9,99, NETGL ise -%9,98 ile yer aldı.\n\n75 şirket tarafından toplam 186 geri alım bildirimi paylaşıldı. Tasfiyedeki fonlardan CITAS hissesinde alım gerçekleşti. Yönetici ve hakim ortak alımları BALSU, EFOR, MHRGY, LXGYO, KOCMT, KRSTL, RUZYE ve KRPLS hisselerinde görüldü; satışları ise MAGEN, DERHL, LIDER ve PNLSN hisselerinde yaşandı.\n\nCHoCH (yapı değişimi) sinyalleri arasında yükselen yönlü AGESA, DMRGD, FLAP, KRPLS, MERKO ve RTALB; düşen yönlü AKSA, HUBVC, KARTN, KATMR ve QUAGR hisseleri yer aldı.",
+ "model": "nvidia/nemotron-3.5-super-vl:free"
 }
