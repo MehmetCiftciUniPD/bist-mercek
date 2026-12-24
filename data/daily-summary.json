@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-24T08:04+03:00",
- "asOf": "2026-12-23",
+ "generatedAt": "2026-12-24T22:20+03:00",
+ "asOf": "2026-12-24",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,60 +16,60 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "breadth": {
-   "up": 187,
-   "down": 412,
-   "flat": 30,
-   "median": -0.97
+   "up": 560,
+   "down": 53,
+   "flat": 16,
+   "median": 2.47
   },
   "gainers": [
    {
-    "c": "ISSEN",
+    "c": "VEYAS",
     "r": 10.0
    },
    {
-    "c": "KARTN",
-    "r": 9.99
+    "c": "SERNT",
+    "r": 10.0
    },
    {
-    "c": "ATSYH",
-    "r": 9.98
+    "c": "SELEC",
+    "r": 10.0
    },
    {
-    "c": "ANGEN",
-    "r": 9.97
+    "c": "RALYH",
+    "r": 10.0
    },
    {
-    "c": "CUSAN",
-    "r": 9.96
+    "c": "ODINE",
+    "r": 10.0
    }
   ],
   "losers": [
    {
-    "c": "BALSU",
-    "r": -10.0
+    "c": "BALAT",
+    "r": -5.35
    },
    {
-    "c": "SANFM",
-    "r": -10.0
+    "c": "KERVN",
+    "r": -5.25
    },
    {
-    "c": "GUNDG",
-    "r": -9.99
+    "c": "MERKO",
+    "r": -4.35
    },
    {
-    "c": "PSDTC",
-    "r": -9.99
+    "c": "POLHO",
+    "r": -4.09
    },
    {
-    "c": "NETGL",
-    "r": -9.98
+    "c": "ADEL",
+    "r": -4.08
    }
   ],
   "buybacks": {
-   "notices": 186,
-   "companies": 75
+   "notices": 185,
+   "companies": 73
   },
   "fundPurchases": [
    "CITAS"
@@ -80,34 +80,35 @@
    "MHRGY",
    "LXGYO",
    "KOCMT",
-   "KRSTL",
+   "ENTRA",
    "RUZYE",
    "KRPLS"
   ],
   "insiderSellers": [
    "MAGEN",
-   "DERHL",
    "LIDER",
    "PNLSN"
   ],
   "choch": {
    "up": [
     "AGESA",
+    "ARFYE",
+    "ASELS",
     "DMRGD",
     "FLAP",
     "KRPLS",
     "MERKO",
-    "RTALB"
+    "QUICK",
+    "RTALB",
+    "ULUFA"
    ],
    "down": [
     "AKSA",
-    "HUBVC",
-    "KARTN",
     "KATMR",
     "QUAGR"
    ]
   }
  },
- "text": "23 Aralık 2026 tarihi Borsa İstanbul özeti: 187 hisse yükseldi, 412 düştü ve 30 değişmedi. Ortanca günlük getiri -%0,97 olarak gerçekleşti. Piyasa genel olarak düşüş yönünde seyretti.\n\nÖne çıkan yükselenlerde ISSEN %10,0, KARTN %9,99, ATSYH %9,98, ANGEN %9,97 ve CUSAN %9,96 getiri kaydetti. Düşenlerde BALSU ve SANFM -%10,0, GUNDG ve PSDTC -%9,99, NETGL ise -%9,98 ile yer aldı.\n\n75 şirket tarafından toplam 186 geri alım bildirimi paylaşıldı. Tasfiyedeki fonlardan CITAS hissesinde alım gerçekleşti. Yönetici ve hakim ortak alımları BALSU, EFOR, MHRGY, LXGYO, KOCMT, KRSTL, RUZYE ve KRPLS hisselerinde görüldü; satışları ise MAGEN, DERHL, LIDER ve PNLSN hisselerinde yaşandı.\n\nCHoCH (yapı değişimi) sinyalleri arasında yükselen yönlü AGESA, DMRGD, FLAP, KRPLS, MERKO ve RTALB; düşen yönlü AKSA, HUBVC, KARTN, KATMR ve QUAGR hisseleri yer aldı.",
- "model": "nvidia/nemotron-3.5-super-vl:free"
+ "text": null,
+ "model": null
 }

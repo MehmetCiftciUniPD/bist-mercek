@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-24T12:45+03:00",
+ "generatedAt": "2026-12-24T22:16+03:00",
  "asOf": "2026-12-24",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1207
+  "records": 1210
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -30414,6 +30414,76 @@
    "text": "23/12/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 16,72 TL fiyattan 100.000 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 23/12/2026 tarihi itibarıyla %19,36'ya ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "price": 16.72,
    "offExchange": false
+  },
+  "1716646": {
+   "codes": [
+    "MOGAN"
+   ],
+   "published": "2026-12-24T16:17",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1716646",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-24",
+     "buy": 142618.0,
+     "sell": 0.0,
+     "start": 7069641.0,
+     "end": 7212259.0,
+     "startPct": 0.29,
+     "endPct": 0.3
+    }
+   ],
+   "who": "GÜRİŞ HOLDING AŞ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "GÜRİŞ HOLDİNG A.Ş. olarak ; MOGAN Enerji Yatırım Holding A.Ş.’nin paylarından 24.12.2026 tarihinde ortalama 7,01- TL fiyatından toplam 142.618- TL nominal değerli (142,618 adet) hisse alış işlemi gerçekleştirmiştir. İşleme konu toplam tutar 1.000.200,-TL. (Birmilyonikiyüz Türk Lirası) olup bu işlemle birlikte MOGAN Enerji Yatırım Holding A.Ş. sermayesindeki payı 24.12.2026 tarihi itibarıyla %0,2956 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false
+  },
+  "1716788": {
+   "codes": [
+    "ENTRA"
+   ],
+   "published": "2026-12-24T17:16",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1716788",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "buy": 1391724.0,
+     "sell": 0.0,
+     "start": 359285881.0,
+     "end": 360677605.0,
+     "startPct": 8.89,
+     "endPct": 8.93
+    }
+   ],
+   "who": "IC İÇTAŞ İNŞAAT SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+   "role": "FİNANS MÜDÜRÜ",
+   "text": "22.12.2026 tarihinde IC Enterra Yenilenebilir Enerji A.Ş. payları ile ilgili olarak 4,56 ortalama fiyattan 1.391.724 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte IC Enterra Yenilenebilir Enerji A.Ş. sermayesindeki payımız %8,93’e ulaşmıştır. IC grubu olarak IC Enterra Yenilenebilir A.Ş.’ye desteğimizi tam olarak sürdürmekteyiz.",
+   "offExchange": false
+  },
+  "1716882": {
+   "codes": [
+    "QUICK"
+   ],
+   "published": "2026-12-24T18:32",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1716882",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-24",
+     "buy": 307858.0,
+     "sell": 0.0,
+     "start": 1236154777.75,
+     "end": 1236462635.75,
+     "startPct": 66.43,
+     "endPct": 66.45
+    }
+   ],
+   "text": "24.12.2026 tarihinde bağlı ortaklığımız MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 2,55 TL - 2,60 TL fiyat aralığından 307.858 TL nominal tutarlı pay alış işlemi Şirketimiz tarafından gerçekleştirilmiştir. MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.'ndeki pay oranımız, bu işlemlerle birlikte %66,43'ten %66,45 'e ulaşmıştır.",
+   "price": 2.6,
+   "targets": [
+    "MHRGY"
+   ]
   }
  }
 }
