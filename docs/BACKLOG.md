@@ -94,8 +94,8 @@ Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirl
       0.52 and 0.28 over 46 months, both change sign between the halves.
 - [x] Past market value: rights issues Yahoo adjusts for without a record (2026-12-24, `price-scale.py`).
 - [x] Factor scores on the newest daily close instead of Saturday's weekly bar (2026-12-24, `quant.to_latest_close`).
-- [ ] Traded value (2026-12-24): is Yahoo volume divided by rights issues as the closes are? If not, close x volume is low
-      before them (liquidity screens, capacity). Compare with İş Yatırım's traded value.
+- [x] Traded value: Yahoo's volume is scaled like its closes, rights issues included. Close x volume is 99-101% of
+      İş Yatırım's traded value in every period of FRIGO, HUNER, KRONT, VAKFN, ONCSM and BIMAS (2026-12-24).
 - [ ] Literature screens, next: gap-and-go only with a citable source; Mohanram
       G-score blocked (2026-12-09): the statements carry marketingExpense
       (sales, marketing and distribution together) but no R&D line, so the
