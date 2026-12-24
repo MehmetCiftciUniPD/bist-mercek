@@ -289,6 +289,24 @@ def adjusted_splits(series, splits, breaks):
     return sorted(out + bridges)
 
 
+def traded_scale(series, multiplier, fetched):
+    """[[first bar day, factor], ...]: weekly close x factor = the price really traded that week; None when it is 1 throughout.
+
+    `multiplier(day)` is traded close / Yahoo's daily close (point_in_time.Shares.multiplier: price-scale.json, which also
+    knows the rights issues Yahoo does not record). The weekly file stands on the scale of the day it was `fetched`, so an
+    event after it cancels out; closes before a bridged week also carry that bridge's factor (bridge())."""
+    base = multiplier(fetched)
+    out = []
+    for d in series.get('d') or []:
+        f = multiplier(d) / base
+        for week, factor in series.get('brg') or []:
+            if d < week:
+                f /= factor
+        if not out or abs(f / out[-1][1] - 1) > 0.005:
+            out.append([d, round(f, 5)])
+    return out if any(abs(f - 1) > 0.005 for _, f in out) else None
+
+
 def trim(series, flags):
     """Series dict with each flagged share starting at its last flagged day that is not bridged (that day's close
     is kept as the first point, so the move into it is not a return). Unflagged shares are unchanged.

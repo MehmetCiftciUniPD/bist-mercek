@@ -165,3 +165,13 @@ def test_no_flagged_break_is_left_in_the_trimmed_published_series():
         if found:
             left[code] = found
     assert left == {}
+
+
+def test_traded_scale_of_a_weekly_series():
+    # 2:1 bonus on day 20, a rights issue (1.25) on day 34 that came after the file was fetched on day 30.
+    mult = lambda d: (2.0 if d < 20 else 1.0) * (1.25 if d < 34 else 1.0)
+    s = {'d': [7, 14, 21, 28], 'c': [5.0, 5.0, 5.0, 5.0]}
+    assert pc.traded_scale(s, mult, 30) == [[7, 2.0], [21, 1.0]]                 # the later event is not in the closes
+    assert pc.traded_scale({**s, 'c': [6.25] * 4}, lambda d: 1.0, 30) is None
+    # A bridged week: the closes before it were already multiplied by 0.5, so the traded price is twice as far.
+    assert pc.traded_scale({**s, 'brg': [[21, 0.5]]}, lambda d: 1.0, 30) == [[7, 2.0], [21, 1.0]]

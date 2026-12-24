@@ -117,12 +117,13 @@
     return out;
   }
 
-  // Price series that are adjusted for splits and bonus issues show past weeks in today's share units.
-  // A ledger of actual buys (and bonus shares entered as zero-price buys) needs the price as traded:
-  // the adjusted close times the ratios of the adjusted splits after that day. spl: [[day, ratio]].
-  function splitFactor(spl, d) {
+  // Price series are adjusted for splits, bonus issues and most rights issues, so past weeks are in today's share units.
+  // A ledger of actual buys (and bonus shares entered as zero-price buys) needs the price as traded: the weekly close
+  // times the factor of its week. trd: [[first bar day, factor], ...], measured against the traded closes
+  // (price_checks.traded_scale); no list means 1 throughout.
+  function tradedFactor(trd, d) {
     let f = 1;
-    for (const [sd, r] of spl || []) if (sd > d && r > 0) f *= r;
+    for (const [from, x] of trd || []) if (from <= d && x > 0) f = x;
     return f;
   }
 
@@ -243,7 +244,7 @@
     return { txs, errors };
   }
 
-  const api = { validate, ledger, value, series, splitFactor, missingSplits, twr, realTwr, xirr, varES, riskContrib, toCSV, parseCSV, toJSON, parseJSON, day, key, CCY, TYPES, SCHEMA };
+  const api = { validate, ledger, value, series, tradedFactor, missingSplits, twr, realTwr, xirr, varES, riskContrib, toCSV, parseCSV, toJSON, parseJSON, day, key, CCY, TYPES, SCHEMA };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Portfolio = api;
 })(typeof window !== 'undefined' ? window : globalThis);

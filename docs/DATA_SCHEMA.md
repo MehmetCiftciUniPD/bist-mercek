@@ -1551,7 +1551,7 @@ Contract: valid in sidecar `risk-flags.meta.json` · `risk-flags@1` · validatio
 
 ## `run-plan.json` (1 KB)
 
-Contract: valid · `run-plan@1` · validation `not_validated` · as of 2026-12-24T03:43+00:00
+Contract: valid · `run-plan@1` · validation `not_validated` · as of 2026-12-24T09:01+00:00
 
 - `schemaVersion`: number
 - `market`: string

@@ -5,10 +5,11 @@ data.json, ai/index.json and per-company ai/<CODE>.json next to it. Nothing here
 """
 import json
 import math
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import contract
+import point_in_time
 import price_checks
 import statement_basis
 
@@ -631,10 +632,16 @@ def main():
     breaks = price_breaks(prices)
     splits = load('splits.json').get('companies', {}) if (DATA / 'splits.json').exists() else {}
     flags = load('price-anomalies.json').get('companies', {}) if (DATA / 'price-anomalies.json').exists() else {}
+    scale = point_in_time.Shares(point_in_time.Availability(pubs={}))
+    fetched = json.loads((DATA / 'price-history.json').read_text())['fetchedAt'] if prices else None
+    fetched = fetched and (datetime.fromisoformat(fetched).astimezone(timezone(timedelta(hours=3))).date() - date(1970, 1, 1)).days
     for code, series in prices.items():
         if code in breaks:
             series = {**series, 'brk': breaks[code]}
-        # Splits the weekly series is adjusted for: the portfolio ledger values past weeks at traded prices.
+        # The portfolio ledger values past weeks at traded prices (trd) and asks for bonus shares not entered (spl).
+        trd = price_checks.traded_scale(series, lambda d, code=code: scale.multiplier(code, d), fetched)
+        if trd:
+            series = {**series, 'trd': trd}
         spl = price_checks.adjusted_splits(series, splits.get(code), price_checks.weekly_breaks(series, (flags.get(code) or {}).get('moves', [])))
         if spl:
             series = {**series, 'spl': spl}

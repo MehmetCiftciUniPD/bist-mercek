@@ -67,6 +67,9 @@ with a rate above 100% it is the statutory 25%, and the page says so. Net income
   (`quant.weekly_ratios`). Checked on 457 shares: days with market value more than 5% off the traded close x count were
   39% without ratios (17-23 December 2026), 2.7% with the recorded ones, 0.05% measured. Independent check: 8,141 market
   values stored from 7 to 23 December agree within 5% except DUNYH, whose Yahoo price is frozen.
+- **Traded price of a past week (portfolio lab).** `price_checks.traded_scale` gives the weekly closes the same measured
+  factor, on the scale of the day the file was fetched and with the bridges undone. Against İş Yatırım's closes on 89,646
+  weeks of 457 shares, 4.4% were more than 3% off with the recorded splits (127 shares), 0.08% with the measured factor.
 - **Shares outstanding, statement counts (without a daily series).** `share-history.py` reads paid-in capital (1 TL nominal per share) per
   period; `point_in_time.Shares` scales it by Yahoo split and bonus-issue ratios after the
   period end and checks it against today's share count (within 2%). Market value at a past

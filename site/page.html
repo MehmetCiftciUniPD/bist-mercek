@@ -1636,8 +1636,8 @@ async function pfRender() {
   const fxS = B?.USDTRY;
   const fxAt = d => (fxS ? lookup(fxS, d) : null);
   const eurS = B?.EURTRY, eurAt = eurS ? d => lookup(eurS, d) : null;   // euro basis only with a weekly EUR/TRY series
-  // BIST weekly closes are split-adjusted; past weeks are valued at the traded price (× later split ratios).
-  const priceAt = (k, d) => { const v = ser[k] ? lookup(ser[k], d) : null; return has(v) ? v * Portfolio.splitFactor(ser[k].spl, d) : null; };
+  // BIST weekly closes are split-adjusted; past weeks are valued at the traded price (× the week's measured factor, trd).
+  const priceAt = (k, d) => { const v = ser[k] ? lookup(ser[k], d) : null; return has(v) ? v * Portfolio.tradedFactor(ser[k].trd, d) : null; };
   const noBonus = Portfolio.missingSplits(PF, Object.fromEntries(Object.entries(ser).filter(([k, p]) => k.startsWith('BIST:') && p.spl).map(([k, p]) => [k, p.spl])));
   const first = Math.min(...PF.map(t => Portfolio.day(t.date)));
   const grid = (fxS?.d || []).filter(d => d >= first - 7);
@@ -1711,7 +1711,7 @@ async function pfRender() {
     <details><summary>İşlemler (${PF.length})</summary><div class="scroll" tabindex="0" role="region" aria-label="Tablo: işlemler"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">İşlem</th><th class="l">Kod</th><th>Adet</th><th>Fiyat/tutar</th><th>Komisyon</th><th><span class="sr">Sil</span></th></tr></thead><tbody>
       ${PF.map((t, i) => [t, i]).sort((a, b) => b[0].date.localeCompare(a[0].date)).map(([t, i]) => `<tr><td class="l num">${esc(t.date)}</td><td class="l">${PF_TYPE[t.type]}</td><td class="l">${esc(t.code)}${t.market === 'US' ? ' ABD' : ''}</td><td class="num">${N2.format(t.qty)}</td><td class="num">${N2.format(t.price)}</td><td class="num">${N2.format(t.fee || 0)}</td><td><button type="button" class="chip" data-pfdel="${i}" aria-label="İşlemi sil">Sil</button></td></tr>`).join('')}
     </tbody></table></div></details>
-    <p class="note">Sınırlar: değerleme haftalık kapanışlarla, akışlar hafta sonunda varsayılır. BIST fiyatları bölünmeye göre düzeltilmiş seriden gelir; geçmiş haftalar, kayıtlı bölünme oranlarıyla o gün işlem gören fiyata çevrilerek değerlenir (bedelsiz payları sıfır fiyatlı alım olarak girin). ABD serisi bölünme ve temettüye göre düzeltilmiştir ve geri çevrilmez. Avro sütunu TL değerini o haftanın Euro/TL kapanışına böler (Yahoo, haftalık); nakit ve kâr satırları hisse ya da hesap para birimindedir. ${D?.cpi ? 'Reel getiri, haftalık değerleri ve akışları o ayın TÜFE endeksine (TÜİK, TCMB EVDS) bölerek hesaplanır; aylık ortalama endeks kullanıldığı için yaklaşıktır ve son yayımlanan TÜFE ayında biter.' : 'Enflasyondan arındırılmış getiri için sitede güncel aylık TÜFE serisi yok (TCMB EVDS anahtar ister); reel karşılaştırma için dolar ve avro sütunlarına bakın.'}</p>`;
+    <p class="note">Sınırlar: değerleme haftalık kapanışlarla, akışlar hafta sonunda varsayılır. BIST fiyatları bölünmeye göre düzeltilmiş seriden gelir; geçmiş haftalar, İş Yatırım kapanışıyla ölçülen oranla o gün işlem gören fiyata çevrilerek değerlenir (bedelsiz payları sıfır fiyatlı alım olarak girin). ABD serisi bölünme ve temettüye göre düzeltilmiştir ve geri çevrilmez. Avro sütunu TL değerini o haftanın Euro/TL kapanışına böler (Yahoo, haftalık); nakit ve kâr satırları hisse ya da hesap para birimindedir. ${D?.cpi ? 'Reel getiri, haftalık değerleri ve akışları o ayın TÜFE endeksine (TÜİK, TCMB EVDS) bölerek hesaplanır; aylık ortalama endeks kullanıldığı için yaklaşıktır ve son yayımlanan TÜFE ayında biter.' : 'Enflasyondan arındırılmış getiri için sitede güncel aylık TÜFE serisi yok (TCMB EVDS anahtar ister); reel karşılaştırma için dolar ve avro sütunlarına bakın.'}</p>`;
   pfBind(box);
 }
 function pfBind(box) {

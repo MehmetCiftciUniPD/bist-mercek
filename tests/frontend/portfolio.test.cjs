@@ -69,10 +69,12 @@ assert.strictEqual(P.value(st, P.day('2026-01-09'), k => ({ 'BIST:ABC': 110, 'US
 // --- splits: past weeks valued at traded prices; a split without the bonus shares is reported ---
 {
   const spl = [[P.day('2026-03-02'), 2]];                // 2-for-1 (100% bonus issue) on 2 March
-  near(P.splitFactor(spl, P.day('2026-02-27')), 2); near(P.splitFactor(spl, P.day('2026-03-02')), 1); near(P.splitFactor(null, 0), 1);
+  const trd = [[P.day('2025-01-03'), 3], [P.day('2026-01-02'), 2], [P.day('2026-03-06'), 1]];      // a rights issue (3 -> 2) before it
+  near(P.tradedFactor(trd, P.day('2025-06-06')), 3); near(P.tradedFactor(trd, P.day('2026-02-27')), 2);
+  near(P.tradedFactor(trd, P.day('2026-03-06')), 1); near(P.tradedFactor(null, 0), 1); near(P.tradedFactor(undefined, 5), 1);
   // Bought 100 at 50 TL (adjusted series shows 25), bonus 100 shares entered at price 0, price flat at 25 after.
   const tx = [T('2026-01-05', 'BIST', 'ABC', 'buy', 100, 50), T('2026-03-02', 'BIST', 'ABC', 'buy', 100, 0)];
-  const adjusted = () => 25, traded = (k, d) => adjusted() * P.splitFactor(spl, d);
+  const adjusted = () => 25, traded = (k, d) => adjusted() * P.tradedFactor(trd, d);
   const days = [P.day('2026-02-27'), P.day('2026-03-06')];
   near(P.twr(P.series(tx, days, traded, () => 40), 'TRY'), 0);                 // flat: no false gain or loss
   near(P.twr(P.series(tx, days, () => 25, () => 40), 'TRY'), 1);               // adjusted prices: a false +100%
