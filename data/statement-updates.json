@@ -574,18 +574,29 @@
 "offCalendar": true,
 "result": "skipped",
 "reason": "İş Yatırım tablosunda dönem yok ya da bilanço tutmuyor"
+},
+{
+"code": "KAYSE",
+"period": "2026/6",
+"at": "2026-12-24T12:01+03:00",
+"kapPublished": "2026-12-21T21:10",
+"offCalendar": true,
+"result": "added",
+"source": "https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo?companyCode=KAYSE&exchange=TRY&financialGroup=XI_29&year1=2026&period1=6&year2=2025&period2=6&year3=2026&period3=3&year4=2026&period4=6",
+"documentHash": "9c12ed9703a36b08a1e9287638454f35b629c8f1e72acc1c43125923f0804275",
+"restated": 0
 }
 ],
 "schemaVersion": 1,
 "market": "BIST",
-"generatedAt": "2026-12-24T06:43+03:00",
+"generatedAt": "2026-12-24T12:01+03:00",
 "asOf": "2026-12-24",
 "sources": [
 "KAP Finansal Rapor kaydı",
 "İş Yatırım mali tablolar"
 ],
 "coverage": {
-"entries": 64
+"entries": 65
 },
 "validationStatus": "passed",
 "methodologyVersion": "statement-update@1",
