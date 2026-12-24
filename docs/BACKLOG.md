@@ -93,8 +93,7 @@ Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirl
       capital increases (Loughran, Ritter 1995), screens@8. Neither holds on BIST: NW t
       0.52 and 0.28 over 46 months, both change sign between the halves.
 - [x] Past market value: rights issues Yahoo adjusts for without a record (2026-12-24, `price-scale.py`).
-- [ ] Factor scores (2026-12-24): weekly closes are read on Saturdays, so the scores use a price up to a week old.
-      Consider bringing the last point to the day with the daily cache.
+- [x] Factor scores on the newest daily close instead of Saturday's weekly bar (2026-12-24, `quant.to_latest_close`).
 - [ ] Literature screens, next: gap-and-go only with a citable source; Mohanram
       G-score blocked (2026-12-09): the statements carry marketingExpense
       (sales, marketing and distribution together) but no R&D line, so the

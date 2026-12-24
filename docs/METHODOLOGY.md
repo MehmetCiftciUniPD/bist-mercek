@@ -217,7 +217,9 @@ bridged and start at the last flag. The 52-week high and low are weekly closes o
   Loughran and Ritter 1995; an avoidance list), Altman Z, Beneish M, gross
   profitability, accruals, Graham, buybacks and insider buys. Each is re-tested on BIST with point-in-time statements and share
   counts, next-session fills, three cost scenarios, capacity, both halves and BH q.
-- **Factors** (`quant.py`). Risk metrics and factor scores. Quintile portfolios use the
+- **Factors** (`quant.py`). Risk metrics (weekly closes) and factor scores. Today's scores end on the newest daily close:
+  it replaces or follows the last weekly bar, after the weekly closes are put on the daily split scale (`to_latest_close`;
+  no score when two recent weeks do not give one scale). `asOf` is that session, `weeklyAsOf` the last weekly bar. Quintile portfolios use the
   statements available at each date and next-session fills; periods without fills are skipped,
   never filled with zero.
 - **Event study** (`event-study.py`). Market-adjusted abnormal return = the stock's return minus

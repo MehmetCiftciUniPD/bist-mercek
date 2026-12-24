@@ -72,11 +72,40 @@ def series_on(grid, s):
     """Align a weekly series to the benchmark grid (closest date within 3 days)."""
     out, j = [None] * len(grid), 0
     for i, g in enumerate(grid):
-        while j + 1 < len(s['d']) and s['d'][j + 1] <= g + 3:
+        while j + 1 < len(s['d']) and abs(s['d'][j + 1] - g) < abs(s['d'][j] - g):
             j += 1
         if s['d'] and abs(s['d'][j] - g) <= 3:
             out[i] = s['c'][j]
     return out
+
+
+def to_latest_close(grid, px, weekly, daily):
+    """(grid, px) for today's scores with the last point on the newest session of the daily cache.
+
+    The weekly file is read on Saturdays, so its last close is up to a week old. The newest session replaces the last
+    weekly point when both are in the same ISO week, else it is a new week. The weekly closes are first put on the daily
+    closes' split scale: a bonus issue after Saturday divides the daily ones only. A share gets no last price, and so
+    no score, without a daily close in the last 6 days or without two recent weeks that give one scale (a flagged jump
+    in between, a frozen series). `weekly` holds the shares' own bars {d, c}: some are dated on another weekday than the
+    grid (ARMGD, Tuesdays). The backtest keeps its own weekly grid."""
+    newest = max((s['d'][-1] for s in daily.values() if s['d']), default=None)
+    if newest is None or newest <= grid[-1]:
+        return grid, px
+    same_week = day(newest).isocalendar()[:2] == day(grid[-1]).isocalendar()[:2]
+    out = {}
+    for code, p in px.items():
+        s = daily.get(code) or {'d': [], 'c': []}
+        closes = s.get('craw', s['c'])
+        at = dict(zip(s['d'], closes))
+        own = weekly.get(code) or {'d': [], 'c': []}
+        scale = [at[g] / x for g, x in list(zip(own['d'], own['c']))[-5:] if x and at.get(g)][-3:]
+        last = closes[-1] if s['d'] and newest - s['d'][-1] <= 6 else None
+        if len(scale) < 2 or max(scale) / min(scale) > 1.02:
+            last = None
+        f = scale[-1] if scale and abs(scale[-1] - 1) > 0.02 else 1.0
+        past = [x * f if x else x for x in p]
+        out[code] = (past[:-1] if same_week else past) + [last]
+    return (grid[:-1] if same_week else list(grid)) + [newest], out
 
 
 def weekly_ratios(history, splits, moves):
@@ -564,9 +593,9 @@ def main():
             'beta1': b1, 'beta3': b3, 'corr1': c1, 'downBeta': downside_beta(r[-156:], rm[-156:]),
             'maxDD3': max_drawdown(p[-156:])}.items() if v is not None}
 
-    # 2. Factor scores today (on the last grid date; momentum skips the latest 4 weeks)
-    last = len(grid) - 1
-    vals = factor_values(last, codes, px, grid, rows_of, shares)
+    # 2. Factor scores today (on the newest daily close; momentum skips the latest 4 weeks)
+    now_grid, now_px = to_latest_close(grid, px, prices, daily) if DAILY.exists() else (grid, px)
+    vals = factor_values(len(now_grid) - 1, codes, now_px, now_grid, rows_of, shares)
     sc = scores(vals, sector)
     today = {c: {k: round(v) for k, v in s.items() if v is not None} for c, s in sc.items()}
 
@@ -588,14 +617,14 @@ def main():
         bt['benchmark'] = {'name': 'XU100 + tahmini temettü', **dividends.index_summary(index_div)}
     bt['entry'] = 'ertesi seans kapanışı (günlük veri)' if fill else 'haftalık kapanış (günlük veri yok)'
 
-    meta = contract.envelope('BIST', as_of=day(grid[last]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
+    meta = contract.envelope('BIST', as_of=day(now_grid[-1]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'risk': len(risk), 'scores': len(today), 'backtestYears': bt.get('years')},
                              validation='passed' if len(risk) >= 400 and (bt.get('years') or 0) >= 3 else 'partial',
-                             methodology='quant@9',
+                             methodology='quant@10',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.',
                                           'Elde tutma getirileri brüt nakit temettü dahildir; XU100\'e tahmini temettü eklenir (en büyük 100 hisse), Borsa İstanbul getiri endeksi değildir.'])
-    OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'asOf': day(grid[last]).isoformat(),
+    OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'asOf': day(now_grid[-1]).isoformat(), 'weeklyAsOf': day(grid[-1]).isoformat(),
                                'method': {'step': STEP, 'liquidityCut': LIQUIDITY_CUT, 'availability': AVAILABILITY.summary(), 'shares': SHARES.summary() if SHARES else None, 'dividends': div_info},
                                'risk': risk, 'scores': today, 'backtest': bt}, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f"risk {len(risk)} · skor {len(today)} · test {bt['years']} yıl, ortalama {bt['avgStocks']} hisse")

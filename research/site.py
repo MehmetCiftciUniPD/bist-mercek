@@ -433,7 +433,7 @@ def companies():
         if flags:
             row['risk'] = flags
         rows.append(row)
-    meta = {'priceDate': market['date'], 'priceFetchedAt': market.get('fetchedAt'), 'priceSource': market['source'], 'historySource': hist['source'],
+    meta = {'quantDate': quant.get('asOf'), 'priceDate': market['date'], 'priceFetchedAt': market.get('fetchedAt'), 'priceSource': market['source'], 'historySource': hist['source'],
             'collectedAt': hist['collectedAt'], 'note': hist['note'],
             'risk': {k: risk.get(k) for k in ('asOf', 'topic', 'note', 'levels', 'sources')},
             'buybackSince': buybacks.get('since'),
