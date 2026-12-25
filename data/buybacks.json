@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-24T22:18+03:00",
- "asOf": "2026-12-24",
+ "generatedAt": "2026-12-25T12:29+03:00",
+ "asOf": "2026-12-25",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1878
+  "records": 1880
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -18849,6 +18849,27 @@
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716932",
    "ratio": 1.374
+  },
+  "1716940": {
+   "codes": [
+    "ENDAE"
+   ],
+   "kind": "islem",
+   "date": "2026-12-25T01:53",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1716940",
+   "ratio": 1.9122
+  },
+  "1716957": {
+   "codes": [
+    "KCAER"
+   ],
+   "kind": "islem",
+   "date": "2026-12-25T09:25",
+   "summary": "Pay Geri Alım Programı Başlatılması",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1716957",
+   "ratio": null,
+   "cap": 75000000.0
   }
  }
 }

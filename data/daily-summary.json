@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-24T22:20+03:00",
+ "generatedAt": "2026-12-25T12:31+03:00",
  "asOf": "2026-12-24",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,25 +68,26 @@
    }
   ],
   "buybacks": {
-   "notices": 185,
-   "companies": 73
+   "notices": 187,
+   "companies": 74
   },
   "fundPurchases": [
    "CITAS"
   ],
   "insiderBuyers": [
    "BALSU",
+   "AHSGY",
    "EFOR",
-   "MHRGY",
    "LXGYO",
-   "KOCMT",
-   "ENTRA",
+   "MHRGY",
    "RUZYE",
-   "KRPLS"
+   "KOCMT",
+   "ENTRA"
   ],
   "insiderSellers": [
    "MAGEN",
    "LIDER",
+   "EREGL",
    "PNLSN"
   ],
   "choch": {
