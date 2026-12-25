@@ -50,7 +50,7 @@ fi
 # MADP detail files (data/madp) are rebuilt by CI and not committed either: carry the published ones.
 if [ -n "$live" ]; then
   pub="$(mktemp -d)"
-  if git -C "$root" archive "$live" madp > "$pub/madp.tar" 2>/dev/null && tar -x -C "$pub" -f "$pub/madp.tar"; then
+  if git -C "$root" archive "$live" madp madp.json > "$pub/madp.tar" 2>/dev/null && tar -x -C "$pub" -f "$pub/madp.tar"; then
     "$PY" "$root/research/madp_merge.py" "$work" "$pub/madp"
   else
     echo "publish: madp/ is not on the live site yet"

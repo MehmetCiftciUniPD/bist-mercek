@@ -1,6 +1,8 @@
 """Offline smoke tests for MADP. The CI base image may lack optional sklearn."""
 import importlib.util
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 import numpy as np
@@ -169,6 +171,24 @@ class TestMadp(unittest.TestCase):
         self.assertEqual(len(r['qModels']),15)
 
     @unittest.skipUnless(importlib.util.find_spec('threadpoolctl'),'optional MADP dependencies')
+    def test_lost_detail_keeps_the_published_pair(self):
+        """A run commits its index and stops before publishing: index of the 25th, detail only of the 24th."""
+        from madp_merge import merge
+        put = lambda p, d: (p.parent.mkdir(parents=True, exist_ok=True), p.write_text(json.dumps(d)))
+        for version, want in (('madp@4', (0, 0, 1)), ('madp@3', (0, 0, 0))):
+            with tempfile.TemporaryDirectory() as t:
+                build, pub = Path(t) / 'b', Path(t) / 'p' / 'madp'
+                put(build / 'madp.json', {'version': 'madp@4', 'companies': {'A': {'d': '2026-12-25', 'n': 2}, 'B': {'d': '2026-12-25'}}})
+                put(pub.parent / 'madp.json', {'version': version, 'companies': {'A': {'d': '2026-12-24', 'n': 1}, 'B': {'d': '2026-12-23'}}})
+                for c in 'AB':                       # B's published pair does not agree: not used
+                    put(pub / f'{c}.json', {'version': version, 'date': '2026-12-24'})
+                self.assertEqual(merge(build, pub), want)
+                got = json.loads((build / 'madp.json').read_text())['companies']
+                self.assertEqual(got['A'], {'d': '2026-12-24', 'n': 1} if want[2] else {'d': '2026-12-25', 'n': 2})
+                self.assertEqual(got['B']['d'], '2026-12-25')
+                self.assertEqual((build / 'madp' / 'A.json').exists(), bool(want[2]))
+                self.assertFalse((build / 'madp' / 'B.json').exists())
+
     def test_index_row_and_publish_merge(self):
         import json,tempfile
         from madp import index_row
@@ -191,7 +211,7 @@ class TestMadp(unittest.TestCase):
             put(pub/'D.json','madp@4','2026-12-16')     # left the index: not restored
             put(build/'madp'/'E.json','madp@4','2026-12-17')  # matches neither: removed
             put(pub/'E.json','madp@4','2026-12-15')
-            self.assertEqual(merge(build,pub),(1,1))
+            self.assertEqual(merge(build,pub),(1,1,0))
             self.assertEqual(sorted(p.name for p in (build/'madp').iterdir()),['A.json','B.json'])
             self.assertEqual(json.loads((build/'madp'/'A.json').read_text())['date'],'2026-12-16')
 
