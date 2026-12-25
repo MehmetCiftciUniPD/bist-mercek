@@ -359,7 +359,7 @@ def fundamentals(rows, when, mcap):
     ta, ni, cfo = g(a, 'assets'), g(a, 'netIncome'), g(a, 'ocf')
     if not ta or ta <= 0:
         return out
-    eq = g(latest, 'equity')
+    eq = statement_basis.owners_equity(latest)   # the market value and net income are the parent's shareholders' too
     # A missing line is unknown, not zero (KAP tables report a real zero as 0;
     # null comes with whole statements in another template, mostly banks).
     debt = None if g(latest, 'longDebt') is None and g(latest, 'shortDebt') is None \
@@ -415,7 +415,7 @@ def fundamentals(rows, when, mcap):
         out['issue'] = a['capitalIncrease'] / ta
     if mcap and ebit is not None and debt is not None and cash is not None and g(a, 'currentAssets') is not None \
             and g(a, 'currentLiabilities') is not None and g(a, 'cash') is not None and g(a, 'ppe') is not None:
-        ev = mcap + debt - cash
+        ev = mcap + debt - cash + (statement_basis.outside_owners(latest) or 0)   # EBIT is the whole group's
         capital = (a['currentAssets'] - a['currentLiabilities'] - a['cash']) + a['ppe']
         if ev > 0 and capital > 0:
             out['ey'], out['roc'] = ebit / ev, ebit / capital
@@ -762,7 +762,7 @@ def main():
     meta = contract.envelope('BIST', as_of=(EPOCH + timedelta(days=last_day)), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'screens': len(out), 'tested': len(tested), 'universe': len(liquid or [])},
                              validation='passed' if len(tested) == sum(1 for x in out if x['bt']) and tested else 'partial',
-                             methodology='screens@10',
+                             methodology='screens@11',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Mali tablolar KAP ilk yayımından bir gün sonra kullanılır; 2021 öncesi tarih tahminidir.',
                                           'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).',

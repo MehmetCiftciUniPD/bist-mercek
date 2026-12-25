@@ -276,6 +276,26 @@ def load(data=DATA):
                  read('kap-summary-2026-09.json', {}))
 
 
+def _num(v):
+    return isinstance(v, (int, float)) and v == v
+
+
+def owners_equity(values):
+    """Equity of the parent's own shareholders in one period, the counterpart of `netIncome` and of the market value.
+
+    Total equity also holds the outside owners of subsidiaries (39% of it at KCHOL and SAHOL, whose return on equity read 5.4%
+    instead of 8.8%, 3.6% instead of 5.9%). Statements without that line (unconsolidated banks) have no outside owners."""
+    own = values.get('parentEquity')
+    return own if _num(own) else values.get('equity')
+
+
+def outside_owners(values):
+    """Book value of the outside owners' part, which enterprise value has to add to the market value: operating profit and
+    debt are the whole group's. 0 without the parent's line or where the part is negative; None without equity."""
+    total, own = values.get('equity'), owners_equity(values)
+    return max(0, total - own) if _num(total) and _num(own) else None
+
+
 def trailing_net_income(record):
     """Twelve months of parent net income in the newest period's money, or None when it cannot be built."""
     periods, last = record['periods'], record['periods'][-1]

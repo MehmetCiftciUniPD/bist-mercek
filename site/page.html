@@ -2588,14 +2588,16 @@ function valuationInputs(r) {
   const fin = h.g !== 'XI_29';
   const base = { shares, annual, last, months, infl, infl12: m.cpi.f12, fin, price: r.px };
   if (fin) {
-    const ni = v('netIncome', annual), eq = v('equity', annual), eqLast = v('equity', last);
+    const O = p => window.Valuation.owners(v('equity', p), v('parentEquity', p)).own;
+    const ni = v('netIncome', annual), eq = O(annual), eqLast = O(last);
     if (![ni, eq, eqLast].every(has) || eq <= 0) return { ...base, why: 'Net kâr ya da özkaynak eksik.' };
     return { ...base, roe: ni / eq, book: eqLast / shares };
   }
   const ocf = v('ocf', annual), capex = v('capex', annual);
   const sd = v('shortDebt', last), ld = v('longDebt', last), cash = v('cash', last);
-  if (![ocf, capex, sd, ld, cash].every(has)) return { ...base, why: 'Nakit akışı ya da borç kalemleri eksik; değer hesaplanmaz.' };
-  return { ...base, ocf, capex, fcfReported: ocf + capex, netDebt: sd + ld - cash, sd, ld, cash };
+  const minority = window.Valuation.owners(v('equity', last), v('parentEquity', last)).minority;
+  if (![ocf, capex, sd, ld, cash, minority].every(has)) return { ...base, why: 'Nakit akışı ya da borç kalemleri eksik; değer hesaplanmaz.' };
+  return { ...base, ocf, capex, fcfReported: ocf + capex, netDebt: sd + ld - cash, minority, sd, ld, cash };
 }
 function valuationHtml(r) {
   // The list keeps only a few statement lines; the inputs come with the stock file.
@@ -2617,6 +2619,7 @@ function valuationHtml(r) {
       <tr><td class="l">Yatırım harcaması ${esc(x.annual)}</td><td class="num">${N1.format(x.capex)}</td><td class="l">mali tablo</td></tr>
       <tr><td class="l">Serbest nakit akışı (fark)</td><td class="num">${N1.format(x.fcfReported)}</td><td class="l">hesap</td></tr>
       <tr><td class="l">Net borç ${esc(x.last)} (finansal borç − nakit)</td><td class="num">${N1.format(x.netDebt)}</td><td class="l">mali tablo</td></tr>
+      ${x.minority > 0 ? `<tr><td class="l">Bağlı şirketlerdeki dış ortakların payı ${esc(x.last)}</td><td class="num">${N1.format(x.minority)}</td><td class="l">mali tablo</td></tr>` : ''}
       <tr><td class="l">Pay sayısı (${has(r.sh) ? 'bütün pay grupları' : 'piyasa değeri / fiyat'})</td><td class="num">${N1.format(x.shares)} mn</td><td class="l">piyasa</td></tr></tbody></table></div>
       <p class="note">${esc(x.annual)} tutarları şirketin yayımladığı gibidir (o yılın sonundaki parayla). ${esc(DATA.meta.cpi.month.split('-').reverse().join('.'))} parasına ×${N2.format(x.infl)} ile taşınır (TÜFE, TCMB). Kiralama yükümlülükleri borçta olduğu için serbest nakit akışı, işletme nakit akışı ile yatırım harcamasının farkıdır.${holding ? ' <b>Holding ve GYO\'larda net aktif değeri genellikle daha uygun bir yöntemdir; bu hesap yalnız fikir verir.</b>' : ''}</p>
       <form id="valForm" class="vform" data-model="dcf" onsubmit="return false">${field('fcf0', `Baz serbest nakit akışı (mn TL, ${DATA.meta.cpi.month.split('-').reverse().join('.')} parasıyla)`, Math.round(x.fcfReported * x.infl), '1', 'Yayımlanan tutar × TÜFE katsayısı')}${field('growth', 'Reel büyüme, ilk yıllar (%)', '0', '0.5', 'Varsayım')}${field('years', 'Açık tahmin süresi (yıl)', '5', '1', '1–15')}${field('wacc', 'Reel iskonto oranı (%)', '11', '0.5', 'Varsayım')}${field('gTerm', 'Reel uç büyüme (%)', '2', '0.5', 'İskonto oranından küçük olmalı')}</form>`;
@@ -2635,11 +2638,11 @@ function renderValuation(r) {
       `<div class="snap"><div><span>Gerekçeli PD/DD</span><b>${N2.format(res.pb)}×</b></div><div><span>Pay başına değer</span><b>${N2.format(res.perShare)} TL</b></div><div><span>Fiyata göre</span><b>${updown(res.perShare)}</b></div></div>`;
     return;
   }
-  const inp = { fcf0: val('fcf0'), growth: val('growth') / 100, years: Math.min(15, Math.max(1, Math.round(val('years')))), wacc: val('wacc') / 100, gTerm: val('gTerm') / 100, netDebt: x.netDebt, shares: x.shares };
+  const inp = { fcf0: val('fcf0'), growth: val('growth') / 100, years: Math.min(15, Math.max(1, Math.round(val('years')))), wacc: val('wacc') / 100, gTerm: val('gTerm') / 100, netDebt: x.netDebt, minority: x.minority, shares: x.shares };
   const res = V.dcf(inp);
   if (!res) { box.innerHTML = '<p class="note">Girdiler eksik.</p>'; return; }
   if (res.error) { box.innerHTML = `<p class="note">${esc(res.error)}</p>`; return; }
-  if (!(res.equity > 0)) { box.innerHTML = `<p class="note">Bu varsayımlarla özkaynak değeri negatif (firma değeri ${N0.format(res.ev)} mn TL, net borç ${N0.format(x.netDebt)} mn TL): model bu şirket için anlamlı bir pay değeri vermiyor. Serbest nakit akışı negatifse ya da borç çok yüksekse farklı bir yöntem gerekir.</p>`; return; }
+  if (!(res.equity > 0)) { box.innerHTML = `<p class="note">Bu varsayımlarla özkaynak değeri negatif (firma değeri ${N0.format(res.ev)} mn TL, net borç ${N0.format(x.netDebt)} mn TL${x.minority > 0 ? `, dış ortakların payı ${N0.format(x.minority)} mn TL` : ''}): model bu şirket için anlamlı bir pay değeri vermiyor. Serbest nakit akışı negatifse ya da borç çok yüksekse farklı bir yöntem gerekir.</p>`; return; }
   const ig = V.impliedGrowth(inp, x.price);
   const ws = [inp.wacc - 0.02, inp.wacc, inp.wacc + 0.02], gs = [inp.gTerm - 0.01, inp.gTerm, inp.gTerm + 0.01];
   const grid = V.sensitivity(inp, ws, gs);
@@ -2997,13 +3000,13 @@ const FIRST_INCOME = 'revenue';
 let moneyMode = store.get('mercek.money', 'real') === 'filed' ? 'filed' : 'real';   // statement figures: today's money or as filed
 function derivedRows(h) {
   const col = f => h.p.map((_, i) => has(h.v[f]?.[i]) ? h.v[f][i] : null);
-  const cash = col('cash'), sd = col('shortDebt'), ld = col('longDebt'), ni = col('netIncome'), rev = col('revenue'), eq = col('equity'), as = col('assets');
+  const cash = col('cash'), sd = col('shortDebt'), ld = col('longDebt'), ni = col('netIncome'), rev = col('revenue'), eq = col('equity'), own = h.p.map((_, i) => window.Valuation.owners(eq[i], h.v.parentEquity?.[i]).own), as = col('assets');
   const all = (...xs) => xs.every(has);
   const out = [
     ['Net borç', h.p.map((_, i) => all(cash[i], sd[i], ld[i]) ? sd[i] + ld[i] - cash[i] : null), money],
     ['Net kâr marjı', h.p.map((_, i) => all(ni[i], rev[i]) && rev[i] > 0 ? ni[i] / rev[i] * 100 : null), pct],
     ['Özkaynak / varlık', h.p.map((_, i) => all(eq[i], as[i]) && as[i] > 0 ? eq[i] / as[i] * 100 : null), pct],
-    ['Özkaynak kârlılığı (yıl sonu)', h.p.map((p, i) => p.endsWith('/12') && all(ni[i], eq[i]) && eq[i] > 0 ? ni[i] / eq[i] * 100 : null), pct],
+    ['Özkaynak kârlılığı (yıl sonu)', h.p.map((p, i) => p.endsWith('/12') && all(ni[i], own[i]) && own[i] > 0 ? ni[i] / own[i] * 100 : null), pct],
   ];
   return out.filter(r => r[1].some(has));
 }
@@ -3808,7 +3811,7 @@ function valuationTable(sc) {
 }
 function dupontBlock(d, months) {
   if (!d) return '';
-  return `<h3>Özkaynak kârlılığının ayrışımı (DuPont${months === 9 ? ', yıllığa çevrilmiş' : ''})</h3><div class="snap"><div><span>Net kâr marjı</span><b>${pct100(d.margin)}</b></div><div><span>× Varlık devir hızı</span><b>${x2(d.turnover)}</b></div><div><span>× Özkaynak çarpanı</span><b>${x2(d.multiplier)}</b></div><div><span>= Özkaynak kârlılığı</span><b class="${d.roe < 0 ? 'neg' : ''}">${pct100(d.roe)}</b></div></div>`;
+  return `<h3>Özkaynak kârlılığının ayrışımı (DuPont${months === 9 ? ', yıllığa çevrilmiş' : ''})</h3><div class="snap"><div><span>Net kâr marjı (ana ortaklık)</span><b>${pct100(d.margin)}</b></div><div><span>× Varlık devir hızı</span><b>${x2(d.turnover)}</b></div><div><span>× Varlık / ana ortaklık özkaynağı</span><b>${x2(d.multiplier)}</b></div><div><span>= Özkaynak kârlılığı</span><b class="${d.roe < 0 ? 'neg' : ''}">${pct100(d.roe)}</b></div></div>`;
 }
 function scoreHtml(r) {
   if (r.co && !r.full) return `<p class="note">${r.detailFailed ? 'Skor kartı yüklenemedi; bağlantıyı kontrol edip dosyayı yeniden açın.' : 'Yükleniyor…'}</p>`;

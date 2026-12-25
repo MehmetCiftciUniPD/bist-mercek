@@ -8,7 +8,7 @@
   // Present value of an explicit forecast plus a Gordon terminal value.
   // fcf0: base free cash flow (year 0), growth: real growth in years 1..years,
   // wacc and gTerm: real rates. Returns null when the inputs are not usable.
-  function dcf({ fcf0, growth, years = 5, wacc, gTerm, netDebt = 0, shares }) {
+  function dcf({ fcf0, growth, years = 5, wacc, gTerm, netDebt = 0, minority = 0, shares }) {
     if (![fcf0, growth, wacc, gTerm, shares].every(Number.isFinite) || shares <= 0) return null;
     if (gTerm >= wacc) return { error: 'Uç büyüme iskonto oranından küçük olmalı.' };
     let pv = 0, cf = fcf0;
@@ -22,7 +22,7 @@
     const terminal = cf * (1 + gTerm) / (wacc - gTerm);
     const pvTerminal = terminal / Math.pow(1 + wacc, years);
     const ev = pv + pvTerminal;
-    const equity = ev - netDebt;
+    const equity = ev - netDebt - minority;   // the cash flow is the whole group's; outside owners' part is not the shareholders'
     return { flows, pvExplicit: pv, terminal, pvTerminal, ev, equity, perShare: equity / shares, terminalShare: pvTerminal / ev };
   }
 
@@ -57,7 +57,14 @@
     return { pb, perShare: pb * bookPerShare };
   }
 
-  const api = { dcf, impliedGrowth, sensitivity, justifiedPB };
+  // Equity of the parent's own shareholders (net income and price are theirs) and the outside owners' part of the total.
+  // Without the parent's line there are no outside owners (unconsolidated banks).
+  function owners(total, parent) {
+    const own = Number.isFinite(parent) ? parent : total;
+    return { own, minority: Number.isFinite(total) && Number.isFinite(own) ? Math.max(0, total - own) : null };
+  }
+
+  const api = { owners, dcf, impliedGrowth, sensitivity, justifiedPB };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Valuation = api;
 })(typeof window !== 'undefined' ? window : globalThis);

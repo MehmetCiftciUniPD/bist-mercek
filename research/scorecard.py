@@ -140,7 +140,8 @@ def altman(now, k=1):
 def return_on_capital(now, scale=lambda v: v):
     """(roic, rate_source) for one period: EBIT x (1 - tax) / (equity + interest-bearing debt - cash).
 
-    The tax rate is that period's own (pretax - net income) / pretax, the period the EBIT comes from. A negative
+    The tax rate is that period's own (pretax - net income) / pretax, the period the EBIT comes from; net income
+    before the outside owners' part, which is not tax (AEFES). A negative
     rate reads as zero (a deferred-tax gain); a loss before tax or a rate over 100% falls back to the statutory 25%
     and says so ('statutory'). `scale` turns the period's EBIT into a yearly figure. Missing inputs give
     (None, None) rather than a guessed ratio."""
@@ -149,13 +150,15 @@ def return_on_capital(now, scale=lambda v: v):
     if not num(ebit) or not num(invested) or invested <= 0:
         return None, None
     rate, source = STATUTORY_TAX, 'statutory'
-    if num(now.pretax) and num(now.netIncome) and now.pretax > 0 and now.netIncome >= 0:
-        rate, source = max(0.0, (now.pretax - now.netIncome) / now.pretax), 'effective'
+    after_tax = now.groupNetIncome if num(now.groupNetIncome) else now.netIncome
+    if num(now.pretax) and num(after_tax) and now.pretax > 0 and after_tax >= 0:
+        rate, source = max(0.0, (now.pretax - after_tax) / now.pretax), 'effective'
     return r(ebit * (1 - rate) / invested), source
 
 
 def dupont(now, k=1):
-    margin, turnover, multiplier = ratio(now.netIncome, now.revenue), ratio(now.revenue * k if num(now.revenue) else None, now.assets), ratio(now.assets, now.equity)
+    """Net income is the parent's, so the equity is its shareholders' too (statement_basis.owners_equity)."""
+    margin, turnover, multiplier = ratio(now.netIncome, now.revenue), ratio(now.revenue * k if num(now.revenue) else None, now.assets), ratio(now.assets, statement_basis.owners_equity(now.values))
     if not all(num(x) for x in (margin, turnover, multiplier)):
         return None
     return {'margin': r(margin), 'turnover': r(turnover), 'multiplier': r(multiplier), 'roe': r(margin * turnover * multiplier)}
@@ -208,10 +211,10 @@ def main():
         card['val'] = value
         net_income = scale(now.netIncome)
         if template == 'bank':
-            card['bank'] = {'roe': r(ratio(net_income, now.equity)), 'roa': r(ratio(net_income, now.assets)),
+            card['bank'] = {'roe': r(ratio(net_income, statement_basis.owners_equity(now.values))), 'roa': r(ratio(net_income, now.assets)),
                             'loanDeposit': r(ratio(now.loans, now.deposits)), 'loanAssets': r(ratio(now.loans, now.assets))}
         elif template == 'financial':
-            card['fin'] = {'roe': r(ratio(net_income, now.equity)), 'roa': r(ratio(net_income, now.assets))}
+            card['fin'] = {'roe': r(ratio(net_income, statement_basis.owners_equity(now.values))), 'roa': r(ratio(net_income, now.assets))}
         else:
             net_debt = add(now.shortDebt, now.longDebt, -now.cash if num(now.cash) else None)
             card['netDebtEquity'] = r(ratio(net_debt, now.equity))
@@ -228,7 +231,7 @@ def main():
                            'ratio': r(net_debt / ebitda, 2) if num(net_debt) and num(ebitda) and ebitda > 0 else None}
             # Greenblatt: EBIT / enterprise value and EBIT / (net working capital + net fixed assets).
             latest_debt = add(latest.shortDebt, latest.longDebt, -latest.cash if num(latest.cash) else None)
-            ev = add(cap, latest_debt)
+            ev = add(cap, latest_debt, statement_basis.outside_owners(latest.values))
             working = add(now.currentAssets, -now.cash if num(now.cash) else None,
                           -now.currentLiabilities if num(now.currentLiabilities) else None, now.shortDebt)
             capital = add(max(working, 0) if num(working) else None, now.ppe)
@@ -266,7 +269,7 @@ def main():
                 card['val'][key + 'Median'] = r(median, 2)
                 card['val'][key + 'Peers'] = len(values)
 
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@3', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@4', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
     out = {**meta, 'bases': [list(b) for b in BASES], 'priceDate': market['date'],
            'report': 'reports/Temel analiz skor kartı yöntemleri.md', 'companies': dict(sorted(cards.items()))}
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

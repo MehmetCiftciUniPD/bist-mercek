@@ -35,4 +35,12 @@ assert.ok(V.justifiedPB({ roe: 0.2, g: 0.15, r: 0.15, bookPerShare: 1 }).error);
 // ROE below growth would give a negative multiple: an explanation instead of a price.
 assert.ok(V.justifiedPB({ roe: 0.25, g: 0.32, r: 0.44, bookPerShare: 100 }).error);
 
+// Outside owners of subsidiaries: their part of the equity is not the shareholders'.
+v = V.dcf({ fcf0: 100, growth: 0.10, years: 1, wacc: 0.10, gTerm: 0.02, netDebt: 375, minority: 200, shares: 10 });
+near(v.equity, 800); near(v.perShare, 80);
+assert.deepStrictEqual(V.owners(100, 61), { own: 61, minority: 39 });
+assert.deepStrictEqual(V.owners(100, null), { own: 100, minority: 0 });
+assert.deepStrictEqual(V.owners(100, 105), { own: 105, minority: 0 });
+assert.deepStrictEqual(V.owners(null, null), { own: null, minority: null });
+
 console.log('valuation tests passed');

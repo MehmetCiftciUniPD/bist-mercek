@@ -55,7 +55,11 @@ signal; nothing is estimated silently; results that use estimates say how many.
 
 ROIC (`scorecard.return_on_capital`, industrial template only): EBIT, turned into a yearly figure for a nine-month period, × (1 − tax) ÷
 (equity + interest-bearing debt − cash). Tax is the same period's (pretax − net income) / pretax, zero for a negative rate; after a loss or
-with a rate above 100% it is the statutory 25%, and the page says so. Net income is the parent's share, so minorities count as tax.
+with a rate above 100% it is the statutory 25%, and the page says so. Net income here is the group's, before the outside owners' part, which is not tax.
+
+Return on equity (score card, statements tab, valuation form, factor model) is the parent's net income over the parent's equity
+(`statement_basis.owners_equity`), as P/B already was. Enterprise value (Greenblatt, screens) and the DCF count the outside owners of
+subsidiaries at book value (`outside_owners`): EBIT, cash flow and debt are the whole group's. EV/EBITDA is İş Yatırım's own.
 
 ## 2. Point in time
 

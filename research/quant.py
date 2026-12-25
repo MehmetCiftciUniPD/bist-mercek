@@ -171,16 +171,16 @@ def statements(hist):
 
 
 def fundamentals_at(rows, when):
-    """Latest equity and latest annual net income / operating cash flow known at `when`."""
+    """Latest equity of the parent's shareholders and latest annual net income / operating cash flow known at `when`."""
     known = [r for r in rows if r[0] <= when]
     if not known:
         return None
     latest = known[-1][2]
     annual = [r for r in known if r[1].endswith('/12')]
-    out = {'equity': latest.get('equity')}
+    out = {'equity': statement_basis.owners_equity(latest)}
     if annual:
         a = annual[-1][2]
-        out.update(ni=a.get('netIncome'), ocf=a.get('ocf'), assets=a.get('assets'), equityA=a.get('equity'))
+        out.update(ni=a.get('netIncome'), ocf=a.get('ocf'), assets=a.get('assets'), equityA=statement_basis.owners_equity(a))
     return out
 
 
@@ -620,7 +620,7 @@ def main():
     meta = contract.envelope('BIST', as_of=day(now_grid[-1]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'risk': len(risk), 'scores': len(today), 'backtestYears': bt.get('years')},
                              validation='passed' if len(risk) >= 400 and (bt.get('years') or 0) >= 3 else 'partial',
-                             methodology='quant@10',
+                             methodology='quant@11',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.',
                                           'Elde tutma getirileri brüt nakit temettü dahildir; XU100\'e tahmini temettü eklenir (en büyük 100 hisse), Borsa İstanbul getiri endeksi değildir.'])

@@ -37,3 +37,19 @@ def test_missing_inputs_give_no_ratio(scorecard):
     assert scorecard.return_on_capital(period(scorecard, operating=None)) == (None, None)
     # negative invested capital: no ratio rather than a meaningless sign
     assert scorecard.return_on_capital(period(scorecard, equity=-500.0)) == (None, None)
+
+
+def test_outside_owners_are_neither_tax_nor_the_parents_equity(scorecard):
+    now = period(scorecard, groupNetIncome=60.0, netIncome=20.0)
+    assert scorecard.return_on_capital(now) == (0.15, 'effective')                      # tax 20 of 80, not 60
+    held = period(scorecard, revenue=200.0, assets=1000.0, parentEquity=100.0, netIncome=20.0)
+    assert scorecard.dupont(held)['roe'] == 0.2 and scorecard.dupont(held)['multiplier'] == 10.0
+    assert scorecard.dupont(period(scorecard, revenue=200.0, assets=1000.0, netIncome=20.0))['roe'] == 0.05
+
+
+def test_owners_equity_and_the_outside_part(research):
+    sb = research('statement_basis')
+    assert sb.owners_equity({'equity': 100.0, 'parentEquity': 61.0}) == 61.0 and sb.outside_owners({'equity': 100.0, 'parentEquity': 61.0}) == 39.0
+    assert sb.owners_equity({'equity': 100.0}) == 100.0 and sb.outside_owners({'equity': 100.0}) == 0
+    assert sb.outside_owners({'equity': 100.0, 'parentEquity': 105.0}) == 0             # negative part (KERVN)
+    assert sb.owners_equity({}) is None and sb.outside_owners({'parentEquity': 5.0}) is None
