@@ -2588,14 +2588,14 @@ function valuationInputs(r) {
   const fin = h.g !== 'XI_29';
   const base = { shares, annual, last, months, infl, infl12: m.cpi.f12, fin, price: r.px };
   if (fin) {
-    const O = p => window.Valuation.owners(v('equity', p), v('parentEquity', p)).own;
+    const O = p => window.Valuation.owners(v('equity', p), v('parentEquity', p), v('netIncome', p), v('groupNetIncome', p)).own;
     const ni = v('netIncome', annual), eq = O(annual), eqLast = O(last);
-    if (![ni, eq, eqLast].every(has) || eq <= 0) return { ...base, why: 'Net kâr ya da özkaynak eksik.' };
+    if (![ni, eq, eqLast].every(has) || eq <= 0) return { ...base, why: 'Net kâr ya da ana ortaklığın özkaynağı eksik.' };
     return { ...base, roe: ni / eq, book: eqLast / shares };
   }
   const ocf = v('ocf', annual), capex = v('capex', annual);
   const sd = v('shortDebt', last), ld = v('longDebt', last), cash = v('cash', last);
-  const minority = window.Valuation.owners(v('equity', last), v('parentEquity', last)).minority;
+  const minority = window.Valuation.owners(v('equity', last), v('parentEquity', last), v('netIncome', last), v('groupNetIncome', last)).minority;
   if (![ocf, capex, sd, ld, cash, minority].every(has)) return { ...base, why: 'Nakit akışı ya da borç kalemleri eksik; değer hesaplanmaz.' };
   return { ...base, ocf, capex, fcfReported: ocf + capex, netDebt: sd + ld - cash, minority, sd, ld, cash };
 }
@@ -3000,7 +3000,7 @@ const FIRST_INCOME = 'revenue';
 let moneyMode = store.get('mercek.money', 'real') === 'filed' ? 'filed' : 'real';   // statement figures: today's money or as filed
 function derivedRows(h) {
   const col = f => h.p.map((_, i) => has(h.v[f]?.[i]) ? h.v[f][i] : null);
-  const cash = col('cash'), sd = col('shortDebt'), ld = col('longDebt'), ni = col('netIncome'), rev = col('revenue'), eq = col('equity'), own = h.p.map((_, i) => window.Valuation.owners(eq[i], h.v.parentEquity?.[i]).own), as = col('assets');
+  const cash = col('cash'), sd = col('shortDebt'), ld = col('longDebt'), ni = col('netIncome'), rev = col('revenue'), eq = col('equity'), own = h.p.map((_, i) => window.Valuation.owners(eq[i], h.v.parentEquity?.[i], ni[i], h.v.groupNetIncome?.[i]).own), as = col('assets');
   const all = (...xs) => xs.every(has);
   const out = [
     ['Net borç', h.p.map((_, i) => all(cash[i], sd[i], ld[i]) ? sd[i] + ld[i] - cash[i] : null), money],

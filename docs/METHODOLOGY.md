@@ -58,7 +58,8 @@ ROIC (`scorecard.return_on_capital`, industrial template only): EBIT, turned int
 with a rate above 100% it is the statutory 25%, and the page says so. Net income here is the group's, before the outside owners' part, which is not tax.
 
 Return on equity (score card, statements tab, valuation form, factor model) is the parent's net income over the parent's equity
-(`statement_basis.owners_equity`), as P/B already was. Enterprise value (Greenblatt, screens) and the DCF count the outside owners of
+(`statement_basis.owners_equity`), as P/B already was. İş Yatırım gives banks and insurers without the parent's line: total equity
+stands in, and there is no ratio where more than 10% of the profit goes to outside owners (ISCTR). Enterprise value (Greenblatt, screens) and the DCF count the outside owners of
 subsidiaries at book value (`outside_owners`): EBIT, cash flow and debt are the whole group's. EV/EBITDA is İş Yatırım's own.
 
 ## 2. Point in time

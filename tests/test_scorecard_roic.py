@@ -52,4 +52,7 @@ def test_owners_equity_and_the_outside_part(research):
     assert sb.owners_equity({'equity': 100.0, 'parentEquity': 61.0}) == 61.0 and sb.outside_owners({'equity': 100.0, 'parentEquity': 61.0}) == 39.0
     assert sb.owners_equity({'equity': 100.0}) == 100.0 and sb.outside_owners({'equity': 100.0}) == 0
     assert sb.outside_owners({'equity': 100.0, 'parentEquity': 105.0}) == 0             # negative part (KERVN)
+    bank = {'equity': 551.6, 'netIncome': 40.4, 'groupNetIncome': 59.1}                                # ISCTR
+    assert sb.owners_equity(bank) is None and sb.outside_owners(bank) is None
+    assert sb.owners_equity({**bank, 'groupNetIncome': 41.0}) == 551.6                    # GARAN: 1.6%
     assert sb.owners_equity({}) is None and sb.outside_owners({'parentEquity': 5.0}) is None

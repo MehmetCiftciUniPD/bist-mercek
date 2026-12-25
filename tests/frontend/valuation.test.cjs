@@ -41,6 +41,8 @@ near(v.equity, 800); near(v.perShare, 80);
 assert.deepStrictEqual(V.owners(100, 61), { own: 61, minority: 39 });
 assert.deepStrictEqual(V.owners(100, null), { own: 100, minority: 0 });
 assert.deepStrictEqual(V.owners(100, 105), { own: 105, minority: 0 });
+assert.deepStrictEqual(V.owners(551.6, null, 40.4, 59.1), { own: null, minority: null });
+assert.deepStrictEqual(V.owners(551.6, null, 40.4, 41), { own: 551.6, minority: 0 });
 assert.deepStrictEqual(V.owners(null, null), { own: null, minority: null });
 
 console.log('valuation tests passed');
