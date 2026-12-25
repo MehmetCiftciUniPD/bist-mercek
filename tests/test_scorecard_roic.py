@@ -56,3 +56,18 @@ def test_owners_equity_and_the_outside_part(research):
     assert sb.owners_equity(bank) is None and sb.outside_owners(bank) is None
     assert sb.owners_equity({**bank, 'groupNetIncome': 41.0}) == 551.6                    # GARAN: 1.6%
     assert sb.owners_equity({}) is None and sb.outside_owners({'parentEquity': 5.0}) is None
+
+
+def test_banks_parent_equity_comes_from_the_minority_line(research):
+    h, store = research('history'), research('statement_store')
+    line = lambda code, label, v: {'itemCode': code, 'itemDescTr': label, 'value1': str(v)}
+    items = [line('1Z', 'AKTİF TOPLAMI', 1000e6), line('2O', 'XVI. ÖZKAYNAKLAR', 100e6), line('2OVA', '16.5 Azınlık Payları', 17e6),
+             line('2Z', 'PASİF TOPLAMI', 1000e6), line('3ZZ', 'Azınlık Payları', 5e6)]
+    values, labels, _ = h.extract('UFRS_K', items, 1)
+    assert values['parentEquity'] == 83.0 and values['equity'] == 100.0
+    assert 'parentEquity' not in h.extract('UFRS_K', items[:2] + items[3:], 1)[0]            # line absent: unknown
+    record = {'periods': ['2025/12', '2026/9'], 'values': {'assets': [900.0, 1000.0], 'equity': [90.0, 100.0]}}
+    assert store.fill(record, '2026/9', values, ('parentEquity',)) == ['parentEquity']
+    assert record['values']['parentEquity'] == [None, 83.0]
+    assert store.fill(record, '2026/9', {**values, 'parentEquity': 1.0}, ('parentEquity',)) == []   # stored values stay
+    assert store.fill(record, '2025/12', values, ('parentEquity',)) == [] and store.fill(record, '2024/12', values, ('parentEquity',)) == []

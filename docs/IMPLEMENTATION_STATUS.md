@@ -1772,3 +1772,10 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - Fixed: the test formats the expected price as the page does and matches the whole number. Checked with closes of 337.25, 100, 50.5, 337.3 and 1,500.75, and it still fails when the page does not follow the quote. The release publishes the 25 December close.
 - Second effect of the same run: it had committed the MADP index of 25 December, but the per-stock detail files are not committed and were lost, so the publish guard refused the release (madp/ 1,596 to 1,151 files). `madp_merge.py` now keeps the last published pair (index entry and detail, with its own date) for such stocks; 445 BIST stocks show 24 December until the next night run. The guard's limits are unchanged.
 - Next: as in the 15:21 UTC round (Saturday price-history check, then the parent's equity of banks).
+
+## Round 2026-12-25 21:21 UTC (scheduled; the parent's equity of banks and insurers)
+- Health: no failed run since the last round, 38 of 38 BIST checks ok. The Saturday price refresh has not run yet (05:07 UTC).
+- İş Yatırım's bank tables carry a minority line that `history.py` did not read. The parent's equity (total less that line) now fills 145 stored periods of 17 banks and insurers (`history.py --fill-parent-equity`, `statement_store.fill`: only empty fields, no stored value changed); new periods get it when they are read.
+- Return on equity: ISCTR blank to 11.8%, VAKBN 17.5% to 18.4%, SKBNK 16.1% to 17.9%, HALKB 13.3% to 14.1%, TSKB 21.1% to 21.4%, GARAN 24.7% to 24.8%. The other 11 are unchanged.
+- Checked: the parent's equity equals Yahoo's within 1 million TL in all 23 periods both have (six banks). Factor backtest, Q5-Q1 a year (NW t): composite 30.8% (2.05) to 31.1% (2.09), value 13.9% (1.04) to 13.8% (1.03), quality 13.6% (1.38) to 12.7% (1.28); no class changes.
+- Next, in order: Saturday price-history check; accruals and Piotroski on the group's profit; free cash flow yield with outside owners; enterprise value near zero (ULUUN).

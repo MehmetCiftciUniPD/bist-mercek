@@ -284,8 +284,8 @@ def owners_equity(values):
     """Equity of the parent's own shareholders in one period, the counterpart of `netIncome` and of the market value.
 
     Total equity also holds the outside owners of subsidiaries (39% of it at KCHOL and SAHOL, whose return on equity read 5.4%
-    instead of 8.8%, 3.6% instead of 5.9%). The source has no parent's line for banks and insurers: total equity then stands in, unless more
-    than 10% of the profit goes to outside owners (ISCTR: 32 to 46%), where the parent's part is unknown: None."""
+    instead of 8.8%, 3.6% instead of 5.9%). For banks and insurers history.py takes the minority line off the total. Where a table lacks that
+    line total equity stands in, unless more than 10% of the profit goes to outside owners: then unknown, None."""
     own, net, group = (values.get(k) for k in ('parentEquity', 'netIncome', 'groupNetIncome'))
     if _num(own):
         return own

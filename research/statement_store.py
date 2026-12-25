@@ -57,6 +57,22 @@ def compare(company, period, values, seen, source):
     return out
 
 
+def fill(company, period, values, fields):
+    """Store `fields` of one stored period that have no value yet, when the period's core figures still agree with the
+    source. Nothing stored is overwritten. Returns the fields added."""
+    if period not in company['periods'] or compare(company, period, values, None, None):
+        return []
+    i, added = company['periods'].index(period), []
+    for field in fields:
+        column = company['values'].get(field) or []
+        column = column + [None] * (len(company['periods']) - len(column))
+        if column[i] is None and values.get(field) is not None:
+            column[i] = values[field]
+            company['values'][field] = column
+            added.append(field)
+    return added
+
+
 def classify(entries):
     """Label version entries of one period: one common factor across fields means a TMS 29 restatement."""
     ratios = [e['new'] / e['stored'] for e in entries if e['stored']]

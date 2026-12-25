@@ -75,6 +75,7 @@ FINANCIAL = [
     (r'^uzun vadeli yukumlulukler toplami$', 'noncurrentLiabilities'),
 ]
 FINANCIAL_TOTAL = r'^pasif toplami$'
+MINORITY = 'azinlik paylari'
 FOLD = str.maketrans('çığüşöâî', 'cigusoai')
 
 
@@ -126,7 +127,7 @@ def download(code, group, index, cache, offline):
 
 def extract(group, items, slot):
     """Return ({field: million TL}, {field: [label, raw]}, liabilities total) for one column."""
-    values, labels, total = {}, {}, None
+    values, labels, total, outside = {}, {}, None, None
     for item in items:
         raw = item.get(f'value{slot}')
         value = number(raw)
@@ -140,6 +141,9 @@ def extract(group, items, slot):
             key = next((field for pattern, field in FINANCIAL if re.search(pattern, folded)), None)
             if re.search(FINANCIAL_TOTAL, folded):
                 total = value
+            # The same label stands in the income statement (3...); the balance sheet's codes start with 2.
+            if folded == MINORITY and str(item.get('itemCode')).startswith('2') and value is not None:
+                outside = (label, raw, value)
         # Financial outlines repeat a label on an empty sub-line; the first non-zero line wins.
         if key and value is not None and (key not in values or (group != 'XI_29' and values[key] == 0)):
             values[key] = round(value / 1e6, 3)
@@ -148,6 +152,10 @@ def extract(group, items, slot):
         for key in ('loans', 'deposits'):
             if values.get(key) == 0:
                 del values[key], labels[key]
+        # Total equity includes this line; the parent's shareholders own the rest (ISCTR: 458 of 552 billion).
+        if outside and 'equity' in values:
+            values['parentEquity'] = round(values['equity'] - outside[2] / 1e6, 3)
+            labels['parentEquity'] = [f'Özkaynaklar − {outside[0]}', outside[1]]
     return values, labels, total
 
 
@@ -211,6 +219,21 @@ def kap_differences(kap, record):
             f"KAP özeti {kap.get('basis', 'kapsam belirtilmemiş')} esaslıdır; bu şirketin geçmiş serisi KAP ile teyit edilmeden kullanılmamalı."]
 
 
+def fill_parent_equity(history, cache, offline):
+    """Add the parent's equity of banks and insurers to the periods stored before it was read. Stored values stay as they
+    are; a period whose core figures the source now reports differently is left out."""
+    added = []
+    for code, record in history['companies'].items():
+        if record['group'] == 'XI_29':
+            continue
+        for index, batch in enumerate(BATCHES):
+            items = json.loads(download(code, record['group'], index, cache, offline)).get('value') or []
+            for slot, period in enumerate(batch, start=1):
+                if period in record['periods'] and statement_store.fill(record, period, extract(record['group'], items, slot)[0], ('parentEquity',)):
+                    added.append((code, period))
+    return added
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--cache', type=Path, default=Path('/tmp/mercek-isy-history'))
@@ -218,8 +241,15 @@ def main():
     parser.add_argument('--offline', action='store_true')
     parser.add_argument('--limit', type=int)
     parser.add_argument('--replace', action='store_true', help='Discard stored values and versions (rebuild from scratch)')
+    parser.add_argument('--fill-parent-equity', action='store_true', help="Only add the parent's equity to stored bank and insurer periods")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
+    if args.fill_parent_equity:
+        history = json.loads((DATA / 'history.json').read_text())
+        added = fill_parent_equity(history, args.cache, args.offline)
+        (DATA / 'history.json').write_text(json.dumps(history, ensure_ascii=False, separators=(',', ':')) + '\n')
+        print(f"{len(added)} dönem, {len({c for c, _ in added})} şirket: ana ortaklığa ait özkaynak eklendi")
+        return
     universe = json.loads((DATA / 'kap-universe.json').read_text())['companies']
     market = {r['code']: r for r in json.loads((DATA / 'market-2026-11-09.json').read_text())['companies']}
     kap = json.loads((DATA / 'kap-summary-2026-09.json').read_text())

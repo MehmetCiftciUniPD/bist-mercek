@@ -58,8 +58,8 @@
   }
 
   // Equity of the parent's own shareholders (net income and price are theirs) and the outside owners' part of the total.
-  // Banks and insurers come without the parent's line: the total stands in, unless more than 10% of the profit goes to
-  // outside owners (ISCTR); then the parent's part is unknown. Same rule as statement_basis.owners_equity.
+  // Without the parent's line the total stands in, unless more than 10% of the profit goes to outside owners; then the
+  // parent's part is unknown. Same rule as statement_basis.owners_equity.
   function owners(total, parent, net, group) {
     const known = Number.isFinite(parent), split = Number.isFinite(net) && Number.isFinite(group) && Math.abs(group - net) > 0.1 * Math.abs(net);
     const own = known ? parent : split ? null : total;
