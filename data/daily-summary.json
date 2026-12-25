@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-25T12:31+03:00",
- "asOf": "2026-12-24",
+ "generatedAt": "2026-12-25T21:01+03:00",
+ "asOf": "2026-12-25",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,79 +16,78 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "breadth": {
-   "up": 560,
-   "down": 53,
-   "flat": 16,
-   "median": 2.47
+   "up": 298,
+   "down": 282,
+   "flat": 49,
+   "median": 0.0
   },
   "gainers": [
    {
-    "c": "VEYAS",
+    "c": "ZRGYO",
     "r": 10.0
    },
    {
-    "c": "SERNT",
+    "c": "ESCAR",
     "r": 10.0
    },
    {
-    "c": "SELEC",
-    "r": 10.0
+    "c": "SMART",
+    "r": 9.99
    },
    {
-    "c": "RALYH",
-    "r": 10.0
+    "c": "MEDTR",
+    "r": 9.99
    },
    {
-    "c": "ODINE",
-    "r": 10.0
+    "c": "GUNDG",
+    "r": 9.99
    }
   ],
   "losers": [
    {
-    "c": "BALAT",
-    "r": -5.35
-   },
-   {
-    "c": "KERVN",
-    "r": -5.25
+    "c": "BAHKM",
+    "r": -10.0
    },
    {
     "c": "MERKO",
-    "r": -4.35
+    "r": -10.0
    },
    {
-    "c": "POLHO",
-    "r": -4.09
+    "c": "VEYAS",
+    "r": -9.99
    },
    {
-    "c": "ADEL",
-    "r": -4.08
+    "c": "BARMA",
+    "r": -9.89
+   },
+   {
+    "c": "IDGYO",
+    "r": -9.83
    }
   ],
   "buybacks": {
-   "notices": 187,
-   "companies": 74
+   "notices": 176,
+   "companies": 67
   },
-  "fundPurchases": [
-   "CITAS"
-  ],
+  "fundPurchases": [],
   "insiderBuyers": [
    "BALSU",
-   "AHSGY",
-   "EFOR",
-   "LXGYO",
    "MHRGY",
+   "AHSGY",
+   "LXGYO",
    "RUZYE",
-   "KOCMT",
+   "AKSA",
+   "EFOR",
    "ENTRA"
   ],
   "insiderSellers": [
    "MAGEN",
    "LIDER",
    "EREGL",
-   "PNLSN"
+   "PNLSN",
+   "GLYHO"
   ],
   "choch": {
    "up": [
@@ -96,11 +95,12 @@
     "ARFYE",
     "ASELS",
     "DMRGD",
-    "FLAP",
+    "DOHOL",
     "KRPLS",
-    "MERKO",
+    "LXGYO",
     "QUICK",
     "RTALB",
+    "SELEC",
     "ULUFA"
    ],
    "down": [

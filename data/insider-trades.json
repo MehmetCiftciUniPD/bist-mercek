@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-25T13:08+03:00",
+ "generatedAt": "2026-12-25T20:55+03:00",
  "asOf": "2026-12-25",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1224
+  "records": 1229
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -30819,6 +30819,132 @@
    "text": "25/12/2026 - 25/12/2026 tarihinde RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 4,84 - 5,21 TL fiyat aralığından 700.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 25/12/2026 tarihi itibariyle %35,65 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "price": 5.21,
    "offExchange": false
+  },
+  "1717116": {
+   "codes": [
+    "GLYHO"
+   ],
+   "published": "2026-12-25T13:08",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717116",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-23",
+     "buy": 0.0,
+     "sell": 395.767,
+     "start": 58.865,
+     "end": 767.0,
+     "startPct": 3.01,
+     "endPct": 2.99
+    },
+    {
+     "date": "2026-12-23",
+     "buy": 0.0,
+     "sell": 395.767,
+     "start": 58.865,
+     "end": 767.0,
+     "startPct": 3.01,
+     "endPct": 2.99
+    }
+   ],
+   "who": "",
+   "role": "",
+   "text": "",
+   "offExchange": false
+  },
+  "1717289": {
+   "codes": [
+    "AKSA"
+   ],
+   "published": "2026-12-25T15:23",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717289",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 2270000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 25.91,
+     "endPct": 25.97
+    }
+   ],
+   "who": "EMNİYET TİCARET VE SANAYİ A.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "25/12/2026 - 25/12/2026 tarihinde AKSA AKRİLİK KİMYA SANAYİİ A.Ş. payları ile ilgili olarak 9,45 - 9,57 TL fiyat aralığından 2.270.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte AKSA AKRİLİK KİMYA SANAYİİ A.Ş. sermayesindeki paylarım/oy haklarım 25/12/2026 tarihi itibariyle %25,970035 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 9.57,
+   "offExchange": false
+  },
+  "1717442": {
+   "codes": [
+    "NTHOL"
+   ],
+   "published": "2026-12-25T18:14",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717442",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 50000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 38.49,
+     "endPct": 38.5
+    }
+   ],
+   "who": "BESİM TİBUK",
+   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "text": "25/12/2026 - 25/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 25,22 - 25,34 TL fiyat aralığından 50.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 25/12/2026 tarihi itibariyle %38,5 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 25.34,
+   "offExchange": false
+  },
+  "1717466": {
+   "codes": [
+    "QUICK"
+   ],
+   "published": "2026-12-25T18:37",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717466",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 4169860.0,
+     "sell": 0.0,
+     "start": 1236462635.75,
+     "end": 1240632495.75,
+     "startPct": 66.45,
+     "endPct": 66.67
+    }
+   ],
+   "text": "25.12.2026 tarihinde bağlı ortaklığımız MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 2,49 TL - 2,74 TL fiyat aralığından 4.169.860 TL nominal tutarlı pay alış işlemi Şirketimiz tarafından gerçekleştirilmiştir. MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.'ndeki pay oranımız, bu işlemlerle birlikte %66,45'ten %66,67 'ye ulaşmıştır.",
+   "price": 2.74,
+   "targets": [
+    "MHRGY"
+   ]
+  },
+  "1717485": {
+   "codes": [
+    "DOFRB"
+   ],
+   "published": "2026-12-25T19:03",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717485",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 40000.0,
+     "sell": 0.0,
+     "start": 88740390.0,
+     "end": 88780390.0,
+     "startPct": 57.25,
+     "endPct": 57.28
+    }
+   ],
+   "text": "Şirket ortağımız ve Yönetim Kurulu Başkanımız Sayın Mustafa Mertcan, 25.12.2026 tarihinde DOF Robotik Sanayi A.Ş. (DOFRB) paylarından 48,52 – 48,90 TL fiyat aralığında, 48,71 TL ağırlıklı ortalama fiyat üzerinden 40.000 TL nominal değerli payı, toplam 1.948.400,00 TL işlem bedeli karşılığında satın aldığını Şirketimize bildirmiştir.Sayın Mustafa Mertcan tarafından daha önce 09.10.2026 tarihinde 50.000 TL, 23.10.2026 tarihinde 100.000 TL, 20.11.2026 tarihinde 191.500 TL, 04.12.2026 tarihinde 55.000 TL, 10.12.2026 tarihinde 200.000 TL, 11.12.2026 tarihinde 40.000 TL, 15.12.2026 tarihinde 53.890 ",
+   "price": 48.9,
+   "amount": 1948400.0
   }
  }
 }

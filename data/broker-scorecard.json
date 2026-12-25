@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-25T13:11+03:00",
+ "generatedAt": "2026-12-25T20:59+03:00",
  "asOf": "2026-12-25",
  "sources": [
   "Aracı kurum fikirleri (Paratic, Foreks)",
@@ -20,24 +20,24 @@
  "brokers": {
   "Şeker Yatırım": {
    "n": 72,
-   "hedef": 18,
+   "hedef": 19,
    "stop": 23,
    "süre": 25,
-   "açık": 6,
+   "açık": 5,
    "belirsiz": 0,
-   "hit": 27.3,
-   "avg": -0.13,
+   "hit": 28.4,
+   "avg": -0.09,
    "avgDays": 1.7
   },
   "Anadolu Yatırım": {
    "n": 43,
-   "hedef": 24,
+   "hedef": 25,
    "stop": 15,
    "süre": 0,
-   "açık": 4,
+   "açık": 3,
    "belirsiz": 0,
-   "hit": 61.5,
-   "avg": 0.73,
+   "hit": 62.5,
+   "avg": 0.77,
    "avgDays": 1.4
   },
   "İş Yatırım": {
@@ -2647,7 +2647,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 8,
-   "result": -0.79
+   "result": -0.85
   },
   "Anadolu Yatırım|ALARK|2026-12-16|104.0": {
    "broker": "Anadolu Yatırım",
@@ -2793,7 +2793,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 7,
-   "result": 2.62
+   "result": 2.14
   },
   "İş Yatırım|SOKM|2026-07-22|54.0": {
    "broker": "İş Yatırım",
@@ -3083,7 +3083,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 6,
-   "result": 0.88
+   "result": 1.02
   },
   "Phillip Capital|TCELL|2026-12-21|82.55": {
    "broker": "Phillip Capital",
@@ -3148,7 +3148,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 5,
-   "result": -0.66
+   "result": -0.72
   },
   "Anadolu Yatırım|ASELS|2026-12-21|350.0": {
    "broker": "Anadolu Yatırım",
@@ -3326,7 +3326,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 4,
-   "result": -1.87
+   "result": -1.75
   },
   "İş Yatırım|KCHOL|2026-12-18|181.2": {
    "broker": "İş Yatırım",
@@ -3485,7 +3485,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 3,
-   "result": -1.63
+   "result": -1.99
   },
   "None|EREGL|2026-12-23|30.68": {
    "broker": null,
@@ -3615,7 +3615,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 2,
-   "result": -0.06
+   "result": 0.72
   },
   "Anadolu Yatırım|KCHOL|2026-12-24|179.0": {
    "broker": "Anadolu Yatırım",
@@ -3630,7 +3630,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 2,
-   "result": 0.5
+   "result": 0.45
   },
   "None|TSKB|2026-12-24|8.48": {
    "broker": null,
@@ -3645,7 +3645,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 2,
-   "result": 1.53
+   "result": 2.36
   },
   "Şeker Yatırım|CCOLA|2026-12-24|76.45": {
    "broker": "Şeker Yatırım",
@@ -3660,7 +3660,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 2,
-   "result": 0.07
+   "result": -0.13
   },
   "Şeker Yatırım|ECILC|2026-12-24|40.52": {
    "broker": "Şeker Yatırım",
@@ -3692,7 +3692,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 2,
-   "result": -0.22
+   "result": -0.52
   },
   "Phillip Capital|ASELS|2026-12-25|365.25": {
    "broker": "Phillip Capital",
@@ -3707,7 +3707,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": -0.41
+   "result": -0.27
   },
   "Anadolu Yatırım|AYGAZ|2026-12-25|238.0": {
    "broker": "Anadolu Yatırım",
@@ -3722,7 +3722,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": 0.04
+   "result": 1.26
   },
   "Anadolu Yatırım|AKBNK|2026-12-25|58.3": {
    "broker": "Anadolu Yatırım",
@@ -3737,7 +3737,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": 1.2
+   "result": 1.29
   },
   "Anadolu Yatırım|TAVHL|2026-12-25|279.75": {
    "broker": "Anadolu Yatırım",
@@ -3750,9 +3750,10 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b2e08ed02cc4f6e734a88c2/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-25-12-26/",
    "via": "Foreks",
-   "outcome": "açık",
+   "outcome": "hedef",
    "days": 1,
-   "result": 1.79
+   "result": 2.23,
+   "end": "2026-12-25"
   },
   "Şeker Yatırım|MAVI|2026-12-25|25.2": {
    "broker": "Şeker Yatırım",
@@ -3767,7 +3768,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": -0.95
+   "result": -1.27
   },
   "Şeker Yatırım|SOKM|2026-12-25|35.5": {
    "broker": "Şeker Yatırım",
@@ -3780,9 +3781,10 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b2e0a3ff36a95291d7efc0d/FRKS/tr/analiz-teknik-bulten-seker-yatirim-25-12-26/",
    "via": "Foreks",
-   "outcome": "açık",
+   "outcome": "hedef",
    "days": 1,
-   "result": 1.69
+   "result": 2.54,
+   "end": "2026-12-25"
   },
   "Şeker Yatırım|TSKB|2026-12-25|8.65": {
    "broker": "Şeker Yatırım",
@@ -3797,7 +3799,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": -0.46
+   "result": 0.35
   },
   "None|PGSUS|2026-12-25|165.2": {
    "broker": null,
@@ -3812,7 +3814,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": -0.67
+   "result": -0.73
   }
  }
 }
