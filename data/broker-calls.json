@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-24T12:48+03:00",
+ "fetchedAt": "2026-12-25T13:11+03:00",
  "sources": {
   "ideas": "https://paratic.com"
  },
@@ -1030,6 +1030,95 @@
   "https://paratic.com/enkai-hissesinde-dusus-sona-mi-eriyor-teknik-analizde-kritik-seviyeler/": {
    "date": "2026-12-22",
    "rows": []
+  },
+  "https://paratic.com/bugun-takip-edilecek-7-hissede-kritik-seviyeler-sasa-ve-petkm-listede/": {
+   "date": "2026-12-25",
+   "rows": [
+    {
+     "code": "YKBNK",
+     "broker": null,
+     "entry": 32.86,
+     "stop": null,
+     "targets": [
+      33.04
+     ],
+     "supports": [
+      32.7
+     ]
+    },
+    {
+     "code": "SKBNK",
+     "broker": null,
+     "entry": 3.05,
+     "stop": null,
+     "targets": [
+      3.08
+     ],
+     "supports": [
+      3.0
+     ]
+    },
+    {
+     "code": "PETKM",
+     "broker": null,
+     "entry": 14.76,
+     "stop": null,
+     "targets": [
+      14.96
+     ],
+     "supports": [
+      14.62
+     ]
+    },
+    {
+     "code": "TCKRC",
+     "broker": null,
+     "entry": 110.2,
+     "stop": null,
+     "targets": [
+      112.1
+     ],
+     "supports": [
+      109.4
+     ]
+    },
+    {
+     "code": "TKFEN",
+     "broker": null,
+     "entry": 180.5,
+     "stop": null,
+     "targets": [
+      182.6
+     ],
+     "supports": [
+      175.69
+     ]
+    },
+    {
+     "code": "SASA",
+     "broker": null,
+     "entry": 1.28,
+     "stop": null,
+     "targets": [
+      1.3
+     ],
+     "supports": [
+      1.25
+     ]
+    },
+    {
+     "code": "EREGL",
+     "broker": null,
+     "entry": 31.62,
+     "stop": null,
+     "targets": [
+      31.76
+     ],
+     "supports": [
+      31.34
+     ]
+    }
+   ]
   }
  }
 }
