@@ -1766,3 +1766,8 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - Banks and insurers come without the parent's equity line; where more than 10% of the profit goes to outside owners there is no ROE and no P/B value form (ISCTR; it read 9.8%, the audit's estimate is 10.8 to 12.5%).
 - Factor backtest on the same inputs, Q5-Q1 a year (NW t): composite 28.6% (1.92) to 30.8% (2.05), sector-neutral 36.2% (2.78) to 35.9% (2.80), value 13.3% (0.99) to 13.9% (1.04), quality 10.6% (1.10) to 13.6% (1.38). No factor changes its class.
 - Next, in order: Saturday 26 December price-history check; the parent's equity of banks from the source (ISCTR, VAKBN, HALKB, SKBNK, GARAN); accruals and Piotroski compare the group's cash flow with the parent's profit (signal differs at ODAS, PATEK, SANEL, TMPOL, ULKER); free cash flow yield divides the group's cash flow by the parent's market value (AEFES 37%); an enterprise value near zero gives a meaningless yield (ULUUN 189%).
+
+## Round 2026-12-25 18:21 UTC (scheduled; failed close run)
+- Health: the BIST run of 16:51 UTC collected and committed the 25 December close, then stopped before publishing: `live-update.cjs` expected "344,00" where the page writes "344" (THYAO 337.25 x 1.02 is a whole number). Data were fine; every later run on the same close would have failed too. ABD: no failed run.
+- Fixed: the test formats the expected price as the page does and matches the whole number. Checked with closes of 337.25, 100, 50.5, 337.3 and 1,500.75, and it still fails when the page does not follow the quote. The release publishes the 25 December close.
+- Next: as in the 15:21 UTC round (Saturday price-history check, then the parent's equity of banks).

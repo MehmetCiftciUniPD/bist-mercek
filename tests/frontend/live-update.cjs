@@ -37,10 +37,12 @@ module.exports = async (browser, BASE, fail) => {
   const st = await p.evaluate(() => ({ kept: window.__box.isConnected, lane: window.__lane.isConnected, typed: document.getElementById('alarmPrice').value, at: window.__list.scrollTop,
     days: [...document.querySelectorAll('#priceBox .seg button')].some(b => b.dataset.span === 'g'),
     row: document.querySelector('#register tr[data-c="THYAO"]').innerText, tape: document.querySelector('#tape a[href="#THYAO"]')?.innerText || '' }));
-  const now = await quote(), want = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(px.THYAO * 1.02);
-  if (now === before || !now.includes(want)) fail(`live prices: company file did not follow the poll ("${now}", want ${want})`);
-  if (!st.row.includes(want)) fail(`live prices: list row did not follow the poll ("${st.row.slice(0, 90)}", want ${want})`);
-  if (st.tape && !st.tape.includes(want)) fail(`live prices: ticker did not follow the poll ("${st.tape}")`);
+  const now = await quote(), want = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(px.THYAO * 1.02);
+  // The page writes 344 for 344,00 (N2): same format here, and the whole number only, so 344 does not match 344,50.
+  const shows = t => new RegExp(`(^|[^\\d.,])${want.replace(/[.]/g, '\\.')}(?![\\d]|[.,]\\d)`).test(t);
+  if (now === before || !shows(now)) fail(`live prices: company file did not follow the poll ("${now}", want ${want})`);
+  if (!shows(st.row)) fail(`live prices: list row did not follow the poll ("${st.row.slice(0, 90)}", want ${want})`);
+  if (st.tape && !shows(st.tape)) fail(`live prices: ticker did not follow the poll ("${st.tape}")`);
   if (!st.kept || st.typed !== '123') fail('live prices: a poll rebuilt the open company file (typed alarm lost)');
   if (!st.lane) fail('live prices: a poll restarted the ticker');
   if (list > 1000 && Math.abs(st.at - list) > 60) fail(`live prices: a poll moved the list (${list} -> ${st.at})`);
