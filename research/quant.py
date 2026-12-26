@@ -13,7 +13,7 @@ multi-year statements (data/history.json) and today's quotes
    size (smaller = higher), short-term reversal (last month's losers higher),
    a composite of momentum, value, quality and low volatility, and the same
    composite with value and quality ranked within each sector.
-3. Factor backtests: every 4 weeks the universe is sorted into quintiles on
+3. Factor backtests (four schedules, one starting each week; see combine): every 4 weeks the universe is sorted into quintiles on
    each factor, equal-weighted, held 4 weeks. Statements are used only after
    they would have been published (annual: from 1 April of the next year,
    9-month: from 15 November, 6-month: from 1 September). Market value in the
@@ -297,8 +297,8 @@ def scores(vals, sector=None):
     return out
 
 
-def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, buyable=None, sell=None, mark=None):
-    """Quintile portfolios per factor, rebalanced every STEP weeks.
+def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, buyable=None, sell=None, mark=None, offset=0):
+    """Quintile portfolios per factor, rebalanced every STEP weeks, the first time `offset` weeks after the start.
 
     `fill(code, day)` gives the close of the first session after `day` (scores
     use the week's close, trades happen at the next session); without the
@@ -319,7 +319,7 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, 
     buys = [0, 0]   # rejected, attempted (new holdings of every factor quintile)
     sells = [0, 0, 0]   # delayed, attempted, unsold (holdings leaving a factor quintile)
     universe_curve, bench_curve, dates, counts = [1.0], [1.0], [], []
-    start = MIN_HISTORY
+    start = MIN_HISTORY + offset
     for i in range(start, len(grid) - STEP, STEP):
         vals = factor_values(i, codes, px, grid, rows_of, shares, adv)
         if len(vals) < 50:
@@ -403,18 +403,67 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, 
             'spread': {'meanPerPeriod': round(mean, 4), 'annual': round((1 + mean) ** (52 / STEP) - 1, 4), 'tstat': round(tstat, 2) if tstat else None,
                        'tNW': round(nw, 2) if nw is not None else None, 'p': inference.p_two_sided(nw),
                        'hitVsXu100': round(beat / len(spread), 3) if spread else None,
-                       'halves': halves(spread, dates[1:]), '_net': net_spread(net[f][5], net[f][1])}}
-    tested = [v['spread'] for v in result['factors'].values() if v['spread'].get('p') is not None]
-    for sp, q in zip(tested, inference.benjamini_hochberg([sp['p'] for sp in tested])):
-        sp['q'], sp['p'] = round(q, 4), round(sp['p'], 4)
-    classify([v['spread'] for v in result['factors'].values()])
-    for v in result['factors'].values():
-        v['spread'].pop('_net', None)
-    result['hypotheses'] = len(tested)
+                       'halves': halves(spread, dates[1:]), '_net': net_spread(net[f][5], net[f][1]), '_series': list(zip(dates[1:], spread))}}
+    judge(result)
     result['rejectedBuys'] = round(buys[0] / buys[1], 4) if buys[1] else None
     result['delayedSells'] = round(sells[0] / sells[1], 4) if sells[1] else None
     result['unsoldSells'] = sells[2]
     return result
+
+
+def judge(result):
+    """BH q over the factors and the research class of each spread."""
+    tested = [v['spread'] for v in result['factors'].values() if v['spread'].get('p') is not None]
+    for sp, q in zip(tested, inference.benjamini_hochberg([sp['p'] for sp in tested])):
+        sp['q'], sp['p'] = round(q, 4), round(sp['p'], 4)
+    classify([v['spread'] for v in result['factors'].values()])
+    result['hypotheses'] = len(tested)
+
+
+def average(values, digits=4):
+    values = [v for v in values if v is not None]
+    return round(statistics.fmean(values), digits) if values else None
+
+
+def combine(runs, shown):
+    """One result from the STEP possible 4-week schedules (a rebalance in week 1, 2, 3 or 4).
+
+    The price window moves a week every Saturday, so a single schedule was another one each week, and the choice decided
+    the result (2026-12-26: reversal -13.9% a year, exploratory, to -25.6%, "in-sample tested"). Table figures are the
+    mean over the schedules; the spread is tested on the periods of all of them in order of time, with standard
+    errors for their overlap (stats.overlap_t). `phases` lists the yearly spread of each schedule. Curves are those of `runs[shown]`."""
+    out = runs[shown]
+    mean_of = lambda pick, digits=4: average([pick(r) for r in runs], digits)
+    for name in ('universe', 'xu100'):
+        for k in ('total', 'cagr', 'cagrUsd', 'vol', 'maxDD'):
+            out[name][k] = mean_of(lambda r: r[name][k])
+    for f, v in out['factors'].items():
+        spreads = [r['factors'][f]['spread'] for r in runs]
+        pooled = sorted(x for sp in spreads for x in sp['_series'])
+        ends, spread = [d for d, _ in pooled], [x for _, x in pooled]
+        for q, row in v['quintiles'].items():
+            for k in ('total', 'cagr', 'cagrUsd', 'vol', 'maxDD'):
+                row[k] = mean_of(lambda r: r['factors'][f]['quintiles'][q][k])
+            row['net'] = {k: mean_of(lambda r: r['factors'][f]['quintiles'][q]['net'][k]) for k in ('cagr', 'cagrUsd', 'total')}
+        v['turnover'] = mean_of(lambda r: r['factors'][f]['turnover'], 3)
+        mean = statistics.fmean(spread) if spread else 0
+        nw = inference.overlap_t(spread, STEP)
+        v['spread'] = {'meanPerPeriod': round(mean, 4), 'annual': round((1 + mean) ** (52 / STEP) - 1, 4),
+                       'tNW': round(nw, 2) if nw is not None else None, 'p': inference.p_two_sided(nw),
+                       'phases': [sp['annual'] for sp in spreads], 'hitVsXu100': average([sp['hitVsXu100'] for sp in spreads], 3),
+                       'halves': halves(spread, ends, overlap=len(runs)),
+                       '_net': average([sp['_net'] for sp in spreads], 6)}
+    judge(out)
+    for k in ('rejectedBuys', 'delayedSells'):
+        out[k] = mean_of(lambda r: r[k])
+    out['unsoldSells'] = max(r['unsoldSells'] for r in runs)
+    out['schedules'] = len(runs)
+    return out
+
+
+def shown_schedule(grid):
+    """Offset whose rebalance weeks stay the same calendar weeks while the price window moves."""
+    return next(o for o in range(STEP) if grid[MIN_HISTORY + o] // 7 % STEP == 0)
 
 
 def executor(daily):
@@ -499,13 +548,14 @@ def exit_return(held, members, sell, when, counts):
 SPLIT_DAY = date(2025, 1, 1)
 
 
-def halves(spread, ends):
-    """Q5-Q1 spread per period split at 2025 (period dated by its end): mean and NW t of each half."""
+def halves(spread, ends, overlap=1):
+    """Q5-Q1 spread per period split at 2025 (period dated by its end): mean and HAC t of each half. `periods` counts
+    separate holding periods: `overlap` schedules cover the same time."""
     out = {}
     for name, part in (('before2025', [x for x, d in zip(spread, ends) if day(d) < SPLIT_DAY]),
                        ('from2025', [x for x, d in zip(spread, ends) if day(d) >= SPLIT_DAY])):
-        t = inference.newey_west_t(part, lags=1) if len(part) >= 8 else None
-        out[name] = {'periods': len(part), 'mean': round(statistics.fmean(part), 4) if part else None,
+        t = (inference.overlap_t(part, overlap) if overlap > 1 else inference.newey_west_t(part, lags=1)) if len(part) >= 8 * overlap else None
+        out[name] = {'periods': len(part) // overlap, 'mean': round(statistics.fmean(part), 4) if part else None,
                      't': round(t, 2) if t is not None else None}
     return out
 
@@ -612,7 +662,10 @@ def main():
         pit = point_in_time.Shares(point_in_time.Availability(), current=listed, unit=1e6)   # own counters
         index_div = dividends.index_yield(daily, lambda c, d: pit.value(c, d) or listed.get(c))
         xu_bt = [x * f if x else x for x, f in zip(xu, dividends.total_return_factor(grid, index_div))]
-    bt = backtest(grid, px, codes, rows_of, shares, xu_bt, usd, sector, adv, fill, buyable, sell, mark)
+    runs = [backtest(grid, px, codes, rows_of, shares, xu_bt, usd, sector, adv, fill, buyable, sell, mark, offset) for offset in range(STEP)]
+    bt = combine(runs, shown_schedule(grid))
+    for v in bt['factors'].values():
+        v['spread'].pop('_net', None)
     if index_div is not None:
         bt['benchmark'] = {'name': 'XU100 + tahmini temettü', **dividends.index_summary(index_div)}
     bt['entry'] = 'ertesi seans kapanışı (günlük veri)' if fill else 'haftalık kapanış (günlük veri yok)'
@@ -620,7 +673,7 @@ def main():
     meta = contract.envelope('BIST', as_of=day(now_grid[-1]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'risk': len(risk), 'scores': len(today), 'backtestYears': bt.get('years')},
                              validation='passed' if len(risk) >= 400 and (bt.get('years') or 0) >= 3 else 'partial',
-                             methodology='quant@12',
+                             methodology='quant@13',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.',
                                           'Elde tutma getirileri brüt nakit temettü dahildir; XU100\'e tahmini temettü eklenir (en büyük 100 hisse), Borsa İstanbul getiri endeksi değildir.'])
@@ -630,7 +683,7 @@ def main():
     print(f"risk {len(risk)} · skor {len(today)} · test {bt['years']} yıl, ortalama {bt['avgStocks']} hisse")
     for f, v in bt['factors'].items():
         q = v['quintiles']
-        print(f"{f:11s} Q5 yıllık {q[5]['cagr']:+.1%} net {q[5]['net']['cagr']:+.1%} ({q[5]['cagrUsd']:+.1%} $) devir {v['turnover']} · Q1 {q[1]['cagr']:+.1%} · fark yıllık {v['spread']['annual']:+.1%} t={v['spread']['tstat']} · XU100'ü geçme {v['spread']['hitVsXu100']:.0%}")
+        print(f"{f:11s} Q5 yıllık {q[5]['cagr']:+.1%} net {q[5]['net']['cagr']:+.1%} ({q[5]['cagrUsd']:+.1%} $) devir {v['turnover']} · Q1 {q[1]['cagr']:+.1%} · fark yıllık {v['spread']['annual']:+.1%} ({min(v['spread']['phases']):+.1%}..{max(v['spread']['phases']):+.1%}) t={v['spread']['tNW']} {v['spread']['class']} · XU100'ü geçme {v['spread']['hitVsXu100']:.0%}")
     print(f"XU100 {bt['xu100']['cagr']:+.1%} ({bt['xu100']['cagrUsd']:+.1%} $) · eşit ağırlıklı evren {bt['universe']['cagr']:+.1%}")
 
 

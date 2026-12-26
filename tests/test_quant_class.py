@@ -81,3 +81,30 @@ def test_a_holding_halted_at_the_next_rebalance_stays_and_is_valued_at_its_next_
     # first period (liquidity cut keeps 56, Q5 = 12): 11 holdings at +10% and the halted one valued at 9 (-10%)
     assert abs(q5[1] - (1 + (11 * 0.10 - 0.10) / 12)) < 1e-4   # curve rounded to 4 places
     assert halted not in seen               # still ranked in Q5 on day 14: kept, not sold
+
+
+def test_schedules_are_pooled_and_the_shown_one_stays(research):
+    qt, st = research('quant'), research('stats')
+    week = lambda n: 7 * (2800 + n) + 1
+    grid = [week(n) for n in range(80)]
+    kept = lambda g: g[qt.MIN_HISTORY + qt.shown_schedule(g)] // 7 % qt.STEP
+    assert kept(grid) == kept(grid[1:]) == kept(grid[2:]) == 0            # the window moves, the calendar weeks do not
+
+    def run(k):
+        stats = {x: 0.1 * k for x in ('total', 'cagr', 'cagrUsd', 'vol', 'maxDD')}
+        series = [(19000 + 7 * (4 * i + k), 0.01 * (k + 1) + 0.02 * (-1) ** (i // 2)) for i in range(12)]
+        spread = {'annual': 0.1 * k, 'hitVsXu100': 0.5, '_net': 0.01, '_series': series, 'p': 0.5,
+                  'halves': {'before2025': {}, 'from2025': {}}}
+        return {'universe': dict(stats), 'xu100': dict(stats), 'rejectedBuys': 0.1 * k, 'delayedSells': 0.0, 'unsoldSells': k,
+                'factors': {'value': {'quintiles': {q: {**stats, 'curve': [k], 'net': dict(stats)} for q in range(1, 6)}, 'turnover': 0.2, 'spread': spread}}}
+
+    out = qt.combine([run(k) for k in range(4)], 2)
+    f = out['factors']['value']
+    assert f['quintiles'][5]['curve'] == [2] and f['quintiles'][5]['cagr'] == 0.15 and out['schedules'] == 4
+    assert f['spread']['meanPerPeriod'] == 0.025 and f['spread']['phases'] == [0.0, 0.1, 0.2, 0.30000000000000004]
+    assert f['spread']['halves']['before2025']['periods'] == 12             # 48 overlapping values are 12 separate periods
+    assert '_series' not in f['spread'] and 'q' in f['spread']
+    # Repeating every return four times (full overlap) must not look like four times the evidence.
+    base = [0.02, -0.01, 0.03, 0.0, 0.015, -0.02, 0.04, 0.01, -0.005, 0.02, 0.0, 0.03]
+    dense = [x for x in base for _ in range(4)]
+    assert abs(st.overlap_t(dense, 4)) < 0.7 * abs(st.newey_west_t(dense, lags=1)) and st.overlap_t(base[:5], 4) is None

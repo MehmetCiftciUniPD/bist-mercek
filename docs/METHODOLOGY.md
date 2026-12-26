@@ -234,7 +234,11 @@ bridged and start at the last flag. The 52-week high and low are weekly closes o
   it replaces or follows the last weekly bar, after the weekly closes are put on the daily split scale (`to_latest_close`;
   no score when two recent weeks do not give one scale). `asOf` is that session, `weeklyAsOf` the last weekly bar. Quintile portfolios use the
   statements available at each date and next-session fills; periods without fills are skipped,
-  never filled with zero.
+  never filled with zero. Since quant@13 the test runs on all four 4-week schedules (first rebalance in week 1, 2, 3 or 4): the
+  price window moves a week every Saturday, so the single schedule used before was a different one each week. Table figures are
+  means over the schedules, the curves show one whose calendar weeks stay fixed, and the Q5-Q1 spread is tested on the periods of
+  all four in order of time. They overlap by up to three weeks; `stats.overlap_t` counts that overlap in full (trapezoid kernel).
+  On pure chance it calls 7.1% significant at the 5% level (one schedule: 6.7%), so borderline q values are slightly optimistic.
 - **Event study** (`event-study.py`). Market-adjusted abnormal return = the stock's return minus
   the equal-weighted market return. Day 0 is the announcement's session if it was published
   before 18:00, otherwise the next session.

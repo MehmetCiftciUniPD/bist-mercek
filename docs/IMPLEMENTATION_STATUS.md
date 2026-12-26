@@ -1793,3 +1793,10 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - Affected: PSDTC and ULUUN lose yield and rank, PRZMA (negative) gets the note; 448 of 453 ranked. Greenblatt screen: ULUUN out, GSDHO in. The quarter is an assumption; the next company above it is BNTAS (29%).
 - Next, in order: Saturday price-history check; ABD: the same floor, and Yahoo's Minority Interest row (PAGP, XE).
 - The night run started 30 seconds before this release and wrote scorecard and screens back with the old code (04:56 UTC). Recomputed and released again. The save step of `analyses.yml` now reruns scorecard, quant and screens when their code changed on `main` during the run (tried in a scratch repository, with and without such a change; not yet seen in a real run).
+
+## Round 2026-12-26 09:21 UTC (scheduled; Saturday price check, factor test on four schedules)
+- Health: Saturday run ended well (09:28 UTC), 38 of 38 checks ok. Weekly prices: 604 series, none lost, no earlier close changed, last closes (25 December) equal the quotes for all, the 44 bridges and 4 cuts as before.
+- Found: the factor test rebalanced every 4 weeks from the start of a window that moves a week each Saturday, so every week it was another of four schedules. Reversal went from -13.9% (t -1.54) to -25.6% (-2.81) with one week of new data, and three classes changed.
+- quant@13: all four schedules, `combine`; test on their pooled periods with `stats.overlap_t`. The same two weeks now give -20.3% and -20.2%; no factor's yearly spread moves more than 1 point. Today: composite 27.9% (t 1.84, q 0.18), sector-neutral 32.6% (2.49, 0.051), reversal -20.2% (-2.69, 0.051), quality 13.0% (1.26), value 10.8% (0.76). A class can still flip where q is next to 0.05 (reversal 0.043 to 0.051).
+- ABD, the same round: scorecard@12, ROE without discontinued operations in the note (release 20261226-092634).
+- Next, in order: the same schedule question in `signal-lab.py`, walk-forward (`walkforward.js`); free cash flow of a sold business in ABD's yields.

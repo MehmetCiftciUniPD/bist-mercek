@@ -30,6 +30,25 @@ def newey_west_t(x, lags=1):
     return m / math.sqrt(s / n)
 
 
+def overlap_t(x, overlap):
+    """t-statistic of the mean of returns over `overlap` steps that start at every step.
+
+    The `overlap` - 1 neighbours share part of the holding period, so their covariance counts in full; the next `overlap`
+    lags fade to zero (trapezoid kernel). On 203 weeks of pure chance it calls 7.1% significant at 5%, Bartlett weights
+    over the same 7 lags 9.5% and one schedule of separate periods 6.7% (2026-12-26, 4,000 runs)."""
+    x = [float(v) for v in x if v is not None and math.isfinite(v)]
+    n = len(x)
+    if n < 3 * overlap:
+        return None
+    m = sum(x) / n
+    e = [v - m for v in x]
+    s = sum(v * v for v in e) / n
+    for k in range(1, min(2 * overlap - 1, n - 1) + 1):
+        w = 1.0 if k < overlap else 1 - (k - overlap + 1) / (overlap + 1)
+        s += 2 * w * sum(e[i] * e[i - k] for i in range(k, n)) / n
+    return m / math.sqrt(s / n) if s > 0 else None
+
+
 def p_two_sided(t):
     return None if t is None else math.erfc(abs(t) / math.sqrt(2))
 
