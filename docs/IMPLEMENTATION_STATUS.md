@@ -1779,3 +1779,10 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - Return on equity: ISCTR blank to 11.8%, VAKBN 17.5% to 18.4%, SKBNK 16.1% to 17.9%, HALKB 13.3% to 14.1%, TSKB 21.1% to 21.4%, GARAN 24.7% to 24.8%. The other 11 are unchanged.
 - Checked: the parent's equity equals Yahoo's within 1 million TL in all 23 periods both have (six banks). Factor backtest, Q5-Q1 a year (NW t): composite 30.8% (2.05) to 31.1% (2.09), value 13.9% (1.04) to 13.8% (1.03), quality 13.6% (1.38) to 12.7% (1.28); no class changes.
 - Next, in order: Saturday price-history check; accruals and Piotroski on the group's profit; free cash flow yield with outside owners; enterprise value near zero (ULUUN).
+
+## Round 2026-12-26 00:21 UTC (scheduled; accruals, Piotroski and cash flow yield with outside owners)
+- Health: no failed run in either repository, 38 of 38 BIST checks ok. The Saturday price refresh has not run yet (05:07 UTC).
+- Return on assets, accruals, Piotroski and Beneish compared the whole group's assets and cash flow with the parent's profit only; they now use the group's (`statement_basis.group_income`). Free cash flow yield divided the group's cash flow by the parent's market value; the outside owners' book value is now in the denominator. scorecard@5, quant@12, screens@12.
+- F-Score moves by one point at 14 of 453 companies (TRENJ 7 to 6, ULKER 6 to 5, ODAS 2 to 3). Cash flow yield moves by more than a point at 58 (AEFES 37.1% to 14.3%). ISCTR's return on assets 0.9% to 1.3%.
+- Backtests on the same inputs got weaker: Q5-Q1 a year (NW t) composite 31.1% (2.09) to 30.1% (2.01), sector-neutral 36.3% (2.80) to 34.5% (2.69), quality 12.7% (1.28) to 10.7% (1.15); the Piotroski screen's monthly excess 0.46 to 0.33 points. No class changes.
+- Next, in order: Saturday price-history check; the same cash flow yield on ABD (`scorecard.py` divides by the market value alone); enterprise value near zero (ULUUN, yield 189%).

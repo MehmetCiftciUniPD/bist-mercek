@@ -71,3 +71,12 @@ def test_banks_parent_equity_comes_from_the_minority_line(research):
     assert record['values']['parentEquity'] == [None, 83.0]
     assert store.fill(record, '2026/9', {**values, 'parentEquity': 1.0}, ('parentEquity',)) == []   # stored values stay
     assert store.fill(record, '2025/12', values, ('parentEquity',)) == [] and store.fill(record, '2024/12', values, ('parentEquity',)) == []
+
+
+def test_return_on_assets_and_accruals_use_the_groups_profit(scorecard, research):
+    sb = research('statement_basis')
+    assert sb.group_income({'netIncome': 20.0, 'groupNetIncome': 60.0}) == 60.0 and sb.group_income({'netIncome': 20.0}) == 20.0
+    assert sb.group_income({}) is None
+    now = period(scorecard, assets=1000.0, netIncome=20.0, groupNetIncome=60.0, ocf=40.0)
+    items = {i['k']: i for i in scorecard.piotroski(now, period(scorecard, assets=1000.0, netIncome=50.0, groupNetIncome=50.0))['items']}
+    assert items['roa']['a'] == 0.06 and items['droa']['pass'] is True and items['accrual']['pass'] is False   # 40 of cash, 60 of profit

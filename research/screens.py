@@ -328,8 +328,9 @@ def piotroski(a, b):
     A reported zero counts as zero; a missing line makes the score unknown
     instead of silently passing or failing a test.
     """
-    need = {k: (g(a, k), g(b, k)) for k in ('assets', 'netIncome', 'longDebt', 'currentAssets',
+    need = {k: (g(a, k), g(b, k)) for k in ('assets', 'longDebt', 'currentAssets',
                                               'currentLiabilities', 'grossProfit', 'revenue')}
+    need['netIncome'] = (statement_basis.group_income(a), statement_basis.group_income(b))
     cfo, issued = g(a, 'ocf'), g(a, 'capitalIncrease')
     if cfo is None or issued is None or any(x is None for pair in need.values() for x in pair):
         return None
@@ -357,6 +358,7 @@ def fundamentals(rows, when, mcap):
     latest = known[-1][2]
     out = {}
     ta, ni, cfo = g(a, 'assets'), g(a, 'netIncome'), g(a, 'ocf')
+    group = statement_basis.group_income(a)   # assets and cash flow are the whole group's
     if not ta or ta <= 0:
         return out
     eq = statement_basis.owners_equity(latest)   # the market value and net income are the parent's shareholders' too
@@ -387,7 +389,7 @@ def fundamentals(rows, when, mcap):
             sga0 = sga(b)
             sgai = (sga1 / s1) / (sga0 / s0)
             lvgi = ((a['currentLiabilities'] + a['noncurrentLiabilities']) / ta) / ((b['currentLiabilities'] + b['noncurrentLiabilities']) / tb)
-            tata = (ni - cfo) / ta   # TypeError (skipped) when either is unknown
+            tata = (group - cfo) / ta   # TypeError (skipped) when either is unknown
             # SGI enters later relative to the market median: in high inflation
             # nominal sales growth alone would push a third of BIST over the line.
             rest = -4.84 + 0.92 * dsri + 0.528 * gmi + 0.404 * aqi + 0.115 * depi - 0.172 * sgai + 4.679 * tata - 0.327 * lvgi
@@ -409,8 +411,8 @@ def fundamentals(rows, when, mcap):
         pass
     if g(a, 'grossProfit') is not None:
         out['gp'] = a['grossProfit'] / ta
-    if ni is not None and cfo is not None:
-        out['acc'] = (ni - cfo) / ta
+    if group is not None and cfo is not None:
+        out['acc'] = (group - cfo) / ta
     if g(a, 'capitalIncrease') is not None:
         out['issue'] = a['capitalIncrease'] / ta
     if mcap and ebit is not None and debt is not None and cash is not None and g(a, 'currentAssets') is not None \
@@ -762,7 +764,7 @@ def main():
     meta = contract.envelope('BIST', as_of=(EPOCH + timedelta(days=last_day)), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'screens': len(out), 'tested': len(tested), 'universe': len(liquid or [])},
                              validation='passed' if len(tested) == sum(1 for x in out if x['bt']) and tested else 'partial',
-                             methodology='screens@11',
+                             methodology='screens@12',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Mali tablolar KAP ilk yayımından bir gün sonra kullanılır; 2021 öncesi tarih tahminidir.',
                                           'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).',

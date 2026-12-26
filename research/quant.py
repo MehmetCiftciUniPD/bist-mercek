@@ -180,7 +180,7 @@ def fundamentals_at(rows, when):
     out = {'equity': statement_basis.owners_equity(latest)}
     if annual:
         a = annual[-1][2]
-        out.update(ni=a.get('netIncome'), ocf=a.get('ocf'), assets=a.get('assets'), equityA=statement_basis.owners_equity(a))
+        out.update(ni=a.get('netIncome'), group=statement_basis.group_income(a), ocf=a.get('ocf'), assets=a.get('assets'), equityA=statement_basis.owners_equity(a))
     return out
 
 
@@ -218,8 +218,8 @@ def factor_values(i, codes, px, grid, rows_of, shares, adv=None):
                 v['ep'] = f['ni'] / mcap
             if f.get('ni') is not None and f.get('equityA') and f['equityA'] > 0:
                 v['roe'] = f['ni'] / f['equityA']
-            if f.get('ni') is not None and f.get('ocf') is not None and f.get('assets'):
-                v['accrual'] = (f['ocf'] - f['ni']) / f['assets']     # cash earnings above book earnings = higher quality
+            if f.get('group') is not None and f.get('ocf') is not None and f.get('assets'):
+                v['accrual'] = (f['ocf'] - f['group']) / f['assets']     # cash earnings above book earnings = higher quality
         vals[code] = v
     return vals
 
@@ -620,7 +620,7 @@ def main():
     meta = contract.envelope('BIST', as_of=day(now_grid[-1]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'risk': len(risk), 'scores': len(today), 'backtestYears': bt.get('years')},
                              validation='passed' if len(risk) >= 400 and (bt.get('years') or 0) >= 3 else 'partial',
-                             methodology='quant@11',
+                             methodology='quant@12',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.',
                                           'Elde tutma getirileri brüt nakit temettü dahildir; XU100\'e tahmini temettü eklenir (en büyük 100 hisse), Borsa İstanbul getiri endeksi değildir.'])

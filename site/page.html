@@ -3780,7 +3780,7 @@ function riskHtml(r) {
 // --- Fundamental scorecard --------------------------------------------------
 const REPORT_URL = 'https://github.com/MehmetCiftciUniPD/bist-mercek/blob/main/reports/Temel%20analiz%20skor%20kart%C4%B1%20y%C3%B6ntemleri.md';
 const F_ITEMS = {
-  roa: ['Aktif kârlılığı pozitif', 'Net kâr / toplam varlık > 0', pct100],
+  roa: ['Aktif kârlılığı pozitif', 'Net kâr (toplam) / toplam varlık > 0', pct100],
   cfo: ['İşletme nakit akışı pozitif', 'İşletme nakit akışı / toplam varlık > 0', pct100],
   droa: ['Aktif kârlılığı arttı', 'Bu yılın oranı öncekinden yüksek', pct100],
   accrual: ['Kâr nakde dayanıyor', 'Nakit akışı oranı aktif kârlılığından yüksek', pct100],
@@ -3831,7 +3831,7 @@ function scoreHtml(r) {
       ${tile('Net borç / FAVÖK', has(lev.ratio) ? N2.format(lev.ratio) + '×' : '—', levBand, 'Bantlar gayriresmî pratik kuraldır')}
       ${tile('Greenblatt sırası', m.rank ? `${m.rank} / ${m.of}` : '—', m.rank ? pill(m.rank <= m.of * 0.2 ? 'good' : '', m.rank <= m.of * 0.2 ? '▲ İlk %20' : `İlk %${Math.ceil(m.rank / m.of * 100)}`) : '', 'Kazanç verimi + sermaye getirisi')}
       ${tile('ROIC', has(sc.roic) ? pct100(sc.roic) : '—', sc.roic != null && sc.roic > 0.15 ? pill('good', '▲ Yüksek getiri') : '', sc.roicTax === 'statutory' ? 'NOPAT / yatırılan sermaye; vergi oranı okunamadığı için %25 yasal oran kullanıldı' : 'NOPAT / yatırılan sermaye (özkaynak + finansal borç − nakit)')}
-      ${tile('Serbest nakit akışı verimi', has(sc.fcfYield) ? pct100(sc.fcfYield) : '—', '', 'Yıllığa çevrilmiş serbest nakit akışı ÷ güncel piyasa değeri')}
+      ${tile('Serbest nakit akışı verimi', has(sc.fcfYield) ? pct100(sc.fcfYield) : '—', '', 'Yıllığa çevrilmiş serbest nakit akışı ÷ (güncel piyasa değeri + dış ortakların payı)')}
     </div>`;
     if (f?.items) {
       html += `<h3>Piotroski F-Skor: ${f.score} / ${f.n}</h3><div class="scroll"><table class="ledger"><thead><tr><th>Ölçüt</th><th>${esc(periodLabel(sc.year))}</th><th>${esc(periodLabel(sc.prev))}</th><th class="l">Sonuç</th></tr></thead><tbody>${f.items.map(i => {

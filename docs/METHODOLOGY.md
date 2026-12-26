@@ -62,6 +62,8 @@ Return on equity (score card, statements tab, valuation form, factor model) is t
 İş Yatırım's minority line (`history.py`; equal to Yahoo's figure in 23 of 23 periods of six banks). A table without that line has no ratio
 where more than 10% of the profit goes to outside owners. Enterprise value (Greenblatt, screens) and the DCF count the outside owners of
 subsidiaries at book value (`outside_owners`): EBIT, cash flow and debt are the whole group's. EV/EBITDA is İş Yatırım's own.
+Return on assets, accruals, Piotroski and Beneish use the group's net income (`group_income`), as assets and cash flow are the group's.
+Free cash flow yield is the group's cash flow over market value plus the outside owners' book value.
 
 ## 2. Point in time
 

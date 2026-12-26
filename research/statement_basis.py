@@ -301,6 +301,13 @@ def outside_owners(values):
     return max(0, total - own) if _num(total) and _num(own) else None
 
 
+def group_income(values):
+    """Net income of the whole group, the counterpart of its assets and cash flow (return on assets, accruals). The parent's
+    share would read the outside owners' profit as cash earnings (AEFES). `netIncome` where the group's line is missing."""
+    group = values.get('groupNetIncome')
+    return group if _num(group) else values.get('netIncome')
+
+
 def trailing_net_income(record):
     """Twelve months of parent net income in the newest period's money, or None when it cannot be built."""
     periods, last = record['periods'], record['periods'][-1]
