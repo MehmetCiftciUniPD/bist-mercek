@@ -84,7 +84,7 @@ def test_a_holding_halted_at_the_next_rebalance_stays_and_is_valued_at_its_next_
 
 
 def test_schedules_are_pooled_and_the_shown_one_stays(research):
-    qt, st = research('quant'), research('stats')
+    qt = research('quant')
     week = lambda n: 7 * (2800 + n) + 1
     grid = [week(n) for n in range(80)]
     kept = lambda g: g[qt.MIN_HISTORY + qt.shown_schedule(g)] // 7 % qt.STEP
@@ -104,7 +104,17 @@ def test_schedules_are_pooled_and_the_shown_one_stays(research):
     assert f['spread']['meanPerPeriod'] == 0.025 and f['spread']['phases'] == [0.0, 0.1, 0.2, 0.30000000000000004]
     assert f['spread']['halves']['before2025']['periods'] == 12             # 48 overlapping values are 12 separate periods
     assert '_series' not in f['spread'] and 'q' in f['spread']
-    # Repeating every return four times (full overlap) must not look like four times the evidence.
-    base = [0.02, -0.01, 0.03, 0.0, 0.015, -0.02, 0.04, 0.01, -0.005, 0.02, 0.0, 0.03]
-    dense = [x for x in base for _ in range(4)]
-    assert abs(st.overlap_t(dense, 4)) < 0.7 * abs(st.newey_west_t(dense, lags=1)) and st.overlap_t(base[:5], 4) is None
+
+
+def test_overlapping_returns_are_not_extra_evidence(research):
+    """Pure chance, 4-week returns starting every week: the plain statistic finds far too much, overlap_t does not."""
+    import random
+    st, rng = research('stats'), random.Random(1)
+    alarms = {'overlap': 0, 'plain': 0}
+    for _ in range(400):
+        weeks = [rng.gauss(0, 1) for _ in range(203)]
+        x = [sum(weeks[i:i + 4]) for i in range(200)]
+        alarms['overlap'] += abs(st.overlap_t(x, 4)) > 1.96
+        alarms['plain'] += abs(st.newey_west_t(x, lags=1)) > 1.96
+    assert alarms['overlap'] < 0.11 * 400 < 0.18 * 400 < alarms['plain']
+    assert st.overlap_t([0.01, -0.02, 0.03, 0.0, 0.01], 4) is None
