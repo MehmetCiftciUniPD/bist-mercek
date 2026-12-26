@@ -40,7 +40,7 @@ redo() {   # script, then the files it writes
     git checkout -q HEAD -- "${files[@]}" || true
   fi
 }
-# The order of the workflow; each reads data/ and the run's daily cache (macro-lp also reads FRED). About 90 seconds.
+# The order of the workflow; each reads data/ and the run's daily cache (macro-lp also reads FRED). About three minutes.
 redo validate-sources validation-report.json data-confidence.json
 redo scorecard scorecard.json
 daily="${MERCEK_DAILY:-/tmp/mercek-daily.json.gz}"
