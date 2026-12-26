@@ -80,3 +80,10 @@ def test_return_on_assets_and_accruals_use_the_groups_profit(scorecard, research
     now = period(scorecard, assets=1000.0, netIncome=20.0, groupNetIncome=60.0, ocf=40.0)
     items = {i['k']: i for i in scorecard.piotroski(now, period(scorecard, assets=1000.0, netIncome=50.0, groupNetIncome=50.0))['items']}
     assert items['roa']['a'] == 0.06 and items['droa']['pass'] is True and items['accrual']['pass'] is False   # 40 of cash, 60 of profit
+
+
+def test_enterprise_value_near_zero_is_no_denominator(research):
+    sb = research('statement_basis')
+    assert sb.usable_ev(250.0, 1000.0) == 250.0 and sb.usable_ev(249.0, 1000.0) is None
+    assert sb.usable_ev(-5.0, 1000.0) is None and sb.usable_ev(None, 1000.0) is None and sb.usable_ev(10.0, None) is None
+    assert sb.usable_ev(5000.0, 1000.0) == 5000.0                                          # indebted companies keep theirs

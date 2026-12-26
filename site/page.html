@@ -3844,6 +3844,7 @@ function scoreHtml(r) {
     html += dupontBlock(sc.dupont, sc.months);
     html += `<h3>Değerleme</h3>${valuationTable(sc)}`;
     if (has(m.yield) || has(m.roc)) html += `<div class="snap" style="margin-top:12px"><div><span>Kazanç verimi (FVÖK / firma değeri)</span><b>${has(m.yield) ? pct100(m.yield) : '—'}</b><br><small>sıra ${m.yieldRank ?? '—'} / ${m.of ?? '—'}</small></div><div><span>Sermaye getirisi (FVÖK / yatırılan sermaye)</span><b>${has(m.roc) ? pct100(m.roc) : '—'}</b><br><small>sıra ${m.rocRank ?? '—'} / ${m.of ?? '—'}</small></div><div><span>Brüt kârlılık (brüt kâr / varlık)</span><b>${has(sc.grossProfitability) ? pct100(sc.grossProfitability) : '—'}</b></div></div>`;
+    if (m.netCash) html += '<p class="note">Şirketin nakdi, borcu düşülünce piyasa değerinin dörtte üçünden fazla. Firma değeri çok küçük ya da eksi kaldığı için kazanç verimi anlamlı değildir; oran ve Greenblatt sırası verilmez.</p>';
     html += `<p class="note">Sektör medyanı, aynı sektördeki en az 5 şirketin pozitif çarpanlarından hesaplanır. Kazanç verimi ve serbest nakit akışı veriminde pay son tablo döneminin, payda güncel piyasa değerinin parasıyladır.</p>`;
   } else if (sc.t === 'bank' || sc.t === 'financial') {
     const b = sc.bank || sc.fin || {};

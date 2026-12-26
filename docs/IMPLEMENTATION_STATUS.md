@@ -1786,3 +1786,9 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - F-Score moves by one point at 14 of 453 companies (TRENJ 7 to 6, ULKER 6 to 5, ODAS 2 to 3). Cash flow yield moves by more than a point at 58 (AEFES 37.1% to 14.3%). ISCTR's return on assets 0.9% to 1.3%.
 - Backtests on the same inputs got weaker: Q5-Q1 a year (NW t) composite 31.1% (2.09) to 30.1% (2.01), sector-neutral 36.3% (2.80) to 34.5% (2.69), quality 12.7% (1.28) to 10.7% (1.15); the Piotroski screen's monthly excess 0.46 to 0.33 points. No class changes.
 - Next, in order: Saturday price-history check; the same cash flow yield on ABD (`scorecard.py` divides by the market value alone); enterprise value near zero (ULUUN, yield 189%).
+
+## Round 2026-12-26 03:21 UTC (scheduled; enterprise value near zero)
+- Health: no failed run in either repository, 38 of 38 BIST checks ok. The Saturday price refresh has not run yet (05:07 UTC).
+- EBIT / EV had no floor: PSDTC (enterprise value 1 million TL) showed -3,789%, ULUUN 177% and first place by yield. An enterprise value below a quarter of the owners' value is no denominator now (`statement_basis.usable_ev`), as a negative one already was; the page says why. scorecard@6, screens@13.
+- Affected: PSDTC and ULUUN lose yield and rank, PRZMA (negative) gets the note; 448 of 453 ranked. Greenblatt screen: ULUUN out, GSDHO in. The quarter is an assumption; the next company above it is BNTAS (29%).
+- Next, in order: Saturday price-history check; ABD: the same floor, and Yahoo's Minority Interest row (PAGP, XE).

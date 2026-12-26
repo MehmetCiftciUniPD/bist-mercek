@@ -301,6 +301,16 @@ def outside_owners(values):
     return max(0, total - own) if _num(total) and _num(own) else None
 
 
+# Enterprise value below this part of the owners' value (market value and outside owners) is no denominator: the company is
+# mostly net cash, and a 10% price move changes EBIT / EV by 40% or more (PSDTC: 1 million of 916 showed -3,789%).
+MIN_EV_SHARE = 0.25
+
+
+def usable_ev(ev, owners_value):
+    """`ev` when it can be divided by, else None (also when negative or unknown)."""
+    return ev if _num(ev) and _num(owners_value) and owners_value > 0 and ev >= MIN_EV_SHARE * owners_value else None
+
+
 def group_income(values):
     """Net income of the whole group, the counterpart of its assets and cash flow (return on assets, accruals). The parent's
     share would read the outside owners' profit as cash earnings (AEFES). `netIncome` where the group's line is missing."""

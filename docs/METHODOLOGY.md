@@ -63,6 +63,8 @@ Return on equity (score card, statements tab, valuation form, factor model) is t
 where more than 10% of the profit goes to outside owners. Enterprise value (Greenblatt, screens) and the DCF count the outside owners of
 subsidiaries at book value (`outside_owners`): EBIT, cash flow and debt are the whole group's. EV/EBITDA is İş Yatırım's own.
 Return on assets, accruals, Piotroski and Beneish use the group's net income (`group_income`), as assets and cash flow are the group's.
+EBIT / EV and the Greenblatt rank need an enterprise value of at least a quarter of the owners' value (`usable_ev`, an assumption); below that
+the company is mostly net cash and the ratio jumps with every price move.
 Free cash flow yield is the group's cash flow over market value plus the outside owners' book value.
 
 ## 2. Point in time

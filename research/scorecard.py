@@ -233,12 +233,16 @@ def main():
                            'ratio': r(net_debt / ebitda, 2) if num(net_debt) and num(ebitda) and ebitda > 0 else None}
             # Greenblatt: EBIT / enterprise value and EBIT / (net working capital + net fixed assets).
             latest_debt = add(latest.shortDebt, latest.longDebt, -latest.cash if num(latest.cash) else None)
-            ev = add(cap, latest_debt, statement_basis.outside_owners(latest.values))
+            owners_value = add(cap, statement_basis.outside_owners(latest.values))
+            whole = add(owners_value, latest_debt)
+            ev = statement_basis.usable_ev(whole, owners_value)
             working = add(now.currentAssets, -now.cash if num(now.cash) else None,
                           -now.currentLiabilities if num(now.currentLiabilities) else None, now.shortDebt)
             capital = add(max(working, 0) if num(working) else None, now.ppe)
             ebit = scale(now.operating)
             card['magic'] = {'yield': r(ratio(ebit, ev)), 'roc': r(ratio(ebit, capital))}
+            if num(whole) and ev is None:
+                card['magic']['netCash'] = True   # said on the page: mostly net cash, no yield and no rank
             # Return on invested capital in the common form: EBIT x (1 - tax) / invested capital, the
             # calculation in return_on_capital() above. Greenblatt's roc (net working capital + fixed assets) is
             # a different measure and keeps its own field.
@@ -271,7 +275,7 @@ def main():
                 card['val'][key + 'Median'] = r(median, 2)
                 card['val'][key + 'Peers'] = len(values)
 
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@5', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@6', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
     out = {**meta, 'bases': [list(b) for b in BASES], 'priceDate': market['date'],
            'report': 'reports/Temel analiz skor kartı yöntemleri.md', 'companies': dict(sorted(cards.items()))}
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

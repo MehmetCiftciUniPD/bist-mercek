@@ -417,9 +417,10 @@ def fundamentals(rows, when, mcap):
         out['issue'] = a['capitalIncrease'] / ta
     if mcap and ebit is not None and debt is not None and cash is not None and g(a, 'currentAssets') is not None \
             and g(a, 'currentLiabilities') is not None and g(a, 'cash') is not None and g(a, 'ppe') is not None:
-        ev = mcap + debt - cash + (statement_basis.outside_owners(latest) or 0)   # EBIT is the whole group's
+        owners_value = mcap + (statement_basis.outside_owners(latest) or 0)   # EBIT is the whole group's
+        ev = statement_basis.usable_ev(owners_value + debt - cash, owners_value)
         capital = (a['currentAssets'] - a['currentLiabilities'] - a['cash']) + a['ppe']
-        if ev > 0 and capital > 0:
+        if ev and capital > 0:
             out['ey'], out['roc'] = ebit / ev, ebit / capital
     if mcap and eq and eq > 0:
         out['pb'] = mcap / eq
@@ -764,7 +765,7 @@ def main():
     meta = contract.envelope('BIST', as_of=(EPOCH + timedelta(days=last_day)), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'screens': len(out), 'tested': len(tested), 'universe': len(liquid or [])},
                              validation='passed' if len(tested) == sum(1 for x in out if x['bt']) and tested else 'partial',
-                             methodology='screens@12',
+                             methodology='screens@13',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Mali tablolar KAP ilk yayımından bir gün sonra kullanılır; 2021 öncesi tarih tahminidir.',
                                           'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).',
