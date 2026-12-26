@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-25T20:59+03:00",
+ "generatedAt": "2026-12-26T07:55+03:00",
  "asOf": "2026-12-25",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 2735,
+  "records": 2732,
   "ideas": 100
  },
  "validationStatus": "passed",
@@ -15,33 +15,9 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-25T20:59+03:00",
+ "fetchedAt": "2026-12-26T07:55+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
-  "6b07b40c95131d72027e46e0": {
-   "title": "ANALİZ- Foreks Bülteni (Destek Yatırım)",
-   "broker": "Destek Yatırım",
-   "date": "2026-11-26T07:22",
-   "url": "https://www.foreks.com/haber/detay/6b07b40c95131d72027e46e0/FRKS/tr/analiz-foreks-bulteni-destek-yatirim-26-11-26/",
-   "codes": [],
-   "file": "https://news-files.foreks.com/attachment/2026-11-26/b5587793235b4daabea2d3ab6b28da83_GYQG8dWFTihdtGYa3tW1WWfRl5DWtkXMase5m1ch.pdf"
-  },
-  "6b07b5fc95131d72027e46e9": {
-   "title": "ANALİZ- Temettülerin Endekse Puansal Bazda Etkisi (İnfo Yatırım)",
-   "broker": "İnfo Yatırım",
-   "date": "2026-11-26T07:30",
-   "url": "https://www.foreks.com/haber/detay/6b07b5fc95131d72027e46e9/FRKS/tr/analiz-temettulerin-endekse-puansal-bazda-etkisi-info-yatirim-26-11-26/",
-   "codes": [],
-   "file": null
-  },
-  "6b07bbc495131d72027e4715": {
-   "title": "ANALİZ- Teknik Bülten (Ziraat Yatırım)",
-   "broker": "Ziraat Yatırım",
-   "date": "2026-11-26T07:55",
-   "url": "https://www.foreks.com/haber/detay/6b07bbc495131d72027e4715/FRKS/tr/analiz-teknik-bulten-ziraat-yatirim-26-11-26/",
-   "codes": [],
-   "file": "http://lb.ziraatyatirim.com.tr/eu/c/tq/687AE0E6BE4741B9B49EEB2C4B1880E1/3bb38cd86f850307952fef5905f202cf/?i=25da073187616bcdd725c15e9e172549275e10d9b00797c271fb9a056589d15de2b890363b3622cda3c3c06b8f65f5afeb65b547c7e5f8a489b097e357d9a1fa0b391fba25475cc8cef0041a9aad5d4c13cda32728e25f378ac070b57e615758"
-  },
   "6b07bfd895131d72027e4720": {
    "title": "ANALİZ- Yurt Dışı Sabah Teknik Analiz Bülteni (IKON Menkul)",
    "broker": "İkon Menkul",

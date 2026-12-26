@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-25T20:59+03:00",
+ "generatedAt": "2026-12-26T07:55+03:00",
  "asOf": "2026-12-25",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1904
+  "records": 1907
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@1",
@@ -19113,6 +19113,36 @@
    "summary": "Pay Geri Alım Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1717508",
    "ratio": 1.11
+  },
+  "1717510": {
+   "codes": [
+    "EKIM"
+   ],
+   "kind": "islem",
+   "date": "2026-12-25T21:35",
+   "summary": "25 Aralık 2026 tarihli pay geri alım işlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717510",
+   "ratio": 4.15
+  },
+  "1717512": {
+   "codes": [
+    "KLYPV"
+   ],
+   "kind": "islem",
+   "date": "2026-12-25T22:26",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717512",
+   "ratio": 1.384
+  },
+  "1717513": {
+   "codes": [
+    "BETAE"
+   ],
+   "kind": "islem",
+   "date": "2026-12-25T23:23",
+   "summary": "25.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717513",
+   "ratio": 0.01235
   }
  }
 }

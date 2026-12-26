@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-25T21:01+03:00",
+ "generatedAt": "2026-12-26T07:56+03:00",
  "asOf": "2026-12-25",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,7 +68,7 @@
    }
   ],
   "buybacks": {
-   "notices": 176,
+   "notices": 179,
    "companies": 67
   },
   "fundPurchases": [],
@@ -110,6 +110,6 @@
    ]
   }
  },
- "text": null,
- "model": null
+ "text": "25 Aralık 2026 tarihi Borsa İstanbul özeti:\n\nPiyasa geniş tabanlı ve dengesiz bir görünüm sundu. Yükselen hisse sayısı 298, düşen 282, değişmeyen 49 oldu. Ortanca günlük getiri %0,0 olarak kaldı.\n\nÖne çıkan yükselenlerde ZRGYO ve ESCAR %10,0; SMART, MEDTR ve GUNDG %9,99 getiri gösterdi. Düşenlerde BAHKM ve MERKO -%10,0, VEYAS -%9,99, BARMA -%9,89 ve IDGYO -%9,83 ile yer aldı.\n\nGeri alım bildirimi veren 67 şirkette toplam 179 bildirim gerçekleşti. Tasfiyedeki fonlardan alım işlemi kaydedilmedi. Yönetici ve hakim ortak alımları BALSU, MHRGY, AHSGY, LXGYO, RUZYE, AKSA, EFOR ve ENTRA’da görüldü; satış yapanlar ise MAGEN, LIDER, EREGL, PNLSN ve GLYHO oldu.\n\nCHoCH (yapı değişimi) sinyalleri yükselen yönde AGESA, ARFYE, ASELS, DMRGD, DOHOL, KRPLS, LXGYO, QUICK, RTALB, SELEC ve ULUFA’da; düşen yönde AKSA, KATMR ve QUAGR’da oluştu.",
+ "model": "nvidia/nemotron-3.5-super-vl:free"
 }
