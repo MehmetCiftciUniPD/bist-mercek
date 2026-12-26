@@ -311,9 +311,15 @@ jobs:
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then
+            start=$(git rev-parse HEAD)
             git commit -m "Update market data"
             # main may have moved during the run (another agent's push): replay the data commit on top.
             git pull -q --rebase -X theirs origin main || git rebase --abort
+            # A release during the run changed the calculation: the files above came from the old code, so redo them.
+            if ! git diff --quiet "$start" HEAD -- research/scorecard.py research/quant.py research/screens.py research/statement_basis.py research/statement_store.py; then
+              for s in scorecard quant screens; do python "research/$s.py" && git add "data/$s.json" || git checkout -q -- "data/$s.json"; done
+              git diff --cached --quiet || git commit -m "Recompute scores with the released code"
+            fi
             git push origin HEAD:main
           fi
       - name: Testler (yayın öncesi)
