@@ -1875,7 +1875,7 @@ function plLedoitWolf(X) {
   return { S: S.map((r, i) => r.map((v, j) => (1 - k) * v + (i === j ? k * mu : 0))), shrink: k };
 }
 function plOptimise(mu, C, cap, rf, fast = false) {
-  // fast: fewer frontier points and iterations, for the walk-forward test that refits ~26 times.
+  // fast: fewer frontier points and iterations, for the walk-forward test that refits ~100 times.
   const K = fast ? 0.2 : 1, STEP = fast ? 0.5 : 0.1;
   const n = mu.length, eq = Array(n).fill(1 / n);
   let L = 0; { let v = Array(n).fill(1); for (let i = 0; i < 50; i++) { const u = plMv(C, v), nn = Math.hypot(...u); v = u.map(x => x / nn); L = nn; } }
@@ -1896,21 +1896,26 @@ function plFit(Xe, cap, rf) {
   const C = S.map(r => r.map(v => v * 52)), muRaw = means.map(m => (1 + m) ** 52 - 1), grand = muRaw.reduce((a, b) => a + b, 0) / N;
   return plOptimise(muRaw.map(m => 0.5 * m + 0.5 * grand), C, cap, rf, true).methods;
 }
-// Out-of-sample card: weights chosen on the previous 52 weeks only, held 4 weeks, costs per unit of turnover.
-function plWalkForward(box, X0, rf, MS, ccy) {
+// Out-of-sample card: weights chosen on the previous 52 weeks only, held 4 weeks, costs per unit of turnover;
+// mean of the four possible schedules (walkforward.js), one per task so that the page stays responsive.
+async function plWalkForward(box, X0, rf, MS, ccy) {
   if (!box || typeof WalkForward === 'undefined') return;
   const cost = 0.002;
-  const res = WalkForward.run(X0, Xe => plFit(Xe, PL.cap, rf), { est: 52, hold: 4, cost });
-  if (!res) { box.innerHTML = '<h3>Örneklem dışı sınama</h3><p class="note">Ortak geçmiş 56 haftadan kısa; ileriye yürüyen sınama yapılamadı.</p>'; return; }
-  const st = Object.fromEntries(PL_METHODS.map(([k]) => [k, WalkForward.stats(res.methods[k].returns, rf)]));
-  const to = k => res.methods[k].turnover.slice(1).reduce((a, b) => a + b, 0) / Math.max(res.methods[k].turnover.length - 1, 1);
+  const o = { est: 52, hold: 4, cost }, cap = PL.cap, runs = [];
+  for (let k = 0; k < o.hold && X0.length >= WalkForward.needed(o); k++) {
+    await new Promise(r => setTimeout(r, 0));
+    if (!box.isConnected) return;   // the basket changed meanwhile
+    runs.push(WalkForward.schedule(X0, Xe => plFit(Xe, cap, rf), k, o));
+  }
+  if (!runs.length) { box.innerHTML = `<h3>Örneklem dışı sınama</h3><p class="note">Ortak geçmiş ${WalkForward.needed(o)} haftadan kısa; ileriye yürüyen sınama yapılamadı.</p>`; return; }
+  const st = WalkForward.combine(runs, rf).methods;
   const best = PL_METHODS.map(([k]) => k).filter(k => st[k]?.sharpe != null).sort((a, b) => st[b].sharpe - st[a].sharpe)[0];
   box.innerHTML = `<h3>Örneklem dışı sınama (ileriye yürüyen)</h3>
-    <p class="note" style="margin-top:0">Her 4 haftada bir ağırlıklar yalnızca <b>önceki 52 haftayla</b> seçildi ve sonraki 4 hafta tutuldu (${N0.format(res.rebalances)} yeniden dengeleme, ${N0.format(st.equal?.weeks || 0)} hafta, ${ccy} bazında). Her dengelemede devir başına %${N1.format(cost * 100)} maliyet düşüldü. Yukarıdaki tablo ağırlıkları aynı dönemle seçtiği için iyimserdir; bu tablo o gün bilinebilecek olanla yapılanı gösterir.</p>
+    <p class="note" style="margin-top:0">Her 4 haftada bir ağırlıklar yalnızca <b>önceki 52 haftayla</b> seçildi ve sonraki 4 hafta tutuldu (${N0.format(st.equal.weeks)} hafta, ${ccy} bazında). Hangi haftadan başlandığı sonucu değiştirdiği için sınama, birer hafta arayla başlayan ${runs.length} takvimin hepsiyle yapıldı; sayılar ortalamadır, Sharpe'ın altındaki aralık en düşük ve en yüksek takvimdir. Her dengelemede devir başına %${N1.format(cost * 100)} maliyet düşüldü. Yukarıdaki tablo ağırlıkları aynı dönemle seçtiği için iyimserdir; bu tablo o gün bilinebilecek olanla yapılanı gösterir.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Tablo: örneklem dışı sonuçlar"><table class="ledger"><thead><tr><th class="l">Yöntem</th><th>Yıllık getiri</th><th>Dalgalanma</th><th>Sharpe</th><th>En büyük düşüş</th><th>Ort. devir</th><th>Örneklem içi Sharpe*</th></tr></thead><tbody>
-    ${PL_METHODS.map(([k, t]) => { const x = st[k]; return `<tr><td class="l">${k === best ? `<b>${esc(t)}</b>` : esc(t)}</td><td>${x ? pctCell(x.ann * 100) : DASH}</td><td class="num">${x ? plPct(x.vol) : '—'}</td><td class="num">${x && has(x.sharpe) ? N2.format(x.sharpe) : '—'}</td><td class="num">${x ? plPct(x.mdd) : '—'}</td><td class="num">${plPct(to(k), 0)}</td><td class="num dash">${has(MS[k]?.sharpe) ? N2.format(MS[k].sharpe) : '—'}</td></tr>`; }).join('')}
+    ${PL_METHODS.map(([k, t]) => { const x = st[k]; return `<tr><td class="l">${k === best ? `<b>${esc(t)}</b>` : esc(t)}</td><td>${x ? pctCell(x.ann * 100) : DASH}</td><td class="num">${x ? plPct(x.vol) : '—'}</td><td class="num">${x && has(x.sharpe) ? `${N2.format(x.sharpe)}<br><span class="dash">${N2.format(x.sharpeMin)} … ${N2.format(x.sharpeMax)}</span>` : '—'}</td><td class="num">${x ? plPct(x.mdd) : '—'}</td><td class="num">${plPct(x?.turnover, 0)}</td><td class="num dash">${has(MS[k]?.sharpe) ? N2.format(MS[k].sharpe) : '—'}</td></tr>`; }).join('')}
     </tbody></table></div>
-    <p class="note">*Tüm dönemde, aynı dönemle seçilmiş ağırlıklarla (dönemler farklı: bire bir kıyas değil). Bir yöntemin örneklem içi Sharpe'ı dışarıdakinden çok yüksekse ağırlıkları geçmişe uydurulmuş demektir. Dönem kısa (yaklaşık ${N1.format((st.equal?.weeks || 0) / 52)} yıl); yöntemler arasındaki farklar istatistiksel olarak kesin değildir. Hayatta kalanlar yanlılığı: yalnızca bugün işlem gören hisseler.</p>`;
+    <p class="note">*Tüm dönemde, aynı dönemle seçilmiş ağırlıklarla (dönemler farklı: bire bir kıyas değil).${best ? ` Kalın yazılan yöntem ortalamada en yüksek Sharpe'a sahip; birinci olduğu takvim sayısı ${st[best].best}/${runs.length}.` : ''} Bir yöntemin örneklem içi Sharpe'ı dışarıdakinden çok yüksekse ağırlıkları geçmişe uydurulmuş demektir. Dönem kısa (yaklaşık ${N1.format(st.equal.weeks / 52)} yıl); yöntemler arasındaki farklar istatistiksel olarak kesin değildir. Hayatta kalanlar yanlılığı: yalnızca bugün işlem gören hisseler.</p>`;
 }
 function plTip(svg, W, H, pts, fmt) {
   // Crosshair tooltip for an SVG line chart: pts = [{x, label, rows: [[name, colour, value]]}]
@@ -1989,7 +1994,7 @@ async function renderLabView() {
   plBind(el, presets);
   plScenario($('plScen'), D, idx, X0, opt.methods[PL.method], sel[1]);
   plLocalProjections($('plLP'));
-  // The walk-forward refits ~26 times: after the first paint, so the page does not wait for it.
+  // The walk-forward refits ~100 times: after the first paint, so the page does not wait for it.
   setTimeout(() => plWalkForward($('plWf'), X0, rf, MS, ccy), 30);
   // frontier
   { const W = 520, H = 280, m = { l: 44, r: 12, t: 10, b: 30 };

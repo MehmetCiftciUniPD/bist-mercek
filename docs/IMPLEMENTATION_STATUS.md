@@ -1800,3 +1800,9 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - quant@13: all four schedules, `combine`; test on their pooled periods with `stats.overlap_t`. The same two weeks now give -20.3% and -20.2%; no factor's yearly spread moves more than 1 point. Today: composite 27.9% (t 1.84, q 0.18), sector-neutral 32.6% (2.49, 0.051), reversal -20.2% (-2.69, 0.051), quality 13.0% (1.26), value 10.8% (0.76). A class can still flip where q is next to 0.05 (reversal 0.043 to 0.051).
 - ABD, the same round: scorecard@12, ROE without discontinued operations in the note (release 20261226-092634).
 - Next, in order: the same schedule question in `signal-lab.py`, walk-forward (`walkforward.js`); free cash flow of a sold business in ABD's yields.
+
+## Round 2026-12-26 12:21 UTC (scheduled; portfolio lab on four schedules)
+- Health: both sites' last runs succeeded, 38 of 38 BIST checks ok; the first scheduled ABD run after today's releases kept scorecard@12 and has no problem.
+- `signal-lab.py` groups by calendar month and is not affected by the first-week question. The portfolio lab's walk-forward was: ten large shares in TL, maximum Sharpe 0.61, and 0.41 when the window starts a week later.
+- `walkforward.js`: `schedule` and `combine`, all four schedules scored on the same weeks, entry cost paid by each; the page shows the means and the Sharpe range, one schedule per task (about 0.2 s each for ten shares).
+- Next, in order: free cash flow of a sold business in ABD's yields; whether `crypto_merge.py` can lose detail fields.

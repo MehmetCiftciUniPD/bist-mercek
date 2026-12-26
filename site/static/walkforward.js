@@ -47,7 +47,42 @@
     return { ann, vol, sharpe: vol > 1e-9 ? (ann - rf) / vol : null, mdd, weeks: n };   // no Sharpe without volatility
   }
 
-  const api = { run, stats };
+  // The result depends on the week of the first rebalance, and that week moves with every new week of
+  // data. So the test runs on all `hold` possible schedules (first rebalance 0, 1, … weeks later) and is
+  // scored on the weeks they share. A schedule that was already invested by then still pays its first purchase.
+  // schedule(X, fit, k, opts): one of them; combine(list, rf): means, with the lowest and highest Sharpe
+  // and in how many schedules each method had the best one.
+  const MIN_WEEKS = 8;
+  const needed = ({ est = 52, hold = 4 } = {}) => est + hold - 1 + MIN_WEEKS;
+  function schedule(X, fit, k, { est = 52, hold = 4, cost = 0.002 } = {}) {
+    if (X.length < needed({ est, hold })) return null;
+    const res = run(X.slice(k), fit, { est, hold, cost });
+    const cut = hold - 1 - k;
+    for (const o of Object.values(res.methods)) {
+      o.returns = o.returns.slice(cut);
+      if (cut) o.returns[0] -= o.turnover[0] * cost;
+    }
+    return res;
+  }
+  function combine(list, rf = 0) {
+    const mean = a => { const v = a.filter(x => x != null); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
+    const names = Object.keys(list[0].methods), st = {}, out = {};
+    for (const m of names) st[m] = list.map(r => stats(r.methods[m].returns, rf));
+    for (const m of names) {
+      const sh = st[m].map(x => x && x.sharpe).filter(x => x != null);
+      const later = list.map(r => r.methods[m].turnover.slice(1)).filter(t => t.length);   // without the first purchase
+      out[m] = { sharpeMin: sh.length ? Math.min(...sh) : null, sharpeMax: sh.length ? Math.max(...sh) : null, best: 0,
+        turnover: mean(later.map(mean)), weeks: list[0].methods[m].returns.length };
+      for (const k of ['ann', 'vol', 'sharpe', 'mdd']) out[m][k] = mean(st[m].map(x => x && x[k]));
+    }
+    list.forEach((_, i) => {
+      const ok = names.filter(m => st[m][i] && st[m][i].sharpe != null);
+      if (ok.length) out[ok.reduce((a, b) => (st[b][i].sharpe > st[a][i].sharpe ? b : a))].best++;
+    });
+    return { schedules: list.length, methods: out };
+  }
+
+  const api = { run, stats, schedule, combine, needed };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.WalkForward = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -285,7 +285,10 @@ The optimiser's weights in the main table are fitted on the same three years the
 (in sample, optimistic). `site/static/walkforward.js` refits every method every 4 weeks on the
 previous 52 weeks only. Each refit uses the same Ledoit-Wolf covariance and half-shrunk mean, with
 a faster optimiser. The weights are held for 4 weeks while they drift with prices, and each
-rebalance pays 0.2% per unit of one-way turnover. The table reports out-of-sample annual return,
+rebalance pays 0.2% per unit of one-way turnover. The first rebalance week moves with every new week
+of data and changes the result (2026-12-26, ten large shares in TL: maximum-Sharpe 0.61, one week
+later 0.41), so all four schedules are run, scored on the weeks they share, and averaged; the lowest
+and highest Sharpe are shown. The table reports out-of-sample annual return,
 volatility, Sharpe, maximum drawdown and turnover. About two years of out-of-sample weeks are too
 few to rank the methods reliably, and the page says so.
 

@@ -33,4 +33,25 @@ assert.strictEqual(WF.run(X.slice(0, 5), fit, { est: 4, hold: 3 }), null);
 const s = WF.stats(Array(52).fill(0.01));
 near(s.ann, 1.01 ** 52 - 1); assert.strictEqual(s.mdd, 0); assert.strictEqual(s.sharpe, null);
 assert.strictEqual(WF.stats([0.01, 0.02]), null);
+
+// Four schedules: same weeks scored, nothing from the future, the first purchase paid by each of them.
+const Y = Array.from({ length: 40 }, (_, t) => [0.01 * Math.sin(t), 0.004 * Math.cos(3 * t)]);
+const opt = { est: 8, hold: 4, cost: 0.01 };
+const runs = [0, 1, 2, 3].map(k => WF.schedule(Y, Xe => { assert.strictEqual(Xe.length, 8); return { a: [1, 0], b: [0, 1] }; }, k, opt));
+for (const r of runs) {
+  assert.strictEqual(r.methods.a.returns.length, 40 - 11);           // weeks 11..39 for every schedule
+  near(r.methods.a.returns[0], Y[11][0] - 0.01, 1e-9);               // always all in asset 0: same result, entry cost paid
+  near(r.methods.a.returns[28], Y[39][0], 1e-9);
+}
+const all = WF.combine(runs);
+assert.strictEqual(all.schedules, 4);
+near(all.methods.a.sharpe, WF.stats(runs[0].methods.a.returns).sharpe, 1e-9);
+near(all.methods.a.sharpeMin, all.methods.a.sharpeMax, 1e-9);
+assert.strictEqual(all.methods.a.turnover, 0);
+assert.strictEqual(all.methods.a.best + all.methods.b.best, 4);
+// A fit that depends on the window gives another result per schedule, and the mean lies between the extremes.
+const pick = WF.combine([0, 1, 2, 3].map(k => WF.schedule(Y, Xe => ({ m: Xe[7][0] > Xe[7][1] ? [1, 0] : [0, 1] }), k, opt))).methods.m;
+assert.ok(pick.sharpeMin < pick.sharpe && pick.sharpe < pick.sharpeMax);
+assert.strictEqual(WF.needed(opt), 19);
+assert.strictEqual(WF.schedule(Y.slice(0, 18), () => ({ a: [1, 0] }), 0, opt), null);
 console.log('walkforward tests passed');
