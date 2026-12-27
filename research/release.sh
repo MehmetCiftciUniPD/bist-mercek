@@ -54,9 +54,11 @@ node tests/frontend/freshness.test.cjs
 # Frontend smoke test on the site about to be published (skipped only when Playwright is absent).
 "$PY" research/site.py >/dev/null
 if node -e "require('playwright')" 2>/dev/null; then
-  "$PY" research/serve.py 8798 site/dist >/dev/null 2>&1 & server=$!
+  "$PY" research/serve.py 8797 site/dist >/dev/null 2>&1 & server=$!
   sleep 1
-  if ! BASE_URL=http://127.0.0.1:8798 node tests/frontend/smoke.cjs; then
+  # Port in use: the test would look at another site (ABD's release uses 8798; both ran at once on 2026-12-27).
+  kill -0 $server 2>/dev/null || { echo "Smoke test failed: port 8797 is in use; nothing was released." >&2; exit 1; }
+  if ! BASE_URL=http://127.0.0.1:8797 node tests/frontend/smoke.cjs; then
     kill $server; echo "Frontend smoke test failed: nothing was released." >&2; exit 1
   fi
   kill $server
