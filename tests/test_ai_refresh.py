@@ -29,3 +29,14 @@ def test_numbers_in_turkish_format(research):
     assert ai.fmt(-1234.56) == '-1.234,6'
     assert ai.fmt(12.0) == '12,0'
     assert ai.fmt(None) == 'eksik'
+
+
+def test_prompt_says_where_the_profit_behind_the_pe_comes_from(research):
+    ai = research('ai-analyses')
+    def text(operating):
+        h = {'g': 'XI_29', 'basis': 'Konsolide', 'm': 'tms29', 'p': ['2025/9', '2025/12', '2026/9'], 'k': [1.3, 1.2, 1.0],
+             'v': {'coreOperating': operating, 'pretax': [70.0, 100.0, 95.0], 'netIncome': [60.0, 90.0, 80.0]}}
+        return ai.prompt({'c': 'AAA', 'n': 'Aaa', 'h': h}, {'priceDate': '2026-12-25'})
+    own, outside = text([70.0, 100.0, 90.0]), text([5.0, 10.0, 8.0])
+    assert 'Son 12 ay, 2026/9 itibarıyla · bugünkü parayla' in own and 'Net kâr (ana ortaklık)=110,0' in own    # 80 + 108 - 78
+    assert 'çoğu ana işten değil' in outside and 'çoğu ana işten değil' not in own

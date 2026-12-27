@@ -17,6 +17,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 import contract
+import statement_basis
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data' / 'ai-analyses.json'
@@ -46,6 +47,7 @@ RULES = [
     'Veri uyarısı varsa ilgili rakamı yorumlarken çekince olarak belirt.',
     'Biçim: "## Başlık" satırları ve "- " ile maddeler. Başlıklar: Özet, Büyüme, Kârlılık, Borç ve likidite, Nakit üretimi, Riskler, Sırada neye bakmalı. 250-400 kelime. Tablo kullanma.',
     'Bir rakamı yazarken hangi döneme ait olduğunu köşeli parantezli dönem başlığından al; dönemleri karıştırma. Gelecek dönem tahmini yapma.',
+    '"Son 12 ay" satırı F/K\'nın dayandığı kârı gösterir. Yanında kârın ana iş dışından geldiği yazıyorsa bunu Özet ve Riskler bölümlerinde belirt; F/K\'yı tek başına ucuzluk işareti sayma.',
     'Al, sat, tut önerisi ve hedef fiyat verme.',
     'Sayıları verildiği Türkçe biçimde yaz: binlik ayırıcı nokta, ondalık virgül (ör. 975.710,7 mn TL).',
 ]
@@ -72,6 +74,21 @@ def history(row):
     return (row.get('_detail') or {}).get('h') or row['h']
 
 
+def last_year(h):
+    """The twelve months behind the P/E in one line, and a note when the profit is mostly not the main business's
+    (statement_basis.profit_source, the site's own test). Empty when they cannot be built."""
+    record = {'group': h['g'], 'periods': h['p'], 'values': h['v'], 'k': h.get('k') or [None] * len(h['p'])}
+    names = dict(FIELDS)
+    sums = {f: statement_basis.trailing(record, f) for f in ('revenue', 'coreOperating', 'pretax', 'netIncome', 'fcf')}
+    parts = [f'{names[f]}={fmt(v)}' for f, v in sums.items() if v is not None]
+    if sums['netIncome'] is None:
+        return []
+    out = ['', f"[Son 12 ay, {h['p'][-1]} itibarıyla · {'nominal TL' if h.get('m') == 'nominal' else 'bugünkü parayla'}]", '; '.join(parts)]
+    if statement_basis.profit_source(record) == 'other':
+        out.append('Not: bu kârın çoğu ana işten değil; yatırım, iştirak, parasal kazanç ya da vergi gelirinden geliyor ve tekrarlanmayabilir.')
+    return out
+
+
 def prompt(row, meta):
     """One block per period: weaker models misread wide tables but not labelled lists."""
     h = history(row)
@@ -95,6 +112,7 @@ def prompt(row, meta):
             parts.append(f'Özkaynak/varlık [hesaplanan]=%{eq / assets * 100:.1f}')
         unit = f'bugünkü parayla ({last} satın alma gücü)' if restated else 'nominal TL' if h.get('m') == 'nominal' else 'o dönemin parası, diğer dönemlerle kıyaslanamaz'
         lines += ['', f'[{label(period)}] · {unit}', '; '.join(parts)]
+    lines += last_year(h)
     if h.get('w'):
         lines += ['', 'Veri uyarıları:'] + ['- ' + w for w in h['w']]
     if row.get('snap'):

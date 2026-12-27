@@ -1821,4 +1821,5 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - P/B with two decimals below 1 (`multiples`): the source rounds 0.07 and 0.14 both to 0.1; the exact ratio stands where it rounds to the source's.
 - TURGG's 2025 report prints the nine-month income statement beside the year's balance sheet; `statement_basis.correct_income` takes the table's income lines where the filing's own balance sheet confirms them (`incomeFixed`, said on the page). Trailing profit 184.0 against 183.9 behind the source's P/E. The only such notice of 1,921.
 - Two filters by where the profit comes from (`statement_basis.profit_source`, the page note's test; row field `ps`): from the main business 184 companies, mostly from elsewhere 80.
-- Next, in order: the profit source in the AI prompt; ABD margins and ROE on the newest quarter once Yahoo gives the rows.
+- AI prompt: a line with the last twelve months behind the P/E, and a note when that profit is mostly not the main business's (`ai-analyses.last_year`); texts pick it up as they are rewritten.
+- Next, in order: ABD margins and ROE on the newest quarter once Yahoo gives the rows.
