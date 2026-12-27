@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data' / 'ai-analyses.json'
 API = 'https://openrouter.ai/api/v1/chat/completions'
 MODELS = ['nvidia/nemotron-3-ultra-550b-a55b:free', 'nvidia/nemotron-3.5-super-vl:free',
-          'z-ai/glm-5.3:free', 'nvidia/nemotron-3.5-lightning:free']   # free fallbacks (checked 2026-12-17)
+          'google/gemma-4-31b-it:free', 'z-ai/glm-5.3:free', 'nvidia/nemotron-3.5-lightning:free']   # free fallbacks (checked 2026-12-27)
 # Paid fallback on the same OpenRouter key: used only when the free models gave nothing for a company and
 # OPENROUTER_ALLOW_PAID is set (a company analysis costs a fraction of a cent on DeepSeek).
 DEEPSEEK = ['deepseek/deepseek-v4.1-flash-1214']
@@ -41,7 +41,7 @@ FIELDS = [
 BASIS = 'kap-power@2'   # which figures a text was written from (statement_basis.py); older texts are rewritten
 RULES = [
     'Titiz bir hisse senedi araştırma asistanısın. Türkçe yaz.',
-    'YALNIZCA aşağıdaki sayıları kullan; dışarıdan rakam veya haber ekleme. "eksik" kalemleri eksik olarak an, tahmin etme.',
+    'YALNIZCA aşağıdaki sayıları kullan; dışarıdan rakam veya haber ekleme; tutarlardan yeni tutar (fark, toplam) hesaplama. "eksik" kalemleri eksik olarak an, tahmin etme.',
     'Her dönem başlığında tutarların hangi parayla olduğu yazar. "Bugünkü parayla" yazan dönemler birbiriyle doğrudan kıyaslanabilir (reel büyüme). "Nominal" ya da "kıyaslanamaz" yazan dönemler için büyüme oranı verme ya da nominal olduğunu açıkça söyle.',
     'Ara dönem (6A, 9A) gelir ve nakit akışı kümülatiftir; tam yılla büyüme olarak kıyaslama.',
     'Veri uyarısı varsa ilgili rakamı yorumlarken çekince olarak belirt.',
@@ -122,13 +122,38 @@ def prompt(row, meta):
     return '\n'.join(RULES + ['', '--- VERİ ---'] + lines)
 
 
-def usable(answer, finish):
-    """Reject short or cut-off replies."""
-    return finish == 'stop' and len(answer) > 900 and 'Sırada' in answer
+DATE = re.compile(r'\b\d{1,2}\.\d{1,2}\.(?:19|20)\d\d\b')
+NUMBER = re.compile(r'(?<![\d.,])(%\s?)?(\d{1,3}(?:[.,  \u202f]\d{3})+(?:[.,]\d+)?|\d+[.,]\d+|\d{4,})(?!\d)')
+
+
+def amounts(text):
+    """(as written, digits) of every figure of four digits or more; percentages and years are left out."""
+    found = [(n, re.sub(r'\D', '', n).lstrip('0')) for percent, n in NUMBER.findall(DATE.sub(' ', text)) if not percent]
+    return [(n, d) for n, d in found if len(d) >= 4 and not re.fullmatch(r'(19|20)\d\d', n)]
+
+
+def strange_numbers(answer, text):
+    """Figures of the answer that the prompt does not hold (the last digit may be rounded), and how many were compared.
+    Texts written from the same day's data have 0 to 2 of 25 to 50; one is refused above max(2, a tenth)."""
+    known = {d for _, d in amounts(text)}
+    shown = {d: n for n, d in amounts(answer)}   # a figure said twice counts once
+    return [n for d, n in shown.items() if not any(k.startswith(d[:-1]) for k in known)], len(shown)
+
+
+def usable(answer, finish, text=''):
+    """Reject short, cut-off or invented replies."""
+    strange, compared = strange_numbers(answer, text) if text else ([], 0)
+    return finish == 'stop' and len(answer) > 900 and 'Sırada' in answer and len(strange) <= max(2, compared // 10)
+
+
+def thinking(model):
+    """Off where the model lets us: "low" switched it on in the Nemotron models and they spent all 8,000 tokens on it
+    (2026-12-23 to 27: 1 to 3 texts a night, the rest empty with finish "length")."""
+    return {'effort': 'low', 'exclude': True} if model.startswith(('z-ai/', 'deepseek/')) else {'enabled': False}
 
 
 def ask(key, model, text):
-    body = {'model': model, 'temperature': 0.2, 'max_tokens': 8000, 'reasoning': {'effort': 'low', 'exclude': True}, 'messages': [{'role': 'user', 'content': text}]}
+    body = {'model': model, 'temperature': 0.2, 'max_tokens': 8000, 'reasoning': thinking(model), 'messages': [{'role': 'user', 'content': text}]}
     request = urllib.request.Request(API, json.dumps(body).encode(), {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
     with urllib.request.urlopen(request, timeout=120) as response:
         reply = json.load(response)
@@ -161,7 +186,7 @@ def save(done):
         sources=['OpenRouter ücretsiz modeller', 'KAP ve İş Yatırım mali tabloları (statement_basis.py)'],
         coverage={'companies': len(done), 'models': len({a['model'] for a in done.values()})},
         validation='not_validated', methodology='ai-analyses@1',
-        limitations=['Yapay zekâ metnidir; sayılar girdideki tablolardan alınır ama metin denetlenmez.',
+        limitations=['Yapay zekâ metnidir; sayılar girdideki tablolardan alınır; 27.12.2026\'dan sonra yazılan metinlerde girdide olmayan rakam çoksa metin reddedilir. Yorumlar denetlenmez.',
                      'Her şirketin metni kendi üretim tarihindeki dönemlere dayanır (periods); yatırım tavsiyesi değildir.']))
 
 
@@ -182,7 +207,7 @@ def main():
     data = site.companies()
     done = json.loads(OUT.read_text()) if OUT.exists() else {}
     todo = refresh_order(data['companies'], done)
-    made, start = 0, time.monotonic()
+    made, start, gone = 0, time.monotonic(), set()   # gone: models the provider no longer serves in this run
     for row in todo:
         if made >= args.limit:
             break
@@ -192,25 +217,30 @@ def main():
         text, answer, used, finish = prompt(row, data['meta']), '', None, None
         paid = bool(os.environ.get('OPENROUTER_ALLOW_PAID', '').strip())
         chain = MODELS + (DEEPSEEK if paid else [])
-        for model in chain:
+        if len(gone) == len(chain):
+            print('Hiçbir model yanıt vermiyor (404); durduruldu.', flush=True)
+            break
+        for model in [m for m in chain if m not in gone]:
             try:
                 answer, used, finish = ask(key, model, text)
             except urllib.error.HTTPError as error:
                 detail = error.read().decode('utf-8', 'replace')[:160]
                 print(f"{row['c']} · {model} · HTTP {error.code} {detail}", flush=True)
+                if error.code == 404:
+                    gone.add(model)
                 if error.code == 429 and 'free-models-per-day' in detail and model in MODELS:
                     print('Günlük ücretsiz istek sınırı doldu.', flush=True)
                     if not paid:
                         return          # the paid fallback is off: stop, as before
                     continue
                 continue
-            except OSError as error:
+            except (OSError, ValueError, KeyError) as error:   # also a 200 reply without choices
                 print(f"{row['c']} · {model} · {error}", flush=True)
                 continue
-            if usable(answer, finish):
+            if usable(answer, finish, text):
                 break
-            print(f"{row['c']} · {model} · reddedildi (bitiş: {finish}, {len(answer)} karakter)", flush=True)
-        if not usable(answer, finish):
+            print(f"{row['c']} · {model} · reddedildi (bitiş: {finish}, {len(answer)} karakter, girdide olmayan sayı: {strange_numbers(answer, text)[0][:6]})", flush=True)
+        if not usable(answer, finish, text):
             print(f"{row['c']} · kullanılabilir yanıt yok, atlandı", flush=True)
             continue
         # The period tags were only there to keep the model on the right column.

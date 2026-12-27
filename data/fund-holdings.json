@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-24T01:28+03:00",
- "asOf": "2026-12-24",
+ "generatedAt": "2026-12-27T12:25+03:00",
+ "asOf": "2026-12-27",
  "sources": [
   "fonoloji.com SPK tasfiye listesi (fon portföy raporları)"
  ],
@@ -15,330 +15,330 @@
   "Fonların portföy raporlarına dayanan tahmini lotlar; rapor dönemi reports alanındadır."
  ],
  "source": "https://fonoloji.com/spk-tasfiye",
- "sourceUpdated": "24 Aralık 2026 01:05",
- "reports": "Eyl 2026 – 4 Eki 2026",
- "fetchedAt": "2026-12-24T01:28+03:00",
+ "sourceUpdated": "27 Aralık 2026 12:23",
+ "reports": "09/2026 – 4 Eki 2026",
+ "fetchedAt": "2026-12-27T12:25+03:00",
  "note": "Fonların portföy raporlarına dayanan tahmini lotlar. 'capital' şirket sermayesindeki pay (%), 'floatRatio' fonların lotunun fiili dolaşımdaki paylara oranı (%, 100'ü geçebilir).",
  "companies": {
   "DAGI": {
-   "name": "Dagi Giyim Sanayi ve Ticaret A.Ş.",
+   "name": "Dagi Giyim Sanayi ve Ticaret",
    "lots": 10100000,
    "funds": 1,
    "capital": 2.5,
-   "floatRatio": 8.9,
-   "value": 42800000
+   "floatRatio": 9.0,
+   "value": 45200000
   },
   "MERIT": {
-   "name": "Merit Turizm Yatırım ve İşletme A.Ş.",
+   "name": "Merit Turizm Yatırım ve İşletme",
    "lots": 1700000,
    "funds": 1,
    "capital": 0.51,
    "floatRatio": 1.9,
-   "value": 14800000
+   "value": 14700000
   },
   "KOCMT": {
-   "name": "Koç Metalurji A.Ş.",
+   "name": "Koç Metalurji",
    "lots": 10100000,
    "funds": 4,
    "capital": 0.4,
-   "floatRatio": 1.8,
-   "value": 18300000
+   "floatRatio": 1.9,
+   "value": 18900000
   },
   "PEKGY": {
-   "name": "Peker Gayrimenkul Yatırım Ortaklığı A.Ş.",
+   "name": "Peker Gayrimenkul Yatırım Ortaklığı",
    "lots": 18600000,
    "funds": 1,
    "capital": 0.37,
-   "floatRatio": 0.7,
-   "value": 12800000
+   "floatRatio": 0.75,
+   "value": 14700000
   },
   "NETGL": {
-   "name": "Net Global Endüstriyel Yatırımlar A.Ş.",
+   "name": "Net Global Endüstriyel Yatırımlar",
    "lots": 625000,
    "funds": 1,
    "capital": 0.2,
-   "floatRatio": 0.9,
-   "value": 12100000
+   "floatRatio": 0.91,
+   "value": 14300000
   },
   "IZENR": {
-   "name": "İzdemir Enerji Elektrik Üretim A.Ş.",
+   "name": "İzdemir Enerji Elektrik Üretim",
    "lots": 4700000,
    "funds": 1,
    "capital": 0.19,
-   "floatRatio": 0.8,
-   "value": 14600000
+   "floatRatio": 0.83,
+   "value": 14700000
   },
   "PGSUS": {
-   "name": "Pegasus Hava Taşımacılığı A.Ş.",
+   "name": "Pegasus Hava Taşımacılığı",
    "lots": 520000,
    "funds": 1,
    "capital": 0.1,
-   "floatRatio": 0.2,
-   "value": 87400000
+   "floatRatio": 0.23,
+   "value": 85300000
   },
   "BIGEN": {
-   "name": "Birleşim Grup Enerji Yatırımları A.Ş.",
-   "lots": 583200,
+   "name": "Birleşim Grup Enerji Yatırımları",
+   "lots": 583000,
    "funds": 1,
    "capital": 0.1,
-   "floatRatio": 0.5,
-   "value": 15800000
+   "floatRatio": 0.47,
+   "value": 15500000
   },
   "ULKER": {
-   "name": "Ülker Bisküvi Sanayi A.Ş.",
+   "name": "Ülker Bisküvi Sanayi",
    "lots": 350000,
    "funds": 1,
    "capital": 0.09,
-   "floatRatio": 0.2,
-   "value": 19400000
+   "floatRatio": 0.22,
+   "value": 19900000
   },
   "EKGYO": {
-   "name": "Emlak Konut Gayrimenkul Yatırım Ortaklığı A.Ş.",
+   "name": "Emlak Konut Gayrimenkul Yatırım Ortaklığı",
    "lots": 2600000,
    "funds": 3,
    "capital": 0.07,
-   "floatRatio": 0.1,
-   "value": 36800000
+   "floatRatio": 0.14,
+   "value": 37200000
   },
   "SAHOL": {
-   "name": "Hacı Ömer Sabancı Holding A.Ş.",
+   "name": "Hacı Ömer Sabancı Holding",
    "lots": 1200000,
    "funds": 2,
    "capital": 0.06,
-   "floatRatio": 0.1,
-   "value": 91100000
+   "floatRatio": 0.11,
+   "value": 91800000
   },
   "PETKM": {
-   "name": "Petkim Petrokimya Holding A.Ş.",
+   "name": "Petkim Petrokimya Holding",
    "lots": 1400000,
    "funds": 1,
    "capital": 0.06,
-   "floatRatio": 0.1,
-   "value": 20500000
+   "floatRatio": 0.15,
+   "value": 20700000
   },
   "KRDMD": {
-   "name": "Kardemir Karabük Demir Çelik Sanayi ve Ticaret A.Ş.",
+   "name": "Kardemir Karabük Demir Çelik Sanayi ve Ticaret",
    "lots": 500000,
    "funds": 1,
    "capital": 0.06,
-   "floatRatio": 0.1,
-   "value": 17200000
+   "floatRatio": 0.07,
+   "value": 16100000
   },
   "YKBNK": {
-   "name": "Yapı ve Kredi Bankası A.Ş.",
+   "name": "Yapı ve Kredi Bankası",
    "lots": 3300000,
    "funds": 4,
    "capital": 0.04,
    "floatRatio": 0.1,
-   "value": 104800000
+   "value": 108700000
   },
   "TCELL": {
-   "name": "Turkcell İletişim Hizmetleri A.Ş.",
+   "name": "Turkcell İletişim Hizmetleri",
    "lots": 940000,
    "funds": 2,
    "capital": 0.04,
-   "floatRatio": 0.1,
-   "value": 75900000
+   "floatRatio": 0.12,
+   "value": 75600000
   },
   "SELEC": {
-   "name": "Selçuk Ecza Deposu Ticaret ve Sanayi A.Ş.",
-   "lots": 278500,
+   "name": "Selçuk Ecza Deposu Ticaret ve Sanayi",
+   "lots": 278000,
    "funds": 1,
    "capital": 0.04,
-   "floatRatio": 0.4,
-   "value": 29000000
+   "floatRatio": 0.36,
+   "value": 34800000
   },
   "MGROS": {
-   "name": "Migros Ticaret A.Ş.",
+   "name": "Migros Ticaret",
    "lots": 70000,
    "funds": 1,
    "capital": 0.04,
-   "floatRatio": 0.1,
+   "floatRatio": 0.08,
    "value": 28200000
   },
   "ALARK": {
-   "name": "Alarko Holding A.Ş.",
+   "name": "Alarko Holding",
    "lots": 150000,
    "funds": 2,
    "capital": 0.04,
-   "floatRatio": 0.1,
-   "value": 15700000
+   "floatRatio": 0.11,
+   "value": 15800000
   },
   "AKBNK": {
-   "name": "Akbank T.a.ş.",
+   "name": "Akbank T.A.Ş.",
    "lots": 1400000,
    "funds": 2,
    "capital": 0.03,
-   "floatRatio": 0.0,
-   "value": 79100000
+   "floatRatio": 0.05,
+   "value": 80800000
   },
   "TTKOM": {
-   "name": "Türk Telekomünikasyon A.Ş.",
-   "lots": 916300,
+   "name": "Türk Telekomünikasyon",
+   "lots": 916000,
    "funds": 2,
    "capital": 0.03,
    "floatRatio": 0.2,
-   "value": 37000000
+   "value": 37300000
   },
   "SISE": {
-   "name": "Türkiye Şişe ve Cam Fabrikaları A.Ş.",
+   "name": "Türkiye Şişe ve Cam Fabrikaları",
    "lots": 840000,
    "funds": 2,
    "capital": 0.03,
-   "floatRatio": 0.1,
-   "value": 25800000
+   "floatRatio": 0.06,
+   "value": 26300000
   },
   "KTLEV": {
-   "name": "Katılımevim Tasarruf Finansman A.Ş.",
+   "name": "Katılımevim Tasarruf Finansman",
    "lots": 2000000,
    "funds": 1,
    "capital": 0.03,
-   "floatRatio": 0.1,
-   "value": 20800000
+   "floatRatio": 0.09,
+   "value": 22900000
   },
   "DOHOL": {
-   "name": "Doğan Şirketler Grubu Holding A.Ş.",
-   "lots": 735500,
+   "name": "Doğan Şirketler Grubu Holding",
+   "lots": 735000,
    "funds": 2,
    "capital": 0.03,
-   "floatRatio": 0.1,
-   "value": 13200000
+   "floatRatio": 0.08,
+   "value": 13800000
   },
   "ARCLK": {
-   "name": "Arçelik A.Ş.",
+   "name": "Arçelik",
    "lots": 200000,
    "funds": 1,
    "capital": 0.03,
-   "floatRatio": 0.2,
-   "value": 11000000
+   "floatRatio": 0.17,
+   "value": 11100000
   },
   "THYAO": {
-   "name": "Türk Hava Yolları A.o.",
+   "name": "Türk Hava Yolları A.O.",
    "lots": 275000,
    "funds": 3,
    "capital": 0.02,
-   "floatRatio": 0.0,
-   "value": 93200000
+   "floatRatio": 0.04,
+   "value": 92700000
   },
   "ISCTR": {
-   "name": "Türkiye İş Bankası A.Ş.",
+   "name": "Türkiye İş Bankası",
    "lots": 5200000,
    "funds": 2,
    "capital": 0.02,
-   "floatRatio": 0.1,
-   "value": 63400000
+   "floatRatio": 0.07,
+   "value": 70600000
   },
   "TOASO": {
-   "name": "Tofaş Türk Otomobil Fabrikası A.Ş.",
+   "name": "Tofaş Türk Otomobil Fabrikası",
    "lots": 120000,
    "funds": 1,
    "capital": 0.02,
    "floatRatio": 0.1,
-   "value": 35000000
+   "value": 34400000
   },
   "ENJSA": {
-   "name": "Enerjisa Enerji A.Ş.",
+   "name": "Enerjisa Enerji",
    "lots": 250000,
    "funds": 1,
    "capital": 0.02,
-   "floatRatio": 0.1,
-   "value": 25900000
+   "floatRatio": 0.11,
+   "value": 26200000
   },
   "TAVHL": {
-   "name": "Tav Havalimanları Holding A.Ş.",
+   "name": "Tav Havalimanları Holding",
    "lots": 75000,
    "funds": 1,
    "capital": 0.02,
-   "floatRatio": 0.0,
+   "floatRatio": 0.04,
    "value": 21100000
   },
   "GUBRF": {
-   "name": "Gübre Fabrikaları T.a.ş.",
-   "lots": 51500,
+   "name": "Gübre Fabrikaları T.A.Ş.",
+   "lots": 51000,
    "funds": 2,
    "capital": 0.02,
-   "floatRatio": 0.1,
-   "value": 13200000
+   "floatRatio": 0.08,
+   "value": 13300000
   },
   "TKFEN": {
-   "name": "Tekfen Holding A.Ş.",
+   "name": "Tekfen Holding",
    "lots": 60000,
    "funds": 1,
    "capital": 0.02,
-   "floatRatio": 0.1,
-   "value": 10100000
+   "floatRatio": 0.09,
+   "value": 10500000
   },
   "BIMAS": {
-   "name": "Bim Birleşik Mağazalar A.Ş.",
+   "name": "Bim Birleşik Mağazalar",
    "lots": 85000,
    "funds": 2,
    "capital": 0.01,
-   "floatRatio": 0.0,
-   "value": 33200000
+   "floatRatio": 0.01,
+   "value": 33400000
   },
   "KCHOL": {
-   "name": "Koç Holding A.Ş.",
+   "name": "Koç Holding",
    "lots": 134000,
    "funds": 3,
    "capital": 0.01,
-   "floatRatio": 0.0,
-   "value": 24200000
+   "floatRatio": 0.02,
+   "value": 24100000
   },
   "EREGL": {
-   "name": "Ereğli Demir ve Çelik Fabrikaları T.a.ş.",
+   "name": "Ereğli Demir ve Çelik Fabrikaları T.A.Ş.",
    "lots": 550000,
    "funds": 1,
    "capital": 0.01,
-   "floatRatio": 0.0,
-   "value": 16900000
+   "floatRatio": 0.02,
+   "value": 17200000
   },
   "FROTO": {
-   "name": "Ford Otomotiv Sanayi A.Ş.",
+   "name": "Ford Otomotiv Sanayi",
    "lots": 250000,
    "funds": 1,
    "capital": 0.01,
-   "floatRatio": 0.0,
-   "value": 15200000
+   "floatRatio": 0.04,
+   "value": 15100000
   },
   "AEFES": {
-   "name": "Anadolu Efes Biracılık ve Malt Sanayii A.Ş.",
+   "name": "Anadolu Efes Biracılık ve Malt Sanayii",
    "lots": 800000,
    "funds": 1,
    "capital": 0.01,
-   "floatRatio": 0.0,
-   "value": 11300000
+   "floatRatio": 0.04,
+   "value": 11400000
   },
   "ASELS": {
-   "name": "Aselsan Elektronik Sanayi ve Ticaret A.Ş.",
+   "name": "Aselsan Elektronik Sanayi ve Ticaret",
    "lots": 105000,
    "funds": 2,
    "capital": 0.0,
-   "floatRatio": 0.0,
-   "value": 37700000
+   "floatRatio": 0.01,
+   "value": 38200000
   },
   "TUPRS": {
-   "name": "Tüpraş-Türkiye Petrol Rafinerileri A.Ş.",
+   "name": "Tüpraş-Türkiye Petrol Rafinerileri",
    "lots": 82000,
    "funds": 2,
    "capital": 0.0,
-   "floatRatio": 0.0,
-   "value": 28600000
+   "floatRatio": 0.01,
+   "value": 28300000
   },
   "GARAN": {
-   "name": "Türkiye Garanti Bankası A.Ş.",
+   "name": "Türkiye Garanti Bankası",
    "lots": 160000,
    "funds": 1,
    "capital": 0.0,
-   "floatRatio": 0.0,
-   "value": 22300000
+   "floatRatio": 0.03,
+   "value": 22400000
   },
   "ENKAI": {
-   "name": "Enka İnşaat ve Sanayi A.Ş.",
+   "name": "Enka İnşaat ve Sanayi",
    "lots": 247000,
    "funds": 2,
    "capital": 0.0,
-   "floatRatio": 0.1,
-   "value": 19400000
+   "floatRatio": 0.05,
+   "value": 19500000
   }
  }
 }
