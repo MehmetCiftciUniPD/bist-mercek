@@ -157,3 +157,12 @@ def test_depreciation_is_an_add_back():
     entry = {'periods': {'2025/12': {'v': [-341.619, 5.0], 'c': [-73.21, None]}}}      # VBTYZ
     n = sb.notice_columns(entry, ['depreciation', 'assets'])['2025/12']
     assert n['v'] == {'depreciation': 341.619, 'assets': 5.0} and n['c'] == {'depreciation': 73.21}
+
+
+def test_the_balance_sheet_decides_the_parents_profit():
+    fields = ['netIncome', 'periodEarnings', 'groupNetIncome']
+    read = lambda *v: sb.notice_columns({'periods': {'2025/12': {'v': list(v), 'c': [None] * 3}}}, fields)['2025/12']['v']['netIncome']
+    assert read(10.939, -387.72, -376.781) == -387.72          # ARSAN: the minority's figure on the parent's line
+    assert read(0.0, -291.491, -291.491) == -291.491           # MRSHL: left at zero
+    assert read(72.609, 179.513, 72.609) == 72.609             # TURGG: the income statement itself differs, left as filed
+    assert read(100.0, 100.2, 130.0) == 100.0

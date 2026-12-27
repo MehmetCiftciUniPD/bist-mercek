@@ -72,6 +72,13 @@ def notice_columns(entry, fields):
     for p, n in (entry or {}).get('periods', {}).items():
         out[p] = {**n, **{k: {f: x for f, x in zip(fields, n[k]) if x is not None} for k in ('v', 'c')}}
         for column in (out[p]['v'], out[p]['c']):
+            # The parent's profit line left at zero (MRSHL, KARSN 2025) or holding the minority's part (ARSAN 10.9 instead of
+            # -387.7): the balance sheet's profit of the period decides when it and the group's total bear that out.
+            shown, own, whole = (column.get(f) for f in ('netIncome', 'periodEarnings', 'groupNetIncome'))
+            if None not in (shown, own, whole):
+                slack = max(0.5, 1e-3 * abs(own))
+                if abs(shown - own) > slack and (abs(whole - own) <= slack or abs(shown + own - whole) <= slack):
+                    column['netIncome'] = own
             if column.get('depreciation'):
                 column['depreciation'] = abs(column['depreciation'])   # an add-back; VBTYZ 2025 prints -341.6, the table has +341.6
     return out
