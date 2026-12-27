@@ -64,8 +64,9 @@ CASH = {
               'kap-fr_ProceedsFromSalesOfPropertyPlantEquipmentAndIntangibleAssetsClassifiedAsInvestingActivities'),
     'fcf': ('ifrs-full_CashFlowsFromUsedInOperatingActivities', 'ifrs-full_CashFlowsFromUsedInInvestingActivities'),
 }
-STATEMENTS = {'2': BALANCE, '3': INCOME, '5': CASH}   # first digit of the taxonomy role
-FIELDS = [*BALANCE, *INCOME, *CASH]
+LATER = {'rdExpense': 'ifrs-full_ResearchAndDevelopmentExpense'}   # income lines read since 2026-12-27; last in FIELDS, older lists are shorter
+STATEMENTS = {'2': BALANCE, '3': {**INCOME, **LATER}, '5': CASH}   # first digit of the taxonomy role
+FIELDS = [*BALANCE, *INCOME, *CASH, *LATER]
 STOCKS = set(BALANCE)
 UNITS = {'TL': 1e-6, '1000TL': 1e-3, '1000000TL': 1.0}
 
@@ -191,13 +192,43 @@ def choose(candidates):
     return min(candidates, key=lambda r: (r['basis'] != 'Konsolide', r['published'], r['notice'])) if candidates else None
 
 
+def fill(field, limit, workers):
+    """Add one line to stored notices from the same notice. Only where the effective statements lack it (statement_basis.py):
+    İş Yatırım's table has it for the rest. Nothing stored changes; a notice whose total assets differ now is left alone."""
+    import statement_basis
+    data, records = json.loads(OUT.read_text()), statement_basis.load(DATA)
+    at, jobs = FIELDS.index(field), []
+    for code, r in records.items():
+        for p, n in data['companies'].get(code, {}).get('periods', {}).items():
+            column = r['original'].get(p) if p in r['original'] else {f: v[r['periods'].index(p)] for f, v in r['values'].items()} if p in r['periods'] else None
+            if column and column.get(field) is None and len(n['v']) <= at:
+                jobs.append((code, p, n))
+    batch, added = jobs[:limit], 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for (code, p, n), raw in zip(batch, pool.map(lambda j: fetch(j[2]['notice']), batch)):
+            record = parse(raw.decode('utf-8', 'ignore')) if raw else None
+            if not record or record['v'].get('assets') != n['v'][FIELDS.index('assets')]:
+                print('okunamadı ya da farklı:', code, p)
+                continue
+            for k in ('v', 'c'):
+                # No such line in a readable income statement: the company reports no such expense.
+                n[k] = n[k] + [None] * (at - len(n[k])) + [record[k].get(field, 0.0)]
+            added += 1
+    data['fields'] = FIELDS
+    OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n')
+    print(f'{field}: {added} bildirime eklendi · bekleyen {len(jobs) - len(batch)}')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--limit', type=int, default=60, help='Most notices to read in one run')
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--codes', help='Only these codes (comma separated)')
     parser.add_argument('--periods', help='Only these periods (comma separated)')
+    parser.add_argument('--fill', metavar='FIELD', help='Read stored notices again for this one line, where no ratio can be computed without it')
     args = parser.parse_args()
+    if args.fill:
+        return fill(args.fill, args.limit, args.workers)
     load = lambda name: json.loads((DATA / name).read_text())
     registry, history = load('statement-registry.json'), load('history.json')['companies']
     differing = {c for c, v in load('validation-report.json')['companies'].items() if v.get('crossSource') == 'differ'}

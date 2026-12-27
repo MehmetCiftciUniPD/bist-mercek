@@ -52,7 +52,7 @@ INDUSTRIAL = {
     # Inputs for the fundamental scorecard (research/scorecard.py).
     '1AC': 'receivables', '1AF': 'inventories', '1BG': 'ppe',
     '2OCD': 'restrictedReserves', '2OCE': 'priorYearsEarnings', '2OCF': 'periodEarnings',
-    '3DA': 'marketingExpense', '3DB': 'adminExpense', '4CBC': 'capitalIncrease',
+    '3DA': 'marketingExpense', '3DB': 'adminExpense', '3DC': 'rdExpense', '4CBC': 'capitalIncrease',
 }
 INDUSTRIAL_TOTAL = '2ODB'
 # Financial templates (banks, insurers, leasing): codes differ, so match labels.
@@ -234,6 +234,49 @@ def fill_parent_equity(history, cache, offline):
     return added
 
 
+def same_money(fresh, stored, value):
+    """An income line of a column the source has since carried to another month's money, in the stored column's money: a zero
+    stays zero, another figure is divided by the one factor revenue, gross profit and administration share (MAVI 1.2973)."""
+    if not value:
+        return value
+    pairs = [(fresh.get(f), stored.get(f)) for f in ('revenue', 'grossProfit', 'adminExpense')]
+    ratios = [a / b for a, b in pairs if a and b]
+    return round(value / ratios[0], 3) if len(ratios) == 3 and max(ratios) - min(ratios) < 1e-3 * abs(ratios[0]) else None
+
+
+def fill_field(history, field, cache, offline, workers):
+    """Add one line the collection did not read before to the stored industrial periods. Stored values stay as they are; a
+    period whose core figures the source now reports differently goes through same_money()."""
+    jobs = [(code, index) for code, r in history['companies'].items() if r['group'] == 'XI_29' for index in range(len(BATCHES))]
+
+    def read(job):
+        try:
+            return job, download(job[0], 'XI_29', job[1], cache, offline)
+        except (OSError, ValueError, HTTPException):
+            return job, None
+    added, failed = [], []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for (code, index), raw in pool.map(read, jobs):
+            if raw is None:
+                failed.append(code)
+                continue
+            items, record = json.loads(raw).get('value') or [], history['companies'][code]
+            for slot, period in enumerate(BATCHES[index], start=1):
+                if period not in record['periods']:
+                    continue
+                values = extract('XI_29', items, slot)[0]
+                if statement_store.fill(record, period, values, (field,)):
+                    added.append((code, period))
+                    continue
+                i, column = record['periods'].index(period), record['values'].setdefault(field, [])
+                column.extend([None] * (len(record['periods']) - len(column)))
+                value = same_money(values, {f: v[i] for f, v in record['values'].items() if i < len(v)}, values.get(field))
+                if column[i] is None and value is not None:
+                    column[i] = value
+                    added.append((code, period))
+    return added, sorted(set(failed))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--cache', type=Path, default=Path('/tmp/mercek-isy-history'))
@@ -242,6 +285,7 @@ def main():
     parser.add_argument('--limit', type=int)
     parser.add_argument('--replace', action='store_true', help='Discard stored values and versions (rebuild from scratch)')
     parser.add_argument('--fill-parent-equity', action='store_true', help="Only add the parent's equity to stored bank and insurer periods")
+    parser.add_argument('--fill', metavar='FIELD', help='Only add this line (e.g. rdExpense) to stored industrial periods')
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     if args.fill_parent_equity:
@@ -249,6 +293,12 @@ def main():
         added = fill_parent_equity(history, args.cache, args.offline)
         (DATA / 'history.json').write_text(json.dumps(history, ensure_ascii=False, separators=(',', ':')) + '\n')
         print(f"{len(added)} dönem, {len({c for c, _ in added})} şirket: ana ortaklığa ait özkaynak eklendi")
+        return
+    if args.fill:
+        history = json.loads((DATA / 'history.json').read_text())
+        added, failed = fill_field(history, args.fill, args.cache, args.offline, args.workers)
+        (DATA / 'history.json').write_text(json.dumps(history, ensure_ascii=False, separators=(',', ':')) + '\n')
+        print(f"{len(added)} dönem, {len({c for c, _ in added})} şirket: {args.fill} eklendi; okunamayan: {failed or 'yok'}")
         return
     universe = json.loads((DATA / 'kap-universe.json').read_text())['companies']
     market = {r['code']: r for r in json.loads((DATA / 'market-2026-11-09.json').read_text())['companies']}

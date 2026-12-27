@@ -166,3 +166,31 @@ def test_the_balance_sheet_decides_the_parents_profit():
     assert read(0.0, -291.491, -291.491) == -291.491           # MRSHL: left at zero
     assert read(72.609, 179.513, 72.609) == 72.609             # TURGG: the income statement itself differs, left as filed
     assert read(100.0, 100.2, 130.0) == 100.0
+
+
+def test_core_operating_profit_leaves_other_income_out():
+    sise = {'grossProfit': 51051.161, 'marketingExpense': -34235.718, 'adminExpense': -19106.299, 'rdExpense': -1165.033, 'operating': 1056.746}
+    assert sb.core_operating(sise) == -3455.889                    # SISE 2026/9, the source's own "net operating profit"
+    assert sb.core_operating({**sise, 'rdExpense': None}) is None
+
+
+def test_price_to_book_keeps_two_decimals_where_it_is_the_sources():
+    record = {'group': 'XI_29', 'mode': 'tms29', 'periods': ['2025/12'], 'k': [1.0], 'values': {'netIncome': [10.0], 'equity': [1000.0], 'parentEquity': [1000.0]}}
+    assert sb.multiples(record, {'pe': 7.0, 'pb': 0.1}, 70.0)['pb'] == 0.07
+    assert sb.multiples(record, {'pe': 7.0, 'pb': 0.1}, 142.0)['pb'] == 0.14
+    assert sb.multiples(record, {'pe': 7.0, 'pb': 0.4}, 70.0)['pb'] == 0.4       # another equity than ours: the source's stays
+
+
+def test_a_new_line_enters_in_the_stored_columns_money():
+    import history
+    stored = {'revenue': 33580.439, 'grossProfit': 17311.542, 'adminExpense': -2268.056}      # MAVI 2025/9
+    fresh = {'revenue': 43570.62, 'grossProfit': 22461.726, 'adminExpense': -2942.803}
+    assert history.same_money(fresh, stored, -766.035) == pytest.approx(-590.39, abs=0.01)
+    assert history.same_money({**fresh, 'grossProfit': 20000.0}, stored, -766.035) is None     # another version of the figures
+    assert history.same_money({}, stored, 0) == 0
+
+
+def test_a_first_filing_without_a_line_reads_zero_only_with_the_table():
+    filed = {'grossProfit': 100.0, 'adminExpense': -20.0, 'rdExpense': -5.0}
+    assert sb.first_filing(filed, {'marketingExpense': 0})['coreOperating'] == 75.0
+    assert sb.first_filing(filed, {'marketingExpense': -3.0})['coreOperating'] is None

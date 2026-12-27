@@ -949,6 +949,7 @@ const money = v => {
   return N1.format(v) + '\u00a0mn';
 };
 const cell = (v, f = money) => has(v) ? `<span class="num${v < 0 ? ' neg' : ''}">${f(v)}</span>` : DASH;
+const pbText = v => (v < 1 && Math.abs(v * 10 - Math.round(v * 10)) > 1e-6 ? N2 : N1).format(v);   // 0.07 and 0.14 are not both 0.1; a source value with one decimal stays so
 const ratio = v => has(v) ? `<span class="num">${N1.format(v)}</span>` : DASH;
 const pct = v => (v < 0 ? '-%' : '%') + N1.format(Math.abs(v));
 // Signed percent, Turkish order: "+%5,4", "-%23".
@@ -1319,7 +1320,7 @@ function renderSectors() {
     ['Şirket', x => `<td class="num">${x.n}</td>`],
     live && ['Günlük (ortanca)', x => `<td>${pctCell(x.chg)}</td>`],
     ['1 yıl $ (ortanca)', x => `<td>${pctCell(x.usd)}</td>`],
-    ['F/K', x => `<td>${peCell(x)}</td>`], ['PD/DD', x => `<td>${ratio(x.pb)}</td>`],
+    ['F/K', x => `<td>${peCell(x)}</td>`], ['PD/DD', x => `<td>${has(x.pb) ? `<span class="num">${pbText(x.pb)}</span>` : DASH}</td>`],
     ['Yükseliş yapısı', x => `<td>${has(x.upPct) ? `<span class="num">%${N0.format(x.upPct)}</span>` : DASH}</td>`],
     ['Geri alım', x => `<td class="num">${x.bb || ''}</td>`], ['Patron alımı', x => `<td class="num">${x.ins || ''}</td>`],
     ['Aday', x => `<td class="num">${x.cand || ''}</td>`],
@@ -1399,7 +1400,7 @@ function renderCompare() {
   const v = r => r.sc?.val || {};
   const metrics = [
     ['Fiyat', r => livePrice(r)?.p ?? r.px, x => N2.format(x)], ['Günlük', r => livePrice(r)?.chg, x => pctCell(x)],
-    ['Piyasa değeri', r => r.mc, money], ['F/K', r => r.pe ?? (r.peWhy === 'zarar' ? 'zarar' : null), x => x === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : N1.format(x)], ['PD/DD', r => r.pb, x => N1.format(x)],
+    ['Piyasa değeri', r => r.mc, money], ['F/K', r => r.pe ?? (r.peWhy === 'zarar' ? 'zarar' : null), x => x === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : N1.format(x)], ['PD/DD', r => r.pb, pbText],
     ['1 yıl getiri (TL)', r => has(r.perf?.tl) ? r.perf.tl * 100 : null, x => pctCell(x)], ['1 yıl getiri ($)', r => has(r.perf?.usd) ? r.perf.usd * 100 : null, x => pctCell(x)],
     ["1 yıl BIST 100'e göre", r => has(r.perf?.rel) ? r.perf.rel * 100 : null, x => pctCell(x)], ['Zirveden', r => drawdown(r), x => pctCell(x)],
     ['2026/9 hasılat', r => r.d.rev, money], ['2026/9 net kâr', r => r.d.ni, money],
@@ -2821,7 +2822,7 @@ const COLDEF = {
   smcT: [r => r.smc ? r.smc.trend : null, r => trendPill(r.smc)],
   smcZ: [r => r.smc?.zone || null, r => r.smc?.zone ? ({ premium: 'Premium', discount: 'İndirim', eq: 'Denge' })[r.smc.zone] || DASH : DASH],
   mc: [r => r.mc, r => cell(r.mc)],
-  pe: [r => r.pe, r => peCell(r)], pb: [r => r.pb, r => ratio(r.pb)],
+  pe: [r => r.pe, r => peCell(r)], pb: [r => r.pb, r => has(r.pb) ? `<span class="num">${pbText(r.pb)}</span>` : DASH],
   roe: [r => r.sc?.dupont?.roe ?? r.sc?.bank?.roe ?? r.sc?.fin?.roe ?? null, r => numCell(r.sc?.dupont?.roe ?? r.sc?.bank?.roe ?? r.sc?.fin?.roe, pct100)],
   roic: [r => r.sc?.roic ?? null, r => numCell(r.sc?.roic, pct100)],
   eqa: [r => r.sc?.equityAssets ?? null, r => numCell(r.sc?.equityAssets, pct100)],
@@ -2999,7 +3000,7 @@ const FIELDS = [
   ['shortDebt', 'Kısa vadeli finansal borç'], ['longDebt', 'Uzun vadeli finansal borç'],
   ['equity', 'Özkaynaklar'], ['parentEquity', 'Ana ortaklığa ait özkaynaklar'],
   ['revenue', 'Hasılat'], ['grossProfit', 'Brüt kâr'], ['netInterest', 'Net faiz geliri'], ['netFees', 'Net ücret ve komisyon'],
-  ['operating', 'Esas faaliyet kârı'], ['pretax', 'Vergi öncesi kâr'], ['netIncome', 'Net kâr (ana ortaklık)'], ['groupNetIncome', 'Net kâr (toplam)'],
+  ['coreOperating', 'Faaliyet kârı (brüt kâr − giderler)'], ['operating', 'Esas faaliyet kârı (diğer gelir/gider dahil)'], ['pretax', 'Vergi öncesi kâr'], ['netIncome', 'Net kâr (ana ortaklık)'], ['groupNetIncome', 'Net kâr (toplam)'],
   ['depreciation', 'Amortisman'], ['ocf', 'İşletme nakit akışı'], ['capex', 'Yatırım harcaması (net)'], ['fcf', 'Serbest nakit akışı'],
 ];
 const FIRST_INCOME = 'revenue';
@@ -3082,7 +3083,7 @@ function renderFile(r) {
   const waiting = r.co && !r.full;
   const h = waiting ? null : r.h, m = DATA.meta;
   const lp = livePrice(r);
-  const quote = quoteCell(r, lp) + [['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + '' : r.peWhy === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : null], ['PD/DD', has(r.pb) ? N1.format(r.pb) : null], ['52 hafta aralığı', has(r.lo52) && has(r.hi52) ? `${N2.format(r.lo52)} – ${N2.format(r.hi52)}` : has(r.hi52) ? N2.format(r.hi52) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
+  const quote = quoteCell(r, lp) + [['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + '' : r.peWhy === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : null], ['PD/DD', has(r.pb) ? pbText(r.pb) : null], ['52 hafta aralığı', has(r.lo52) && has(r.hi52) ? `${N2.format(r.lo52)} – ${N2.format(r.hi52)}` : has(r.hi52) ? N2.format(r.hi52) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2 aria-labelledby="fileCode">${starBtn(r.c)}<span id="fileCode">${esc(r.c)}</span></h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="iconbtn ws-fbtn" type="button" data-ws="focus" title="Odak: şirketi tüm genişlikte aç" aria-label="Odak: şirketi tüm genişlikte aç"><svg width="16" height="16" aria-hidden="true"><use href="#i-focus"/></svg></button><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
     <div class="quote">${quote}</div><p class="note">${lp && !lp.closed ? `Fiyat ${LIVE_PX?.agentAt ? 'TradingView’den' : 'Yahoo Finance’tan'}, gecikmeli; değişim ${N2.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.peOwn ? '. F/K bu sitede hesaplandı: piyasa değeri ÷ son 12 ayın net kârı' : r.peWhy === 'zarar' ? '. Son 12 ayda zarar olduğu için F/K yok' : ''}${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${has(r.pe) && h ? (t => t && `<p class="note">${esc(t)}</p>`)(Statements.profitNote(h, money, periodLabel)) : ''}${statementNote(r)}`;
@@ -3813,7 +3814,7 @@ function valuationTable(sc) {
     const mine = v[key], med = v[key + 'Median'], peers = v[key + 'Peers'] || 0;
     let verdict = DASH;
     if (has(mine) && mine > 0 && has(med)) verdict = mine < med * 0.9 ? pill('good', '▼ medyanın altında') : mine > med * 1.1 ? pill('mid', '▲ medyanın üstünde') : pill('', '≈ medyana yakın');
-    return `<tr><td>${label}</td><td>${has(mine) ? show(mine, N1.format) : DASH}</td><td>${has(med) ? show(med, N1.format) : `<span class="dash">yeterli emsal yok</span>`}</td><td>${peers}</td><td class="l">${verdict}</td></tr>`;
+    return `<tr><td>${label}</td><td>${has(mine) ? show(mine, key === 'pb' ? pbText : N1.format) : DASH}</td><td>${has(med) ? show(med, key === 'pb' ? pbText : N1.format) : `<span class="dash">yeterli emsal yok</span>`}</td><td>${peers}</td><td class="l">${verdict}</td></tr>`;
   };
   let extra = '';
   if (has(v.graham)) extra += `<tr><td>F/K × PD/DD (Graham)</td><td>${show(v.graham, N1.format)}</td><td><span class="num">22,5</span></td><td></td><td class="l">${v.graham <= 22.5 ? pill('good', '✓ eşiğin altında') : pill('mid', '✗ eşiğin üstünde')}</td></tr>`;
@@ -3839,7 +3840,7 @@ function scoreHtml(r) {
     html += `<div class="tiles">
       ${tile('Piotroski F-Skor', f ? `${f.score} / ${f.n}` : '—', fBand, 'Dokuz ölçütte finansal güç')}
       ${tile("Altman Z''", z ? N2.format(z.z) : '—', zBand, '2,60 üstü güvenli, 1,10 altı sıkıntı')}
-      ${tile('Net borç / FAVÖK', has(lev.ratio) ? N2.format(lev.ratio) + '×' : '—', levBand, 'Bantlar gayriresmî pratik kuraldır')}
+      ${tile('Net borç / FAVÖK', has(lev.ratio) ? N2.format(lev.ratio) + '×' : '—', levBand, 'FAVÖK = brüt kâr − faaliyet giderleri + amortisman; bantlar gayriresmî pratik kuraldır')}
       ${tile('Greenblatt sırası', m.rank ? `${m.rank} / ${m.of}` : '—', m.rank ? pill(m.rank <= m.of * 0.2 ? 'good' : '', m.rank <= m.of * 0.2 ? '▲ İlk %20' : `İlk %${Math.ceil(m.rank / m.of * 100)}`) : '', 'Kazanç verimi + sermaye getirisi')}
       ${tile('ROIC', has(sc.roic) ? pct100(sc.roic) : '—', sc.roic != null && sc.roic > 0.15 ? pill('good', '▲ Yüksek getiri') : '', sc.roicTax === 'statutory' ? 'NOPAT / yatırılan sermaye; vergi oranı okunamadığı için %25 yasal oran kullanıldı' : 'NOPAT / yatırılan sermaye (özkaynak + finansal borç − nakit)')}
       ${tile('Serbest nakit akışı verimi', has(sc.fcfYield) ? pct100(sc.fcfYield) : '—', '', sc.stretched ? 'Yıllığa çevrilmiş serbest nakit akışı ÷ (güncel piyasa değeri + dış ortakların payı); karşılaştırılabilir ara dönem olmadığı için son 12 ay hesaplanamadı' : (sc.months === 12 ? periodLabel(sc.year) + ' yılının' : 'Son 12 ayın') + ' işletme nakdi − yatırım harcaması ÷ (güncel piyasa değeri + dış ortakların payı)')}
@@ -3865,7 +3866,7 @@ function scoreHtml(r) {
       <h3>Değerleme</h3>${valuationTable(sc)}
       <p class="note">${sc.t === 'bank' ? 'Banka' : 'Finansal kuruluş'} şablonu. Piotroski, Altman, Greenblatt ve net borç/FAVÖK bu şirketlere uygulanmaz: borç ve mevduat bunların ham maddesidir, FAVÖK ve cari oran anlam taşımaz. Bankalar enflasyon muhasebesi uygulamadığı için oranları sanayi şirketleriyle aynı esasta değildir; karşılaştırma yalnızca kendi sektörü içinde yapılır.</p>`;
   } else {
-    html += `<div class="tiles">${tile('Özkaynak / varlık', has(sc.equityAssets) ? pct100(sc.equityAssets) : '—')}${tile('Net borç / özkaynak', has(sc.netDebtEquity) ? N2.format(sc.netDebtEquity) + '×' : '—')}${tile('PD/DD', has(sc.val?.pb) ? N1.format(sc.val.pb) : '—')}</div>
+    html += `<div class="tiles">${tile('Özkaynak / varlık', has(sc.equityAssets) ? pct100(sc.equityAssets) : '—')}${tile('Net borç / özkaynak', has(sc.netDebtEquity) ? N2.format(sc.netDebtEquity) + '×' : '—')}${tile('PD/DD', has(sc.val?.pb) ? pbText(sc.val.pb) : '—')}</div>
       ${dupontBlock(sc.dupont, sc)}<h3>Değerleme</h3>${valuationTable(sc)}
       <p class="note">Holding, GYO ve yatırım ortaklığı şablonu. Bu şirketlerde kâr, gayrimenkul ve iştirak değerlemelerinden ağır biçimde etkilenir; Piotroski, Altman ve Greenblatt yanıltıcı sonuç verdiği için hesaplanmaz. Uygulamada net aktif değer iskontosu ve PD/DD kullanılır; net aktif değer bu veri setinde yoktur.</p>`;
   }

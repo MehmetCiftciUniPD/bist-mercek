@@ -113,6 +113,16 @@ def free_cash(values):
     return round(operating + spent, 3) if _num(operating) and _num(spent) else None
 
 
+def core_operating(values):
+    """Gross profit less marketing, administration and R&D (stored negative): the operating profit behind the source's EBITDA.
+
+    The official line `operating` also counts "other operating income and expense": exchange differences and the interest in
+    trade credit. With it our EV/EBITDA stood 16% (median) from the source's, without it 2%, and one card showed TKNSA at
+    2.3 times EBITDA beside a leverage built on another EBITDA. None when a line is missing."""
+    parts = [values.get(k) for k in ('grossProfit', 'marketingExpense', 'adminExpense', 'rdExpense')]
+    return round(sum(parts), 3) if all(_num(v) for v in parts) else None
+
+
 def detect_mode(raw, notices, cpi, filed_year_end=None):
     """Does this company restate prior periods? From the comparatives in its own notices, else unknown.
     `filed_year_end`: 2025/12 total assets as first filed (KAP summary), for a company whose only readable
@@ -216,6 +226,13 @@ def industrial(raw, notices, cpi, off_calendar, late, filed_year_end=None):
     return mode, cols, power, source
 
 
+def first_filing(filed, table):
+    """A notice's own figures; a line it leaves out is zero where İş Yatırım's table has zero for the same year."""
+    zeros = {f: 0.0 for f in ('marketingExpense', 'adminExpense', 'rdExpense') if table.get(f) == 0}
+    values = {**zeros, **filed}
+    return {**values, 'fcf': free_cash(values), 'coreOperating': core_operating(values)}
+
+
 def build(history, kap, cpi, registry=None, differing=(), summary=None):
     """{code: record}; a record has the keys of a history.json company plus mode, k, power and `filed`
     (periods read from KAP). `differing`: codes whose table contradicts KAP (validation-report.json); for
@@ -255,6 +272,8 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
             mode, cols, power, source = 'nominal', raw, {p: p for p in raw}, {}
         if any('fcf' in c for c in cols.values()):
             cols = {p: {**c, 'fcf': free_cash(c)} for p, c in cols.items()}
+        if record['group'] == 'XI_29':
+            cols = {p: {**c, 'coreOperating': core_operating(c)} for p, c in cols.items()}
         periods = sorted(cols, key=key)
         last = periods[-1]
         k = [1.0 if mode == 'nominal' else None if mode == 'unknown' or not power.get(p) else
@@ -262,7 +281,7 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         names = sorted({f for c in cols.values() for f in c})
         entry.update(periods=periods, values={f: [cols[p].get(f) for p in periods] for f in names}, mode=mode, k=k,
                      power=[power.get(p) for p in periods], filed=[p for p in periods if source.get(p) == 'kap'],
-                     original={p: {**notices[p]['v'], 'fcf': free_cash(notices[p]['v'])} for p in ('2022/12',) if p in notices and mode == 'tms29'})
+                     original={p: first_filing(notices[p]['v'], raw.get(p, {})) for p in ('2022/12',) if p in notices and mode == 'tms29'})
         entry.pop('warnings', None)
         if warnings:
             entry['warnings'] = warnings
@@ -431,6 +450,11 @@ def multiples(record, quote, cap):
         out['pb'] = round(cap / equity, 1) if equity and equity > 0 else None
         if out['pb'] is not None:
             out['pbOwn'] = True
+    # The source rounds to one decimal: 0.07 and 0.14 both read 0.1, and most of the exchange trades below book value. The
+    # exact ratio takes its place where it rounds to the source's.
+    exact = owners_equity({f: v[-1] for f, v in record['values'].items() if v})
+    if out['pb'] and cap and _num(exact) and exact > 0 and abs(cap / exact - out['pb']) <= 0.0501:
+        out['pb'] = round(cap / exact, 2)
     if not out['pe']:
         out['pe'] = None
         if trailing is not None and trailing <= 0:

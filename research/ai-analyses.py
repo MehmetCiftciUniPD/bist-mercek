@@ -33,7 +33,7 @@ FIELDS = [
     ('shortDebt', 'Kısa vadeli finansal borç'), ('longDebt', 'Uzun vadeli finansal borç'),
     ('equity', 'Özkaynaklar'), ('parentEquity', 'Ana ortaklığa ait özkaynaklar'),
     ('revenue', 'Hasılat'), ('grossProfit', 'Brüt kâr'), ('netInterest', 'Net faiz geliri'), ('netFees', 'Net ücret ve komisyon'),
-    ('operating', 'Esas faaliyet kârı'), ('pretax', 'Vergi öncesi kâr'), ('netIncome', 'Net kâr (ana ortaklık)'),
+    ('coreOperating', 'Faaliyet kârı (brüt kâr − faaliyet giderleri)'), ('operating', 'Esas faaliyet kârı (diğer faaliyet gelir/gideri dahil)'), ('pretax', 'Vergi öncesi kâr'), ('netIncome', 'Net kâr (ana ortaklık)'),
     ('groupNetIncome', 'Net kâr (toplam)'), ('depreciation', 'Amortisman'), ('ocf', 'İşletme nakit akışı'),
     ('capex', 'Yatırım harcaması (varlık satışları düşülmüş)'), ('fcf', 'Serbest nakit akışı (işletme nakdi − yatırım harcaması)'),
 ]

@@ -148,7 +148,7 @@ def altman(now):
     liabilities = add(now.assets, -now.equity if num(now.equity) else None)
     retained = add(now.priorYearsEarnings, now.periodEarnings, now.restrictedReserves)
     x1 = ratio(add(now.currentAssets, -now.currentLiabilities if num(now.currentLiabilities) else None), now.assets)
-    x2, x3 = ratio(retained, now.assets), ratio(now.operating, now.assets)
+    x2, x3 = ratio(retained, now.assets), ratio(now.coreOperating, now.assets)
     x4 = ratio(now.equity, liabilities)
     if not all(num(x) for x in (x1, x2, x3, x4)):
         return None
@@ -165,7 +165,7 @@ def return_on_capital(now, scale=lambda v: v):
     rate reads as zero (a deferred-tax gain); a loss before tax or a rate over 100% falls back to the statutory 25%
     and says so ('statutory'). `scale` turns the period's EBIT into a yearly figure. Missing inputs give
     (None, None) rather than a guessed ratio."""
-    ebit = scale(now.operating)
+    ebit = scale(now.coreOperating)
     invested = add(now.equity, now.shortDebt, now.longDebt, -now.cash if num(now.cash) else None)
     if not num(ebit) or not num(invested) or invested <= 0:
         return None, None
@@ -250,7 +250,7 @@ def main():
                 card['assetSales'] = r(now.capex, 1)   # sold more than it bought: what it bought is unknown, no yield
             else:
                 value['fcfYield'] = r(ratio(add(now.ocf, now.capex), add(cap, statement_basis.outside_owners(now.values))))
-            ebitda = add(now.operating, now.depreciation)
+            ebitda = add(now.coreOperating, now.depreciation)
             net_debt = add(now.shortDebt, now.longDebt, -now.cash if num(now.cash) else None)
             card['lev'] = {'netDebt': r(net_debt, 1), 'ebitda': r(ebitda, 1),
                            'ratio': r(net_debt / ebitda, 2) if num(net_debt) and num(ebitda) and ebitda > 0 else None}
@@ -260,7 +260,7 @@ def main():
             whole = add(owners_value, latest_debt)
             ev = statement_basis.usable_ev(whole, owners_value)
             capital = statement_basis.tangible_capital(now.values)
-            ebit = now.operating
+            ebit = now.coreOperating
             card['magic'] = {'yield': r(ratio(ebit, ev)), 'roc': r(ratio(ebit, capital))}
             if num(whole) and ev is None:
                 card['magic']['netCash'] = True   # said on the page: mostly net cash, no yield and no rank
@@ -298,7 +298,7 @@ def main():
                 card['val'][key + 'Median'] = r(median, 2)
                 card['val'][key + 'Peers'] = len(values)
 
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@9', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@10', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
     out = {**meta, 'bases': [list(b) for b in BASES], 'priceDate': market['date'],
            'report': 'reports/Temel analiz skor kartı yöntemleri.md', 'companies': dict(sorted(cards.items()))}
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

@@ -8,7 +8,7 @@ def scorecard(research):
 
 
 def period(sc, **kw):
-    base = {'operating': 100.0, 'equity': 400.0, 'shortDebt': 100.0, 'longDebt': 100.0, 'cash': 100.0, 'pretax': 80.0, 'netIncome': 60.0}
+    base = {'coreOperating': 100.0, 'equity': 400.0, 'shortDebt': 100.0, 'longDebt': 100.0, 'cash': 100.0, 'pretax': 80.0, 'netIncome': 60.0}
     base.update(kw)
     return sc.Year({'periods': ['p'], 'values': {k: [v] for k, v in base.items()}}, 'p')
 
@@ -34,7 +34,7 @@ def test_loss_making_period_falls_back_to_the_statutory_rate(scorecard):
 
 def test_missing_inputs_give_no_ratio(scorecard):
     assert scorecard.return_on_capital(period(scorecard, equity=None, shortDebt=None, longDebt=None, cash=None)) == (None, None)
-    assert scorecard.return_on_capital(period(scorecard, operating=None)) == (None, None)
+    assert scorecard.return_on_capital(period(scorecard, coreOperating=None)) == (None, None)
     # negative invested capital: no ratio rather than a meaningless sign
     assert scorecard.return_on_capital(period(scorecard, equity=-500.0)) == (None, None)
 

@@ -7,6 +7,7 @@
   const fin = v => typeof v === 'number' && Number.isFinite(v);
   const nf = d => new Intl.NumberFormat('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const num = (v, d = 1) => nf(d).format(v);
+  const book = v => num(v, v < 1 && Math.abs(v * 10 - Math.round(v * 10)) > 1e-6 ? 2 : 1);   // P/B: 0.07 and 0.14 are not both 0.1
   const signed = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}%${nf(d).format(Math.abs(v))}`;
   const tone = v => (v > 0 ? 'up' : v < 0 ? 'down' : '');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -53,7 +54,7 @@
     const vs = md => (fin(md) ? `sektör ${num(md)}` : '');
     const value = [
       fin(r.pe) && r.pe > 0 && it('F/K', num(r.pe), '', 'Sektör: listedeki aynı sektör şirketlerinin pozitif F/K medyanı (en az 5 şirket).', vs(m?.pe)),
-      fin(r.pb) && r.pb > 0 && it('PD/DD', num(r.pb), '', '', vs(m?.pb)),
+      fin(r.pb) && r.pb > 0 && it('PD/DD', book(r.pb), '', '', fin(m?.pb) ? `sektör ${book(m.pb)}` : ''),
       rank(q, 'value'),
     ];
     const off = fin(r.px) && fin(r.hi52) && r.hi52 > 0 ? (r.px / r.hi52 - 1) * 100 : null;
