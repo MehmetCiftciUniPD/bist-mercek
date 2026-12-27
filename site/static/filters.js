@@ -32,6 +32,8 @@ const HELP = {
   tk: 'Bugün aracı kurum takasında kurumsal girişi olanlar.',
   fr: 'Yabancı payı bu hafta artan ya da art arda yükselenler.',
   streak: 'Son beş yılın her birinde kâr edenler: istikrarlı şirketleri bulmak için.',
+  pscore: 'Son 12 ayda kâr eden ve kârı ana işinden gelenler: F/K’sı daha güvenilir okunur.',
+  psother: 'Kârının çoğu yatırım, parasal kazanç ya da vergi gelirinden gelenler: F/K olduğundan düşük görünebilir.',
   netcash: 'Nakdi borcundan fazla olanlar: borç riski düşük şirketler.',
   equity: 'Varlıklarının en az yarısı özkaynakla finanse edilenler.',
   loss: 'Son dönemde zarar açıklayanlar.',

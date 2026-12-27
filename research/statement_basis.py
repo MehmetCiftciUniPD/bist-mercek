@@ -108,6 +108,34 @@ def correct_units(raw, notices):
     return sorted(fixed, key=key)
 
 
+INCOME_LINES = ('revenue', 'grossProfit', 'operating', 'pretax', 'groupNetIncome', 'netIncome', 'marketingExpense', 'adminExpense', 'rdExpense')
+
+
+def correct_income(raw, notices):
+    """Year-ends whose notice carries an interim income statement, put right in place.
+
+    TURGG's 2025 report prints the nine-month income statement (net income 72.6) beside a balance sheet with the year's
+    profit (179.5). Where İş Yatırım's table, in the filing's money, confirms the balance sheet, and the filed profit is
+    the table's nine-month one, the table's income lines are used."""
+    fixed = []
+    for p, n in notices.items():
+        table, interim = raw.get(p, {}), raw.get(f'{p[:4]}/9', {})
+        shown, own = n['v'].get('netIncome'), n['v'].get('periodEarnings')
+        factor = common_factor(table, n['v'])
+        if not p.endswith('/12') or not factor or not _num(shown) or not _num(own) or not _num(table.get('netIncome')) or not interim.get('netIncome'):
+            continue
+        close = lambda a, b: abs(a - b) <= max(0.5, 2e-3 * abs(b))
+        # The nine-month column may stand in later money: any one factor between 1 and 2 with the same pretax ratio.
+        ratios = [interim[f] / n['v'][f] for f in ('netIncome', 'pretax', 'operating') if interim.get(f) and n['v'].get(f)]
+        same = len(ratios) == 3 and 0.99 < min(ratios) and max(ratios) < 2 and max(ratios) - min(ratios) < 2e-3 * max(ratios)
+        if same and not close(shown, own) and close(table['netIncome'] / factor, own):
+            for f in INCOME_LINES:
+                n['v'].pop(f, None)
+            n['v'].update({f: round(table[f] / factor, 3) for f in INCOME_LINES if table.get(f) is not None})
+            fixed.append(p)
+    return fixed
+
+
 def free_cash(values):
     """Cash from operations less net capital expenditure (`capex` is negative and net of disposals), None when one is missing.
 
@@ -249,8 +277,11 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         raw, late = raw_columns(record), set(record.get('provenance') or {})
         notices = notice_columns(kap.get('companies', {}).get(code), fields)
         wrong_unit = correct_units(raw, notices)
+        wrong_income = correct_income(raw, notices) if record['group'] == 'XI_29' else []
         warnings = list(record.get('warnings') or [])
         entry = {**record}
+        if wrong_income:
+            entry['incomeFixed'] = wrong_income
         if wrong_unit:
             entry['unitFixed'] = wrong_unit
         if code in differing:
@@ -416,6 +447,25 @@ def trailing(record, field):
         return value.get(last)
     parts = [value.get(p) for p in (f'{int(last[:4]) - 1}/12', last, year_before(last))]
     return None if any(p is None for p in parts) else parts[0] + parts[1] - parts[2]
+
+
+def profit_source(record):
+    """'core' or 'other': does the profit behind the P/E come from the company's own business? None without a profit or a
+    figure. The same test as profitSource in site/static/statements.js, which writes the note."""
+    if not record or record.get('group') != 'XI_29':
+        return None
+    core = 'coreOperating' if trailing(record, 'coreOperating') is not None else 'operating'
+    fields = (core, 'pretax', 'groupNetIncome', 'netIncome')
+    sums = [trailing(record, f) for f in fields]
+    if None in (sums[0], sums[1], sums[3]):          # no year-ago period: the newest report alone
+        if not record['k'][-1]:                      # periods of unknown purchasing power: not judged, as on the page
+            return None
+        sums = [(record['values'].get(f) or [None])[-1] for f in fields]
+    operating, pretax, group, parent = sums
+    net = parent if group is None else group
+    if None in (operating, pretax, net, parent) or net <= 0 or parent <= 0:
+        return None
+    return 'other' if pretax < 0.8 * net or operating < 0.5 * net else 'core'
 
 
 def trailing_net_income(record):

@@ -1,3 +1,4 @@
+import json
 """Figures as filed, one purchasing power, KAP first. The numbers are real (KAP notices, December 2026)."""
 import pytest
 
@@ -201,3 +202,32 @@ def test_a_notice_read_for_rd_without_the_line_has_none():
     read = lambda v: sb.notice_columns({'periods': {'2026/9': {'v': v, 'c': [None, None]}}}, fields)['2026/9']['v']
     assert read([50.0, None]) == {'grossProfit': 50.0, 'rdExpense': 0.0}
     assert read([50.0]) == {'grossProfit': 50.0} and read([50.0, -4.0])['rdExpense'] == -4.0      # not read yet; read
+
+
+def test_a_nine_month_income_statement_in_a_year_end_notice():
+    sheet = {'assets': 3000.0, 'equity': 2220.722, 'currentAssets': 100.0}
+    filed = {**sheet, 'netIncome': 72.609, 'operating': -15.0, 'pretax': 202.646, 'periodEarnings': 179.513}
+    f, up = 1.24317, 1.29732                                                                       # TURGG 2025
+    raw = {'2025/12': {**{k: v * f for k, v in sheet.items()}, 'netIncome': 223.166, 'operating': -30.0, 'pretax': 400.0},
+           '2025/9': {'netIncome': 72.609 * up, 'operating': -15.0 * up, 'pretax': 202.646 * up}}
+    notices = {'2025/12': {'v': dict(filed), 'c': {}}}
+    assert sb.correct_income(raw, notices) == ['2025/12']
+    assert notices['2025/12']['v']['netIncome'] == pytest.approx(179.513, abs=0.01) and notices['2025/12']['v']['equity'] == 2220.722
+    for change in ({'netIncome': 300.0}, {'assets': 5000.0}):                  # the table does not confirm, or is another statement
+        notices = {'2025/12': {'v': dict(filed), 'c': {}}}
+        assert sb.correct_income({**raw, '2025/12': {**raw['2025/12'], **change}}, notices) == [] and notices['2025/12']['v'] == filed
+
+
+def test_profit_source_agrees_with_the_page():
+    import subprocess
+    from pathlib import Path
+    script = Path(__file__).resolve().parents[1] / 'site/static/statements.js'
+    cases = [(90, 95, 100, 'core'), (20, 95, 100, 'other'), (90, 60, 100, 'other'), (90, 95, -5, None), (None, 95, 100, None)]
+    for operating, pretax, net, want in cases:
+        values = {'operating': [operating], 'pretax': [pretax], 'groupNetIncome': [net], 'netIncome': [net]}
+        record = {'group': 'XI_29', 'periods': ['2025/12'], 'k': [1.0], 'values': values}
+        page = {'g': 'XI_29', 'p': ['2025/12'], 'k': [1.0], 'v': values, 'm': 'tms29'}
+        code = (f'const m={{exports:{{}}}};new Function("module",require("fs").readFileSync({json.dumps(str(script))},"utf8"))(m);'
+                f'console.log(m.exports.profitSource({json.dumps(page)}) ? "other" : "")')
+        shown = subprocess.run(['node', '-e', code], capture_output=True, text=True, check=True).stdout.strip()
+        assert sb.profit_source(record) == want and (shown == 'other') == (want == 'other')

@@ -2757,10 +2757,10 @@ const FILTER_GROUPS = [
   ['Listem', ['watch', 'ai']],
   ['Şirket olayları', ['bb', 'bbdd', 'ins', 'div', 'bonus', 'ipo', 'fund', 'cand', 'f3']],
   ['Kurum ve yabancı akışı', ['tk', 'fr']],
-  ['Temel sağlamlık', ['streak', 'netcash', 'equity', 'fhigh', 'zsafe', 'loss']],
+  ['Temel sağlamlık', ['streak', 'pscore', 'netcash', 'equity', 'fhigh', 'zsafe', 'loss']],
   ['Faktör ve likidite', ['qsn', 'qc', 'liq', 'qlb', 'beat']],
   ['Teknik yapı', ['smcUp', 'smcDisc']],
-  ['Risk ve uyarılar', ['risk', 'spk', 'cb', 'warn']],
+  ['Risk ve uyarılar', ['risk', 'psother', 'spk', 'cb', 'warn']],
 ];
 const SCREENS = [
   ['all', 'Tümü', () => true],
@@ -2784,6 +2784,8 @@ const SCREENS = [
   ['bbdd', 'Geri alım, zirveden %30+ aşağı', r => recentBuyback(r) && has(drawdown(r)) && drawdown(r) <= -30],
   ['beat', '1 yılda BIST 100\'ü geçen', r => has(r.perf?.rel) && r.perf.rel > 0],
   ['streak', '5 yıl üst üste kârlı', r => r.d.streak],
+  ['pscore', 'Kârı ana işinden', r => r.ps === 'core'],
+  ['psother', 'Kârı ana işi dışından', r => r.ps === 'other'],
   ['netcash', 'Net nakitte', r => r.d.netCash === true],
   ['equity', 'Özkaynak oranı %50+', r => has(r.d.eqRatio) && r.d.eqRatio >= 50],
   ['loss', '2026/9 zararda', r => has(r.d.ni) && r.d.ni < 0],
@@ -3131,7 +3133,7 @@ function renderFile(r) {
     const shownH = moneyMode === 'real' && money2 ? { ...h, v: Object.fromEntries(Object.keys(h.v).map(f => [f, Statements.column(h, f, 'real')])) } : h;
     const derived = derivedRows(shownH).map(([label, vals, f], i) => `<tr class="derived${i ? '' : ' sep'}"><td>${label}</td>${pick(vals).map(v => `<td>${cell(v, f === money ? (x => fig.format(x)) : f)}</td>`).join('')}</tr>`).join('');
     html += `<h3>Mali tablo geçmişi</h3>${moneySeg}<p class="note money">${moneyNote}</p><div class="scroll"><table class="ledger"><thead><tr><th>Milyon TL${money2 ? `<small> · ${moneyMode === 'real' ? esc(periodLabel(h.p[h.p.length - 1]).split(' ')[0]) + ' parasıyla' : 'yayımlandığı gibi'}</small>` : ''}</th>${headCols}</tr></thead><tbody>${body}${derived}</tbody></table></div>
-      <p class="note">Ara dönem (6A, 9A) gelir ve nakit akışı kalemleri yılbaşından itibaren kümülatiftir. Eğik satırlar bu sayfada hesaplanmıştır.${h.g === 'XI_29' ? ' Serbest nakit akışı = işletme nakdi + net yatırım harcaması (varlık satışları düşülmüş; kira anapara ödemeleri düşülmemiş).' : ''}${h.uf ? ` ${h.uf.map(periodLabel).join(', ')} bildiriminde para birimi yanlış yazılmış; tutarlar ikinci kaynakla karşılaştırılarak düzeltildi.` : ''}</p><p class="note">Kaynak (${esc(h.basis)}): ${h.kap?.length ? `KAP finansal rapor bildirimleri (${h.kap.map(periodLabel).join(', ')})${h.o === 'kap' ? '' : '; ötekiler '}` : ''}${h.o === 'kap' ? '' : `<a href="${esc(h.src)}" target="_blank" rel="noreferrer">İş Yatırım şirket kartı ↗</a>`}${provNote(h.prov)}</p>`;
+      <p class="note">Ara dönem (6A, 9A) gelir ve nakit akışı kalemleri yılbaşından itibaren kümülatiftir. Eğik satırlar bu sayfada hesaplanmıştır.${h.g === 'XI_29' ? ' Serbest nakit akışı = işletme nakdi + net yatırım harcaması (varlık satışları düşülmüş; kira anapara ödemeleri düşülmemiş).' : ''}${h.uf ? ` ${h.uf.map(periodLabel).join(', ')} bildiriminde para birimi yanlış yazılmış; tutarlar ikinci kaynakla karşılaştırılarak düzeltildi.` : ''}${h.if ? ` ${h.if.map(periodLabel).join(', ')} bildiriminin gelir tablosunda dokuz aylık rakamlar var; aynı bildirimin bilançosundaki yıllık kârla tutan ikinci kaynağın gelir tablosu kullanıldı.` : ''}</p><p class="note">Kaynak (${esc(h.basis)}): ${h.kap?.length ? `KAP finansal rapor bildirimleri (${h.kap.map(periodLabel).join(', ')})${h.o === 'kap' ? '' : '; ötekiler '}` : ''}${h.o === 'kap' ? '' : `<a href="${esc(h.src)}" target="_blank" rel="noreferrer">İş Yatırım şirket kartı ↗</a>`}${provNote(h.prov)}</p>`;
   } else {
     html += `<h3>Mali tablo geçmişi</h3><p class="note">${waiting ? (r.detailFailed ? 'Mali tablo geçmişi yüklenemedi; bağlantıyı kontrol edip şirketi yeniden açın.' : 'Mali tablo geçmişi yükleniyor…') : `Bu şirket için geçmiş mali tablo bulunamadı. Kaynakta tablo yok ya da bilanço toplamı tutmuyor.`}</p>`;
   }

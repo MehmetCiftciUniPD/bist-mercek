@@ -284,6 +284,11 @@ def companies():
                     'k': h['k'], 'm': h['mode'], 'pw': h['power'], 'kap': h['filed']}
             if h.get('unitFixed'):
                 full['uf'] = h['unitFixed']   # periods whose notice names a wrong currency unit
+            if h.get('incomeFixed'):
+                full['if'] = h['incomeFixed']   # year-ends whose notice carries the nine-month income statement
+            source = statement_basis.profit_source(h)
+            if source:
+                row['ps'] = source
             if h.get('origin'):
                 full['o'] = h['origin']
             cap, shares = statement_basis.issuer_cap(codes, quotes, h)

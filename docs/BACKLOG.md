@@ -81,7 +81,7 @@ Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirl
 - [x] (2026-12-11) Literature screens: Darvas box breakout (Darvas 1960;
       three-day confirmation of top and bottom, the common reading of the
       book; `screens.darvas_break`, screens@7).
-- [ ] ABD (2026-12-13): Yahoo stopped sending diluted EPS and diluted average
+- [x] (2026-12-27, yfinance 1.9.0: 503 of 503 and 824 of 852 newest quarters have it) ABD (2026-12-13): Yahoo stopped sending diluted EPS and diluted average
       shares about 2026-12-03; new periods have them null. Check whether Yahoo
       restores them; otherwise SEC Company Facts once `SEC_USER_AGENT` is set
       (before the February 2027 annual reports).
