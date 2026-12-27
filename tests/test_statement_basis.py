@@ -130,3 +130,24 @@ def test_empty_pe_has_a_reason(cpi):
     r['values']['netIncome'][-1] = -100
     assert sb.multiples(r, {'pe': None}, 100)['peWhy'] == 'zarar'
     assert 'peWhy' not in sb.multiples({**r, 'k': [None] * 4}, {'pe': None}, 100)               # unknown is not a loss
+
+
+def test_free_cash_is_operating_cash_less_net_spending():
+    assert sb.free_cash({'ocf': 7853.904, 'capex': -15392.9, 'fcf': 8583.175}) == -7538.996      # SISE 2026/9
+    assert sb.free_cash({'ocf': 10.0}) is None and sb.free_cash({'capex': -10.0, 'fcf': 5.0}) is None
+
+
+def test_a_wrong_currency_unit_is_put_right():
+    notices = {'2025/12': {'v': {'assets': 624159560.0, 'revenue': 709077088.0}, 'c': {'assets': 501243535.0}},   # ONCSM
+               '2023/12': {'v': {'assets': 1138166.97}, 'c': {}},                                                  # BURCE
+               '2024/12': {'v': {'assets': 382.943}, 'c': {}}, '2022/12': {'v': {'assets': 5e9}, 'c': {}}}
+    raw = {'2025/12': {'assets': 775.938}, '2023/12': {'assets': 1643.274}, '2024/12': {'assets': 501.244}}
+    assert sb.correct_units(raw, notices) == ['2023/12', '2025/12']
+    assert notices['2025/12']['v'] == {'assets': 624.16, 'revenue': 709.077} and notices['2025/12']['c'] == {'assets': 501.244}
+    assert notices['2023/12']['v']['assets'] == 1138.167 and notices['2024/12']['v']['assets'] == 382.943
+    assert notices['2022/12']['v']['assets'] == 5e9                                              # nothing to compare with
+
+
+def test_trailing_cash_flow_in_one_money():
+    record = {'periods': ['2025/9', '2025/12', '2026/9'], 'k': [1.3, 1.25, 1.0], 'values': {'ocf': [100.0, 200.0, 90.0], 'capex': [None, 1.0, 1.0]}}
+    assert sb.trailing(record, 'ocf') == 200 * 1.25 + 90 - 100 * 1.3 and sb.trailing(record, 'capex') is None

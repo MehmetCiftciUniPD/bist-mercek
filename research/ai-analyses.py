@@ -35,9 +35,9 @@ FIELDS = [
     ('revenue', 'Hasılat'), ('grossProfit', 'Brüt kâr'), ('netInterest', 'Net faiz geliri'), ('netFees', 'Net ücret ve komisyon'),
     ('operating', 'Esas faaliyet kârı'), ('pretax', 'Vergi öncesi kâr'), ('netIncome', 'Net kâr (ana ortaklık)'),
     ('groupNetIncome', 'Net kâr (toplam)'), ('depreciation', 'Amortisman'), ('ocf', 'İşletme nakit akışı'),
-    ('capex', 'Yatırım harcaması'), ('fcf', 'Serbest nakit akışı'),
+    ('capex', 'Yatırım harcaması (varlık satışları düşülmüş)'), ('fcf', 'Serbest nakit akışı (işletme nakdi − yatırım harcaması)'),
 ]
-BASIS = 'kap-power@1'   # which figures a text was written from (statement_basis.py); older texts are rewritten
+BASIS = 'kap-power@2'   # which figures a text was written from (statement_basis.py); older texts are rewritten
 RULES = [
     'Titiz bir hisse senedi araştırma asistanısın. Türkçe yaz.',
     'YALNIZCA aşağıdaki sayıları kullan; dışarıdan rakam veya haber ekleme. "eksik" kalemleri eksik olarak an, tahmin etme.',

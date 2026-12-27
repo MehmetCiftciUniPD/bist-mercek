@@ -226,7 +226,17 @@ def main():
             card['z'] = altman(now, k)
             card['grossProfitability'] = r(ratio(scale(now.grossProfit), now.assets))
             # The cash flow is the whole group's: over everyone who owns it, outside owners at book value (AEFES 37% to 14%).
-            value['fcfYield'] = r(ratio(scale(now.fcf), add(cap, statement_basis.outside_owners(now.values))))
+            # The last twelve months; a nine-month flow times 12/9 repeats one season (DGATE +184%, really -67%). Only
+            # without a comparable interim report of last year is it stretched, and the page says so.
+            twelve = [statement_basis.trailing(record, f) for f in ('ocf', 'capex')] if year == max(record['periods'], key=period_key) else [None]
+            if not all(num(x) for x in twelve):
+                twelve = [scale(now.ocf), scale(now.capex)]
+                if months != 12 and all(num(x) for x in twelve):
+                    card['fcfStretched'] = True
+            if all(num(x) for x in twelve) and twelve[1] > 0:
+                card['assetSales'] = r(twelve[1], 1)   # sold more than it bought: what it bought is unknown, no yield
+            else:
+                value['fcfYield'] = r(ratio(add(*twelve), add(cap, statement_basis.outside_owners(now.values))))
             ebitda = scale(add(now.operating, now.depreciation))
             net_debt = add(now.shortDebt, now.longDebt, -now.cash if num(now.cash) else None)
             card['lev'] = {'netDebt': r(net_debt, 1), 'ebitda': r(ebitda, 1),
@@ -275,7 +285,7 @@ def main():
                 card['val'][key + 'Median'] = r(median, 2)
                 card['val'][key + 'Peers'] = len(values)
 
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@7', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@8', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
     out = {**meta, 'bases': [list(b) for b in BASES], 'priceDate': market['date'],
            'report': 'reports/Temel analiz skor kartı yöntemleri.md', 'companies': dict(sorted(cards.items()))}
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

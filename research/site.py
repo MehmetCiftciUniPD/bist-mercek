@@ -282,6 +282,8 @@ def companies():
             # Figures as filed; `k` carries a period to the newest period's money (null: not comparable).
             full = {'g': h['group'], 'basis': h['basis'], 'src': h['source'], 'p': h['periods'], 'v': h['values'],
                     'k': h['k'], 'm': h['mode'], 'pw': h['power'], 'kap': h['filed']}
+            if h.get('unitFixed'):
+                full['uf'] = h['unitFixed']   # periods whose notice names a wrong currency unit
             if h.get('origin'):
                 full['o'] = h['origin']
             cap, shares = statement_basis.issuer_cap(codes, quotes, h)

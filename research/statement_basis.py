@@ -74,6 +74,35 @@ def notice_columns(entry, fields):
     return out
 
 
+def correct_units(raw, notices):
+    """Periods whose notice states a currency unit its figures are not in, put right in place.
+
+    ONCSM's 2025 report says "1.000.000 TL" above figures in plain lira: revenue of 709 trillion instead of 709 million; the
+    same at ARENA 2024 and GWIND 2022, a thousandfold at BURCE and KBORU 2023. The total assets of İş Yatırım's table decide:
+    it differs from the filing by inflation at most (0.1 to 10 times), a wrong unit by a thousand or a million."""
+    fixed = []
+    for p, n in notices.items():
+        shown, table = n['v'].get('assets'), raw.get(p, {}).get('assets')
+        if not shown or not table or abs(shown / table) < 100:
+            continue
+        part = next((f for f in (1e-3, 1e-6) if 0.1 < abs(shown / table) * f < 10), None)
+        if part:
+            for k in ('v', 'c'):
+                n[k] = {f: round(x * part, 3) for f, x in n[k].items()}
+            fixed.append(p)
+    return sorted(fixed, key=key)
+
+
+def free_cash(values):
+    """Cash from operations less net capital expenditure (`capex` is negative and net of disposals), None when one is missing.
+
+    The source's own line (4CB) adds every investing flow to the operating cash: time deposits, funds, shares bought and sold.
+    It differed from this by more than 2% at 253 of 452 companies and had the other sign at 35 (SISE +8.6 billion, really
+    -7.5; TCELL -31.9, really +3.3). data/history.json keeps the source's line as read."""
+    operating, spent = values.get('ocf'), values.get('capex')
+    return round(operating + spent, 3) if _num(operating) and _num(spent) else None
+
+
 def detect_mode(raw, notices, cpi, filed_year_end=None):
     """Does this company restate prior periods? From the comparatives in its own notices, else unknown.
     `filed_year_end`: 2025/12 total assets as first filed (KAP summary), for a company whose only readable
@@ -187,8 +216,11 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
     for code, record in history['companies'].items():
         raw, late = raw_columns(record), set(record.get('provenance') or {})
         notices = notice_columns(kap.get('companies', {}).get(code), fields)
+        wrong_unit = correct_units(raw, notices)
         warnings = list(record.get('warnings') or [])
         entry = {**record}
+        if wrong_unit:
+            entry['unitFixed'] = wrong_unit
         if code in differing:
             short = (summary or {}).get(f'{code}:2026/9') or {}
             fraction = class_fraction(raw, short)
@@ -211,6 +243,8 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
                                                    ((summary or {}).get(f'{code}:2026/9') or {}).get('previous', {}).get('assets'))
         else:
             mode, cols, power, source = 'nominal', raw, {p: p for p in raw}, {}
+        if any('fcf' in c for c in cols.values()):
+            cols = {p: {**c, 'fcf': free_cash(c)} for p, c in cols.items()}
         periods = sorted(cols, key=key)
         last = periods[-1]
         k = [1.0 if mode == 'nominal' else None if mode == 'unknown' or not power.get(p) else
@@ -218,7 +252,7 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         names = sorted({f for c in cols.values() for f in c})
         entry.update(periods=periods, values={f: [cols[p].get(f) for p in periods] for f in names}, mode=mode, k=k,
                      power=[power.get(p) for p in periods], filed=[p for p in periods if source.get(p) == 'kap'],
-                     original={p: notices[p]['v'] for p in ('2022/12',) if p in notices and mode == 'tms29'})
+                     original={p: {**notices[p]['v'], 'fcf': free_cash(notices[p]['v'])} for p in ('2022/12',) if p in notices and mode == 'tms29'})
         entry.pop('warnings', None)
         if warnings:
             entry['warnings'] = warnings
@@ -333,21 +367,25 @@ def group_income(values):
     return group if _num(group) else values.get('netIncome')
 
 
-def trailing_net_income(record):
-    """Twelve months of parent net income in the newest period's money, or None when it cannot be built."""
+def trailing(record, field):
+    """Twelve months of a flow (income or cash line) in the newest period's money, or None when it cannot be built."""
     periods, last = record['periods'], record['periods'][-1]
     value = {}
     for p in (last, year_before(last), f'{int(last[:4]) - 1}/12'):
         if p not in periods:
             continue
         i = periods.index(p)
-        v = (record['values'].get('netIncome') or [None] * len(periods))[i]
+        v = (record['values'].get(field) or [None] * len(periods))[i]
         if v is not None and record['k'][i]:
             value[p] = v * record['k'][i]
     if last.endswith('/12'):
         return value.get(last)
     parts = [value.get(p) for p in (f'{int(last[:4]) - 1}/12', last, year_before(last))]
     return None if any(p is None for p in parts) else parts[0] + parts[1] - parts[2]
+
+
+def trailing_net_income(record):
+    return trailing(record, 'netIncome')
 
 
 def issuer_cap(codes, quotes, record):

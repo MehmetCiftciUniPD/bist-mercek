@@ -67,7 +67,11 @@ EBIT / EV and the Greenblatt rank need an enterprise value of at least a quarter
 the company is mostly net cash and the ratio jumps with every price move. Greenblatt's return on capital (`tangible_capital`, one definition
 for the score card and the screen since 2026-12-27) needs capital of at least 1% of total assets (an assumption): ESCOM showed 43,499% on
 2.9 of 4,674 million TL and was first of 448.
-Free cash flow yield is the group's cash flow over market value plus the outside owners' book value.
+Free cash flow is cash from operations plus net capital expenditure (`statement_basis.free_cash`), before lease principal. Until 2026-12-27 the
+source's line 4CB was shown, which adds all investing flows (deposits, funds, shares). The yield divides the last twelve months (year-end + this
+year's interim - last year's, each in today's money) by market value plus the outside owners' book value; without a comparable
+interim of last year the newest full year is used, or the interim stretched to a year (`fcfStretched`, three companies); the page names the period. Where disposals exceed purchases there is no yield (`assetSales`): only the net is published.
+A KAP notice whose stated currency unit contradicts its figures is corrected against İş Yatırım's total assets (`correct_units`, five notices).
 
 ## 2. Point in time
 

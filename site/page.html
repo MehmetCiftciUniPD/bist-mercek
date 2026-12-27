@@ -2603,6 +2603,7 @@ function valuationInputs(r) {
   const sd = v('shortDebt', last), ld = v('longDebt', last), cash = v('cash', last);
   const minority = window.Valuation.owners(v('equity', last), v('parentEquity', last), v('netIncome', last), v('groupNetIncome', last)).minority;
   if (![ocf, capex, sd, ld, cash, minority].every(has)) return { ...base, why: 'Nakit akışı ya da borç kalemleri eksik; değer hesaplanmaz.' };
+  if (capex > 0) return { ...base, why: 'Net yatırım harcaması satırı artıda: duran varlık satışı alımdan fazla görünüyor. Gerçek yatırım harcaması bilinmediği için serbest nakit akışı hesaplanamıyor.' };
   return { ...base, ocf, capex, fcfReported: ocf + capex, netDebt: sd + ld - cash, minority, sd, ld, cash };
 }
 function valuationHtml(r) {
@@ -2999,7 +3000,7 @@ const FIELDS = [
   ['equity', 'Özkaynaklar'], ['parentEquity', 'Ana ortaklığa ait özkaynaklar'],
   ['revenue', 'Hasılat'], ['grossProfit', 'Brüt kâr'], ['netInterest', 'Net faiz geliri'], ['netFees', 'Net ücret ve komisyon'],
   ['operating', 'Esas faaliyet kârı'], ['pretax', 'Vergi öncesi kâr'], ['netIncome', 'Net kâr (ana ortaklık)'], ['groupNetIncome', 'Net kâr (toplam)'],
-  ['depreciation', 'Amortisman'], ['ocf', 'İşletme nakit akışı'], ['capex', 'Yatırım harcaması'], ['fcf', 'Serbest nakit akışı'],
+  ['depreciation', 'Amortisman'], ['ocf', 'İşletme nakit akışı'], ['capex', 'Yatırım harcaması (net)'], ['fcf', 'Serbest nakit akışı'],
 ];
 const FIRST_INCOME = 'revenue';
 
@@ -3129,7 +3130,7 @@ function renderFile(r) {
     const shownH = moneyMode === 'real' && money2 ? { ...h, v: Object.fromEntries(Object.keys(h.v).map(f => [f, Statements.column(h, f, 'real')])) } : h;
     const derived = derivedRows(shownH).map(([label, vals, f], i) => `<tr class="derived${i ? '' : ' sep'}"><td>${label}</td>${pick(vals).map(v => `<td>${cell(v, f === money ? (x => fig.format(x)) : f)}</td>`).join('')}</tr>`).join('');
     html += `<h3>Mali tablo geçmişi</h3>${moneySeg}<p class="note money">${moneyNote}</p><div class="scroll"><table class="ledger"><thead><tr><th>Milyon TL${money2 ? `<small> · ${moneyMode === 'real' ? esc(periodLabel(h.p[h.p.length - 1]).split(' ')[0]) + ' parasıyla' : 'yayımlandığı gibi'}</small>` : ''}</th>${headCols}</tr></thead><tbody>${body}${derived}</tbody></table></div>
-      <p class="note">Ara dönem (6A, 9A) gelir ve nakit akışı kalemleri yılbaşından itibaren kümülatiftir. Eğik satırlar bu sayfada hesaplanmıştır.</p><p class="note">Kaynak (${esc(h.basis)}): ${h.kap?.length ? `KAP finansal rapor bildirimleri (${h.kap.map(periodLabel).join(', ')})${h.o === 'kap' ? '' : '; ötekiler '}` : ''}${h.o === 'kap' ? '' : `<a href="${esc(h.src)}" target="_blank" rel="noreferrer">İş Yatırım şirket kartı ↗</a>`}${provNote(h.prov)}</p>`;
+      <p class="note">Ara dönem (6A, 9A) gelir ve nakit akışı kalemleri yılbaşından itibaren kümülatiftir. Eğik satırlar bu sayfada hesaplanmıştır.${h.g === 'XI_29' ? ' Serbest nakit akışı = işletme nakdi + net yatırım harcaması (varlık satışları düşülmüş; kira anapara ödemeleri düşülmemiş).' : ''}${h.uf ? ` ${h.uf.map(periodLabel).join(', ')} bildiriminde para birimi yanlış yazılmış; tutarlar ikinci kaynakla karşılaştırılarak düzeltildi.` : ''}</p><p class="note">Kaynak (${esc(h.basis)}): ${h.kap?.length ? `KAP finansal rapor bildirimleri (${h.kap.map(periodLabel).join(', ')})${h.o === 'kap' ? '' : '; ötekiler '}` : ''}${h.o === 'kap' ? '' : `<a href="${esc(h.src)}" target="_blank" rel="noreferrer">İş Yatırım şirket kartı ↗</a>`}${provNote(h.prov)}</p>`;
   } else {
     html += `<h3>Mali tablo geçmişi</h3><p class="note">${waiting ? (r.detailFailed ? 'Mali tablo geçmişi yüklenemedi; bağlantıyı kontrol edip şirketi yeniden açın.' : 'Mali tablo geçmişi yükleniyor…') : `Bu şirket için geçmiş mali tablo bulunamadı. Kaynakta tablo yok ya da bilanço toplamı tutmuyor.`}</p>`;
   }
@@ -3176,7 +3177,11 @@ function renderFile(r) {
       } else if (!AI_META[code]?.basis) {
         // Written before the figures were put in one purchasing power (2026-12-22): its growth rates are too high.
         const n = document.createElement('p'); n.className = 'note';
-        n.textContent = 'Bu metin 22.12.2026 enflasyon düzeltmesinden önceki rakamlarla yazıldı; büyüme oranlarını yukarıdaki grafik ve tablodan okuyun. Metin sırayla yenileniyor.';
+        n.textContent = 'Bu metin 22.12.2026 enflasyon düzeltmesinden önceki rakamlarla yazıldı; büyüme oranlarını yukarıdaki grafik ve tablodan okuyun. Serbest nakit akışı da farklı bir satırdan alınmıştı. Metin sırayla yenileniyor.';
+        $('aiOut').prepend(n);
+      } else if (AI_META[code].basis === 'kap-power@1' && r.h?.g === 'XI_29') {
+        const n = document.createElement('p'); n.className = 'note';
+        n.textContent = 'Bu metindeki serbest nakit akışı 27.12.2026 düzeltmesinden önceki satırdan alındı; güncel rakamı mali tablolardan okuyun. Metin sırayla yenileniyor.';
         $('aiOut').prepend(n);
       }
     });
@@ -3837,8 +3842,9 @@ function scoreHtml(r) {
       ${tile('Net borç / FAVÖK', has(lev.ratio) ? N2.format(lev.ratio) + '×' : '—', levBand, 'Bantlar gayriresmî pratik kuraldır')}
       ${tile('Greenblatt sırası', m.rank ? `${m.rank} / ${m.of}` : '—', m.rank ? pill(m.rank <= m.of * 0.2 ? 'good' : '', m.rank <= m.of * 0.2 ? '▲ İlk %20' : `İlk %${Math.ceil(m.rank / m.of * 100)}`) : '', 'Kazanç verimi + sermaye getirisi')}
       ${tile('ROIC', has(sc.roic) ? pct100(sc.roic) : '—', sc.roic != null && sc.roic > 0.15 ? pill('good', '▲ Yüksek getiri') : '', sc.roicTax === 'statutory' ? 'NOPAT / yatırılan sermaye; vergi oranı okunamadığı için %25 yasal oran kullanıldı' : 'NOPAT / yatırılan sermaye (özkaynak + finansal borç − nakit)')}
-      ${tile('Serbest nakit akışı verimi', has(sc.fcfYield) ? pct100(sc.fcfYield) : '—', '', 'Yıllığa çevrilmiş serbest nakit akışı ÷ (güncel piyasa değeri + dış ortakların payı)')}
+      ${tile('Serbest nakit akışı verimi', has(sc.fcfYield) ? pct100(sc.fcfYield) : '—', '', sc.fcfStretched ? 'Yıllığa çevrilmiş serbest nakit akışı ÷ (güncel piyasa değeri + dış ortakların payı); karşılaştırılabilir ara dönem olmadığı için son 12 ay hesaplanamadı' : (sc.months === 12 ? periodLabel(sc.year) + ' yılının' : 'Son 12 ayın') + ' işletme nakdi − yatırım harcaması ÷ (güncel piyasa değeri + dış ortakların payı)')}
     </div>`;
+    if (has(sc.assetSales)) html += `<p class="note">Serbest nakit akışı verimi boş: net yatırım harcaması satırı ${sc.months === 12 ? periodLabel(sc.year) + ' yılında' : 'son 12 ayda'} ${N1.format(sc.assetSales)} mn TL artıda; duran varlık satışı alımdan fazla görünüyor. Kaynak yalnızca farkı verdiği için gerçek yatırım harcaması bilinmiyor.</p>`;
     if (f?.items) {
       html += `<h3>Piotroski F-Skor: ${f.score} / ${f.n}</h3><div class="scroll"><table class="ledger"><thead><tr><th>Ölçüt</th><th>${esc(periodLabel(sc.year))}</th><th>${esc(periodLabel(sc.prev))}</th><th class="l">Sonuç</th></tr></thead><tbody>${f.items.map(i => {
         const [name, how, fmt] = F_ITEMS[i.k];
