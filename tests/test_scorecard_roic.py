@@ -87,3 +87,13 @@ def test_enterprise_value_near_zero_is_no_denominator(research):
     assert sb.usable_ev(250.0, 1000.0) == 250.0 and sb.usable_ev(249.0, 1000.0) is None
     assert sb.usable_ev(-5.0, 1000.0) is None and sb.usable_ev(None, 1000.0) is None and sb.usable_ev(10.0, None) is None
     assert sb.usable_ev(5000.0, 1000.0) == 5000.0                                          # indebted companies keep theirs
+
+
+def test_tangible_capital_needs_a_base():
+    import statement_basis as sb
+    firm = {'currentAssets': 900.0, 'cash': 100.0, 'currentLiabilities': 500.0, 'shortDebt': 200.0, 'ppe': 1000.0, 'assets': 5000.0}
+    assert sb.tangible_capital(firm) == 1500.0
+    assert sb.tangible_capital({**firm, 'currentLiabilities': 2000.0}) == 1000.0        # negative working capital counts as none
+    assert sb.tangible_capital({**firm, 'shortDebt': None}) is None
+    escom = {**firm, 'currentAssets': 0.0, 'cash': 0.0, 'ppe': 2.9, 'currentLiabilities': 10.0, 'shortDebt': 0.0, 'assets': 4673.8}
+    assert sb.tangible_capital(escom) is None

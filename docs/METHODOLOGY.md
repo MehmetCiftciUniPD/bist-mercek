@@ -64,7 +64,9 @@ where more than 10% of the profit goes to outside owners. Enterprise value (Gree
 subsidiaries at book value (`outside_owners`): EBIT, cash flow and debt are the whole group's. EV/EBITDA is İş Yatırım's own.
 Return on assets, accruals, Piotroski and Beneish use the group's net income (`group_income`), as assets and cash flow are the group's.
 EBIT / EV and the Greenblatt rank need an enterprise value of at least a quarter of the owners' value (`usable_ev`, an assumption); below that
-the company is mostly net cash and the ratio jumps with every price move.
+the company is mostly net cash and the ratio jumps with every price move. Greenblatt's return on capital (`tangible_capital`, one definition
+for the score card and the screen since 2026-12-27) needs capital of at least 1% of total assets (an assumption): ESCOM showed 43,499% on
+2.9 of 4,674 million TL and was first of 448.
 Free cash flow yield is the group's cash flow over market value plus the outside owners' book value.
 
 ## 2. Point in time

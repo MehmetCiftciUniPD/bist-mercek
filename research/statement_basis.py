@@ -311,6 +311,21 @@ def usable_ev(ev, owners_value):
     return ev if _num(ev) and _num(owners_value) and owners_value > 0 and ev >= MIN_EV_SHARE * owners_value else None
 
 
+MIN_CAPITAL_SHARE = 0.01
+
+
+def tangible_capital(values):
+    """Greenblatt's capital: net working capital without cash and short debt, not below zero, plus fixed assets. None when
+    a line is missing, and when it is under 1% of total assets: the business then runs on something else (ESCOM's
+    securities, BASGZ's gas concession) and EBIT over a few million means nothing (ESCOM 43,499%, first of 448)."""
+    parts = [values.get(k) for k in ('currentAssets', 'cash', 'currentLiabilities', 'shortDebt', 'ppe', 'assets')]
+    if not all(_num(v) for v in parts):
+        return None
+    current, cash, owed, loans, ppe, assets = parts
+    capital = max(current - cash - owed + loans, 0) + ppe
+    return capital if assets > 0 and capital >= MIN_CAPITAL_SHARE * assets else None
+
+
 def group_income(values):
     """Net income of the whole group, the counterpart of its assets and cash flow (return on assets, accruals). The parent's
     share would read the outside owners' profit as cash earnings (AEFES). `netIncome` where the group's line is missing."""
