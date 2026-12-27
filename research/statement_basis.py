@@ -468,6 +468,17 @@ def profit_source(record):
     return 'other' if pretax < 0.8 * net or operating < 0.5 * net else 'core'
 
 
+def profit_turn(record):
+    """'loss' or 'profit' when the last twelve months ended on the other side of zero than the newest full year, which the
+    factor scores rest on (quant.fundamentals_at: the back-test has no twelve-month figures for earlier years). Else None."""
+    years = [i for i, p in enumerate(record['periods']) if p.endswith('/12')]
+    now = trailing(record, 'netIncome')
+    year = (record['values'].get('netIncome') or [None] * len(record['periods']))[years[-1]] if years else None
+    if now is None or year is None or now * year >= 0:
+        return None
+    return 'loss' if now < 0 else 'profit'
+
+
 def trailing_net_income(record):
     return trailing(record, 'netIncome')
 

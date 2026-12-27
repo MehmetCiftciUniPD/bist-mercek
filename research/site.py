@@ -289,6 +289,8 @@ def companies():
             source = statement_basis.profit_source(h)
             if source:
                 row['ps'] = source
+            if statement_basis.profit_turn(h):
+                row['pt'] = statement_basis.profit_turn(h)
             if h.get('origin'):
                 full['o'] = h['origin']
             cap, shares = statement_basis.issuer_cap(codes, quotes, h)

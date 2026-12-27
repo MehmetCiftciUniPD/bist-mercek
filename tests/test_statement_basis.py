@@ -231,3 +231,11 @@ def test_profit_source_agrees_with_the_page():
                 f'console.log(m.exports.profitSource({json.dumps(page)}) ? "other" : "")')
         shown = subprocess.run(['node', '-e', code], capture_output=True, text=True, check=True).stdout.strip()
         assert sb.profit_source(record) == want and (shown == 'other') == (want == 'other')
+
+
+def test_profit_turn_since_the_last_full_year():
+    record = lambda year, before, now: {'periods': ['2025/9', '2025/12', '2026/9'], 'k': [1.2, 1.1, 1.0], 'values': {'netIncome': [before, year, now]}}
+    assert sb.profit_turn(record(100.0, 90.0, -50.0)) == 'loss'          # 110 - 50 - 108
+    assert sb.profit_turn(record(-100.0, -80.0, 50.0)) == 'profit'
+    assert sb.profit_turn(record(100.0, 70.0, 80.0)) is None and sb.profit_turn(record(None, 70.0, 80.0)) is None
+    assert sb.profit_turn({'periods': ['2025/12'], 'k': [1.0], 'values': {'netIncome': [5.0]}}) is None

@@ -74,7 +74,7 @@ Audit of the live sites and published data, 2026-12-22 (owner: "eksikleri belirl
 - [x] (2026-12-13, run of 05:23) Next BIST run: the daily İndikatör lab step should
       run the full study (outdated() true) and publish `execution` and `fullCausality`; then
       check 2026-12-19's weekly run (step green).
-- [ ] Freshness: add the 2027 religious holidays (Ramazan and Kurban Bayramı) to
+- [x] (2026-12-27: the exchange's table of 22 December agrees with the dates in the file, day by day) Freshness: add the 2027 religious holidays (Ramazan and Kurban Bayramı) to
       `freshness.js` once Borsa İstanbul publishes its 2027 holiday notice; extend
       ABD `NYSE_CLOSED` each year (2028 added 2026-12-13; 2029 once NYSE
       publishes it, usually in December).
