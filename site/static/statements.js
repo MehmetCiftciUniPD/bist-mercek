@@ -38,6 +38,44 @@
     if (mode === 'real') return `Bütün dönemler TÜFE ile ${f(h.p[h.p.length - 1]).split(' ')[0]} parasına getirildi; doğrudan kıyaslanabilir.${h.k.some(k => k === null) ? ' Enflasyon muhasebesinden önceki yıllar gösterilmez.' : ''}`;
     return `Tutarlar her dönemin kendi raporunda yayımlandığı gibidir${h.p.includes('2022/12') ? '; 2022 sütunu 2023 raporundaki düzeltilmiş tutardır' : ''}. Enflasyon nedeniyle dönemler arası artış gerçek büyüme değildir.`;
   }
-  const api = { filed, real, growth, switchable, column, periods, note };
+  /** Twelve months to the newest period in its money: the period, plus last year, less the same period a year ago. */
+  function trailing(h, field) {
+    const last = h?.p?.[h.p.length - 1];
+    if (!last) return null;
+    const [y, m] = last.split('/');
+    if (m === '12') return real(h, field, last);
+    const now = real(h, field, last), year = real(h, field, `${y - 1}/12`), then = real(h, field, `${y - 1}/${m}`);
+    return now === null || year === null || then === null ? null : now + year - then;
+  }
+  /** Where the year's profit behind a P/E comes from, when it is mostly not the company's own business. null when it is, when
+   *  there is no profit, for banks and insurers (another statement) and when a figure is missing.
+   *  tax: net income is a quarter or more above the pretax profit. outside: operations bring less than half of the net income. */
+  function profitSource(h) {
+    if (!h || h.g !== 'XI_29') return null;
+    const fields = ['operating', 'pretax', 'groupNetIncome', 'netIncome'], last = h.p[h.p.length - 1];
+    let from = null, sums = fields.map(f => trailing(h, f));
+    if (sums[0] === null || sums[1] === null || sums[3] === null) {   // no year-ago period (TRHOL): the newest report alone
+      from = last;
+      sums = fields.map(f => real(h, f, last));
+    }
+    const [operating, pretax, group, parent] = sums;
+    const net = group === null ? parent : group;       // the whole group's, as the two lines above it
+    if (operating === null || pretax === null || net === null || net <= 0 || parent === null || parent <= 0) return null;
+    const tax = pretax < 0.8 * net, outside = operating < 0.5 * net;
+    return tax || outside ? { tax, outside, operating, pretax, net, from } : null;
+  }
+  /** The sentence under the ratios; money(x) formats million TL. */
+  function profitNote(h, money, label) {
+    const s = profitSource(h);
+    if (!s) return '';
+    const amount = v => (v < 0 ? 'zarar ' : 'kâr ') + money(Math.abs(v)) + ' TL';
+    const why = [];
+    if (s.outside) why.push(`ana işin (esas faaliyet) sonucu ${amount(s.operating)}`);
+    if (s.tax) why.push(`vergi öncesi sonuç ${amount(s.pretax)}`);
+    const rest = s.outside && s.tax ? 'Aradaki fark yatırım, finansman ve parasal kazançlardan ve vergi gelirinden'
+      : s.tax ? 'Aradaki fark vergi gelirinden (çoğunlukla ertelenmiş vergi)' : 'Aradaki fark yatırım, iştirak, finansman ve parasal kazanç gibi kalemlerden';
+    return `F/K'daki kâr ${s.outside ? 'çoğunlukla ana işten gelmiyor' : 'kısmen vergi geliri'}: ${s.from ? (label ? label(s.from) : s.from) + ' raporunda' : 'son 12 ayda'} net kâr ${money(s.net)} TL, ${why.join(', ')}. ${rest} geliyor ve tekrarlanmayabilir; F/K olduğundan düşük görünebilir.`;
+  }
+  const api = { trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, note };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Statements = api;
 })(typeof window !== 'undefined' ? window : globalThis);

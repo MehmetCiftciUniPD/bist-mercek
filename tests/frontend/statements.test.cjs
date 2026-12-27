@@ -30,3 +30,21 @@ assert.strictEqual(S.growth(null, 'revenue', 'a', 'b'), null);
 console.log('statements.js ok');
 // A period without one figure in the chosen money is left out of the table and the charts.
 assert.ok(S.periods(h, 'filed').length > S.periods(h, 'real').length && S.periods(h, 'real').at(-1) === h.p.at(-1));
+// Where the profit of the P/E comes from.
+const src = (operating, pretax, netIncome, g = 'XI_29') => ({ g, m: 'tms29', p: ['2025/9', '2025/12', '2026/9'], k: [1.2, 1.1, 1],
+  v: { operating: [0, 0, operating], pretax: [0, 0, pretax], netIncome: [0, 0, netIncome], groupNetIncome: [0, 0, netIncome] } });
+assert.strictEqual(S.trailing({ ...src(0, 0, 0), v: { x: [10, 20, 30] } }, 'x'), 30 + 22 - 12);
+assert.strictEqual(S.trailing({ ...src(0, 0, 0), v: { x: [null, 20, 30] } }, 'x'), null);
+assert.strictEqual(S.profitSource(src(100, 120, 90)), null);                      // an ordinary year
+assert.strictEqual(S.profitSource(src(-5, 120, 90, 'UFRS')), null);               // a bank has no such line
+assert.strictEqual(S.profitSource(src(-50, -40, -60)), null);                     // no profit, no P/E
+const trhol = S.profitSource(src(-36.5, 5939.3, 4560.8));
+assert.ok(trhol.outside && !trhol.tax);
+const asgyo = S.profitSource(src(-91.2, 37.4, 5187.5));
+assert.ok(asgyo.outside && asgyo.tax);
+assert.match(S.profitNote(src(-36.5, 5939.3, 4560.8), v => v.toFixed(0)), /ana işten gelmiyor.*zarar 37 TL.*parasal kazanç/);
+assert.match(S.profitNote(src(100, 60, 90), v => v.toFixed(0)), /kısmen vergi geliri.*vergi öncesi sonuç kâr 60 TL/);
+assert.strictEqual(S.profitNote(src(100, 120, 90), String), '');
+const half = { ...src(-36.5, 5939.3, 4560.8), p: ['2025/9', '2025/12', '2026/6'] };        // no 2025/6: the report alone
+assert.strictEqual(S.profitSource(half).from, '2026/6');
+assert.match(S.profitNote(half, String, p => p + ' dönemi'), /2026\/6 dönemi raporunda net kâr/);
