@@ -241,7 +241,9 @@ bridged and start at the last flag. The 52-week high and low are weekly closes o
   and Pedersen's estimate, 3-day correlation times the ratio of daily volatilities, over 252 days instead of the paper's five years
   for the correlation, against the equal-weighted mean of all shares; long side only), cash capital increases above 1% of assets in the last annual cash flow (`issue`,
   Loughran and Ritter 1995; an avoidance list), Altman Z, Beneish M, gross
-  profitability, accruals, Graham, buybacks and insider buys. Each is re-tested on BIST with point-in-time statements and share
+  profitability, accruals, Graham, buybacks and insider buys. Holdings, property and investment trusts
+  get no Piotroski, Greenblatt, Altman, Beneish, gross profitability or accrual test (`OPERATING_TESTS`): their revenue is
+  mostly value gains, and the score card leaves them out too. Each is re-tested on BIST with point-in-time statements and share
   counts, next-session fills, three cost scenarios, capacity, both halves and BH q.
 - **Factors** (`quant.py`). Risk metrics (weekly closes) and factor scores. Today's scores end on the newest daily close:
   it replaces or follows the last weekly bar, after the weekly closes are put on the daily split scale (`to_latest_close`;

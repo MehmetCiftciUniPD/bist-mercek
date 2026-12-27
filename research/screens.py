@@ -41,6 +41,7 @@ COST_SIDE = 0.002   # base cost scenario per side (commission + spread); see doc
 HOLD = 21
 LIQ_CUT = 0.30
 import point_in_time  # noqa: E402
+import scorecard  # noqa: E402
 import statement_basis  # noqa: E402
 import stats  # noqa: E402
 import execution  # noqa: E402
@@ -85,17 +86,17 @@ SCREENS = [
      S('Bali, Cakici, Whitelaw', 2011, 'Maxing Out: Stocks as Lotteries and the Cross-Section of Expected Returns (Journal of Financial Economics)', 'Son ayda en yüksek günlük getirisi büyük olan hisseler sonraki ay belirgin düşük getirdi; yatırımcıların piyango benzeri getiriye fazla ödediği yorumlanır.')),
     ('dogs', 'Temel', 'Temettü köpekleri', 'Piyasa değeri en büyük 30 likit hisse içinde son 12 ayın temettü verimi en yüksek 10 hisse (hak düşüm günündeki tutarlar / bugünkü kapanış).',
      S('O\'Higgins, Downes', 1991, 'Beating the Dow (HarperCollins)', 'Dow Jones\'un en yüksek temettü verimli 10 hissesi 1973–1989\'da endeksi geçti; sonraki dönemlerde sonuç zayıfladı (uygulayıcı kitabı).')),
-    ('piotroski', 'Temel', 'Piotroski F-skoru 8+', 'Son iki yıllık bilançodan 9 sağlık testinin en az 8\'i geçiyor (kârlılık, nakit, borçluluk, likidite, marj, devir).',
+    ('piotroski', 'Temel', 'Piotroski F-skoru 8+', 'Son iki yıllık bilançodan 9 sağlık testinin en az 8\'i geçiyor (kârlılık, nakit, borçluluk, likidite, marj, devir; finans, holding ve GYO hariç).',
      S('Piotroski', 2000, 'Value Investing: The Use of Historical Financial Statement Information (Journal of Accounting Research)', 'Ucuz hisseler içinde F-skoru yüksekler düşüklerden yılda ~%23 fazla getirdi.')),
-    ('magic', 'Temel', 'Sihirli formül', 'Faaliyet kârı / şirket değeri ve sermaye getirisi sıralamalarının toplamı ilk %20 (finans şirketleri hariç).',
+    ('magic', 'Temel', 'Sihirli formül', 'Faaliyet kârı / şirket değeri ve sermaye getirisi sıralamalarının toplamı ilk %20 (finans şirketleri, holding, GYO ve yatırım ortaklıkları hariç).',
      S('Greenblatt', 2005, 'The Little Book That Beats the Market (Wiley)', 'Hem ucuz hem kârlı şirketleri birlikte seçmek 1988–2004\'te piyasayı belirgin geçti.')),
-    ('altman', 'Temel', 'Altman Z\'\' güvenli', 'Gelişen piyasa Z\'\' = 6,56·İS/TA + 3,26·DK/TA + 6,72·FK/TA + 1,05·ÖK/TB, 2,6\'nın üstünde.',
+    ('altman', 'Temel', 'Altman Z\'\' güvenli', 'Gelişen piyasa Z\'\' = 6,56·İS/TA + 3,26·DK/TA + 6,72·FK/TA + 1,05·ÖK/TB, 2,6\'nın üstünde (finans şirketleri, holding, GYO ve yatırım ortaklıkları hariç).',
      S('Altman', 1995, 'Predicting Financial Distress of Companies (Altman Z\'\' for emerging markets)', 'Z\'\' 1,1 altı iflas riski, 2,6 üstü güvenli bölge olarak sınıflandı.')),
-    ('beneish', 'Temel', 'Beneish M-skoru uyarısı', 'Sekiz değişkenli M-skoru -1,78\'in üstünde: kâr makyajı riski (bu bir kaçınma listesidir).',
+    ('beneish', 'Temel', 'Beneish M-skoru uyarısı', 'Sekiz değişkenli M-skoru -1,78\'in üstünde: kâr makyajı riski (bu bir kaçınma listesidir; finans, holding ve GYO hariç).',
      S('Beneish', 1999, 'The Detection of Earnings Manipulation (Financial Analysts Journal); satış büyümesi BIST medyanına göre alınır (enflasyon)', 'Eşik üstündeki şirketlerin muhasebe hilesi yapma olasılığı belirgin yüksekti; bu hisseler sonradan zayıf getirdi.')),
-    ('gp', 'Temel', 'Brüt kârlılık', 'Brüt kâr / toplam varlık en yüksek %20.',
+    ('gp', 'Temel', 'Brüt kârlılık', 'Brüt kâr / toplam varlık en yüksek %20 (finans, holding ve GYO hariç).',
      S('Novy-Marx', 2013, 'The Other Side of Value: The Gross Profitability Premium (Journal of Financial Economics)', 'Brüt kârlı şirketler, değer faktörü kadar güçlü bir getiri primi verdi.')),
-    ('accrual', 'Temel', 'Düşük tahakkuk', '(Net kâr − faaliyet nakit akışı) / toplam varlık en düşük %20.',
+    ('accrual', 'Temel', 'Düşük tahakkuk', '(Net kâr − faaliyet nakit akışı) / toplam varlık en düşük %20 (finans, holding ve GYO hariç).',
      S('Sloan', 1996, 'Do Stock Prices Fully Reflect Information in Accruals and Cash Flows About Future Earnings? (The Accounting Review)', 'Kârı nakde dayanan şirketler, tahakkuku yüksek olanlardan yılda ~%10 fazla getirdi.')),
     ('issue', 'Temel', 'Nakit sermaye artıranlar', 'Son yıllık nakit akış tablosunda sermaye artırımından giren nakit toplam varlıkların %1\'inden fazla (halka arz ya da bedelli; bedelsiz sayılmaz; bu bir kaçınma listesidir).',
      S('Loughran, Ritter', 1995, 'The New Issues Puzzle (Journal of Finance)', 'ABD\'de 1970–1990 arasında hisse satarak para toplayan şirketler sonraki beş yılda benzerlerinden belirgin az getirdi (halka arzlarda yılda ortalama %5, sonraki ihraçlarda %7).')),
@@ -347,6 +348,16 @@ def piotroski(a, b):
     return sum(tests)
 
 
+# Tests of an operating business. Holdings, property and investment trusts book value gains as revenue (PAHOL's 2025
+# "operating profit" was its portfolio, first in the magic formula while the company lost money in 2026), and the score
+# card gives them none of these either (scorecard.classify). Their price ratios and share issues stay.
+OPERATING_TESTS = ('f', 'z', 'm_rest', 'sgi', 'gp', 'acc', 'ey', 'roc')
+
+
+def without_operating_tests(ratios):
+    return {k: v for k, v in ratios.items() if k not in OPERATING_TESTS}
+
+
 def fundamentals(rows, when, mcap):
     """Ratios from the statements known at `when` (annual pairs for change tests)."""
     known = [r for r in rows if r[0] <= when]
@@ -495,7 +506,7 @@ def pct_rank(values):
     return {k: i / (n - 1) for i, (v, k) in enumerate(items)} if n > 1 else {}
 
 
-def members_at(day, ind, rows_of, shares, fin, buy_days=None, insider_days=None):
+def members_at(day, ind, rows_of, shares, fin, buy_days=None, insider_days=None, invest=frozenset()):
     """screen id -> {code: ranking value} using only data known at `day`."""
     at = {}
     for code, x in ind.items():
@@ -520,6 +531,8 @@ def members_at(day, ind, rows_of, shares, fin, buy_days=None, insider_days=None)
         pit_shares = SHARES.value(c, when) if SHARES else None
         mcap = x['craw'][j] * (pit_shares or shares.get(c) or 0) or None   # raw close: a later dividend must not move it
         funds[c] = fundamentals(rows_of.get(c, []), when, mcap) if c not in fin else {}
+        if c in invest:
+            funds[c] = without_operating_tests(funds[c])
     mrank = pct_rank(mom)
     for c in liquid:
         x, j = ind[c], at[c]
@@ -632,8 +645,9 @@ def main():
     SHARES = point_in_time.Shares(AVAILABILITY_SHARES, current=shares, unit=1e6)   # shares in millions, as above
     hist = statement_basis.as_known(statement_basis.load())   # each period as first filed
     rows_of = statements(hist)
-    fin = {c for c, h in hist.items() if 'deposits' in h['values'] or 'loans' in h['values'] or (market.get(c, {}).get('sector') or '') in
-           ('Bankacılık', 'Sigorta', 'Faktoring', 'Finansal Kiralama', 'Aracı Kurumlar', 'Menkul Kıymet Yatırım Ortaklıkları')}
+    invest = {c for c in hist if market.get(c, {}).get('sector') in scorecard.HOLDING_SECTORS}
+    fin = {c for c, h in hist.items() if 'deposits' in h['values'] or 'loans' in h['values'] or market.get(c, {}).get('sector') in
+           scorecard.BANK_SECTORS | scorecard.FINANCIAL_SECTORS}   # the source's own sector names
     ind = {c: indicators(s) for c, s in daily.items() if len(s['d']) > 260}
     index = market_index(ind)
     for x in ind.values():
@@ -651,7 +665,7 @@ def main():
 
     # Today
     last_day = max(int(x['d'][-1]) for x in ind.values())
-    today, liquid = members_at(last_day, ind, rows_of, shares, fin, buy_days, insider_days)
+    today, liquid = members_at(last_day, ind, rows_of, shares, fin, buy_days, insider_days, invest)
 
     # BIST test: first trading day of each month, hold 21 trading days
     try:
@@ -676,7 +690,7 @@ def main():
             break
         entry = cal[i + execution.ENTRY_LAG]
         end = cal[i + execution.ENTRY_LAG + HOLD]
-        m, uni = members_at(int(d), ind, rows_of, shares, fin)
+        m, uni = members_at(int(d), ind, rows_of, shares, fin, invest=invest)
         if not m:
             continue
 
@@ -765,7 +779,7 @@ def main():
     meta = contract.envelope('BIST', as_of=(EPOCH + timedelta(days=last_day)), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'screens': len(out), 'tested': len(tested), 'universe': len(liquid or [])},
                              validation='passed' if len(tested) == sum(1 for x in out if x['bt']) and tested else 'partial',
-                             methodology='screens@15',
+                             methodology='screens@16',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Mali tablolar KAP ilk yayımından bir gün sonra kullanılır; 2021 öncesi tarih tahminidir.',
                                           'Maliyetler varsayımdır (tek yön %0,1 / %0,2 / %0,4).',
