@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-26T07:55+03:00",
+ "fetchedAt": "2026-12-27T12:11+03:00",
  "sources": {
   "isy": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "model": "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -2029,8 +2029,8 @@
    "hold": 1,
    "sell": 0,
    "strongSell": 0,
-   "mean": 148.7711,
-   "median": 155.4,
+   "mean": 150.194,
+   "median": 157.7,
    "low": 95.0,
    "high": 167.7,
    "price": 80.4
