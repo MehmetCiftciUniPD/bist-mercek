@@ -71,6 +71,11 @@ def notice_columns(entry, fields):
     out = {}
     for p, n in (entry or {}).get('periods', {}).items():
         out[p] = {**n, **{k: {f: x for f, x in zip(fields, n[k]) if x is not None} for k in ('v', 'c')}}
+        at = fields.index('rdExpense') if 'rdExpense' in fields else None
+        for k in ('v', 'c'):
+            # Read for this line (longer lists) and not found beside a gross profit: the company reports no R&D.
+            if at is not None and len(n[k]) > at and n[k][at] is None and 'grossProfit' in out[p][k]:
+                out[p][k]['rdExpense'] = 0.0
         for column in (out[p]['v'], out[p]['c']):
             # The parent's profit line left at zero (MRSHL, KARSN 2025) or holding the minority's part (ARSAN 10.9 instead of
             # -387.7): the balance sheet's profit of the period decides when it and the group's total bear that out.

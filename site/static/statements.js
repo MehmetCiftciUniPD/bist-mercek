@@ -52,7 +52,9 @@
    *  tax: net income is a quarter or more above the pretax profit. outside: operations bring less than half of the net income. */
   function profitSource(h) {
     if (!h || h.g !== 'XI_29') return null;
-    const fields = ['operating', 'pretax', 'groupNetIncome', 'netIncome'], last = h.p[h.p.length - 1];
+    // Gross profit less expenses where every line is known; the official line also counts exchange differences.
+    const core = h.v.coreOperating && trailing(h, 'coreOperating') !== null ? 'coreOperating' : 'operating';
+    const fields = [core, 'pretax', 'groupNetIncome', 'netIncome'], last = h.p[h.p.length - 1];
     let from = null, sums = fields.map(f => trailing(h, f));
     if (sums[0] === null || sums[1] === null || sums[3] === null) {   // no year-ago period (TRHOL): the newest report alone
       from = last;
@@ -70,7 +72,7 @@
     if (!s) return '';
     const amount = v => (v < 0 ? 'zarar ' : 'kâr ') + money(Math.abs(v)) + ' TL';
     const why = [];
-    if (s.outside) why.push(`ana işin (esas faaliyet) sonucu ${amount(s.operating)}`);
+    if (s.outside) why.push(`ana işin sonucu ${amount(s.operating)}`);
     if (s.tax) why.push(`vergi öncesi sonuç ${amount(s.pretax)}`);
     const rest = s.outside && s.tax ? 'Aradaki fark yatırım, finansman ve parasal kazançlardan ve vergi gelirinden'
       : s.tax ? 'Aradaki fark vergi gelirinden (çoğunlukla ertelenmiş vergi)' : 'Aradaki fark yatırım, iştirak, finansman ve parasal kazanç gibi kalemlerden';

@@ -194,3 +194,10 @@ def test_a_first_filing_without_a_line_reads_zero_only_with_the_table():
     filed = {'grossProfit': 100.0, 'adminExpense': -20.0, 'rdExpense': -5.0}
     assert sb.first_filing(filed, {'marketingExpense': 0})['coreOperating'] == 75.0
     assert sb.first_filing(filed, {'marketingExpense': -3.0})['coreOperating'] is None
+
+
+def test_a_notice_read_for_rd_without_the_line_has_none():
+    fields = ['grossProfit', 'rdExpense']
+    read = lambda v: sb.notice_columns({'periods': {'2026/9': {'v': v, 'c': [None, None]}}}, fields)['2026/9']['v']
+    assert read([50.0, None]) == {'grossProfit': 50.0, 'rdExpense': 0.0}
+    assert read([50.0]) == {'grossProfit': 50.0} and read([50.0, -4.0])['rdExpense'] == -4.0      # not read yet; read

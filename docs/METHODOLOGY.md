@@ -66,7 +66,7 @@ where more than 10% of the profit goes to outside owners. Enterprise value (Gree
 subsidiaries at book value (`outside_owners`): EBIT, cash flow and debt are the whole group's. EV/EBITDA is İş Yatırım's own.
 Operating profit in every ratio (EBITDA, ROIC, Altman, Greenblatt, the screens) is gross profit less marketing, administration and R&D
 (`statement_basis.core_operating`) since 2026-12-27; the official line "esas faaliyet kârı" also counts exchange differences and the interest in
-trade credit ("other operating income and expense"). The source's EV/EBITDA rests on the former: median distance 2% against 16%. The statements
+trade credit ("other operating income and expense"). Retailers that pay suppliers late look better on it (EBEBK 3.7 against 1.1 billion). The source's EV/EBITDA rests on the former: median distance 2% against 16%. The statements
 tab shows both lines.
 P/B is the source's; it rounds to one decimal, so the exact ratio stands where it rounds to the same (two decimals below 1).
 Return on assets, accruals, Piotroski and Beneish use the group's net income (`group_income`), as assets and cash flow are the group's.
