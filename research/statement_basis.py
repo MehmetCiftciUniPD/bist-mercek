@@ -71,6 +71,9 @@ def notice_columns(entry, fields):
     out = {}
     for p, n in (entry or {}).get('periods', {}).items():
         out[p] = {**n, **{k: {f: x for f, x in zip(fields, n[k]) if x is not None} for k in ('v', 'c')}}
+        for column in (out[p]['v'], out[p]['c']):
+            if column.get('depreciation'):
+                column['depreciation'] = abs(column['depreciation'])   # an add-back; VBTYZ 2025 prints -341.6, the table has +341.6
     return out
 
 

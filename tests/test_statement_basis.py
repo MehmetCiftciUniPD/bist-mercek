@@ -151,3 +151,9 @@ def test_a_wrong_currency_unit_is_put_right():
 def test_trailing_cash_flow_in_one_money():
     record = {'periods': ['2025/9', '2025/12', '2026/9'], 'k': [1.3, 1.25, 1.0], 'values': {'ocf': [100.0, 200.0, 90.0], 'capex': [None, 1.0, 1.0]}}
     assert sb.trailing(record, 'ocf') == 200 * 1.25 + 90 - 100 * 1.3 and sb.trailing(record, 'capex') is None
+
+
+def test_depreciation_is_an_add_back():
+    entry = {'periods': {'2025/12': {'v': [-341.619, 5.0], 'c': [-73.21, None]}}}      # VBTYZ
+    n = sb.notice_columns(entry, ['depreciation', 'assets'])['2025/12']
+    assert n['v'] == {'depreciation': 341.619, 'assets': 5.0} and n['c'] == {'depreciation': 73.21}

@@ -9,9 +9,9 @@ Method notes are in reports/Temel analiz skor kartı yöntemleri.md. Rules:
   financial firms, holdings and REITs get the measures that fit them.
 - The basis is the latest period that has the same period a year earlier
   (2026/9 against 2025/9 today; 2026/12 against 2025/12 once annual reports
-  arrive), otherwise the latest year-end alone. Nine-month flows are multiplied by 12/9 wherever they are set against
-  a balance or a market value (Altman's EBIT term, net debt / EBITDA,
-  Greenblatt, cash-flow yield, return on equity and assets). Piotroski compares
+  arrive), otherwise the latest year-end alone. Flows set against a balance or a market value (Altman's EBIT
+  term, net debt / EBITDA, Greenblatt, cash-flow yield, return on equity and
+  assets) are the last twelve months (twelve_months() below). Piotroski compares
   the two nine-month periods directly.
 - Year-on-year signals compare ratios, never TL levels, because each year's
   figures are in that year's own purchasing power (TMS 29). For the same
@@ -89,6 +89,25 @@ class Year:
         return bool(self.values)
 
 
+def twelve_months(record, period, months):
+    """(Year, stretched): the balance sheet of `period` with twelve months of income and cash flow beside it.
+
+    Year-end + this year's interim - last year's, all in today's money, as the P/E does. Nine months times 12/9 repeats three
+    seasons and drops the fourth: net income had the other sign at 55 of 413 companies (DGNMO -48, really -1,238 million).
+    Stretched only where last year's interim is missing or not comparable; one rule for all lines, so margins do not mix."""
+    now = Year(record, period)
+    if months == 12:
+        return now, False
+    flows = [f for f in now.values if f not in statement_basis.STOCKS and f != 'capitalIncrease']
+    year = {f: statement_basis.trailing(record, f) for f in flows} if period == max(record['periods'], key=period_key) else {}
+    stretched = not all(num(year.get(f)) for f in ('netIncome', 'revenue', 'operating') if f in flows)
+    if stretched:
+        year = {f: now.values[f] * 12 / months for f in flows}
+    out = Year(record, None)
+    out.values = {f: v for f, v in {**now.values, **{f: year.get(f) for f in flows}}.items() if num(v)}
+    return out, stretched
+
+
 def add(*items):
     return sum(items) if all(num(i) for i in items) else None
 
@@ -124,12 +143,12 @@ def piotroski(now, before):
     return {'score': sum(i['pass'] for i in judged), 'n': len(judged), 'items': items}
 
 
-def altman(now, k=1):
+def altman(now):
     """Z'' for non-manufacturers and emerging markets, book equity (Altman 1995/2005)."""
     liabilities = add(now.assets, -now.equity if num(now.equity) else None)
     retained = add(now.priorYearsEarnings, now.periodEarnings, now.restrictedReserves)
     x1 = ratio(add(now.currentAssets, -now.currentLiabilities if num(now.currentLiabilities) else None), now.assets)
-    x2, x3 = ratio(retained, now.assets), ratio(now.operating * k if num(now.operating) else None, now.assets)
+    x2, x3 = ratio(retained, now.assets), ratio(now.operating, now.assets)
     x4 = ratio(now.equity, liabilities)
     if not all(num(x) for x in (x1, x2, x3, x4)):
         return None
@@ -157,9 +176,9 @@ def return_on_capital(now, scale=lambda v: v):
     return r(ebit * (1 - rate) / invested), source
 
 
-def dupont(now, k=1):
+def dupont(now):
     """Net income is the parent's, so the equity is its shareholders' too (statement_basis.owners_equity)."""
-    margin, turnover, multiplier = ratio(now.netIncome, now.revenue), ratio(now.revenue * k if num(now.revenue) else None, now.assets), ratio(now.assets, statement_basis.owners_equity(now.values))
+    margin, turnover, multiplier = ratio(now.netIncome, now.revenue), ratio(now.revenue, now.assets), ratio(now.assets, statement_basis.owners_equity(now.values))
     if not all(num(x) for x in (margin, turnover, multiplier)):
         return None
     return {'margin': r(margin), 'turnover': r(turnover), 'multiplier': r(multiplier), 'roe': r(margin * turnover * multiplier)}
@@ -195,11 +214,12 @@ def main():
             cards[code] = card
             continue
         year, previous, months = basis
-        k = 12 / months
-        now, before = Year(record, year), Year(record, previous) if previous else None
-        scale = lambda v: v * k if num(v) else None
+        interim, before = Year(record, year), Year(record, previous) if previous else None   # equal lengths, for Piotroski
+        now, stretched = twelve_months(record, year, months)
         card.update(year=year, months=months)
-        card['dupont'] = dupont(now, k)
+        if stretched:
+            card['stretched'] = True   # said on the page
+        card['dupont'] = dupont(now)
         card['equityAssets'] = r(ratio(now.equity, now.assets))
         cap, _ = statement_basis.issuer_cap(codes_of.get(code, [code]), quotes, record)
         multiples = statement_basis.multiples(record, quote, cap)
@@ -210,34 +230,27 @@ def main():
         if num(value['pe']) and num(value['pb']) and value['pe'] > 0 and value['pb'] > 0:
             value['graham'] = r(value['pe'] * value['pb'], 2)
         card['val'] = value
-        net_income = scale(now.netIncome)
+        net_income = now.netIncome
         if template == 'bank':
-            card['bank'] = {'roe': r(ratio(net_income, statement_basis.owners_equity(now.values))), 'roa': r(ratio(scale(statement_basis.group_income(now.values)), now.assets)),
+            card['bank'] = {'roe': r(ratio(net_income, statement_basis.owners_equity(now.values))), 'roa': r(ratio(statement_basis.group_income(now.values), now.assets)),
                             'loanDeposit': r(ratio(now.loans, now.deposits)), 'loanAssets': r(ratio(now.loans, now.assets))}
         elif template == 'financial':
-            card['fin'] = {'roe': r(ratio(net_income, statement_basis.owners_equity(now.values))), 'roa': r(ratio(scale(statement_basis.group_income(now.values)), now.assets))}
+            card['fin'] = {'roe': r(ratio(net_income, statement_basis.owners_equity(now.values))), 'roa': r(ratio(statement_basis.group_income(now.values), now.assets))}
         else:
             net_debt = add(now.shortDebt, now.longDebt, -now.cash if num(now.cash) else None)
             card['netDebtEquity'] = r(ratio(net_debt, now.equity))
         if template == 'industrial':
             if before:
                 card['prev'] = previous
-                card['f'] = piotroski(now, before)
-            card['z'] = altman(now, k)
-            card['grossProfitability'] = r(ratio(scale(now.grossProfit), now.assets))
+                card['f'] = piotroski(interim, before)
+            card['z'] = altman(now)
+            card['grossProfitability'] = r(ratio(now.grossProfit, now.assets))
             # The cash flow is the whole group's: over everyone who owns it, outside owners at book value (AEFES 37% to 14%).
-            # The last twelve months; a nine-month flow times 12/9 repeats one season (DGATE +184%, really -67%). Only
-            # without a comparable interim report of last year is it stretched, and the page says so.
-            twelve = [statement_basis.trailing(record, f) for f in ('ocf', 'capex')] if year == max(record['periods'], key=period_key) else [None]
-            if not all(num(x) for x in twelve):
-                twelve = [scale(now.ocf), scale(now.capex)]
-                if months != 12 and all(num(x) for x in twelve):
-                    card['fcfStretched'] = True
-            if all(num(x) for x in twelve) and twelve[1] > 0:
-                card['assetSales'] = r(twelve[1], 1)   # sold more than it bought: what it bought is unknown, no yield
+            if num(now.ocf) and num(now.capex) and now.capex > 0:
+                card['assetSales'] = r(now.capex, 1)   # sold more than it bought: what it bought is unknown, no yield
             else:
-                value['fcfYield'] = r(ratio(add(*twelve), add(cap, statement_basis.outside_owners(now.values))))
-            ebitda = scale(add(now.operating, now.depreciation))
+                value['fcfYield'] = r(ratio(add(now.ocf, now.capex), add(cap, statement_basis.outside_owners(now.values))))
+            ebitda = add(now.operating, now.depreciation)
             net_debt = add(now.shortDebt, now.longDebt, -now.cash if num(now.cash) else None)
             card['lev'] = {'netDebt': r(net_debt, 1), 'ebitda': r(ebitda, 1),
                            'ratio': r(net_debt / ebitda, 2) if num(net_debt) and num(ebitda) and ebitda > 0 else None}
@@ -247,7 +260,7 @@ def main():
             whole = add(owners_value, latest_debt)
             ev = statement_basis.usable_ev(whole, owners_value)
             capital = statement_basis.tangible_capital(now.values)
-            ebit = scale(now.operating)
+            ebit = now.operating
             card['magic'] = {'yield': r(ratio(ebit, ev)), 'roc': r(ratio(ebit, capital))}
             if num(whole) and ev is None:
                 card['magic']['netCash'] = True   # said on the page: mostly net cash, no yield and no rank
@@ -256,7 +269,7 @@ def main():
             # Return on invested capital in the common form: EBIT x (1 - tax) / invested capital, the
             # calculation in return_on_capital() above. Greenblatt's roc (net working capital + fixed assets) is
             # a different measure and keeps its own field.
-            roic, roic_tax = return_on_capital(now, scale)
+            roic, roic_tax = return_on_capital(now)
             if num(roic):
                 card['roic'] = roic
                 if roic_tax == 'statutory':
@@ -285,7 +298,7 @@ def main():
                 card['val'][key + 'Median'] = r(median, 2)
                 card['val'][key + 'Peers'] = len(values)
 
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@8', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@9', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
     out = {**meta, 'bases': [list(b) for b in BASES], 'priceDate': market['date'],
            'report': 'reports/Temel analiz skor kartı yöntemleri.md', 'companies': dict(sorted(cards.items()))}
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

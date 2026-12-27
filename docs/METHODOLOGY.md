@@ -51,9 +51,11 @@ signal; nothing is estimated silently; results that use estimates say how many.
   company a data-confidence score of 0–100: completeness 25, freshness 25, agreement between
   sources 30, accounting checks 20. A score is capped at 60 when KAP contradicts the stored figure.
 - **Scorecard basis.** `scorecard.py` uses the newest annual or trailing basis per company and
-  never a basis more than 12 months older than the newest period.
+  never a basis more than 12 months older than the newest period. Since 2026-12-27 income and cash flow beside a nine-month balance sheet are the
+  last twelve months (`scorecard.twelve_months`: year-end + this interim - last year's, in today's money), as in the P/E; nine months times 12/9
+  only without a comparable interim of last year (`stretched`, said on the page). Piotroski still compares nine months with nine months.
 
-ROIC (`scorecard.return_on_capital`, industrial template only): EBIT, turned into a yearly figure for a nine-month period, × (1 − tax) ÷
+ROIC (`scorecard.return_on_capital`, industrial template only): EBIT of the last twelve months × (1 − tax) ÷
 (equity + interest-bearing debt − cash). Tax is the same period's (pretax − net income) / pretax, zero for a negative rate; after a loss or
 with a rate above 100% it is the statutory 25%, and the page says so. Net income here is the group's, before the outside owners' part, which is not tax.
 
@@ -70,7 +72,7 @@ for the score card and the screen since 2026-12-27) needs capital of at least 1%
 Free cash flow is cash from operations plus net capital expenditure (`statement_basis.free_cash`), before lease principal. Until 2026-12-27 the
 source's line 4CB was shown, which adds all investing flows (deposits, funds, shares). The yield divides the last twelve months (year-end + this
 year's interim - last year's, each in today's money) by market value plus the outside owners' book value; without a comparable
-interim of last year the newest full year is used, or the interim stretched to a year (`fcfStretched`, three companies); the page names the period. Where disposals exceed purchases there is no yield (`assetSales`): only the net is published.
+interim of last year the newest full year is used, or the interim stretched to a year (`stretched`); the page names the period. Where disposals exceed purchases there is no yield (`assetSales`): only the net is published.
 A KAP notice whose stated currency unit contradicts its figures is corrected against İş Yatırım's total assets (`correct_units`, five notices).
 
 ## 2. Point in time
