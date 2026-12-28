@@ -1,0 +1,54 @@
+/* Eğitim sayfası: madp.css üstüne yalnızca bu sayfanın parçaları (Carbon g100 / white, keskin köşeler). */
+.mkt{display:flex;border:1px solid var(--line);overflow:hidden}
+.mkt a{padding:5px 9px;color:var(--muted);text-decoration:none;font:500 13px/1.4 'IBM Plex Sans',system-ui,sans-serif}
+.top .mkt a{font-size:13px}.mkt a[aria-current]{background:var(--accent);color:var(--base);font-weight:600}
+.mkt a:not([aria-current]):hover{color:var(--ink);background:var(--line)}
+#home i{font-style:normal;font-weight:400;color:var(--muted)}
+.edu{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start;padding-top:12px}
+.toc{position:sticky;top:12px;border:1px solid var(--line);background:var(--pane);padding:14px 0 8px}
+.toc ol{list-style:none;margin:8px 0 0;padding:0;counter-reset:m}
+.toc li{counter-increment:m}
+.toc a{display:flex;gap:10px;padding:7px 16px;color:var(--muted);text-decoration:none;font-size:14px;border-left:3px solid transparent}
+.toc a::before{content:counter(m);font:12px/1.6 'IBM Plex Mono',monospace;min-width:1.2em;color:var(--muted)}
+.toc a:hover{color:var(--ink);background:var(--base)}
+.toc a.read{color:var(--ink)}.toc a.read::before{content:"✓";color:var(--up)}
+.toc a.here{border-left-color:var(--accent);color:var(--ink);background:var(--base)}
+.prog{margin:0;padding:0 16px;font-size:13px;color:var(--muted)}
+.pbar{height:4px;margin:8px 16px 4px;background:var(--line)}.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.lessons section{padding:22px 28px 24px;margin:0 0 12px}
+.lessons section:target,.lessons section:focus-within{border-color:var(--line)}
+.lessons h2{display:flex;align-items:baseline;gap:12px;font-size:22px;margin-bottom:6px}
+.lessons h2 .no{font:500 14px 'IBM Plex Mono',monospace;color:var(--accent);border:1px solid var(--accent);padding:1px 7px}
+.lessons .lead{font-size:15px;margin:0 0 6px;color:var(--muted)}
+.lessons h3{font-size:16px;margin:22px 0 6px}
+.lessons p,.lessons li{font-size:15px;line-height:1.62;color:var(--ink);max-width:76ch}
+.lessons ul{padding-left:20px;margin:8px 0}.lessons li{margin:6px 0}
+.lessons b{font-weight:600}
+.intro{border-left:3px solid var(--accent)}
+.intro h2{font-size:20px}
+.warn{border:1px solid var(--line);background:var(--base);padding:10px 14px;font-size:14px!important;color:var(--muted)!important}
+table.terms{white-space:normal;margin-top:10px}table.terms td{font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif;text-align:left;vertical-align:top;padding:9px 12px 9px 0}
+table.terms th{text-align:left;padding:7px 12px 7px 0}table.terms td:first-child{font-weight:600;white-space:nowrap}
+table.terms td:nth-child(2){font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+.quiz{margin:22px 0 0;padding:0;border:1px solid var(--line);background:var(--base)}
+.quiz>summary{padding:10px 14px;font-size:14px}
+.quiz ol{margin:0;padding:0 14px 12px 34px}
+.quiz li details{border:0;background:none;padding:0;margin:4px 0}
+.quiz li summary{font-weight:500;font-size:14.5px;padding:4px 0}
+.quiz li p{margin:4px 0 8px;color:var(--muted);font-size:14.5px}
+.done{margin-top:16px;font-size:14px;padding:7px 14px}
+.done[aria-pressed=true]{color:var(--up);border-color:var(--up)}
+h4.cat{margin:26px 0 8px;font:600 14px/1.4 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink)}
+details.ind{margin:0;padding:0;border:1px solid var(--line);border-top-width:0;background:var(--pane)}
+h4.cat+details.ind{border-top-width:1px}
+details.ind>summary{padding:10px 14px;font-size:15px}
+details.ind>summary small{margin-left:10px;font-size:13px;font-weight:400;color:var(--muted)}details.ind>summary small.par{font:400 12.5px 'IBM Plex Mono',monospace}
+details.ind[open]{background:var(--base)}details.ind[open]>summary{border-bottom:1px solid var(--line)}
+details.ind p{margin:8px 14px;font-size:14.5px}
+details.ind p:last-child{margin-bottom:12px;color:var(--muted);font-size:13.5px}
+details.ind:target{outline:2px solid var(--accent);outline-offset:-2px}
+.muted{color:var(--muted)}
+footer{max-width:76ch}
+@media(max-width:940px){.edu{grid-template-columns:1fr;gap:0}.toc{position:static;margin-bottom:12px}.toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.top .mkt{order:3}.lessons section{padding:16px 14px}.lessons h2{font-size:19px}}
+@media(max-width:600px){.top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.top{padding-top:8px;padding-bottom:8px}}
+@media(max-width:540px){.lessons p,.lessons li{font-size:14.5px}table.terms td:first-child{white-space:normal}}
