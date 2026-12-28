@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-27T12:09+03:00",
- "asOf": "2026-12-25",
+ "generatedAt": "2026-12-28T13:16+03:00",
+ "asOf": "2026-12-28",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1229
+  "records": 1240
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -30945,6 +30945,269 @@
    "text": "Şirket ortağımız ve Yönetim Kurulu Başkanımız Sayın Mustafa Mertcan, 25.12.2026 tarihinde DOF Robotik Sanayi A.Ş. (DOFRB) paylarından 48,52 – 48,90 TL fiyat aralığında, 48,71 TL ağırlıklı ortalama fiyat üzerinden 40.000 TL nominal değerli payı, toplam 1.948.400,00 TL işlem bedeli karşılığında satın aldığını Şirketimize bildirmiştir.Sayın Mustafa Mertcan tarafından daha önce 09.10.2026 tarihinde 50.000 TL, 23.10.2026 tarihinde 100.000 TL, 20.11.2026 tarihinde 191.500 TL, 04.12.2026 tarihinde 55.000 TL, 10.12.2026 tarihinde 200.000 TL, 11.12.2026 tarihinde 40.000 TL, 15.12.2026 tarihinde 53.890 ",
    "price": 48.9,
    "amount": 1948400.0
+  },
+  "1717530": {
+   "codes": [
+    "DOFRB"
+   ],
+   "published": "2026-12-28T09:01",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717530",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 40000.0,
+     "sell": 0.0,
+     "start": 88740390.0,
+     "end": 88780390.0,
+     "startPct": 57.25,
+     "endPct": 57.28
+    }
+   ],
+   "who": "MUSTAFA MERTCAN",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "25.12.2026 tarihinde DOF ROBOTİK SANAYİ A.Ş. (DOFRB) paylarında 48,52 – 48,90 TL fiyat aralığında, 48,71 TL ağırlıklı ortalama fiyat üzerinden toplam 40.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Söz konusu işlemin toplam alış bedeli 1.948.400,00 TL’dir. Bu işlemle birlikte DOF ROBOTİK SANAYİ A.Ş. sermayesindeki pay oranım %57,28’e, oy hakkı oranım ise %59,87’ye ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 48.9,
+   "offExchange": false
+  },
+  "1717531": {
+   "codes": [
+    "HKTM"
+   ],
+   "published": "2026-12-28T09:01",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717531",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 91320.0,
+     "sell": 0.0,
+     "start": 4411374.0,
+     "end": 4502694.0,
+     "startPct": 4.2,
+     "endPct": 4.29
+    }
+   ],
+   "who": "DİYADDİN KASIMOĞLU",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "25/12/2026 - 25/12/2026 tarihinde HİDROPAR HAREKET KONTROL TEKNOLOJİLERİ MERKEZİ SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 11,84 - 12,10 TL fiyat aralığından 91.320 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte HİDROPAR HAREKET KONTROL TEKNOLOJİLERİ MERKEZİ SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 25/12/2026 tarihi itibariyle %4,29 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 12.1,
+   "offExchange": false
+  },
+  "1717532": {
+   "codes": [
+    "LXGYO"
+   ],
+   "published": "2026-12-28T09:01",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717532",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 374242.0,
+     "sell": 0.0,
+     "start": 39139243.0,
+     "end": 39513485.0,
+     "startPct": 11.86,
+     "endPct": 11.97
+    }
+   ],
+   "who": "ALİ KHALIL",
+   "role": "Yönetim Kurulu Üyesi",
+   "text": "25/12/2026 - 25/12/2026 tarihinde LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 5,930 - 6,290 TL fiyat aralığından 374.242 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 25/12/2026 tarihi itibariyle %11,97 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 6.29,
+   "offExchange": false
+  },
+  "1717533": {
+   "codes": [
+    "LXGYO"
+   ],
+   "published": "2026-12-28T09:01",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717533",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 261044.0,
+     "sell": 0.0,
+     "start": 64958556.0,
+     "end": 65219600.0,
+     "startPct": 19.68,
+     "endPct": 19.76
+    }
+   ],
+   "who": "CEMAL SÜLEYMAN",
+   "role": "Yönetim Kurulu Başkan Vekili",
+   "text": "25/12/2026 - 25/12/2026 tarihinde LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 5,90 - 6,20 TL fiyat aralığından 261.044 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 25/12/2026 tarihi itibariyle %19,76 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 6.2,
+   "offExchange": false
+  },
+  "1717534": {
+   "codes": [
+    "MAGEN"
+   ],
+   "published": "2026-12-28T09:01",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717534",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 0.0,
+     "sell": 42750790.0,
+     "start": 56750790.0,
+     "end": 14000000.0,
+     "startPct": 1.92,
+     "endPct": 0.47
+    }
+   ],
+   "who": "NATUREL HOLDİNG ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "25/12/2026 - 25/12/2026 tarihinde MARGÜN ENERJİ ÜRETİM SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 1,65 - 1,97 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 42.750.790 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte MARGÜN ENERJİ ÜRETİM SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 25/12 /2026 tarihi itibariyle %0,475 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 1.97,
+   "offExchange": false
+  },
+  "1717535": {
+   "codes": [
+    "MAGEN"
+   ],
+   "published": "2026-12-28T09:01",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717535",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 0.0,
+     "sell": 40000000.0,
+     "start": 40000000.0,
+     "end": 0.0,
+     "startPct": 1.36,
+     "endPct": 0.0
+    }
+   ],
+   "who": "YUSUF ŞENEL",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "25/12/2026 - 25/12/2026 tarihinde MARGÜN ENERJİ ÜRETİM SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 1,65 - 1,72 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 40.000.000 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte MARGÜN ENERJİ ÜRETİM SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 25/12 /2026 tarihi itibariyle %0 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 1.72,
+   "offExchange": false
+  },
+  "1717536": {
+   "codes": [
+    "BIOEN"
+   ],
+   "published": "2026-12-28T09:01",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717536",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 128580.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 51.38,
+     "endPct": 51.41
+    }
+   ],
+   "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "25/12/2026 - 25/12/2026 tarihinde BİOTREND ÇEVRE VE ENERJİ YATIRIMLARI A.Ş. payları ile ilgili olarak 10,85- 11,77 TL fiyat aralığından 128.580 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BİOTREND ÇEVRE VE ENERJİ YATIRIMLARI A.Ş. sermayesindeki paylarım/oy haklarım 25/12/2026 tarihi itibariyle %51,41 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 11.77,
+   "offExchange": false
+  },
+  "1717537": {
+   "codes": [
+    "AHSGY"
+   ],
+   "published": "2026-12-28T09:01",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717537",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 4590000.0,
+     "sell": 0.0,
+     "start": 71493574.0,
+     "end": 76083574.0,
+     "startPct": 9.91,
+     "endPct": 10.55
+    }
+   ],
+   "who": "AHES İNŞAAT TİCARET VE SANAYİ ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "25/12/2026 - 25/12/2026 tarihinde AHES GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 6,56 - 6,71 TL fiyat aralığından 4.590.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte AHES GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 25/12/2026 tarihi itibariyle %10,55 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 6.71,
+   "offExchange": false
+  },
+  "1717563": {
+   "codes": [
+    "KRPLS"
+   ],
+   "published": "2026-12-28T09:35",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717563",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 304000.0,
+     "sell": 0.0,
+     "start": 9334320.0,
+     "end": 9638320.0,
+     "startPct": 5.35,
+     "endPct": 5.52
+    }
+   ],
+   "who": "KOROZO DIŞ TİCARET ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "25/12/2026 - 25/12/2026 tarihinde KOROPLAST TEMİZLİK AMBALAJ ÜRÜNLERİ SANAYİ VE DIŞ TİCARET A.Ş. payları ile ilgili olarak 11,76 - 12,17 TL fiyat aralığından 304.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca /ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KOROPLAST TEMİZLİK AMBALAJ ÜRÜNLERİ SANAYİ VE DIŞ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 25/12/2026 tarihi itibariyle %5,52 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 12.17,
+   "offExchange": false
+  },
+  "1717564": {
+   "codes": [
+    "BALSU"
+   ],
+   "published": "2026-12-28T09:38",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717564",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 2903389.0,
+     "sell": 0.0,
+     "start": 556637634.0,
+     "end": 559541023.0,
+     "startPct": 50.06,
+     "endPct": 50.32
+    }
+   ],
+   "who": "BG HOLDİNG A.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "25.12.2026 tarihinde BALSU GIDA SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 7,25–7,70 TL fiyat aralığından 2.903.389,00 TL toplam nominal tutarlı borsadan alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BALSU GIDA SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 25.12.2026 tarihi itibarıyla %50,3184 / %71,1057 sınırına ulaşmıştır.",
+   "price": 7.7,
+   "offExchange": false
+  },
+  "1717735": {
+   "codes": [
+    "MOGAN"
+   ],
+   "published": "2026-12-28T13:08",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717735",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-28",
+     "buy": 142375.0,
+     "sell": 0.0,
+     "start": 7212259.0,
+     "end": 7354634.0,
+     "startPct": 0.3,
+     "endPct": 0.3
+    }
+   ],
+   "who": "GÜRİŞ HOLDING AŞ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "GÜRİŞ HOLDİNG A.Ş. olarak ; MOGAN Enerji Yatırım Holding A.Ş.’nin paylarından 28.12.2026 tarihinde ortalama 7,02- TL fiyatından toplam 142.375- TL nominal değerli (142.375 adet) hisse alış işlemi gerçekleştirmiştir. İşleme konu toplam tutar 1.000.038,-TL. (Birmilyonotuzsekiz Türk Lirası) olup bu işlemle birlikte MOGAN Enerji Yatırım Holding A.Ş. sermayesindeki payı 28.12.2026 tarihi itibarıyla %0,3014 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false
   }
  }
 }
