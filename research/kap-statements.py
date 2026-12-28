@@ -64,7 +64,7 @@ CASH = {
               'kap-fr_ProceedsFromSalesOfPropertyPlantEquipmentAndIntangibleAssetsClassifiedAsInvestingActivities'),
     'fcf': ('ifrs-full_CashFlowsFromUsedInOperatingActivities', 'ifrs-full_CashFlowsFromUsedInInvestingActivities'),
 }
-LATER = {'rdExpense': 'ifrs-full_ResearchAndDevelopmentExpense'}   # income lines read since 2026-12-27; last in FIELDS, older lists are shorter
+LATER = {'rdExpense': 'ifrs-full_ResearchAndDevelopmentExpense', 'financeRevenue': 'kap-fr_RevenueFromFinanceSectorOperations'}   # income lines read since 2026-12-27; last in FIELDS, older lists are shorter
 STATEMENTS = {'2': BALANCE, '3': {**INCOME, **LATER}, '5': CASH}   # first digit of the taxonomy role
 FIELDS = [*BALANCE, *INCOME, *CASH, *LATER]
 STOCKS = set(BALANCE)

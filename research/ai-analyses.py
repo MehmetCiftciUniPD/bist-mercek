@@ -33,7 +33,7 @@ FIELDS = [
     ('currentLiabilities', 'Kısa vadeli yükümlülükler'), ('noncurrentLiabilities', 'Uzun vadeli yükümlülükler'),
     ('shortDebt', 'Kısa vadeli finansal borç'), ('longDebt', 'Uzun vadeli finansal borç'),
     ('equity', 'Özkaynaklar'), ('parentEquity', 'Ana ortaklığa ait özkaynaklar'),
-    ('revenue', 'Hasılat'), ('grossProfit', 'Brüt kâr'), ('netInterest', 'Net faiz geliri'), ('netFees', 'Net ücret ve komisyon'),
+    ('revenue', 'Hasılat'), ('financeRevenue', 'Hasılatın finans sektörü kısmı'), ('grossProfit', 'Brüt kâr'), ('netInterest', 'Net faiz geliri'), ('netFees', 'Net ücret ve komisyon'),
     ('coreOperating', 'Faaliyet kârı (brüt kâr − faaliyet giderleri)'), ('operating', 'Esas faaliyet kârı (diğer faaliyet gelir/gideri dahil)'), ('pretax', 'Vergi öncesi kâr'), ('netIncome', 'Net kâr (ana ortaklık)'),
     ('groupNetIncome', 'Net kâr (toplam)'), ('depreciation', 'Amortisman'), ('ocf', 'İşletme nakit akışı'),
     ('capex', 'Yatırım harcaması (varlık satışları düşülmüş)'), ('fcf', 'Serbest nakit akışı (işletme nakdi − yatırım harcaması)'),
@@ -191,7 +191,8 @@ def refresh_order(companies, done):
     `tags`, plain_tags), each group by market value."""
     def stale(r):
         old = (done.get(r['c']) or {}).get('periods') or []
-        return bool(old) and old[-1] != history(r)['p'][-1]
+        partial = 'financeRevenue' in (history(r).get('v') or {}) and not done[r['c']].get('tags')   # written with the commercial part as revenue (before 2026-12-28)
+        return bool(old) and (old[-1] != history(r)['p'][-1] or partial)
     rows = [r for r in companies if r.get('h')]
     missing = [r for r in rows if r['c'] not in done]
     outdated = [r for r in rows if r['c'] in done and stale(r)]

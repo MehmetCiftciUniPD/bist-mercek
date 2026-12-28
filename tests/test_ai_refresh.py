@@ -10,6 +10,13 @@ def test_refresh_order(research):
     assert [r['c'] for r in ai.refresh_order(rows, done)] == ['B', 'A', 'D']
 
 
+def test_texts_with_part_of_the_revenue_are_rewritten_early(research):
+    ai = research('ai-analyses')
+    rows = [{'c': c, 'h': {'p': ['2026/9'], 'v': v}, 'mc': m} for c, v, m in (('BIG', {}, 9), ('ARM', {'financeRevenue': [5.0]}, 1), ('NEW', {'financeRevenue': [5.0]}, 2))]
+    done = {'BIG': {'periods': ['2026/9']}, 'ARM': {'periods': ['2026/9'], 'basis': ai.BASIS}, 'NEW': {'periods': ['2026/9'], 'basis': ai.BASIS, 'tags': True}}
+    assert [r['c'] for r in ai.refresh_order(rows, done)] == ['ARM', 'BIG']
+
+
 def test_period_tags_stay_readable(research):
     ai = research('ai-analyses')
     year, nine = '[2025 yıl sonu, 12 ay]', '[2026/9 ara dönem, ilk 9 ay kümülatif]'

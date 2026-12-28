@@ -72,10 +72,13 @@ def notice_columns(entry, fields):
     for p, n in (entry or {}).get('periods', {}).items():
         out[p] = {**n, **{k: {f: x for f, x in zip(fields, n[k]) if x is not None} for k in ('v', 'c')}}
         at = fields.index('rdExpense') if 'rdExpense' in fields else None
+        fin = fields.index('financeRevenue') if 'financeRevenue' in fields else None
         for k in ('v', 'c'):
             # Read for this line (longer lists) and not found beside a gross profit: the company reports no R&D.
             if at is not None and len(n[k]) > at and n[k][at] is None and 'grossProfit' in out[p][k]:
                 out[p][k]['rdExpense'] = 0.0
+            if fin is not None and len(n[k]) > fin and n[k][fin] is None and 'netIncome' in out[p][k]:
+                out[p][k]['financeRevenue'] = 0.0   # read for it: no finance arm
         for column in (out[p]['v'], out[p]['c']):
             # The parent's profit line left at zero (MRSHL, KARSN 2025) or holding the minority's part (ARSAN 10.9 instead of
             # -387.7): the balance sheet's profit of the period decides when it and the group's total bear that out.
@@ -108,7 +111,7 @@ def correct_units(raw, notices):
     return sorted(fixed, key=key)
 
 
-INCOME_LINES = ('revenue', 'grossProfit', 'operating', 'pretax', 'groupNetIncome', 'netIncome', 'marketingExpense', 'adminExpense', 'rdExpense')
+INCOME_LINES = ('revenue', 'financeRevenue', 'grossProfit', 'operating', 'pretax', 'groupNetIncome', 'netIncome', 'marketingExpense', 'adminExpense', 'rdExpense')
 
 
 def correct_income(raw, notices):
@@ -144,6 +147,23 @@ def free_cash(values):
     -7.5; TCELL -31.9, really +3.3). data/history.json keeps the source's line as read."""
     operating, spent = values.get('ocf'), values.get('capex')
     return round(operating + spent, 3) if _num(operating) and _num(spent) else None
+
+
+def total_revenue(columns):
+    """The columns with `revenue` as the company's whole revenue: the commercial line plus the finance arm's (interest, fees,
+    premiums), which groups with a bank, insurer or lender report on a line of their own.
+
+    Gross profit, costs and profit cover both. Until 2026-12-28 revenue was the commercial line alone: SAHOL 146 of 915
+    billion (gross profit 219), KCHOL 2,002 of 2,819, UNLU zero. Where a company has a finance arm and the line of one
+    period is not known, that period's revenue is None, never the part. A negative line is a cost on the wrong line (AGROT
+    2026/6: -947 beside no cost of sales), not revenue."""
+    arm = any((c.get('financeRevenue') or 0) > 0 for c in columns.values())
+    def whole(c):
+        own, finance = c.get('revenue'), c.get('financeRevenue')
+        if not arm:
+            return c
+        return {**c, 'revenue': round((own or 0) + max(finance, 0), 3) if _num(finance) else None}
+    return {p: whole(c) for p, c in columns.items()}
 
 
 def core_operating(values):
@@ -205,6 +225,8 @@ def scale(values, factor):
 def merge(filed, table, same_scope):
     """KAP's figures; a line KAP leaves empty is taken from the table when that is the same statement (or a plain zero)."""
     extra = {f: v for f, v in table.items() if f not in filed and (same_scope or v == 0)}
+    if same_scope and filed.get('financeRevenue') == 0 and (table.get('financeRevenue') or 0) > 0:
+        extra, filed = {**filed, **extra}, {'financeRevenue': table['financeRevenue']}   # not found in the notice is not a filed zero
     return {**extra, **filed}
 
 
@@ -261,7 +283,7 @@ def industrial(raw, notices, cpi, off_calendar, late, filed_year_end=None):
 
 def first_filing(filed, table):
     """A notice's own figures; a line it leaves out is zero where İş Yatırım's table has zero for the same year."""
-    zeros = {f: 0.0 for f in ('marketingExpense', 'adminExpense', 'rdExpense') if table.get(f) == 0}
+    zeros = {f: 0.0 for f in ('marketingExpense', 'adminExpense', 'rdExpense', 'financeRevenue') if table.get(f) == 0}
     values = {**zeros, **filed}
     return {**values, 'fcf': free_cash(values), 'coreOperating': core_operating(values)}
 
@@ -310,6 +332,11 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
             cols = {p: {**c, 'fcf': free_cash(c)} for p, c in cols.items()}
         if record['group'] == 'XI_29':
             cols = {p: {**c, 'coreOperating': core_operating(c)} for p, c in cols.items()}
+            original = {p: first_filing(notices[p]['v'], raw.get(p, {})) for p in ('2022/12',) if p in notices and mode == 'tms29'}
+            both = total_revenue({**cols, **{('first', p): c for p, c in original.items()}})
+            cols, original = {p: both[p] for p in cols}, {p: both['first', p] for p in original}
+        else:
+            original = {}
         periods = sorted(cols, key=key)
         last = periods[-1]
         k = [1.0 if mode == 'nominal' else None if mode == 'unknown' or not power.get(p) else
@@ -317,7 +344,7 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         names = sorted({f for c in cols.values() for f in c})
         entry.update(periods=periods, values={f: [cols[p].get(f) for p in periods] for f in names}, mode=mode, k=k,
                      power=[power.get(p) for p in periods], filed=[p for p in periods if source.get(p) == 'kap'],
-                     original={p: first_filing(notices[p]['v'], raw.get(p, {})) for p in ('2022/12',) if p in notices and mode == 'tms29'})
+                     original=original)
         entry.pop('warnings', None)
         if warnings:
             entry['warnings'] = warnings

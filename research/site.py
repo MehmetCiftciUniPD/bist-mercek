@@ -279,6 +279,13 @@ def companies():
                 break
         h = next((hist['companies'][c] for c in codes if c in hist['companies']), None)
         if h:
+            arm = any((v or 0) > 0 for v in h['values'].get('financeRevenue') or [])
+            if not arm:
+                h = {**h, 'values': {f: v for f, v in h['values'].items() if f != 'financeRevenue'}}
+            elif row.get('snap', {}).get('prov') == 'KAP özeti':   # the commercial line only; the full reports (collect.py) hold the total
+                for part in (row['snap']['v'], row['snap']['prev']):
+                    if 'revenue' in part:
+                        part['commercialRevenue'] = part.pop('revenue')
             # Figures as filed; `k` carries a period to the newest period's money (null: not comparable).
             full = {'g': h['group'], 'basis': h['basis'], 'src': h['source'], 'p': h['periods'], 'v': h['values'],
                     'k': h['k'], 'm': h['mode'], 'pw': h['power'], 'kap': h['filed']}

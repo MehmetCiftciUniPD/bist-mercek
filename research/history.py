@@ -53,6 +53,7 @@ INDUSTRIAL = {
     '1AC': 'receivables', '1AF': 'inventories', '1BG': 'ppe',
     '2OCD': 'restrictedReserves', '2OCE': 'priorYearsEarnings', '2OCF': 'periodEarnings',
     '3DA': 'marketingExpense', '3DB': 'adminExpense', '3DC': 'rdExpense', '4CBC': 'capitalIncrease',
+    '3CAC': 'financeRevenue',   # interest, fees and premiums of a group's finance arm; `revenue` (3C) is the commercial part only
 }
 INDUSTRIAL_TOTAL = '2ODB'
 # Financial templates (banks, insurers, leasing): codes differ, so match labels.
