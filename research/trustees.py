@@ -38,9 +38,11 @@ def prose(text):
 
 
 SOLE_ASSEMBLY = re.compile(r'genel kurul\w*[^.]{0,60}(?:çağır|toplan)[^.]{0,120}sınırlı yetkili\s+kayyım|sınırlı yetkili\s+kayyım')
-DENIAL = re.compile(r'kayyım[^.]{0,120}(?:asılsız|gerçeği yansıtma|gerçek dışı|söz konusu değil|atanmamış)')
+# Said of a trustee without one being appointed or lifted: a denial, a request, a lawsuit, a refusal.
+DENIAL = re.compile(r'kayyım[^.]{0,160}(?:asılsız|gerçeği yansıtma|gerçek dışı|doğru değil|söz konusu değil|atanmamış|atanacağı|bulunmamakta'
+                    r'|talep|talebi|dava aç|açılan dava|reddedil)')
 SUPERVISION = re.compile(r'denetim kayyım\w*\s+(?:olarak|atan|görevlendir)')
-LIFTED = re.compile(r'kayyım\w*(?:\s+(?:atama|atanma\w*|tedbir\w*|karar\w*|uygulama\w*|ilişkin)){0,4}\s+kaldırıl')
+LIFTED = re.compile(r'kayyım\w*(?:\s+(?:atama|atanma\w*|tedbir\w*|karar\w*|uygulama\w*|görev\w*|ilişkin|mahkeme\w*|istinaf)){0,6}\s+(?:kaldırıl|sona er|sonlandırıl|iptal ed)')
 OWN = re.compile(r"şirketimize,?\s+(?:yönetim\s+)?kayyım|şirketimiz yönetiminin[^.]*?kayyım|şirketimize[^.]{0,40}(?:sigorta fonu|tmsf)[^.]{0,60}kayyım\w*\s+(?:olarak\s+)?(?:atan|görevlendir)|\bşirket kayyım olarak atan")
 PARENT = re.compile(r"(?:hakim orta|ana hissedar|ana orta|ortaklık payı)[^;]{0,220}?kayyım")
 
@@ -52,7 +54,7 @@ def status(text):
     if SUPERVISION.search(t):
         return 'denetim'
     if LIFTED.search(t):
-        return 'kalkti' if re.search(r'şirketimiz(?:e| hakkında| ile|in)\b', t) else None
+        return 'kalkti' if re.search(r'şirketimiz(?:e|in|de|deki| hakkında(?:ki)?| üzerindeki| ile)\b', t) else None
     if OWN.search(t):
         return 'yonetim'
     return 'ortak' if PARENT.search(t) else None

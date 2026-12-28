@@ -33,6 +33,16 @@ def insiders(research):
     ('Şirketimize kayyım atandığı yönündeki haberler asılsızdır.', None),
     ("Bağlı ortaklığımız X A.Ş.'ye kayyım atanmıştır.", None),
     ('Tasarruf Mevduatı Sigorta Fonu tarafından yapılacak ihale', None),
+    ('Şirketimiz hakkındaki kayyım tedbiri kaldırılmıştır.', 'kalkti'),
+    ('Şirketimizdeki kayyımlık görevi sona ermiştir.', 'kalkti'),
+    ('Şirketimiz üzerindeki TMSF kayyımlığı kaldırıldı.', 'kalkti'),
+    ('Şirketimiz hakkındaki kayyım tedbirinin sona erdirilmesine karar verilmiştir.', 'kalkti'),
+    ('Şirketimize kayyım atanması kararı istinaf mahkemesince iptal edilmiştir.', 'kalkti'),
+    ('Şirketimize kayyım atanmasına ilişkin kararın kaldırılması talebimiz reddedilmiştir.', None),
+    ('Şirketimize kayyım atanması talebi mahkemece reddedilmiştir.', None),
+    ('Şirketimize yönetim kayyımı atanması talebiyle dava açıldığı öğrenilmiştir.', None),
+    ('Şirketimize kayyım atanmasına ilişkin herhangi bir karar bulunmamaktadır.', None),
+    ('Şirketimize kayyım atanacağı yönünde haberler doğru değildir.', None),
     (None, None),
 ])
 def test_what_a_notice_says(trustees, text, expected):

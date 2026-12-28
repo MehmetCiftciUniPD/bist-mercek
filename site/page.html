@@ -2642,7 +2642,7 @@ function valuationInputs(r) {
   const minority = window.Valuation.owners(v('equity', last), v('parentEquity', last), v('netIncome', last), v('groupNetIncome', last)).minority;
   if (![ocf, capex, sd, ld, cash, minority].every(has)) return { ...base, why: 'Nakit akışı ya da borç kalemleri eksik; değer hesaplanmaz.' };
   if (capex > 0) return { ...base, why: 'Net yatırım harcaması satırı artıda: duran varlık satışı alımdan fazla görünüyor. Gerçek yatırım harcaması bilinmediği için serbest nakit akışı hesaplanamıyor.' };
-  const flows = h.p.filter(p => p.endsWith('/12')).map(p => ({ ocf: v('ocf', p), capex: v('capex', p), k: p === annual ? infl : m.cpi?.to?.[p] }));
+  const flows = h.p.filter(p => p.endsWith('/12')).map(p => ({ ocf: v('ocf', p), capex: v('capex', p), k: p === annual ? infl : h.fm ? null : m.cpi?.to?.[p] }));   // h.fm: another year-end, whose earlier CPI is not in the file
   return { ...base, ocf, capex, fcfReported: ocf + capex, fcf3: window.Valuation.meanCashFlow(flows), netDebt: sd + ld - cash, minority, sd, ld, cash };
 }
 function valuationHtml(r) {
