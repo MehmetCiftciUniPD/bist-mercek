@@ -5,9 +5,22 @@ def test_refresh_order(research):
     ai = research('ai-analyses')
     rows = [{'c': 'A', 'h': {'p': ['2026/9']}, 'mc': 5}, {'c': 'B', 'h': {'p': ['2026/9']}, 'mc': 9},
             {'c': 'C', 'h': {'p': ['2026/9']}, 'mc': 1}, {'c': 'D', 'h': {'p': ['2026/6']}, 'mc': 3}, {'c': 'E'}]
-    done = {'A': {'periods': ['2026/6']}, 'C': {'periods': ['2026/9'], 'basis': ai.BASIS}, 'D': {'periods': ['2026/6']}}
+    done = {'A': {'periods': ['2026/6']}, 'C': {'periods': ['2026/9'], 'basis': ai.BASIS, 'tags': True}, 'D': {'periods': ['2026/6']}}
     # B has none, A rests on an older period, D was written before the figures were in one purchasing power.
     assert [r['c'] for r in ai.refresh_order(rows, done)] == ['B', 'A', 'D']
+
+
+def test_period_tags_stay_readable(research):
+    ai = research('ai-analyses')
+    year, nine = '[2025 yıl sonu, 12 ay]', '[2026/9 ara dönem, ilk 9 ay kümülatif]'
+    assert ai.label('2025/12') == year[1:-1] and ai.label('2026/9') == nine[1:-1]     # the tags the prompt really uses
+    assert ai.plain_tags(f'- {year} · nominal TL: varlıklar 5,0') == '- 2025 yıl sonu · nominal TL: varlıklar 5,0'
+    assert ai.plain_tags(f'Marj %22,1 {year}, %16,8 {nine}.') == 'Marj %22,1 (2025 yıl sonu), %16,8 (2026/9, ilk 9 ay).'
+    assert ai.plain_tags(f'2025 yıl sonu {year} hasılat 5,0') == '2025 yıl sonu hasılat 5,0'
+    assert ai.plain_tags('Fiyat 5,0 [Piyasa (2026-12-25)] TL [eksik]') == 'Fiyat 5,0 TL [eksik]'
+    # another period in between: the tag stays; a tag with other words keeps them
+    assert ai.plain_tags(f'2025 yıl sonu %10, 2026/9 döneminde %12 {year}').endswith('%12 (2025 yıl sonu)')
+    assert ai.plain_tags('Marj %5 [2025 yıl sonu, 12 ay ve 2024 yıl sonu]') == 'Marj %5 (2025 yıl sonu, 12 ay ve 2024 yıl sonu)'
 
 
 def test_prompt_uses_the_full_history_of_a_site_row(research):

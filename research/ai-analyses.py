@@ -163,10 +163,32 @@ def ask(key, model, text):
     return (choice['message'].get('content') or '').strip(), reply.get('model') or model, choice.get('finish_reason')
 
 
+PERIOD = re.compile(r'\d{4}(?:/\d{1,2}(?!\d))?')
+
+
+def plain_tags(answer):
+    """The prompt's bracketed column tags in reader's words: "[2025 yıl sonu, 12 ay]" -> "(2025 yıl sonu)", nothing where that
+    period is the last one the line has named. A tag the model changed keeps its words. Until 2026-12-28 the tags were deleted,
+    which left figures without their period."""
+    def known(tag):
+        t = re.fullmatch(r'(\d{4}) yıl sonu, 12 ay|(\d{4}/\d) ara dönem, ilk (\d) ay kümülatif', tag)
+        return t and (f'{t[1]} yıl sonu' if t[1] else f'{t[2]}, ilk {t[3]} ay')
+
+    def short(m):
+        exact = known(m[2])
+        name, before = exact or m[2], answer[:m.start()].rsplit('\n', 1)[-1]
+        if exact and PERIOD.findall(before[-60:])[-1:] == PERIOD.findall(exact)[:1]:
+            return ''
+        return m[1] + name if re.fullmatch(r'\s*(?:[-*]\s*)?', before) else f' ({name})'
+    answer = re.sub(r'( ?)\[([^\[\]\n]*(?:yıl sonu, 12 ay|kümülatif)[^\[\]\n]*)\]', short, answer)
+    return re.sub(r' ?\[Piyasa[^\]\n]*\]', '', answer)
+
+
 def refresh_order(companies, done):
     """Companies to (re)write: first those without an analysis, then those whose analysis rests on an older
     latest period than the company now has (a new statement came out), then those written before the figures
-    were put in one purchasing power (`basis` missing, 2026-12-22), each group by market value."""
+    were put in one purchasing power (`basis` missing, 2026-12-22), last those whose period tags were deleted (no
+    `tags`, plain_tags), each group by market value."""
     def stale(r):
         old = (done.get(r['c']) or {}).get('periods') or []
         return bool(old) and old[-1] != history(r)['p'][-1]
@@ -175,7 +197,8 @@ def refresh_order(companies, done):
     outdated = [r for r in rows if r['c'] in done and stale(r)]
     key = lambda r: -(r.get('mc') or 0)
     early = [r for r in rows if r['c'] in done and not stale(r) and done[r['c']].get('basis') != BASIS]
-    return sorted(missing, key=key) + sorted(outdated, key=key) + sorted(early, key=key)
+    untagged = [r for r in rows if r['c'] in done and not stale(r) and done[r['c']].get('basis') == BASIS and not done[r['c']].get('tags')]
+    return [r for group in (missing, outdated, early, untagged) for r in sorted(group, key=key)]
 
 
 def save(done):
@@ -243,10 +266,9 @@ def main():
         if not usable(answer, finish, text):
             print(f"{row['c']} · kullanılabilir yanıt yok, atlandı", flush=True)
             continue
-        # The period tags were only there to keep the model on the right column.
-        answer = re.sub(r' ?\[[^\]\n]*(?:yıl sonu, 12 ay|kümülatif|Piyasa)[^\]\n]*\]', '', answer)
+        answer = plain_tags(answer)
         done[row['c']] = {'text': answer, 'model': used, 'generatedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-                          'periods': history(row)['p'], 'basis': BASIS}
+                          'periods': history(row)['p'], 'basis': BASIS, 'tags': True}
         save(done)
         made += 1
         print(f"{made}/{args.limit} · {row['c']} · {len(answer)} karakter · {used}", flush=True)
