@@ -277,3 +277,20 @@ def test_a_quarter_filed_as_last_years_nine_months_is_not_used():
     assert sb.current_quarter(raw, filed, '2026/9', cpi)
     assert not sb.current_quarter(raw, {**filed, 'c': {'revenue': 6968.3, 'netIncome': 821.9}}, '2026/9', cpi)
     assert not sb.current_quarter({}, filed, '2026/9', cpi)
+
+
+def test_mode_rests_on_most_lines_not_on_total_assets():
+    """OYYAT 2025: assets reclassified, income lines moved by the CPI. SNICA 2025: balance sheet moved, income left as filed."""
+    cpi = sb.Cpi({'m': ['2023-12', '2024-12', '2025-12'], 'v': [40.65, 58.69, 76.82]})
+    f = cpi.factor('2024/12', '2025/12')
+    filed = dict(assets=21610.0, equity=9000.0, currentAssets=20000.0, revenue=25995.0, grossProfit=900.0, netIncome=230.6, adminExpense=-300.0)
+    shown = lambda **moved: {k: v * moved.get(k, moved['rest']) for k, v in filed.items()}
+    mode = lambda c: sb.own_comparatives({'2024/12': {'v': filed, 'c': {}}, '2025/12': {'v': {}, 'c': c}}, cpi)
+    assert mode(shown(assets=0.964, currentAssets=0.955, rest=f)) == 'tms29'
+    assert mode(shown(assets=f, equity=f, currentAssets=f, rest=1.0)) == 'tms29'
+    assert mode(shown(equity=0.95, rest=1.0)) == 'nominal'
+    assert mode(shown(rest=1.15)) is None and mode({'assets': filed['assets'] * f}) is None
+    # The newest report says nothing (KUVVA 2025, corrected comparatives): the one before decides.
+    before = {k: v * cpi.factor('2023/12', '2024/12') for k, v in filed.items()}
+    notices = {'2023/12': {'v': filed, 'c': {}}, '2024/12': {'v': filed, 'c': before}, '2025/12': {'v': {}, 'c': shown(rest=1.15)}}
+    assert sb.own_comparatives(notices, cpi) == 'tms29'

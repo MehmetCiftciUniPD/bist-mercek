@@ -208,10 +208,35 @@ def core_operating(values):
     return round(sum(parts), 3) if all(_num(v) for v in parts) else None
 
 
+MODE_LINES = ('assets', 'equity', 'currentAssets', 'revenue', 'grossProfit', 'netIncome', 'adminExpense')
+
+
+def own_comparatives(notices, cpi):
+    """'tms29', 'nominal' or None from a company's own reports: last year's lines against the same lines as filed a year
+    earlier. Three of seven moved by exactly the CPI prove a restatement, even where the filer left the income lines
+    as they were (SNICA 2025); three unmoved and none moved prove the opposite. One line alone does not decide: it can be
+    reclassified (OYYAT's 2024 assets fell 4% while its income lines moved by the CPI)."""
+    for period in sorted((p for p in notices if p.endswith('/12') and p > FIRST_RESTATED), key=key, reverse=True):
+        before = year_before(period)
+        f, shown, filed = cpi.factor(before, period), notices[period].get('c', {}), notices.get(before, {}).get('v', {})
+        if not f or f < 1.05:
+            continue
+        ratios = [shown[k] / filed[k] for k in MODE_LINES if shown.get(k) and filed.get(k)]
+        moved, still = (sum(near(x, target) for x in ratios) for target in (f, 1.0))
+        if moved >= 3:
+            return 'tms29'
+        if still >= 3 and not moved:
+            return 'nominal'
+    return None
+
+
 def detect_mode(raw, notices, cpi, filed_year_end=None):
     """Does this company restate prior periods? From the comparatives in its own notices, else unknown.
     `filed_year_end`: 2025/12 total assets as first filed (KAP summary), for a company whose only readable
     notice is an interim one (new listings): the balance sheet beside it is the restated year-end or the filed one."""
+    own = own_comparatives(notices, cpi)
+    if own:
+        return own
     for period in sorted((p for p in notices if p.endswith('/12') and p > FIRST_RESTATED), key=key, reverse=True):
         before = year_before(period)
         f = cpi.factor(before, period)

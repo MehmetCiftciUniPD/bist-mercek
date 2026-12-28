@@ -27,8 +27,9 @@ signal; nothing is estimated silently; results that use estimates say how many.
     29 lines each, after dividing by the factor.
   - `kap-statements.py` reads the full statements from KAP's notices (append-only, `kap-statements.json`); a
     filed figure from there always wins. Without one, the table's known factor is divided out.
-  - `mode` per company: `tms29` (restates), `nominal` (does not: 36 industrial issuers such as THYAO and EREGL, and all banks
-    and insurers) or `unknown`. It is read from the comparatives in the company's own 2025/12 notice (or the
+  - `mode` per company: `tms29` (restates), `nominal` (does not: 34 industrial issuers such as THYAO and EREGL, and all banks
+    and insurers) or `unknown`. It is read from the comparatives in the company's own year-end notices: three of seven lines moved by exactly the CPI prove a
+    restatement, three unmoved and none moved the opposite (`own_comparatives`); then total assets in the 2025/12 notice (or the
     2026/9 one for a new listing), never assumed. Off-calendar issuers and those without a readable
     notice are `unknown` and get no year-on-year growth.
   - `k` per period carries a figure to the newest period's money (CPI: TCMB EVDS, `tr-macro.json`). Growth
