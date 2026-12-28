@@ -955,7 +955,7 @@ new MutationObserver(muts => {
 }).observe(document.documentElement, { childList: true, subtree: true });
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Every number on the page: Turkish separators and one minus sign (U+2212, docs/DESIGN_SYSTEM.md).
-const nf = (d, min = 0) => { const f = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d, minimumFractionDigits: min }); return { format: v => f.format(v).replace('-', '−') }; };
+const nf = (d, min = 0) => { const f = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d, minimumFractionDigits: min }); return { format: v => f.format(v).replace(/^-(?=[0,.]*$)/, '').replace('-', '−') }; };   // a value that rounds to zero has no sign
 const N0 = nf(0), N1 = nf(1), N2 = nf(2);
 const PX = nf(2, 2);   // a share price: always kuruş, so a column of prices lines up
 const has = v => typeof v === 'number' && Number.isFinite(v);
@@ -972,12 +972,13 @@ const money = v => {
 const cell = (v, f = money) => has(v) ? `<span class="num${v < 0 ? ' neg' : ''}">${f(v)}</span>` : DASH;
 const pbText = v => (v < 1 && Math.abs(v * 10 - Math.round(v * 10)) > 1e-6 ? N2 : N1).format(v);   // 0.07 and 0.14 are not both 0.1; a source value with one decimal stays so
 const ratio = v => has(v) ? `<span class="num">${N1.format(v)}</span>` : DASH;
-const pct = v => (v < 0 ? '−%' : '%') + nfc(1).format(Math.abs(v));
+const signOf = (v, d, plus = '+') => Math.abs(v) < 0.5 * 10 ** -d ? '' : v < 0 ? '−' : plus;   // none when it rounds to zero
+const pct = v => signOf(v, 1, '') + '%' + nfc(1).format(Math.abs(v));
 // Signed percent, Turkish order and fixed decimals: "+%5,4", "−%23,0".
 const NF = {}, nfc = d => NF[d] || (NF[d] = nf(d, d));   // one formatter per precision (building one is slow)
 // Daily change beside a price: ▲ / ▼ only when it moved; zero is neutral.
 const chgTag = v => has(v) ? `<small class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v > 0 ? '<span aria-hidden="true">▲ </span><span class="sr">+</span>' : v < 0 ? '<span aria-hidden="true">▼ </span><span class="sr">−</span>' : ''}%${PX.format(Math.abs(v))}</small>` : '';
-const sPct = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}%${nfc(d).format(Math.abs(v))}`;   // U+2212 minus (docs/DESIGN_SYSTEM.md)
+const sPct = (v, d = 1) => `${signOf(v, d)}%${nfc(d).format(Math.abs(v))}`;   // U+2212 minus (docs/DESIGN_SYSTEM.md)
 const YEARS = ['2020/12', '2021/12', '2022/12', '2023/12', '2024/12', '2025/12'];
 const periodLabel = p => p.endsWith('/12') ? p.slice(0, 4) : `${p} · ${p.split('/')[1]}A`;
 
@@ -1022,7 +1023,7 @@ const fundBuy = r => (r.ft || []).some(x => x.kind === 'purchase');
 // A price quoted before a split or bonus (spl) or an unadjusted price break (pxb) is on another share basis:
 // it is not set against today's price.
 const comparable = (r, day) => !(r.pxb && day < r.pxb) && !(r.spl && day < r.spl);
-const inProsecutorList = r => (r.risk || []).some(f => f.level === 'savcilik' || f.level === 'tek');
+const inProsecutorList = r => (r.risk || []).some(f => f.level === 'savcilik' || (f.level === 'tek' && !f.url));
 // Possible buyers of liquidating-fund shares: a sizeable stake still with the funds and no purchase notice yet.
 const fundCandidate = r => !fundBuy(r) && ((has(r.fh?.capital) && (r.fh.capital >= 2 || r.fh.floatRatio >= 20)) || (!r.fh && inProsecutorList(r)));
 function holdingHtml(r) {
@@ -1047,7 +1048,7 @@ function fundHtml(r) {
     if (has(x.ratio)) parts.push(`metinde geçen sermaye oranı %${N2.format(x.ratio)}`);
     return `<li><span class="num">${esc(new Date(x.date + ':00+03:00').toLocaleDateString('tr-TR'))}</span> · ${parts.join(' · ')} <a href="${esc(x.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a>${x.text ? `<details><summary class="dash">Bildirim metni</summary><small style="display:block;margin-top:4px">${esc(x.text)}…</small></details>` : ''}</li>`;
   };
-  return `${buys.length ? `<div class="risk soft" style="border-color:var(--good)"><b style="color:var(--good)">Fon tasfiyesinden borsa dışı alım</b><ul>${buys.map(line).join('')}</ul><small>SPK'nın Eylül 2026'da tasfiyeye aldığı fonların elindeki paylar, şirketin kendisi ya da hakim ortakları tarafından borsa dışında satın alınıyor. Fiyat, adet, tutar ve oran bildirim metninden okunur; metinde yoksa yazılmaz. Sermaye oranı bazen alınan payın, bazen alıcının toplam payının oranıdır; ayrıntı için bildirim metnine bakın.</small></div>` : ''}${notes.length ? `<div class="risk soft"><b>Fon tasfiyesiyle ilgili şirket açıklamaları</b><ul>${notes.map(x => `<li><span class="num">${esc(new Date(x.date + ':00+03:00').toLocaleDateString('tr-TR'))}</span> ${x.text ? `· ${esc(x.text.slice(0, 220))}… ` : ''}<a href="${esc(x.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a></li>`).join('')}</ul></div>` : ''}`;
+  return `${buys.length ? `<div class="risk soft" style="border-color:var(--good)"><b style="color:var(--good)">Fon tasfiyesinden borsa dışı alım</b><ul>${buys.map(line).join('')}</ul><small>SPK'nın Eylül 2026'da tasfiyeye aldığı fonların elindeki paylar, şirketin kendisi ya da hakim ortakları tarafından borsa dışında satın alınıyor. Fiyat, adet, tutar ve oran bildirim metninden okunur; metinde yoksa yazılmaz. Sermaye oranı bazen alınan payın, bazen alıcının toplam payının oranıdır; ayrıntı için bildirim metnine bakın.</small></div>` : ''}${notes.length ? `<div class="risk soft"><b>Fon tasfiyesi ve TMSF ile ilgili şirket açıklamaları</b><ul>${notes.map(x => `<li><span class="num">${esc(new Date(x.date + ':00+03:00').toLocaleDateString('tr-TR'))}</span> ${x.text ? `· ${esc(x.text.slice(0, 220))}… ` : ''}<a href="${esc(x.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a></li>`).join('')}</ul></div>` : ''}`;
 }
 // One reference time for every time-window screen, fixed when the page loads: a badge and its list are
 // computed moments apart, and a record crossing the window edge in between made them disagree (109 vs 108).
@@ -1383,7 +1384,7 @@ function drawTmap() {
   const [, label, clip] = Heatmap.PERIODS.find(p => p[0] === tmPeriod);
   const items = rows.map(r => ({ code: r.c, name: r.sn || r.n, sector: r.s, mc: r.mc, chg: tmChange(r, tmPeriod) }));
   const L = Heatmap.layout(items, W, H);
-  const pct = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}%${N1.format(Math.abs(v))}`;
+  const pct = v => `${signOf(v, 1)}%${N1.format(Math.abs(v))}`;
   box.style.height = H + 'px';
   box.innerHTML = L.tiles.map(t => {
     const a = Heatmap.tone(t.chg, clip), cls = a === null ? 'hx' : a > 0 ? 'hp' : a < 0 ? 'hn' : '';
@@ -1827,7 +1828,7 @@ function plScenario(box, D, idx, X0, w, methodName) {
   const each = PL_BASKET.map((c, i) => [c, Scenario.ols(X0.map(r => r[i]), Xf)]);
   const sectors = plSectorBaskets(D, idx).map(([sec, y, n]) => [sec, Scenario.ols(y, Xf), n]).filter(x => x[1]);
   const ccy = PL.basis === 'usd' ? 'dolar' : 'TL';
-  const pp = v => has(v) ? `${v > 0 ? '+' : v < 0 ? '−' : ''}%${N1.format(Math.abs(v * 100))}` : '—';
+  const pp = v => has(v) ? `${signOf(v * 100, 1)}%${N1.format(Math.abs(v * 100))}` : '—';
   const shockVec = () => use.map(([k]) => PL_SHOCK[k] || 0);
   const unitIn = (k, u) => (u === '%' ? 100 : 1);
   const bi = k => 1 + use.findIndex(([x]) => x === k);
@@ -2286,7 +2287,7 @@ async function renderEvents() {
     <li>“En iyi / en kötü tepki” grupları, açıklama günü ve ertesi günün fazla getirisine göre bir <b>önceki</b> bilanço döneminin eşikleriyle belirlenir; grup, açıklamadan sonraki gün kapanışta bilinir. Sonraki pencere [+2, …] o günden sonra başlar.</li>
     <li>${esc(M.dayZero)}. ${esc(M.missing)}. Getiriler brüttür: işlem maliyeti, vergi ve temettü dahil değildir.</li>
     <li>Yalnızca bugün işlem gören şirketler var (hayatta kalanlar yanlılığı). İçeriden alım verisi Eylül 2026'da başladığından kısa örneklemdir ve fon tasfiyesi dönemine denk gelir; keşif amaçlıdır.</li>
-    <li>Kaynaklar: ${M.sources.map(esc).join(', ')}. Hesap: <code>research/event-study.py</code>, ${esc(new Date(E.generatedAt).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }))}.</li>
+    <li>Kaynaklar: ${M.sources.map(esc).join(', ')}. Hesap zamanı: ${esc(new Date(E.generatedAt).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }))}.</li>
   </ul></div>`;
   renderPanel();
 }
@@ -2491,7 +2492,7 @@ function sigChart(x, split) {
   const [y0, m0] = m.from.split('-').map(Number), label = i => { const k = y0 * 12 + m0 - 1 + i; return [Math.floor(k / 12), k % 12 + 1]; };
   const W = 320, H = 110, L = 34, R = 6, T = 8, B = 16, n = cum.length;
   const hi = Math.max(0, ...cum), lo = Math.min(0, ...cum), X = i => L + i / ((n - 1) || 1) * (W - L - R), Y = v => T + (hi - v) / ((hi - lo) || 1) * (H - T - B);
-  const fmt = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${N0.format(Math.abs(v))}`;
+  const fmt = v => `${signOf(v, 0)}${N0.format(Math.abs(v))}`;
   let g = `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"></line><text x="${L - 4}" y="${Y(hi) + 4}" text-anchor="end">${fmt(hi)}</text><text x="${L - 4}" y="${Y(lo)}" text-anchor="end">${fmt(lo)}</text>`;
   let si = -1;
   cum.forEach((_, i) => { const [y, mo] = label(i); if (i && mo === 1) g += `<text x="${X(i)}" y="${H - 3}" text-anchor="middle">${y}</text>`; if (split && `${y}-${String(mo).padStart(2, '0')}` === split) si = i; });
@@ -2626,20 +2627,23 @@ function valuationInputs(r) {
   const months = Math.max(0, (new Date(m.priceDate) - periodEndDate(annual)) / (30.44 * 864e5) - (h.fm || 0));
   const infl = h.fm ? h.ci : m.cpi?.to?.[annual];                              // CPI from that year-end to the newest published month
   if (!has(infl)) return { why: 'Yıl sonu tutarını bugüne taşıyacak TÜFE değeri yok.' };
-  const fin = h.g !== 'XI_29';
+  const fin = window.Valuation.usesBook(h.g, r.sc?.t);
   const base = { shares, annual, last, months, infl, infl12: m.cpi.f12, fin, price: r.px };
   if (fin) {
     const O = p => window.Valuation.owners(v('equity', p), v('parentEquity', p), v('netIncome', p), v('groupNetIncome', p)).own;
-    const ni = v('netIncome', annual), eq = O(annual), eqLast = O(last);
-    if (![ni, eq, eqLast].every(has) || eq <= 0) return { ...base, why: 'Net kâr ya da ana ortaklığın özkaynağı eksik.' };
-    return { ...base, roe: ni / eq, book: eqLast / shares };
+    const eqLast = O(last), ttm = window.Statements.trailing(h, 'netIncome');
+    // The last twelve months where they are known: a year-end return can hide a loss since then (A1CAP).
+    const ni = has(ttm) ? ttm : v('netIncome', annual), eq = has(ttm) ? eqLast : O(annual);
+    if (![ni, eq, eqLast].every(has) || eq <= 0 || eqLast <= 0) return { ...base, why: 'Net kâr ya da ana ortaklığın özkaynağı eksik.' };
+    return { ...base, roe: ni / eq, roeOf: has(ttm) ? `son 12 ay, ${last}` : annual, real: h.m === 'tms29', book: eqLast / shares };
   }
   const ocf = v('ocf', annual), capex = v('capex', annual);
   const sd = v('shortDebt', last), ld = v('longDebt', last), cash = v('cash', last);
   const minority = window.Valuation.owners(v('equity', last), v('parentEquity', last), v('netIncome', last), v('groupNetIncome', last)).minority;
   if (![ocf, capex, sd, ld, cash, minority].every(has)) return { ...base, why: 'Nakit akışı ya da borç kalemleri eksik; değer hesaplanmaz.' };
   if (capex > 0) return { ...base, why: 'Net yatırım harcaması satırı artıda: duran varlık satışı alımdan fazla görünüyor. Gerçek yatırım harcaması bilinmediği için serbest nakit akışı hesaplanamıyor.' };
-  return { ...base, ocf, capex, fcfReported: ocf + capex, netDebt: sd + ld - cash, minority, sd, ld, cash };
+  const flows = h.p.filter(p => p.endsWith('/12')).map(p => ({ ocf: v('ocf', p), capex: v('capex', p), k: p === annual ? infl : m.cpi?.to?.[p] }));
+  return { ...base, ocf, capex, fcfReported: ocf + capex, fcf3: window.Valuation.meanCashFlow(flows), netDebt: sd + ld - cash, minority, sd, ld, cash };
 }
 function valuationHtml(r) {
   // The list keeps only a few statement lines; the inputs come with the stock file.
@@ -2650,11 +2654,12 @@ function valuationHtml(r) {
   const holding = /holding|gyo|gayrimenkul|yatırım ortaklığı/i.test(r.s || '');
   if (holding && !x.fin) return `<h3>Değerleme</h3><p class="note">Holding, GYO ve yatırım ortaklıklarında konsolide serbest nakit akışı (bağlı banka ve şirketlerin borçlarıyla) anlamlı bir pay değeri vermez; bu şirketler için net aktif değeri (iştiraklerin piyasa değeri ve gayrimenkul ekspertiz değerleri) yöntemi uygundur ve henüz bu sitede yoktur. Eksik yöntemle hedef fiyat üretilmez.</p>`;
   const field = (k, label, val, step, help) => `<label class="vf"><span>${label}</span><input type="number" inputmode="decimal" step="${step}" data-val="${k}" value="${val}" aria-describedby="vh-${k}"><small id="vh-${k}">${help}</small></label>`;
-  let html = `<h3>Değerleme</h3><p class="note">Reel (enflasyondan arındırılmış) model: nakit akışları, iskonto oranı ve büyüme aynı satın alma gücüyle. Rakamlar raporlanan verilerden, oranlar sizin varsayımınızdır; hepsi değiştirilebilir.</p>`;
+  let html = `<h3>Değerleme</h3><p class="note">${x.fin ? '' : 'Reel (enflasyondan arındırılmış) model: nakit akışları, iskonto oranı ve büyüme aynı satın alma gücüyle. '}Rakamlar raporlanan verilerden, oranlar sizin varsayımınızdır; hepsi değiştirilebilir.</p>`;
   if (x.fin) {
-    html += `<div class="snap"><div><span>Özkaynak kârlılığı (${esc(x.annual)})</span><b>%${N1.format(x.roe * 100)}</b></div><div><span>Pay başına defter değeri</span><b>${N2.format(x.book)} TL</b></div><div><span>Fiyat</span><b>${N2.format(x.price)} TL</b></div></div>
-      <p class="note">Banka ve finansal kuruluşlarda serbest nakit akışı modeli uygun değildir; gerekçeli PD/DD kullanılır: PD/DD = (ÖK kârlılığı − büyüme) / (özkaynak maliyeti − büyüme). Raporlanan ÖK kârlılığı <b>nominal</b> kabul edilir (bankalar enflasyon muhasebesi uygulamayabilir), bu yüzden özkaynak maliyeti ve büyüme de nominaldir: reel %11 ve %2, 12 aylık enflasyon ×${N2.format(x.infl12)} ile çevrildi. Üç oran aynı birimde olmalıdır.</p>
-      <form id="valForm" class="vform" data-model="pb" onsubmit="return false">${field('roe', 'Sürdürülebilir ÖK kârlılığı, nominal (%)', (x.roe * 100).toFixed(1), '0.5', 'Son yılın değeri; değiştirilebilir')}${field('r', 'Nominal özkaynak maliyeti (%)', ((1.11 * x.infl12 - 1) * 100).toFixed(1), '0.5', 'Varsayım: reel %11')}${field('g', 'Nominal uzun vade büyüme (%)', ((1.02 * x.infl12 - 1) * 100).toFixed(1), '0.5', 'Varsayım: reel %2')}</form>`;
+    const f = x.real ? 1 : x.infl12, unit = x.real ? 'reel' : 'nominal';
+    html += `<div class="snap"><div><span>Özkaynak kârlılığı (${esc(x.roeOf)})</span><b>${pct(x.roe * 100)}</b></div><div><span>Pay başına defter değeri</span><b>${N2.format(x.book)} TL</b></div><div><span>Fiyat</span><b>${N2.format(x.price)} TL</b></div></div>
+      <p class="note">Banka, sigorta, aracı kurum ve benzerlerinde nakit akışı ve kasadaki para büyük ölçüde müşterilerindir; bu yüzden serbest nakit akışı değil gerekçeli PD/DD kullanılır: PD/DD = (ÖK kârlılığı − büyüme) / (özkaynak maliyeti − büyüme). ${x.real ? 'Bu şirket enflasyon muhasebesi uyguladığı için ÖK kârlılığı enflasyondan arındırılmıştır; özkaynak maliyeti ve büyüme de <b>reel</b> verilir.' : `Bu şirket enflasyon muhasebesi uygulamıyor: ÖK kârlılığı <b>nominaldir</b>. Özkaynak maliyeti ve büyüme de nominaldir: reel %11 ve %2, 12 aylık enflasyon ×${N2.format(x.infl12)} ile çevrildi.`} Üç oran aynı birimde olmalıdır.</p>
+      <form id="valForm" class="vform" data-model="pb" onsubmit="return false">${field('roe', `Sürdürülebilir ÖK kârlılığı, ${unit} (%)`, (x.roe * 100).toFixed(1), '0.5', 'Son dönemin değeri; değiştirilebilir')}${field('r', `${x.real ? 'Reel' : 'Nominal'} özkaynak maliyeti (%)`, ((1.11 * f - 1) * 100).toFixed(1), '0.5', 'Varsayım: reel %11')}${field('g', `${x.real ? 'Reel' : 'Nominal'} uzun vade büyüme (%)`, ((1.02 * f - 1) * 100).toFixed(1), '0.5', 'Varsayım: reel %2')}</form>`;
   } else {
     html += `<div class="scroll"><table class="ledger"><thead><tr><th class="l">Raporlanan (milyon TL)</th><th>Tutar</th><th class="l">Kaynak</th></tr></thead><tbody>
       <tr><td class="l">İşletme nakit akışı ${esc(x.annual)}</td><td class="num">${N1.format(x.ocf)}</td><td class="l">mali tablo</td></tr>
@@ -2673,11 +2678,12 @@ function renderValuation(r) {
   const x = valuationInputs(r); if (x.why) return;
   const val = k => Number(form.querySelector(`[data-val="${k}"]`)?.value);
   const V = window.Valuation;
+  const V_FAR = '<div class="risk soft"><b>Bu sonucu hedef fiyat gibi okumayın.</b> ';
   const updown = per => `${sPct((per / x.price - 1) * 100, 0)} (fiyat ${N2.format(x.price)} TL)`;
   if (form.dataset.model === 'pb') {
     const res = V.justifiedPB({ roe: val('roe') / 100, r: val('r') / 100, g: val('g') / 100, bookPerShare: x.book });
     box.innerHTML = !res ? '<p class="note">Girdiler eksik.</p>' : res.error ? `<p class="note">${esc(res.error)}</p>` :
-      `<div class="snap"><div><span>Gerekçeli PD/DD</span><b>${N2.format(res.pb)}×</b></div><div><span>Pay başına değer</span><b>${N2.format(res.perShare)} TL</b></div><div><span>Fiyata göre</span><b>${updown(res.perShare)}</b></div></div>`;
+      `<div class="snap"><div><span>Gerekçeli PD/DD</span><b>${N2.format(res.pb)}×</b></div><div><span>Pay başına değer</span><b>${N2.format(res.perShare)} TL</b></div><div><span>Fiyata göre</span><b>${updown(res.perShare)}</b></div></div>${V.far(res.perShare, x.price) ? `${V_FAR}Değer fiyattan üç kattan fazla uzak. Son dönemin kârlılığı kalıcı olmayabilir; oranı şirketin olağan bir yılına göre değiştirin.</div>` : ''}`;
     return;
   }
   const inp = { fcf0: val('fcf0'), growth: val('growth') / 100, years: Math.min(15, Math.max(1, Math.round(val('years')))), wacc: val('wacc') / 100, gTerm: val('gTerm') / 100, netDebt: x.netDebt, minority: x.minority, shares: x.shares };
@@ -2688,8 +2694,11 @@ function renderValuation(r) {
   const ig = V.impliedGrowth(inp, x.price);
   const ws = [inp.wacc - 0.02, inp.wacc, inp.wacc + 0.02], gs = [inp.gTerm - 0.01, inp.gTerm, inp.gTerm + 0.01];
   const grid = V.sensitivity(inp, ws, gs);
-  box.innerHTML = `<div class="snap"><div><span>Pay başına değer</span><b>${has(res.perShare) ? N2.format(res.perShare) + ' TL' : '—'}</b></div><div><span>Fiyata göre</span><b>${updown(res.perShare)}</b></div><div><span>Uç değerin payı</span><b>%${N0.format(res.terminalShare * 100)}</b></div><div><span>Firma değeri</span><b>${N0.format(res.ev)} mn TL</b></div></div>
-    <p class="lead" style="font-size:14px">Ters DCF: bugünkü fiyat, diğer varsayımlar sabitken ilk ${inp.years} yılda yılda ${ig === null ? '<b>−%50 ile +%100 arasında hiçbir</b>' : `<b>${sPct(ig * 100, 1)}</b>`} reel serbest nakit akışı büyümesi ima ediyor.${ig === null ? ' Bu varsayımlarla fiyat açıklanamıyor.' : ''}</p>
+  const mean = has(x.fcf3) ? V.dcf({ ...inp, fcf0: x.fcf3 }) : null;
+  const year3 = mean && !mean.error && mean.equity > 0 ? ` Son üç yılın ortalama serbest nakit akışıyla (${N0.format(x.fcf3)} mn TL) aynı varsayımlar ${N2.format(mean.perShare)} TL verir.` : has(x.fcf3) ? ` Son üç yılın ortalama serbest nakit akışı (${N0.format(x.fcf3)} mn TL) pay değeri vermiyor.` : '';
+  const warn = V.far(res.perShare, x.price) ? `${V_FAR}Değer fiyattan üç kattan fazla uzak ve tek bir yılın nakit akışına dayanıyor; stok ya da alacak hareketi o yılı olağan dışı yapmış olabilir.${year3}</div>` : '';
+  box.innerHTML = `<div class="snap"><div><span>Pay başına değer</span><b>${has(res.perShare) ? N2.format(res.perShare) + ' TL' : '—'}</b></div><div><span>Fiyata göre</span><b>${updown(res.perShare)}</b></div><div><span>Uç değerin payı</span><b>%${N0.format(res.terminalShare * 100)}</b></div><div><span>Firma değeri</span><b>${N0.format(res.ev)} mn TL</b></div></div>${warn}
+    <p class="lead" style="font-size:14px">Ters DCF: bugünkü fiyat, diğer varsayımlar sabitken ilk ${inp.years} yıl boyunca yılda ${ig === null ? '<b>−%50 ile +%100 arasında hiçbir</b>' : `<b>${sPct(ig * 100, 1)}</b>`} reel serbest nakit akışı büyümesi ima ediyor.${ig === null ? ' Bu varsayımlarla fiyat açıklanamıyor.' : ''}</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Tablo: duyarlılık"><table class="ledger"><thead><tr><th class="l">İskonto \\ uç büyüme</th>${gs.map(g => `<th>%${N1.format(g * 100)}</th>`).join('')}</tr></thead><tbody>${grid.map((row, i) => `<tr><td class="l">%${N1.format(ws[i] * 100)}</td>${row.map(c => `<td class="num">${has(c) ? N2.format(c) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="note">Tablo: pay başına değer (TL). Uç değerin payı yüksekse sonuç büyük ölçüde uzak gelecek varsayımına bağlıdır.</p>`;
 }
@@ -2885,7 +2894,7 @@ const COLDEF = {
   ins: [r => r.ins ? insiderNet(r) : null, r => r.ins && has(insiderNet(r)) ? `<span class="num ${insiderNet(r) >= 0 ? 'up' : 'down'}">${N0.format(insiderNet(r))}</span>` : DASH],
   fhc: [r => r.fh ? r.fh.capital : null, r => has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH],
   frn: [r => r.fr?.now ?? null, r => numCell(r.fr?.now, x => '%' + N1.format(x))],
-  frw: [r => r.fr?.w ?? null, r => has(r.fr?.w) ? `<span class="num ${r.fr.w >= 0 ? 'up' : 'down'}">${r.fr.w > 0 ? '+' : r.fr.w < 0 ? '−' : ''}${N2.format(Math.abs(r.fr.w))}</span>` : DASH],
+  frw: [r => r.fr?.w ?? null, r => has(r.fr?.w) ? `<span class="num ${r.fr.w >= 0 ? 'up' : 'down'}">${signOf(r.fr.w, 2)}${N2.format(Math.abs(r.fr.w))}</span>` : DASH],
   divD: [r => lastDiv(r)?.date.slice(0, 10) || '', r => lastDiv(r) ? `<span class="num">${esc(new Date(lastDiv(r).date.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('tr-TR'))}</span>` : DASH],
   divG: [r => lastDiv(r)?.grossPerShare ?? null, r => numCell(lastDiv(r)?.grossPerShare, x => nf(4).format(x))],
   divY: [divYield, r => numCell(divYield(r), x => '%' + N2.format(x))],
@@ -3866,12 +3875,14 @@ function riskHtml(r) {
   const meta = DATA.meta.risk || {}, flags = r.risk || [], watch = r.seg?.includes(WATCH);
   if (!flags.length && !watch) return '';
   const link = id => { const s = meta.sources?.[id]; return s ? `<a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.title.split(':')[0])} ↗</a>` : ''; };
-  const age = meta.asOf ? `Elle derlenen liste; son derleme ${esc(meta.asOf.split('-').reverse().join('.'))}, sonraki gelişmeler burada olmayabilir. ` : '';
-  const item = f => `<li>${f.date ? `<span class="num">${esc(f.date.split('-').reverse().join('.'))}</span> · ` : ''}${esc(f.text)} ${f.sources.map(link).join(' ')}</li>`;
-  const strong = flags.filter(f => f.level !== 'tek'), weak = flags.filter(f => f.level === 'tek');
+  const age = meta.asOf ? `Elle derlenen liste; son derleme ${esc(trDay(meta.asOf))}, sonraki gelişmeler burada olmayabilir. ` : '';
+  // A flag with its own url comes from the company's KAP notice (trustees.py), the rest from the hand-compiled press list.
+  const item = f => `<li>${f.date ? `<span class="num">${esc(trDay(f.date))}</span> · ` : ''}${esc(f.text)} ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a>` : f.sources.map(link).join(' ')}</li>`;
+  const strong = flags.filter(f => f.level !== 'tek'), weak = flags.filter(f => f.level === 'tek'), pressed = list => list.some(f => !f.url);
+  const small = `<small>${age}${esc(meta.note || '')}</small>`;
   let html = '';
-  if (strong.length || watch) html += `<div class="risk"><b>⚠ Yüksek risk işareti</b><ul>${watch ? "<li>Borsa İstanbul Yakın İzleme Pazarı'nda işlem görüyor.</li>" : ''}${strong.map(item).join('')}</ul>${strong.length ? `<small>${age}${esc(meta.note || '')}</small>` : ''}</div>`;
-  if (weak.length) html += `<div class="risk soft"><b>İzleme notu</b><ul>${weak.map(item).join('')}</ul>${strong.length ? '' : `<small>${age}${esc(meta.note || '')}</small>`}</div>`;
+  if (strong.length || watch) html += `<div class="risk"><b>⚠ Yüksek risk işareti</b><ul>${watch ? "<li>Borsa İstanbul Yakın İzleme Pazarı'nda işlem görüyor.</li>" : ''}${strong.map(item).join('')}</ul>${pressed(strong) ? small : ''}</div>`;
+  if (weak.length) html += `<div class="risk soft"><b>İzleme notu</b><ul>${weak.map(item).join('')}</ul>${pressed(weak) && !pressed(strong) ? small : ''}</div>`;
   return html;
 }
 
@@ -3888,7 +3899,7 @@ const F_ITEMS = {
   margin: ['Brüt marj arttı', 'Brüt kâr / hasılat yükseldi', pct100],
   turnover: ['Varlık devir hızı arttı', 'Hasılat / toplam varlık yükseldi', x2],
 };
-function pct100(v) { return (v < 0 ? '-%' : '%') + N1.format(Math.abs(v * 100)); }
+function pct100(v) { return signOf(v * 100, 1, '') + '%' + N1.format(Math.abs(v * 100)); }
 function x2(v) { return N2.format(v); }
 const show = (v, f) => has(v) ? `<span class="num${v < 0 ? ' neg' : ''}">${f(v)}</span>` : DASH;
 const pill = (cls, text) => `<span class="pill ${cls}">${text}</span>`;

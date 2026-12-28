@@ -1848,3 +1848,12 @@ trade, 16px inputs on touch screens, skip links, theme colour. The three open su
   (Ctrl+F) sees only the built rows; the list's search box covers all.
 - `urlstate.js` (both sites): `?filtre=&sektor=&gorunum=&sutun=&sira=&ara=` and `#THYAO/skor`; ABD also `?sekme=`.
 - ABD `research/industries_tr.py`: a new sub-industry name shows in English and `site.py` prints it.
+
+## 2026-12-29: critic's round 2, every company page crawled (607 + 1,351, all tabs)
+- BIST: trustees from KAP as high-risk marks (14 listed companies, 2 more through their owner); 211 KAP notices skipped since 22 December
+  read; brokers valued on equity instead of their customers' cash (A1CAP showed 82 TL against a price of 2.4); no value from a zero or
+  negative cash flow; a warning on results far from the price; page script in a notice text (BIZIM); "−%0".
+- ABD: 23 companies' "dividend yield" was paid to others than the common holders (MSTR 4.3%, BHF 6.3%, YSWY 39%); a P/E resting on
+  a tax gain is said (34 companies: LYFT 2.2, QCOM, CVNA, AFRM, NTNX) and not called cheap; dividend days decades old; Turkish dates.
+- Tested and not adopted: a three-year mean cash flow as the DCF's base. It predicts the next year no better than the last year alone
+  (549 company-years: median error 6.6% of assets against 6.1%); it is shown inside the warning only.

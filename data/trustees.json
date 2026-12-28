@@ -1,0 +1,346 @@
+{
+ "schemaVersion": 1,
+ "market": "BIST",
+ "generatedAt": "2026-12-29T01:27+03:00",
+ "asOf": "2026-12-28",
+ "sources": [
+  "KAP özel durum açıklamaları"
+ ],
+ "coverage": {
+  "records": 36
+ },
+ "validationStatus": "passed",
+ "methodologyVersion": "trustees@1",
+ "limitations": [
+  "Yalnızca şirketin KAP bildiriminde yazan kayyım kararları; taranan ilk günden önce atanıp hiç bildirim yapılmayanlar listede olmayabilir."
+ ],
+ "since": "2025-11-04",
+ "checkedAt": "2026-12-29T01:27:24+03:00",
+ "items": {
+  "1543906": {
+   "codes": [
+    "PRKME"
+   ],
+   "date": "2026-01-16T09:44",
+   "summary": "Şirketimize denetim kayyımı görevlendirilmesi hakkında",
+   "status": "denetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1543906"
+  },
+  "1568338": {
+   "codes": [
+    "PRKME"
+   ],
+   "date": "2026-03-09T14:43",
+   "summary": "Denetim kayyımlığı tedbirinin kaldırılması hakkında",
+   "status": "kalkti",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1568338"
+  },
+  "1618352": {
+   "codes": [
+    "BANVT"
+   ],
+   "date": "2026-06-17T19:14",
+   "summary": "Şirketimize Yönelik Denetim Kayyımlığı Tedbirinin Kaldırılması Hakkında",
+   "status": "kalkti",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1618352"
+  },
+  "1619850": {
+   "codes": [
+    "DITAS"
+   ],
+   "date": "2026-06-23T17:19",
+   "summary": "DİTAŞ BDY YEDEK PARÇA İMALAT VE TEKNİK A.Ş. Kayyım atanması süreci hkk.",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1619850"
+  },
+  "1620632": {
+   "codes": [
+    "DITAS"
+   ],
+   "date": "2026-06-25T15:51",
+   "summary": "DİTAŞ BDY YEDEK PARÇA İMALAT VE TEKNİK A.Ş. Kayyım atanması süreci hkk.",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1620632"
+  },
+  "1651129": {
+   "codes": [
+    "GOKNR"
+   ],
+   "date": "2026-08-17T15:01",
+   "summary": "Kayyım Kararının Kaldırılması",
+   "status": "kalkti",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1651129"
+  },
+  "1651167": {
+   "codes": [
+    "GOKNR"
+   ],
+   "date": "2026-08-17T15:56",
+   "summary": "Kayyım Kararının Kaldırılması",
+   "status": "kalkti",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1651167"
+  },
+  "1664693": {
+   "codes": [
+    "ALVES"
+   ],
+   "date": "2026-09-17T16:19",
+   "summary": "T.C. Ankara 5. Sulh Ceza Hâkimliği Kararı",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1664693"
+  },
+  "1665526": {
+   "codes": [
+    "VRGYO"
+   ],
+   "date": "2026-09-18T18:14",
+   "summary": "Şirket Yönetiminin Tasarruf Mevduatı Sigorta Fonu'na (TMSF) Devri ve Yeni Yönetim Kurulu Üyelerinin Göreve Başlaması Hakkında",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1665526"
+  },
+  "1667309": {
+   "codes": [
+    "DOGUB"
+   ],
+   "date": "2026-09-23T18:12",
+   "summary": "Ana Hissedarımız Hakkında Gelişmeler",
+   "status": "ortak",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1667309"
+  },
+  "1668039": {
+   "codes": [
+    "ALVES"
+   ],
+   "date": "2026-09-25T10:59",
+   "summary": "Şirket Yönetiminin Tasarruf Mevduatı Sigorta Fonu'na (TMSF) Devri ve Yeni Yönetim Kurulu Üyelerinin Göreve Başlaması Hakkında",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1668039"
+  },
+  "1678083": {
+   "codes": [
+    "DSTKF"
+   ],
+   "date": "2026-10-08T21:43",
+   "summary": "Şirketimize Kayyım Görevlendirilmesi Hakkında",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1678083"
+  },
+  "1684073": {
+   "codes": [
+    "TEHOL"
+   ],
+   "date": "2026-10-19T18:12",
+   "summary": "Tera Yatırım Teknoloji Holding A.Ş. Kayyım Atanması Süreci",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1684073"
+  },
+  "1690122": {
+   "codes": [
+    "KONTR"
+   ],
+   "date": "2026-10-30T19:02",
+   "summary": "Kontrolmatik Teknoloji Enerji ve Mühendislik A.Ş. Kayyım Atanması Süreci",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1690122"
+  },
+  "1692695": {
+   "codes": [
+    "PEKGY"
+   ],
+   "date": "2026-11-04T18:40",
+   "summary": "Peker Gayrimenkul Yatırım Ortaklığı A.Ş. Kayyım Atanması Süreci",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1692695"
+  },
+  "1700275": {
+   "codes": [
+    "DNYVA"
+   ],
+   "date": "2026-11-19T16:05",
+   "summary": "KAYYIM ATANMASI HAKKINDA",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1700275"
+  },
+  "1700873": {
+   "codes": [
+    "DSTKF"
+   ],
+   "date": "2026-11-20T19:38",
+   "summary": "Destek Holding AŞ'ye Kayyım Görevlendirilmesi Hakkında",
+   "status": "ortak",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1700873"
+  },
+  "1701130": {
+   "codes": [
+    "CRDFA"
+   ],
+   "date": "2026-11-23T12:37",
+   "summary": "Altınbaş Holding AŞ'ye Kayyım Görevlendirilmesi Hakkında",
+   "status": "ortak",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1701130"
+  },
+  "1702730": {
+   "codes": [
+    "SMRVA"
+   ],
+   "date": "2026-11-25T19:07",
+   "summary": "KAYYIM ATANMASI HAKKINDA",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1702730"
+  },
+  "1703384": {
+   "codes": [
+    "BRKVY"
+   ],
+   "date": "2026-11-27T18:13",
+   "summary": "KAYYIM ATANMASI HAKKINDA",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1703384"
+  },
+  "1703441": {
+   "codes": [
+    "SMRFA"
+   ],
+   "date": "2026-11-27T19:10",
+   "summary": "Şirketimize Kayyım Atanması Hakkında",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1703441"
+  },
+  "1703457": {
+   "codes": [
+    "AKSFA"
+   ],
+   "date": "2026-11-27T20:12",
+   "summary": "Şirketimize Kayyım Atanması Hakkında",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1703457"
+  },
+  "1710167": {
+   "codes": [
+    "ACSEL"
+   ],
+   "date": "2026-12-10T19:37",
+   "summary": "Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi",
+   "status": "denetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710167"
+  },
+  "1710169": {
+   "codes": [
+    "INTEK"
+   ],
+   "date": "2026-12-10T19:37",
+   "summary": "Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi",
+   "status": "denetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710169"
+  },
+  "1710171": {
+   "codes": [
+    "INVES"
+   ],
+   "date": "2026-12-10T19:38",
+   "summary": "Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi",
+   "status": "denetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710171"
+  },
+  "1710173": {
+   "codes": [
+    "PAMEL"
+   ],
+   "date": "2026-12-10T19:38",
+   "summary": "Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi",
+   "status": "denetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710173"
+  },
+  "1710175": {
+   "codes": [
+    "VERUS"
+   ],
+   "date": "2026-12-10T19:40",
+   "summary": "Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi",
+   "status": "denetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710175"
+  },
+  "1710177": {
+   "codes": [
+    "VERTU"
+   ],
+   "date": "2026-12-10T19:41",
+   "summary": "Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi",
+   "status": "denetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1710177"
+  },
+  "1713583": {
+   "codes": [
+    "ALNUS",
+    "ANC"
+   ],
+   "date": "2026-12-18T11:48",
+   "summary": "Şirketimize Kayyım Görevlendirilmesi ve Genel Müdür Ataması Hakkında",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713583"
+  },
+  "1713889": {
+   "codes": [
+    "ACSEL"
+   ],
+   "date": "2026-12-18T18:52",
+   "summary": "Şirketimiz Yönetim Kurulu Üyeleri Hakkında",
+   "status": "denetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713889"
+  },
+  "1713901": {
+   "codes": [
+    "INTEK"
+   ],
+   "date": "2026-12-18T19:17",
+   "summary": "Şirketimiz Yönetim Kurulu Üyeleri Hakkında",
+   "status": "denetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713901"
+  },
+  "1713905": {
+   "codes": [
+    "INVES"
+   ],
+   "date": "2026-12-18T19:24",
+   "summary": "Şirketimiz Yönetim Kurulu Üyeleri Hakkında",
+   "status": "denetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713905"
+  },
+  "1713908": {
+   "codes": [
+    "PAMEL"
+   ],
+   "date": "2026-12-18T19:29",
+   "summary": "Şirketimiz Yönetim Kurulu Üyeleri Hakkında",
+   "status": "denetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713908"
+  },
+  "1713910": {
+   "codes": [
+    "VERUS"
+   ],
+   "date": "2026-12-18T19:32",
+   "summary": "Şirketimiz Yönetim Kurulu Üyeleri Hakkında",
+   "status": "denetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713910"
+  },
+  "1713911": {
+   "codes": [
+    "VERTU"
+   ],
+   "date": "2026-12-18T19:38",
+   "summary": "Şirketimiz Yönetim Kurulu Üyeleri Hakkında",
+   "status": "denetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1713911"
+  },
+  "1718281": {
+   "codes": [
+    "SMRVA"
+   ],
+   "date": "2026-12-28T20:46",
+   "summary": "GENEL MÜDÜR ATAMASI HAKKINDA",
+   "status": "yonetim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718281"
+  }
+ }
+}

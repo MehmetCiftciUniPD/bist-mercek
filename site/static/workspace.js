@@ -105,7 +105,7 @@ function idLine(code, q) {
   let out = `<b>${e(code)}</b>`;
   if (q && fin(q.p)) {
     out += ` <span class="num">${n(q.p, 2)}</span>`;
-    if (fin(q.chg)) out += ` <span class="num ${q.chg > 0 ? 'up' : q.chg < 0 ? 'down' : ''}">${q.chg > 0 ? '+' : q.chg < 0 ? '−' : ''}%${n(Math.abs(q.chg), 2)}</span>`;
+    if (fin(q.chg)) out += ` <span class="num ${q.chg > 0 ? 'up' : q.chg < 0 ? 'down' : ''}">${Math.abs(q.chg) < 0.005 ? '' : q.chg > 0 ? '+' : '−'}%${n(Math.abs(q.chg), 2)}</span>`;
     const when = q.delayed ? (q.time ? `gecikmeli ${q.time}` : 'gecikmeli') : q.date ? `${q.date} kapanışı` : '';
     if (when) out += ` <small>${e(when)}</small>`;
   }

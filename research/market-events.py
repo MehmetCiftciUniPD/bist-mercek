@@ -118,6 +118,9 @@ def main():
     known = {c for i in json.loads((DATA / 'kap-universe.json').read_text())['companies'] for c in i['codes']}
     old = json.loads(OUT.read_text()) if OUT.exists() else {'events': {}}
     events = old['events']   # disclosure index -> event, kept across runs
+    for event in events.values():
+        if event.get('text'):
+            event['text'] = ins.trustees.prose(event['text'])   # an older reader kept the page's script after some
     if args.reparse:
         for index, event in events.items():
             if event['kind'] in ('capital', 'dividends') and '-' not in index:
@@ -154,7 +157,7 @@ def main():
                 elif kind == 'ipoResult':
                     if m := re.search(rf'(?:halka\s+arz\s+fiyatı|satış\s+fiyatı|pay\s+başına)[^.]{{0,40}}?({NUM})\s*TL', text, re.I):
                         events[index]['price'] = ins.number(m.group(1))
-                events[index]['text'] = ' '.join(text.split())[:400]
+                events[index]['text'] = ins.trustees.prose(text)[:400]
         print(f'{kind}: {len(rows)} bildirim, {len(todo)} açıldı', flush=True)
     # Funds crossing 3% (fund managers' insider notices).
     for start, end in ([] if only else ins.windows(args.days)):

@@ -9,6 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import contract
+import trustees
 import point_in_time
 import price_checks
 import statement_basis
@@ -199,6 +200,7 @@ def companies():
     for a in spk['actions']:
         spk_by_code.setdefault(a['code'], []).append({k: a.get(k) for k in ('bulletin', 'date', 'type', 'persons', 'ban', 'text', 'url')})
     latest_day = max((v.get('date') or '') for v in events.values())[:10] if events else ''
+    trustee_of = trustees.current(load('trustees.json')['items']) if (DATA / 'trustees.json').exists() else {}
     risk = load('risk-flags.json') if (DATA / 'risk-flags.json').exists() else {'flags': {}}
     brokers = load('broker-reports.json') if (DATA / 'broker-reports.json').exists() else {}
     calls = load('broker-calls.json') if (DATA / 'broker-calls.json').exists() else {'ideas': {}}
@@ -467,7 +469,8 @@ def companies():
         rp = sorted((x for c in codes for x in reports_by_code.get(c, [])), key=lambda x: x['d'] or '', reverse=True)
         if rp:
             row['rp'] = rp[:8]
-        flags = [f for c in codes for f in risk['flags'].get(c, [])]
+        flags = [TRUSTEE_FLAG[t['status']] | {'date': t['since'], 'url': t['url']} for t in (trustee_of.get(c) for c in codes) if t][:1]
+        flags += [f for c in codes for f in risk['flags'].get(c, [])]
         if flags:
             row['risk'] = flags
         rows.append(row)
@@ -504,6 +507,12 @@ def companies():
 # The page's clock is never earlier than the build, so a window that starts WINDOW_DAYS before the build
 # covers every window the page computes later.
 WINDOW_DAYS = 35
+# A court-appointed trustee, from the company's KAP notices (trustees.py). 'tek' is a watch note, not the high-risk mark.
+TRUSTEE_FLAG = {
+    'yonetim': {'level': 'kayyim', 'text': 'Mahkeme kararıyla şirkete kayyım atandı; yönetim kurulunu kayyım oluşturuyor.'},
+    'denetim': {'level': 'kayyim', 'text': 'Mahkeme kararıyla şirkete denetim kayyımı atandı; yönetimin kararları kayyımın onayına bağlı.'},
+    'ortak': {'level': 'tek', 'text': 'Şirketin büyük ortağına kayyım atandı (şirketin kendisine değil).'},
+}
 TEXT_ONLY = ('ins', 'ft', 'spk')     # records the list views need in full, but without the notice text
 
 

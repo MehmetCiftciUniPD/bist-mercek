@@ -46,7 +46,7 @@ const HELP = {
   beat: 'Son bir yılda BIST 100’den iyi getiri sağlayanlar.',
   smcUp: 'Fiyat yapısı yükseliş eğiliminde olanlar (yükselen tepe ve dipler).',
   smcDisc: 'Son fiyat aralığının alt yarısında (indirim bölgesinde) işlem görenler.',
-  risk: 'Yakın izleme pazarı, SPK yaptırımı ya da tedbir gibi yüksek risk işareti olanlar.',
+  risk: 'Kayyım, yakın izleme pazarı, SPK yaptırımı ya da tedbir gibi yüksek risk işareti olanlar.',
   spk: 'Son bir yılda SPK’dan suç duyurusu ya da işlem yasağı alanlar.',
   cb: 'Son 30 günde 5 kez ya da daha sık devre kesiciye takılanlar: aşırı oynak hisseler.',
   warn: 'Verisinde tutarsızlık işareti olanlar: rakamları kaynaktan kontrol edin.',

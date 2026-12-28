@@ -740,9 +740,9 @@ Contract: valid · `fund-holdings@1` · validation `passed` · as of 2026-12-28
     - `floatRatio`: number
     - `value`: number
 
-## `fund-transfers.json` (242 KB)
+## `fund-transfers.json` (245 KB)
 
-Contract: valid · `fund-transfers@1` · validation `passed` · as of 2026-12-21
+Contract: valid · `fund-transfers@1` · validation `passed` · as of 2026-12-28
 
 - `schemaVersion`: number
 - `market`: string
@@ -758,7 +758,7 @@ Contract: valid · `fund-transfers@1` · validation `passed` · as of 2026-12-21
 - `source`: string
 - `since`: string
 - `items`: object
-  - `<key>` × 118 (e.g. `1661828`): object
+  - `<key>` × 120 (e.g. `1661828`): object
     - `codes`: array<string>
     - `date`: string
     - `subject`: string
@@ -1993,6 +1993,30 @@ Contract: valid · `evds@1` · validation `passed` · as of 2026-12-28
   - `unit`: string
   - `w`: array<number>
   - `v`: array<number>
+
+## `trustees.json` (9 KB)
+
+Contract: valid · `trustees@1` · validation `passed` · as of 2026-12-28
+
+- `schemaVersion`: number
+- `market`: string
+- `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `records`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
+- `since`: string
+- `checkedAt`: string
+- `items`: object
+  - `<key>` × 36 (e.g. `1543906`): object
+    - `codes`: array<string>
+    - `date`: string
+    - `summary`: string
+    - `status`: string
+    - `url`: string
 
 ## `validation-report.json` (487 KB)
 

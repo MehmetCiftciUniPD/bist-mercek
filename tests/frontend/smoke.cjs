@@ -426,6 +426,21 @@ function smcFixture() {
     if (new URL(q.url()).search) fail(`link: the plain list has a query (${q.url()})`);
     await q.close();
   }
+  // A trustee read from KAP is a high-risk mark with its notice; a broker is valued on equity; no cash flow, no value.
+  {
+    const q = await b.newPage({ viewport: { width: 1440, height: 900 } });
+    await q.goto(BASE + '/'); await q.waitForSelector('#register tbody tr');
+    const [seized, broker] = await q.evaluate(async () => { const d = (await (await fetch('data.json')).json()).companies;
+      return [d.find(r => r.risk?.some(f => f.level === 'kayyim'))?.c, d.find(r => r.s === 'Aracı Kurumlar' && r.px)?.c]; });
+    const tab = async (code, slug) => { await q.goto(`${BASE}/?ara=${code}#${code}/${slug}`); await q.waitForTimeout(1800); return q.textContent('#file'); };
+    if (seized) {
+      const text = await tab(seized, 'ozet');
+      if (!/Yüksek risk işareti[^]*kayyım/.test(text) || !await q.locator('#file .risk a[href*="kap.org.tr"]').count()) fail(`trustee: ${seized} has no high-risk mark`);
+    }
+    if (broker && !/gerekçeli PD\/DD/.test(await tab(broker, 'degerleme'))) fail(`valuation: broker ${broker} is not valued on equity`);
+    for (const code of ['ESCOM', 'ARENA']) if (/NaN|undefined/.test(await tab(code, 'degerleme'))) fail(`valuation: ${code} shows a raw value`);
+    await q.close();
+  }
   // Accessibility (axe-core): every view on desktop (light) and the main ones on a phone (dark).
   // Serious and critical violations fail; moderate and minor ones are printed. Skipped when axe-core is absent.
   if (axeSrc) {

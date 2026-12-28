@@ -3,7 +3,7 @@
 // inflation-adjusted figure for them (scorecard.real_return). `value` is what is shown and sorted, `approx` marks it.
 (function (root) {
   const fin = v => typeof v === 'number' && Number.isFinite(v);
-  const pct = v => `${v < 0 ? '−' : ''}%${new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(Math.abs(v * 100))}`;
+  const pct = v => `${v <= -0.0005 ? '−' : ''}%${new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(Math.abs(v * 100))}`;
 
   function of(sc) {
     const own = sc?.bank || sc?.fin;

@@ -19,7 +19,7 @@ function price(x) {
 }
 function pct(x, digits = 1) {
   if (!has(x)) return DASH;
-  const v = x * 100, sign = v > 0 ? '+' : v < 0 ? '−' : '';
+  const v = x * 100, sign = Math.abs(v) < 0.5 * 10 ** -digits ? '' : v > 0 ? '+' : '−';
   return `<span class="num ${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${sign}%${fmt(Math.abs(v), digits)}</span>`;
 }
 function money(x) {

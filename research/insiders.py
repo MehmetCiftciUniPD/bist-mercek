@@ -32,6 +32,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 import contract
+import trustees
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -42,17 +43,25 @@ HEADERS = {'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json', 'Referer':
 ISTANBUL = timezone(timedelta(hours=3))
 INSIDER = '8aca490d50286f620150287614ae005c'      # Pay Alım Satım Bildirimi
 FOUNDER = '4028328ca0b8418601a16798b5613c29'      # Fon Kurucusu Tarafından Yapılan Pay Alım Satım Bildirimi
+GENERAL = 'srp2205201501'                         # Özel Durum Açıklaması
 BUYBACK = '4028328d6233239a01629b43e4694fae'      # Payların Geri Alınmasına İlişkin Bildirim
 SUMMARY = re.compile(r'tasfiye|borsa\s*dış|yatırım\s*fon|fon(?:lar)?(?:ın|ı)?(?:dan|ndan)\b|portföy', re.I)
 RELEVANT = re.compile(r'borsa\s*dışı|borsa\s+istanbul\s*\'?(?:da)?\s*dışında|tasfiye|virman|7596\s*sayılı|özel\s+işlem\s+bildirimi|özel\s+emir|toptan\s+satış|TMSF|tasarruf\s+mevduatı\s+sigorta\s+fonu', re.I)
 
 
-def subjects_named(name):
-    """Subject identifiers for a subject title, read from KAP's query page."""
-    with urlopen(Request('https://www.kap.org.tr/tr/bildirim-sorgu', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as r:
-        page = r.read().decode('utf-8', 'replace')
-    pattern = r'\\"subject\\":\\"' + re.escape(name) + r'\\",\\"subjectOid\\":\\"([0-9A-Za-z]+)\\"'
-    return list(dict.fromkeys(re.findall(pattern, page)))
+def subjects_named(pattern, page=None):
+    """Subject identifiers whose title matches the pattern, read from KAP's query page."""
+    if page is None:
+        with urlopen(Request('https://www.kap.org.tr/tr/bildirim-sorgu', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as r:
+            page = r.read().decode('utf-8', 'replace')
+    found = re.findall(r'\\"subject\\":\\"([^"\\]+)\\",\\"subjectOid\\":\\"([0-9A-Za-z]+)\\"', page)
+    return list(dict.fromkeys(oid for name, oid in found if re.fullmatch(pattern, name.strip())))
+
+
+def general_subjects():
+    """The general material-event subject, and the answers to press reports. KAP renamed it on 2026-12-22 ("Özel Durum Açıklaması (Genel)" before), and
+    looking the old title up skipped every such notice without a word: hence both titles, and the known id."""
+    return subjects_named(r'Özel Durum Açıklaması(?:\s*\(Genel\))?|Haber ve Söylentilere İlişkin Açıklama') or [GENERAL]
 
 
 def search(subjects, start, end):
@@ -62,7 +71,14 @@ def search(subjects, start, end):
             'period': '', 'fromSrc': False, 'srcCategory': '', 'disclosureIndexList': []}
     request = Request(SEARCH, data=json.dumps(body).encode(), headers={**HEADERS, 'Content-Type': 'application/json'})
     with urlopen(request, timeout=120) as response:
-        return json.load(response)
+        rows = json.load(response)
+    # KAP returns at most 2,000 notices: a full answer is a cut one, so ask for each half of the period.
+    first, last = datetime.fromisoformat(start), datetime.fromisoformat(end)
+    if len(rows) >= LIMIT and first < last:
+        middle = first + (last - first) // 2
+        middle = datetime(middle.year, middle.month, middle.day)
+        return search(subjects, start, middle.date().isoformat()) + search(subjects, (middle + timedelta(days=1)).date().isoformat(), end)
+    return rows
 
 
 def windows(days, step=5):
@@ -74,11 +90,12 @@ def windows(days, step=5):
         start = end + timedelta(days=1)
 
 
+LIMIT = 2000
 CACHE = None
 
 
-def explanation(index):
-    """Turkish explanation text of a notice, or None if the page cannot be read."""
+def page(index):
+    """The notice page as plain text from its header on, or None if it cannot be read."""
     cached = CACHE / f'{index}.html' if CACHE else None
     if cached and cached.exists():
         raw = cached.read_text()
@@ -96,30 +113,53 @@ def explanation(index):
             cached.write_text(raw)
     text = raw.replace('\\u003c', '<').replace('\\u003e', '>').replace('\\u0026', '&').replace('\\"', '"').replace('\\n', ' ')
     text = ' '.join(html.unescape(html.unescape(re.sub(r'<[^>]+>', ' ', text))).replace('\xa0', ' ').split())
-    # Skip the site menu (it contains "Tasfiye Olmuş Fonlar") and the notice
-    # header; the explanation sits in a different section per form, so anchor on
-    # the first mention of an off-exchange trade or a liquidation after that.
+    # Skip the site menu (it contains "Tasfiye Olmuş Fonlar") and the notice header.
     head = text.find('Gönderim Tarihi')
-    text = text[head:] if head >= 0 else text
-    text = text.replace('Tasfiye Olmuş Fonlar', '')
-    # Prefer the form's explanation section; fall back to the sentence around
-    # the first mention.
-    for marker in ('oda_ExplanationTextBlock|', 'Ek Açıklamalar'):
-        at = text.find(marker)
-        if at >= 0:
-            body = text[at + len(marker):at + len(marker) + 2000]
-            cut = re.search(r'\b(?:Pursuant|In accordance|Within the scope|This statement|We hereby|Hereby|Our Company|Shares Transaction|Additional Explanations)\b', body)
-            body = (body[:cut.start()] if cut else body).strip()
-            body = re.split(r'\s\d+:\[\"\$', body)[0].strip()
-            if RELEVANT.search(body):
-                return body[:1500]
+    return (text[head:] if head >= 0 else text).replace('Tasfiye Olmuş Fonlar', '')
+
+
+ENGLISH = re.compile(r'\b(?:Pursuant|As (?:publicly )?(?:announced|disclosed)|With reference to|In accordance|Within the scope|This statement|We hereby|Hereby|Our Company|Shares Transaction|Additional Explanations)\b')
+BLOCK = 'oda_ExplanationTextBlock|'
+
+
+def section(text, marker=BLOCK):
+    """The Turkish text of a form's explanation section, or None when the form has no such section."""
+    at = text.find(marker)
+    if at < 0:
+        return None
+    body = trustees.prose(text[at + len(marker):at + len(marker) + 6000])
+    cut = ENGLISH.search(body)
+    return (body[:cut.start()] if cut else body).strip()
+
+
+def explained(index):
+    return section(page(index) or '') or ''
+
+
+def relevant(text):
+    """The explanation when it is about an off-exchange trade or a liquidation, else ''."""
+    # Prefer the form's explanation section; a form without one: the sentence around the first mention. A general
+    # notice has the section, so its company header ("... Toptan Satış Mağazaları A.Ş.") is never read as the text.
+    for marker in (BLOCK, 'Ek Açıklamalar'):
+        body = section(text, marker)
+        if body and RELEVANT.search(body[:2000]):
+            return body[:1500]
+    if BLOCK in text:
+        return ''
+    text = trustees.prose(text)
     hit = RELEVANT.search(text)
     if not hit:
         return ''
     start = text.rfind('. ', max(0, hit.start() - 500), hit.start())
     body = text[start + 2 if start >= 0 else hit.start():][:1500]
-    cut = re.search(r'\b(?:Pursuant|In accordance|Within the scope|This statement|We hereby)\b', body)
+    cut = ENGLISH.search(body)
     return (body[:cut.start()] if cut else body).strip()
+
+
+def read(index):
+    """(explanation or None if unreadable, trustee status) of a notice; one download."""
+    text = page(index)
+    return (None, None) if text is None else (relevant(text), trustees.status(section(text) or ''))
 
 
 def number(text):
@@ -206,13 +246,17 @@ def main():
         known |= {c['code'] for c in json.loads(latest.read_text())['companies']}
     old = json.loads(OUT.read_text()) if OUT.exists() else {'items': {}, 'checked': []}
     items, checked = old['items'], set(old.get('checked', []))
-    general = subjects_named('Özel Durum Açıklaması (Genel)')
-    candidates = {}
+    # A stored text that is page script, not prose, came from an older reader: read the notice again.
+    for index in [i for i, x in items.items() if trustees.prose(x.get('text') or '') != (x.get('text') or '').strip()]:
+        del items[index]
+        checked.discard(index)
+    general = general_subjects()
+    candidates, seen = {}, 0
     for start, end in windows(args.days):
         for subjects, filtered in (([INSIDER], False), ([BUYBACK], False), ([FOUNDER], False), (general, False)):
-            if not subjects:
-                continue
-            for row in search(subjects, start, end):
+            answer = search(subjects, start, end)
+            seen += len(answer) if subjects is general else 0
+            for row in answer:
                 index = str(row.get('disclosureIndex') or '')
                 # Notices filed by a person or fund carry the company in relatedStocks.
                 listed = str(row.get('stockCodes') or '') or str(row.get('relatedStocks') or '')
@@ -224,12 +268,16 @@ def main():
                 candidates[index] = {'codes': codes, 'date': stamp(row.get('publishDate')), 'subject': row.get('subject'),
                                      'summary': ' '.join(str(row.get('summary') or '').split())[:200]}
             time.sleep(0.5)
+    if args.days >= 7 and not seen:
+        raise SystemExit('KAP bir haftada hiç genel açıklama vermedi: bildirim konusu değişmiş olabilir')
     todo = [i for i in candidates if candidates[i]['date']]
     with ThreadPoolExecutor(max_workers=4) as pool:
-        texts = dict(zip(todo, pool.map(explanation, todo)))
-    kept = 0
+        texts = dict(zip(todo, pool.map(read, todo)))
+    kept, named = 0, {}
     for index in todo:
-        text = texts[index]
+        text, state = texts[index]
+        if state:
+            named[index] = {**{k: candidates[index][k] for k in ('codes', 'date', 'summary')}, 'status': state, 'url': NOTICE.format(index)}
         if text is None:
             continue
         checked.add(index)
@@ -246,6 +294,7 @@ def main():
             item['targets'] = others
         items[index] = item
         kept += 1
+    trustees.save(named)
     cutoff = (datetime.now(ISTANBUL) - timedelta(days=365)).strftime('%Y-%m-%d')
     items = {k: v for k, v in items.items() if v['date'] >= cutoff}
     meta = contract.store_envelope('BIST', items.values(), 'date', sources=['KAP bildirimleri (borsa dışı alımlar)'], methodology='fund-transfers@1', coverage={'checked': len(checked)}, limitations=['Fiyat, adet ve oran bildirim metninden okunur; metinde yoksa boştur.'])
@@ -253,7 +302,7 @@ def main():
                                if not old.get('since') else old['since'],
                                'items': dict(sorted(items.items())), 'checked': sorted(checked, key=int)[-5000:]},
                               ensure_ascii=False, indent=1) + '\n')
-    print(f'{len(todo)} bildirim açıldı · {kept} yeni borsa dışı / fon işlemi · toplam {len(items)}')
+    print(f'{len(todo)} bildirim açıldı · {kept} yeni borsa dışı / fon işlemi · toplam {len(items)} · {len(named)} kayyım bildirimi')
 
 
 if __name__ == '__main__':

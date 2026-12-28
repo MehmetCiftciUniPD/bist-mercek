@@ -8,7 +8,7 @@
   const nf = d => new Intl.NumberFormat('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const num = (v, d = 1) => nf(d).format(v);
   const book = v => num(v, v < 1 && Math.abs(v * 10 - Math.round(v * 10)) > 1e-6 ? 2 : 1);   // P/B: 0.07 and 0.14 are not both 0.1
-  const signed = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}%${nf(d).format(Math.abs(v))}`;
+  const signed = (v, d = 1) => `${Math.abs(v) < 0.5 * 10 ** -d ? '' : v > 0 ? '+' : '−'}%${nf(d).format(Math.abs(v))}`;
   const tone = v => (v > 0 ? 'up' : v < 0 ? 'down' : '');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const day = s => (typeof s === 'string' && /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10).split('-').reverse().join('.') : null);

@@ -53,7 +53,7 @@
 
   const dayText = d => new Date(d * DAY).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const fmt = (v, d) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
-  const signed = (v, d) => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v), d);
+  const signed = (v, d) => (Math.abs(v) < 0.5 * 10 ** -d ? '' : v > 0 ? '+' : '−') + fmt(Math.abs(v), d);
 
   // The strip's markup. series: benchmarks.json `series`; now: ms; live: optional delayed BIST 100 {p, t (s)}.
   // The strip's markup. series: benchmarks.json `series` (weekly closes, the sparkline and the value); now: ms;

@@ -2,6 +2,18 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-29 · Claude Code · KAP's general notices, trustees, valuation tab
+- KAP renamed the subject "Özel Durum Açıklaması (Genel)" on 2026-12-22; looking the old title up gave an empty list and
+  `insiders.py` skipped every such notice without a word (211 read late). `general_subjects()` takes both titles and a known id,
+  and a run of 7 days or more without any of them fails. Never let an empty subject list mean "skip" or, in the query, "all".
+- `insiders.search` halves the period when KAP returns 2,000 rows, its cap.
+- `trustees.py` / `data/trustees.json`: court-appointed trustees from the companies' notices; `current()` lets the newest decide.
+  `site.py` turns them into risk flags with their own `url` (level `kayyim`, or `tek` for the owner's trustee). The hand-compiled
+  `risk-flags.json` had none of KONTR, ALVES, VRGYO, SMRVA, BRKVY. The look back starts in November 2025.
+- Valuation: `Valuation.usesBook` sends the scorecard's financial companies to justified P/B, with real rates when they report under
+  TMS 29. A base cash flow of zero or less gives no value; a value over 3x or under 1/3 of the price carries a warning.
+- `signOf(v, d)` in page.html: a figure that rounds to zero has no sign. Use it for any new signed percentage.
+
 ## 2026-12-23 · Claude Code · Review of the live price agent
 - `applyLive` draws everything only for the first prices; later polls go through `patchRegister`, `patchTape`, `patchFileQuote`. Do not call
   `renderFile` from a poll: it disposes the chart and clears what the visitor typed.

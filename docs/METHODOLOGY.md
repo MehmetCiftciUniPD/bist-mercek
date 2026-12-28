@@ -290,6 +290,11 @@ bridged and start at the last flag. The 52-week high and low are weekly closes o
 - **DCF in real terms.** Real free cash flow (as filed × CPI from that year-end to the newest month), a real discount rate
   and real growth, so a nominal rate is never mixed with real cash flows. The terminal value's
   share of the total is shown.
+- **Which model.** Banks, insurers, brokers, leasing and asset management companies are valued on equity (justified P/B), whatever
+  format they report in: their cash is largely their customers'. Return on equity is that of the last twelve months; the rates are
+  real for a company that restates for inflation and nominal for one that does not.
+- **No value** from a base cash flow of zero or less. A result over three times the price, or under a third, carries a warning and
+  what the three-year mean cash flow would give.
 - **Reverse DCF.** The explicit-period growth that makes the value equal to today's price
   (bisection, other inputs fixed).
 - **Sensitivity** table across discount rates and terminal growth rates.

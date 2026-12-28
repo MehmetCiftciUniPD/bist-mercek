@@ -10,6 +10,8 @@
   // wacc and gTerm: real rates. Returns null when the inputs are not usable.
   function dcf({ fcf0, growth, years = 5, wacc, gTerm, netDebt = 0, minority = 0, shares }) {
     if (![fcf0, growth, wacc, gTerm, shares].every(Number.isFinite) || shares <= 0) return null;
+    // A cash flow that is zero or negative today never adds up to a share value, whatever the growth.
+    if (fcf0 <= 0) return { error: 'Baz serbest nakit akışı sıfır ya da negatif: bu modelle pay değeri hesaplanamaz. Şirketin olağan bir yılda üreteceği nakdi biliyorsanız ilk kutuya yazın.' };
     if (gTerm >= wacc) return { error: 'Uç büyüme iskonto oranından küçük olmalı.' };
     let pv = 0, cf = fcf0;
     const flows = [];
@@ -66,7 +68,23 @@
     return { own, minority: Number.isFinite(total) && Number.isFinite(own) ? Math.max(0, total - own) : null };
   }
 
-  const api = { owners, dcf, impliedGrowth, sensitivity, justifiedPB };
+  // Which model fits: a broker's or an insurer's cash flow is mostly its customers' money, so the scorecard's financial
+  // companies are valued on their equity even when they report in the industrial format.
+  const usesBook = (group, kind) => group !== 'XI_29' || kind === 'financial' || kind === 'bank';
+
+  // A value more than three times the price, or under a third of it, says more about the base year than the share.
+  const FAR = 3;
+  const far = (value, price) => value > 0 && price > 0 && (value > FAR * price || value * FAR < price);
+
+  // Mean free cash flow of the last `n` year-ends in today's money; null unless every one of them is known.
+  // flows: [{ocf, capex, k}] oldest first, k: CPI factor to today. Capex above zero is a net sale: not a usable year.
+  function meanCashFlow(flows, n = 3) {
+    const last = flows.slice(-n);
+    if (last.length < n || !last.every(x => [x.ocf, x.capex, x.k].every(Number.isFinite) && x.capex <= 0)) return null;
+    return last.reduce((s, x) => s + (x.ocf + x.capex) * x.k, 0) / n;
+  }
+
+  const api = { owners, usesBook, far, meanCashFlow, dcf, impliedGrowth, sensitivity, justifiedPB };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Valuation = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -36,18 +36,10 @@ ROW = re.compile(rf'(\d{{2}}/\d{{2}}/\d{{4}}) ({NUM}) ({NUM}) ({NUM}) ({NUM}) ({
 
 def page_text(index):
     """Full text of a notice after its header (uses the insiders.py cache)."""
-    ins.explanation(index)  # downloads into the cache when one is set
-    cached = ins.CACHE / f'{index}.html' if ins.CACHE else None
-    if cached and cached.exists():
-        raw = cached.read_text()
-    else:
-        from urllib.request import Request, urlopen
-        with urlopen(Request(ins.NOTICE.format(index), headers={'User-Agent': 'Mozilla/5.0'}), timeout=30) as r:
-            raw = r.read().decode('utf-8', 'replace')
-    text = raw.replace('\\u003c', '<').replace('\\u003e', '>').replace('\\u0026', '&').replace('\\"', '"').replace('\\n', ' ')
-    text = ' '.join(html.unescape(html.unescape(re.sub(r'<[^>]+>', ' ', text))).replace('\xa0', ' ').split())
-    head = text.find('Gönderim Tarihi')
-    return text[head:] if head >= 0 else text
+    text = ins.page(index)
+    if text is None:
+        raise OSError(f'KAP bildirimi okunamadı: {index}')
+    return text
 
 
 PLATFORM = 'KAMUYU AYDINLATMA PLATFORMU'

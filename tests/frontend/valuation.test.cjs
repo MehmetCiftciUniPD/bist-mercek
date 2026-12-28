@@ -45,4 +45,21 @@ assert.deepStrictEqual(V.owners(551.6, null, 40.4, 59.1), { own: null, minority:
 assert.deepStrictEqual(V.owners(551.6, null, 40.4, 41), { own: 551.6, minority: 0 });
 assert.deepStrictEqual(V.owners(null, null), { own: null, minority: null });
 
+
+// No value from a base cash flow of zero or below (ESCOM, EKIZ: 0 gave "%NaN" and -100%).
+for (const fcf0 of [0, -50]) assert.ok(V.dcf({ fcf0, growth: 0, wacc: 0.11, gTerm: 0.02, netDebt: -1000, shares: 10 }).error);
+
+// Brokers report in the industrial format, but their cash is their customers' (A1CAP): valued on equity.
+assert.strictEqual(V.usesBook('XI_29', 'financial'), true);
+assert.strictEqual(V.usesBook('UFRS_K', undefined), true);
+assert.strictEqual(V.usesBook('XI_29', 'industrial'), false);
+
+// More than three times the price, or less than a third of it, carries a warning.
+assert.deepStrictEqual([V.far(31, 10), V.far(30, 10), V.far(3.2, 10), V.far(3.4, 10), V.far(null, 10)], [true, false, true, false, false]);
+
+// Three-year mean in today's money: (10*4 + 20*2 + 40*1)/3; a missing or net-sale year gives none.
+const flows = [{ ocf: 99, capex: 0, k: 9 }, { ocf: 15, capex: -5, k: 4 }, { ocf: 25, capex: -5, k: 2 }, { ocf: 40, capex: 0, k: 1 }];
+near(V.meanCashFlow(flows), 40);
+assert.strictEqual(V.meanCashFlow(flows.slice(0, 2)), null);
+assert.strictEqual(V.meanCashFlow([...flows.slice(0, 3), { ocf: 40, capex: 3, k: 1 }]), null);
 console.log('valuation tests passed');
