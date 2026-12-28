@@ -158,6 +158,22 @@ def max_drawdown(px):
     return worst
 
 
+# Banks and insurers (the UFRS statement layout) are kept out of inflation accounting by their regulators, the others report
+# real profits since the 2023 year-end: a bank's median return on equity read 18% beside 0.2% in industry (2026-12-28). Their
+# profit is ranked among themselves from that year on.
+NOMINAL = set()
+REAL_SINCE = '2023/12'
+
+
+def apart(values, key):
+    """Percentiles of a profit ratio: companies marked `nominal` among themselves (five or more), the others among the others."""
+    own = {c: v.get(key) for c, v in values.items() if v.get('nominal')}
+    out = percentile({c: v.get(key) for c, v in values.items() if not v.get('nominal')})
+    if sum(x is not None for x in own.values()) >= 5:
+        out.update(small(own))
+    return out
+
+
 def statements(hist):
     """code -> list of (available_from, period, values dict) sorted by availability."""
     out = {}
@@ -180,7 +196,7 @@ def fundamentals_at(rows, when):
     out = {'equity': statement_basis.owners_equity(latest)}
     if annual:
         a = annual[-1][2]
-        out.update(ni=a.get('netIncome'), group=statement_basis.group_income(a), ocf=a.get('ocf'), assets=a.get('assets'), equityA=statement_basis.owners_equity(a))
+        out.update(year=annual[-1][1], ni=a.get('netIncome'), group=statement_basis.group_income(a), ocf=a.get('ocf'), assets=a.get('assets'), equityA=statement_basis.owners_equity(a))
     return out
 
 
@@ -212,6 +228,8 @@ def factor_values(i, codes, px, grid, rows_of, shares, adv=None):
             v['adv'] = adv(code, grid[i])
         f = fundamentals_at(rows_of.get(code, []), when)
         if f:
+            if code in NOMINAL and f.get('year', '') >= REAL_SINCE:
+                v['nominal'] = True
             if f.get('equity') and f['equity'] > 0:
                 v['bp'] = f['equity'] / mcap
             if f.get('ni') is not None:
@@ -264,8 +282,7 @@ def scores(vals, sector=None):
     sector = sector or {}
     mom = percentile({c: v['momentum'] for c, v in vals.items()})
     bp = percentile({c: v.get('bp') for c, v in vals.items()})
-    ep = percentile({c: v.get('ep') for c, v in vals.items()})
-    roe = percentile({c: v.get('roe') for c, v in vals.items()})
+    ep, roe = apart(vals, 'ep'), apart(vals, 'roe')
     acc = percentile({c: v.get('accrual') for c, v in vals.items()})
     low = percentile({c: v['vol'] for c, v in vals.items()}, higher_better=False)
     size = percentile({c: v['mcap'] for c, v in vals.items()}, higher_better=False)
@@ -608,6 +625,7 @@ def main():
     SHARES = point_in_time.Shares(AVAILABILITY_SHARES, current=shares, unit=1e6)   # shares in millions, as above
     WEEKLY_SHARES = point_in_time.Shares(AVAILABILITY_SHARES, current=shares, unit=1e6, ratios=ratios, scale=None)
     rows_of = statements(hist)
+    NOMINAL.update(c for c, h in hist.items() if (h.get('group') or '').startswith('UFRS'))
     codes = sorted(px)
     sector = {c: m.get('sector') for c, m in market.items()}
     adv, div_info = None, None
@@ -673,7 +691,7 @@ def main():
     meta = contract.envelope('BIST', as_of=day(now_grid[-1]), sources=['KAP', 'İş Yatırım mali tablolar', 'Yahoo Finance günlük kapanış'],
                              coverage={'risk': len(risk), 'scores': len(today), 'backtestYears': bt.get('years')},
                              validation='passed' if len(risk) >= 400 and (bt.get('years') or 0) >= 3 else 'partial',
-                             methodology='quant@13',
+                             methodology='quant@14',
                              limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
                                           'Faktör portföyleri ertesi seans kapanışında kurulur; maliyetler varsayımdır.',
                                           'Elde tutma getirileri brüt nakit temettü dahildir; XU100\'e tahmini temettü eklenir (en büyük 100 hisse), Borsa İstanbul getiri endeksi değildir.'])

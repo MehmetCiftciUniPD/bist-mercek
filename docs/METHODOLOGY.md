@@ -69,6 +69,7 @@ Operating profit in every ratio (EBITDA, ROIC, Altman, Greenblatt, the screens) 
 trade credit ("other operating income and expense"). Retailers that pay suppliers late look better on it (EBEBK 3.7 against 1.1 billion). The source's EV/EBITDA rests on the former: median distance 2% against 16%. The statements
 tab shows both lines.
 P/B is the source's; it rounds to one decimal, so the exact ratio stands where it rounds to the same (two decimals below 1).
+Factor scores (quant@14): banks and insurers (UFRS layout) report without inflation accounting by decision of their regulators, so from the 2023 year-end their return on equity and earnings yield are ranked among themselves (`quant.apart`); book value over price stays in one list.
 Return on assets, accruals, Piotroski and Beneish use the group's net income (`group_income`), as assets and cash flow are the group's.
 EBIT / EV and the Greenblatt rank need an enterprise value of at least a quarter of the owners' value (`usable_ev`, an assumption); below that
 the company is mostly net cash and the ratio jumps with every price move. Greenblatt's return on capital (`tangible_capital`, one definition

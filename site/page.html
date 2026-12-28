@@ -2051,8 +2051,8 @@ const FACTOR_NOTE = {
   compositeSN: 'Birleşik skorun aynısı, ama değer ve kalite her hissenin kendi sektörü içinde sıralanır (en az 5 şirketli sektörlerde). Böylece bankalar, holdingler gibi yapısal olarak ucuz görünen sektörler skoru ele geçirmez.',
   reversal: 'Geçen ayın getirisi; en çok düşen yüksek puan alır. Gelişmekte olan piyasalarda kısa vadeli geri dönüşü ölçer. Devir hızı çok yüksektir, maliyete duyarlıdır.',
   momentum: 'Son 12 ayın getirisi, son 1 ay hariç (kısa vadeli dönüşü dışarıda bırakmak için).',
-  value: 'Defter değeri / piyasa değeri ve son yıllık net kâr / piyasa değeri; bilanço yayımlandıktan sonra kullanılır.',
-  quality: 'Özkaynak kârlılığı ve faaliyet nakit akışının net kârı ne kadar karşıladığı.',
+  value: 'Defter değeri / piyasa değeri ve son yıllık net kâr / piyasa değeri; bilanço yayımlandıktan sonra kullanılır. Banka ve sigortalar enflasyon muhasebesi uygulamadığı için kârları 2023 sonundan beri yalnızca kendi aralarında sıralanır.',
+  quality: 'Özkaynak kârlılığı ve faaliyet nakit akışının net kârı ne kadar karşıladığı. Banka ve sigortalar enflasyon muhasebesi uygulamadığı için kârları 2023 sonundan beri yalnızca kendi aralarında sıralanır.',
   lowvol: 'Son 52 haftanın haftalık getiri oynaklığı; düşük olan yüksek puan alır.',
   size: 'Piyasa değeri; küçük olan yüksek puan alır.' };
 let QUANT = null, quantFactor = 'compositeSN';
