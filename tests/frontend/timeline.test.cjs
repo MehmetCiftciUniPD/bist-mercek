@@ -37,4 +37,9 @@ assert.deepEqual(T.chips(rows).map(x => x[0]), ['kap', 'patron', 'kurum']);
 assert.deepEqual(T.chips(rows).map(x => x[2]), ['KAP', 'Patron', 'Kurum']);
 assert.ok(T.chips(rows).every(([k, n]) => n > 0));
 assert.ok(T.chips(rows)[0][1] >= 7, 'KAP group count');
+// The link's label is its real source: a Foreks or Paratic page is not a KAP notice.
+assert.equal(T.sourceOf('https://www.kap.org.tr/tr/Bildirim/1'), 'KAP');
+assert.equal(T.sourceOf('https://www.foreks.com/haber/detay/x/'), 'Foreks');
+assert.equal(T.sourceOf('https://paratic.com/x/'), 'Paratic');
+assert.equal(T.sourceOf('https://kap.org.tr.example.com/'), 'Kaynak');
 console.log('timeline tests passed');

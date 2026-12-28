@@ -147,6 +147,8 @@ function smcFixture() {
       if (w > vp.width) fail(`${name} ${hash}: page scrolls sideways (${w}px)`);
       const text = await p.locator('main').innerText();
       if (text.trim().length < 50) fail(`${name} ${hash}: view is empty`);
+      const raw = text.match(/(^|\s)(null|undefined|NaN|\[object)(\s|$)/m);
+      if (raw) fail(`${name} ${hash}: raw value in the text: ${raw[0].trim()}`);
     }
     // Strategy builder: the default rule runs on the default stock and reports a result table.
     await p.goto(BASE + '/#/strateji');

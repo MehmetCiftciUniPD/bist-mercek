@@ -1836,3 +1836,9 @@ Financial and statistical correctness first (master prompt §27); states use §2
 - OYYAT, DMRGD and KUVVA counted as companies without inflation accounting (2026-12-28), because only total assets were compared and those had been reclassified. Seven lines decide now (`statement_basis.own_comparatives`). P/E: OYYAT 2.4 to 1.9 (the source's own figure), DMRGD 85.0 to 73.5; ROE: OYYAT 15.8% to 19.7%, DMRGD 7.3% to 8.5%, KUVVA -53.7% to -64.1%. Their nine-month profit of 2025 now equals the balance sheet's profit of the period (OYYAT, DMRGD).
 - Real growth for issuers with another financial year (2026-12-28, `statement_basis.fiscal_shift`): FENER, GSRAY, BJKAS, TSPOR (May), KAYSE (April), MERKO (June), BORSK (March); two reports of each name the same single month to 0.1%. 2025 revenue, real (nominal): GSRAY +41.4% (+87.5), FENER +19.2% (+58.1), TSPOR +25.8% (+66.8), BJKAS -8.4% (+21.5), KAYSE -38.6% (-18.7). The valuation tab carried their cash flow from December 2025 instead of the real year-end (1.29 against 1.11 for the clubs). Open: MARTI and MRGYO file their comparatives unmoved; BALSU has one usable report.
 - Next, in order: ABD margins and ROE on the newest quarter once Yahoo gives the rows.
+
+## 2026-12-28 (night): critic's round, no new features
+Fixed: wrong or misleading figures (weekly chips, 52-week range, breadth, broker without a name, TradingView range, ABD "null"
+lines, "−%5 küçüldü"), link labels, UTC times, number format, phone timeline, statements opening on 2020, undo for a deleted
+trade, 16px inputs on touch screens, skip links, theme colour. Open suggestions: the open company tab and list filters are not
+in the address (cannot be shared as a link); the BIST list builds ~29,000 elements at once; ABD sub-industry names are English.

@@ -2,9 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mercek • Kripto teknik analiz</title>
 <meta name="description" content="En büyük kripto paraların günlük teknik analizi, yeni listelenen coinler ve coin kurucularının geçmişi.">
+<meta name="theme-color" content="#0e131b">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="madp.css">
@@ -12,8 +13,9 @@
 <link rel="stylesheet" href="kripto.css">
 </head>
 <body>
+<a class="skip" href="#main" onclick="event.preventDefault(); document.getElementById('main').focus()">İçeriğe geç</a>
 <header><div class="top"><a href="./" id="home">Mercek <i>Kripto</i></a><nav class="mkt" aria-label="Piyasa"><a href="./" title="Mercek BIST: Borsa İstanbul">BIST</a><a href="../abd-mercek/" title="ABD Mercek: S&amp;P 500 ve Nasdaq">ABD</a><a aria-current="page">Kripto</a><a href="egitim.html" title="Eğitim: piyasalar, mali tablolar ve göstergeler">Eğitim</a></nav><h1>Teknik analiz, yeni coinler ve kurucular</h1><button id="theme" type="button" class="themebtn">Açık tema</button></div></header>
-<main>
+<main id="main" tabindex="-1">
 <p id="status" role="status">Veriler yükleniyor…</p>
 <div id="desk" hidden>
 <section aria-labelledby="marketTitle"><h2 id="marketTitle">Piyasa görünümü</h2><p class="lead">Kripto piyasasının genel durumu: büyüklük, BTC hakimiyeti, duyarlılık ve kaç coinin yükseliş eğiliminde olduğu.</p><div id="market"></div><p id="asof"></p><p class="live"><label><input type="checkbox" id="liveOn" checked> Canlı fiyatlar</label> <span id="liveStatus" role="status"></span></p></section>
@@ -24,7 +26,7 @@
 <label><input type="checkbox" id="show-sma" checked> Ortalamalar</label>
 <label><input type="checkbox" id="show-bb" checked> Bollinger</label>
 </section>
-<section aria-labelledby="lcTitle" id="lcBox"><h2 id="lcTitle">Canlı grafik</h2><p class="lead">Seçili coinin grafiği: çizim araçları, göstergeler ve zaman aralıkları. Günlük mumlar beş yılla açılır; yakınlaştırmak için kaydırın.</p>
+<section aria-labelledby="lcTitle" id="lcBox"><h2 id="lcTitle">Canlı grafik</h2><p class="lead">Seçili coinin grafiği: çizim araçları, göstergeler ve zaman aralıkları. Günlük mumlar son bir yılla açılır; daha eskisi için grafiği sağa sürükleyin.</p>
 <p id="tvNote" class="muted" hidden>TradingView grafiği yüklenemedi (reklam engelleyici ya da bağlantı sorunu olabilir); borsalardan okunan yedek grafik gösteriliyor.</p>
 <div class="filters" id="lcTools" hidden><div id="lcIntervals" role="group" aria-label="Mum aralığı"></div><a id="lcTv" target="_blank" rel="noopener noreferrer nofollow" hidden>TradingView’da aç</a></div>
 <div id="tvChart" hidden></div>

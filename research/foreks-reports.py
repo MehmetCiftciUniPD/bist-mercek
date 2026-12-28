@@ -211,14 +211,25 @@ def note_idea(text, title, known):
              'targets': [num(v) for v in re.findall(NUM, target[1])][:3], 'supports': []}]
 
 
+def title_broker(title, names=()):
+    """The broker in a title's closing brackets. Foreks sometimes drops the opening bracket ('… "AL" Yapı Kredi
+    Yatırım)'): then the longest known broker name the title ends with, or None."""
+    if m := re.search(r'\(([^()]{2,60})\)\s*$', title):
+        return m[1].strip()
+    bare = title.rstrip()
+    if not bare.endswith(')'):
+        return None
+    return max((n for n in names if n and bare[:-1].rstrip().endswith(' ' + n)), key=len, default=None)
+
+
 def item_info(doc_id, slug, page):
     title = re.search(r'class="Header\s*"[^>]*>(.*?)<', page, re.S)
     title = ' '.join(html.unescape(title[1]).split()) if title else slug.replace('-', ' ')
-    broker = re.search(r'\(([^()]{2,60})\)\s*$', title)
+    broker = title_broker(title)
     stamp = re.search(r'(\d{2})/(\d{2})/(\d{4}) (\d{2}:\d{2})', page)
     date = f'{stamp[3]}-{stamp[2]}-{stamp[1]}T{stamp[4]}' if stamp else None
     link = re.search(r'href="([^"]+)"[^>]*>\s*Rapor İndir', page)
-    return title, broker[1].strip() if broker else None, date, html.unescape(link[1]) if link else None
+    return title, broker, date, html.unescape(link[1]) if link else None
 
 
 ALIASES = {'fibayatirim': 'Fiba Yatırım', 'kuveytturk': 'Kuveyt Türk Yatırım', 'kuveytturkyatirim': 'Kuveyt Türk Yatırım',
@@ -308,11 +319,12 @@ def main():
         if found_ideas:
             ideas[doc_id] = {'date': (date or '')[:10] or None, 'broker': canon(broker), 'title': title, 'url': items[doc_id]['url'], 'rows': found_ideas}
             print(f'{title[:80]} · {len(found_ideas)} öneri')
+    brokers = {i['broker'] for i in items.values() if i['broker']}
     for doc_id, item in items.items():   # names and codes are re-derived for older entries too
-        item['broker'] = canon(item['broker'])
+        item['broker'] = canon(item['broker'] or title_broker(item['title'], brokers))
         item['codes'] = title_codes(item['title'], known, keys)
     for rep in ideas.values():
-        rep['broker'] = canon(rep['broker'])
+        rep['broker'] = canon(rep['broker'] or title_broker(rep['title'], brokers))
     now = datetime.now(ISTANBUL)
     items = {k: v for k, v in items.items() if (v.get('date') or now.isoformat()) >= (now - timedelta(days=30)).isoformat()}
     ideas = {k: v for k, v in ideas.items() if (v.get('date') or now.isoformat()) >= (now - timedelta(days=60)).strftime('%Y-%m-%d')}

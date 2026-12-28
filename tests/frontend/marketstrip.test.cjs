@@ -49,12 +49,12 @@ assert.match(M.html(series, (20805 + 12) * 864e5, null), /class="mi late"/);
 // With the live agent's daily quote the change shown is the DAY's (percent, previous close), labelled so.
 const day = { XU100: { p: 11050.4, chg: -1.5, t: 20808 * 86400 + 11 * 3600 } };
 const withDay = M.html(series, now, day);
-assert.match(withDay, /günün değişimi/); assert.match(withDay, /−1,5%/); assert.match(withDay, /11\.050/);
+assert.match(withDay, /günün değişimi/); assert.match(withDay, /−%1,5/); assert.match(withDay, /11\.050/);
 assert.match(withDay, /TradingView gecikmeli/);
 // US10Y has no daily quote: its change stays the weekly one (basis points), and the note says both are present.
 assert.match(withDay, /\+15 bp/);
 assert.match(withDay, /haftalık değişim/);
-assert.match(withDay, /bir kısmı günün \(TradingView, gecikmeli\), bir kısmı haftalık/);
+assert.match(withDay, /Günün değişimi \(TradingView, gecikmeli\); ABD 10Y % haftalık/);
 // A missing/zero daily quote falls back to the weekly value, never to zero.
 assert.doesNotMatch(M.html(series, now, { XU100: { p: 0, chg: -1.5 } }), /günün değişimi/);
 assert.doesNotMatch(M.html(series, now, { XU100: { p: 11050, chg: null } }), /günün değişimi/);
@@ -66,7 +66,7 @@ assert.doesNotMatch(M.breadthHtml({ up: 1, flat: 0, down: 0, none: 0 }, 'x'), /G
 assert.equal(M.breadthHtml({ up: 0, flat: 0, down: 0, none: 0 }, 'x'), '');
 // Colour is direction for every instrument, with an arrow beside it.
 const vix = M.html({ VIX: { d: [20798, 20805], c: [23.25, 17.39] } }, now, null);
-assert.match(vix, /class="mc down"/); assert.match(vix, /class="msp (up|down)"/); assert.match(vix, /▼−25,2%/);
+assert.match(vix, /class="mc down"/); assert.match(vix, /class="msp (up|down)"/); assert.match(vix, /▼−%25,2/);
 assert.match(M.html({ XU100: series.XU100 }, now, null), /class="mc up"/);
 // The scope goes into the title, the basis is shown.
 assert.match(M.breadthHtml(b, '18 Ara kapanışı', '607 şirket'), /title="607 şirket\. 18 Ara kapanışı"/);

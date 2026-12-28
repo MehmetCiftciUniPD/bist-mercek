@@ -971,3 +971,12 @@ Not merged to `main` and not published to Sites.
   daily close. Days more than 5% off: 2.7% -> 0.05% (what is left is İş Yatırım recording a bonus a session early). Value t is
   1.09, composite 2.07, magic formula +0.01%. The multiplier belongs to Yahoo's daily closes only: pass `scale=None` otherwise.
 - CNBC-e's target list was removed at the owner's request (HTTP 403 since 17 December, last list 10 November).
+
+## 2026-12-28: critic's round over the existing pages (Vercel Web Interface Guidelines as the checklist)
+- The figure beside a code is the period of its card: `codeBtnsAll(list, of)`; the weekly report passes the week's change.
+  The movers and breadth on Akış come from the listed rows (`r.rt`), not from the summary's facts (those count share classes).
+- `hi52`/`lo52` are weekly closes plus the latest official close (`site.year_range`): 90 companies stood below their own range.
+- TradingView's widget switches to weekly candles when `range` is longer than 12M, whatever `interval` says.
+- Numbers go through `nf` (minus is U+2212, so never put its output in a number input), `sPct`/`pct` (fixed decimals), `PX` (prices).
+- ABD: use `put(el, …)`, never `replaceChildren` with a part that may be null (the browser prints "null").
+- One theme choice for all pages: localStorage `mercek.theme`.

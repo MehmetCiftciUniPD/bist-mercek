@@ -67,7 +67,7 @@ function paletteItems(doc, win, MI, goTo) {
 function init(doc, win) {
   const store = (() => { try { return win.localStorage; } catch { return null; } })() || { getItem: () => null, setItem: () => { } };
   const root = doc.documentElement, theme = doc.getElementById('theme');
-  const apply = light => { root.classList.toggle('light', light); theme.textContent = light ? 'Koyu tema' : 'Açık tema'; };
+  const apply = light => { root.classList.toggle('light', light); doc.querySelector('meta[name=theme-color]')?.setAttribute('content', light ? '#f1f5fb' : '#0e131b'); theme.textContent = light ? 'Koyu tema' : 'Açık tema'; };
   let saved = null;
   try { saved = JSON.parse(store.getItem('mercek.theme')); } catch { }
   apply(saved === 'light');

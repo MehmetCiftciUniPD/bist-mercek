@@ -62,7 +62,7 @@
   // otherwise the week's from the weekly series and the note says so.
   function html(series, now, live) {
     const cells = [], missing = [];
-    let newest = null, daily = 0, weekly = 0;
+    let newest = null, daily = 0, weekly = 0; const weekOnly = [];
     for (const [key, label, dec, kind] of INSTR) {
       const s = series?.[key], st = stat(s, kind);
       const lv = live && live[key], q = lv && fin(lv.p) && lv.p > 0 && fin(lv.chg) ? lv : null;
@@ -75,8 +75,8 @@
       const unit = kind === 'yield' ? 'bp' : '%';
       const dir = chg > 0 ? 'up' : chg < 0 ? 'down' : '';
       const ch = chg === null || chg === undefined ? '<span class="mc">—</span>'
-        : `<span class="mc${dir ? ' ' + dir : ''}">${dir === 'up' ? '▲' : dir === 'down' ? '▼' : ''}${signed(chg, unit === 'bp' ? 0 : 1)}${unit === 'bp' ? ' bp' : '%'}</span>`;
-      if (q) daily++; else if (chg !== null) weekly++;
+        : `<span class="mc${dir ? ' ' + dir : ''}">${dir === 'up' ? '▲' : dir === 'down' ? '▼' : ''}${unit === 'bp' ? signed(chg, 0) + ' bp' : signed(chg, 1).replace(/^([+−-]?)/, '$1%')}</span>`;
+      if (q) daily++; else if (chg !== null) { weekly++; weekOnly.push(label); }
       const pts = st ? spark(st.spark, 64, 18) : '', y0 = pts ? pts.split(' ')[0].split(',')[1] : null, end = pts ? pts.split(' ').pop().split(',') : null;
       const n = st ? st.spark.length : 0, trend = n > 1 ? (st.spark[n - 1] > st.spark[0] ? ' up' : st.spark[n - 1] < st.spark[0] ? ' down' : '') : '';   // the line's own period
       const basis = q ? "günün değişimi (önceki kapanışa göre), TradingView gecikmeli" : "haftalık değişim (önceki haftanın kapanışına göre), Yahoo Finance";
@@ -88,7 +88,7 @@
     }
     if (!cells.length) return '';
     const note = (daily && !weekly ? 'Günün değişimi, önceki kapanışa göre; kaynak TradingView (gecikmeli, ~15 dk).'
-      : daily && weekly ? 'Değişim: bir kısmı günün (TradingView, gecikmeli), bir kısmı haftalık (Yahoo Finance).'
+      : daily && weekly ? `Günün değişimi (TradingView, gecikmeli); ${weekOnly.map(esc).join(', ')} haftalık (Yahoo Finance).`
       : `Haftalık kapanış${newest === null ? '' : `, ${dayText(newest)}`}; kaynak Yahoo Finance haftalık kapanış.`)
       + (missing.length ? `<span class="mmiss"> Henüz verisi gelmeyenler: ${missing.map(esc).join(', ')}.</span>` : '');
     const more = `Günün değişimi önceki kapanışa göre, haftalık olan önceki haftanın kapanışına göre; çizgiler son ${SPARK_WEEKS} hafta. Yeşil yükseliş, kırmızı düşüş; çizginin rengi çizilen dönemin tamamına bakar. Renk iyi ya da kötü demek değildir.`;

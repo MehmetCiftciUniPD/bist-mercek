@@ -54,7 +54,10 @@
     return CHIPS.filter(c => by[c]).map(c => [c.toLowerCase(), by[c], c]);
   }
 
-  const api = { build, chips, KINDS, CHIPS, day };
+  // Where a link leads: broker ideas and reports are news pages, not KAP notices.
+  const sourceOf = url => { const h = (/^https?:\/\/(?:www\.)?([^/]+)/.exec(url || '') || [])[1] || ''; return /(^|\.)kap\.org\.tr$/.test(h) ? 'KAP' : /(^|\.)spk\.gov\.tr$/.test(h) ? 'SPK' : /foreks/.test(h) ? 'Foreks' : /paratic/.test(h) ? 'Paratic' : 'Kaynak'; };
+
+  const api = { build, chips, sourceOf, KINDS, CHIPS, day };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.Timeline = api;
 })(typeof window !== 'undefined' ? window : globalThis);

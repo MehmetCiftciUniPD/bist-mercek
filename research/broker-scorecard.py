@@ -61,7 +61,7 @@ def collect():
     calls = load('broker-calls.json', {'ideas': {}})
     for url, art in calls['ideas'].items():
         for x in art['rows']:
-            if x.get('stop') is not None and x.get('targets') and x.get('entry'):
+            if x.get('broker') and x.get('stop') is not None and x.get('targets') and x.get('entry'):
                 ideas[f"{x['broker']}|{x['code']}|{art['date']}|{x['entry']}"] = {
                     'broker': x['broker'], 'code': x['code'], 'date': art['date'], 'entry': x['entry'], 'target': x['targets'][0],
                     'stop': x['stop'], 'side': 'AL', 'horizon': 'kısa', 'url': url, 'via': 'Paratic'}
@@ -69,7 +69,7 @@ def collect():
     for rep in foreks['ideas'].values():
         for x in rep['rows']:
             day = x.get('since') or rep['date']
-            if x.get('stop') is not None and x.get('targets') and x.get('entry') and day:
+            if x.get('stop') is not None and x.get('targets') and x.get('entry') and day and rep.get('broker'):
                 ideas[f"{rep['broker']}|{x['code']}|{day}|{x['entry']}"] = {
                     'broker': rep['broker'], 'code': x['code'], 'date': day, 'entry': x['entry'], 'target': x['targets'][0],
                     'stop': x['stop'], 'side': x.get('side', 'AL'), 'horizon': x.get('horizon') or 'kısa', 'url': rep['url'], 'via': 'Foreks',
@@ -106,7 +106,7 @@ def judge(idea, bars, today):
 
 def main():
     old = load('broker-scorecard.json', {'ideas': {}})
-    ideas = old['ideas']
+    ideas = {k: x for k, x in old['ideas'].items() if x.get('broker')}   # a record needs its broker; read again below once named
     def repeat_of(idea):
         # Running lists repeat an open idea daily ("devam eden"): keep the first publication.
         for k, x in ideas.items():

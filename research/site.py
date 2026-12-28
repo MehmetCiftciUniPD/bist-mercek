@@ -19,7 +19,7 @@ OUT = ROOT / 'site' / 'dist'
 SNAP = ['assets', 'currentAssets', 'noncurrentAssets', 'currentLiabilities', 'noncurrentLiabilities', 'equity', 'parentEquity',
         'deposits', 'revenue', 'operating', 'pretax', 'netIncome', 'groupNetIncome', 'netInterest', 'netFees']
 HEAD = ('<!doctype html><html lang="tr"><head><meta charset="utf-8">'
-        '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#161616">'
+        '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e131b">'
         '<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">'
         '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mercek">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
@@ -96,6 +96,21 @@ def daily_metrics(bars):
     if len(v) < 21 or len(v) != len(c) or not all(isinstance(x, (int, float)) and x > 0 for x in v[-21:]):
         return {}
     return {'rv20': round(v[-1] / (sum(v[-21:-1]) / 20), 3)}
+
+
+def year_range(series, price, day, split, brk):
+    """(high, low) of the last 52 weeks' weekly closes and the latest official close, or None. The weekly series ends on
+    the last full week: without the latest close a new low during the week stood below its own range. It is left out
+    when a split falls after the last weekly bar (another price scale). None across an unadjusted break."""
+    last = series['d'][-1]
+    year = [(d, c) for d, c in zip(series['d'], series['c']) if d > last - 365]
+    if len(year) < 40 or (brk and year[0][0] < brk['d']):
+        return None
+    closes = [c for _, c in year]
+    week_end = (datetime(1970, 1, 1) + timedelta(days=last)).date().isoformat()
+    if isinstance(price, (int, float)) and price > 0 and day and day >= week_end and not (split and split > week_end):
+        closes.append(price)
+    return max(closes), min(closes)
 
 
 def price_breaks(weekly):
@@ -359,10 +374,9 @@ def companies():
         if spl:
             row['spl'] = spl
         if series:
-            last = series['d'][-1]
-            year = [(d, c) for d, c in zip(series['d'], series['c']) if d > last - 365]
-            if len(year) >= 40 and not (brk and year[0][0] < brk['d']):   # no 52-week range across a break
-                row['hi52'], row['lo52'] = max(c for _, c in year), min(c for _, c in year)
+            span = year_range(series, q.get('price'), market['date'], spl, brk)
+            if span:
+                row['hi52'], row['lo52'] = span
             if marks:
                 perf = performance(series, marks, brk)
                 if perf:

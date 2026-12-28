@@ -621,7 +621,7 @@ function boot(data) {
 
 if (typeof document !== 'undefined') {
   const root = document.documentElement, btn = document.getElementById('theme');
-  const apply = light => { root.classList.toggle('light', light); btn.textContent = light ? 'Koyu tema' : 'Açık tema'; };
+  const apply = light => { root.classList.toggle('light', light); document.querySelector('meta[name=theme-color]')?.setAttribute('content', light ? '#f1f5fb' : '#0e131b'); btn.textContent = light ? 'Koyu tema' : 'Açık tema'; };
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem('mercek.theme')); } catch { }
   apply(saved === 'light');
