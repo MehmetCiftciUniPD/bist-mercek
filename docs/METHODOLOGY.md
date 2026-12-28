@@ -30,8 +30,10 @@ signal; nothing is estimated silently; results that use estimates say how many.
   - `mode` per company: `tms29` (restates), `nominal` (does not: 34 industrial issuers such as THYAO and EREGL, and all banks
     and insurers) or `unknown`. It is read from the comparatives in the company's own year-end notices: three of seven lines moved by exactly the CPI prove a
     restatement, three unmoved and none moved the opposite (`own_comparatives`); then total assets in the 2025/12 notice (or the
-    2026/9 one for a new listing), never assumed. Off-calendar issuers and those without a readable
-    notice are `unknown` and get no year-on-year growth.
+    2026/9 one for a new listing), never assumed. Issuers with another financial
+    year: the factor in their own reports names the month their year ends (`fiscal_shift`: clubs May, KAYSE April, MERKO June, BORSK
+    March), and every conversion uses those real months. Without that proof (BALSU, MARTI, MRGYO), and for issuers without a
+    readable notice, the mode is `unknown` and there is no year-on-year growth.
   - `k` per period carries a figure to the newest period's money (CPI: TCMB EVDS, `tr-macro.json`). Growth
     columns, the six-year charts, trailing profit and the AI texts use value × k; for nominal
     companies k = 1 and growth includes inflation, which the page says. Restating companies' statements

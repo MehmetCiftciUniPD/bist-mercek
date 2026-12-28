@@ -61,6 +61,21 @@ class Cpi:
         return y / x if x and y else None
 
 
+class Shifted(Cpi):
+    """The CPI for a company whose financial year ends `months` after its period labels say."""
+    def __init__(self, cpi, months):
+        self.v, self.months = cpi.v, months
+
+    def real_month(self, period):
+        y, m = key(period)
+        n = y * 12 + m - 1 + self.months
+        return f'{n // 12}-{n % 12 + 1:02d}'
+
+    def factor(self, a, b):
+        x, y = self.v.get(self.real_month(a)), self.v.get(self.real_month(b))
+        return y / x if x and y else None
+
+
 def raw_columns(record):
     return {p: {f: col[i] for f, col in record['values'].items() if i < len(col) and col[i] is not None}
             for i, p in enumerate(record['periods'])}
@@ -230,6 +245,23 @@ def own_comparatives(notices, cpi):
     return None
 
 
+def fiscal_shift(notices, cpi):
+    """Months between a period label and the real end of the period, for a company with another financial year, or None.
+
+    The football clubs' 2025/12 ends in May 2026. A company that restates multiplies last year's figures by the CPI change
+    between its own two year-ends, and that factor names the month: 1.3541 and 1.3261 at the clubs are May to May. Asked for:
+    four of seven lines within 0.1% of the factor in at least two reports, and one single month that fits them all."""
+    fits, reports = None, 0
+    for period in sorted((p for p in notices if p.endswith('/12') and p > FIRST_RESTATED), key=key):
+        shown, filed = notices[period].get('c', {}), notices.get(year_before(period), {}).get('v', {})
+        ratios = [shown[k] / filed[k] for k in MODE_LINES if shown.get(k) and filed.get(k)]
+        found = {m for m in range(1, 12) for f in [Shifted(cpi, m).factor(year_before(period), period)]
+                 if f and f > 1.05 and sum(near(x, f, 1e-3) for x in ratios) >= 4}
+        if found:
+            fits, reports = found if fits is None else fits & found, reports + 1
+    return next(iter(fits)) if reports >= 2 and len(fits) == 1 else None
+
+
 def detect_mode(raw, notices, cpi, filed_year_end=None):
     """Does this company restate prior periods? From the comparatives in its own notices, else unknown.
     `filed_year_end`: 2025/12 total assets as first filed (KAP summary), for a company whose only readable
@@ -375,7 +407,7 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         wrong_unit = correct_units(raw, notices)
         wrong_income = correct_income(raw, notices) if record['group'] == 'XI_29' else []
         warnings = list(record.get('warnings') or [])
-        entry = {**record}
+        entry, money = {**record}, cpi
         if wrong_income:
             entry['incomeFixed'] = wrong_income
         if wrong_unit:
@@ -399,11 +431,14 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
                 mode, cols, power, source = 'unknown', raw, {p: p for p in raw}, {}
         elif record['group'] == 'XI_29':
             lifted = None if code in off else lift_year(raw, notices, cpi)
+            months = fiscal_shift(notices, cpi) if code in off and notices.get('2025/12') and notices.get('2024/12') else None
+            if months:                             # its own months from here on, in place of the labels'
+                money, entry['fiscalShift'] = Shifted(cpi, months), months
             if lifted:
                 entry['yearLifted'] = dict(zip(('from', 'to', 'factor'), lifted))
                 if current_quarter(raw, notices[lifted[1]], lifted[1], cpi):
                     entry['yearLifted']['swapped'] = True   # the page says why there are no last twelve months
-            mode, cols, power, source = industrial(raw, notices, cpi, code in off, late,
+            mode, cols, power, source = industrial(raw, notices, money, code in off and not months, late,
                                                    ((summary or {}).get(f'{code}:2026/9') or {}).get('previous', {}).get('assets'), lifted)
         else:
             mode, cols, power, source = 'nominal', raw, {p: p for p in raw}, {}
@@ -419,7 +454,7 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         periods = sorted(cols, key=key)
         last = periods[-1]
         k = [1.0 if mode == 'nominal' else None if mode == 'unknown' or not power.get(p) else
-             1.0 if p == last else round(cpi.factor(power[p], last) or 0, 5) or None for p in periods]
+             1.0 if p == last else round(money.factor(power[p], last) or 0, 5) or None for p in periods]
         names = sorted({f for c in cols.values() for f in c})
         entry.update(periods=periods, values={f: [cols[p].get(f) for p in periods] for f in names}, mode=mode, k=k,
                      power=[power.get(p) for p in periods], filed=[p for p in periods if source.get(p) == 'kap'],

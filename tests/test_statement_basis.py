@@ -294,3 +294,26 @@ def test_mode_rests_on_most_lines_not_on_total_assets():
     before = {k: v * cpi.factor('2023/12', '2024/12') for k, v in filed.items()}
     notices = {'2023/12': {'v': filed, 'c': {}}, '2024/12': {'v': filed, 'c': before}, '2025/12': {'v': {}, 'c': shown(rest=1.15)}}
     assert sb.own_comparatives(notices, cpi) == 'tms29'
+
+
+def test_financial_year_end_is_read_from_the_companys_own_factor():
+    """The clubs: 2025/12 is May 2026. Their reports multiply last year's figures by the CPI change from May to May."""
+    months = [f'{y}-{m:02d}' for y in range(2023, 2027) for m in range(1, 13)]
+    cpi = sb.Cpi({'m': months, 'v': [30 * 1.05 ** i * 0.9995 ** (i * i) for i in range(len(months))]})
+    club = sb.Shifted(cpi, 5)
+    assert club.real_month('2025/12') == '2026-05' and club.real_month('2026/3') == '2026-08'
+    filed = dict(assets=100.0, equity=50.0, currentAssets=40.0, revenue=80.0, grossProfit=20.0, netIncome=-9.0, adminExpense=-5.0)
+    up = lambda p: {k: v * club.factor(sb.year_before(p), p) for k, v in filed.items()}
+    notices = {'2023/12': {'v': filed, 'c': {}}, '2024/12': {'v': filed, 'c': up('2024/12')}, '2025/12': {'v': filed, 'c': up('2025/12')}}
+    assert sb.fiscal_shift(notices, cpi) == 5
+    assert sb.fiscal_shift({p: notices[p] for p in ('2024/12', '2025/12')}, cpi) is None                    # one report is no proof
+    assert sb.fiscal_shift({**notices, '2025/12': {'v': filed, 'c': dict(filed)}}, cpi) is None             # MARTI: left as filed
+    kap = {'fields': list(filed), 'companies': {'AAA': {'periods': {p: {'v': list(n['v'].values()), 'c': [n['c'].get(f) for f in filed], 'basis': 'Konsolide'}
+                                                                  for p, n in notices.items()}}}}
+    periods = ['2023/12', '2024/12', '2025/12', '2026/3']
+    record = table(periods, **{f: [v] * 4 for f, v in filed.items()})
+    for off, mode in ((True, 'tms29'), (False, None)):
+        r = sb.build({'companies': {'AAA': record}}, kap, cpi, {'companies': {'AAA': {'offCalendar': off}}})['AAA']
+        assert (r.get('fiscalShift') == 5) is off
+    r = sb.build({'companies': {'AAA': record}}, kap, cpi, {'companies': {'AAA': {'offCalendar': True}}})['AAA']
+    assert r['mode'] == 'tms29' and r['k'][2] == pytest.approx(club.factor('2025/12', '2026/3'), abs=1e-5) and r['k'][3] == 1.0

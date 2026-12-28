@@ -48,3 +48,8 @@ assert.strictEqual(S.profitNote(src(100, 120, 90), String), '');
 const half = { ...src(-36.5, 5939.3, 4560.8), p: ['2025/9', '2025/12', '2026/6'] };        // no 2025/6: the report alone
 assert.strictEqual(S.profitSource(half).from, '2026/6');
 assert.match(S.profitNote(half, String, p => p + ' dönemi'), /2026\/6 dönemi raporunda net kâr/);
+// A football club's "2025" ends in May 2026.
+const club = { g: 'XI_29', m: 'tms29', fm: 5, p: ['2024/12', '2025/12', '2026/3'], k: [1.39, 1.05, 1], v: { revenue: [100, 150, 40] } };
+assert.match(S.note(club, 'real'), /Ağustos 2026 parasına.*2025 yılı Mayıs 2026 sonunda biter, 2026\/3 dönemi Ağustos 2026 sonunda\./);
+assert.match(S.note(club, 'filed'), /2025 yılı Mayıs 2026 sonunda biter/);
+assert.ok(!/Mali yıl/.test(S.note(h, 'real')));

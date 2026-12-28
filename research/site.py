@@ -293,6 +293,9 @@ def companies():
                 full['uf'] = h['unitFixed']   # periods whose notice names a wrong currency unit
             if h.get('incomeFixed'):
                 full['if'] = h['incomeFixed']   # year-ends whose notice carries the nine-month income statement
+            if h.get('fiscalShift'):
+                full['fm'] = h['fiscalShift']   # months from a period label to the real end of the period
+                full['ci'] = fiscal_inflation(h, load('tr-macro.json').get('cpi'))
             if h.get('yearLifted'):
                 full['yl'] = h['yearLifted']    # 2025/12 income of a new listing, brought to its balance sheet's money
             source = statement_basis.profit_source(h)
@@ -318,6 +321,8 @@ def companies():
             row['h'] = {'g': h['group'], 'p': [h['periods'][i] for i in keep], 'k': [h['k'][i] for i in keep], 'm': h['mode'],
                         'v': {f: [h['values'][f][i] if i < len(h['values'][f]) else None for i in keep]
                               for f in LIST_FIELDS if f in h['values']}}
+            if h.get('fiscalShift'):
+                row['h']['fm'] = h['fiscalShift']
             if h.get('warnings'):
                 row['h']['w'] = h['warnings']
         card = next((scorecard['companies'][c] for c in codes if c in scorecard['companies']), None)
@@ -519,6 +524,16 @@ def split_windowed(row, detail, today):
         if recs and any('text' in x for x in recs):
             detail[key] = detail.get(key, recs)
             row[key] = [{k: v for k, v in x.items() if k != 'text'} for x in recs]
+
+
+def fiscal_inflation(record, series):
+    """CPI factor from the real end of the newest full year to the newest month (meta.cpi.to assumes a December year-end)."""
+    years = [p for p in record['periods'] if p.endswith('/12')]
+    if not years or not series:
+        return None
+    money = statement_basis.Shifted(statement_basis.Cpi(series), record['fiscalShift'])
+    start = money.v.get(money.real_month(years[-1]))
+    return round(money.v[series['m'][-1]] / start, 5) if start else None
 
 
 def cpi_meta(series):

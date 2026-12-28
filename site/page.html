@@ -2594,8 +2594,8 @@ function valuationInputs(r) {
   const last = h.p[h.p.length - 1];
   const v = (f, p) => { const i = h.p.indexOf(p); return i < 0 ? null : h.v[f]?.[i] ?? null; };
   if (!annual) return { why: 'Yıllık tablo yok.' };
-  const months = Math.max(0, (new Date(m.priceDate) - periodEndDate(annual)) / (30.44 * 864e5));
-  const infl = m.cpi?.to?.[annual];                              // CPI from that year-end to the newest published month
+  const months = Math.max(0, (new Date(m.priceDate) - periodEndDate(annual)) / (30.44 * 864e5) - (h.fm || 0));
+  const infl = h.fm ? h.ci : m.cpi?.to?.[annual];                              // CPI from that year-end to the newest published month
   if (!has(infl)) return { why: 'Yıl sonu tutarını bugüne taşıyacak TÜFE değeri yok.' };
   const fin = h.g !== 'XI_29';
   const base = { shares, annual, last, months, infl, infl12: m.cpi.f12, fin, price: r.px };

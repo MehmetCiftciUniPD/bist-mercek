@@ -29,13 +29,27 @@
   const periods = (h, mode) => h.p.filter((_, i) => Object.keys(h.v).some(f => column(h, f, mode)[i] !== null));
   /** One sentence on what the figures are. `label` formats a period. */
   function note(h, mode, label) {
+    const text = moneyNote(h, mode, label);
+    return text && h.fm ? `${text} Mali yıl takvim yılı değil: ${fiscalEnd(h)}.` : text;
+  }
+  const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  /** h.fm: months from a period label to the real end of the period (the clubs' 2025/12 ends in May 2026). */
+  function realMonth(period, shift) {
+    const [y, m] = period.split('/').map(Number), n = y * 12 + m - 1 + shift;
+    return `${MONTHS[n % 12]} ${Math.floor(n / 12)}`;
+  }
+  function fiscalEnd(h) {
+    const year = [...h.p].reverse().find(p => p.endsWith('/12')), last = h.p[h.p.length - 1];
+    return `${year.slice(0, 4)} yılı ${realMonth(year, h.fm)} sonunda biter${last === year ? '' : `, ${last} dönemi ${realMonth(last, h.fm)} sonunda`}`;
+  }
+  function moneyNote(h, mode, label) {
     const f = label || (x => x);
     if (!h || !h.p) return '';
     if (h.m === 'unknown') return 'Bu şirketin önceki dönemleri yeniden düzenleyip düzenlemediği KAP bildiriminden belirlenemedi; dönemler arası büyüme hesaplanmaz.';
     if (h.m === 'nominal') return h.g === 'XI_29'
       ? 'Bu şirket enflasyon muhasebesi (TMS 29) uygulamıyor; tutarlar nominal TL, büyüme oranları enflasyonu içerir.'
       : 'Tutarlar nominal TL; büyüme oranları enflasyonu içerir.';
-    if (mode === 'real') return `Bütün dönemler TÜFE ile ${f(h.p[h.p.length - 1]).split(' ')[0]} parasına getirildi; doğrudan kıyaslanabilir.${h.k.some(k => k === null) ? ' Enflasyon muhasebesinden önceki yıllar gösterilmez.' : ''}`;
+    if (mode === 'real') return `Bütün dönemler TÜFE ile ${h.fm ? realMonth(h.p[h.p.length - 1], h.fm) : f(h.p[h.p.length - 1]).split(' ')[0]} parasına getirildi; doğrudan kıyaslanabilir.${h.k.some(k => k === null) ? ' Enflasyon muhasebesinden önceki yıllar gösterilmez.' : ''}`;
     return `Tutarlar her dönemin kendi raporunda yayımlandığı gibidir${h.p.includes('2022/12') ? '; 2022 sütunu 2023 raporundaki düzeltilmiş tutardır' : ''}. Enflasyon nedeniyle dönemler arası artış gerçek büyüme değildir.`;
   }
   /** Twelve months to the newest period in its money: the period, plus last year, less the same period a year ago. */
