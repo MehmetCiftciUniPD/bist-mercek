@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercek • Eğitim</title>
+<meta name="description" content="Borsa İstanbul, ABD hisseleri ve kripto paralar için temel bilgiler: mali tablolar, oranlar, teknik göstergeler, araştırma yöntemi ve risk yönetimi.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="madp.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="egitim.css">
+</head>
+<body>
+<header><div class="top"><a href="./" id="home">Mercek <i>Eğitim</i></a><nav class="mkt" aria-label="Piyasa"><a href="./" title="Mercek BIST: Borsa İstanbul">BIST</a><a href="../abd-mercek/" title="ABD Mercek: S&amp;P 500 ve Nasdaq">ABD</a><a href="kripto.html" title="Kripto: teknik analiz">Kripto</a><a aria-current="page">Eğitim</a></nav><h1>Piyasalar, mali tablolar ve göstergeler</h1><button id="theme" type="button" class="themebtn">Açık tema</button></div></header>
+<main class="edu">
+<nav class="toc" aria-label="Modüller">
+<p class="prog" id="prog" role="status">Okunan modül: 0 / 9</p>
+<div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+<ol>
+<li><a href="#baslarken">Mercek’i kullanmak</a></li>
+<li><a href="#piyasa">Borsa İstanbul’un işleyişi</a></li>
+<li><a href="#tablolar">Mali tablolar ve KAP</a></li>
+<li><a href="#oranlar">Değerleme ve kalite oranları</a></li>
+<li><a href="#teknik">Teknik analiz ve göstergeler</a></li>
+<li><a href="#arastirma">Araştırma ve istatistik</a></li>
+<li><a href="#risk">Risk yönetimi</a></li>
+<li><a href="#abd">ABD piyasası</a></li>
+<li><a href="#kripto">Kripto paralar</a></li>
+</ol>
+</nav>
+<div class="lessons">
+<section class="intro" aria-labelledby="introTitle">
+<h2 id="introTitle">Kısa, kaynaklı ve sitedeki araçlarla bağlantılı dersler</h2>
+<p class="lead">Her modül birkaç dakikalık okumadır ve sonunda kendinizi sınayabileceğiniz sorular vardır. Okuduğunuz modülleri işaretleyebilirsiniz; bu bilgi yalnızca tarayıcınızda saklanır.</p>
+<p class="warn">Bu sayfa eğitim amaçlıdır, yatırım tavsiyesi değildir. Örnekler yöntemi anlatmak içindir; hiçbir hisse, coin ya da gösterge için al-sat önerisi içermez.</p>
+</section>
+
+<section id="baslarken" data-mod aria-labelledby="t-baslarken">
+<h2 id="t-baslarken"><span class="no">1</span> Mercek’i kullanmak</h2>
+<p class="lead">Sitenin üç piyasası ve her birinde ne bulacağınız.</p>
+<h3>Üç piyasa, bir eğitim alanı</h3>
+<p>Üst menüdeki <b>BIST</b> Borsa İstanbul’daki şirketleri, <b>ABD</b> S&amp;P 500 ve büyük Nasdaq şirketlerini, <b>Kripto</b> en büyük kripto paraların teknik görünümünü ve yeni listelenen coinleri gösterir. Bu sayfa üçünde kullanılan kavramları açıklar.</p>
+<h3>Hisse listesi ve süzgeçler</h3>
+<p>BIST sayfasında soldaki süzgeç paneli alt başlıklar halinde gruplanmıştır (temel sağlamlık, teknik yapı, kurum ve yabancı akışı, şirket olayları, risk ve uyarılar…). Her süzgecin yanında ne için kullanılabileceği yazar. Bir şirkete tıklayınca şirket dosyası açılır: özet, mali tablolar, oranlar, teknik grafik, KAP bildirimleri ve riskler.</p>
+<h3>Teknik grafik</h3>
+<p>Şirket özetindeki grafik verinin başladığı ilk günden bu yana günlük mumları gösterir. Üstteki düğmeler sık kullanılan zaman dilimleridir; ok işaretli menüde hepsi vardır: <b>15dk, 30dk</b>, <b>1sa, 2sa, 4sa</b> (saatlik), <b>Gün</b>, <b>Hft</b> (haftalık), <b>Ay</b>, <b>3Ay</b> (çeyreklik) ve <b>Yıl</b> mum. Gün içi mumlar Yahoo Finance’tan gelir: 15 dakikalık çubuklar son 60 günü, saatlik çubuklar son yılı kapsar; son kapanışı resmi günlük kapanıştan %1’den fazla ayrılan çubuklar o gün yenilenmez, önceki seansın çubukları kalır. Kapanış seansı çubuğu yalnızca son gün için vardır; önceki günlerin son mumu resmi kapanıştan biraz farklı olabilir. Alttaki <b>1G, 5G, 1A … Tümü</b> görünen dönemdir; son seans ve son beş seans gün içi mumlarla açılır. Soldaki araçlarla çizgi, kanal, Fibonacci ve not çizebilirsiniz. Bir çizimi seçince altta açılan çubuktan rengini, kalınlığını ve kesikli olup olmadığını değiştirir ya da silersiniz; çizimler tarayıcınızda saklanır. Telefonda çizim araçları kalem düğmesiyle açılır. <b>Göstergeler</b> menüsünden açtığınız her göstergenin kullanım notu grafiğin altında belirir; aynı notlar bu sayfanın <a href="#teknik">teknik analiz</a> modülündedir.</p>
+<h3>Araştırma araçları</h3>
+<p>İndikatör Lab, Strateji kurucu, Olay çalışması ve Faktörler sekmeleri kuralları geçmiş veride sınar. İndikatör Lab ve Faktörler sonuçları maliyetler düşülerek, sinyalden sonraki seansta işlem yapılmış gibi ve istatistiksel güvenirlik ölçüleriyle verir. Strateji kurucu haftalık kapanışlarla çalışır ve işlemi bir sonraki haftanın kapanışında yapar; Olay çalışması maliyetsiz (brüt) getiriyi gösterir. Her sekmenin kendi varsayımları sayfasında yazar (bkz. <a href="#arastirma">Araştırma ve istatistik</a>).</p>
+<details class="quiz"><summary>Kendini sına</summary>
+<ol>
+<li><details><summary>Grafiğin altındaki “1Y” ile üstteki “1H” aynı şey mi?</summary><p>Hayır. Alttaki 1Y görünen dönemi (son bir yıl), üstteki 1H her mumun bir haftayı temsil ettiğini söyler.</p></details></li>
+<li><details><summary>Çizdiğiniz trend çizgileri nerede saklanır?</summary><p>Yalnızca kendi tarayıcınızda (localStorage). Sunucuya gönderilmez; başka bir cihazda görünmez.</p></details></li>
+</ol>
+</details>
+<button type="button" class="done" data-done="baslarken" aria-pressed="false">Okudum olarak işaretle</button>
+</section>
+
+<section id="piyasa" data-mod aria-labelledby="t-piyasa">
+<h2 id="t-piyasa"><span class="no">2</span> Borsa İstanbul’un işleyişi</h2>
+<p class="lead">Seanslar, fiyat sınırları, takas ve şirketin sermaye işlemleri fiyatı nasıl etkiler.</p>
+<h3>Seans ve emir</h3>
+<p>Pay piyasasında sürekli işlem hafta içi 10:00–18:00 arasındadır; öncesinde açılış, sonrasında kapanış seansında emirler toplanıp tek fiyattan eşleştirilir. <b>Limit emir</b> belirttiğiniz fiyattan ya da daha iyisinden gerçekleşir, gerçekleşmeyebilir. <b>Piyasa emri</b> karşı taraftaki en iyi fiyatlardan hemen gerçekleşir; sığ hisselerde beklediğinizden kötü fiyatlara kayabilir.</p>
+<h3>Tavan, taban ve takas</h3>
+<p>Çoğu payda günlük fiyat değişimi baz fiyatın yaklaşık ±%10’u ile sınırlıdır (pazara ve duruma göre farklı kurallar olabilir). Tavanda kapanan bir hissede satıcı bulmak, tabanda alıcı bulmak zordur; bu yüzden İndikatör Lab ve Faktörler sınamaları tavan kapanışında alım yapmaz, taban kapanışındaki satışı bekletir. Hisse alım-satımının takası işlem gününden iki iş günü sonra (T+2) tamamlanır.</p>
+<h3>Temettü, bedelsiz ve bedelli</h3>
+<ul>
+<li><b>Nakit temettü:</b> Hak kullanım günü pay fiyatı temettü kadar düşürülerek açılır. Toplam getiri hesabında temettü geri eklenir; İndikatör Lab ve Faktörler sınamaları bu yüzden temettü düzeltilmiş fiyat kullanır (Strateji kurucu ham kapanışla çalışır).</li>
+<li><b>Bedelsiz sermaye artırımı:</b> Şirket iç kaynaklarını sermayeye ekler, pay sayısı artar, fiyat aynı oranda düşer. Şirketin değeri değişmez; “bedelsiz geliyor” tek başına değer yaratmaz.</li>
+<li><b>Bedelli sermaye artırımı:</b> Ortaklardan yeni para toplanır. Rüçhan hakkını kullanmayan ortağın payı sulanır.</li>
+<li><b>Geri alım:</b> Şirket kendi payını piyasadan alır; dolaşımdaki pay azalır. Yönetimin fiyatı ucuz bulduğu işareti olarak okunabilir ama garanti değildir.</li>
+</ul>
+<details class="quiz"><summary>Kendini sına</summary>
+<ol>
+<li><details><summary>%100 bedelsiz sonrası 200 TL’lik pay kaç TL’den açılır?</summary><p>Pay sayısı iki katına çıktığı için yaklaşık 100 TL’den. Elinizdeki payların toplam değeri değişmez.</p></details></li>
+<li><details><summary>Tavanda kapanan bir hisseyi geçmiş sınamada o kapanıştan almak neden hatalıdır?</summary><p>Tavanda satıcı çok azdır; gerçekte o fiyattan pay bulamayabilirdiniz. Sınama bunu yok sayarsa getiriyi olduğundan iyi gösterir.</p></details></li>
+</ol>
+</details>
+<button type="button" class="done" data-done="piyasa" aria-pressed="false">Okudum olarak işaretle</button>
+</section>
+
+<section id="tablolar" data-mod aria-labelledby="t-tablolar">
+<h2 id="t-tablolar"><span class="no">3</span> Mali tablolar ve KAP</h2>
+<p class="lead">Bilanço, gelir tablosu ve nakit akışı; ne zaman açıklanırlar ve neden enflasyon düzeltmesi önemlidir.</p>
+<h3>Üç tablo</h3>
+<ul>
+<li><b>Bilanço:</b> Belirli bir gündeki varlıklar, borçlar ve özkaynak. Varlıklar = borçlar + özkaynak.</li>
+<li><b>Gelir tablosu:</b> Bir dönemdeki satışlar, giderler ve kâr. Brüt kâr → esas faaliyet kârı → net kâr.</li>
+<li><b>Nakit akış tablosu:</b> Paranın gerçekte nereden gelip nereye gittiği: faaliyetlerden, yatırımlardan ve finansmandan. Kâr açıklayıp sürekli nakit yakan şirket dikkat ister.</li>
+</ul>
+<h3>KAP ve zamanlama</h3>
+<p>Türkiye’de mali tablolar <b>Kamuyu Aydınlatma Platformu (KAP)</b>’ta yayımlanır. Bir tablo yayımlandığı günden önce bilinemez; geçmiş sınamalar bu yüzden tabloyu ilk KAP yayımının ertesi gününden itibaren kullanır (“o gün ne biliniyordu” ilkesi). Mercek’te KAP verisi ikincil kaynaklardan önce gelir ve tabloların eski sürümleri silinmeden saklanır.</p>
+<h3>Son 12 ay (TTM) ve çeyrekler</h3>
+<p>Gelir tablosu kalemleri birikimlidir: 9 aylık tablodan 6 aylığı çıkarılınca üçüncü çeyrek bulunur. <b>Son 12 ay</b>, son dört çeyreğin toplamıdır ve mevsimselliği giderir. Dört çeyrekten biri eksikse son 12 ay hesaplanmaz; boş kalır.</p>
+<h3>Enflasyon muhasebesi (TMS 29)</h3>
+<p>Türkiye’de 31 Aralık 2023 ve sonrasında biten dönemlerin tabloları yüksek enflasyon düzeltmesiyle (TMS 29) hazırlanır: geçmiş tutarlar dönem sonu satın alma gücüne taşınır ve parasal pozisyondan doğan kazanç ya da kayıp ayrı bir kalem olarak görünür. Bu yüzden düzeltme öncesi ve sonrası yıllar doğrudan karşılaştırılamaz. Bankalarda uygulama düzenleyicinin kararlarına bağlıdır.</p>
+<details class="quiz"><summary>Kendini sına</summary>
+<ol>
+<li><details><summary>Yıllık net kârı 1.000, 9 aylık net kârı 700 olan şirketin dördüncü çeyrek kârı nedir?</summary><p>1.000 − 700 = 300.</p></details></li>
+<li><details><summary>Bir tablo 15 Mart akşamı KAP’ta yayımlandıysa geçmiş sınama onu hangi günden itibaren kullanabilir?</summary><p>16 Mart’tan; o gün seans yoksa ilk seanstan itibaren. Daha önce kullanmak geleceği bilmek olur.</p></details></li>
+</ol>
+</details>
+<button type="button" class="done" data-done="tablolar" aria-pressed="false">Okudum olarak işaretle</button>
+</section>
+
+<section id="oranlar" data-mod aria-labelledby="t-oranlar">
+<h2 id="t-oranlar"><span class="no">4</span> Değerleme ve kalite oranları</h2>
+<p class="lead">Fiyatın neye göre pahalı ya da ucuz olduğunu ve şirketin ne kadar sağlam olduğunu ölçen başlıca oranlar.</p>
+<div class="scroll"><table class="terms">
+<thead><tr><th>Oran</th><th>Hesap</th><th>Ne söyler</th></tr></thead>
+<tbody>
+<tr><td>F/K</td><td>Piyasa değeri ÷ son 12 ay net kâr</td><td>Bir liralık kâra kaç lira ödendiği. Zarar eden şirkette anlamsızdır.</td></tr>
+<tr><td>PD/DD</td><td>Piyasa değeri ÷ özkaynak</td><td>Fiyatın defter değerine göre primi. Banka ve holdinglerde sık kullanılır.</td></tr>
+<tr><td>FD/FAVÖK</td><td>(Piyasa değeri + net borç) ÷ FAVÖK</td><td>Borcu da hesaba katan değerleme; farklı borçluluktaki şirketleri karşılaştırır.</td></tr>
+<tr><td>Özkaynak kârlılığı</td><td>Net kâr ÷ özkaynak</td><td>Ortakların parasıyla ne kadar kâr üretildiği.</td></tr>
+<tr><td>Net borç/FAVÖK</td><td>(Finansal borç − nakit) ÷ FAVÖK</td><td>Borcun kaç yıllık faaliyet kârıyla ödenebileceği. Banka ve diğer finansal şirketlerde hesaplanmaz.</td></tr>
+<tr><td>Cari oran</td><td>Dönen varlıklar ÷ kısa vadeli borçlar</td><td>Kısa vadeli borçları karşılama gücü.</td></tr>
+</tbody></table></div>
+<h3>Oranları doğru okumak</h3>
+<ul>
+<li>Bir oranı <b>aynı sektördeki</b> şirketlerle ve şirketin <b>kendi geçmişiyle</b> karşılaştırın. Banka ile sanayi şirketinin F/K’sı aynı terazide tartılmaz.</li>
+<li>Düşük F/K bazen ucuzluk değil, kârın düşeceği beklentisidir (“değer tuzağı”). Tek seferlik gelirler kârı şişirebilir.</li>
+<li>Yüksek enflasyonda tarihsel maliyetli tutarlar yanıltıcıdır; TMS 29 sonrası tablolarla hesaplanan oranları tercih edin.</li>
+<li>Girdisi eksik olan oran hesaplanmaz; sitede boş görünmesi “sıfır” demek değildir.</li>
+</ul>
+<details class="quiz"><summary>Kendini sına</summary>
+<ol>
+<li><details><summary>Piyasa değeri 50 milyar, net borcu 10 milyar, FAVÖK’ü 12 milyar olan şirketin FD/FAVÖK’ü nedir?</summary><p>(50 + 10) ÷ 12 = 5.</p></details></li>
+<li><details><summary>Net kârı negatif olan bir şirketin F/K’sı neden gösterilmez?</summary><p>Negatif F/K anlamlı bir “kaç yıllık kâr” ölçüsü değildir ve sıralamaları bozar; bu yüzden boş bırakılır.</p></details></li>
+</ol>
+</details>
+<button type="button" class="done" data-done="oranlar" aria-pressed="false">Okudum olarak işaretle</button>
+</section>
+
+<section id="teknik" data-mod aria-labelledby="t-teknik">
+<h2 id="t-teknik"><span class="no">5</span> Teknik analiz ve göstergeler</h2>
+<p class="lead">Mum okuma, eğilim ve grafikteki her göstergenin ne gösterdiği, nasıl okunduğu ve nerede yanılttığı.</p>
+<h3>Mum grafiği</h3>
+<p>Her mum bir dönemin açılış, en yüksek, en düşük ve kapanış (A, Y, D, K) fiyatıdır. Gövde açılış ile kapanış arasıdır; kapanış açılıştan yüksekse yeşil, düşükse kırmızıdır. Fitiller dönem içinde görülen uç fiyatlardır. Günlük mumda her mum bir seanstır; haftalık mumda bir hafta.</p>
+<h3>Eğilim, destek ve direnç</h3>
+<p>Yükselen tepeler ve yükselen dipler yukarı eğilimi, alçalan tepeler ve dipler aşağı eğilimi tanımlar. Fiyatın defalarca dönüş yaptığı bölgeler destek (altta) ve direnç (üstte) olarak izlenir; kırılan direnç sonradan destek olabilir. Bunlar kesin seviyeler değil, bölgelerdir.</p>
+<h3>Göstergeleri birlikte kullanmak</h3>
+<ul>
+<li>Aynı türden göstergeleri üst üste açmak (örneğin RSI, Stokastik ve Williams %R) yeni bilgi eklemez; hepsi aynı fiyattan türer. Bir eğilim, bir momentum ve bir hacim göstergesi daha çok şey söyler.</li>
+<li>Önce zaman dilimini seçin: haftalık eğilim yukarıyken günlük grafikte geri çekilme aramak, ters yönde işlem aramaktan farklı bir stratejidir.</li>
+<li>Bir göstergenin parametresini geçmişe en iyi uyacak şekilde ayarlamak aşırı uyum riskidir (bkz. <a href="#arastirma">Araştırma ve istatistik</a>). Grafikteki parametreler yaygın kullanılan değerlerdir.</li>
+<li>Sitenin İndikatör Lab sekmesi bazı göstergelerin BIST’te geçmişte işe yarayıp yaramadığını maliyet ve istatistiksel düzeltmeyle sınar.</li>
+</ul>
+<h3 id="gostergeler">Grafikteki göstergeler</h3>
+<p>Göstergelerin formülleri yayımlanmış, herkese açık tanımlardır. Bir kısmı grafik kütüphanesinin (KLineChart, Apache 2.0) hazır göstergesidir, diğerlerini Mercek kendi kodunda uygular. Kaynak satırı, biliniyorsa göstergeyi tanıtan kişiyi gösterir.</p>
+<div id="indList"><p class="muted">Gösterge listesi yükleniyor…</p></div>
+<details class="quiz"><summary>Kendini sına</summary>
+<ol>
+<li><details><summary>RSI 75 ise hisse kesinlikle düşer mi?</summary><p>Hayır. Güçlü eğilimlerde RSI uzun süre 70’in üstünde kalabilir; aşırı alım bir uyarıdır, satış sinyali değildir.</p></details></li>
+<li><details><summary>ADX 40’a çıktı. Bu, fiyatın yükseleceği anlamına mı gelir?</summary><p>Hayır. ADX yalnızca eğilimin gücünü ölçer; yön için +DI ve −DI’ye bakılır.</p></details></li>
+<li><details><summary>Bollinger bantlarının çok daralması neyi işaret eder?</summary><p>Oynaklığın azaldığını; çoğu zaman ardından sert bir hareket gelir ama yönünü söylemez.</p></details></li>
+</ol>
+</details>
+<button type="button" class="done" data-done="teknik" aria-pressed="false">Okudum olarak işaretle</button>
+</section>
+
+<section id="arastirma" data-mod aria-labelledby="t-arastirma">
+<h2 id="t-arastirma"><span class="no">6</span> Araştırma ve istatistik</h2>
+<p class="lead">Bir stratejinin geçmişte “çalışmış görünmesi” ile gerçekten işe yaraması arasındaki fark.</p>
+<h3>Geçmiş sınama (backtest) tuzakları</h3>
+<ul>
+<li><b>Geleceği bilmek:</b> Kapanışta oluşan sinyalle aynı kapanıştan işlem yapmak ya da henüz yayımlanmamış bir bilançoyu kullanmak. Mercek sinyalden sonraki seansta işlem yapar ve tabloları KAP yayımının ertesi gününden kullanır.</li>
+<li><b>Hayatta kalanlar yanılgısı:</b> Yalnızca bugün işlem gören şirketlerle geçmişe bakmak, batan ya da borsadan çıkan şirketleri unutur ve sonuçları iyileştirir. Bu sınır sayfalarda açıkça yazar.</li>
+<li><b>Maliyetler:</b> Komisyon, alış-satış farkı ve fiyat etkisi sık işlem yapan stratejilerin kazancını eritebilir. Sonuçlar düşük, temel ve yüksek maliyet senaryolarıyla verilir.</li>
+<li><b>Aşırı uyum:</b> Yüzlerce kural denenip en iyisi seçilirse, şans eseri iyi görünen bir kural bulunur. Kuralı belirledikten sonra hiç dokunulmamış bir dönemde (örneğin 2025 ve sonrası) sınamak gerekir.</li>
+</ul>
+<h3>t istatistiği ve q değeri</h3>
+<p><b>t istatistiği</b>, ortalama getirinin kendi belirsizliğine göre sıfırdan ne kadar uzak olduğunu ölçer; kabaca 2’nin üstü “şansla açıklanması zor” sayılır. Getiriler birbirini izleyen günlerde ilişkili olduğunda belirsizlik olduğundan küçük görünür; Newey-West düzeltmesi bunu hesaba katar. Çok sayıda kural birlikte sınandığında bazıları tesadüfen anlamlı çıkar; Benjamini-Hochberg <b>q değeri</b>, “anlamlı” denenlerin içindeki yanlış keşif oranını sınırlar.</p>
+<h3>Önce / sonra karşılaştırması</h3>
+<p>Mercek sonuçları 2025 öncesi ve 2025’ten itibaren diye ayrı verir. Bir etki yalnızca eski dönemde varsa ve yeni dönemde kaybolduysa, ya piyasa değişmiştir ya da etki baştan beri şanstır.</p>
+<details class="quiz"><summary>Kendini sına</summary>
+<ol>
+<li><details><summary>100 rastgele kural sınadınız ve 5’i %5 düzeyinde anlamlı çıktı. Bu neyi düşündürür?</summary><p>Hiçbir kural işe yaramasa bile yaklaşık 5’inin şansla anlamlı çıkması beklenir. Çoklu sınama düzeltmesi (q değeri) ve dokunulmamış dönemde sınama gerekir.</p></details></li>
+<li><details><summary>Bugünkü BIST 100 şirketleriyle 2010’dan beri yapılan sınama neden iyimserdir?</summary><p>Bu şirketler sonradan başarılı oldukları için endekstedir; arada düşen ve çıkanlar listede yoktur (hayatta kalanlar yanılgısı).</p></details></li>
+</ol>
+</details>
+<button type="button" class="done" data-done="arastirma" aria-pressed="false">Okudum olarak işaretle</button>
+</section>
+
+<section id="risk" data-mod aria-labelledby="t-risk">
+<h2 id="t-risk"><span class="no">7</span> Risk yönetimi</h2>
+<p class="lead">Ne kadar kazanacağınızdan önce ne kadar kaybedebileceğinizi belirlemek.</p>
+<h3>Kayıp ve geri dönüş</h3>
+<p>%50 kaybeden bir portföyün başa dönmesi için %100 kazanması gerekir; %20 kayıp %25 kazançla telafi edilir. Büyük düşüşlerden kaçınmak, büyük kazançları yakalamaktan çoğu zaman daha önemlidir.</p>
+<h3>Pozisyon büyüklüğü</h3>
+<p>Yaygın bir kural, tek işlemde sermayenin küçük bir yüzdesini (örneğin %1) riske atmaktır. Pozisyon büyüklüğü = sermaye × risk oranı ÷ (giriş fiyatı − zarar durdur fiyatı). 100.000 TL sermaye, %1 risk, 50 TL giriş ve 46 TL stop için: 1.000 ÷ 4 = 250 pay. Stop mesafesini ATR ile belirlemek oynak hisselerde pozisyonu otomatik küçültür.</p>
+<h3>Çeşitlendirme</h3>
+<p>Aynı sektörden ya da aynı habere duyarlı hisselerle dolu bir portföy, hisse sayısı fazla olsa da çeşitlendirilmiş değildir. Kriz anlarında hisseler arasındaki ilişki artar; çeşitlendirmenin faydası en çok ihtiyaç duyulduğunda azalır. Sitenin Portföy Lab’ı bu ilişkileri geçmiş veriyle hesaplar (verileriniz tarayıcıda kalır).</p>
+<h3>Kur ve enflasyon</h3>
+<p>TL bazında yüksek görünen getiri, enflasyon ya da dolar karşısında düşük olabilir. Sonuçları reel ya da döviz bazında da düşünün.</p>
+<details class="quiz"><summary>Kendini sına</summary>
+<ol>
+<li><details><summary>%40 düşen bir hissenin eski fiyatına dönmesi için yüzde kaç yükselmesi gerekir?</summary><p>1 ÷ 0,6 − 1 ≈ %66,7.</p></details></li>
+<li><details><summary>200.000 TL sermaye, %0,5 risk, giriş 80 TL ve stop 76 TL. Kaç pay alınır?</summary><p>200.000 × 0,005 = 1.000 TL risk; 1.000 ÷ 4 = 250 pay.</p></details></li>
+</ol>
+</details>
+<button type="button" class="done" data-done="risk" aria-pressed="false">Okudum olarak işaretle</button>
+</section>
+
+<section id="abd" data-mod aria-labelledby="t-abd">
+<h2 id="t-abd"><span class="no">8</span> ABD piyasası</h2>
+<p class="lead">ABD hisselerini BIST’ten ayıran kurallar ve bilgi kaynakları.</p>
+<h3>Seans, sınırlar ve takas</h3>
+<p>NYSE ve Nasdaq’ta normal seans New York saatiyle 9:30–16:00’dır (Türkiye saatiyle ABD yaz saatinde, yani Mart–Kasım arasında 16:30–23:00, kışın 17:30–00:00). Günlük sabit tavan-taban yoktur; tek hissede aşırı hızlı hareketlerde kısa işlem durdurmaları (LULD) uygulanır, S&amp;P 500 %7, %13 ve %20 düştüğünde tüm piyasa durdurulur. Mayıs 2024’ten beri takas bir iş günüdür (T+1).</p>
+<h3>Bildirimler</h3>
+<ul>
+<li><b>10-K / 10-Q:</b> Yıllık ve çeyreklik raporlar (SEC EDGAR). Muhasebe standardı US GAAP’tir; tablolar dolar cinsindendir ve enflasyon düzeltmesi yoktur.</li>
+<li><b>8-K:</b> Önemli olay bildirimi (KAP’taki özel durum açıklamalarına benzer).</li>
+<li><b>Form 4:</b> Yönetici ve büyük ortakların alım-satımları; açık piyasada yönetici alımları satışlarından daha çok bilgi taşır.</li>
+<li><b>13F:</b> 100 milyon doları aşan kurumsal yöneticilerin çeyrek sonu ABD hisse pozisyonları; 45 gün gecikmeyle yayımlanır.</li>
+</ul>
+<h3>Endeks üyeliği</h3>
+<p>S&amp;P 500’e girmek için büyüklük, likidite ve kârlılık gibi ölçütler aranır ve üyelik bir kurul kararıyla değişir. ABD Mercek’in ana geçmiş sınaması her ay o tarihte endekste olan şirketlerle yapılır. Lab sekmesindeki tarayıcı sınaması ise bugünkü üyelerle çalışır; hayatta kalanlar yanılgısı taşır ve sayfada bu uyarı yazar.</p>
+<details class="quiz"><summary>Kendini sına</summary>
+<ol>
+<li><details><summary>ABD’de bir hisse bir günde %30 düşebilir mi?</summary><p>Evet; günlük sabit taban yoktur. Hızlı hareketlerde kısa durdurmalar olur ama gün sonu değişimi sınırsızdır.</p></details></li>
+<li><details><summary>Bir fonun 13F’te görünen pozisyonu bugün de elinde mi?</summary><p>Bilinmez. 13F çeyrek sonu durumunu 45 güne kadar gecikmeyle gösterir; fon arada satmış olabilir.</p></details></li>
+</ol>
+</details>
+<button type="button" class="done" data-done="abd" aria-pressed="false">Okudum olarak işaretle</button>
+</section>
+
+<section id="kripto" data-mod aria-labelledby="t-kripto">
+<h2 id="t-kripto"><span class="no">9</span> Kripto paralar</h2>
+<p class="lead">7/24 işlem gören, sınırsız oynaklıktaki bir piyasada nelere bakmalı.</p>
+<h3>Piyasa yapısı</h3>
+<p>Kripto paralar borsalarda kesintisiz işlem görür; tavan-taban, seans kapanışı ya da devre kesici yoktur. Bu yüzden “günlük mum” bir uzlaşmadır; Mercek günlük mumları UTC gece yarısında kapatır ve bitmemiş günü hiçbir hesaba katmaz. Aynı coin farklı borsalarda biraz farklı fiyattan işlem görebilir.</p>
+<h3>Arz ve kilit açılımları</h3>
+<p>Piyasa değeri = fiyat × dolaşımdaki arz. Tam seyreltilmiş değer ise toplam arzı kullanır; ikisi arasındaki büyük fark ileride piyasaya çıkacak çok coin olduğunu gösterir. Ekip ve erken yatırımcı paylarının kilit açılım takvimleri fiyat üzerinde baskı yaratabilir.</p>
+<h3>Yeni coinler ve kurucular</h3>
+<p>Yeni listelenen coinlerin geçmişi kısadır; teknik göstergeler için yeterli veri yoktur ve oynaklık çok yüksektir. Kurucuların önceki projeleri, ekibin açık kimliği ve kodun açık olup olmadığı önemli ipuçlarıdır; Mercek kurucu bilgisini Wikidata ve Wikipedia’dan gösterir ama bu bir güvence değildir.</p>
+<h3>Saklama ve düzenleme</h3>
+<p>Borsada tutulan coin, borsanın batması ya da hacklenmesi riskini taşır. Türkiye’de 2024’te yapılan düzenlemeyle kripto varlık hizmet sağlayıcıları SPK iznine bağlanmıştır; kripto varlıkların ödemelerde kullanılması ise 2021’den beri yasaktır.</p>
+<details class="quiz"><summary>Kendini sına</summary>
+<ol>
+<li><details><summary>Dolaşımdaki arzı 100 milyon, toplam arzı 1 milyar olan coin 2 dolar. Piyasa değeri ve tam seyreltilmiş değeri nedir?</summary><p>Piyasa değeri 200 milyon dolar, tam seyreltilmiş değer 2 milyar dolar. Arzın %90’ı henüz dolaşımda değil.</p></details></li>
+<li><details><summary>Bir haftalık geçmişi olan coinde 200 günlük ortalama neden gösterilmez?</summary><p>Ortalama için 200 kapanış gerekir; eksik veriden gösterge üretilmez.</p></details></li>
+</ol>
+</details>
+<button type="button" class="done" data-done="kripto" aria-pressed="false">Okudum olarak işaretle</button>
+</section>
+
+<footer>Eğitim amaçlıdır, yatırım tavsiyesi değildir. Göstergelerin tanımları: J. Welles Wilder, <i>New Concepts in Technical Trading Systems</i> (1978); StockCharts ChartSchool; ilgili göstergelerin yazarları. Okuma durumunuz yalnızca bu tarayıcıda saklanır.</footer>
+</div>
+</main>
+<script src="indicators.js"></script>
+<script src="palette.js"></script>
+<script src="palette.box.js"></script>
+<script src="egitim.js"></script>
+</body>
+</html>
