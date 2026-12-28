@@ -899,6 +899,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="provenance.js"></script>
 <script src="screens.js"></script>
 <script src="snapshot.js"></script>
+<script src="roe.js"></script>
 <script src="timeline.js"></script>
 <script src="live-agent.js"></script>
 <script>
@@ -1405,7 +1406,7 @@ function renderCompare() {
     ["1 yıl BIST 100'e göre", r => has(r.perf?.rel) ? r.perf.rel * 100 : null, x => pctCell(x)], ['Zirveden', r => drawdown(r), x => pctCell(x)],
     ['2026/9 hasılat', r => r.d.rev, money], ['2026/9 net kâr', r => r.d.ni, money],
     ['Piotroski F', r => r.sc?.f?.n === 9 ? r.sc.f.score : null, x => x + '/9'], ["Altman Z''", r => r.sc?.z?.z, x => N2.format(x)],
-    ['Net borç / FAVÖK', r => r.sc?.lev?.ratio, x => N2.format(x) + '×'], ['Özkaynak kârlılığı', r => r.sc?.dupont?.roe ?? r.sc?.bank?.roe ?? r.sc?.fin?.roe, x => pct100(x)],
+    ['Net borç / FAVÖK', r => r.sc?.lev?.ratio, x => N2.format(x) + '×'], ['Özkaynak kârlılığı', r => { const x = Roe.of(r.sc); return has(x.value) ? x : null; }, x => `<span title="${Roe.title(x)}">${x.approx ? '≈ ' : ''}${pct100(x.value)}</span>`],
     ['Özkaynak / varlık', r => r.sc?.equityAssets, x => pct100(x)], ['Net borç / özkaynak', r => r.sc?.netDebtEquity, x => N2.format(x) + '×'],
     ['SMC yapısı', r => r.smc?.trend || null, x => x === 1 ? '▲ Yükseliş' : '▼ Düşüş'], ['SMC bölgesi', r => r.smc?.zone || null, x => ({ premium: 'Premium', discount: 'İndirim', eq: 'Denge' })[x]],
     ['Geri alım / sermaye', r => recentBuyback(r) ? r.bbr ?? null : null, x => '%' + N2.format(x)], ['Fonlardaki pay', r => r.fh?.capital, x => '%' + N1.format(x)],
@@ -2829,7 +2830,7 @@ const COLDEF = {
   smcZ: [r => r.smc?.zone || null, r => r.smc?.zone ? ({ premium: 'Premium', discount: 'İndirim', eq: 'Denge' })[r.smc.zone] || DASH : DASH],
   mc: [r => r.mc, r => cell(r.mc)],
   pe: [r => r.pe, r => peCell(r)], pb: [r => r.pb, r => has(r.pb) ? `<span class="num">${pbText(r.pb)}</span>` : DASH],
-  roe: [r => r.sc?.dupont?.roe ?? r.sc?.bank?.roe ?? r.sc?.fin?.roe ?? null, r => numCell(r.sc?.dupont?.roe ?? r.sc?.bank?.roe ?? r.sc?.fin?.roe, pct100)],
+  roe: [r => Roe.of(r.sc).value, r => { const x = Roe.of(r.sc); return has(x.value) ? `<span class="num" title="${Roe.title(x)}">${x.approx ? '≈ ' : ''}${pct100(x.value)}</span>` : DASH; }],
   roic: [r => r.sc?.roic ?? null, r => numCell(r.sc?.roic, pct100)],
   eqa: [r => r.sc?.equityAssets ?? null, r => numCell(r.sc?.equityAssets, pct100)],
   nde: [r => r.sc?.netDebtEquity ?? null, r => numCell(r.sc?.netDebtEquity, x => N2.format(x) + '×')],
@@ -3868,9 +3869,9 @@ function scoreHtml(r) {
     html += `<p class="note">Sektör medyanı, aynı sektördeki en az 5 şirketin pozitif çarpanlarından hesaplanır. Kazanç verimi ve serbest nakit akışı veriminde pay son tablo döneminin, payda güncel piyasa değerinin parasıyladır.</p>`;
   } else if (sc.t === 'bank' || sc.t === 'financial') {
     const b = sc.bank || sc.fin || {};
-    html += `<div class="tiles">${tile('Özkaynak kârlılığı', has(b.roe) ? pct100(b.roe) : '—', '', sc.stretched ? 'Dokuz aylık kâr yıllığa çevrildi' : sc.months === 9 ? 'Son 12 ayın kârı' : '')}${tile('Aktif kârlılığı', has(b.roa) ? pct100(b.roa) : '—', '', sc.stretched ? 'Dokuz aylık kâr yıllığa çevrildi' : sc.months === 9 ? 'Son 12 ayın kârı' : '')}${tile('Özkaynak / aktif', has(sc.equityAssets) ? pct100(sc.equityAssets) : '—')}${sc.bank ? tile('Kredi / mevduat', has(b.loanDeposit) ? pct100(b.loanDeposit) : '—') : ''}</div>
+    html += `<div class="tiles">${tile('Özkaynak kârlılığı', has(b.roe) ? pct100(b.roe) : '—', '', sc.stretched ? 'Dokuz aylık kâr yıllığa çevrildi' : sc.months === 9 ? 'Son 12 ayın kârı' : '')}${has(b.roeReal) ? tile('Enflasyondan arındırılmış', '≈ ' + pct100(b.roeReal), '', `Bir yıllık enflasyon ${pct100(b.inflation)}`) : ''}${tile('Aktif kârlılığı', has(b.roa) ? pct100(b.roa) : '—', '', sc.stretched ? 'Dokuz aylık kâr yıllığa çevrildi' : sc.months === 9 ? 'Son 12 ayın kârı' : '')}${tile('Özkaynak / aktif', has(sc.equityAssets) ? pct100(sc.equityAssets) : '—')}${sc.bank ? tile('Kredi / mevduat', has(b.loanDeposit) ? pct100(b.loanDeposit) : '—') : ''}</div>
       <h3>Değerleme</h3>${valuationTable(sc)}
-      <p class="note">${sc.t === 'bank' ? 'Banka' : 'Finansal kuruluş'} şablonu. Piotroski, Altman, Greenblatt ve net borç/FAVÖK bu şirketlere uygulanmaz: borç ve mevduat bunların ham maddesidir, FAVÖK ve cari oran anlam taşımaz. Bankalar enflasyon muhasebesi uygulamadığı için oranları sanayi şirketleriyle aynı esasta değildir; karşılaştırma yalnızca kendi sektörü içinde yapılır.</p>`;
+      <p class="note">${sc.t === 'bank' ? 'Banka' : 'Finansal kuruluş'} şablonu. Piotroski, Altman, Greenblatt ve net borç/FAVÖK bu şirketlere uygulanmaz: borç ve mevduat bunların ham maddesidir, FAVÖK ve cari oran anlam taşımaz. Bankalar enflasyon muhasebesi uygulamadığı için oranları sanayi şirketleriyle aynı esasta değildir; nominal oranlar yalnızca kendi sektörü içinde karşılaştırılır.${has(b.roeReal) ? ' Enflasyondan arındırılmış özkaynak kârlılığı = (son 12 ayın kârı − bir yıl önceki özkaynak × yıllık TÜFE) / bugünkü özkaynak. Yaklaşıktır: bütün özkaynak parasal sayılır. Enflasyonla değerlenen bina ve iştirakler ile ödenen temettü sonucu olduğundan düşük, sermaye artırımı yüksek gösterebilir. Liste ve karşılaştırma tablosu bu değeri kullanır.' : ''}</p>`;
   } else {
     html += `<div class="tiles">${tile('Özkaynak / varlık', has(sc.equityAssets) ? pct100(sc.equityAssets) : '—')}${tile('Net borç / özkaynak', has(sc.netDebtEquity) ? N2.format(sc.netDebtEquity) + '×' : '—')}${tile('PD/DD', has(sc.val?.pb) ? pbText(sc.val.pb) : '—')}</div>
       ${dupontBlock(sc.dupont, sc)}<h3>Değerleme</h3>${valuationTable(sc)}

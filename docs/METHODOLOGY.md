@@ -289,6 +289,7 @@ bridged and start at the last flag. The 52-week high and low are weekly closes o
 - **Reverse DCF.** The explicit-period growth that makes the value equal to today's price
   (bisection, other inputs fixed).
 - **Sensitivity** table across discount rates and terminal growth rates.
+- **Return on equity after inflation (banks, insurers; scorecard@11):** (last twelve months' profit − (CPI ratio − 1) × equity a year before) / equity now. An approximation of the monetary loss: all equity is taken as monetary, so property and shares that rose with prices and dividends paid make it too low, new capital too high. None without the year-earlier balance sheet or when the profit is stretched from nine months.
 - **Banks:** justified P/B = (ROE − g) / (r − g) with nominal inputs. There is no value when
   ROE ≤ g (growth that destroys value).
 - **Holdings, REITs (GYO) and investment trusts:** no DCF, because consolidated cash flow with

@@ -483,7 +483,7 @@ def list_card(card):
     """The score-card figures page.html reads outside the stock file: the F-Skor column and screens (f.n, f.score),
     the Altman screen and compare view (z.zone, z.z), and the compare view's net debt/EBITDA, ROE and balance-sheet
     ratios (equityAssets, netDebtEquity; holding cards have no DuPont when a period is missing)."""
-    keep = {'f': ('n', 'score'), 'z': ('z', 'zone'), 'lev': ('ratio',), 'dupont': ('roe',), 'bank': ('roe',), 'fin': ('roe',)}
+    keep = {'f': ('n', 'score'), 'z': ('z', 'zone'), 'lev': ('ratio',), 'dupont': ('roe',), 'bank': ('roe', 'roeReal'), 'fin': ('roe', 'roeReal')}
     out = {}
     for key, fields in keep.items():
         part = card.get(key)

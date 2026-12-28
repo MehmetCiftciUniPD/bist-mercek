@@ -24,7 +24,7 @@
     mc: ['Piyasa değeri', 'TL'],
     pe: ['F/K', 'Fiyat / kazanç'],
     pb: ['PD/DD', 'Piyasa değeri / defter değeri'],
-    roe: ['Özk. kârlılığı', 'Yıllık kâr (son 12 ay, yoksa son yıl) / ana ortaklık özkaynağı'],
+    roe: ['Özk. kârlılığı', 'Yıllık kâr (son 12 ay, yoksa son yıl) / ana ortaklık özkaynağı; ≈ banka ve sigortada enflasyondan arındırılmış yaklaşık değer'],
     roic: ['ROIC', 'Vergi sonrası faaliyet kârı / yatırılan sermaye (özkaynak + finansal borç − nakit); son 12 ay, yoksa son yıl'],
     eqa: ['Özkaynak/varlık', 'Özkaynak / toplam varlık'],
     nde: ['Net borç/özk.', 'Net borç / özkaynak'],

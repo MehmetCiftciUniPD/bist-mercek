@@ -108,6 +108,25 @@ def twelve_months(record, period, months):
     return out, stretched
 
 
+def real_return(record, now, period, cpi, stretched=False):
+    """{'roeReal', 'inflation'} of a bank or insurer (no inflation accounting): the last twelve months' profit less what
+    inflation took from the equity of a year before, over today's equity. Approximate: all equity is taken as money and
+    claims and as unchanged but for the profit. Property and shares that rose with prices, and dividends paid, make it too
+    low; new capital makes it too high. None where it cannot be computed (the nominal ratio must not stand in for it);
+    {} for companies that apply inflation accounting."""
+    year, month = period.split('/')
+    start = f'{int(year) - 1}/{month}'
+    if not record['group'].startswith('UFRS'):
+        return {}
+    if stretched or start not in record['periods']:
+        return {'roeReal': None}
+    opening, closing = statement_basis.owners_equity(Year(record, start).values), statement_basis.owners_equity(now.values)
+    factor = cpi.factor(start, period)
+    if not all(num(x) for x in (opening, closing, now.netIncome, factor)) or opening <= 0 or closing <= 0:
+        return {'roeReal': None}
+    return {'roeReal': r((now.netIncome - (factor - 1) * opening) / closing), 'inflation': r(factor - 1)}
+
+
 def add(*items):
     return sum(items) if all(num(i) for i in items) else None
 
@@ -196,6 +215,7 @@ def classify(record, sector):
 
 def main():
     history = statement_basis.load()   # figures as filed on KAP, one purchasing power per column (statement_basis.py)
+    cpi = statement_basis.Cpi(json.loads((DATA / 'tr-macro.json').read_text()).get('cpi') or {})
     codes_of = {c: i['codes'] for i in json.loads((DATA / 'kap-universe.json').read_text())['companies'] for c in i['codes']}
     latest = DATA / 'market-latest.json'
     market = json.loads((latest if latest.exists() else DATA / 'market-2026-11-09.json').read_text())
@@ -236,7 +256,9 @@ def main():
                             'loanDeposit': r(ratio(now.loans, now.deposits)), 'loanAssets': r(ratio(now.loans, now.assets))}
         elif template == 'financial':
             card['fin'] = {'roe': r(ratio(net_income, statement_basis.owners_equity(now.values))), 'roa': r(ratio(statement_basis.group_income(now.values), now.assets))}
-        else:
+        if template in ('bank', 'financial'):
+            card['bank' if template == 'bank' else 'fin'].update(real_return(record, now, year, cpi, stretched))
+        if template not in ('bank', 'financial'):
             net_debt = add(now.shortDebt, now.longDebt, -now.cash if num(now.cash) else None)
             card['netDebtEquity'] = r(ratio(net_debt, now.equity))
         if template == 'industrial':
@@ -298,7 +320,7 @@ def main():
                 card['val'][key + 'Median'] = r(median, 2)
                 card['val'][key + 'Peers'] = len(values)
 
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@10', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@11', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
     out = {**meta, 'bases': [list(b) for b in BASES], 'priceDate': market['date'],
            'report': 'reports/Temel analiz skor kartı yöntemleri.md', 'companies': dict(sorted(cards.items()))}
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

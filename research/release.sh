@@ -43,6 +43,7 @@ node tests/frontend/heatmap.test.cjs
 node tests/frontend/provenance.test.cjs
 node tests/frontend/screens.test.cjs
 node tests/frontend/snapshot.test.cjs
+node tests/frontend/roe.test.cjs
 node tests/frontend/timeline.test.cjs
 node tests/frontend/live-agent.test.cjs
 node tests/frontend/indicators.test.cjs
