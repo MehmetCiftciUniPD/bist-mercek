@@ -239,3 +239,41 @@ def test_profit_turn_since_the_last_full_year():
     assert sb.profit_turn(record(-100.0, -80.0, 50.0)) == 'profit'
     assert sb.profit_turn(record(100.0, 70.0, 80.0)) is None and sb.profit_turn(record(None, 70.0, 80.0)) is None
     assert sb.profit_turn({'periods': ['2025/12'], 'k': [1.0], 'values': {'netIncome': [5.0]}}) is None
+
+
+def test_new_listing_year_in_two_moneys_is_put_into_one():
+    """VEYAS: the balance sheet of 2025/12 stands in September 2026 money, the income lines still in March 2026 money."""
+    cpi = sb.Cpi({'m': ['2024-12', '2025-09', '2025-12', '2026-03', '2026-06', '2026-09'], 'v': [58.69, 73.6, 76.82, 84.53, 90.46, 95.5]})
+    up = cpi.factor('2026/3', '2026/9')
+    fields = ['assets', 'equity', 'periodEarnings', 'revenue', 'netIncome', 'ocf']
+
+    def build(profit, assets=36000.0, comparative=True):
+        record = table(['2024/12', '2025/12', '2026/9'], assets=[24000, assets, 41000], equity=[12000, 17000, 23000],
+                       periodEarnings=[4000, 3000 * up, 1800], revenue=[24000, 26000, 21000], netIncome=[4000, profit, 1800], ocf=[1, 5000, -3900],
+                       rdExpense=[0.0, 0.0, 0.0])
+        n = {'v': [41000, 23000, 1800, 21000, 1800, -3900], 'c': [36000.0 if comparative else None, 17000, 3000 * up, 17000, 2200, 2000], 'basis': 'Konsolide'}
+        return sb.build({'companies': {'AAA': record}}, {'fields': fields, 'companies': {'AAA': {'periods': {'2026/9': n}}}}, cpi)['AAA']
+
+    r = build(3000)
+    assert r['yearLifted']['from'] == '2026/3' and r['mode'] == 'tms29' and r['periods'] == ['2024/12', '2025/9', '2025/12', '2026/9']
+    assert r['k'][0] is None and None not in r['k'][1:]                                    # the prospectus years' money is not known
+    year = r['periods'].index('2025/12')
+    assert r['values']['netIncome'][year] == pytest.approx(r['values']['periodEarnings'][year], rel=1e-6)
+    assert r['values']['equity'][year] * r['k'][year] == pytest.approx(17000, rel=1e-4)
+    assert sb.trailing(r, 'netIncome') == pytest.approx(3000 * up + 1800 - 2200, rel=1e-4)
+    assert sb.trailing(r, 'ocf') == pytest.approx(5000 * up - 3900 - 2000, abs=0.1)
+    assert r['values']['rdExpense'][1] == 0 and r['values']['assets'][1] is None           # a zero line; no balance sheet of that day
+    assert sb.multiples(r, {'pe': 18.5, 'pb': 2.1}, 48000)['pe'] == round(48000 / sb.trailing(r, 'netIncome'), 1)   # not the source's sum
+    # No CPI step between the two profits, or a balance sheet that is not the report's comparative: nothing is changed.
+    for other in (build(2900), build(3000 * up), build(3000, assets=30000.0), build(3000, comparative=False)):
+        assert 'yearLifted' not in other and other['mode'] == 'unknown' and other['values']['ocf'][1] == 5000
+
+
+def test_a_quarter_filed_as_last_years_nine_months_is_not_used():
+    """CITAS 2026/9 on KAP: the second income column holds the third quarter of 2026."""
+    cpi = sb.Cpi({'m': ['2026-06', '2026-09'], 'v': [100.0, 105.57]})
+    raw = {'2026/6': {'revenue': 5267.042, 'netIncome': 899.466}}
+    filed = {'v': {'revenue': 8089.023, 'netIncome': 1098.534}, 'c': {'revenue': 2528.624, 'netIncome': 148.971}}
+    assert sb.current_quarter(raw, filed, '2026/9', cpi)
+    assert not sb.current_quarter(raw, {**filed, 'c': {'revenue': 6968.3, 'netIncome': 821.9}}, '2026/9', cpi)
+    assert not sb.current_quarter({}, filed, '2026/9', cpi)

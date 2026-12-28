@@ -293,6 +293,8 @@ def companies():
                 full['uf'] = h['unitFixed']   # periods whose notice names a wrong currency unit
             if h.get('incomeFixed'):
                 full['if'] = h['incomeFixed']   # year-ends whose notice carries the nine-month income statement
+            if h.get('yearLifted'):
+                full['yl'] = h['yearLifted']    # 2025/12 income of a new listing, brought to its balance sheet's money
             source = statement_basis.profit_source(h)
             if source:
                 row['ps'] = source

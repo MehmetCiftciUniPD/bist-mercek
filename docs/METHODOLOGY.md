@@ -290,6 +290,7 @@ bridged and start at the last flag. The 52-week high and low are weekly closes o
 - **Reverse DCF.** The explicit-period growth that makes the value equal to today's price
   (bisection, other inputs fixed).
 - **Sensitivity** table across discount rates and terminal growth rates.
+- **New listings' last year (scorecard@12):** İş Yatırım replaces their 2025/12 balance sheet with the comparative of the newest report but leaves income and cash flow in the prospectus's money (March or June 2026). Where the year's profit in the balance sheet and in the income statement differ by exactly that CPI change, `statement_basis.lift_year` brings the income and cash lines to the balance sheet's money, and the last twelve months use the report's own year-ago column. The source's P/E and EV/EBITDA, which add the two moneys up, are not used. Without that proof nothing is changed. The F-score of these companies compares the two year-ends, because no balance sheet of September 2025 exists.
 - **Return on equity after inflation (banks, insurers; scorecard@11):** (last twelve months' profit − (CPI ratio − 1) × equity a year before) / equity now. An approximation of the monetary loss: all equity is taken as monetary, so property and shares that rose with prices and dividends paid make it too low, new capital too high. None without the year-earlier balance sheet or when the profit is stretched from nine months.
 - **Banks:** justified P/B = (ROE − g) / (r − g) with nominal inputs. There is no value when
   ROE ≤ g (growth that destroys value).

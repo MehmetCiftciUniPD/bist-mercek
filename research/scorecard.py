@@ -245,7 +245,7 @@ def main():
         multiples = statement_basis.multiples(record, quote, cap)
         # The source's EV/EBITDA rests on its own table: not used where that table is not the KAP statement or
         # where it inflated the earnings of a company that does not use inflation accounting.
-        unusable = record.get('origin') == 'kap' and not record.get('classShare') or record['group'] == 'XI_29' and record['mode'] == 'nominal'
+        unusable = record.get('origin') == 'kap' and not record.get('classShare') or record['group'] == 'XI_29' and record['mode'] == 'nominal' or record.get('yearLifted')
         value = {**multiples, 'evEbitda': None if unusable else quote.get('multiple')}
         if num(value['pe']) and num(value['pb']) and value['pe'] > 0 and value['pb'] > 0:
             value['graham'] = r(value['pe'] * value['pb'], 2)
@@ -264,6 +264,11 @@ def main():
         if template == 'industrial':
             if before:
                 card['prev'] = previous
+                if not num(before.assets) and f'{int(previous[:4])}/12' in record['periods']:
+                    # New listing: the report gives last year's nine-month income but no balance sheet of that day. The two
+                    # year-ends are compared instead; every signal is a ratio inside one column.
+                    card['fYear'], card['prev'] = f'{previous[:4]}/12', f'{int(previous[:4]) - 1}/12'
+                    interim, before = Year(record, card['fYear']), Year(record, card['prev'])
                 card['f'] = piotroski(interim, before)
             card['z'] = altman(now)
             card['grossProfitability'] = r(ratio(now.grossProfit, now.assets))
@@ -320,7 +325,7 @@ def main():
                 card['val'][key + 'Median'] = r(median, 2)
                 card['val'][key + 'Peers'] = len(values)
 
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@11', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@12', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
     out = {**meta, 'bases': [list(b) for b in BASES], 'priceDate': market['date'],
            'report': 'reports/Temel analiz skor kartı yöntemleri.md', 'companies': dict(sorted(cards.items()))}
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

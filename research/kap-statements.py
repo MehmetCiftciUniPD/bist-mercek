@@ -201,6 +201,10 @@ def fill(field, limit, workers):
     for code, r in records.items():
         for p, n in data['companies'].get(code, {}).get('periods', {}).items():
             column = r['original'].get(p) if p in r['original'] else {f: v[r['periods'].index(p)] for f, v in r['values'].items()} if p in r['periods'] else None
+            lifted = (r.get('yearLifted') or {}).get('to') == p       # its year-ago column is this notice's comparative
+            before = statement_basis.year_before(p)
+            if lifted and before in r['periods'] and (r['values'].get(field) or [None] * len(r['periods']))[r['periods'].index(before)] is None:
+                column = {'comparative': True}
             if column and column.get(field) is None and len(n['v']) <= at:
                 jobs.append((code, p, n))
     batch, added = jobs[:limit], 0

@@ -139,6 +139,38 @@ def correct_income(raw, notices):
     return fixed
 
 
+def lift_year(raw, notices, cpi):
+    """A new listing's 2025/12 column whose income stands in older money than its balance sheet, put right in place.
+
+    İş Yatırım replaces the balance sheet with the comparative of the newest report (2026/9 money) and leaves the income and
+    cash lines as the prospectus printed them (2026/3 or 2026/6 money): VEYAS's profit reads 2,967 beside a balance sheet
+    that holds 3,352 for the same year. The two differ by exactly the CPI change between those months, which also shows that
+    the company restates. Returns (month of the income lines, report whose money the column now has, factor), else None."""
+    table = raw.get('2025/12') or {}
+    shown, own = table.get('netIncome'), table.get('periodEarnings')
+    if '2025/12' in notices or not _num(shown) or not _num(own) or min(abs(shown), abs(own)) < 5:
+        return None
+    for report in ('2026/9', '2026/6'):
+        beside = notices.get(report, {}).get('c', {})
+        if not (near(table.get('assets'), beside.get('assets'), 1e-4) and near(own, beside.get('periodEarnings'), 1e-4)):
+            continue
+        for start in ('2026/3', '2026/6'):
+            f = cpi.factor(start, report) if key(start) < key(report) else None
+            if f and near(own / shown, f, 5e-4):
+                table.update({k: round(v * f, 3) for k, v in table.items() if k not in STOCKS and _num(v)})
+                return start, report, round(f, 5)
+    return None
+
+
+def current_quarter(raw, filed, report, cpi):
+    """Did the filer put this year's last quarter under the heading of last year's nine months? CITAS's report of 2026/9 has
+    the two columns swapped: 2,528.6 = 8,089.0 - 5,267.0 x 1.0557, its nine months less its half year."""
+    half = raw.get(f'{report[:4]}/{int(report[5:]) - 3}', {})
+    f = cpi.factor(f'{report[:4]}/{int(report[5:]) - 3}', report)
+    return bool(f) and all(_num(half.get(k)) and _num(filed['v'].get(k)) and near(filed['c'].get(k), filed['v'][k] - half[k] * f, 2e-3)
+                           for k in ('revenue', 'netIncome'))
+
+
 def free_cash(values):
     """Cash from operations less net capital expenditure (`capex` is negative and net of disposals), None when one is missing.
 
@@ -230,9 +262,26 @@ def merge(filed, table, same_scope):
     return {**extra, **filed}
 
 
-def industrial(raw, notices, cpi, off_calendar, late, filed_year_end=None):
+def industrial(raw, notices, cpi, off_calendar, late, filed_year_end=None, lifted=None):
     """Columns as filed, their purchasing power and the mode of one Seri XI No:29 issuer.
-    `late`: periods added after the first collection (statement-update.py), whose year-ago column was not replaced."""
+    `late`: periods added after the first collection (statement-update.py), whose year-ago column was not replaced.
+    `lifted`: what lift_year() returned."""
+    if lifted:
+        # 2025/12 is in the report's money throughout; the money of the older prospectus years is not known.
+        _, report, _ = lifted
+        cols = {p: scale(t, cpi.factor(p, report)) if p == '2025/12' else dict(t) for p, t in raw.items()}
+        power = {p: p if key(p) >= key('2025/12') else None for p in raw}
+        cols.update({p: merge(notices[p]['v'], raw[p], True) for p in raw if notices.get(p, {}).get('v')})
+        before = year_before(report)
+        # A line the comparative leaves out is zero where the table has zero both for the year and for this report.
+        zeros = {f: 0.0 for f in ('marketingExpense', 'adminExpense', 'rdExpense', 'financeRevenue')
+                 if raw['2025/12'].get(f) == 0 and raw.get(report, {}).get(f) == 0}
+        flows = {f: v for f, v in {**zeros, **notices[report]['c']}.items() if f not in STOCKS}
+        if abs(flows.get('depreciation') or 0) > abs(raw['2025/12'].get('depreciation') or 0):
+            flows.pop('depreciation', None)        # nine months above the whole year (SARAE 2.5 times): another line
+        if before not in raw and flows and not current_quarter(raw, notices[report], report, cpi):   # the report's own year-ago income, for the last twelve months
+            cols[before], power[before] = scale(flows, cpi.factor(before, report)), before
+        return 'tms29', cols, power, {p: 'kap' for p in raw if notices.get(p, {}).get('v')}
     if off_calendar:
         # Flagged from late filing dates. The label is a calendar year after all when the table's own
         # rescaling of 2025/12 is exactly the CPI change since December.
@@ -324,8 +373,13 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
             else:
                 mode, cols, power, source = 'unknown', raw, {p: p for p in raw}, {}
         elif record['group'] == 'XI_29':
+            lifted = None if code in off else lift_year(raw, notices, cpi)
+            if lifted:
+                entry['yearLifted'] = dict(zip(('from', 'to', 'factor'), lifted))
+                if current_quarter(raw, notices[lifted[1]], lifted[1], cpi):
+                    entry['yearLifted']['swapped'] = True   # the page says why there are no last twelve months
             mode, cols, power, source = industrial(raw, notices, cpi, code in off, late,
-                                                   ((summary or {}).get(f'{code}:2026/9') or {}).get('previous', {}).get('assets'))
+                                                   ((summary or {}).get(f'{code}:2026/9') or {}).get('previous', {}).get('assets'), lifted)
         else:
             mode, cols, power, source = 'nominal', raw, {p: p for p in raw}, {}
         if any('fcf' in c for c in cols.values()):
@@ -536,7 +590,8 @@ def multiples(record, quote, cap):
         return {'pe': pe, 'pb': pb}
     trailing = trailing_net_income(record)
     own = record.get('origin') == 'kap'
-    inflated = record['group'] == 'XI_29' and record['mode'] == 'nominal'
+    # The source adds a new listing's year in March money to nine months in September money (VEYAS 18.5 against 16.1).
+    inflated = record['group'] == 'XI_29' and record['mode'] == 'nominal' or bool(record.get('yearLifted'))
     out = {'pe': None if own or inflated else pe, 'pb': None if own else pb}
     if own and cap:
         equity = (record['values'].get('parentEquity') or record['values'].get('equity') or [None])[-1]
