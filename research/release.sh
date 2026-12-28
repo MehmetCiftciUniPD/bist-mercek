@@ -37,6 +37,8 @@ node tests/frontend/prochart.test.cjs
 node tests/frontend/workspace.test.cjs
 node tests/frontend/marketstrip.test.cjs
 node tests/frontend/columns.test.cjs
+node tests/frontend/lazylist.test.cjs
+node tests/frontend/urlstate.test.cjs
 node tests/frontend/statements.test.cjs
 node tests/frontend/palette.test.cjs
 node tests/frontend/heatmap.test.cjs

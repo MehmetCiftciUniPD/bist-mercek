@@ -78,7 +78,7 @@
     if (typeof raw === 'string') { try { x = JSON.parse(raw); } catch { x = null; } }
     x = x && typeof x === 'object' ? x : {};
     const preset = PRESETS.some(p => p[0] === x.preset) ? x.preset : 'genel';
-    const custom = Array.isArray(x.custom) ? [...new Set(x.custom.filter(k => typeof k === 'string' && META[k] && !FIXED.includes(k)))] : [];
+    const custom = Array.isArray(x.custom) ? [...new Set(x.custom.filter(k => typeof k === 'string' && Object.hasOwn(META, k) && !FIXED.includes(k)))] : [];
     return { preset, custom };
   }
   // Ordered column keys for a view.

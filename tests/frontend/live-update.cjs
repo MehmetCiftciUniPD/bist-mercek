@@ -37,8 +37,8 @@ module.exports = async (browser, BASE, fail) => {
   const st = await p.evaluate(() => ({ kept: window.__box.isConnected, lane: window.__lane.isConnected, typed: document.getElementById('alarmPrice').value, at: window.__list.scrollTop,
     days: [...document.querySelectorAll('#priceBox .seg button')].some(b => b.dataset.span === 'g'),
     row: document.querySelector('#register tr[data-c="THYAO"]').innerText, tape: document.querySelector('#tape a[href="#THYAO"]')?.innerText || '' }));
-  const now = await quote(), want = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(px.THYAO * 1.02);
-  // The page writes 344 for 344,00 (N2): same format here, and the whole number only, so 344 does not match 344,50.
+  const now = await quote(), want = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(px.THYAO * 1.02);
+  // The whole number only, so 344,00 does not match 1.344,00.
   const shows = t => new RegExp(`(^|[^\\d.,])${want.replace(/[.]/g, '\\.')}(?![\\d]|[.,]\\d)`).test(t);
   if (now === before || !shows(now)) fail(`live prices: company file did not follow the poll ("${now}", want ${want})`);
   if (!shows(st.row)) fail(`live prices: list row did not follow the poll ("${st.row.slice(0, 90)}", want ${want})`);

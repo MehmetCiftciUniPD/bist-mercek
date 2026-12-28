@@ -89,7 +89,7 @@
     if (!cells.length) return '';
     const note = (daily && !weekly ? 'Günün değişimi, önceki kapanışa göre; kaynak TradingView (gecikmeli, ~15 dk).'
       : daily && weekly ? `Günün değişimi (TradingView, gecikmeli); ${weekOnly.map(esc).join(', ')} haftalık (Yahoo Finance).`
-      : `Haftalık kapanış${newest === null ? '' : `, ${dayText(newest)}`}; kaynak Yahoo Finance haftalık kapanış.`)
+      : `Haftalık kapanış${newest === null ? '' : `, ${dayText(newest)}`}; kaynak Yahoo Finance; anlık değil.`)
       + (missing.length ? `<span class="mmiss"> Henüz verisi gelmeyenler: ${missing.map(esc).join(', ')}.</span>` : '');
     const more = `Günün değişimi önceki kapanışa göre, haftalık olan önceki haftanın kapanışına göre; çizgiler son ${SPARK_WEEKS} hafta. Yeşil yükseliş, kırmızı düşüş; çizginin rengi çizilen dönemin tamamına bakar. Renk iyi ya da kötü demek değildir.`;
     return `<ul class="mlist" tabindex="0" aria-label="Piyasa şeridi">${cells.join('')}</ul><p class="mnote" title="${esc(more)}">${note}</p>`;

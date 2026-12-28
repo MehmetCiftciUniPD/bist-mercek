@@ -1840,5 +1840,11 @@ Financial and statistical correctness first (master prompt §27); states use §2
 ## 2026-12-28 (night): critic's round, no new features
 Fixed: wrong or misleading figures (weekly chips, 52-week range, breadth, broker without a name, TradingView range, ABD "null"
 lines, "−%5 küçüldü"), link labels, UTC times, number format, phone timeline, statements opening on 2020, undo for a deleted
-trade, 16px inputs on touch screens, skip links, theme colour. Open suggestions: the open company tab and list filters are not
-in the address (cannot be shared as a link); the BIST list builds ~29,000 elements at once; ABD sub-industry names are English.
+trade, 16px inputs on touch screens, skip links, theme colour. The three open suggestions were done the same night (below).
+
+## 2026-12-28 (night, 2): faster list, views as links, Turkish sub-industries
+- `lazylist.js` (both sites): rows are built as the reader reaches them. BIST on a phone slowed 4x: blocking 1.3 s -> 0.8 s before
+  the hidden first file was dropped too, sorting 260 -> 90 ms, 28,600 -> 5,900 elements. The browser's own page search
+  (Ctrl+F) sees only the built rows; the list's search box covers all.
+- `urlstate.js` (both sites): `?filtre=&sektor=&gorunum=&sutun=&sira=&ara=` and `#THYAO/skor`; ABD also `?sekme=`.
+- ABD `research/industries_tr.py`: a new sub-industry name shows in English and `site.py` prints it.

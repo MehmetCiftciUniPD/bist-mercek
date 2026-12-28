@@ -908,6 +908,8 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="workspace.js"></script>
 <script src="marketstrip.js"></script>
 <script src="columns.js"></script>
+<script src="lazylist.js"></script>
+<script src="urlstate.js"></script>
 <script src="statements.js"></script>
 <script src="palette.js"></script>
 <script src="heatmap.js"></script>
@@ -2579,7 +2581,7 @@ async function renderSignals() {
 }
 function showView(v, fromLink) {
   if (!fromLink && v !== 'list' && location.hash !== '#/' + VIEW_SLUG[v]) history.pushState(null, '', '#/' + VIEW_SLUG[v]);
-  if (!fromLink && v === 'list' && location.hash.startsWith('#/')) history.pushState(null, '', location.pathname + location.search);
+  if (!fromLink && v === 'list' && location.hash.startsWith('#/')) history.pushState(null, '', location.pathname + location.search + (selected && window.innerWidth >= 1180 ? UrlState.hash(selected.c, TAB_SLUG[state.tab]) : ''));
   state.view = v;
   document.body.classList.toggle('v-list', v === 'list');
   document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
@@ -2971,8 +2973,6 @@ function visible() {
   return list;
 }
 
-// The first rows render at once and the rest in chunks after the first paint, so the list is usable sooner
-// on slow phones. A newer render (typing in the search box) cancels the pending chunks.
 // Price line column (pspk): weekly closes from prices/<code>.json, fetched only when a row comes near the screen,
 // then kept (PSK). No series or fewer than 8 weeks: a dash. Drawn like the market strip's lines.
 const PSK = {};
@@ -3000,10 +3000,11 @@ function pskObserve(fresh) {
   if (!pskIO) pskIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { pskIO.unobserve(e.target); pskLoad(e.target.dataset.psk); } }, { rootMargin: '300px 0px' });
   for (const el of $('register').querySelectorAll('[data-psk]:empty')) pskIO.observe(el);
 }
-let REG_GEN = 0;
-const REG_FIRST = 120, REG_CHUNK = 160;
+// Rows are built as the reader reaches them (lazylist.js): the first screen at once, a spacer keeps the full height.
+let REG_LIST = [], REG_LAZY = null;
 function renderRegister() {
-  const list = visible(), gen = ++REG_GEN;
+  const list = REG_LIST = visible();
+  REG_LAZY?.stop(); REG_LAZY = null;
   $('count').textContent = `${N0.format(list.length)} şirket`;
   // No daily change for any share (no delayed prices yet, no session since the last close): the column is left out.
   $('register').classList.toggle('no-chg', !rows.some(r => has(livePrice(r)?.chg ?? r.rt)));
@@ -3013,19 +3014,62 @@ function renderRegister() {
     `<th class="${thCls(c)}" data-k="${c.k}" title="${esc(c.title)}"${c.get ? ' tabindex="0"' : ''}${state.sort === c.k ? ` aria-sort="${state.dir < 0 ? 'descending' : 'ascending'}"` : ''}>${esc(c.label)}${state.sort === c.k ? (state.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('');
   const rowHtml = r => `<tr data-c="${esc(r.c)}" tabindex="0" aria-selected="${selected === r}">${cols.map(c => `<td${c.cls ? ` class="${c.cls}"` : ''}>${c.cell(r)}</td>`).join('')}</tr>`;
   $('register').innerHTML = list.length
-    ? `<table><thead><tr>${head}</tr></thead><tbody>${list.slice(0, REG_FIRST).map(rowHtml).join('')}</tbody></table>`
+    ? `<table><thead><tr>${head}</tr></thead><tbody></tbody></table>`
     : '<div class="empty">Bu aramaya uyan şirket yok. Filtreleri gevşetin.</div>';
   pskObserve(true);
-  let at = REG_FIRST;
-  const more = () => {
-    if (gen !== REG_GEN || at >= list.length) return;
-    $('register').querySelector('tbody')?.insertAdjacentHTML('beforeend', list.slice(at, at + REG_CHUNK).map(rowHtml).join(''));
-    at += REG_CHUNK;
-    pskObserve(false);
-    setTimeout(more, 0);
-  };
-  if (list.length > REG_FIRST) requestAnimationFrame(() => setTimeout(more, 0));
+  if (list.length) {
+    const table = $('register').querySelector('table'), body = table.tBodies[0];
+    REG_LAZY = LazyList.mount({ box: $('register'), table, count: list.length,
+      add: (from, to) => { body.insertAdjacentHTML('beforeend', list.slice(from, to).map(rowHtml).join('')); pskObserve(false); } });
+    REG_LAZY.fill();
+  }
+  syncUrl();
 }
+// The row of a company in the list, built first when the reader has not come that far yet.
+function rowOf(code) {
+  const i = REG_LIST.findIndex(r => r.c === code); if (i < 0) return null;
+  REG_LAZY?.ensure(i);
+  return $('register').querySelector(`tr[data-c="${CSS.escape(code)}"]`);
+}
+
+// --- The view in the address (urlstate.js) --------------------------------
+// Filters, sector, column view, sort and search go into the query, the open company and its tab into the hash.
+const TAB_SLUG = { ozet: '', file: 'tablolar', score: 'skor', deger: 'degerleme', quant: 'quant', kap: 'kap', zaman: 'zaman', inst: 'kurumlar', smc: 'smart-money', risk: 'risk' };
+let urlReady = false, urlTimer = 0, wantTab = '';   // wantTab: the link's tab, until its data has come
+function syncUrl() {
+  if (!urlReady || state.view !== 'list') return;
+  clearTimeout(urlTimer);
+  urlTimer = setTimeout(() => {   // typing: one address, not one per letter
+    if (state.view !== 'list') return;
+    const usual = state.sort === Columns.defaultSort(COLVIEW) && state.dir === Columns.sortDir(state.sort);
+    const q = UrlState.query({ filtre: [...state.screens].filter(k => k !== 'all'), sektor: state.sector, gorunum: COLVIEW.preset === 'genel' ? '' : COLVIEW.preset,
+      sutun: COLVIEW.preset === 'ozel' ? COLVIEW.custom : [], sira: usual ? '' : UrlState.sortText(state.sort, state.dir), ara: state.q.trim() }, location.search);
+    if (q !== location.search) history.replaceState(null, '', location.pathname + q + location.hash);
+  }, 300);
+}
+// Before the first list: what the link says. A filter that no longer exists is reported, never silently dropped.
+function readUrl() {
+  const s = location.search, ids = UrlState.list(s, 'filtre'), known = ids.filter(k => SCREENS.some(x => x[0] === k));
+  if (known.length) state.screens = new Set(known);
+  const sector = UrlState.read(s, 'sektor'); if (sector && rows.some(r => r.s === sector)) { state.sector = sector; $('sector').value = sector; }
+  const view = UrlState.read(s, 'gorunum');
+  if (Columns.PRESETS.some(p => p[0] === view)) {   // the reader's own stored view is not overwritten by a link
+    const custom = UrlState.list(s, 'sutun');
+    COLVIEW = Columns.readView({ preset: view, custom: view === 'ozel' && custom.length ? custom : COLVIEW.custom }); renderColPick();
+    state.sort = Columns.defaultSort(COLVIEW); state.dir = Columns.sortDir(state.sort);
+  }
+  const sort = UrlState.readSort(UrlState.read(s, 'sira')); if (sort && COLDEF[sort.key]?.[0]) { state.sort = sort.key; state.dir = sort.dir; }
+  const q = UrlState.read(s, 'ara'); if (q) { state.q = q; $('q').value = q; }
+  urlReady = true;
+  if (known.length < ids.length) toast(`Bağlantıdaki ${ids.length - known.length} filtre artık yok; liste onlarsız gösteriliyor.`);
+}
+function syncHash() {
+  if (!selected) return;
+  const h = UrlState.hash(selected.c, TAB_SLUG[state.tab]);
+  if (location.hash !== h) history.replaceState(null, '', location.pathname + location.search + h);
+}
+// The reader picked a tab: it wins over the link's, and the address follows.
+function pickTab(k) { wantTab = ''; state.tab = k; showTab(); syncHash(); }
 
 const FIELDS = [
   ['assets', 'Toplam varlıklar'], ['currentAssets', 'Dönen varlıklar'], ['noncurrentAssets', 'Duran varlıklar'], ['cash', 'Nakit ve benzerleri'],
@@ -3110,7 +3154,7 @@ function renderFile(r) {
   if (r.co && !r.full && !r.detailFailed) {
     loadDetail(r).then(ok => {
       if (!ok) r.detailFailed = true;
-      if (selected === r) { const t = state.tab; renderFile(r); state.tab = t; showTab(); }
+      if (selected === r) { const t = wantTab || state.tab; wantTab = ''; renderFile(r); state.tab = t; showTab(); }
       r.detailFailed = false;
     });
   }
@@ -3129,6 +3173,7 @@ function renderFile(r) {
   const TL = timelineHtml(r);
   const TABS = [['ozet', 'Özet'], ['file', 'Mali tablolar'], ['score', 'Skor kartı'], ['deger', 'Değerleme'], ['quant', 'Quant', quantPanel], ['kap', 'KAP olayları', kapPanel], ['zaman', 'Zaman tüneli', TL],
     ['inst', 'Kurumlar', instPanel], ['smc', 'Smart money'], ['risk', 'Risk', riskPanel]].filter(t => t.length < 3 || t[2]);
+  if (wantTab && TABS.some(t => t[0] === wantTab)) state.tab = wantTab;
   if (!TABS.some(t => t[0] === state.tab)) state.tab = 'ozet';
   // Compact identity for the sticky tab bar (workspace.js idLine), shown once the header has scrolled away.
   const idq = idQuote(r, lp);
@@ -3302,7 +3347,14 @@ function applyLive(d) {
   if (news) {
     // The first prices draw everything; later ones only touch what shows a price, so a poll every 20 s does not
     // move the list, restart the ticker or rebuild the open company file (chart, typed alarm).
-    if (was) { keepFocus($('fpanel'), syncChips); patchRegister(); patchTape(); } else { renderScreens(); syncChips(); renderRegister(); renderTape(); }
+    if (was) { keepFocus($('fpanel'), syncChips); patchRegister(); patchTape(); } else {   // the first prices: a reader who has already scrolled stays there
+      const at = ['register', 'main'].map(id => [$(id), $(id).scrollTop]);
+      const on = document.activeElement?.closest?.('#register tr[data-c]')?.dataset.c;
+      renderScreens(); syncChips(); renderRegister(); renderTape();
+      if (on) rowOf(on)?.focus({ preventScroll: true });
+      for (const [e, y] of at) e.scrollTop = y;
+      REG_LAZY?.fill();
+    }
     renderPulse(); renderStrip(); benchGet().then(renderIdx);
     if (state.view === 'sectors') keepFocus($('viewSectors'), renderSectors);
     if (state.view === 'watch') keepFocus($('viewWatch'), renderWatch);
@@ -3323,7 +3375,7 @@ function keepFocus(box, draw) {
 // a filter that uses the price) only while the list is at its top and nobody is in it.
 function patchRegister() {
   const box = $('register'), trs = [...box.querySelectorAll('tbody tr')], cols = activeCols();
-  const list = visible(), same = trs.length === list.length && trs.every((tr, i) => tr.dataset.c === list[i].c);
+  const list = visible(), same = REG_LIST.length === list.length && list.every((r, i) => r === REG_LIST[i]);
   const top = [box, ...(function* () { for (let e = box.parentElement; e; e = e.parentElement) yield e; })()].every(e => e.scrollTop < 8);
   if (!same && top && !box.contains(document.activeElement)) { renderRegister(); return; }
   const by = new Map(rows.map(r => [r.c, r])), live = cols.map((c, i) => [c, i]).filter(([c]) => c.k === 'px' || c.k === 'chg');
@@ -3988,18 +4040,19 @@ async function analyze(r) {
 }
 
 // --- Selection, routing, events -------------------------------------------
-function select(r, fromHash) {
+function select(r, fromHash, tab) {
   selected = r;
+  wantTab = tab || '';
   renderFile(r);
   document.body.classList.add('open');
   if (WS) { WS.opened(); fPos(); }
   document.querySelectorAll('#register tr[aria-selected]').forEach(tr => tr.setAttribute('aria-selected', tr.dataset.c === r.c));
-  if (!fromHash && location.hash.slice(1) !== r.c) history.replaceState(null, '', '#' + r.c);
+  if (!fromHash) syncHash();
 }
 function closeFile() { document.body.classList.remove('open'); }
 // Workspace modes (workspace.js). Wide screens only; below 1180 px the file opens over the list as before.
 const WS_STORE = { getItem: k => { try { return localStorage.getItem(k); } catch { return null; } }, setItem: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
-const shownCodes = () => [...$('register').querySelectorAll('tr[data-c]')].map(tr => tr.dataset.c);
+const shownCodes = () => REG_LIST.map(r => r.c);
 function fPos() {
   const list = shownCodes(), i = selected ? list.indexOf(selected.c) : -1;
   $('fPos').innerHTML = selected ? `<b>${esc(selected.c)}</b> ${i >= 0 ? `${i + 1} / ${list.length}` : 'listede değil'}` : '';
@@ -4022,8 +4075,8 @@ function fromHash() {
   }
   if (state.view !== 'list' && location.hash.length > 1) showView('list', true);
   if (location.hash.length <= 1 && state.view !== 'list') { showView('list', true); return; }
-  const r = rows.find(x => x.c === location.hash.slice(1).toUpperCase());
-  if (r) select(r, true);
+  const h = UrlState.readHash(location.hash), r = h && rows.find(x => x.c === h.code.toUpperCase());
+  if (r) select(r, true, h.tab ? Object.keys(TAB_SLUG).find(k => TAB_SLUG[k] === h.tab) : 'ozet');
 }
 
 $('register').addEventListener('click', e => {
@@ -4037,10 +4090,10 @@ $('register').addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' ') { const t = e.target.closest('tr[data-c], th[data-k]'); if (t) { e.preventDefault(); t.click(); } return; }
   // ↑/↓ move between rows, Home/End to the ends (rows are focusable; Enter opens).
   const tr = e.target.closest?.('tr[data-c]'); if (!tr || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
-  const all = tr.parentElement.querySelectorAll('tr[data-c]');
-  const next = e.key === 'Home' ? all[0] : e.key === 'End' ? all[all.length - 1] : e.key === 'ArrowDown' ? tr.nextElementSibling : tr.previousElementSibling;
+  const at = REG_LIST.findIndex(r => r.c === tr.dataset.c), to = { Home: 0, End: REG_LIST.length - 1, ArrowDown: at + 1, ArrowUp: at - 1 }[e.key];
+  const next = REG_LIST[to] && rowOf(REG_LIST[to].c);
   e.preventDefault();
-  if (next?.matches('tr[data-c]')) { next.focus(); next.scrollIntoView({ block: 'nearest' }); }
+  if (next) { next.focus(); next.scrollIntoView({ block: 'nearest' }); }
   else if (e.key === 'ArrowUp') $('q').focus();
 });
 $('q').addEventListener('keydown', e => {
@@ -4080,7 +4133,7 @@ $('file').addEventListener('click', e => {
   if (e.target.id === 'back') closeFile();
   if (e.target.id === 'aiBtn' && selected) analyze(selected);
   const tab = e.target.closest('.tab');
-  if (tab) { state.tab = tab.dataset.tab; showTab(); }
+  if (tab) pickTab(tab.dataset.tab);
   const mon = e.target.closest('[data-money]');
   if (mon && selected) {
     moneyMode = mon.dataset.money; store.set('mercek.money', moneyMode);
@@ -4099,7 +4152,7 @@ $('file').addEventListener('click', e => {
   }
   const go = e.target.closest('[data-snap-tab]');
   if (go) {
-    state.tab = go.dataset.snapTab; showTab();
+    pickTab(go.dataset.snapTab);
     const t = document.getElementById('tabBtn-' + state.tab);
     if (t) { t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' }); }
   }
@@ -4110,7 +4163,7 @@ $('file').addEventListener('keydown', e => {
   const tab = e.target.closest?.('.tab'); if (!tab || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
   const all = [...document.querySelectorAll('#file .tab')], i = all.indexOf(tab);
   const next = e.key === 'Home' ? all[0] : e.key === 'End' ? all[all.length - 1] : all[(i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length];
-  e.preventDefault(); state.tab = next.dataset.tab; showTab(); next.focus();
+  e.preventDefault(); pickTab(next.dataset.tab); next.focus();
 });
 let tip = null;
 $('file').addEventListener('pointermove', e => {
@@ -4207,7 +4260,7 @@ window.addEventListener('keydown', e => {
   // Back to the company's row when the file closes, so the list keeps the place.
   const inFile = $('file').contains(document.activeElement);
   closeFile(); setMenu(false);
-  if (inFile && selected) $('register').querySelector(`tr[data-c="${CSS.escape(selected.c)}"]`)?.focus();
+  if (inFile && selected) rowOf(selected.c)?.focus();
 });
 
 // Command palette (palette.js): Ctrl/⌘+K opens one box for companies, sections, column views, filters and commands.
@@ -4237,7 +4290,7 @@ function palBuild() {
   for (const r of rows || [])
     out.push({ kind: 'co', id: 'co:' + r.c, code: r.c, label: r.sn || r.n || '', hint: r.s || '', keys: `${(r.alt || []).join(' ')} ${r.sn ? r.n : ''}`, run: () => {
       openCode(r.c);
-      const tr = $('register').querySelector(`tr[data-c="${CSS.escape(r.c)}"]`);
+      const tr = rowOf(r.c);
       if (tr) { tr.focus({ preventScroll: true }); tr.scrollIntoView({ block: 'nearest' }); }
     } });
   return out;
@@ -4309,8 +4362,10 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
     for (const x of data.meta.sig) { const set = new Set(rowCodes(x.m)); SCREENS.push(['sig_' + x.id, x.name, r => set.has(r.c)]); }
     FILTER_GROUPS.splice(FILTER_GROUPS.findIndex(g => g[0] === 'Risk ve uyarılar'), 0, ['İndikatör işaretleri', data.meta.sig.map(x => 'sig_' + x.id)]);
   }
+  readUrl();
   renderScreens();
   renderSaved();
+  syncChips();
   const m = data.meta;
   const H = m.health;
   if (H) {
@@ -4324,10 +4379,13 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
   startLiveAgent();
   setInterval(loadLive, 5 * 60 * 1000);
   if (location.hash.length > 1) fromHash();
-  if (!selected) {   // open the largest company so the desk is never empty on wide screens
-    const first = visible()[0];
-    if (first) { selected = first; renderFile(first); renderRegister(); }
-  }
+  // Open the first company so the desk is never empty on wide screens; narrow ones do not show it, so it is not drawn
+  // there until the window becomes wide.
+  const wideMq = window.matchMedia('(min-width: 1180px)'), openFirst = () => {
+    if (selected || !wideMq.matches || !REG_LIST.length) return;
+    selected = REG_LIST[0]; renderFile(selected); rowOf(selected.c)?.setAttribute('aria-selected', 'true');
+  };
+  openFirst(); wideMq.addEventListener('change', openFirst);
 }).catch(() => { $('register').innerHTML = '<div class="empty">Veri dosyası yüklenemedi. Sayfayı yenileyin.</div>'; $('facts').innerHTML = ''; $('viewList').removeAttribute('data-boot'); });
 })();
 </script>

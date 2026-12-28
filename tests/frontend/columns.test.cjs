@@ -69,4 +69,6 @@ assert.equal(hp.parts[1].split(' ')[0].split(',')[0], String(+(11 / 19 * 72).toF
 assert.equal(C.linePaths(null, 72, 18), null);
 assert.equal(C.priceLine(null, 0), null); assert.equal(C.priceLine({ d: [1], c: [] }, 0), null);
 assert.equal(C.defaultSort({ preset: 'teknik' }), 'wk');
+// Column names now also come from links (?sutun=): a name every object has is not a column.
+same(C.readView({ preset: 'ozel', custom: ['constructor', '__proto__', 'pe'] }).custom, ['pe']);
 console.log('columns tests passed');

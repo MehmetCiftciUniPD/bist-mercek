@@ -980,3 +980,10 @@ Not merged to `main` and not published to Sites.
 - Numbers go through `nf` (minus is U+2212, so never put its output in a number input), `sPct`/`pct` (fixed decimals), `PX` (prices).
 - ABD: use `put(el, …)`, never `replaceChildren` with a part that may be null (the browser prints "null").
 - One theme choice for all pages: localStorage `mercek.theme`.
+
+## 2026-12-28: list rows are lazy and the address holds the view
+- Never read the company list from the DOM: `REG_LIST` is the shown order, `rowOf(code)` builds the row if needed.
+- The reader's tab choice goes through `pickTab(k)`; a new list setting belongs in `syncUrl` and `readUrl`. Nothing personal
+  goes into the address. A filter id in a link that no longer exists is reported with a toast.
+- The service worker keys page visits without the query, so each filter combination is not a new cached copy.
+- `overflow-anchor: none` on the spacer row is needed: the browser otherwise holds on to it and the list runs to its end.

@@ -28,6 +28,20 @@ function smcFixture() {
     await p.waitForSelector('#register tbody tr', { timeout: 20000 });
     const rows = await p.locator('#register tbody tr').count();
     if (rows < 50) fail(`${name}: only ${rows} list rows`);
+    // Rows are built as the reader reaches them (lazylist.js): few at first, every one of them by the end of the list.
+    const all = await p.evaluate(() => Number(document.getElementById('count').textContent.replace(/\D/g, '')));
+    if (rows > 250) fail(`${name}: ${rows} rows built at once`);
+    if (await p.getAttribute('#register table', 'aria-rowcount') !== String(all + 1)) fail(`${name}: the table does not say how many rows it has`);
+    await p.locator('#register tbody tr').first().focus();
+    await p.keyboard.press('End');
+    if (await p.locator('#register tbody tr').count() !== all || !await p.evaluate(() => document.activeElement === document.querySelector('#register tbody').lastElementChild)) fail(`${name}: End did not reach the last of ${all} rows`);
+    await p.reload();
+    await p.waitForSelector('#register tbody tr', { timeout: 20000 });
+    await p.evaluate(() => { const r = document.getElementById('register'); (r.scrollHeight > r.clientHeight + 1 ? r : document.getElementById('main')).scrollTo({ top: 1e6, behavior: 'instant' }); });
+    await p.waitForTimeout(500);
+    if (await p.locator('#register tbody tr').count() !== all) fail(`${name}: scrolling to the end did not build every row`);
+    await p.reload();
+    await p.waitForSelector('#register tbody tr', { timeout: 20000 });
     const sw = await p.evaluate(() => document.documentElement.scrollWidth);
     if (sw > vp.width) fail(`${name}: page scrolls sideways (${sw}px)`);
     // Market strip (marketstrip.js): weekly closes said to be weekly and not real-time, breadth adds up to the list.
@@ -216,6 +230,7 @@ function smcFixture() {
     // Chart with drawing tools on the daily bars (synthetic smc file: a local build has no smc/ files)
     await p.route('**/smc/THYAO.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(smcFixture()) }));
     await p.route('**/intraday/THYAO.json', r => r.fulfill({ status: 404, body: '' }));
+    await p.click('#file .tab[data-tab="ozet"]');   // the address keeps the open tab over a reload
     await p.reload();
     try {
       // The chart builds itself when it scrolls into view (no button); the five-year weekly line comes first.
@@ -385,6 +400,32 @@ function smcFixture() {
   await Promise.all([main(['desktop', { width: 1440, height: 900 }]), main(['phone', { width: 390, height: 844 }]), offline(),
     require('./live-update.cjs')(b, BASE, fail),   // a session with the live price agent
     education(['education desktop', { width: 1440, height: 900 }]).then(() => education(['education phone', { width: 390, height: 844 }]))]);
+  // Links (urlstate.js): filters, column view, sort and search in the query, company and tab in the hash.
+  {
+    const q = await b.newPage({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+    q.on('pageerror', e => fail(`link: page error ${e.message}`));
+    const ready = () => q.waitForSelector('#register tbody tr, #register .empty', { timeout: 20000 });
+    await q.goto(BASE + '/?filtre=bb&gorunum=temel&sira=pe#THYAO/skor'); await ready(); await q.waitForTimeout(1500);
+    const got = await q.evaluate(() => ({ n: document.getElementById('count').textContent, tags: document.getElementById('ftags').textContent, view: document.getElementById('colView').value,
+      sort: document.querySelector('#register th[aria-sort]')?.dataset.k + document.querySelector('#register th[aria-sort]')?.getAttribute('aria-sort'), tab: document.querySelector('#file .tab[aria-selected=true]')?.dataset.tab,
+      co: /THY/.test(document.getElementById('file').innerText), own: localStorage.getItem('mercek.cols.v1') }));
+    if (got.n.startsWith('607') || !got.tags || got.view !== 'temel' || got.sort !== 'peascending' || got.tab !== 'score' || !got.co || got.own) fail(`link: opened as ${JSON.stringify(got)}`);
+    await q.click('#file .tab[data-tab="file"]');
+    if (!q.url().endsWith('#THYAO/tablolar')) fail(`link: a tab is not in the address (${q.url()})`);
+    await q.fill('#q', 'yatırım'); await q.waitForTimeout(500);
+    const url = new URL(q.url());
+    if (url.searchParams.get('ara') !== 'yatırım' || url.searchParams.get('filtre') !== 'bb' || url.hash !== '#THYAO/tablolar') fail(`link: address after a search is ${q.url()}`);
+    const before = await q.textContent('#count');
+    await q.reload(); await ready();
+    if (await q.textContent('#count') !== before || await q.inputValue('#q') !== 'yatırım') fail('link: a reload lost the list');
+    await q.goto(BASE + '/?gorunum=ozel&sutun=constructor&sira=constructor&ara=%E0'); await ready();
+    if (/yüklenemedi/.test(await q.textContent('#register'))) fail('link: a broken link breaks the list');
+    await q.goto(BASE + '/?filtre=yokboyle'); await ready();
+    if (!/filtre artık yok/.test(await q.locator('.toast').innerText().catch(() => ''))) fail('link: an unknown filter was dropped without a word');
+    await q.waitForTimeout(500);
+    if (new URL(q.url()).search) fail(`link: the plain list has a query (${q.url()})`);
+    await q.close();
+  }
   // Accessibility (axe-core): every view on desktop (light) and the main ones on a phone (dark).
   // Serious and critical violations fail; moderate and minor ones are printed. Skipped when axe-core is absent.
   if (axeSrc) {
