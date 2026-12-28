@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-28T13:16+03:00",
+ "generatedAt": "2026-12-28T23:22+03:00",
  "asOf": "2026-12-28",
  "sources": [
   "fonoloji.com SPK tasfiye listesi (fon portföy raporları)"
@@ -15,9 +15,9 @@
   "Fonların portföy raporlarına dayanan tahmini lotlar; rapor dönemi reports alanındadır."
  ],
  "source": "https://fonoloji.com/spk-tasfiye",
- "sourceUpdated": "28 Aralık 2026 13:16",
+ "sourceUpdated": "28 Aralık 2026 23:00",
  "reports": "09/2026 – 4 Eki 2026",
- "fetchedAt": "2026-12-28T13:16+03:00",
+ "fetchedAt": "2026-12-28T23:22+03:00",
  "note": "Fonların portföy raporlarına dayanan tahmini lotlar. 'capital' şirket sermayesindeki pay (%), 'floatRatio' fonların lotunun fiili dolaşımdaki paylara oranı (%, 100'ü geçebilir).",
  "companies": {
   "DAGI": {
@@ -26,7 +26,7 @@
    "funds": 1,
    "capital": 2.5,
    "floatRatio": 9.0,
-   "value": 46900000
+   "value": 46500000
   },
   "MERIT": {
    "name": "Merit Turizm Yatırım ve İşletme",
@@ -34,7 +34,7 @@
    "funds": 1,
    "capital": 0.51,
    "floatRatio": 1.9,
-   "value": 14900000
+   "value": 14600000
   },
   "KOCMT": {
    "name": "Koç Metalurji",
@@ -42,7 +42,7 @@
    "funds": 4,
    "capital": 0.4,
    "floatRatio": 1.9,
-   "value": 18900000
+   "value": 18100000
   },
   "PEKGY": {
    "name": "Peker Gayrimenkul Yatırım Ortaklığı",
@@ -50,7 +50,7 @@
    "funds": 1,
    "capital": 0.37,
    "floatRatio": 0.75,
-   "value": 14500000
+   "value": 14300000
   },
   "NETGL": {
    "name": "Net Global Endüstriyel Yatırımlar",
@@ -58,7 +58,7 @@
    "funds": 1,
    "capital": 0.2,
    "floatRatio": 0.91,
-   "value": 13500000
+   "value": 12900000
   },
   "IZENR": {
    "name": "İzdemir Enerji Elektrik Üretim",
@@ -66,7 +66,15 @@
    "funds": 1,
    "capital": 0.19,
    "floatRatio": 0.83,
-   "value": 14600000
+   "value": 14400000
+  },
+  "BIOEN": {
+   "name": "Biotrend Çevre ve Enerji Yatırımları",
+   "lots": 850000,
+   "funds": 1,
+   "capital": 0.17,
+   "floatRatio": 0.36,
+   "value": 10500000
   },
   "PGSUS": {
    "name": "Pegasus Hava Taşımacılığı",
@@ -74,7 +82,7 @@
    "funds": 1,
    "capital": 0.1,
    "floatRatio": 0.23,
-   "value": 84900000
+   "value": 84500000
   },
   "BIGEN": {
    "name": "Birleşim Grup Enerji Yatırımları",
@@ -82,7 +90,7 @@
    "funds": 1,
    "capital": 0.1,
    "floatRatio": 0.47,
-   "value": 14900000
+   "value": 13900000
   },
   "ULKER": {
    "name": "Ülker Bisküvi Sanayi",
@@ -90,7 +98,7 @@
    "funds": 1,
    "capital": 0.09,
    "floatRatio": 0.22,
-   "value": 20300000
+   "value": 20000000
   },
   "EKGYO": {
    "name": "Emlak Konut Gayrimenkul Yatırım Ortaklığı",
@@ -98,7 +106,7 @@
    "funds": 3,
    "capital": 0.07,
    "floatRatio": 0.14,
-   "value": 37500000
+   "value": 37700000
   },
   "SAHOL": {
    "name": "Hacı Ömer Sabancı Holding",
@@ -106,7 +114,7 @@
    "funds": 2,
    "capital": 0.06,
    "floatRatio": 0.11,
-   "value": 91300000
+   "value": 89400000
   },
   "PETKM": {
    "name": "Petkim Petrokimya Holding",
@@ -114,7 +122,7 @@
    "funds": 1,
    "capital": 0.06,
    "floatRatio": 0.15,
-   "value": 21000000
+   "value": 20600000
   },
   "KRDMD": {
    "name": "Kardemir Karabük Demir Çelik Sanayi ve Ticaret",
@@ -122,7 +130,7 @@
    "funds": 1,
    "capital": 0.06,
    "floatRatio": 0.07,
-   "value": 16000000
+   "value": 15700000
   },
   "YKBNK": {
    "name": "Yapı ve Kredi Bankası",
@@ -130,7 +138,7 @@
    "funds": 4,
    "capital": 0.04,
    "floatRatio": 0.1,
-   "value": 108700000
+   "value": 109500000
   },
   "TCELL": {
    "name": "Turkcell İletişim Hizmetleri",
@@ -138,7 +146,7 @@
    "funds": 2,
    "capital": 0.04,
    "floatRatio": 0.12,
-   "value": 75900000
+   "value": 76000000
   },
   "SELEC": {
    "name": "Selçuk Ecza Deposu Ticaret ve Sanayi",
@@ -146,7 +154,7 @@
    "funds": 1,
    "capital": 0.04,
    "floatRatio": 0.36,
-   "value": 33000000
+   "value": 32800000
   },
   "MGROS": {
    "name": "Migros Ticaret",
@@ -154,7 +162,7 @@
    "funds": 1,
    "capital": 0.04,
    "floatRatio": 0.08,
-   "value": 28200000
+   "value": 27900000
   },
   "ALARK": {
    "name": "Alarko Holding",
@@ -162,7 +170,7 @@
    "funds": 2,
    "capital": 0.04,
    "floatRatio": 0.11,
-   "value": 15900000
+   "value": 15800000
   },
   "AKBNK": {
    "name": "Akbank T.A.Ş.",
@@ -170,7 +178,7 @@
    "funds": 2,
    "capital": 0.03,
    "floatRatio": 0.05,
-   "value": 80300000
+   "value": 79300000
   },
   "TTKOM": {
    "name": "Türk Telekomünikasyon",
@@ -178,7 +186,7 @@
    "funds": 2,
    "capital": 0.03,
    "floatRatio": 0.2,
-   "value": 37600000
+   "value": 37200000
   },
   "SISE": {
    "name": "Türkiye Şişe ve Cam Fabrikaları",
@@ -186,7 +194,7 @@
    "funds": 2,
    "capital": 0.03,
    "floatRatio": 0.06,
-   "value": 26400000
+   "value": 25900000
   },
   "KTLEV": {
    "name": "Katılımevim Tasarruf Finansman",
@@ -194,7 +202,7 @@
    "funds": 1,
    "capital": 0.03,
    "floatRatio": 0.09,
-   "value": 21900000
+   "value": 20600000
   },
   "DOHOL": {
    "name": "Doğan Şirketler Grubu Holding",
@@ -210,7 +218,7 @@
    "funds": 1,
    "capital": 0.03,
    "floatRatio": 0.17,
-   "value": 11200000
+   "value": 11100000
   },
   "THYAO": {
    "name": "Türk Hava Yolları A.O.",
@@ -218,7 +226,7 @@
    "funds": 3,
    "capital": 0.02,
    "floatRatio": 0.04,
-   "value": 92300000
+   "value": 91700000
   },
   "ISCTR": {
    "name": "Türkiye İş Bankası",
@@ -226,7 +234,7 @@
    "funds": 2,
    "capital": 0.02,
    "floatRatio": 0.07,
-   "value": 71100000
+   "value": 70200000
   },
   "TOASO": {
    "name": "Tofaş Türk Otomobil Fabrikası",
@@ -234,7 +242,7 @@
    "funds": 1,
    "capital": 0.02,
    "floatRatio": 0.1,
-   "value": 35000000
+   "value": 34400000
   },
   "ENJSA": {
    "name": "Enerjisa Enerji",
@@ -242,7 +250,7 @@
    "funds": 1,
    "capital": 0.02,
    "floatRatio": 0.11,
-   "value": 26500000
+   "value": 26100000
   },
   "TAVHL": {
    "name": "Tav Havalimanları Holding",
@@ -250,7 +258,7 @@
    "funds": 1,
    "capital": 0.02,
    "floatRatio": 0.04,
-   "value": 21000000
+   "value": 20500000
   },
   "GUBRF": {
    "name": "Gübre Fabrikaları T.A.Ş.",
@@ -258,15 +266,7 @@
    "funds": 2,
    "capital": 0.02,
    "floatRatio": 0.08,
-   "value": 13500000
-  },
-  "TKFEN": {
-   "name": "Tekfen Holding",
-   "lots": 60000,
-   "funds": 1,
-   "capital": 0.02,
-   "floatRatio": 0.09,
-   "value": 10500000
+   "value": 13300000
   },
   "BIMAS": {
    "name": "Bim Birleşik Mağazalar",
@@ -274,7 +274,7 @@
    "funds": 2,
    "capital": 0.01,
    "floatRatio": 0.01,
-   "value": 33300000
+   "value": 33100000
   },
   "KCHOL": {
    "name": "Koç Holding",
@@ -282,7 +282,7 @@
    "funds": 3,
    "capital": 0.01,
    "floatRatio": 0.02,
-   "value": 24100000
+   "value": 23800000
   },
   "EREGL": {
    "name": "Ereğli Demir ve Çelik Fabrikaları T.A.Ş.",
@@ -290,7 +290,7 @@
    "funds": 1,
    "capital": 0.01,
    "floatRatio": 0.02,
-   "value": 17100000
+   "value": 17000000
   },
   "FROTO": {
    "name": "Ford Otomotiv Sanayi",
@@ -298,7 +298,7 @@
    "funds": 1,
    "capital": 0.01,
    "floatRatio": 0.04,
-   "value": 15200000
+   "value": 14900000
   },
   "AEFES": {
    "name": "Anadolu Efes Biracılık ve Malt Sanayii",
@@ -306,7 +306,7 @@
    "funds": 1,
    "capital": 0.01,
    "floatRatio": 0.04,
-   "value": 11300000
+   "value": 11100000
   },
   "ASELS": {
    "name": "Aselsan Elektronik Sanayi ve Ticaret",
@@ -314,7 +314,7 @@
    "funds": 2,
    "capital": 0.0,
    "floatRatio": 0.01,
-   "value": 38600000
+   "value": 38300000
   },
   "TUPRS": {
    "name": "Tüpraş-Türkiye Petrol Rafinerileri",
@@ -322,7 +322,7 @@
    "funds": 2,
    "capital": 0.0,
    "floatRatio": 0.01,
-   "value": 28900000
+   "value": 28800000
   },
   "GARAN": {
    "name": "Türkiye Garanti Bankası",
@@ -330,7 +330,7 @@
    "funds": 1,
    "capital": 0.0,
    "floatRatio": 0.03,
-   "value": 22200000
+   "value": 22100000
   },
   "ENKAI": {
    "name": "Enka İnşaat ve Sanayi",
@@ -338,7 +338,7 @@
    "funds": 2,
    "capital": 0.0,
    "floatRatio": 0.05,
-   "value": 19500000
+   "value": 19300000
   }
  }
 }

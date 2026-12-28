@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-28T13:16+03:00",
+ "generatedAt": "2026-12-28T23:22+03:00",
  "asOf": "2026-12-28",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1240
+  "records": 1246
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@1",
@@ -31208,6 +31208,146 @@
    "role": "YÖNETİM KURULU ÜYESİ",
    "text": "GÜRİŞ HOLDİNG A.Ş. olarak ; MOGAN Enerji Yatırım Holding A.Ş.’nin paylarından 28.12.2026 tarihinde ortalama 7,02- TL fiyatından toplam 142.375- TL nominal değerli (142.375 adet) hisse alış işlemi gerçekleştirmiştir. İşleme konu toplam tutar 1.000.038,-TL. (Birmilyonotuzsekiz Türk Lirası) olup bu işlemle birlikte MOGAN Enerji Yatırım Holding A.Ş. sermayesindeki payı 28.12.2026 tarihi itibarıyla %0,3014 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false
+  },
+  "1717761": {
+   "codes": [
+    "AKSA"
+   ],
+   "published": "2026-12-28T13:34",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1717761",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-28",
+     "buy": 4952124.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 25.97,
+     "endPct": 26.09
+    }
+   ],
+   "who": "EMNİYET TİCARET VE SANAYİ A.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "28/12/2026 - 28/12/2026 tarihinde AKSA AKRİLİK KİMYA SANAYİİ A.Ş. payları ile ilgili olarak 9,54 - 10,01 TL fiyat aralığından 4.952.124 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte AKSA AKRİLİK KİMYA SANAYİİ A.Ş. sermayesindeki paylarım/oy haklarım 28/12/2026 tarihi itibariyle %26,097503 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "price": 10.01,
+   "offExchange": false
+  },
+  "1718189": {
+   "codes": [
+    "RYSAS"
+   ],
+   "published": "2026-12-28T18:03",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718189",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-28",
+     "buy": 122583.0,
+     "sell": 0.0,
+     "start": 1240000000.41,
+     "end": 1240122583.41,
+     "startPct": 62.0,
+     "endPct": 62.0061
+    }
+   ],
+   "text": "28.12.2026 tarihinde Reysaş GYO A.Ş. payları ile ilgili olarak 39,96 TL – 42,32TL fiyat aralığından 122.583 TL toplam nominal tutarlı alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte Reysaş GYO A.Ş. sermayesindeki paylarımız 28.12.2026 tarihi itibarıyla %62,0061 sınırına ulaşmıştır. Kamuoyunun ve yatırımcılarımızın bilgilerine sunarız. On 28.12.2026, our Company executed a purchase transaction of Reysaş Gayrimenkul Yatırım Ortaklığı A.Ş. shares with a total nominal value of TRY 122,583 within the price range of TRY 39.96 – TRY 42.32. Following this transaction, our sharehol",
+   "price": 42.32
+  },
+  "1718191": {
+   "codes": [
+    "BLUME"
+   ],
+   "published": "2026-12-28T18:06",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718191",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 25000.0,
+     "sell": 0.0,
+     "start": 19175000.0,
+     "end": 19200000.0,
+     "startPct": 10.97,
+     "endPct": 10.99
+    }
+   ],
+   "who": "VURAL BULUT",
+   "role": "YÖNETİM KURULU BAŞKAN VEKİLİ",
+   "text": "25/12/2026 tarihinde BLUME METAL KİMYA A.Ş. payları ile ilgili olarak 31.38 TL fiyat aralığından 784.500 TL değeri olan 25.000 LOT hisse senedi alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte şirket sermayesindeki paylarım/oy haklarım 28/12/2026 tarihi itibari ile 19.200.000 lot ile %10.99 sınırına ulaşmıştır",
+   "price": 31.38,
+   "offExchange": false
+  },
+  "1718212": {
+   "codes": [
+    "CEMTS"
+   ],
+   "published": "2026-12-28T18:16",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718212",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-28",
+     "buy": 15545349.308,
+     "sell": 0.0,
+     "start": 75891087.308,
+     "end": 91436436.308,
+     "startPct": 1.69,
+     "endPct": 2.03
+    }
+   ],
+   "text": "Şirketimiz Yönetim Kurulu'nun 28.12.2026 tarihli ve 2026/44 sayılı kararı doğrultusunda, Bursa Çimento Fabrikası A.Ş. bedelli sermaye arttırımı kapsamında kullanılmayan yeni pay alma haklarına karşılık gelen payların toplam nominal değeri 15.545.349,308 TL nominal değerli paylar, 1,49 TL birim fiyat üzerinden satın alınmıştır. Söz konusu alış işlemi sonucunda Şirketimizin Bursa Çimento Fabrikası A.Ş. sermayesindeki pay oranı % 2,03 ‘ e yükselmiştir. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama esas kabul edilecektir. In accordance wi",
+   "targets": [
+    "BUCIM"
+   ]
+  },
+  "1718236": {
+   "codes": [
+    "QUICK"
+   ],
+   "published": "2026-12-28T18:32",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718236",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-28",
+     "buy": 2736940.0,
+     "sell": 0.0,
+     "start": 1240632495.75,
+     "end": 1243369435.75,
+     "startPct": 66.67,
+     "endPct": 66.82
+    }
+   ],
+   "text": "28.12.2026 tarihinde bağlı ortaklığımız MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 2,71 TL - 2,80 TL fiyat aralığından 2.736.940 TL nominal tutarlı pay alış işlemi Şirketimiz tarafından gerçekleştirilmiştir. MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.'ndeki pay oranımız, bu işlemlerle birlikte %66,67'den %66,82'ye ulaşmıştır.",
+   "price": 2.8,
+   "targets": [
+    "MHRGY"
+   ]
+  },
+  "1718242": {
+   "codes": [
+    "ECZYT"
+   ],
+   "published": "2026-12-28T18:37",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718242",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-28",
+     "buy": 119750.0,
+     "sell": 0.0,
+     "start": 211546510.39,
+     "end": 211666260.39,
+     "startPct": 30.87,
+     "endPct": 30.89
+    }
+   ],
+   "text": "28.12.2026 tarihinde EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. (ECILC) payları ile ilgili olarak 44,72-45,10 TL fiyat aralığından 119.750 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir. Bu işlemle birlikte EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. sermayesindeki payımız 28.12.2026 tarihi itibarıyla %30,89 olmuştur. Alım işlemine ilişkin detaylı bilgilere aşağıdaki tabloda yer verilmiştir. On 28.12.2026, our Company executed a purchase transaction regarding the shares of EİS Eczacıbaşı İlaç, Sınai ve Finansal",
+   "price": -45.1,
+   "targets": [
+    "ECILC"
+   ]
   }
  }
 }
