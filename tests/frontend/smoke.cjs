@@ -435,7 +435,7 @@ function smcFixture() {
     const tab = async (code, slug) => { await q.goto(`${BASE}/?ara=${code}#${code}/${slug}`); await q.waitForTimeout(1800); return q.textContent('#file'); };
     if (seized) {
       const text = await tab(seized, 'ozet');
-      if (!/Yüksek risk işareti[^]*kayyım/.test(text) || !await q.locator('#file .risk a[href*="kap.org.tr"]').count()) fail(`trustee: ${seized} has no high-risk mark`);
+      if (!/Yüksek risk işareti[^]*kayyım/.test(text) || !await q.locator('#file .risk a[href*="kap.org.tr"]').count() || !await q.locator('#riskTop').isVisible()) fail(`trustee: ${seized} has no high-risk mark`);
     }
     if (broker && !/gerekçeli PD\/DD/.test(await tab(broker, 'degerleme'))) fail(`valuation: broker ${broker} is not valued on equity`);
     for (const code of ['ESCOM', 'ARENA']) if (/NaN|undefined/.test(await tab(code, 'degerleme'))) fail(`valuation: ${code} shows a raw value`);

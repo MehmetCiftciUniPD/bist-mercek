@@ -232,6 +232,7 @@ table { border-collapse: collapse; width: 100%; }
 .snap-go { font-size: 12px; font-weight: 400; font-family: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .snap-go:hover, .snap-go:focus-visible { color: var(--ink, inherit); }
 @media (max-width: 640px) { .snap-l { grid-template-columns: minmax(0, 1fr); } .snap-l dt { flex-direction: row; justify-content: space-between; align-items: center; } .snap-go { min-height: 28px; padding-left: 16px; } }
+  #riskTop .snap-go { padding-left: 0; min-height: 44px; }
 @media (max-width: 640px) {
   .quote { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
   .quote > div:first-child { grid-column: 1 / -1; }
@@ -3191,7 +3192,7 @@ function renderFile(r) {
   html = '';
   if (!SNAP_MED && typeof Snapshot !== 'undefined') SNAP_MED = Snapshot.sectorMedians(rows);
   const snap = typeof Snapshot !== 'undefined' ? Snapshot.html(Snapshot.lines(r, SNAP_MED), TABS.map(t => t[0])) : '';
-  let ozet = snap + `<div id="proBox"${has(r.px) ? ' class="hold"' : ''}></div><div id="priceBox"></div><div id="perfBox"></div>`;
+  let ozet = riskTop(r) + snap + `<div id="proBox"${has(r.px) ? ' class="hold"' : ''}></div><div id="priceBox"></div><div id="perfBox"></div>`;
   if (h) {
     const fin = h.g !== 'XI_29';
     const money2 = Statements.switchable(h), shownP = Statements.periods(h, moneyMode);   // no period without a single figure
@@ -3870,6 +3871,13 @@ function spkHtml(r) {
   if (r.cb?.n30) items.push(`<li>Son 30 günde <b>${r.cb.n30}</b> kez pay bazında devre kesici (son: ${esc(new Date(r.cb.last).toLocaleDateString('tr-TR'))}).</li>`);
   if (!items.length) return '';
   return `<div class="risk${spkRecent(r) || r.ev_spk?.length ? '' : ' soft'}"><b>${spkRecent(r) || r.ev_spk?.length ? '⚠ SPK yaptırımı ve borsa tedbirleri' : 'Borsa tedbirleri'}</b><ul>${items.join('')}</ul><small>SPK bültenlerindeki suç duyurusu, işlem yasağı ve idari para cezaları bu payla ilgili inceleme sonuçlarıdır; kişiler hakkındadır, şirketin suçlu olduğu anlamına gelmez. Kişi adları gösterilmez. Devre kesici sayısı KAP bildirimlerinden.</small></div>`;
+}
+// The strong marks again at the top of the first tab: inside the Risk tab alone a reader of the summary never met them.
+function riskTop(r) {
+  const strong = (r.risk || []).filter(f => f.level !== 'tek'), watch = r.seg?.includes(WATCH);
+  if (!strong.length && !watch) return '';
+  const said = [...(watch ? ["Borsa İstanbul Yakın İzleme Pazarı'nda işlem görüyor."] : []), ...strong.map(f => (f.date ? trDay(f.date) + ' · ' : '') + f.text)];
+  return `<div class="risk" id="riskTop"><b>⚠ Yüksek risk işareti</b><ul>${said.map(s => `<li>${esc(s)}</li>`).join('')}</ul><button type="button" class="snap-go" data-snap-tab="risk">Kaynaklar ve ayrıntı</button></div>`;
 }
 function riskHtml(r) {
   const meta = DATA.meta.risk || {}, flags = r.risk || [], watch = r.seg?.includes(WATCH);

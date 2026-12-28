@@ -12,6 +12,7 @@ Newest entry first. Each agent adds an entry when it finishes a piece of work.
   `risk-flags.json` had none of KONTR, ALVES, VRGYO, SMRVA, BRKVY. The look back starts in November 2025.
 - Valuation: `Valuation.usesBook` sends the scorecard's financial companies to justified P/B, with real rates when they report under
   TMS 29. A base cash flow of zero or less gives no value; a value over 3x or under 1/3 of the price carries a warning.
+- `riskTop(r)` repeats the strong marks at the top of the first tab; the sources stay in the Risk tab (`riskHtml`).
 - `signOf(v, d)` in page.html: a figure that rounds to zero has no sign. Use it for any new signed percentage.
 
 ## 2026-12-23 · Claude Code · Review of the live price agent
