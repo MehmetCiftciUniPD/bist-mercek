@@ -41,7 +41,8 @@
   const it = (t, v, c, h, sfx) => ({ t, v, c: c || '', h: h || '', s: sfx || '' });
   const rank = (q, k) => (fin(q?.s?.[k]) ? it('Sıra', `${Math.round(q.s[k])}/100`, '', 'Quant sayfasındaki faktör sırası: bugünkü listede yüzdelik konum, öngörü değildir.') : null);
 
-  function lines(r, med) {
+  // isyUp: İş Yatırım's target against today's price in %, as the Kurumlar tab computes it (null when the two are not comparable).
+  function lines(r, med, isyUp = null) {
     if (!r) return [];
     const sc = r.sc || {}, q = r.q || {}, m = med && r.s ? med.get(r.s) : null;
     const f = sc.f && fin(sc.f.score) && fin(sc.f.n) ? sc.f : null;
@@ -80,8 +81,8 @@
     const agenda = [
       st && day(st[0]) && it('Son mali tablo', day(st[0]), '', 'KAP’ta ilk yayım tarihi.', st[1] && PER[st[2]] ? `${st[1]} ${PER[st[2]]}` : ''),
       dv && day(dv.date) && it('Kâr payı bildirimi', `brüt ${num(dv.grossPerShare, 2)} TL/pay, ${day(dv.date)}`),
-      fin(r.cb?.n30) && r.cb.n30 > 0 && it('Geri alım', `son 30 günde ${r.cb.n30} bildirim`),
-      isy && isy.rec && it('İş Yatırım', `${isy.rec}${fin(isy.target) ? `, hedef ${num(isy.target, 2)} TL` : ''}${fin(isy.upside) ? ` (${signed(isy.upside, 0)})` : ''}`, '', isy.date ? `Görüş tarihi ${day(isy.date) || isy.date}; aracı kurum görüşüdür, Mercek’in değil.` : 'Aracı kurum görüşüdür, Mercek’in değil.'),
+      fin(r.cb?.n30) && r.cb.n30 > 0 && it('Devre kesici', `son 30 günde ${r.cb.n30} kez`),
+      isy && isy.rec && it('İş Yatırım', `${isy.rec}${fin(isy.target) ? `, hedef ${num(isy.target, 2)} TL` : ''}${fin(isyUp) ? ` (${signed(isyUp)})` : ''}`, '', isy.date ? `Görüş tarihi ${day(isy.date) || isy.date}; aracı kurum görüşüdür, Mercek’in değil.` : 'Aracı kurum görüşüdür, Mercek’in değil.'),
     ];
     const dc = r.dc && fin(r.dc.s) ? r.dc : null;
     const trust = [

@@ -23,10 +23,10 @@ def bars(seed, n, start=100.0):
 def main(out):
     out = Path(out)
     (out / 'crypto').mkdir(parents=True, exist_ok=True)
-    coins = [dict(sym='BTC', pair='BTCUSDT', exchange='binance', id='bitcoin', name='Bitcoin', rank=1, cap=9e11, athPct=-.4, athDate='2025-10-06'),
-             dict(sym='ETH', pair='ETHUSDT', exchange='binance', id='ethereum', name='Ethereum', rank=2, cap=2e11, athPct=-.6, athDate='2025-08-24'),
-             dict(sym='NEW', pair='NEWUSDT', exchange='binance', id='new', name='<b>Yeni</b> coin', rank=90, cap=1e8, athPct=None, athDate=None),
-             dict(sym='MNT', pair='MNTUSDT', exchange='bybit', id='mantle', name='Mantle', rank=95, cap=7e8, athPct=-.85, athDate='2025-01-05')]
+    coins = [dict(sym='BTC', pair='BTCUSDT', exchange='binance', id='bitcoin', name='Bitcoin', rank=1, cap=9e11, ath=1e6, athDate='2025-10-06'),
+             dict(sym='ETH', pair='ETHUSDT', exchange='binance', id='ethereum', name='Ethereum', rank=2, cap=2e11, ath=1e6, athDate='2025-08-24'),
+             dict(sym='NEW', pair='NEWUSDT', exchange='binance', id='new', name='<b>Yeni</b> coin', rank=90, cap=1e8, ath=None, athDate=None),
+             dict(sym='MNT', pair='MNTUSDT', exchange='bybit', id='mantle', name='Mantle', rank=95, cap=7e8, ath=1e6, athDate='2025-01-05')]
     frames = {'BTC': bars(1, 600, 40000), 'ETH': bars(2, 600, 2000), 'NEW': bars(3, 120, .002), 'MNT': bars(4, 600, .2)}
     frames['NEW'].index = frames['BTC'].index[-120:]
     day = frames['BTC'].index[-1].date().isoformat()

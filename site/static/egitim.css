@@ -52,3 +52,4 @@ footer{max-width:76ch}
 @media(max-width:940px){.edu{grid-template-columns:1fr;gap:0}.toc{position:static;margin-bottom:12px}.toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.top .mkt{order:3}.lessons section{padding:16px 14px}.lessons h2{font-size:19px}}
 @media(max-width:600px){.top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.top{padding-top:8px;padding-bottom:8px}}
 @media(max-width:540px){.lessons p,.lessons li{font-size:14.5px}table.terms td:first-child{white-space:normal}}
+@media(max-width:640px){.mkt a{display:inline-flex;align-items:center;min-height:40px}}

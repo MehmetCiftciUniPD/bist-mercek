@@ -19,9 +19,9 @@ const r = {
   perf: { tl: 0.2182, rel: -0.05 },
   rep: { first: [['2026-11-04T08:00', 2026, 3]] },
   ev_dividends: [{ date: '2026-11-03T18:15', decision: 'dağıtım', grossPerShare: 0.26, summary: 'Öneri' }, { date: '2026-11-04T18:15', decision: 'dağıtım', grossPerShare: 0.26, summary: 'Öneri (Düzeltme)' }, { date: '2026-11-05T18:15', decision: 'nakit yok' }],
-  cb: { n30: 1 }, br: { isy: { rec: 'AL', target: 584.5, upside: 73, date: '2026-12-17' } }, dc: { s: 88, r: ['KAP özetiyle karşılaştırılamadı'] },
+  cb: { n30: 1 }, br: { isy: { rec: 'AL', target: 584.5, date: '2026-12-17' } }, dc: { s: 88, r: ['KAP özetiyle karşılaştırılamadı'] },
 };
-const L = S.lines(r, med), by = Object.fromEntries(L.map(l => [l.k, l]));
+const L = S.lines(r, med, 75.3), by = Object.fromEntries(L.map(l => [l.k, l]));
 assert.equal(L.map(l => l.k).join(), 'quality,value,momentum,risk,agenda,trust');
 const txt = l => l.items.map(x => `${x.t}=${x.v}`).join(' | ');
 assert.equal(txt(by.quality), 'F-Skor=4/9 | Özkaynak kârlılığı=+%9,4 | ROIC=+%8,8 | Sıra=64/100');
@@ -30,7 +30,7 @@ assert.equal(by.value.items.map(x => x.s).join(), 'sektör 6,0,sektör 1,5,');
 assert.equal(txt(by.momentum), '1 yıl=+%21,8 | Göreli hacim=0,6× | BIST 100’e göre=−%5,0 | 52 hafta zirvesinden=−%2,9 | Sıra=90/100');
 assert.equal(by.momentum.items[2].c, 'down');
 assert.equal(txt(by.risk), 'Oynaklık=%38 | Beta=0,87 | 3 yılda en büyük düşüş=−%30,4 | Altman Z″=1,58 | Net borç/özkaynak=0,82');
-assert.equal(txt(by.agenda), 'Son mali tablo=04.11.2026 | Kâr payı bildirimi=brüt 0,26 TL/pay, 03.11.2026 | Geri alım=son 30 günde 1 bildirim | İş Yatırım=AL, hedef 584,50 TL (+%73)');
+assert.equal(txt(by.agenda), 'Son mali tablo=04.11.2026 | Kâr payı bildirimi=brüt 0,26 TL/pay, 03.11.2026 | Devre kesici=son 30 günde 1 kez | İş Yatırım=AL, hedef 584,50 TL (+%75,3)');
 assert.equal(by.agenda.items[0].s, '2026 9 aylık');
 assert.equal(txt(by.trust), 'Puan=88/100 | Not=KAP özetiyle karşılaştırılamadı');
 

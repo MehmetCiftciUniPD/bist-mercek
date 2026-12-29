@@ -42,7 +42,7 @@ SELECT ?coin ?cmc ?person ?personLabel ?human ?via ?viaLabel ?article WHERE {
   ?coin wdt:P5777 ?cmc .
   { ?coin wdt:P112|wdt:P170|wdt:P61 ?person . }
   UNION
-  { ?coin wdt:P178|wdt:P127 ?via . ?via wdt:P112 ?person . }
+  { ?coin wdt:P178 ?via . ?via wdt:P112 ?person . }
   BIND(EXISTS { ?person wdt:P31 wd:Q5 } AS ?human)
   OPTIONAL { ?article schema:about ?person ; schema:isPartOf <https://en.wikipedia.org/> . }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
@@ -54,6 +54,12 @@ SELECT ?person ?other ?otherLabel ?cmc WHERE {
   OPTIONAL { ?other wdt:P5777 ?cmc . }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }"""
+
+
+# Wikidata statements left out: PancakeSwap was started by anonymous developers; Binance only invested in it later.
+WRONG = {('pancakeswap-token', 'Q51403327')}
+# "Solana Labs" and "Solana Foundation" beside Solana: the coin's own developer, not another project
+OWN = r'(?:labs?|foundation|inc|ltd|network|protocol|project)*'
 
 
 def fetch(url, data=None, tries=4):
@@ -99,11 +105,13 @@ def gecko_id(cmc, coins):
 
 def wikidata(coins, get=fetch):
     """{coin id: [founder]} and {person qid: [other foundings]} from Wikidata."""
-    founders = {}
+    founders, developers = {}, {}
     for b in sparql(QUERY, get):
         cid = gecko_id(b['cmc']['value'], coins)
-        if not cid:
+        if not cid or (cid, qid(b['person']['value'])) in WRONG:
             continue
+        if b.get('via'):
+            developers.setdefault(cid, set()).add(b['viaLabel']['value'])
         p = dict(name=b['personLabel']['value'], qid=qid(b['person']['value']), human=b['human']['value'] == 'true',
                  source='wikidata', url='https://www.wikidata.org/wiki/' + qid(b['person']['value']))
         if b.get('article'):
@@ -113,8 +121,15 @@ def wikidata(coins, get=fetch):
         if re.fullmatch(r'Q\d+', p['name']):                      # no English label
             continue
         lst = founders.setdefault(cid, [])
-        if all(x['qid'] != p['qid'] for x in lst):
+        same = next((x for x in lst if x['qid'] == p['qid']), None)
+        if same is None:
             lst.append(p)
+        elif 'via' not in p:                                      # named as the coin's own founder too
+            same.pop('via', None)
+    for cid, lst in founders.items():
+        for p in lst:
+            if developers.get(cid):
+                p['developers'] = sorted(developers[cid])
     people = sorted({p['qid'] for lst in founders.values() for p in lst if p['human']})
     others = {}
     for i in range(0, len(people), 80):
@@ -209,8 +224,11 @@ def people(founders, others, coins):
                 rec['wiki'] = p['wiki']
             if p.get('qid') and 'qid' not in rec:
                 rec['qid'] = p['qid']
-            if p.get('via'):
-                rec.setdefault('via', set()).add(norm(p['via']))
+            for v in [p.get('via'), *p.get('developers', [])]:
+                if v:
+                    rec.setdefault('via', set()).add(norm(v))
+            if p.get('via'):                                       # founder of the company behind the coin, not of the coin
+                rec.setdefault('companies', {})[cid] = p['via']
             if p.get('source') == 'wikipedia' and 'src' not in rec:
                 rec['src'] = p['url']
     for rec in out.values():
@@ -218,7 +236,8 @@ def people(founders, others, coins):
         # not a separate project: one of the person's coins (Wikidata "Solana" beside the coin Solana) or the company
         # that develops it (Ripple for XRP)
         same = {norm(coins[i]['name']) for i in rec['coins']} | rec.pop('via', set())
-        rec['others'] = [o for o in rec['others'] if o.get('coin') not in rec['coins'] and norm(o['name']) not in same]
+        rec['others'] = [o for o in rec['others'] if o.get('coin') not in rec['coins'] and norm(o['name']) not in same
+                         and not any(re.fullmatch(re.escape(s) + OWN, norm(o['name'])) for s in same if s)]
     return out
 
 

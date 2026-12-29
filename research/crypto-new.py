@@ -140,9 +140,10 @@ def notes(row):
 
 
 def frame_bars(df):
-    """bars() columns from crypto.klines' DataFrame (fallback exchanges; their volume units differ, so qv is None)."""
+    """bars() columns from crypto.klines' DataFrame (fallback exchanges: the volume is in the coin, so qv is the
+    coin volume at the day's typical price)."""
     return dict(d=[t.date().isoformat() for t in df.index], o=df.o.tolist(), h=df.h.tolist(), l=df.l.tolist(),
-                c=df.c.tolist(), qv=[None] * len(df))
+                c=df.c.tolist(), qv=crypto.quote_volume(df).tolist())
 
 
 def young(m, last, days):
@@ -252,6 +253,9 @@ def main():
         sys.exit(f'{failed} of {len(pairs)} listing days could not be read: previous file kept')
     last = (now - timedelta(days=1)).date()                        # the last completed UTC day
     new = {p: d for p, d in listed.items() if d and (last - date.fromisoformat(d)).days < args.days}
+    for p in [p for p in new if p in crypto.RENAMED]:              # an old coin under a new ticker is not a new listing
+        del new[p]
+        skipped[p] = f'yeni coin değil: {crypto.RENAMED[p]} paritesinin yeni adı'
 
     symbols = {pair: pairs[pair] for pair in sorted(new)}
     cache = dict(prior.get('gecko') or {})

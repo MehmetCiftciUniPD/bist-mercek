@@ -453,6 +453,8 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .mkt a { padding: 3px 8px; color: var(--ink2); text-decoration: none; }
 .mkt a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px var(--accent); }
 .mkt a:not([aria-current]):hover { color: var(--ink); background: var(--line); }
+@media (max-width: 899px) { .side .views button, .side .views .madp-nav, .side .chip { min-height: 44px; align-items: center; } .side .views .madp-nav { display: flex; } }
+@media (max-width: 640px) { .mkt a { display: inline-flex; align-items: center; min-height: 40px; } .lit-src { display: none; } }
 .vform { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 14px; margin: 10px 0 14px; }
 .vf { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
 .vf span { color: var(--ink2); }
@@ -974,7 +976,7 @@ const money = v => {
   return N1.format(v) + '\u00a0mn';
 };
 const cell = (v, f = money) => has(v) ? `<span class="num${v < 0 ? ' neg' : ''}">${f(v)}</span>` : DASH;
-const pbText = v => (v < 1 && Math.abs(v * 10 - Math.round(v * 10)) > 1e-6 ? N2 : N1).format(v);   // 0.07 and 0.14 are not both 0.1; a source value with one decimal stays so
+const pbText = v => (v < 1 && Math.abs(v * 10 - Math.round(v * 10)) > 1e-6 ? N2 : nfc(1)).format(v);   // 0.07 and 0.14 are not both 0.1; a source value with one decimal stays so
 const ratio = v => has(v) ? `<span class="num">${N1.format(v)}</span>` : DASH;
 const signOf = (v, d, plus = '+') => Math.abs(v) < 0.5 * 10 ** -d ? '' : v < 0 ? '−' : plus;   // none when it rounds to zero
 const pct = v => signOf(v, 1, '') + '%' + nfc(1).format(Math.abs(v));
@@ -1022,7 +1024,7 @@ function drawdown(r) {
   const p = livePrice(r)?.p ?? r.px;
   return has(p) && has(r.hi52) && r.hi52 > 0 ? Math.min(0, p / r.hi52 - 1) * 100 : null;   // above it: a new high, not a distance
 }
-const BB_DAYS = 31;
+const BB_DAYS = 30;
 const fundBuy = r => (r.ft || []).some(x => x.kind === 'purchase');
 // A price quoted before a split or bonus (spl) or an unadjusted price break (pxb) is on another share basis:
 // it is not set against today's price.
@@ -1035,9 +1037,9 @@ function holdingHtml(r) {
   if (!f && !fundCandidate(r)) return '';
   const bought = fundBuy(r), active = recentBuyback(r);
   let body = '';
-  if (f) body += `<p style="margin:2px 0 6px">Tasfiyedeki <b>${f.funds}</b> fonun portföyünde yaklaşık <b class="num" style="display:inline;color:inherit">${N0.format(f.lots)}</b> lot vardı: sermayenin <b class="num" style="display:inline;color:inherit">%${N2.format(f.capital)}</b>'i, fiili dolaşımdaki payların <b class="num" style="display:inline;color:inherit">%${N0.format(f.floatRatio)}</b>'i kadar.</p>`;
+  if (f) body += `<p style="margin:2px 0 6px">Tasfiyedeki <b>${f.funds}</b> fonun portföyünde yaklaşık <b class="num" style="display:inline;color:inherit">${N0.format(f.lots)}</b> lot vardı (sermayeye oranı <b class="num" style="display:inline;color:inherit">%${N2.format(f.capital)}</b>, fiili dolaşımdaki paylara oranı <b class="num" style="display:inline;color:inherit">%${(f.floatRatio < 1 ? N2 : N1).format(f.floatRatio)}</b>).</p>`;
   else body += `<p style="margin:2px 0 6px">Fon soruşturmasında savcılığın incelediği paylar arasında geçiyor; fonlardaki pay oranı herkese açık kaynakta yok.</p>`;
-  body += `<p style="margin:2px 0 6px">${bought ? 'Şirket ya da ortağı bu paylardan bir kısmını fonlardan aldı (yukarıda).' : 'Fonlardan alım bildirimi henüz yok.'}${active ? ' Son bir ayda borsada geri alım da yapıyor.' : ''}</p>`;
+  body += `<p style="margin:2px 0 6px">${bought ? 'Şirket ya da ortağı bu paylardan bir kısmını fonlardan aldı (yukarıda).' : 'Fonlardan alım bildirimi henüz yok.'}${active ? ' Son 30 günde borsada geri alım da yapıyor.' : ''}</p>`;
   return `<div class="risk soft" style="border-color:var(--warn-line)"><b style="color:var(--warn-ink)">${bought ? 'Tasfiyedeki fonlardaki paylar' : 'Olası fon geri alımı adayı'}</b>${body}<small>SPK, tasfiyedeki fonlardaki payların son kapanış fiyatından şirketlere satılabileceğini açıkladı. Oranlar fonların ${esc(meta.reports || 'Ağustos–Ekim 2026')} portföy raporlarına dayanan tahminlerdir; sonradan yapılan satışları yansıtmayabilir. Kaynak: <a href="${esc(meta.source || 'https://fonoloji.com/spk-tasfiye')}" target="_blank" rel="noreferrer">Fonoloji ↗</a>${meta.sourceUpdated ? ` (${esc(meta.sourceUpdated)})` : ''}. Geri alım yapılacağı anlamına gelmez.</small></div>`;
 }
 function fundHtml(r) {
@@ -1172,7 +1174,7 @@ const codeBtns = list => codeBtnsAll(list);
 // Row badges: risk and data warnings first, at most two shown; the rest fold into "+N" with their names in the title.
 function rowFlags(r) {
   const f = [isHigh(r) && ['bad', 'Yüksek risk işareti', 'risk'], r.h?.w && ['', 'Veri uyarısı', 'uyarı'],
-    recentBuyback(r) && ['bb', 'Son bir ayda pay geri alımı', 'geri alım'], insiderBuy(r) && ['bb', 'Son 30 günde yönetici/hakim ortak net alımı', 'patron alımı'],
+    recentBuyback(r) && ['bb', 'Son 30 günde pay geri alımı', 'geri alım'], insiderBuy(r) && ['bb', 'Son 30 günde yönetici/hakim ortak net alımı', 'patron alımı'],
     fundBuy(r) && ['bb', 'Fon tasfiyesinden borsa dışı alım', 'fondan alım'], fundCandidate(r) && ['', 'Tasfiyedeki fonlarda payı var, alım bildirimi yok', 'aday']].filter(Boolean);
   const tag = ([k, t, l]) => `<span class="flag${k ? ' ' + k : ''}" title="${t}">${l}</span>`;
   const rest = f.slice(2);
@@ -1565,7 +1567,7 @@ function renderWeekly() {
   const pick = f => rows.filter(f).map(r => r.c);
   const netWeek = r => (r.ins || []).filter(x => x.date >= from).reduce((a, x) => a + (x.buy || 0) - (x.sell || 0), 0);
   html += `<h3>Haftanın akışı</h3><div class="cards">
-    <div class="card"><h4>Geri alım yapanlar</h4>${codeBtns(pick(r => (r.bb || []).some(x => x.d.slice(0, 10) >= from)))}</div>
+    <div class="card"><h4>Geri alım yapanlar</h4>${codeBtns(pick(r => (r.bb || []).some(x => !x.p && x.d.slice(0, 10) >= from)))}</div>
     <div class="card"><h4>Fondan borsa dışı alım</h4>${codeBtns(pick(r => (r.ft || []).some(x => x.kind === 'purchase' && x.date.slice(0, 10) >= from)))}</div>
     <div class="card"><h4>Patron net alımı</h4>${codeBtns(rows.filter(r => netWeek(r) > 0).sort((a, b) => netWeek(b) - netWeek(a)).map(r => r.c))}</div>
     <div class="card"><h4>Patron net satışı</h4>${codeBtns(rows.filter(r => netWeek(r) < 0).sort((a, b) => netWeek(a) - netWeek(b)).map(r => r.c))}</div>
@@ -1585,7 +1587,7 @@ function renderWeekly() {
   for (const c of seen) html += `<p class="note">${esc(c.code)}: ${esc(c.from.rec || '')} ${has(c.from.target) ? N2.format(c.from.target) : ''} → ${esc(c.to.rec || '')} ${has(c.to.target) ? N2.format(c.to.target) : ''} (${esc(c.source)})</p>`;
   const K = DATA.meta.karne?.brokers || {};
   const kl = Object.entries(K).filter(([k, b]) => b.n && k !== 'null');   // ideas whose source names no broker are nobody's record
-  if (kl.length) html += `<h4 style="margin:18px 0 6px">Kurum karnesi <span class="dash">(stoplu öneriler, ${kl.reduce((a, [, b]) => a + b.n, 0)} öneri)</span></h4><div class="scroll"><table class="ledger"><thead><tr><th class="l">Kurum</th><th>Öneri</th><th>Hedef</th><th>Stop</th><th>Süre doldu</th><th>Sırası belirsiz</th><th>Alınamadı</th><th>Açık</th><th>İsabet (%95 aralık)</th><th>Belirsizler hedef sayılsa</th><th>Ort. sonuç</th><th>Ort. gün</th></tr></thead><tbody>${kl.sort((a, b) => ((b[1].resolved ?? 0) >= 10) - ((a[1].resolved ?? 0) >= 10) || (b[1].hitLo ?? b[1].hit ?? -1) - (a[1].hitLo ?? a[1].hit ?? -1) || b[1].n - a[1].n).map(([k, b]) => `<tr><td class="l">${esc(k)}</td><td class="num">${b.n}</td><td class="num up">${b.hedef}</td><td class="num down">${b.stop}</td><td class="num">${b['süre']}</td><td class="num">${b.belirsiz || ''}</td><td class="num">${b['alınamadı'] || ''}</td><td class="num">${b['açık']}</td><td class="num">${has(b.hit) ? '%' + N0.format(b.hit) : ''}${has(b.hitLo) ? ` <span class="dash">(${N0.format(b.hitLo)}–${N0.format(b.hitHi)})${b.resolved < 10 ? ', az örnek' : ''}</span>` : ''}</td><td class="num dash">${b.belirsiz ? '%' + N0.format((b.hedef + b.belirsiz) / (b.hedef + b.stop + b['süre'] + b.belirsiz) * 100) : ''}</td><td>${pctCell(b.avg)}</td><td class="num">${has(b.avgDays) ? N1.format(b.avgDays) : ''}</td></tr>`).join('')}</tbody></table></div><p class="note">Her öneri yayımlandığı günden itibaren günlük en yüksek ve en düşük fiyatlarla izlenir: önce hedefe mi stopa mı değdiği (kısa vade 10, orta vade 30 işlem günü). İzleme, fiyat referansa indiği gün başlar; hiç inmediyse öneri alınamamış sayılır ve isabete girmez. Aynı gün hem hedefe hem stopa değen ya da referansın üstünde açılıp o gün ikisine de değen önerinin sırası bilinemez: "belirsiz"dir, isabete katılmaz. Bunların çoğu hedefe de değdiği için gerçek isabet, "Belirsizler hedef sayılsa" sütunundaki üst sınıra, ortalama sonuç da bir miktar yukarı çıkabilir. Günü stopa değmeden hedefin üstünde kapatan öneri ise kesin hedeftir. Referansı o günün kapanışı olan öneri ertesi günden izlenir. Sonraki bir gün seviyenin ötesinde açılırsa sonuç açılış fiyatıyladır. Aynı kural bütün kurumlara uygulanır; kurumun kendi kapanış kaydı (İş Yatırım, Şeker Yatırım) karneye girmez. Sonuç referans fiyata göre, komisyonsuz. Parantez içi, isabet oranının %95 güven aralığı (Wilson); kurumlar bu aralığın alt sınırına göre sıralanır; 10'dan az sonuçlanmış önerisi olanlar "az örnek" diye en altta. Aralıklar örtüşüyorsa kurumlar arasındaki fark şanstan ayrışmaz.</p>`;
+  if (kl.length) html += `<h4 style="margin:18px 0 6px">Kurum karnesi <span class="dash">(stoplu öneriler, ${kl.reduce((a, [, b]) => a + b.n, 0)} öneri)</span></h4><div class="scroll"><table class="ledger"><thead><tr><th class="l">Kurum</th><th>Öneri</th><th>Hedef</th><th>Stop</th><th>Süre doldu</th><th>Sırası belirsiz</th><th>Alınamadı</th><th>Açık</th><th>İsabet (%95 aralık)</th><th>Belirsizler hedef sayılsa</th><th>Ort. sonuç</th><th>Ort. gün</th></tr></thead><tbody>${kl.sort((a, b) => ((b[1].resolved ?? 0) >= 10) - ((a[1].resolved ?? 0) >= 10) || (b[1].hitLo ?? b[1].hit ?? -1) - (a[1].hitLo ?? a[1].hit ?? -1) || b[1].n - a[1].n).map(([k, b]) => `<tr><td class="l">${esc(k)}</td><td class="num">${b.n}</td><td class="num up">${b.hedef}</td><td class="num down">${b.stop}</td><td class="num">${b['süre']}</td><td class="num">${b.belirsiz || ''}</td><td class="num">${b['alınamadı'] || ''}</td><td class="num">${b['açık']}</td><td class="num">${has(b.hit) ? '%' + N0.format(b.hit) : ''}${has(b.hitLo) ? ` <span class="dash">(${N0.format(b.hitLo)}–${N0.format(b.hitHi)})${b.resolved < 10 ? ', az örnek' : ''}</span>` : ''}</td><td class="num dash">${b.belirsiz ? '%' + N0.format((b.hedef + b.belirsiz) / (b.hedef + b.stop + b['süre'] + b.belirsiz) * 100) : ''}</td><td>${pctCell(b.avg)}</td><td class="num">${has(b.avgDays) ? N1.format(b.avgDays) : ''}</td></tr>`).join('')}</tbody></table></div><p class="note">Her öneri yayımlandığı günden itibaren günlük en yüksek ve en düşük fiyatlarla izlenir ve önce hedefe mi, stopa mı değdiğine bakılır (kısa vade 10, orta vade 30 işlem günü). İzleme, fiyat referansa indiği gün başlar; hiç inmediyse öneri alınamamış sayılır ve isabete girmez. Aynı gün hem hedefe hem stopa değen ya da referansın üstünde açılıp o gün ikisine de değen önerinin sırası bilinemez: "belirsiz"dir, isabete katılmaz. Bunların çoğu hedefe de değdiği için gerçek isabet, "Belirsizler hedef sayılsa" sütunundaki üst sınıra, ortalama sonuç da bir miktar yukarı çıkabilir. Günü stopa değmeden hedefin üstünde kapatan öneri ise kesin hedeftir. Referansı o günün kapanışı olan öneri ertesi günden izlenir. Sonraki bir gün seviyenin ötesinde açılırsa sonuç açılış fiyatıyladır. Aynı kural bütün kurumlara uygulanır; kurumun kendi kapanış kaydı (İş Yatırım, Şeker Yatırım) karneye girmez. Sonuç referans fiyata göre, komisyonsuz. Parantez içi, isabet oranının %95 güven aralığı (Wilson); kurumlar bu aralığın alt sınırına göre sıralanır; 10'dan az sonuçlanmış önerisi olanlar "az örnek" diye en altta. Aralıklar örtüşüyorsa kurumlar arasındaki fark şanstan ayrışmaz.</p>`;
   const TK = DATA.meta.takas || {};
   const tkRows = Object.entries(TK.rows || {}).filter(([, v]) => v.d).sort((a, b) => b[1].d.t - a[1].d.t);
   if (tkRows.length) html += `<h4 style="margin:18px 0 6px">Kurumsal takas değişimi <span class="dash">(${esc(new Date(TK.date).toLocaleDateString('tr-TR'))}, BIST-100'de en çok değişen ${tkRows.length} hisse)</span></h4><div class="scroll"><table class="ledger"><thead><tr><th class="l">Hisse</th><th>Günlük</th><th>Yabancı</th><th>Fonlar</th><th>5 gün</th><th>10 gün</th><th>20 gün</th></tr></thead><tbody>${tkRows.map(([c, v]) => `<tr><td class="l"><button class="cmp-add" type="button" data-open="${esc(c)}">${esc(c)}</button></td><td>${mnTL(v.d.t)}</td><td>${mnTL(v.d.y)}</td><td>${mnTL(v.d.f)}</td><td>${v.w5 ? mnTL(v.w5.t) : DASH}</td><td>${v.w10 ? mnTL(v.w10.t) : DASH}</td><td>${v.w20 ? mnTL(v.w20.t) : DASH}</td></tr>`).join('')}</tbody></table></div><p class="note">QNB Invest'in Kurumsal Takas Değişimleri raporu; kurumsal yatırımcıların (yabancılar ve fonlar dahil) takastaki pay değişimi, milyon TL. Rapor Foreks'te görsel olarak yayımlandığı için OCR ile okunur; yalnızca sağlamalardan geçen değerler gösterilir, boş hücreler doğrulanamamıştır. <a href="${esc(TK.url || '#')}" target="_blank" rel="noreferrer">Rapor ↗</a></p>`;
@@ -1626,7 +1628,8 @@ function renderWeekly() {
     const box = $('wkBench')?.firstElementChild; if (!box) return;
     if (!S) { box.innerHTML = '<h4>Endeks, dolar, altın</h4><p class="note" style="margin:0">Veri yok.</p>'; return; }
     const ch = s => s && s.c.length > 1 ? (s.c[s.c.length - 1] / s.c[s.c.length - 2] - 1) * 100 : null;
-    box.innerHTML = `<h4>Endeks, dolar, altın</h4><ul class="plain"><li>BIST 100 ${pctCell(ch(S.XU100))}</li><li>Dolar/TL ${pctCell(ch(S.USDTRY))}</li><li>Altın ($) ${pctCell(ch(S.GOLD))}</li></ul><p class="note" style="margin:0">Son iki haftalık kapanış arası.</p>`;
+    const ds = S.XU100?.d || [], tr = d => new Date(d * 864e5).toLocaleDateString('tr-TR', { timeZone: 'UTC' });
+    box.innerHTML = `<h4>Endeks, dolar, altın</h4><ul class="plain"><li>BIST 100 ${pctCell(ch(S.XU100))}</li><li>Dolar/TL ${pctCell(ch(S.USDTRY))}</li><li>Altın ($) ${pctCell(ch(S.GOLD))}</li></ul><p class="note" style="margin:0">${ds.length > 1 ? `${tr(ds[ds.length - 2])} ve ${tr(ds[ds.length - 1])} haftalık kapanışları arası.` : 'Son iki haftalık kapanış arası.'}</p>`;
   });
 }
 /* ---------- Pozisyonlarım: transaction ledger (portfolio.js), kept only in this browser ---------- */
@@ -2221,7 +2224,7 @@ async function renderLit() {
   const byT = [...L.screens].sort((a, b) => (a.bt?.q ?? 9) - (b.bt?.q ?? 9) || (b.bt?.t ?? -99) - (a.bt?.t ?? -99));
   let html = `<h2>Literatür taramaları</h2>
   <p class="note">Her tarama bir makale ya da kitaptaki kurala dayanır ve BIST'te sınanmıştır: ${L.screens.find(s => s.bt)?.bt.from ? esc(new Date(L.screens.find(s => s.bt).bt.from).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' })) : ''} ayından beri her ayın ilk işlem günü kurala uyan likit hisseler alınır, ${L.hold} işlem günü tutulur, eşit ağırlıklı likit ortalamayla karşılaştırılır. "Aylık fark" maliyetsizdir, "Net" sütununda işlem maliyeti düşülmüştür. Yalnızca bugün işlem gören şirketlerle yapılır. Veri ${esc(new Date(L.asOf).toLocaleDateString('tr-TR'))}, ${L.universe} likit hisse.</p>
-  <div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarama</th><th class="l">Kaynak</th><th>Bugün</th><th>Aylık fark</th><th>Net</th><th>Önde olduğu aylar</th><th>q</th><th class="l">Sınıf</th></tr></thead><tbody>${byT.map(s => `<tr><td class="l"><a href="#lit-${s.id}">${esc(s.name)}</a></td><td class="l">${esc(s.source.authors)} (${s.source.year})</td><td class="num">${s.members.length}</td><td>${s.bt ? `<span class="num ${s.bt.excess >= 0 ? 'up' : 'down'}">${sPct(s.bt.excess, 2)}</span>` : DASH}</td><td>${s.bt && has(s.bt.excessNet) ? `<span class="num ${s.bt.excessNet >= 0 ? 'up' : 'down'}">${sPct(s.bt.excessNet, 2)}</span>` : DASH}</td><td class="num">${s.bt ? '%' + s.bt.hit : ''}</td><td class="num">${s.bt && has(s.bt.q) ? (s.bt.q <= 0.05 ? `<b>${fq(s.bt.q)}</b>` : fq(s.bt.q)) : ''}</td><td class="l">${litClass(s.bt)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarama</th><th class="l lit-src">Kaynak</th><th>Bugün</th><th>Aylık fark</th><th>Net</th><th>Önde olduğu aylar</th><th>q</th><th class="l">Sınıf</th></tr></thead><tbody>${byT.map(s => `<tr><td class="l"><a href="#lit-${s.id}">${esc(s.name)}</a></td><td class="l lit-src">${esc(s.source.authors)} (${s.source.year})</td><td class="num">${s.members.length}</td><td>${s.bt ? `<span class="num ${s.bt.excess >= 0 ? 'up' : 'down'}">${sPct(s.bt.excess, 2)}</span>` : DASH}</td><td>${s.bt && has(s.bt.excessNet) ? `<span class="num ${s.bt.excessNet >= 0 ? 'up' : 'down'}">${sPct(s.bt.excessNet, 2)}</span>` : DASH}</td><td class="num">${s.bt ? '%' + s.bt.hit : ''}</td><td class="num">${s.bt && has(s.bt.q) ? (s.bt.q <= 0.05 ? `<b>${fq(s.bt.q)}</b>` : fq(s.bt.q)) : ''}</td><td class="l">${litClass(s.bt)}</td></tr>`).join('')}</tbody></table></div>
   <p class="note">Kurallar aynı veride birlikte denendiği için anlamlılık q değeriyle okunur (Benjamini-Hochberg; q ≤ 0,05 olanlarda yanlış keşif oranı en fazla %5). t, Newey-West hatasıyla hesaplanır. Hisseler ayın ilk işlem günü kapanışıyla seçilir, bir sonraki seansın kapanışından alınır. O gün tavanda kapanan ya da işlem görmeyen hisse alınamaz ve o ay dışarıda kalır ("alınamayan"); tabanda kapanan ya da işlem görmeyen hisse, tabandan çıktığı ya da yeniden işlem gördüğü ilk kapanışta satılır; veri bitene kadar satılamayan pozisyon son kapanıştan değerlenir, hesaptan çıkarılmaz. "Net", her ay değişen hisseler için alış ve satışta %0,2 maliyet düşülmüş farktır (düşük senaryo %0,1, yüksek %0,4). Kapasite: en az likit hissenin, son 60 günün ortalama işlem hacminin %10'unu aşmadan taşınabilecek eşit ağırlıklı portföy büyüklüğü. Sınıf: kural 2025 öncesinde seçilir (taramalar arasında BH q ≤ 0,05) ve 2025'ten sonra aynı yönde, seçilenler arasında yine q ≤ 0,05 ile doğrulanırsa örneklem dışı; yüksek maliyette yön korunuyor ve kapasite en az 10 milyon TL ise sağlamlık sınandı. 2025 öncesinde seçilmeyip yalnızca tüm dönemde anlamlı olanlar örneklem içi, ötekiler keşif. Bilançolar KAP'taki ilk yayın gününden sonra kullanılır. ${L.execution?.dividends ? `Getiriler brüt nakit temettü dahildir (stopaj düşülmez; tarama ve evren aynı şekilde); ${L.benchmark ? 'BIST 100 fiyat endeksine en büyük 100 hissenin temettüsünden tahmin edilen getiri eklenir (Borsa İstanbul getiri endeksinin ücretsiz geçmişi yok)' : 'BIST 100 fiyat endeksidir, ona göre fark endeksin temettü verimi kadar iyimserdir'}. 52 haftalık zirve ve hareketli ortalamalar temettüye göre düzeltilmiş fiyatla hesaplanır; işlem gören fiyattan biraz farklı olabilir. ` : 'Temettü dahil değildir. '}Tek bir sonuca dayanarak karar vermeyin.</p>`;
   for (const g of ['Teknik', 'Temel', 'Olay']) {
     html += `<h3>${g}</h3><div class="litgrid">`;
@@ -2826,7 +2829,7 @@ const FILTER_GROUPS = [
 const SCREENS = [
   ['all', 'Tümü', () => true],
   ['watch', '★ İzlediklerim', watched],
-  ['bb', 'Geri alım (son 1 ay)', recentBuyback],
+  ['bb', 'Geri alım (son 30 gün)', recentBuyback],
   ['fund', 'Fondan borsa dışı alım', fundBuy],
   ['cand', 'Olası fon geri alımı adayı', fundCandidate],
   ['ins', 'Patron net alımı (30 gün)', insiderBuy],
@@ -3208,7 +3211,7 @@ function renderFile(r) {
   const head = html + `<div class="tabs" role="tablist" aria-label="Şirket dosyası">${tabId}${TABS.map(([k, label]) => `<button class="tab" type="button" role="tab" id="tabBtn-${k}" aria-controls="tab-${k}" data-tab="${k}">${label}${k === 'risk' && riskPanel.includes('class="risk') ? ' <span class="dot" aria-hidden="true"></span>' : ''}</button>`).join('')}</div>`;
   html = '';
   if (!SNAP_MED && typeof Snapshot !== 'undefined') SNAP_MED = Snapshot.sectorMedians(rows);
-  const snap = typeof Snapshot !== 'undefined' ? Snapshot.html(Snapshot.lines(r, SNAP_MED), TABS.map(t => t[0])) : '';
+  const snap = typeof Snapshot !== 'undefined' ? Snapshot.html(Snapshot.lines(r, SNAP_MED, r.br?.isy && !(r.br.isy.date && !comparable(r, r.br.isy.date.slice(0, 10))) ? upside(r, r.br.isy.target) : null), TABS.map(t => t[0])) : '';
   let ozet = riskTop(r) + snap + `<div id="proBox"${has(r.px) ? ' class="hold"' : ''}></div><div id="priceBox"></div><div id="perfBox"></div>`;
   if (h) {
     const fin = h.g !== 'XI_29';
@@ -3519,7 +3522,7 @@ function renderTape(patch) {
 function renderPulse() {
   const f = DATA.meta.summary?.facts, wk = daysAgo(7);
   const items = [];
-  items.push([rows.filter(recentBuyback).length, 'şirkette geri alım (1 ay)', 'f:bb']);
+  items.push([rows.filter(recentBuyback).length, 'şirkette geri alım (30 gün)', 'f:bb']);
   items.push([rows.filter(insiderBuy).length, 'şirkette patron alımı (30 gün)', 'f:ins']);
   const ideas = rows.reduce((a, r) => a + (r.ti || []).filter(x => (x.d || '') >= wk && has(x.s)).length, 0);
   if (ideas) items.push([ideas, 'stoplu kurum önerisi (7 gün)', 'weekly']);

@@ -45,7 +45,7 @@ function parseGate(rows, now) {
   return (Array.isArray(rows) ? rows : []).map(r => {
     const price = pos(r && r.last), chg = Number(r && r.change_percentage);
     const open = price && Number.isFinite(chg) && chg > -100 ? pos(price / (1 + chg / 100)) : null;
-    return { key: r && r.currency_pair, price, open, t: now };      // Gate's ticker has no time: the time it arrived
+    return { key: r && r.currency_pair, price, open, t: now, arrived: true };      // Gate's ticker has no time: the time it arrived, and the page says so
   }).filter(q => typeof q.key === 'string' && q.price);
 }
 
@@ -57,6 +57,7 @@ function liveView(q, close, now) {
     chg24: pos(q.open) ? q.price / q.open - 1 : null,
     sinceClose: pos(close) ? q.price / close - 1 : null,
     t: q.t,
+    ...(q.arrived ? { arrived: true } : {}),
     stale: now - q.t > STALE,
   };
 }

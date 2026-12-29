@@ -94,7 +94,7 @@ i.k0{--c:var(--k0)}i.k1{--c:var(--k1)}i.k2{--c:var(--k2)}i.k3{--c:var(--k3)}
 #cmpTable{margin-top:12px}table.cmp tbody th{text-align:left;font-weight:400;font-size:14px;color:var(--ink);white-space:normal}table.cmp th small{display:block;color:var(--muted);font-size:12px}
 @media(max-width:540px){table.cmp th:first-child{position:sticky;left:0;background:var(--pane);max-width:112px;min-width:112px;padding-right:6px}table.cmp tbody th{font-size:13px}table.cmp td{padding-left:6px}}
 /* Phone header: brand and buttons first, the page name on its own line. */
-@media(max-width:640px){.top h1{order:5;flex-basis:100%}}
+@media(max-width:640px){.top h1{order:5;flex-basis:100%}header .top{padding-top:8px;padding-bottom:8px}}
 /* "Veri ve yöntem" of the open coin (provenance.js). */
 details.prov{border:0;border-top:1px solid var(--line);background:none;padding:12px 0 0;margin-top:16px}details.prov summary small{font-weight:400;color:var(--muted)}
 .prov-l{margin:10px 0 8px}.prov-l>div{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:2px 16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -105,3 +105,4 @@ main h2{scroll-margin-top:72px}
 /* The open coin in the scan: ink on the tinted row (the accent alone falls under 4.5:1 there in the light theme). */
 #list tr.active button{color:var(--ink)}
 @media(max-width:540px){.cmpkey{display:grid;grid-template-columns:1fr 1fr}.chip{justify-content:space-between;gap:6px;padding-left:8px}.chip [data-chg]{min-width:0;flex:1}.cmpday{grid-column:1/-1;justify-self:end}}
+@media(max-width:640px){.mkt a{display:inline-flex;align-items:center;min-height:40px}}

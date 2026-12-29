@@ -775,7 +775,7 @@ Contract: valid · `buybacks@1` · validation `passed` · as of 2026-12-28
     - `url`: string
     - `ratio`: number
 
-## `crypto-founders.json` (28 KB)
+## `crypto-founders.json` (29 KB)
 
 Contract: not yet (see `research/contract.py`)
 
@@ -783,7 +783,7 @@ Contract: not yet (see `research/contract.py`)
 - `fetchedAt`: string
 - `wikidataAt`: string
 - `coins`: object
-  - `<key>` × 40 (e.g. `bitcoin`): array<object>
+  - `<key>` × 39 (e.g. `bitcoin`): array<object>
     - item (1 items):
       - `name`: string
       - `human`: bool
@@ -791,11 +791,237 @@ Contract: not yet (see `research/contract.py`)
       - `url`: string
       - `pseudonym`: bool
 - `people`: object
-  - `<key>` × 65 (e.g. `albertchon`): object
+  - `albertchon`: object
     - `name`: string
     - `coins`: array<string>
     - `others`: array<empty>
     - `src`: string
+  - `alexblania`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `alexwitkoff`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `src`: string
+  - `aloncohen`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `anatolyyakovenko`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `wiki`: string
+    - `qid`: string
+  - `antonitrenchev`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `anuragarjun`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `src`: string
+  - `arthurbreitman`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `qid`: string
+  - `billymarkus`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `src`: string
+  - `bobbybao`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `bramcohen`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `brendaneich`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<object>
+    - `wiki`: string
+    - `qid`: string
+    - `companies`: object
+  - `changpengzhao`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `charleshoskinson`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `wiki`: string
+    - `qid`: string
+  - `charlielee`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `wiki`: string
+    - `qid`: string
+  - `chaseherro`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `src`: string
+  - `chrislarsen`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `wiki`: string
+    - `qid`: string
+    - `companies`: object
+  - `chungan`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `craigstevenwright`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `src`: string
+  - `danielshin`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `dokwon`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `dylankerler`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `elibensasson`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `emingnsirer`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `wiki`: string
+    - `qid`: string
+  - `ericchen`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `src`: string
+  - `evanduffield`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `qid`: string
+  - `garyor`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `gavinwood`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `wiki`: string
+    - `qid`: string
+  - `haydenadams`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `src`: string
+  - `illiapolosukhin`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `wiki`: string
+    - `qid`: string
+  - `jacksonpalmer`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `src`: string
+  - `jayntikanani`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `src`: string
+  - `jedmccaleb`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<object>
+    - `wiki`: string
+    - `qid`: string
+    - `companies`: object
+    - `src`: string
+  - `johnnylyu`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `joycekim`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `src`: string
+  - `juanbenet`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `wiki`: string
+    - `qid`: string
+  - `justinsun`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `wiki`: string
+    - `qid`: string
+  - `kathleenbreitman`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `qid`: string
+  - `ketang`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - `kostakantchev`: object
+    - `name`: string
+    - `coins`: array<string>
+    - `others`: array<empty>
+    - `companies`: object
+    - `src`: string
+  - … 25 more keys
 - `coverage`: object
   - `coins`: number
   - `withFounder`: number
@@ -810,15 +1036,14 @@ Contract: not yet (see `research/contract.py`)
     - `ok`: array<string>
     - `failed`: array<empty>
 - `wikidata`: object
-  - `<key>` × 16 (e.g. `basic-attention-token`): array<object>
-    - item (1 items):
+  - `<key>` × 15 (e.g. `zcash`): array<object>
+    - item (2 items):
       - `name`: string
       - `qid`: string
       - `human`: bool
       - `source`: string
       - `url`: string
       - `wiki`: string
-      - `via`: string
 - `wikidataOthers`: object
   - `<key>` × 16 (e.g. `Q92648`): array<object>
     - item (2 items):
@@ -828,7 +1053,7 @@ Contract: not yet (see `research/contract.py`)
   - `wikidata`: string
   - `wikipedia`: string
 
-## `crypto-new.json` (48 KB)
+## `crypto-new.json` (47 KB)
 
 Contract: not yet (see `research/contract.py`)
 
@@ -845,7 +1070,7 @@ Contract: not yet (see `research/contract.py`)
   - `small`: number
   - `older`: number
 - `coins`: array<object>
-  - item (16 items):
+  - item (14 items):
     - `sym`: string
     - `pair`: string
     - `exchange`: string
@@ -882,7 +1107,7 @@ Contract: not yet (see `research/contract.py`)
   - `kucoin`: number
   - `okx`: number
 - `skipped`: object
-  - `<key>` × 139 (e.g. `币安人生USDT`): string
+  - `<key>` × 140 (e.g. `币安人生USDT`): string
 - `pairs`: number
 - `listed`: object
   - `<key>` × 539 (e.g. `0GUSDT`): string
@@ -902,7 +1127,7 @@ Contract: not yet (see `research/contract.py`)
   - `bars`: string
   - `market`: string
 
-## `crypto.json` (129 KB)
+## `crypto.json` (131 KB)
 
 Contract: not yet (see `research/contract.py`)
 
@@ -941,10 +1166,11 @@ Contract: not yet (see `research/contract.py`)
     - `rank`: number
     - `cap`: number
     - `fdv`: number
-    - `athPct`: number
+    - `ath`: number
     - `athDate`: string
     - `supply`: number
     - `maxSupply`: number
+    - `athPct`: number
     - `close`: number
     - `bars`: number
     - `first`: string
@@ -968,7 +1194,7 @@ Contract: not yet (see `research/contract.py`)
     - `volRatio`: number
     - `signals`: array<object>
 - `skipped`: object
-  - `<key>` × 47 (e.g. `FIGR_HELOC`): string
+  - `<key>` × 48 (e.g. `FIGR_HELOC`): string
 - `excluded`: object
   - `asOf`: string
   - `categories`: object

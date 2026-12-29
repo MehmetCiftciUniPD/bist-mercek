@@ -153,6 +153,29 @@ def trend(close, ind):
     return 'mixed'
 
 
+def quote_volume(df):
+    """USDT volume of each day: the coin volume at the day's typical price (high, low and close)."""
+    return df.v * (df.h + df.l + df.c) / 3
+
+
+def all_time_high(ath, day, df):
+    """Distance of the last close from the highest price known, with the same close as every other figure of the row:
+    CoinGecko's record, or the exchange's highest close (or the high of the 1-year figure beside it) where that is above
+    the record, which is then incomplete (TEL's starts with a new contract; KuCoin closed at four times that in 2025).
+    Older intraday highs do not count: a single trade on a listing day is no price level (TAO, 2024-04-11). `athSrc` is
+    'exchange' when the record is more than 1% too low."""
+    if not ath:
+        return dict(athPct=None, athDate=None)
+    seen = df.c.copy()
+    if len(df) >= SHOW:
+        seen.iloc[-SHOW:] = df.h.iloc[-SHOW:]
+    top, src = float(ath), None
+    if seen.max() > top:
+        src = 'exchange' if seen.max() > top * 1.01 else None
+        top, day = float(seen.max()), seen.idxmax().date().isoformat()
+    return dict(athPct=num(float(df.c.iloc[-1]) / top - 1, 5), athDate=day, **({'athSrc': src} if src else {}))
+
+
 def summary(df, ind, btc=None):
     """The list row of one coin: returns, trend, oscillators, distances. Missing inputs stay None."""
     c, last = df.c, df.index[-1]
@@ -168,7 +191,7 @@ def summary(df, ind, btc=None):
     year = df.iloc[-SHOW:]
     row['hi365'] = num(close / year.h.max() - 1, 3) if len(df) >= SHOW else None
     row['lo365'] = num(close / year.l.min() - 1, 3) if len(df) >= SHOW else None
-    v = df.v * df.c                                                  # quote volume (USDT) of the day
+    v = quote_volume(df)
     row['volRatio'] = num(v.iloc[-7:].mean() / v.iloc[-90:].mean(), 3) if len(df) >= 90 and v.iloc[-90:].mean() > 0 else None
     if btc is not None:
         both = pd.concat([c, btc], axis=1, join='inner').dropna()
@@ -215,7 +238,7 @@ def signals(df, ind, last, days=30):
 def series(df, ind):
     """Chart series of the last SHOW days and the close before them: OHLCV and the indicator lines (one list per field)."""
     tail, it = df.iloc[-SHOW - 1:], ind.iloc[-SHOW - 1:]
-    cols = dict(d=[d.date().isoformat() for d in tail.index], o=tail.o, h=tail.h, l=tail.l, c=tail.c, v=tail.v * tail.c,
+    cols = dict(d=[d.date().isoformat() for d in tail.index], o=tail.o, h=tail.h, l=tail.l, c=tail.c, v=quote_volume(tail),
                 sma20=it.sma20, sma50=it.sma50, sma200=it.sma200, bbUp=it.bbUp, bbLo=it.bbLo, rsi=it.rsi,
                 macd=it.macd, signal=it.signal, hist=it['hist'])
     return {k: v if k == 'd' else [num(x, 3 if k in ('rsi', 'v') else 6) for x in v] for k, v in cols.items()}
@@ -225,7 +248,7 @@ def series(df, ind):
 
 def candles(exchange, pair):
     """Daily [time (ms), o, h, l, c, volume] rows of one spot USDT pair, oldest first. 1000 days where the
-    exchange allows it. The volume is in the coin everywhere (the page multiplies it by the close). Field orders as the
+    exchange allows it. The volume is in the coin everywhere (`quote_volume` turns it into USDT). Field orders as the
     exchanges document them, and as `klines` checks them: until 2026-12-23 KuCoin's open was read as its close and
     Gate's open, high and low were mixed up."""
     if exchange == 'binance':
@@ -332,8 +355,23 @@ def verify(coins, frames, fetch=None, pause=6):
     return out
 
 
+# A coin that changed its ticker one to one trades under a new pair whose history starts that day; the old pair keeps the rest.
+RENAMED = {'GRAMUSDT': 'TONUSDT'}       # Toncoin became Gram: TON's last close 1.600 (2026-06-30), GRAM's first open 1.600 (2026-07-02)
+JOIN_DAYS, JOIN_GAP = 7, .05            # joined only when the two series meet: days between them, price difference
+
+
+def joined(old, new):
+    """The old pair's daily rows before the new pair's, or the new ones alone when the two do not meet at one price."""
+    old = [r for r in old if r[0] < new[0][0]] if new else []
+    if not old or new[0][0] - old[-1][0] > JOIN_DAYS * 86400000 or abs(float(new[0][1]) / float(old[-1][4]) - 1) > JOIN_GAP:
+        return new
+    return old + new
+
+
 def klines(pair, today, exchange='binance'):
     rows = candles(exchange, pair)
+    if exchange == 'binance' and pair in RENAMED:
+        rows = joined(candles(exchange, RENAMED[pair]), rows)
     df = pd.DataFrame([[r[0], *map(float, r[1:6])] for r in rows], columns=['t', 'o', 'h', 'l', 'c', 'v'])
     df.index = pd.to_datetime(df.pop('t'), unit='ms', utc=True).dt.tz_localize(None)
     df = df[df.index < pd.Timestamp(today)]                         # the current UTC day is not finished
@@ -468,8 +506,7 @@ def universe(limit, excluded, fallback=None, previous=None):
         seen.add(sym)
         coins.append(dict(sym=sym, pair=pair, exchange=exchange, id=m['id'], name=m['name'], rank=m.get('market_cap_rank'),
                           cap=m.get('market_cap'), fdv=m.get('fully_diluted_valuation'),
-                          athPct=num((m['ath_change_percentage'] or 0) / 100, 3) if m.get('ath_change_percentage') is not None else None,
-                          athDate=(m.get('ath_date') or '')[:10] or None, supply=num(m.get('circulating_supply')),
+                          ath=num(m.get('ath')), athDate=(m.get('ath_date') or '')[:10] or None, supply=num(m.get('circulating_supply')),
                           maxSupply=num(m.get('max_supply'))))
         if len(coins) >= limit:
             break
@@ -528,7 +565,7 @@ def build(coins, frames, day, skipped):
             skipped[c['sym']] = 'son gün kapanışı yok (işlem durmuş olabilir)'
             continue
         ind = indicators(df)
-        rows.append({**c, **summary(df, ind, None if c['sym'] == 'BTC' else btc)})
+        rows.append({**c, **all_time_high(c.get('ath'), c.get('athDate'), df), **summary(df, ind, None if c['sym'] == 'BTC' else btc)})
         details[c['sym']] = dict(version=VERSION, sym=c['sym'], name=c['name'], pair=c['pair'], date=day, **series(df, ind))
     return rows, details
 

@@ -70,7 +70,7 @@ class TestIndicators(unittest.TestCase):
 
 class TestSources(unittest.TestCase):
     def test_universe_matches_only_same_priced_pairs(self):
-        markets = [dict(id='bitcoin', symbol='btc', name='Bitcoin', current_price=100.0, market_cap_rank=1, ath_change_percentage=-40),
+        markets = [dict(id='bitcoin', symbol='btc', name='Bitcoin', current_price=100.0, market_cap_rank=1, ath=250.0, ath_date='2025-10-06T18:57:42.558Z'),
                    dict(id='tether', symbol='usdt', name='Tether', current_price=1.0, market_cap_rank=2),
                    dict(id='other-ton', symbol='ton', name='Other TON', current_price=5.0, market_cap_rank=3),
                    dict(id='kanji', symbol='币安', name='Kanji', current_price=1.0, market_cap_rank=4),
@@ -96,7 +96,7 @@ class TestSources(unittest.TestCase):
         finally:
             crypto.get, crypto.time.sleep = saved, sleep
         self.assertEqual([c['sym'] for c in coins], ['BTC', 'SOL'])
-        self.assertEqual(coins[0]['athPct'], -.4)
+        self.assertEqual((coins[0]['ath'], coins[0]['athDate']), (250.0, '2025-10-06'))
         self.assertEqual({c['exchange'] for c in coins}, {'binance'})
         self.assertIn('uyuşmuyor', skipped['TON'])          # a different coin behind the same ticker
         self.assertIn('daha büyük', skipped['SOL (sol-copy)'])
@@ -106,7 +106,7 @@ class TestSources(unittest.TestCase):
 
     def test_universe_falls_back_to_other_exchanges(self):
         """Binance has no USDT pair for XMR; the fallback exchanges list it (priced close to CoinGecko's) or not."""
-        markets = [dict(id='bitcoin', symbol='btc', name='Bitcoin', current_price=100.0, market_cap_rank=1, ath_change_percentage=-40),
+        markets = [dict(id='bitcoin', symbol='btc', name='Bitcoin', current_price=100.0, market_cap_rank=1, ath=250.0, ath_date='2025-10-06T18:57:42.558Z'),
                    dict(id='xmr', symbol='xmr', name='Monero', current_price=150.0, market_cap_rank=2),
                    dict(id='can', symbol='can', name='Can', current_price=2.0, market_cap_rank=3),
                    dict(id='mnt', symbol='mnt', name='Mantle', current_price=0.2, market_cap_rank=4)]
@@ -259,6 +259,22 @@ class TestBuildAndMerge(unittest.TestCase):
             self.assertEqual(merge(build, pub), (1, 1))
             self.assertEqual(sorted(p.name for p in (build / 'crypto').iterdir()), ['BTC.json', 'MNT.json', 'NEW.json'])
 
+
+def test_a_renamed_coin_keeps_its_history_and_a_mismatch_is_not_joined():
+    day = 86400000
+    old = [[n * day, '1.5', '1.7', '1.4', '1.6', '10'] for n in range(3)]
+    assert len(crypto.joined(old, [[4 * day, '1.6', '1.7', '1.5', '1.65', '10']])) == 4
+    assert len(crypto.joined(old, [[4 * day, '1.9', '2.0', '1.5', '1.65', '10']])) == 1        # another price: another coin
+    assert len(crypto.joined(old, [[40 * day, '1.6', '1.7', '1.5', '1.65', '10']])) == 1
+
+
+def test_all_time_high_is_never_nearer_than_the_exchange_high():
+    import pandas as pd
+    df = pd.DataFrame(dict(o=[1, 4, 1], h=[1.2, 5.0, 1.1], l=[.9, 1, .9], c=[1, 4.0, 1.0], v=[1, 1, 1]), index=pd.to_datetime(['2025-01-01', '2025-01-02', '2025-01-03']))
+    assert crypto.all_time_high(10.0, '2021-05-10', df) == dict(athPct=-.9, athDate='2021-05-10')
+    assert crypto.all_time_high(2.0, '2026-09-28', df) == dict(athPct=-.75, athDate='2025-01-02', athSrc='exchange')      # TEL: the highest close, not the 5.0 of one trade
+    assert crypto.all_time_high(4.5, '2026-09-28', df)['athDate'] == '2026-09-28'
+    assert crypto.all_time_high(None, None, df) == dict(athPct=None, athDate=None)
 
 if __name__ == '__main__':
     unittest.main()
