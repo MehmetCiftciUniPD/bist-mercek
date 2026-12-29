@@ -64,6 +64,21 @@ near(cmf[1].cmf, -0.5, 'cmf');
 assert.equal(I.CALC.VWAP(gap, [2])[3].vwap, null);
 near(I.CALC.VWAP(vb, [2])[1].vwap, (1.5 + 6.5 / 3) / 2, 'vwap');   // equal volumes: mean typical price
 
+// Parabolic SAR, by hand: starts at the first low with the second bar's high as extreme (0.02 of the way, held under both lows),
+// takes 0.04 after a new high, and turns to the highest high when a bar trades through the dot.
+{
+  const b = [[10, 9, 9.5], [11, 10, 10.8], [12, 11, 11.9], [13, 12, 12.9], [12.5, 8, 8.2], [8.5, 7, 7.2], [7.5, 6.8, 7]].map(([high, low, close]) => ({ high, low, close }));
+  const s = I.sar(b), v = Array.from(s, x => x.sar);
+  assert.equal(v[0], undefined);
+  near(v[1], 9, 'sar 1');                                  // 9 + 0.02 x (11 - 9) = 9.04, held at the first low
+  near(v[2], 9, 'sar 2');                                  // 9.04 held at the lowest of the last two lows (9)
+  near(v[3], 9 + 0.04 * (12 - 9), 'sar 3');                // the day's own high (13) is not in it
+  near(v[4], 13, 'sar turns');                             // 9.12 + 0.06 x 3.88 = 9.35 > 8: the stop is the highest high
+  near(v[5], 13, 'sar 5');                                 // 13 + 0.02 x (8 - 13) = 12.9, held at the highest of the last two highs
+  near(v[6], 13 + 0.04 * (7 - 13), 'sar 6');               // the second step of the new move
+  assert.equal(Array.from(I.sar(b, [2, 2, 20]), x => x.sar)[5], v[5]);
+}
+
 // OBV: up closes add, down closes subtract; a missing volume empties that bar and the sum starts again.
 const ob = I.obv(bars([[1, 1, 1, 10, 5], [1, 1, 1, 11, 3], [1, 1, 1, 9, 2], [1, 1, 1, 9, null], [1, 1, 1, 12, 4], [1, 1, 1, 13, 6]]));
 assert.deepEqual(Array.from(ob, x => x.obv), [0, 3, 1, null, 0, 6]);

@@ -265,7 +265,7 @@ const HELP = {
   HMA: { what: 'Alan Hull’un, gecikmeyi azaltmak için ağırlıklı ortalamaları birleştiren ortalaması (9).', read: 'Çizginin eğimi yön değiştirdiğinde kısa vadeli eğilim de dönmüş sayılır; renk yerine eğime bakın.', watch: 'Çok duyarlıdır; tek başına kullanıldığında gürültüyü sinyal sanmak kolaydır.', src: 'Alan Hull (2005): WMA(2·WMA(n/2) − WMA(n), √n).' },
   SUPERTREND: { what: 'Fiyatın ATR kadar altında (yükselişte, yeşil) ya da üstünde (düşüşte, kırmızı) duran iz süren çizgi (10, 3).', read: 'Kapanış çizgiyi kırınca renk ve taraf değişir; birçok yatırımcı yeşil çizgiyi izleyen zarar durdur seviyesi olarak kullanır.', watch: 'Yatay piyasada sık taraf değiştirir ve geriden gelir; ilk birkaç mumdaki yön başlangıç varsayımına bağlıdır.', src: 'Olivier Seban; orta fiyat ± çarpan × ATR (Wilder).' },
   ICHIMOKU: { what: 'Tenkan (9), Kijun (26), bulut (Span A ve B, 26 mum ileri kaydırılır) ve Chikou (kapanış 26 mum geri) ile trend, destek ve momentumu birlikte gösterir.', read: 'Fiyat bulutun üstündeyse eğilim yukarı, altındaysa aşağı; bulutun kalınlığı desteğin/direncin gücüdür. Tenkan’ın Kijun’u yukarı kesmesi kısa vadeli güç işaretidir.', watch: 'Bulutun geleceğe uzanan son 26 mumluk kısmı bu grafikte çizilmez (grafik son mumdan ileri tarih açmaz). Haftalık ve aylık mumlarda dönemler de haftaya/aya göre okunur.', src: 'Goichi Hosoda (1969); parametreler 9-26-52.' },
-  SAR: { what: 'Mumların altında ya da üstünde noktalar; eğilim sürdükçe fiyata yaklaşan bir zarar durdur izi.', read: 'Noktalar mumun altındaysa eğilim yukarı; fiyat noktayı kesince taraf değişir.', watch: 'Güçlü trendlerde iyi, yatay piyasada sürekli taraf değiştirir.', src: 'J. Welles Wilder (1978), Parabolik SAR.' },
+  SAR: { what: 'Mumların altında ya da üstünde noktalar; eğilim sürdükçe fiyata yaklaşan bir zarar durdur izi.', read: 'Noktalar mumun altındaysa eğilim yukarı; fiyat noktaya değince taraf değişir. Bir günün noktası, o gün işlem başlamadan belli olan seviyedir.', watch: 'Güçlü trendlerde iyi, yatay piyasada sürekli taraf değiştirir.', src: 'J. Welles Wilder (1978), Parabolik SAR; hızlanma 0,02’den başlar, 0,02 artar, en çok 0,20.' },
   ADX: { what: 'ADX eğilimin gücünü (yönünü değil), +DI ve −DI ise yukarı ve aşağı baskıyı ölçer (14).', read: 'ADX 25’in üstündeyse belirgin bir eğilim var demektir; +DI −DI’nin üstündeyse baskı alıcılarda. ADX düşüyorsa trend zayıflıyor.', watch: 'ADX yükselişte de düşüşte de artar; yönü DI çizgilerinden okuyun.', src: 'J. Welles Wilder (1978), Directional Movement Index.' },
   AROON: { what: 'Son 14 mumda en yüksek ve en düşük seviyeden bu yana geçen süreyi 0–100 arasında gösterir.', read: 'Yukarı çizgi 70’in üstünde ve aşağı çizgi 30’un altındaysa yeni zirveler sık geliyor, eğilim yukarı. İkisi de düşükse piyasa yatay.', watch: 'Fiyatın ne kadar değiştiğini değil, ne zaman zirve/dip yaptığını ölçer.', src: 'Tushar Chande (1995).' },
   BOLL: { what: '20 günlük ortalama ve onun iki standart sapma üstü ile altı; oynaklığa göre genişleyip daralan bant.', read: 'Bantların daralması oynaklığın azaldığını ve sert bir hareketin gelebileceğini gösterir. Güçlü trendde fiyat üst bandı “yürüyebilir”.', watch: 'Üst banda değmek tek başına “pahalı” demek değildir; bant dışına çıkış trendin başlangıcı da olabilir.', src: 'John Bollinger (1980’ler); 20 dönem, 2σ.' },
@@ -377,12 +377,34 @@ function macd(b, params) {
     return { dif, dea, macd: dif - dea };
   });
 }
+// Parabolic SAR as Wilder defines it (and TradingView's ta.sar): a day's dot is known before that day trades. The chart library
+// moves the dot with the day's own high or low and starts the acceleration at 0.04, which put the dots on the wrong side on 12% of
+// days and flipped them 30% more often (20 large shares, five years). params in hundredths: start, step, maximum. `high` and `low`
+// go with the dot because the library picks its colour from them.
+function sar(b, params) {
+  const [start, step, max] = (params && params.length === 3 ? params : [2, 2, 20]).map(x => x / 100);
+  let up = true, ep = 0, af = start, s = 0;
+  return b.map((x, i) => {
+    if (i === 0) return {};
+    const p = b[i - 1], q = i > 1 ? b[i - 2] : p;
+    let fresh = i === 1;
+    if (fresh) { up = x.close > p.close; ep = up ? x.high : x.low; s = up ? p.low : p.high; }
+    s += af * (ep - s);
+    if (up ? s > x.low : s < x.high) {   // touched: the stop turns to the extreme of the move that ended
+      s = up ? Math.max(x.high, ep) : Math.min(x.low, ep);
+      up = !up; ep = up ? x.high : x.low; af = start; fresh = true;
+    }
+    if (!fresh && (up ? x.high > ep : x.low < ep)) { ep = up ? x.high : x.low; af = Math.min(af + step, max); }
+    s = up ? Math.min(s, p.low, q.low) : Math.max(s, p.high, q.high);   // never inside the last two bars
+    return { sar: s, high: x.high, low: x.low };
+  });
+}
 const macdFig = (up, down) => [{ key: 'dif', title: 'MACD: ', type: 'line' }, { key: 'dea', title: 'Sinyal: ', type: 'line' },
   { key: 'macd', title: 'Histogram: ', type: 'bar', baseValue: 0, styles: ({ data }) => {
     const v = data.current && data.current.macd, p = data.prev && data.prev.macd, color = v >= 0 ? up : down;
     return { style: fin(p) && p < v ? 'stroke' : 'fill', color, borderColor: color };
   } }];
-const MercekInd = { DEFS, HELP, obv, OBV_FIG, macd, macdFig, FIG, LEVELS, LINES, CALC, register, levels, sma, ema, rma, wma, rsi, linreg, stdev, trueRange };
+const MercekInd = { DEFS, HELP, obv, OBV_FIG, macd, macdFig, sar, FIG, LEVELS, LINES, CALC, register, levels, sma, ema, rma, wma, rsi, linreg, stdev, trueRange };
 if (typeof window !== 'undefined') window.MercekInd = MercekInd;
 if (typeof module !== 'undefined') module.exports = MercekInd;
 })();

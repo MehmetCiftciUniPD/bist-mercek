@@ -41,6 +41,9 @@ assert.equal(bb.value.items.length, 0); assert.equal(bb.momentum.items.length, 0
 assert.equal(txt(bb.quality), 'F-Skor=3/6'); assert.match(bb.quality.items[0].h, /6 ölçüt/);
 assert.ok(!JSON.stringify(bare).includes('%0'), 'no zero stands in for a missing value');
 
+// A bank has no DuPont block: its return on equity comes from the bank block.
+assert.ok(S.lines({ c: 'BNK', sc: { t: 'bank', bank: { roe: 0.25 } } }, med).some(l => JSON.stringify(l).includes('Özkaynak kârlılığı')), 'bank ROE');
+
 // Markup: escaped, "veri yok" for an empty line, a link only to a tab that exists.
 const h = S.html(S.lines({ ...r, dc: { s: 50, r: ['<b>x</b>'] } }, med), ['score', 'deger']);
 assert.ok(h.includes('&lt;b&gt;x&lt;/b&gt;') && !h.includes('<b>x</b>'));

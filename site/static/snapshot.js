@@ -46,9 +46,10 @@
     if (!r) return [];
     const sc = r.sc || {}, q = r.q || {}, m = med && r.s ? med.get(r.s) : null;
     const f = sc.f && fin(sc.f.score) && fin(sc.f.n) ? sc.f : null;
+    const roe = sc.dupont?.roe ?? sc.bank?.roe ?? sc.fin?.roe;   // banks and insurers have no DuPont block
     const quality = [
       f && it('F-Skor', `${f.score}/${f.n}`, '', f.n < 9 ? `${f.n} ölçüt değerlendirilebildi` : 'Piotroski, dokuz ölçüt'),
-      fin(sc.dupont?.roe) && it('Özkaynak kârlılığı', signed(sc.dupont.roe * 100)),
+      fin(roe) && it('Özkaynak kârlılığı', signed(roe * 100)),
       fin(sc.roic) && it('ROIC', signed(sc.roic * 100), '', 'NOPAT / yatırılan sermaye (özkaynak + finansal borç − nakit ve kısa vadeli finansal yatırımlar).' + (sc.roicTax === 'statutory' ? ' Vergi oranı okunamadığı için yasal oran kullanıldı.' : ' Vergi, dönemin geçerli oranıdır.')),
       rank(q, 'quality'),
     ];

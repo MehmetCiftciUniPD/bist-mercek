@@ -60,7 +60,7 @@ const HELP = {
   lit_pocket: 'Yükselişte hacmin son düşüş günlerini aştığı hisseler.',
   lit_hivol: 'Son 5 günün hacmi ortalamanın iki katını aşan ve yükselenler: ilgi artışı.',
   lit_squeeze: 'Bollinger bantları daralanlar: sert hareket öncesi sıkışma.',
-  lit_nr7: 'Son yedi günün en dar aralığında kapananlar.',
+  lit_nr7: 'Son günkü fiyat aralığı son yedi günün en darı olanlar.',
   lit_darvas: 'Yatay kutudan yukarı çıkanlar.',
   lit_adx: 'ADX’e göre güçlü yükseliş eğiliminde olanlar.',
   lit_lowvol: 'Oynaklığı düşük olanlar: daha sakin fiyat hareketi.',
