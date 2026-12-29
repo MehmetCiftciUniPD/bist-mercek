@@ -83,3 +83,16 @@ def test_thinking_is_off_where_it_can_be(research):
     ai = research('ai-analyses')
     assert ai.thinking('nvidia/nemotron-3.5-super-vl:free') == {'enabled': False}
     assert ai.thinking('z-ai/glm-5.3:free')['effort'] == 'low'      # reasoning is mandatory there
+
+
+def test_texts_that_contradict_the_page_come_before_other_old_ones(research):
+    ai = research('ai-analyses')
+    v = {'shortDebt': [10.0], 'longDebt': [30.0], 'cash': [5.0], 'shortInvestments': [20.0]}
+    row = lambda c, mc, px=10.0: {'c': c, 'mc': mc, 'px': px, 'h': {'p': ['2026/9'], 'v': v}}
+    entry = lambda text, **k: {'periods': ['2026/9'], 'tags': True, 'basis': 'kap-power@2', 'text': text, **k}
+    rows = [row('BIG', 9), row('DEBT', 2), row('FELL', 1), row('NEW', 5)]
+    done = {'BIG': entry('Net borç 15,0 milyon TL'), 'DEBT': entry('Net borç 35,0 milyon TL'),
+            'FELL': entry('Fiyat 25,0 TL'), 'NEW': entry('Fiyat 10,1 TL', basis=ai.BASIS)}
+    assert [r['c'] for r in ai.refresh_order(rows, done)] == ['DEBT', 'FELL', 'BIG']
+    assert ai.contradicts(row('X', 1), entry('Fiyat 10,0 TL', basis=ai.BASIS, px=15.0))      # the stored price counts first
+    assert [ai.price_in(t) for t in ('116,0', '39.24', '1.234,5', '1.234')] == [116.0, 39.24, 1234.5, 1234.0]

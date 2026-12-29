@@ -1981,7 +1981,7 @@ Contract: valid · `market-events@1` · validation `passed` · as of 2026-12-29
     - `summary`: string
     - `url`: string
 
-## `market-latest.json` (141 KB)
+## `market-latest.json` (197 KB)
 
 Contract: valid · `prices@1` · validation `passed` · as of 2026-12-28
 
@@ -2012,6 +2012,10 @@ Contract: valid · `prices@1` · validation `passed` · as of 2026-12-28
     - `evSales`: null
     - `pb`: number
     - `ratioPeriod`: string
+    - `return`: number
+    - `weekReturn`: number
+    - `monthReturn`: number
+    - `ytdReturn`: number
 
 ## `panel.json` (3 KB)
 

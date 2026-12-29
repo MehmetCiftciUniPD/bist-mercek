@@ -16,17 +16,19 @@
   const SCAN = 'https://scanner.tradingview.com/turkey/scan';
   const SCAN_FX = 'https://scanner.tradingview.com/forex/scan';
   const SCAN_CFD = 'https://scanner.tradingview.com/cfd/scan';
+  const SCAN_BONDS = 'https://scanner.tradingview.com/bonds/scan';
   const COLS = ['close', 'change', 'time', 'update_mode'];
   // The market strip's instruments on the scanner, with the ticker each one has there (`BIST:` on the turkey
-  // scan, `FX_IDC:` on the forex scan, `TVC:` on the cfd scan; all three answer this site's origin). The strip
+  // scan, `FX_IDC:` on the forex scan, `TVC:` on the cfd and bonds scans; all four answer this site's origin). The strip
   // shows the DAY's change from `change` (percent against the previous close; basis points for a yield).
-  // Indices and FX have a daily quote; XUSIN and US10Y are not on the scanner and stay on the weekly close.
+  // XUSIN is not on the scanner and stays on the weekly close (the strip marks it).
   const INSTRUMENTS = {
     XU100: ['turkey', 'BIST:XU100', 'eq'], XU030: ['turkey', 'BIST:XU030', 'eq'], XBANK: ['turkey', 'BIST:XBANK', 'eq'],
     USDTRY: ['forex', 'FX_IDC:USDTRY', 'fx'], EURTRY: ['forex', 'FX_IDC:EURTRY', 'fx'],
     GOLD: ['cfd', 'TVC:GOLD', 'fx'], BRENT: ['cfd', 'TVC:UKOIL', 'fx'], VIX: ['cfd', 'TVC:VIX', 'fx'],
+    US10Y: ['bonds', 'TVC:US10Y', 'yield'],
   };
-  const SCAN_FOR = { turkey: SCAN, forex: SCAN_FX, cfd: SCAN_CFD };
+  const SCAN_FOR = { turkey: SCAN, forex: SCAN_FX, cfd: SCAN_CFD, bonds: SCAN_BONDS };
   const DELAY_SECONDS = 900;            // BIST free delay, stated by the source (update_mode delayed_streaming_900)
   const MAX_MOVE = 0.11;                // BIST daily limit ±10%, checked loosely like live.py
 
@@ -114,7 +116,7 @@
     const groups = {};
     for (const [key, [scan, ticker, kind]] of Object.entries(INSTRUMENTS)) (groups[scan] = groups[scan] || []).push([key, ticker, kind]);
     return Object.entries(groups).map(([scan, list]) => ({ scan, tickers: list.map(x => x[1]), keys: list.map(([k]) => k), kinds: list.map(x => x[2]),
-      body: JSON.stringify({ symbols: { tickers: list.map(x => x[1]) }, columns: ['close', 'change', 'time'] }) }));
+      body: JSON.stringify({ symbols: { tickers: list.map(x => x[1]) }, columns: ['close', 'change', 'time', 'change_abs'] }) }));
   }
 
   function parseInstruments(json, keys, kinds, now = Date.now()) {
@@ -125,7 +127,9 @@
       const key = keys.find(k => INSTRUMENTS[k][1] === sym);
       if (!key) continue;
       const kind = INSTRUMENTS[key][2], d = row.d || [];
-      const p = d[0], chg = d[1], bar = d[2];
+      const p = d[0], bar = d[2];
+      // A yield moves in basis points (4,98 -> 5,02 is 4 bp); its percent change would read as a price's.
+      const chg = kind === 'yield' ? (typeof d[3] === 'number' ? d[3] * 100 : null) : d[1];
       if (typeof p !== 'number' || !(p > 0) || typeof chg !== 'number' || !Number.isFinite(chg)) continue;
       const t = typeof bar === 'number' && bar > 0 ? (kind === 'eq' ? quoteTime(bar, nowSec) : bar) : null;   // elsewhere: the day's bar
       out[key] = { p, chg, t, kind };
@@ -158,7 +162,7 @@
     return session && !hidden ? fast : slow;
   }
 
-  const api = { SCAN, SCAN_FX, SCAN_CFD, COLS, DELAY_SECONDS, MAX_MOVE, INSTRUMENTS, quoteTime, withBars, changed, body, parse, check, poll, instrumentBodies, parseInstruments, pollInstruments, intervalFor, istDay };
+  const api = { SCAN, SCAN_FX, SCAN_CFD, SCAN_BONDS, COLS, DELAY_SECONDS, MAX_MOVE, INSTRUMENTS, quoteTime, withBars, changed, body, parse, check, poll, instrumentBodies, parseInstruments, pollInstruments, intervalFor, istDay };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.LiveAgent = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import contract
+from prices import returns_missing
 from run_plan import SLOTS, last_slot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,10 +134,18 @@ def run():
         results.append(result)
     for r in results:
         if r['name'] == 'prices' and r.get('latest'):
-            late = close_missed(json.loads((DATA / r['file']).read_text()).get('fetchedAt'), today)
-            if late:
-                r.update(ok=False, problem=', '.join(filter(None, [r.get('problem'), late])))
+            stored = json.loads((DATA / r['file']).read_text())
+            found = [close_missed(stored.get('fetchedAt'), today), returns_gap(stored.get('companies', []))]
+            if any(found):
+                r.update(ok=False, problem=', '.join(filter(None, [r.get('problem'), *found])))
     return results
+
+
+def returns_gap(companies):
+    """A problem when the table came without its returns (prices.py keeps those of the same close, else they stay empty)."""
+    if not returns_missing(companies):
+        return None
+    return f"haftalık, aylık ve yılbaşı getirileri eksik ({sum(c.get('weekReturn') is not None for c in companies)}/{len(companies)} hissede var)"
 
 
 def close_missed(fetched_at, now):

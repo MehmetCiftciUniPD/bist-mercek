@@ -38,7 +38,9 @@ FIELDS = [
     ('groupNetIncome', 'Net kâr (toplam)'), ('depreciation', 'Amortisman'), ('ocf', 'İşletme nakit akışı'),
     ('capex', 'Yatırım harcaması (varlık satışları düşülmüş)'), ('fcf', 'Serbest nakit akışı (işletme nakdi − yatırım harcaması)'),
 ]
-BASIS = 'kap-power@2'   # which figures a text was written from (statement_basis.py); older texts are rewritten
+# Which figures a text was written from (statement_basis.py); older texts are rewritten. @3 (2026-12-29): net debt less
+# short-term investments. The page folds a text of an older basis (site/static/aitext.js).
+BASIS = 'kap-power@3'
 RULES = [
     'Titiz bir hisse senedi araştırma asistanısın. Türkçe yaz.',
     'YALNIZCA aşağıdaki sayıları kullan; dışarıdan rakam veya haber ekleme; tutarlardan yeni tutar (fark, toplam) hesaplama. "eksik" kalemleri eksik olarak an, tahmin etme.',
@@ -186,9 +188,34 @@ def plain_tags(answer):
     return re.sub(r'[ \t]*\(\s*[,;.]*\s*\)', '', answer)      # brackets the removed label leaves empty
 
 
+PRICE = re.compile(r'\bfiyat[ıi]?[^.\d\n]{0,25}?(\d+(?:[.,]\d+)*)\s*TL', re.I)
+
+
+def contradicts(row, entry):
+    """True when a stored text disagrees with the page beside it: it gives the latest net debt without the short-term
+    investments (before kap-power@3), or a share price more than a fifth away from today's."""
+    v, text = history(row).get('v') or {}, entry.get('text') or ''
+    sd, ld, cash, aside = ((v.get(k) or [None])[-1] for k in ('shortDebt', 'longDebt', 'cash', 'shortInvestments'))
+    if entry.get('basis') != BASIS and all(num(x) for x in (sd, ld, cash, aside)) and aside and fmt(abs(sd + ld - cash)) in text:
+        return True
+    m = PRICE.search(text)
+    then = entry.get('px') or (price_in(m[1]) if m else None)
+    return bool(num(row.get('px')) and then and abs(row['px'] / then - 1) > 0.2)
+
+
+def price_in(text):
+    """'116,0', '39.24' and '1.234,5' -> number; '1.234' is a thousand, as the prompt writes it."""
+    if ',' in text or re.fullmatch(r'\d{1,3}(\.\d{3})+', text):
+        text = text.replace('.', '').replace(',', '.')
+    try:
+        return float(text)
+    except ValueError:
+        return None
+
+
 def refresh_order(companies, done):
     """Companies to (re)write: first those without an analysis, then those whose analysis rests on an older
-    latest period than the company now has (a new statement came out), then those written before the figures
+    latest period than the company now has (a new statement came out), then those that contradict the page (contradicts), then those written before the figures
     were put in one purchasing power (`basis` missing, 2026-12-22), last those whose period tags were deleted (no
     `tags`, plain_tags), each group by market value."""
     def stale(r):
@@ -199,9 +226,11 @@ def refresh_order(companies, done):
     missing = [r for r in rows if r['c'] not in done]
     outdated = [r for r in rows if r['c'] in done and stale(r)]
     key = lambda r: -(r.get('mc') or 0)
-    early = [r for r in rows if r['c'] in done and not stale(r) and done[r['c']].get('basis') != BASIS]
-    untagged = [r for r in rows if r['c'] in done and not stale(r) and done[r['c']].get('basis') == BASIS and not done[r['c']].get('tags')]
-    return [r for group in (missing, outdated, early, untagged) for r in sorted(group, key=key)]
+    wrong = [r for r in rows if r['c'] in done and not stale(r) and contradicts(r, done[r['c']])]
+    seen = {r['c'] for r in wrong}
+    early = [r for r in rows if r['c'] in done and r['c'] not in seen and not stale(r) and done[r['c']].get('basis') != BASIS]
+    untagged = [r for r in rows if r['c'] in done and r['c'] not in seen and not stale(r) and done[r['c']].get('basis') == BASIS and not done[r['c']].get('tags')]
+    return [r for group in (missing, outdated, wrong, early, untagged) for r in sorted(group, key=key)]
 
 
 def save(done):
@@ -271,7 +300,8 @@ def main():
             continue
         answer = plain_tags(answer)
         done[row['c']] = {'text': answer, 'model': used, 'generatedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-                          'periods': history(row)['p'], 'basis': BASIS, 'tags': True}
+                          'periods': history(row)['p'], 'basis': BASIS, 'tags': True,
+                          **({'px': row['px'], 'priceDate': data['meta'].get('priceDate')} if num(row.get('px')) else {})}
         save(done)
         made += 1
         print(f"{made}/{args.limit} · {row['c']} · {len(answer)} karakter · {used}", flush=True)

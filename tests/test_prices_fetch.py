@@ -100,3 +100,37 @@ def test_weekend_and_first_run_use_the_clock(prices):
     old = {'date': '2026-12-04', 'companies': table([10.0] * 100)}
     assert prices.session_date(datetime(2026, 12, 6, 13, 36, tzinfo=IST), table([10.0] * 100), old) == '2026-12-04'
     assert prices.session_date(datetime(2026, 12, 4, 19, 40, tzinfo=IST), table([10.0] * 100), None) == '2026-12-04'
+
+
+def shares(price=10.0, week=2.0, n=20):
+    return [{'code': f'C{i}', 'price': price, 'return': 1.0 if week is not None else None, 'weekReturn': week,
+             'monthReturn': week, 'ytdReturn': week} for i in range(n)]
+
+
+def test_page_without_the_return_table_is_read_again(research, monkeypatch):
+    # 2026-12-29 12:51: prices and ratios complete, no return table; 629 weekly returns were overwritten with nothing.
+    pr = research('prices')
+    pages, waits = [shares(week=None), shares(week=None), shares()], []
+    monkeypatch.setattr(pr, 'parse', lambda page: page)
+    assert not pr.returns_missing(pr.read_table(lambda: pages.pop(0), waits.append)) and waits == list(pr.WAITS)
+    pages[:] = [shares()]
+    waits.clear()
+    assert pr.read_table(lambda: pages.pop(0), waits.append) and not waits      # complete at once: read once
+    assert pr.returns_missing([{'code': 'A', 'price': 1.0}]) and not pr.returns_missing([])
+
+
+def test_returns_are_kept_only_for_the_same_close(research):
+    pr = research('prices')
+    old = {'date': '2026-12-28', 'companies': shares()}
+    now = shares(week=None)
+    now[0]['price'] = 11.0                                                     # another price: its return is not known
+    assert pr.keep_returns(now, old, '2026-12-28') == 19
+    assert now[1]['weekReturn'] == 2.0 and now[0]['weekReturn'] is None
+    assert pr.keep_returns(shares(week=None), old, '2026-12-29') == 0           # a new session: stays empty
+    assert pr.keep_returns(shares(week=None), None, '2026-12-28') == 0
+
+
+def test_health_reports_missing_returns(research):
+    h = research('health')
+    assert h.returns_gap(shares()) is None
+    assert '0/20 hissede' in h.returns_gap(shares(week=None))

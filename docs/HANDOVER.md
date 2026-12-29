@@ -2,6 +2,17 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-29 · Claude Code · Missing return table, old AI texts, weekly changes in the strip
+- 12:51: İş Yatırım's page came with prices and ratios but without its return table, and all weekly, monthly and year-to-date
+  returns were overwritten with nothing. `prices.read_table` now reads such a page again (30 s, 90 s); if it stays short, `keep_returns` takes
+  the previous file's figures only for the same close and an unchanged price, the rest stays `null`, the contract says `partial`
+  (`coverage.withReturns`, `returnsKept`) and `health.returns_gap` marks the source as failing.
+- `ai-analyses.py` `BASIS` is `kap-power@3` (net debt less short-term investments). `contradicts()` puts texts with the old net debt or a
+  price more than 20% away first in the queue. Bump `BASIS` whenever a figure the texts quote changes its method, and add the reason to
+  `AiText.status` (`site/static/aitext.js`; a test compares the two marks). Such texts are folded on the page with the reason.
+- Market strip: the US 10-year yield has the day's change (`TVC:US10Y`, `bonds` scan, basis points from `change_abs`). Sınai has no daily
+  source; in a mixed strip weekly cells stand last and carry "haftalık".
+
 ## 2026-12-29 · Claude Code · Smart money chart redrawn (smcchart.js)
 - The Smart money tab's candle chart moved out of `page.html` into `site/static/smcchart.js` (test:
   `tests/frontend/smcchart.test.cjs`). It is drawn at the pane's own width (and redrawn on resize), so text stays 11 px;

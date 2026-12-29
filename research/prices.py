@@ -143,8 +143,48 @@ def fetch(url, opener=urlopen, sleep=time.sleep):
     raise last
 
 
+RETURNS = ('return', 'weekReturn', 'monthReturn', 'ytdReturn')
+WITH_RETURNS = 0.8   # share of priced rows that must carry a weekly return (629 of 629 in every complete page)
+
+
+def returns_missing(companies):
+    """True when the page came without (most of) its return table. health.py uses the same test."""
+    priced = [c for c in companies if c.get('price')]
+    return bool(priced) and any(sum(c.get(k) is not None for c in priced) < len(priced) * WITH_RETURNS for k in ('return', 'weekReturn', 'monthReturn'))
+
+
+def read_table(read=lambda: fetch(SOURCE), sleep=time.sleep):
+    """The parsed table; a page without its return table is read again after WAITS. 2026-12-29 12:51: prices and
+    ratios were complete, the return table was not there, and all 629 weekly, monthly and year-to-date returns were
+    overwritten with nothing. The page read two hours later was complete."""
+    companies = parse(read())
+    for wait in WAITS:
+        if not returns_missing(companies):
+            break
+        print(f'Getiri tablosu eksik; {wait} sn sonra yeniden okunacak', file=sys.stderr)
+        sleep(wait)
+        again = parse(read())
+        if len(again) >= len(companies) * 0.9:
+            companies = again
+    return companies
+
+
+def keep_returns(companies, previous, day):
+    """Fill missing returns from the previous file, only for the same session and an unchanged price: the return is
+    then the same figure. Anything else stays empty. Gives how many shares were filled."""
+    if not previous or previous.get('date') != day:
+        return 0
+    old, kept = {c['code']: c for c in previous.get('companies', [])}, 0
+    for c in companies:
+        was = old.get(c['code'])
+        if was and c.get('price') and was.get('price') == c['price'] and all(c.get(k) is None for k in RETURNS) and was.get('return') is not None:
+            c.update({k: was.get(k) for k in RETURNS})
+            kept += 1
+    return kept
+
+
 def main():
-    companies = parse(fetch(SOURCE))
+    companies = read_table()
     baseline = {c['code'] for c in json.loads(BASELINE.read_text())['companies']}
     priced = [c for c in companies if c.get('price')]
     known = sum(c['code'] in baseline for c in priced)
@@ -159,9 +199,17 @@ def main():
     day = session_date(now, companies, previous)
     if day != last_close(now):
         print(f'Fiyatlar önceki çekimle aynı: yeni seans yok (tatil ya da kaynak henüz güncellenmedi), tarih {day} kalıyor.')
+    kept = keep_returns(companies, previous, day) if returns_missing(companies) else 0
+    partial = returns_missing(companies)
+    with_returns = sum(1 for c in priced if c.get('weekReturn') is not None)
+    if kept:
+        print(f'Getiri tablosu eksik geldi; aynı kapanışın {kept} getirisi önceki dosyadan korundu.')
+    if partial:
+        print(f'::warning::İş Yatırım getiri tablosu eksik: {with_returns}/{len(priced)} hissede haftalık getiri var; kalanlar boş.')
     meta = contract.envelope('BIST', as_of=day, sources=['İş Yatırım temel değerler ve oranlar tablosu'],
-                             coverage={'rows': len(companies), 'priced': len(priced), 'withRatios': with_ratio},
-                             validation='passed', methodology='prices@1',
+                             coverage={'rows': len(companies), 'priced': len(priced), 'withRatios': with_ratio,
+                                                                   'withReturns': with_returns, 'returnsKept': kept},
+                             validation='partial' if partial else 'passed', methodology='prices@1',
                              limitations=['Fiyat ve çarpanlar İş Yatırım tablosundandır; bağımsız denetim health.py ve validate-sources.py\'dedir.'])
     OUT.write_text(json.dumps({**meta, 'date': day, 'fetchedAt': now.isoformat(timespec='minutes'), 'source': SOURCE,
                                'companies': companies}, ensure_ascii=False, indent=1) + '\n')

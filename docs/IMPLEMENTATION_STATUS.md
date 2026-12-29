@@ -1921,3 +1921,8 @@ trade, 16px inputs on touch screens, skip links, theme colour. The three open su
   - The role of 192 notices was the form's next label; empty now. Names of two lines are read whole (ISCTR 1705597).
   - 795 filings chain; the 22 gaps left between days have no notice in KAP's list. CELHA 10-06 (Ali İhsan and Mahmut Arslan,
     3.2m each) was checked and is two trades: a third holder's notice gives each of them an own share.
+
+## 2026-12-29 (owner: fix the first three points of the critic's report)
+Returns guard, AI texts folded and requeued by contradiction, daily/weekly split in the strip: see `docs/HANDOVER.md`. Next from the report:
+points 4 to 16 wait for the owner's choice (data confidence score, Markov list order, departed companies, phone header, analysis menu,
+shorter AI texts, small notes, ABD phone menu, 23 codes not listed, rollback branches, repository description and licence).

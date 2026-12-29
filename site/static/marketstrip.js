@@ -62,10 +62,14 @@
   // otherwise the week's from the weekly series and the note says so.
   function html(series, now, live) {
     const cells = [], missing = [];
-    let newest = null, daily = 0, weekly = 0; const weekOnly = [];
-    for (const [key, label, dec, kind] of INSTR) {
+    let newest = null, daily = 0, weekly = 0, opened = false; const weekOnly = [];
+    const dayOf = key => { const q = live && live[key]; return q && fin(q.p) && q.p > 0 && fin(q.chg) ? q : null; };
+    // Weekly changes stand after the daily ones and say so on their own cell (2026-12-29: "Sınai −%2,2", the week's,
+    // stood beside "BIST 100 +%3,7", the day's, and only the small note told them apart).
+    const mixed = INSTR.some(([k]) => dayOf(k)), order = mixed ? [...INSTR].sort((a, b) => !dayOf(a[0]) - !dayOf(b[0])) : INSTR;
+    for (const [key, label, dec, kind] of order) {
       const s = series?.[key], st = stat(s, kind);
-      const lv = live && live[key], q = lv && fin(lv.p) && lv.p > 0 && fin(lv.chg) ? lv : null;
+      const q = dayOf(key);
       if (!st && !q) { missing.push(label); continue; }
       if (st) newest = newest === null ? st.day : Math.max(newest, st.day);
       const late = !q && st && now / DAY - st.day > STALE_DAYS;
@@ -77,13 +81,15 @@
       const dir = !seen ? '' : chg > 0 ? 'up' : 'down';
       const ch = chg === null || chg === undefined ? '<span class="mc">—</span>'
         : `<span class="mc${dir ? ' ' + dir : ''}">${dir === 'up' ? '<span aria-hidden="true">▲ </span><span class="sr">+</span>' : dir === 'down' ? '<span aria-hidden="true">▼ </span><span class="sr">−</span>' : ''}${unit === 'bp' ? fmt(Math.abs(chg), 0) + ' bp' : '%' + fmt(Math.abs(chg), 1)}</span>`;
+      const week = mixed && !q, first = week && !opened;   // the first weekly cell opens the group (a rule on its left)
+      if (first) opened = true;
       if (q) daily++; else if (chg !== null) { weekly++; weekOnly.push(label); }
       const pts = st ? spark(st.spark, 64, 18) : '', y0 = pts ? pts.split(' ')[0].split(',')[1] : null, end = pts ? pts.split(' ').pop().split(',') : null;
       const n = st ? st.spark.length : 0, trend = n > 1 ? (st.spark[n - 1] > st.spark[0] ? ' up' : st.spark[n - 1] < st.spark[0] ? ' down' : '') : '';   // the line's own period
       const basis = q ? "günün değişimi (önceki kapanışa göre), TradingView gecikmeli" : "haftalık değişim (önceki haftanın kapanışına göre), Yahoo Finance";
       const title = `${label}: ${fmt(last, dec)} · ${basis}.` + (q ? ' Fiyat dakikalar içinde tazelenir, borsa verisi ~15 dakika gecikmeli; resmî kapanış değildir.'
         : `${st ? ` ${dayText(st.day)} haftalık kapanışı.` : ''} Çizgi son ${n} hafta.` + (late ? ' Güncel değil.' : ''));
-      cells.push(`<li class="mi${late ? ' late' : ''}" title="${esc(title)}"><span class="ml">${esc(label)}${late ? ' <em>eski</em>' : ''}</span><b class="mv num">${fmt(last, dec)}</b>${ch}`
+      cells.push(`<li class="mi${week ? ' wk' : ''}${first ? ' wk1' : ''}${late ? ' late' : ''}" title="${esc(title)}"><span class="ml">${esc(label)}${week ? ' <em class="w">haftalık</em>' : ''}${late ? ' <em>eski</em>' : ''}</span><b class="mv num">${fmt(last, dec)}</b>${ch}`
         + (pts ? `<svg class="msp${trend}" viewBox="0 0 64 18" width="64" height="18" aria-hidden="true" preserveAspectRatio="none"><line class="m0" x1="0" x2="64" y1="${y0}" y2="${y0}"/><polygon class="ma" points="0,18 ${pts} 64,18"/><polyline points="${pts}"/><circle cx="${end[0]}" cy="${end[1]}" r="1.6"/></svg>` : '')
         + '</li>');
     }

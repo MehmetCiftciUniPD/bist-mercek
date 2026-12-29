@@ -461,6 +461,9 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .ai-out h4 { font: 600 15px var(--display); margin: 14px 0 4px; }
 .ai-out p { margin: 6px 0; }
 .ai-out ul { margin: 6px 0; padding-left: 20px; }
+.ai-out .ai-warn { font-weight: 600; margin-top: 0; }
+.ai-old { margin-top: 10px; border-top: 1px solid var(--line); }
+.ai-old summary { cursor: pointer; padding: 11px 0; color: var(--accent); }
 .ai-foot { color: var(--muted); font-size: 12px; margin-top: 10px; }
 .mkt { display: flex; border: 1px solid var(--line); border-radius: 0; overflow: hidden; font-size: 12px; flex: 0 0 auto; }
 .mkt a { padding: 3px 8px; color: var(--ink2); text-decoration: none; }
@@ -705,6 +708,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 .mi.late { box-shadow: inset 3px 0 var(--warn-line); }
 .mi.late .mv, .mi.late .mc { color: var(--muted); } .mi.late .msp { opacity: .4; }
 .ml em { font-style: normal; font-size: 11px; padding: 0 4px; margin-left: 4px; background: var(--warn-bg); color: var(--warn-ink); }
+.mi .ml em.w { background: var(--line); color: var(--ink2); } .mi.wk1 { border-left: 3px double var(--line-strong); }
 .mnote { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); }
 .mbar { display: flex; gap: 2px; height: 6px; margin: 8px 0 0; }
 .mbar span { min-width: 4px; }
@@ -1007,7 +1011,7 @@ let DATA = null, ANALYSES = {}, LIVE_PX = null, rows = [], selected = null, aiAb
 const AI_TEXT = {};
 const AI_META = {};
 const aiText = code => AI_TEXT[code] || (AI_TEXT[code] = fetch(`ai/${encodeURIComponent(code)}.json`)
-  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => { AI_META[code] = { periods: a.periods, basis: a.basis, on: (a.generatedAt || '').slice(0, 10) }; return a.text || null; })
+  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => { AI_META[code] = { periods: a.periods, basis: a.basis, px: a.px, on: (a.generatedAt || '').slice(0, 10) }; return a.text || null; })
   .catch(() => { delete AI_TEXT[code]; return null; }));
 const LIVE = typeof window.claude?.use === 'function';
 const state = { q: '', sector: '', screens: new Set(), sort: 'mc', dir: -1, tab: 'ozet', view: 'list' };
@@ -3293,30 +3297,20 @@ function renderFile(r) {
     aiText(code).then(t => {
       if (selected?.c !== code || !$('aiOut')) return;
       if (!t) { $('aiOut').textContent = 'Analiz yüklenemedi; bağlantıyı kontrol edip sayfayı yenileyin.'; return; }
-      renderMd($('aiOut'), t);
+      const out = $('aiOut'), lender = (r.sc?.bank || r.sc?.fin) && r.peOwn;      // their P/E and P/B come from their own reports since 2026-12-29
+      const s = AiText.status({ ...AI_META[code], text: t }, r), note = (text, cls = 'note') => { const n = document.createElement('p'); n.className = cls; n.textContent = text; return n; };
+      if (s.old) {
+        // A text that no longer agrees with the page is not the first thing to read: its reasons are, the text opens on request.
+        const why = document.createElement('ul'), fold = document.createElement('details'), sum = document.createElement('summary'), body = document.createElement('div');
+        for (const x of s.reasons) { const li = document.createElement('li'); li.textContent = x; why.append(li); }
+        sum.textContent = 'Eski metni göster'; renderMd(body, t); fold.className = 'ai-old'; fold.append(sum, body);
+        out.replaceChildren(note(`Bu metin eski (${s.on}) ve sayfadaki güncel rakamlarla uyuşmayabilir. Sırası gelince yeniden yazılacak.`, 'ai-warn'), why, fold);
+        return;
+      }
+      renderMd(out, t);
       // Prices move after the text was written; the header above is today's.
-      const lender = (r.sc?.bank || r.sc?.fin) && r.peOwn;      // their P/E and P/B come from their own reports since 2026-12-29
-      if (AI_META[code]?.on && (AI_META[code].on < (DATA.meta.priceDate || '') || lender && AI_META[code].on < '2026-12-29')) {
-        const n = document.createElement('p'); n.className = 'note';
-        n.textContent = `Metindeki fiyat, piyasa değeri ve çarpanlar ${AI_META[code].on.split('-').reverse().join('.')} tarihlidir${lender ? ' ve F/K ile PD/DD o tarihte başka bir kaynaktan alınıyordu' : ''}; güncel olanlar dosyanın başındadır.`;
-        $('aiOut').prepend(n);
-      }
-      // An analysis written before the company's newest statement says so (ai-analyses.py rewrites these first).
-      const done = AI_META[code]?.periods, now = r.h?.p;
-      if (done?.length && now?.length && done[done.length - 1] !== now[now.length - 1]) {
-        const n = document.createElement('p'); n.className = 'note';
-        n.textContent = `Bu analiz ${done[done.length - 1]} dönemine kadarki tablolarla yazıldı; ${now[now.length - 1]} dönemi henüz analize girmedi.`;
-        $('aiOut').prepend(n);
-      } else if (!AI_META[code]?.basis) {
-        // Written before the figures were put in one purchasing power (2026-12-22): its growth rates are too high.
-        const n = document.createElement('p'); n.className = 'note';
-        n.textContent = 'Bu metin 22.12.2026 enflasyon düzeltmesinden önceki rakamlarla yazıldı; büyüme oranlarını yukarıdaki grafik ve tablodan okuyun. Serbest nakit akışı da farklı bir satırdan alınmıştı. Metin sırayla yenileniyor.';
-        $('aiOut').prepend(n);
-      } else if (AI_META[code].basis === 'kap-power@1' && r.h?.g === 'XI_29') {
-        const n = document.createElement('p'); n.className = 'note';
-        n.textContent = 'Bu metindeki serbest nakit akışı 27.12.2026 düzeltmesinden önceki satırdan alındı; güncel rakamı mali tablolardan okuyun. Metin sırayla yenileniyor.';
-        $('aiOut').prepend(n);
-      }
+      if (AI_META[code]?.on && (AI_META[code].on < (DATA.meta.priceDate || '') || lender && AI_META[code].on < '2026-12-29'))
+        out.prepend(note(`Metindeki fiyat, piyasa değeri ve çarpanlar ${s.on} tarihlidir${lender ? ' ve F/K ile PD/DD o tarihte başka bir kaynaktan alınıyordu' : ''}; güncel olanlar dosyanın başındadır.`));
     });
   }
   foldBoxes(el);

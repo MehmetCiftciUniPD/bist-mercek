@@ -69,20 +69,21 @@ console.log('live-agent tests passed');
 {
   const bodies = A.instrumentBodies();
   const scans = bodies.map(g => g.scan).sort();
-  assert.deepEqual(scans, ['cfd', 'forex', 'turkey'], 'one POST per scanner group');
+  assert.deepEqual(scans, ['bonds', 'cfd', 'forex', 'turkey'], 'one POST per scanner group');
   assert.ok(bodies.find(g => g.scan === 'turkey').tickers.includes('BIST:XU100'));
   assert.ok(bodies.find(g => g.scan === 'forex').tickers.includes('FX_IDC:USDTRY'));
   assert.ok(bodies.find(g => g.scan === 'cfd').tickers.includes('TVC:GOLD'));
   const fired = [];
   const fake = async (url, opts) => {
     const b = JSON.parse(opts.body); fired.push(url);
-    return { ok: true, json: async () => ({ data: b.symbols.tickers.map(t => ({ s: t, d: [100, -1.5, 1797919200] })) }) };
+    return { ok: true, json: async () => ({ data: b.symbols.tickers.map(t => ({ s: t, d: [100, -1.5, 1797919200, 0.038] })) }) };
   };
   A.pollInstruments(fake, Date.parse('2026-12-23T01:00:00+03:00')).then(r => {
-    assert.equal(fired.length, 3, 'three requests, one per group');
+    assert.equal(fired.length, 4, 'four requests, one per group');
     assert.equal(r.XU100.chg, -1.5);
     assert.equal(r.USDTRY.p, 100);
     assert.equal(r.GOLD.kind, 'fx');
+    assert.ok(Math.abs(r.US10Y.chg - 3.8) < 1e-9, 'a yield moves in basis points, not percent');
   });
   // A group that fails does not sink the others; all failing gives null.
   const halfFailed = async (url, opts) => {

@@ -55,6 +55,12 @@ assert.match(withDay, /TradingView gecikmeli/);
 assert.match(withDay, /\+<\/span>15 bp/);
 assert.match(withDay, /haftalık değişim/);
 assert.match(withDay, /Günün değişimi \(TradingView, gecikmeli\); ABD 10Y % haftalık/);
+// In a mixed strip every weekly cell says so and stands after the daily ones; the first opens the group.
+const cellsOf = h => [...h.matchAll(/<li class="mi([^"]*)"[^>]*><span class="ml">([^<]*)(<em class="w">haftalık<\/em>)?/g)].map(m => [m[2].trim(), m[1].trim(), !!m[3]]);
+const mix = M.html({ XUSIN: series.XU100, XU100: series.XU100, US10Y: series.US10Y }, now, { XU100: day.XU100, US10Y: { p: 5.064, chg: 3.8 } });
+assert.equal(JSON.stringify(cellsOf(mix)), JSON.stringify([['BIST 100', '', false], ['ABD 10Y %', '', false], ['Sınai', 'wk wk1', true]]));
+assert.match(mix, /\+<\/span>4 bp/);
+assert.ok(cellsOf(html).every(c => !c[2]), 'all weekly: the note says it once');
 // A missing/zero daily quote falls back to the weekly value, never to zero.
 assert.doesNotMatch(M.html(series, now, { XU100: { p: 0, chg: -1.5 } }), /günün değişimi/);
 assert.doesNotMatch(M.html(series, now, { XU100: { p: 11050, chg: null } }), /günün değişimi/);
