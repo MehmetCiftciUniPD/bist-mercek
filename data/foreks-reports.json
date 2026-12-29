@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-28T23:26+03:00",
- "asOf": "2026-12-28",
+ "generatedAt": "2026-12-29T07:50+03:00",
+ "asOf": "2026-12-29",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 2626,
+  "records": 2636,
   "ideas": 106
  },
  "validationStatus": "passed",
@@ -15,7 +15,7 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-28T23:26+03:00",
+ "fetchedAt": "2026-12-29T07:50+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
   "6b0c25894b1852391446ab3e": {
@@ -444,7 +444,7 @@
   },
   "6b0d1f50c9bcba20caa3ba1c": {
    "title": "ANALİZ- Sermaye Artırımları/Azaltımları ve Temettü Ödemeleri İş Yatırım)",
-   "broker": null,
+   "broker": "İş Yatırım",
    "date": "2026-11-30T10:01",
    "url": "https://www.foreks.com/haber/detay/6b0d1f50c9bcba20caa3ba1c/FRKS/tr/analiz-sermaye-artirimlari-azaltimlari-ve-temettu-odemeleri-is-yatirim-30-11-26/",
    "codes": [],
@@ -17643,7 +17643,7 @@
   },
   "6b2b687502cc4f6e734a773d": {
    "title": "ANALİZ- ANALİZ- Teknik Analiz/Hisse Senedi Önerisi -TUPRS \"AL\" Yapı Kredi Yatırım)",
-   "broker": null,
+   "broker": "Yapı Kredi Yatırım",
    "date": "2026-12-23T09:21",
    "url": "https://www.foreks.com/haber/detay/6b2b687502cc4f6e734a773d/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-tuprs-al-yapi-kredi-yatirim-23-12-26/",
    "codes": [
@@ -17653,7 +17653,7 @@
   },
   "6b2b68b4c1f3ff49b7ff5e8f": {
    "title": "ANALİZ- ANALİZ- Teknik Analiz/Hisse Senedi Önerisi -EREGL \"AL\" Yapı Kredi Yatırım)",
-   "broker": null,
+   "broker": "Yapı Kredi Yatırım",
    "date": "2026-12-23T09:22",
    "url": "https://www.foreks.com/haber/detay/6b2b68b4c1f3ff49b7ff5e8f/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-eregl-al-yapi-kredi-yatirim-23-12-26/",
    "codes": [
@@ -18647,7 +18647,7 @@
   },
   "6b2cb99f02cc4f6e734a8188": {
    "title": "ANALİZ- ANALİZ- Teknik Analiz/Hisse Senedi Önerisi -TSKB \"AL\" Yapı Kredi Yatırım)",
-   "broker": null,
+   "broker": "Yapı Kredi Yatırım",
    "date": "2026-12-24T09:20",
    "url": "https://www.foreks.com/haber/detay/6b2cb99f02cc4f6e734a8188/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-tskb-al-yapi-kredi-yatirim-24-12-26/",
    "codes": [
@@ -19783,7 +19783,7 @@
   },
   "6b2e0ca75623134edb2e2039": {
    "title": "ANALİZ- ANALİZ- Teknik Analiz/Hisse Senedi Önerisi -PGSUS \"AL\" Yapı Kredi Yatırım)",
-   "broker": null,
+   "broker": "Yapı Kredi Yatırım",
    "date": "2026-12-25T09:26",
    "url": "https://www.foreks.com/haber/detay/6b2e0ca75623134edb2e2039/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-pgsus-al-yapi-kredi-yatirim-25-12-26/",
    "codes": [
@@ -21168,6 +21168,86 @@
    "url": "https://www.foreks.com/haber/detay/6b32817d5623134edb2e2cbf/FRKS/tr/analiz-aciga-satis-raporu-ahlatci-yatirim-28-12-26/",
    "codes": [],
    "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179847180191.662875.13824963455963747931%40ahlatciyatirim.com.tr/Aciga%2520Satis%2520Raporu%2520-%252028.12.2026.pdf"
+  },
+  "6b332e4f5623134edb2e30a0": {
+   "title": "ANALİZ- Yatırımın Günlük Rotası (Yapı Kredi Bankası)",
+   "broker": "Yapı Kredi Bankası",
+   "date": "2026-12-29T06:51",
+   "url": "https://www.foreks.com/haber/detay/6b332e4f5623134edb2e30a0/FRKS/tr/analiz-yatirimin-gunluk-rotasi-yapi-kredi-bankasi-29-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/895bafca2b4b4645b9e6fa88475e9f8b%40yapikredi.com.tr/Yat%25C4%25B1r%25C4%25B1m%25C4%25B1n%2520G%25C3%25BCnl%25C3%25BCk%2520Rotas%25C4%25B1%252020261229.pdf"
+  },
+  "6b332f8e02cc4f6e734a9979": {
+   "title": "ANALİZ- BIST Günlük Teknik Analiz Bülten (Yapı Kredi Yatırım)",
+   "broker": "Yapı Kredi Yatırım",
+   "date": "2026-12-29T06:57",
+   "url": "https://www.foreks.com/haber/detay/6b332f8e02cc4f6e734a9979/FRKS/tr/analiz-bist-gunluk-teknik-analiz-bulten-yapi-kredi-yatirim-29-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-29/46f21d6865e749d5b0d9ad0e1ffccde1_579d9874-a224-47a6-86d4-cf6cac28c7f7.pdf"
+  },
+  "6b33304002cc4f6e734a997a": {
+   "title": "ANALİZ- VİOP - BİST 30 Teknik Analiz Bülten (Yapı Kredi Yatırım)",
+   "broker": "Yapı Kredi Yatırım",
+   "date": "2026-12-29T07:00",
+   "url": "https://www.foreks.com/haber/detay/6b33304002cc4f6e734a997a/FRKS/tr/analiz-viop-bist-30-teknik-analiz-bulten-yapi-kredi-yatirim-29-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-29/26f15a91f187491e94d7445f33cd3482_961af70f-65c2-4387-95c9-b6776cbc0f28.pdf"
+  },
+  "6b33311402cc4f6e734a997d": {
+   "title": "ANALİZ- Yurt İçi Piyasalarda Bugün (ÜNLÜ & Co / DAHA)",
+   "broker": "ÜNLÜ & Co / DAHA",
+   "date": "2026-12-29T07:03",
+   "url": "https://www.foreks.com/haber/detay/6b33311402cc4f6e734a997d/FRKS/tr/analiz-yurt-ici-piyasalarda-bugun-unlu-co-daha-29-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b33342e02cc4f6e734a998b": {
+   "title": "ANALİZ- Destek Direnç Seviyeleri (İnfo Yatırım)",
+   "broker": "İnfo Yatırım",
+   "date": "2026-12-29T07:16",
+   "url": "https://www.foreks.com/haber/detay/6b33342e02cc4f6e734a998b/FRKS/tr/analiz-destek-direnc-seviyeleri-info-yatirim-29-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b33343b02cc4f6e734a998c": {
+   "title": "ANALİZ- Teknik Bülten (İnfo Yatırım)",
+   "broker": "İnfo Yatırım",
+   "date": "2026-12-29T07:16",
+   "url": "https://www.foreks.com/haber/detay/6b33343b02cc4f6e734a998c/FRKS/tr/analiz-teknik-bulten-info-yatirim-29-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b3334875623134edb2e30aa": {
+   "title": "ANALİZ- BIST100 Teknik Bülten (A1 Capital)",
+   "broker": "A1 Capital",
+   "date": "2026-12-29T07:18",
+   "url": "https://www.foreks.com/haber/detay/6b3334875623134edb2e30aa/FRKS/tr/analiz-bist100-teknik-bulten-a1-capital-29-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-29/26c55a0f086845ea9ad723573b9366f7_29ARALIKBIST100TEKNKBLTEN.pdf"
+  },
+  "6b3334f402cc4f6e734a998e": {
+   "title": "ANALİZ- Analitik Bülten (A1 Capital)",
+   "broker": "A1 Capital",
+   "date": "2026-12-29T07:20",
+   "url": "https://www.foreks.com/haber/detay/6b3334f402cc4f6e734a998e/FRKS/tr/analiz-analitik-bulten-a1-capital-29-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/VI0P192MB2889AEF5D3197DA3405A9540C021A%40VI0P192MB2889.EURP192.PROD.OUTLOOK.COM/29%2520ARALIK%2520ANAL%25C4%25B0T%25C4%25B0K%2520B%25C3%259CLTEN%2520%281%29.pdf"
+  },
+  "6b3335225623134edb2e30ac": {
+   "title": "ANALİZ- VİOP Teknik Bülten (A1 Capital)",
+   "broker": "A1 Capital",
+   "date": "2026-12-29T07:20",
+   "url": "https://www.foreks.com/haber/detay/6b3335225623134edb2e30ac/FRKS/tr/analiz-viop-teknik-bulten-a1-capital-29-12-26/",
+   "codes": [],
+   "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/VI0P192MB2889AEF5D3197DA3405A9540C021A%40VI0P192MB2889.EURP192.PROD.OUTLOOK.COM/29%2520ARALIK%2520VIOP%2520TEKN%25C4%25B0K%2520B%25C3%259CLTEN.pdf"
+  },
+  "6b3335515623134edb2e30ad": {
+   "title": "ANALİZ- Açığa Satış İşlem Hacmi (İnfo Yatırım)",
+   "broker": "İnfo Yatırım",
+   "date": "2026-12-29T07:21",
+   "url": "https://www.foreks.com/haber/detay/6b3335515623134edb2e30ad/FRKS/tr/analiz-aciga-satis-islem-hacmi-info-yatirim-29-12-26/",
+   "codes": [],
+   "file": null
   }
  },
  "ideas": {
@@ -26288,7 +26368,7 @@
   },
   "6b2b687502cc4f6e734a773d": {
    "date": "2026-12-23",
-   "broker": null,
+   "broker": "Yapı Kredi Yatırım",
    "title": "ANALİZ- ANALİZ- Teknik Analiz/Hisse Senedi Önerisi -TUPRS \"AL\" Yapı Kredi Yatırım)",
    "url": "https://www.foreks.com/haber/detay/6b2b687502cc4f6e734a773d/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-tuprs-al-yapi-kredi-yatirim-23-12-26/",
    "rows": [
@@ -26307,7 +26387,7 @@
   },
   "6b2b68b4c1f3ff49b7ff5e8f": {
    "date": "2026-12-23",
-   "broker": null,
+   "broker": "Yapı Kredi Yatırım",
    "title": "ANALİZ- ANALİZ- Teknik Analiz/Hisse Senedi Önerisi -EREGL \"AL\" Yapı Kredi Yatırım)",
    "url": "https://www.foreks.com/haber/detay/6b2b68b4c1f3ff49b7ff5e8f/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-eregl-al-yapi-kredi-yatirim-23-12-26/",
    "rows": [
@@ -26544,7 +26624,7 @@
   },
   "6b2cb99f02cc4f6e734a8188": {
    "date": "2026-12-24",
-   "broker": null,
+   "broker": "Yapı Kredi Yatırım",
    "title": "ANALİZ- ANALİZ- Teknik Analiz/Hisse Senedi Önerisi -TSKB \"AL\" Yapı Kredi Yatırım)",
    "url": "https://www.foreks.com/haber/detay/6b2cb99f02cc4f6e734a8188/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-tskb-al-yapi-kredi-yatirim-24-12-26/",
    "rows": [
@@ -27118,7 +27198,7 @@
   },
   "6b2e0ca75623134edb2e2039": {
    "date": "2026-12-25",
-   "broker": null,
+   "broker": "Yapı Kredi Yatırım",
    "title": "ANALİZ- ANALİZ- Teknik Analiz/Hisse Senedi Önerisi -PGSUS \"AL\" Yapı Kredi Yatırım)",
    "url": "https://www.foreks.com/haber/detay/6b2e0ca75623134edb2e2039/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-pgsus-al-yapi-kredi-yatirim-25-12-26/",
    "rows": [

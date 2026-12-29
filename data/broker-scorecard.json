@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-29T04:02+03:00",
+ "generatedAt": "2026-12-29T07:51+03:00",
  "asOf": "2026-12-29",
  "sources": [
   "Aracı kurum fikirleri (Paratic, Foreks)",
@@ -9,7 +9,7 @@
  ],
  "coverage": {
   "brokers": 8,
-  "ideas": 239
+  "ideas": 243
  },
  "validationStatus": "passed",
  "methodologyVersion": "broker-scorecard@3",
@@ -55,16 +55,16 @@
    "avgDays": 3.3
   },
   "Yapı Kredi Yatırım": {
-   "n": 28,
-   "hedef": 6,
-   "stop": 13,
+   "n": 32,
+   "hedef": 7,
+   "stop": 14,
    "süre": 2,
-   "açık": 6,
+   "açık": 8,
    "belirsiz": 0,
    "alınamadı": 1,
-   "hit": 28.6,
-   "avg": -1.29,
-   "avgDays": 4.4
+   "hit": 30.4,
+   "avg": -1.24,
+   "avgDays": 4.2
   },
   "Phillip Capital": {
    "n": 19,
@@ -4392,6 +4392,68 @@
    "outcome": "açık",
    "days": 1,
    "waiting": true
+  },
+  "Yapı Kredi Yatırım|TUPRS|2026-12-23|352.25": {
+   "broker": "Yapı Kredi Yatırım",
+   "code": "TUPRS",
+   "date": "2026-12-23",
+   "entry": 352.25,
+   "target": 364.0,
+   "stop": 335.0,
+   "side": "AL",
+   "horizon": "kısa",
+   "url": "https://www.foreks.com/haber/detay/6b2b687502cc4f6e734a773d/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-tuprs-al-yapi-kredi-yatirim-23-12-26/",
+   "via": "Foreks",
+   "outcome": "açık",
+   "days": 4,
+   "result": -0.35
+  },
+  "Yapı Kredi Yatırım|EREGL|2026-12-23|30.68": {
+   "broker": "Yapı Kredi Yatırım",
+   "code": "EREGL",
+   "date": "2026-12-23",
+   "entry": 30.68,
+   "target": 31.4,
+   "stop": 29.8,
+   "side": "AL",
+   "horizon": "kısa",
+   "url": "https://www.foreks.com/haber/detay/6b2b68b4c1f3ff49b7ff5e8f/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-eregl-al-yapi-kredi-yatirim-23-12-26/",
+   "via": "Foreks",
+   "outcome": "hedef",
+   "days": 2,
+   "end": "2026-12-24",
+   "result": 2.35
+  },
+  "Yapı Kredi Yatırım|TSKB|2026-12-24|8.48": {
+   "broker": "Yapı Kredi Yatırım",
+   "code": "TSKB",
+   "date": "2026-12-24",
+   "entry": 8.48,
+   "target": 8.8,
+   "stop": 8.1,
+   "side": "AL",
+   "horizon": "kısa",
+   "url": "https://www.foreks.com/haber/detay/6b2cb99f02cc4f6e734a8188/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-tskb-al-yapi-kredi-yatirim-24-12-26/",
+   "via": "Foreks",
+   "outcome": "açık",
+   "days": 3,
+   "result": 2.0
+  },
+  "Yapı Kredi Yatırım|PGSUS|2026-12-25|165.2": {
+   "broker": "Yapı Kredi Yatırım",
+   "code": "PGSUS",
+   "date": "2026-12-25",
+   "entry": 165.2,
+   "target": 174.0,
+   "stop": 159.0,
+   "side": "AL",
+   "horizon": "kısa",
+   "url": "https://www.foreks.com/haber/detay/6b2e0ca75623134edb2e2039/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-pgsus-al-yapi-kredi-yatirim-25-12-26/",
+   "via": "Foreks",
+   "outcome": "stop",
+   "days": 2,
+   "end": "2026-12-28",
+   "result": -3.75
   }
  }
 }
