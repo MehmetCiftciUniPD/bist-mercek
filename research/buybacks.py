@@ -36,6 +36,11 @@ PROGRAM = re.compile(r'geri\s*al(ım|ınma)\s*program', re.I)
 ISTANBUL = timezone(timedelta(hours=3))
 HEADERS = {'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json', 'Referer': 'https://www.kap.org.tr/tr/bildirim-sorgu'}
 CAP = re.compile(r'(?:azami|en\s+fazla|üst\s+sınır\w*|maksimum)[^.]{0,80}?([0-9][0-9.]*(?:,[0-9]+)?)\s*(?:adet|TL\s+nominal|lot)', re.I)
+# KAP's own field first: a sentence may name an older ceiling, or one of two programmes (TRALT 85 of 165 million).
+CAP_FIELD = re.compile(r'Azami\)?\s+Pay\s+Miktarı\s+\(Nominal\s+TL\)\s*:?\s*([0-9][0-9.]*(?:,[0-9]+)?)')
+CAP_RAISED = re.compile(r'toplam(?:da)?\s+([0-9]{1,3}(?:\.[0-9]{3})+)[^.%]{0,60}?(?:yükselt|artır|çıkar)', re.I)
+# A notice about the programme itself, not a purchase; counts as one only when it also names a share bought.
+PROGRAMME_ONLY = re.compile(r'program[^.]{0,60}?(?:başlat|sonland|karar|artır|ilave|revize|güncelle)|(?:fiyat|sayı|miktar)\w*[^.]{0,40}?(?:artır|güncelle)|yönetim\s+kurulu\s+karar', re.I)
 CACHE = None
 
 
@@ -92,10 +97,25 @@ def ratio_of(index):
                 found.append(value)
         if found:
             break
-    cap = CAP.search(text[text.find('Gönderim Tarihi'):] if 'Gönderim Tarihi' in text else text)
-    cap_value = float(cap.group(1).replace('.', '').replace(',', '.')) if cap else None
+    cap_value = ceiling(text)
     # The cumulative total is the largest share named in the notice.
     return (max(found) if found else None), cap_value, True
+
+
+def ceiling(text):
+    """Most shares the running programme may hold, or None."""
+    text = text[text.find('Gönderim Tarihi'):] if 'Gönderim Tarihi' in text else text
+    for pattern in (CAP_FIELD, CAP_RAISED, CAP):
+        for hit in pattern.finditer(text):
+            value = float(hit.group(1).replace('.', '').replace(',', '.'))
+            if value > 1000:       # "1 TL nominal değerli" is the kind of share, not a count
+                return value
+    return None
+
+
+def programme_only(item):
+    text = item.get('summary') or ''
+    return item.get('kind') == 'program' or bool(re.search(r'elden\s+çık', text, re.I)) or (item.get('ratio') is None and bool(PROGRAMME_ONLY.search(text)))
 
 
 def key(name):

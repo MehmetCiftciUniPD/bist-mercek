@@ -181,7 +181,8 @@ def plain_tags(answer):
             return ''
         return m[1] + name if re.fullmatch(r'\s*(?:[-*]\s*)?', before) else f' ({name})'
     answer = re.sub(r'( ?)\[([^\[\]\n]*(?:yıl sonu, 12 ay|kümülatif)[^\[\]\n]*)\]', short, answer)
-    return re.sub(r' ?\[Piyasa[^\]\n]*\]', '', answer)
+    answer = re.sub(r' ?\[Piyasa[^\]\n]*\]', '', answer)
+    return re.sub(r'[ \t]*\(\s*[,;.]*\s*\)', '', answer)      # brackets the removed label leaves empty
 
 
 def refresh_order(companies, done):

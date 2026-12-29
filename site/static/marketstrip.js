@@ -73,9 +73,10 @@
       const last = q ? q.p : st.last;
       const chg = q ? q.chg : st.chg;
       const unit = kind === 'yield' ? 'bp' : '%';
-      const dir = chg > 0 ? 'up' : chg < 0 ? 'down' : '';
+      const seen = Number.isFinite(chg) ? Number(Math.abs(chg).toFixed(unit === 'bp' ? 0 : 1)) : 0;   // no arrow or colour on a move that reads 0,0
+      const dir = !seen ? '' : chg > 0 ? 'up' : 'down';
       const ch = chg === null || chg === undefined ? '<span class="mc">—</span>'
-        : `<span class="mc${dir ? ' ' + dir : ''}">${dir === 'up' ? '▲' : dir === 'down' ? '▼' : ''}${unit === 'bp' ? signed(chg, 0) + ' bp' : signed(chg, 1).replace(/^([+−-]?)/, '$1%')}</span>`;
+        : `<span class="mc${dir ? ' ' + dir : ''}">${dir === 'up' ? '<span aria-hidden="true">▲ </span><span class="sr">+</span>' : dir === 'down' ? '<span aria-hidden="true">▼ </span><span class="sr">−</span>' : ''}${unit === 'bp' ? fmt(Math.abs(chg), 0) + ' bp' : '%' + fmt(Math.abs(chg), 1)}</span>`;
       if (q) daily++; else if (chg !== null) { weekly++; weekOnly.push(label); }
       const pts = st ? spark(st.spark, 64, 18) : '', y0 = pts ? pts.split(' ')[0].split(',')[1] : null, end = pts ? pts.split(' ').pop().split(',') : null;
       const n = st ? st.spark.length : 0, trend = n > 1 ? (st.spark[n - 1] > st.spark[0] ? ' up' : st.spark[n - 1] < st.spark[0] ? ' down' : '') : '';   // the line's own period

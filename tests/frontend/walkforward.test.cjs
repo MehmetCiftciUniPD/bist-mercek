@@ -55,3 +55,6 @@ assert.ok(pick.sharpeMin < pick.sharpe && pick.sharpe < pick.sharpeMax);
 assert.strictEqual(WF.needed(opt), 19);
 assert.strictEqual(WF.schedule(Y.slice(0, 18), () => ({ a: [1, 0] }), 0, opt), null);
 console.log('walkforward tests passed');
+
+// Fixed weights are scored on the last weeks by the same formula as the test.
+assert.deepStrictEqual(WF.fixed([[0.5, 0.5], ...X], [1, 0], 10, 0.1), WF.stats(X.map(r => r[0]), 0.1));

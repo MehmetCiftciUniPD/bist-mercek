@@ -54,9 +54,14 @@
     if (g >= r) return { error: 'Büyüme özkaynak maliyetinden küçük olmalı.' };
     // ROE below growth: each lira retained earns less than it must grow; the steady-state formula gives a
     // negative multiple, which is not a price.
-    if (roe <= g) return { error: 'ÖK kârlılığı uzun vade büyümenin altında: bu varsayımlarla model anlamlı bir değer vermez (değer yaratmayan büyüme).' };
+    if (roe <= g) return { error: 'ÖK kârlılığı uzun vade büyümenin altında: bu varsayımlarla model anlamlı bir değer vermez. Uzun vade büyümeyi kârlılığın altına indirin ya da kârlılığa şirketin olağan bir yılının oranını yazın.' };
     const pb = (roe - g) / (r - g);
     return { pb, perShare: pb * bookPerShare };
+  }
+
+  // The lasting ROE at which today's price is the justified one: g + P/B × (r − g).
+  function impliedRoe({ price, bookPerShare, r, g }) {
+    return [price, bookPerShare, r, g].every(Number.isFinite) && bookPerShare > 0 && price > 0 && r > g ? g + price / bookPerShare * (r - g) : null;
   }
 
   // Equity of the parent's own shareholders (net income and price are theirs) and the outside owners' part of the total.
@@ -84,7 +89,7 @@
     return last.reduce((s, x) => s + (x.ocf + x.capex) * x.k, 0) / n;
   }
 
-  const api = { owners, usesBook, far, meanCashFlow, dcf, impliedGrowth, sensitivity, justifiedPB };
+  const api = { owners, usesBook, far, meanCashFlow, dcf, impliedGrowth, sensitivity, justifiedPB, impliedRoe };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Valuation = api;
 })(typeof window !== 'undefined' ? window : globalThis);

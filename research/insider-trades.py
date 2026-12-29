@@ -61,7 +61,7 @@ def pdf_rows(text):
         m = re.match(r'\s*(\d{2}/\d{2}/\d{4})\s+(.*)', line)
         if not m:
             continue
-        nums = re.findall(rf'-?{NUM}', m[2])
+        nums = re.findall(r'-?[0-9](?:[0-9.,]*[0-9])?', m[2])
         if len(nums) < 7:
             continue
         # Some filers write percentages with a decimal point ("36.680" = 36.68%).
@@ -69,10 +69,13 @@ def pdf_rows(text):
         if not all(0 <= x <= 100 for x in pcts):
             continue
         d, mth, y = m[1].split('/')
-        row = {'date': f'{y}-{mth}-{d}', 'buy': ins.number(nums[0]), 'sell': ins.number(nums[1]),
+        # Some write amounts the English way ("403,454" and "58,115,745" shares): read as 403.454 before 2026-12-29.
+        english = any(re.fullmatch(r'-?\d{1,3}(?:,\d{3})+(?:\.\d+)?', x) for x in nums[:-4]) and not any(re.search(r'\.\d{3}(?:\.|,|$)', x) for x in nums[:-4])
+        amount = (lambda x: float(x.replace(',', ''))) if english else ins.number
+        row = {'date': f'{y}-{mth}-{d}', 'buy': amount(nums[0]), 'sell': amount(nums[1]),
                'start': None, 'end': None, 'startPct': pcts[0], 'endPct': pcts[2]}
         if len(nums) >= 9:
-            row['start'], row['end'] = ins.number(nums[3]), ins.number(nums[4])
+            row['start'], row['end'] = amount(nums[3]), amount(nums[4])
         rows.append(row)
     return rows
 

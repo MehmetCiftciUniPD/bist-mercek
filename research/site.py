@@ -5,9 +5,11 @@ data.json, ai/index.json and per-company ai/<CODE>.json next to it. Nothing here
 """
 import json
 import math
+import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import buybacks as buyback_notices
 import contract
 import trustees
 import point_in_time
@@ -131,6 +133,14 @@ def price_breaks(weekly):
 LIST_FIELDS = ('revenue', 'netIncome', 'assets', 'equity', 'cash', 'shortDebt', 'longDebt')
 
 
+def filer_of(item):
+    """Who traded: the insider, or the company a company notice names or comes from; '' when the text does not say."""
+    if item.get('who'):
+        return item['who']
+    named = re.match(r'(.{4,80}?(?:A\.\s?Ş\.|Fonu)) olarak\b', item.get('text') or '')
+    return named[1] if named else item['codes'][0] if item.get('targets') else ''
+
+
 def dedupe_insider_trades(trades):
     """One row per trade.
 
@@ -139,7 +149,23 @@ def dedupe_insider_trades(trades):
     group acting together (same amounts, same shares before and after). Insider
     filings are keyed by day, amounts and shares before/after; a company filing
     is dropped when an insider filed the same day and amounts.
+
+    A row covers a filer's whole day, so of two notices by one filer about one day, from the same holding or of the same
+    amounts, the later one is the correction (AZTEK 2026-11-30: "168.053 TL eksik bildirilmiştir"; both counted before
+    2026-12-29). METRO's two sellers of 600,000 shares are two companies: the filer keeps them apart.
     """
+    newest = {}
+    trades = list(trades)
+    for x in trades:
+        if x.get('by'):
+            newest[(x['by'], x['date'])] = max(newest.get((x['by'], x['date'])) or ('',), (x.get('pub') or '', x['url']))
+    def replaced(x):
+        last = newest.get((x.get('by'), x['date']))
+        if not x.get('by') or (x.get('pub') or '', x['url']) >= last:
+            return False
+        return any(y['url'] == last[1] and y['date'] == x['date'] and ((x.get('start') if x.get('start') is not None else x.get('startPct')) ==
+                   (y.get('start') if x.get('start') is not None else y.get('startPct')) or (x['buy'], x['sell']) == (y['buy'], y['sell'])) for y in trades)
+    trades = [x for x in trades if not replaced(x)]
     unique, seen = {}, set()
     for x in sorted(trades, key=lambda x: not x['who']):
         if x['who']:
@@ -147,7 +173,7 @@ def dedupe_insider_trades(trades):
             seen.add((x['date'], x['buy'], x['sell']))
         elif (x['date'], x['buy'], x['sell']) not in seen:
             unique.setdefault((x['date'], x['buy'], x['sell'], None, x.get('endPct')), x)
-    return list(unique.values())
+    return [{k: v for k, v in x.items() if k not in ('by', 'pub', 'start')} for x in unique.values()]   # needed only here
 
 
 def companies():
@@ -170,7 +196,7 @@ def companies():
     by_code = {}
     for index, item in buybacks['items'].items():
         for c in item['codes']:
-            by_code.setdefault(c, []).append({'k': item['kind'], 'd': item['date'], 's': item['summary'], 'u': item['url'], 'r': item.get('ratio'), 'cap': item.get('cap')})
+            by_code.setdefault(c, []).append({'k': item['kind'], 'd': item['date'], 's': item['summary'], 'u': item['url'], 'r': item.get('ratio'), 'cap': item.get('cap'), **({'p': 1} if buyback_notices.programme_only(item) else {})})
     transfers = load('fund-transfers.json')['items'] if (DATA / 'fund-transfers.json').exists() else {}
     ft_by_code = {}
     for index, item in transfers.items():
@@ -183,7 +209,7 @@ def companies():
     ins_by_code = {}
     for index, item in trades.items():
         for row in item['rows']:
-            entry = {'date': row['date'], 'buy': row['buy'], 'sell': row['sell'], 'startPct': row.get('startPct'), 'endPct': row.get('endPct'),
+            entry = {'date': row['date'], 'by': filer_of(item), 'pub': item.get('published'), 'start': row.get('start'), 'buy': row['buy'], 'sell': row['sell'], 'startPct': row.get('startPct'), 'endPct': row.get('endPct'),
                      'who': item.get('who') or '', 'role': item.get('role') or '', 'price': item.get('price'),
                      'url': item['url'], 'off': item.get('offExchange', False), 'text': (item.get('text') or '')[:300]}
             for code in item.get('targets') or item['codes'][:1]:
@@ -387,9 +413,10 @@ def companies():
         if bb:
             row['bb'] = bb[:12]
             # Ratios that never fall over time are cumulative holdings; otherwise they may be daily amounts.
-            ratios = [x['r'] for x in sorted(bb, key=lambda x: x['d']) if x.get('r') is not None]
+            ratios = [x['r'] for x in sorted((x for x in bb if not x.get('p')), key=lambda x: x['d']) if x.get('r') is not None]
             row['bbCum'] = len(ratios) >= 2 and all(b >= a - 0.01 for a, b in zip(ratios, ratios[1:]))
-            cap = next((x['cap'] for x in bb if x.get('cap')), None)
+            capped = next((x for x in bb if x.get('cap')), {})     # none after the programme's end
+            cap = None if re.search(r'sonland|tamamlan', capped.get('s') or '', re.I) and not re.search(r'yeni|başlat', capped.get('s') or '', re.I) else capped.get('cap')
             if cap and q.get('price') and q.get('marketCap'):
                 shares = q['marketCap'] * 1e6 / q['price']
                 row['bbCapPct'] = round(cap / shares * 100, 3)
@@ -400,7 +427,7 @@ def companies():
                 if price:
                     row['bbFrom'] = {'d': first, 'p': price}
             row['bbn'] = len(bb)
-            ratio = next((x['r'] for x in bb if x.get('r') is not None), None)
+            ratio = next((x['r'] for x in bb if x.get('r') is not None and not x.get('p')), None)
             if ratio is not None:
                 row['bbr'] = ratio
         ft = sorted((x for c in codes for x in ft_by_code.get(c, [])), key=lambda x: x['date'], reverse=True)

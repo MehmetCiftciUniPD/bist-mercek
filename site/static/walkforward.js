@@ -1,7 +1,7 @@
 // Walk-forward (out-of-sample) test of portfolio construction methods.
 // At each rebalance date the weights are fitted on the previous `est` weeks only, then held for
 // `hold` weeks; weights drift with prices between rebalances. Each rebalance pays `cost` per unit of
-// one-way turnover (sum of |Δw|, i.e. buys plus sells). Nothing after a rebalance date is used to
+// turnover (sum of |Δw|: buys plus sells). Nothing after a rebalance date is used to
 // choose its weights. Tested in tests/frontend/walkforward.test.cjs.
 (function (root) {
   'use strict';
@@ -82,7 +82,11 @@
     return { schedules: list.length, methods: out };
   }
 
-  const api = { run, stats, schedule, combine, needed };
+  // The same summary for fixed weights over the last `weeks` weeks (weekly rebalanced, no cost): what weights chosen with
+  // the whole period in view made in the very weeks the test above is scored on, by the same formula.
+  const fixed = (X, w, weeks, rf = 0) => stats(X.slice(-weeks).map(row => row.reduce((s, x, i) => s + x * w[i], 0)), rf);
+
+  const api = { run, stats, schedule, combine, needed, fixed };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.WalkForward = api;
 })(typeof window !== 'undefined' ? window : globalThis);

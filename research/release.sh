@@ -33,6 +33,7 @@ node tests/frontend/strategy.test.cjs
 node tests/frontend/scenario.test.cjs
 node tests/frontend/portfolio.test.cjs
 node tests/frontend/walkforward.test.cjs
+node tests/frontend/aitext.test.cjs
 node tests/frontend/prochart.test.cjs
 node tests/frontend/workspace.test.cjs
 node tests/frontend/marketstrip.test.cjs

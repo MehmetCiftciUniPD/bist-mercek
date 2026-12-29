@@ -93,9 +93,9 @@ Contract: valid in sidecar `broker-reports.meta.json` · `broker-reports@1` · v
     - `date`: string
     - `source`: string
 
-## `broker-scorecard.json` (111 KB)
+## `broker-scorecard.json` (116 KB)
 
-Contract: valid · `broker-scorecard@1` · validation `passed` · as of 2026-12-28
+Contract: valid · `broker-scorecard@2` · validation `passed` · as of 2026-12-29
 
 - `schemaVersion`: number
 - `market`: string
@@ -110,10 +110,71 @@ Contract: valid · `broker-scorecard@1` · validation `passed` · as of 2026-12-
 - `limitations`: array<string>
 - `source`: string
 - `brokers`: object
-  - `<key>` × 9 (e.g. `Şeker Yatırım`): object
+  - `<key>` × 8 (e.g. `Şeker Yatırım`): object
     - `<key>` × 9 (e.g. `n`): number
 - `ideas`: object
-  - `<key>` × 243 (e.g. `İş Yatırım|SASA|2026-07-13|2.49`): object
+  - `İş Yatırım|SASA|2026-07-13|2.49`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `own`: object
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `İş Yatırım|TAVHL|2026-07-16|262.0`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `own`: object
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `İş Yatırım|EUPWR|2026-09-07|71.2`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `own`: object
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `İş Yatırım|EUPWR|2026-09-18|53.1`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `own`: object
+    - `outcome`: string
+  - `Anadolu Yatırım|MAVI|2026-11-13|35.24`: object
     - `broker`: string
     - `code`: string
     - `date`: string
@@ -125,9 +186,540 @@ Contract: valid · `broker-scorecard@1` · validation `passed` · as of 2026-12-
     - `url`: string
     - `via`: string
     - `outcome`: string
-    - `result`: number
+    - `days`: number
     - `end`: string
-    - `by`: string
+    - `result`: number
+  - `Anadolu Yatırım|CIMSA|2026-11-13|42.0`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `Anadolu Yatırım|KRDMD|2026-11-13|38.56`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `Anadolu Yatırım|TOASO|2026-11-13|236.1`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `A1 Capital|FROTO|2026-11-16|73.75`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `A1 Capital|GUBRF|2026-11-16|284.5`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+  - `A1 Capital|ISDMR|2026-11-16|52.1`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `A1 Capital|LMKDC|2026-11-16|22.34`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `A1 Capital|MAVI|2026-11-16|36.16`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `A1 Capital|TABGD|2026-11-16|195.5`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `A1 Capital|TUPRS|2026-11-16|359.0`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `A1 Capital|AKSEN|2026-11-16|71.95`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `A1 Capital|ASELS|2026-11-16|345.5`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `A1 Capital|BIMAS|2026-11-16|395.5`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `A1 Capital|ENERY|2026-11-16|14.6`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `A1 Capital|ENJSA|2026-11-16|122.3`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `A1 Capital|ENKAI|2026-11-16|83.4`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `A1 Capital|EUREN|2026-11-16|2.51`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `İkon Menkul|SISE|2026-11-16|35.86`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `İkon Menkul|CIMSA|2026-11-16|42.32`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `İkon Menkul|ENJSA|2026-11-16|122.3`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `İkon Menkul|AKSA|2026-11-16|11.05`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `Kuveyt Türk Yatırım|ASELS|2026-11-16|345.5`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `Kuveyt Türk Yatırım|KARSN|2026-11-16|7.66`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `Kuveyt Türk Yatırım|KRDMD|2026-11-16|38.9`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `Kuveyt Türk Yatırım|MAVI|2026-11-16|36.16`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `Anadolu Yatırım|ASELS|2026-11-19|340.25`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `Anadolu Yatırım|FROTO|2026-11-19|71.85`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `İş Yatırım|TRALT|2026-11-23|35.56`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `own`: object
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+  - `İş Yatırım|GARAN|2026-11-23|146.0`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `own`: object
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `İş Yatırım|THYAO|2026-11-23|331.75`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `own`: object
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `Şeker Yatırım|AKSA|2026-11-23|10.65`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `own`: object
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `Şeker Yatırım|ALARK|2026-11-23|102.7`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `own`: object
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `Şeker Yatırım|EGGUB|2026-11-23|91.0`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `own`: object
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+  - `Şeker Yatırım|TRALT|2026-11-23|35.3`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `own`: object
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - `İş Yatırım|THYAO|2026-11-24|323.5`: object
+    - `broker`: string
+    - `code`: string
+    - `date`: string
+    - `entry`: number
+    - `target`: number
+    - `stop`: number
+    - `side`: string
+    - `horizon`: string
+    - `url`: string
+    - `via`: string
+    - `own`: object
+    - `outcome`: string
+    - `days`: number
+    - `end`: string
+    - `result`: number
+  - … 199 more keys
 
 ## `broker-summary-2026-09.json` (33 KB)
 

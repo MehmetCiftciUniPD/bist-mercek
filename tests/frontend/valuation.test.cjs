@@ -22,6 +22,9 @@ assert.strictEqual(V.dcf({ fcf0: NaN, growth: 0, wacc: 0.1, gTerm: 0.02, shares:
 const base = { fcf0: 50, years: 5, wacc: 0.11, gTerm: 0.02, netDebt: 100, shares: 20 };
 const price = V.dcf({ ...base, growth: 0.07 }).perShare;
 near(V.impliedGrowth(base, price), 0.07, 1e-5);
+// The ROE that today's price needs is the inverse of the justified P/B.
+near(V.justifiedPB({ roe: V.impliedRoe({ price: 120, bookPerShare: 100, r: 0.4, g: 0.3 }), g: 0.3, r: 0.4, bookPerShare: 100 }).perShare, 120, 1e-9);
+assert.strictEqual(V.impliedRoe({ price: 120, bookPerShare: -5, r: 0.4, g: 0.3 }), null);
 // A price no growth in the range can reach: no answer instead of a wrong one.
 assert.strictEqual(V.impliedGrowth(base, 1e9), null);
 

@@ -108,7 +108,8 @@
    "date": "2026-10-19T16:34",
    "summary": "Pay Geri Alım Programının Başlatılması Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1683762",
-   "ratio": null
+   "ratio": null,
+   "cap": 5000000.0
   },
   "1683866": {
    "codes": [
@@ -459,7 +460,8 @@
    "date": "2026-10-19T18:58",
    "summary": "Pay Geri Alım Programının Revize Edilmesi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1684153",
-   "ratio": null
+   "ratio": null,
+   "cap": 5000000.0
   },
   "1684156": {
    "codes": [
@@ -1043,7 +1045,8 @@
    "date": "2026-10-20T19:40",
    "summary": "Pay Geri Alım Programının Başlatılması Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1684668",
-   "ratio": null
+   "ratio": null,
+   "cap": 2000000.0
   },
   "1684669": {
    "codes": [
@@ -1164,7 +1167,7 @@
    "summary": "Pay Geri Alım Programı dahilindeki azami pay sayısının artırılması hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1684726",
    "ratio": null,
-   "cap": 60000000.0
+   "cap": 82000000.0
   },
   "1685001": {
    "codes": [
@@ -1885,7 +1888,7 @@
    "summary": "22.10.2026 Tarihli Pay Geri Alım İşlemleri ve Mevcut Geri Alım Programına İlave Yapılması Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1686001",
    "ratio": 5.0,
-   "cap": 85125000.0
+   "cap": 165125000.0
   },
   "1686003": {
    "codes": [
@@ -2315,7 +2318,8 @@
    "date": "2026-10-23T12:55",
    "summary": "Pay Geri Alım Programının Başlatılması Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1686470",
-   "ratio": null
+   "ratio": null,
+   "cap": 10000000.0
   },
   "1686556": {
    "codes": [
@@ -2325,8 +2329,7 @@
    "date": "2026-10-23T14:33",
    "summary": "Pay Geri Alım Programı Başlatılması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1686556",
-   "ratio": null,
-   "cap": 1.0
+   "ratio": null
   },
   "1686833": {
    "codes": [
@@ -2367,7 +2370,7 @@
    "summary": "Pay Geri Alım Programının Başlatılması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1686909",
    "ratio": null,
-   "cap": 75000000.0
+   "cap": 70000000.0
   },
   "1686910": {
    "codes": [
@@ -3824,7 +3827,7 @@
    "summary": "21.09.2026 tarihli Pay Geri Alım Programı Sonlandırılması ve 28.10.2026 Tarihli Yeni Program Başlatılması,",
    "url": "https://www.kap.org.tr/tr/Bildirim/1688667",
    "ratio": null,
-   "cap": 10000000.0
+   "cap": 15000000.0
   },
   "1688914": {
    "codes": [
@@ -6380,7 +6383,7 @@
    "summary": "Azami Pay Geri Alım Fiyatının 2026 İlk 9 Aylık Finansal Sonuçlarına Göre Güncellenmesi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1694316",
    "ratio": null,
-   "cap": 1.0
+   "cap": 13409218.3
   },
   "1694321": {
    "codes": [
@@ -7824,7 +7827,7 @@
    "summary": "Payların Geri Alım Programı Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697399",
    "ratio": null,
-   "cap": 37500000.0
+   "cap": 147848267.0
   },
   "1697401": {
    "codes": [
@@ -7884,7 +7887,8 @@
    "date": "2026-11-12T15:39",
    "summary": "Pay Geri Alımına İlişkin Yönetim Kurulu Kararı Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697619",
-   "ratio": null
+   "ratio": null,
+   "cap": 11000000.0
   },
   "1697633": {
    "codes": [
@@ -8577,7 +8581,8 @@
    "date": "2026-11-16T18:17",
    "summary": "Pay Geri Alım Programının Başlatılması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1698617",
-   "ratio": null
+   "ratio": null,
+   "cap": 15000000.0
   },
   "1698626": {
    "codes": [
@@ -9979,7 +9984,8 @@
    "date": "2026-11-20T15:52",
    "summary": "23.09.2026 Tarihli Pay Geri Alım Programının Revize Edilmesi Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1700695",
-   "ratio": null
+   "ratio": null,
+   "cap": 100000000.0
   },
   "1700771": {
    "codes": [
@@ -10680,7 +10686,8 @@
    "date": "2026-11-23T19:09",
    "summary": "Geri Alım Programının Sonlandırılması Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1701555",
-   "ratio": null
+   "ratio": null,
+   "cap": 1000000.0
   },
   "1701556": {
    "codes": [
@@ -10840,7 +10847,8 @@
    "date": "2026-11-24T15:55",
    "summary": "Pay Geri Alım Programının Sonlandırılması Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1701914",
-   "ratio": null
+   "ratio": null,
+   "cap": 17500000.0
   },
   "1701948": {
    "codes": [
@@ -12230,7 +12238,8 @@
    "date": "2026-11-30T16:01",
    "summary": "Pay Geri Alım Programının Başlatılması Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1703734",
-   "ratio": null
+   "ratio": null,
+   "cap": 4000000.0
   },
   "1703894": {
    "codes": [
@@ -12291,7 +12300,7 @@
    "summary": "18.09.2026 Tarihli Mevcut Geri Alım Programına İlave Yapılması Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1703925",
    "ratio": null,
-   "cap": 24000000.0
+   "cap": 26000000.0
   },
   "1703926": {
    "codes": [
@@ -12752,7 +12761,8 @@
    "date": "2026-12-02T18:18",
    "summary": "Pay Geri Alım Programının Sonlandırılması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1705601",
-   "ratio": null
+   "ratio": null,
+   "cap": 5000000.0
   },
   "1705605": {
    "codes": [
@@ -14214,7 +14224,8 @@
    "date": "2026-12-08T10:07",
    "summary": "Şirket Paylarının Geri Alınmasına İlişkin Yeni Geri Alım Programının Başlatılması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1708189",
-   "ratio": null
+   "ratio": null,
+   "cap": 25000000.0
   },
   "1708224": {
    "codes": [
@@ -14554,7 +14565,8 @@
    "date": "2026-12-08T19:15",
    "summary": "Hisse Geri Alım Programı?nın Sonlandırılması Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1708936",
-   "ratio": null
+   "ratio": null,
+   "cap": 25000000.0
   },
   "1708938": {
    "codes": [
@@ -14604,7 +14616,8 @@
    "date": "2026-12-08T19:45",
    "summary": "Pay Geri Alım Programının Sonlandırılması Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1708960",
-   "ratio": null
+   "ratio": null,
+   "cap": 75000000.0
   },
   "1708964": {
    "codes": [
@@ -18889,7 +18902,8 @@
    "date": "2026-12-25T18:12",
    "summary": "Pay Geri Alım Programının Sonlandırılması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1717438",
-   "ratio": null
+   "ratio": null,
+   "cap": 50000000.0
   },
   "1717439": {
    "codes": [

@@ -252,6 +252,7 @@ table { border-collapse: collapse; width: 100%; }
 .chart .hit:hover + .bar, .chart .bar.on { opacity: .75; }
 .star { background: none; border: 0; cursor: pointer; font-size: 16px; line-height: 1; padding: 0 6px 0 0; color: var(--muted); vertical-align: -1px; }
 .star[aria-pressed=true] { color: #d89b00; }
+@media (max-width: 760px) { #register .star { min-width: 40px; min-height: 40px; margin: -10px 0 -10px -10px; } #menuBtn { min-width: 44px; min-height: 44px; } }
 .flag.bb { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 .flag.more { background: var(--sunk); color: var(--ink2); border-color: var(--line); }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 0; overflow: hidden; margin: 4px 0 8px; }
@@ -767,6 +768,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs.more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+@media (min-width: 761px) { .tabs { flex-wrap: wrap; } .tabs.more-r { -webkit-mask-image: none; mask-image: none; } }   /* all of them in sight, on a second line when the file is narrow */
 .tab[data-tab=file], .tab[data-tab=kap] { margin-left: 10px; position: relative; }
 .tab[data-tab=file]::before, .tab[data-tab=kap]::before { content: ""; position: absolute; left: -6px; top: 10px; bottom: 10px; width: 1px; background: var(--line); }
 /* Design review (UI 2.0 Phase 1). */
@@ -811,7 +813,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
   <h1 style="margin:0;font-size:inherit"><a class="logo" href="#" id="home">Mercek <i>BIST</i></a></h1>
   <nav class="mkt" aria-label="Piyasa"><a aria-current="page">BIST</a><a href="../abd-mercek/" title="ABD Mercek: S&amp;P 500 ve Nasdaq">ABD</a><a href="kripto.html" title="Kripto: teknik analiz">Kripto</a><a href="egitim.html" title="Eğitim: piyasalar, mali tablolar ve göstergeler">Eğitim</a></nav>
   <div class="idx" id="idx" aria-label="Endeks, dolar ve altın, haftalık"></div>
-  <input type="search" id="q" placeholder="Hisse ara  /" aria-label="Şirket ara" aria-keyshortcuts="/" autocomplete="off" spellcheck="false">
+  <input type="search" id="q" placeholder="Hisse ara  /" title="Enter ilk sonucu açar" aria-label="Şirket ara" aria-keyshortcuts="/" autocomplete="off" spellcheck="false">
   <button type="button" class="iconbtn" id="palBtn" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Komut paleti: şirket, bölüm, sütun görünümü, filtre">Ctrl K</button>
   <button type="button" class="iconbtn" id="keysBtn" aria-label="Klavye kısayolları" aria-haspopup="dialog" aria-keyshortcuts="?" title="Klavye kısayolları (?)">?</button>
   <button type="button" class="iconbtn" id="themeBtn" aria-label="Açık ya da koyu tema" title="Tema"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
@@ -903,6 +905,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="freshness.js"></script>
 <script src="portfolio.js"></script>
 <script src="walkforward.js"></script>
+<script src="aitext.js"></script>
 <script src="indicators.js"></script>
 <script src="prochart.js"></script>
 <script src="filters.js"></script>
@@ -988,7 +991,7 @@ let DATA = null, ANALYSES = {}, LIVE_PX = null, rows = [], selected = null, aiAb
 const AI_TEXT = {};
 const AI_META = {};
 const aiText = code => AI_TEXT[code] || (AI_TEXT[code] = fetch(`ai/${encodeURIComponent(code)}.json`)
-  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => { AI_META[code] = { periods: a.periods, basis: a.basis }; return a.text || null; })
+  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => { AI_META[code] = { periods: a.periods, basis: a.basis, on: (a.generatedAt || '').slice(0, 10) }; return a.text || null; })
   .catch(() => { delete AI_TEXT[code]; return null; }));
 const LIVE = typeof window.claude?.use === 'function';
 const state = { q: '', sector: '', screens: new Set(), sort: 'mc', dir: -1, tab: 'ozet', view: 'list' };
@@ -1054,7 +1057,7 @@ function fundHtml(r) {
 // One reference time for every time-window screen, fixed when the page loads: a badge and its list are
 // computed moments apart, and a record crossing the window edge in between made them disagree (109 vs 108).
 const NOW = Date.now();
-const recentBuyback = r => (r.bb || []).some(x => NOW - new Date(x.d + ':00+03:00').getTime() < BB_DAYS * 864e5);
+const recentBuyback = r => (r.bb || []).some(x => !x.p && NOW - new Date(x.d + ':00+03:00').getTime() < BB_DAYS * 864e5);
 function toast(text, undo) {   // undo: takes back what the message reports
   document.querySelector('.toast')?.remove();
   const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
@@ -1162,7 +1165,7 @@ function toggleCompare(code) {
   $('cmpCount').textContent = CMP.length ? `(${CMP.length})` : '';
 }
 // Codes show the share's latest daily move: green up, red down (title has the figure); no colour without one.
-const codeBtn = (c, own) => { const r = rows.find(x => x.c === c), v = own !== undefined ? own : r && (livePrice(r)?.chg ?? r.rt); return `<button type="button" data-open="${esc(c)}">${esc(c)}${has(v) ? ` <small class="${dirCls(v)}">${v > 0 ? '▲' : v < 0 ? '▼' : ''}${sPct(v, 1)}</small>` : ''}</button>`; };
+const codeBtn = (c, own) => { const r = rows.find(x => x.c === c), v = own !== undefined ? own : r && (livePrice(r)?.chg ?? r.rt); return `<button type="button" data-open="${esc(c)}">${esc(c)}${has(v) ? ` <small class="${dirCls(Math.abs(v) < 0.05 ? 0 : v)}">${Math.abs(v) < 0.05 ? '' : v > 0 ? '▲ <span class="sr">+</span>' : '▼ <span class="sr">−</span>'}%${N1.format(Math.abs(v))}</small>` : ''}</button>`; };
 // of: the figure of a row to show in place of the daily move (the weekly report shows the week's).
 const codeBtnsAll = (list, of) => list.length ? `<div class="codes">${list.map(c => of ? codeBtn(c, of(rows.find(r => r.c === c) || {}) ?? null) : codeBtn(c)).join('')}</div>` : '<span class="dash">Bu dönemde kayıt yok.</span>';
 const codeBtns = list => codeBtnsAll(list);
@@ -1185,7 +1188,7 @@ function feedEvents(days, list = rows) {
   const from = daysAgo(days), ev = [], add = (t, c, k, tag, detail, url) => { if (t && t.slice(0, 10) >= from) ev.push({ t, c, k, tag, detail, url }); };
   const num4 = v => v.toLocaleString('tr-TR', { maximumFractionDigits: 4 });
   for (const r of list) {
-    for (const x of r.bb || []) add(x.d, r.c, 'bb', pill('', 'Geri alım'), `${esc(x.s)}${has(x.r) ? ` · toplam %${N2.format(x.r)}` : ''}`, x.u);
+    for (const x of r.bb || []) add(x.d, r.c, 'bb', pill('', 'Geri alım'), `${esc(x.s)}${has(x.r) ? ` · ${r.bbCum ? 'toplam ' : 'bildirimdeki oran '}%${N2.format(x.r)}` : ''}`, x.u);
     for (const x of r.ft || []) if (x.kind === 'purchase') add(x.date, r.c, 'fund', pill('good', 'Fondan alım'), has(x.price) ? `${N2.format(x.price)} TL` : '', x.url);
     for (const x of r.ins || []) { const buy = (x.buy || 0) >= (x.sell || 0); add(x.date, r.c, 'ins', pill(buy ? 'good' : 'bad', buy ? 'Patron alışı' : 'Patron satışı'), `${esc(x.who || '')} ${N0.format(Math.max(x.buy || 0, x.sell || 0))} adet`, x.url); }
     for (const x of r.ev_dividends || []) add(x.date, r.c, 'div', pill(x.decision === 'dağıtım' ? 'good' : '', 'Temettü'), `${esc(x.summary || '')}${has(x.grossPerShare) ? ` · pay başı brüt ${num4(x.grossPerShare)} TL` : ''}`, x.url);
@@ -1267,12 +1270,12 @@ function renderFeed() {
       <div class="card"><h4>Piyasa genişliği</h4><p class="num">${br.up} yükselen, ${br.down} düşen, ${n - br.up - br.down} değişmeyen</p><p class="note" style="margin:0">Ortanca günlük değişim ${has(br.median) ? sPct(br.median, 2) : DASH}</p></div>
       <div class="card"><h4>En çok yükselenler</h4>${codeBtnsAll(moved.slice(0, 5).map(r => r.c), r => r.rt)}</div>
       <div class="card"><h4>En çok düşenler</h4>${codeBtnsAll(moved.slice(-5).reverse().map(r => r.c), r => r.rt)}</div>
-      <div class="card"><h4>Geri alım (7 gün)</h4><p class="num">${f.buybacks.companies} şirket · ${f.buybacks.notices} bildirim</p></div>
+      <div class="card"><h4>Geri alım (7 gün)</h4><p class="num">${(l => `${N0.format(new Set(l.map(e => e.c)).size)} şirket · ${N0.format(l.length)} bildirim`)(feedEvents(7).filter(e => e.k === 'bb'))}</p></div>
       <div class="card"><h4>Fonlardan alım (7 gün)</h4>${codeBtns(f.fundPurchases)}</div>
       <div class="card"><h4>Patron net alımı (7 gün)</h4>${codeBtns(f.insiderBuyers)}</div>
       <div class="card"><h4>Patron net satışı (7 gün)</h4>${codeBtns(f.insiderSellers)}</div>
-      <div class="card"><h4>Yukarı CHoCH (7 gün)</h4>${codeBtns(f.choch.up)}</div>
-      <div class="card"><h4>Aşağı CHoCH (7 gün)</h4>${codeBtns(f.choch.down)}</div>
+      <div class="card"><h4>Fiyat yapısı yükselişe dönen (7 gün)</h4>${codeBtns(f.choch.up)}</div>
+      <div class="card"><h4>Fiyat yapısı düşüşe dönen (7 gün)</h4>${codeBtns(f.choch.down)}</div>
       <div class="card"><h4>Yeni finansal raporlar (7 gün)</h4>${codeBtns(rows.filter(r => r.rep?.recent?.some(d => d >= daysAgo(7))).map(r => r.c).slice(0, 30))}</div>
       <div class="card"><h4>En çok devre kesici (30 gün)</h4>${codeBtns(rows.filter(r => r.cb?.n30).sort((a, b) => b.cb.n30 - a.cb.n30).slice(0, 10).map(r => r.c))}</div>
       <div class="card"><h4>SPK yaptırımları (30 gün)</h4>${codeBtns(rows.filter(r => (r.spk || []).some(a => a.date >= daysAgo(30))).map(r => r.c))}</div>
@@ -1436,10 +1439,10 @@ function renderCompare() {
     ["1 yıl BIST 100'e göre", r => has(r.perf?.rel) ? r.perf.rel * 100 : null, x => pctCell(x)], ['Zirveden', r => drawdown(r), x => pctCell(x)],
     ['2026/9 hasılat', r => r.d.rev, money], ['2026/9 net kâr', r => r.d.ni, money],
     ['Piotroski F', r => r.sc?.f?.n === 9 ? r.sc.f.score : null, x => x + '/9'], ["Altman Z''", r => r.sc?.z?.z, x => N2.format(x)],
-    ['Net borç / FAVÖK', r => r.sc?.lev?.ratio, x => N2.format(x) + '×'], ['Özkaynak kârlılığı', r => { const x = Roe.of(r.sc); return has(x.value) ? x : null; }, x => `<span title="${Roe.title(x)}">${x.approx ? '≈ ' : ''}${pct100(x.value)}</span>`],
+    ['Net borç / FAVÖK', r => r.sc?.lev?.ratio, x => N2.format(x) + '×'], ['Özkaynak kârlılığı', r => { const x = Roe.of(r.sc); return has(x.value) ? x : null; }, x => `<span title="${Roe.title(x)}">${x.approx ? '≈ ' : ''}${pct100(x.value)}${x.approx ? ' <small class="dash">enflasyondan arındırılmış</small>' : ''}</span>`],
     ['Özkaynak / varlık', r => r.sc?.equityAssets, x => pct100(x)], ['Net borç / özkaynak', r => r.sc?.netDebtEquity, x => N2.format(x) + '×'],
-    ['SMC yapısı', r => r.smc?.trend || null, x => x === 1 ? '▲ Yükseliş' : '▼ Düşüş'], ['SMC bölgesi', r => r.smc?.zone || null, x => ({ premium: 'Premium', discount: 'İndirim', eq: 'Denge' })[x]],
-    ['Geri alım / sermaye', r => recentBuyback(r) ? r.bbr ?? null : null, x => '%' + N2.format(x)], ['Fonlardaki pay', r => r.fh?.capital, x => '%' + N1.format(x)],
+    ['Fiyat yapısı', r => r.smc?.trend || null, x => x === 1 ? '▲ Yükseliş' : '▼ Düşüş'], ['Fiyat aralığındaki yeri', r => r.smc?.zone || null, x => ({ premium: 'Pahalı yarı', discount: 'Ucuz yarı', eq: 'Ortası' })[x]],
+    ['Geri alınan / sermaye', r => recentBuyback(r) && r.bbCum ? r.bbr ?? null : null, x => '%' + N2.format(x)], ['Fonlardaki pay', r => r.fh?.capital, x => '%' + N1.format(x)],
     ['Faktör skoru', r => r.q?.s?.composite, x => x + '/100'], ['Sektör içi faktör skoru', r => r.q?.s?.compositeSN, x => x + '/100'], ['Günlük işlem (20 gün)', r => r.q?.l?.adv20, x => N1.format(x) + ' mn TL'], ['Beta (1 yıl)', r => r.q?.r?.beta1, x => N2.format(x)],
     ['Oynaklık (1 yıl)', r => r.q?.r?.vol1, x => '%' + N0.format(x * 100)], ['En büyük düşüş (3 yıl)', r => r.q?.r?.maxDD3, x => sPct(x * 100, 0)],
     ['Patron net (30 gün, adet)', r => r.ins ? insiderNet(r) : null, x => `<span class="${x >= 0 ? 'up' : 'down'}">${N0.format(x)}</span>`],
@@ -1456,10 +1459,12 @@ function renderCompare() {
     const all = lines.flatMap(([pts]) => pts.map(x => x[1])), hi = Math.max(...all) * 1.05, lo = Math.min(...all) * 0.95;
     const W = 720, H = 240, L = 46, R = 10, T = 10, B = 22, X = d => L + (d - start) / ((end - start) || 1) * (W - L - R), Y = v => T + (hi - v) / ((hi - lo) || 1) * (H - T - B);
     let g = '';
-    for (const v of [lo + (hi - lo) * 0.1, (hi + lo) / 2, hi - (hi - lo) * 0.1]) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"></line><text x="${L - 6}" y="${Y(v) + 3.5}" text-anchor="end">${N0.format(v)}</text>`;
+    const raw = (hi - lo) / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw), ticks = [];
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) if (Math.abs(Y(v) - Y(100)) > 14) ticks.push(v);
+    for (const v of [...ticks, 100]) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${v === 100 ? 'ink2' : 'line'})"${v === 100 ? ' stroke-dasharray="5 4"' : ''}></line><text x="${L - 6}" y="${Y(v) + 3.5}" text-anchor="end">${N0.format(v)}</text>`;
     for (let yr = new Date(start * 864e5).getUTCFullYear() + 1; yr <= new Date(end * 864e5).getUTCFullYear(); yr++) { const dd = Date.UTC(yr, 0, 1) / 864e5; g += `<text x="${X(dd)}" y="${H - 6}" text-anchor="middle">${yr}</text>`; }
     for (const [pts, i] of lines) g += `<path d="M${pts.map(([d, v]) => `${X(d).toFixed(1)},${Y(v).toFixed(1)}`).join('L')}" fill="none" stroke="${CMP_COLORS[i]}" stroke-width="2"></path>`;
-    $('cmpChart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Karşılaştırmalı fiyat grafiği">${g}</svg><p class="note">Haftalık kapanış, ortak başlangıç tarihinden itibaren 100'e endeksli; TL, temettü hariç.${cut ? ' Fiyat serisinde düzeltilmemiş bir sıçrama olan hisseler o haftadan başlatıldı.' : ''}</p>`;
+    $('cmpChart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Karşılaştırmalı fiyat grafiği">${g}</svg><p class="note">Haftalık kapanış, ortak başlangıç tarihinden itibaren 100'e endeksli; TL, temettü hariç. Kesikli çizgi başlangıç fiyatıdır: üstü kazanç, altı kayıp.${cut ? ' Fiyat serisinde düzeltilmemiş bir sıçrama olan hisseler o haftadan başlatıldı.' : ''}</p>`;
   });
 }
 // --- Weekly report and brokerage research -------------------------------------
@@ -1497,9 +1502,9 @@ function ideaStatus(r, x) {
 const lv = v => has(v) ? N2.format(v) : '';
 function ideaRow(r, x, withCode) {
   const p = nowPx(r);
-  return `<tr>${withCode ? `<td class="l"><button class="cmp-add" type="button" data-open="${esc(r.c)}">${esc(r.c)}</button></td>` : ''}<td class="l num">${x.d ? esc(new Date(x.d).toLocaleDateString('tr-TR')) : ''}</td><td class="l">${esc(x.b || '—')}${x.h ? ` <small>${esc(x.h)} vade</small>` : ''}<br><small class="dash">${esc(x.via || '')}</small></td><td class="num">${lv(x.e)}</td><td class="num">${(x.t || []).map(lv).join(' / ')}</td><td class="num">${has(x.s) ? lv(x.s) : (x.sp || []).length ? `<span class="dash">destek</span> ${x.sp.map(lv).join(' / ')}` : ''}</td><td class="num">${lv(p)}</td><td class="l">${ideaStatus(r, x)}</td><td><a href="${esc(x.u)}" target="_blank" rel="noreferrer">↗</a></td></tr>`;
+  return `<tr>${withCode ? `<td class="l"><button class="cmp-add" type="button" data-open="${esc(r.c)}">${esc(r.c)}</button></td>` : ''}<td class="l num">${x.d ? esc(new Date(x.d).toLocaleDateString('tr-TR')) : ''}</td><td class="l">${esc(x.b || '—')}${x.h ? ` <small>${esc(x.h)} vade</small>` : ''}${x.via ? ` <small class="dash">· ${esc(x.via)}</small>` : ''}</td><td class="l">${ideaStatus(r, x)}</td><td class="num">${lv(x.e)}</td><td class="num">${(x.t || []).map(lv).join(' / ')}</td><td class="num">${has(x.s) ? lv(x.s) : (x.sp || []).length ? `<span class="dash">destek</span> ${x.sp.map(lv).join(' / ')}` : ''}</td><td class="num">${lv(p)}</td><td><a href="${esc(x.u)}" target="_blank" rel="noreferrer">↗</a></td></tr>`;
 }
-const IDEA_HEAD = withCode => `<thead><tr>${withCode ? '<th class="l">Hisse</th>' : ''}<th class="l">Tarih</th><th class="l">Kurum</th><th>Referans</th><th>Hedef / direnç</th><th>Stop</th><th>Şimdi</th><th class="l">Durum</th><th><span class="sr">Bağlantı</span></th></tr></thead>`;
+const IDEA_HEAD = withCode => `<thead><tr>${withCode ? '<th class="l">Hisse</th>' : ''}<th class="l">Tarih</th><th class="l">Kurum</th><th class="l">Durum</th><th>Referans</th><th>Hedef / direnç</th><th>Stop</th><th>Şimdi</th><th><span class="sr">Bağlantı</span></th></tr></thead>`;
 function callsHtml(r) {
   let out = '';
   if (r.rp?.length) out += `<p style="margin:10px 0 4px"><b>Bu hisse hakkındaki kurum raporları</b></p><ul>${r.rp.map(x => `<li><span class="num">${x.d ? esc(new Date(x.d.slice(0, 10)).toLocaleDateString('tr-TR')) : ''}</span> · ${esc(x.t.replace(/^ANALİZ-\s*/, ''))} <a href="${esc(x.u)}" target="_blank" rel="noreferrer">Foreks ↗</a></li>`).join('')}</ul>`;
@@ -1578,7 +1583,7 @@ function renderWeekly() {
   for (const c of (B.changes || []).filter(c => c.seen >= from && !changed.some(r => r.c === c.code))) html += `<p class="note">${esc(c.code)}: ${esc(c.from.rec || '')} ${has(c.from.target) ? N2.format(c.from.target) : ''} → ${esc(c.to.rec || '')} ${has(c.to.target) ? N2.format(c.to.target) : ''} (${esc(c.source)})</p>`;
   const K = DATA.meta.karne?.brokers || {};
   const kl = Object.entries(K).filter(([k, b]) => b.n && k !== 'null');   // ideas whose source names no broker are nobody's record
-  if (kl.length) html += `<h4 style="margin:18px 0 6px">Kurum karnesi <span class="dash">(stoplu öneriler, ${kl.reduce((a, [, b]) => a + b.n, 0)} öneri)</span></h4><div class="scroll"><table class="ledger"><thead><tr><th class="l">Kurum</th><th>Öneri</th><th>Hedef</th><th>Stop</th><th>Süre doldu</th><th>Belirsiz</th><th>Açık</th><th>İsabet (%95 aralık)</th><th>Ort. sonuç</th><th>Ort. gün</th></tr></thead><tbody>${kl.sort((a, b) => ((b[1].resolved ?? 0) >= 10) - ((a[1].resolved ?? 0) >= 10) || (b[1].hitLo ?? b[1].hit ?? -1) - (a[1].hitLo ?? a[1].hit ?? -1) || b[1].n - a[1].n).map(([k, b]) => `<tr><td class="l">${esc(k)}</td><td class="num">${b.n}</td><td class="num up">${b.hedef}</td><td class="num down">${b.stop}</td><td class="num">${b['süre']}</td><td class="num">${b.belirsiz || ''}</td><td class="num">${b['açık']}</td><td class="num">${has(b.hit) ? '%' + N0.format(b.hit) : ''}${has(b.hitLo) ? ` <span class="dash">(${N0.format(b.hitLo)}–${N0.format(b.hitHi)})${b.resolved < 10 ? ', az örnek' : ''}</span>` : ''}</td><td>${pctCell(b.avg)}</td><td class="num">${has(b.avgDays) ? N1.format(b.avgDays) : ''}</td></tr>`).join('')}</tbody></table></div><p class="note">Her öneri yayımlandığı günden itibaren günlük en yüksek ve en düşük fiyatlarla izlenir: önce hedefe mi stopa mı değdiği (kısa vade 10, orta vade 30 işlem günü). Aynı gün ikisine de değenler "belirsiz" sayılır ve isabete katılmaz. Kurumun kendi raporu öneriyi kapattıysa (İş Yatırım, Şeker Yatırım) o kayıt kullanılır. Sonuç referans fiyata göre, komisyonsuz. Parantez içi, isabet oranının %95 güven aralığı (Wilson); kurumlar bu aralığın alt sınırına göre sıralanır; 10'dan az sonuçlanmış önerisi olanlar "az örnek" diye en altta. Aralıklar örtüşüyorsa kurumlar arasındaki fark şanstan ayrışmaz.</p>`;
+  if (kl.length) html += `<h4 style="margin:18px 0 6px">Kurum karnesi <span class="dash">(stoplu öneriler, ${kl.reduce((a, [, b]) => a + b.n, 0)} öneri)</span></h4><div class="scroll"><table class="ledger"><thead><tr><th class="l">Kurum</th><th>Öneri</th><th>Hedef</th><th>Stop</th><th>Süre doldu</th><th>Belirsiz</th><th>Açık</th><th>İsabet (%95 aralık)</th><th>Ort. sonuç</th><th>Ort. gün</th></tr></thead><tbody>${kl.sort((a, b) => ((b[1].resolved ?? 0) >= 10) - ((a[1].resolved ?? 0) >= 10) || (b[1].hitLo ?? b[1].hit ?? -1) - (a[1].hitLo ?? a[1].hit ?? -1) || b[1].n - a[1].n).map(([k, b]) => `<tr><td class="l">${esc(k)}</td><td class="num">${b.n}</td><td class="num up">${b.hedef}</td><td class="num down">${b.stop}</td><td class="num">${b['süre']}</td><td class="num">${b.belirsiz || ''}</td><td class="num">${b['açık']}</td><td class="num">${has(b.hit) ? '%' + N0.format(b.hit) : ''}${has(b.hitLo) ? ` <span class="dash">(${N0.format(b.hitLo)}–${N0.format(b.hitHi)})${b.resolved < 10 ? ', az örnek' : ''}</span>` : ''}</td><td>${pctCell(b.avg)}</td><td class="num">${has(b.avgDays) ? N1.format(b.avgDays) : ''}</td></tr>`).join('')}</tbody></table></div><p class="note">Her öneri yayımlandığı günden itibaren günlük en yüksek ve en düşük fiyatlarla izlenir: önce hedefe mi stopa mı değdiği (kısa vade 10, orta vade 30 işlem günü). Aynı gün ikisine de değenler "belirsiz" sayılır ve isabete katılmaz. Sonraki bir gün seviyenin ötesinde açılırsa sonuç açılış fiyatıyladır. Aynı kural bütün kurumlara uygulanır; kurumun kendi kapanış kaydı (İş Yatırım, Şeker Yatırım) karneye girmez. Sonuç referans fiyata göre, komisyonsuz. Parantez içi, isabet oranının %95 güven aralığı (Wilson); kurumlar bu aralığın alt sınırına göre sıralanır; 10'dan az sonuçlanmış önerisi olanlar "az örnek" diye en altta. Aralıklar örtüşüyorsa kurumlar arasındaki fark şanstan ayrışmaz.</p>`;
   const TK = DATA.meta.takas || {};
   const tkRows = Object.entries(TK.rows || {}).filter(([, v]) => v.d).sort((a, b) => b[1].d.t - a[1].d.t);
   if (tkRows.length) html += `<h4 style="margin:18px 0 6px">Kurumsal takas değişimi <span class="dash">(${esc(new Date(TK.date).toLocaleDateString('tr-TR'))}, BIST-100'de en çok değişen ${tkRows.length} hisse)</span></h4><div class="scroll"><table class="ledger"><thead><tr><th class="l">Hisse</th><th>Günlük</th><th>Yabancı</th><th>Fonlar</th><th>5 gün</th><th>10 gün</th><th>20 gün</th></tr></thead><tbody>${tkRows.map(([c, v]) => `<tr><td class="l"><button class="cmp-add" type="button" data-open="${esc(c)}">${esc(c)}</button></td><td>${mnTL(v.d.t)}</td><td>${mnTL(v.d.y)}</td><td>${mnTL(v.d.f)}</td><td>${v.w5 ? mnTL(v.w5.t) : DASH}</td><td>${v.w10 ? mnTL(v.w10.t) : DASH}</td><td>${v.w20 ? mnTL(v.w20.t) : DASH}</td></tr>`).join('')}</tbody></table></div><p class="note">QNB Invest'in Kurumsal Takas Değişimleri raporu; kurumsal yatırımcıların (yabancılar ve fonlar dahil) takastaki pay değişimi, milyon TL. Rapor Foreks'te görsel olarak yayımlandığı için OCR ile okunur; yalnızca sağlamalardan geçen değerler gösterilir, boş hücreler doğrulanamamıştır. <a href="${esc(TK.url || '#')}" target="_blank" rel="noreferrer">Rapor ↗</a></p>`;
@@ -1932,7 +1937,7 @@ function plFit(Xe, cap, rf) {
 }
 // Out-of-sample card: weights chosen on the previous 52 weeks only, held 4 weeks, costs per unit of turnover;
 // mean of the four possible schedules (walkforward.js), one per task so that the page stays responsive.
-async function plWalkForward(box, X0, rf, MS, ccy) {
+async function plWalkForward(box, X0, rf, MS, ccy, W0) {
   if (!box || typeof WalkForward === 'undefined') return;
   const cost = 0.002;
   const o = { est: 52, hold: 4, cost }, cap = PL.cap, runs = [];
@@ -1943,13 +1948,14 @@ async function plWalkForward(box, X0, rf, MS, ccy) {
   }
   if (!runs.length) { box.innerHTML = `<h3>Örneklem dışı sınama</h3><p class="note">Ortak geçmiş ${WalkForward.needed(o)} haftadan kısa; ileriye yürüyen sınama yapılamadı.</p>`; return; }
   const st = WalkForward.combine(runs, rf).methods;
+  const inside = Object.fromEntries(PL_METHODS.map(([k]) => [k, W0?.[k] ? WalkForward.fixed(X0, W0[k], st.equal.weeks, rf) : null]));   // same weeks, same formula
   const best = PL_METHODS.map(([k]) => k).filter(k => st[k]?.sharpe != null).sort((a, b) => st[b].sharpe - st[a].sharpe)[0];
   box.innerHTML = `<h3>Örneklem dışı sınama (ileriye yürüyen)</h3>
     <p class="note" style="margin-top:0">Her 4 haftada bir ağırlıklar yalnızca <b>önceki 52 haftayla</b> seçildi ve sonraki 4 hafta tutuldu (${N0.format(st.equal.weeks)} hafta, ${ccy} bazında). Hangi haftadan başlandığı sonucu değiştirdiği için sınama, birer hafta arayla başlayan ${runs.length} takvimin hepsiyle yapıldı; sayılar ortalamadır, Sharpe'ın altındaki aralık en düşük ve en yüksek takvimdir. Her dengelemede devir başına %${N1.format(cost * 100)} maliyet düşüldü. Yukarıdaki tablo ağırlıkları aynı dönemle seçtiği için iyimserdir; bu tablo o gün bilinebilecek olanla yapılanı gösterir.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Tablo: örneklem dışı sonuçlar"><table class="ledger"><thead><tr><th class="l">Yöntem</th><th>Yıllık getiri</th><th>Dalgalanma</th><th>Sharpe</th><th>En büyük düşüş</th><th>Ort. devir</th><th>Örneklem içi Sharpe*</th></tr></thead><tbody>
-    ${PL_METHODS.map(([k, t]) => { const x = st[k]; return `<tr><td class="l">${k === best ? `<b>${esc(t)}</b>` : esc(t)}</td><td>${x ? pctCell(x.ann * 100) : DASH}</td><td class="num">${x ? plPct(x.vol) : '—'}</td><td class="num">${x && has(x.sharpe) ? `${N2.format(x.sharpe)}<br><span class="dash">${N2.format(x.sharpeMin)} … ${N2.format(x.sharpeMax)}</span>` : '—'}</td><td class="num">${x ? plPct(x.mdd) : '—'}</td><td class="num">${plPct(x?.turnover, 0)}</td><td class="num dash">${has(MS[k]?.sharpe) ? N2.format(MS[k].sharpe) : '—'}</td></tr>`; }).join('')}
+    <div class="scroll" tabindex="0" role="region" aria-label="Tablo: örneklem dışı sonuçlar"><table class="ledger"><thead><tr><th class="l">Yöntem</th><th>Yıllık getiri</th><th>Dalgalanma</th><th>Sharpe</th><th>En büyük düşüş</th><th>Ort. devir (alış + satış)</th><th>Geçmişe bakarak seçilseydi*</th></tr></thead><tbody>
+    ${PL_METHODS.map(([k, t]) => { const x = st[k]; return `<tr><td class="l">${k === best ? `<b>${esc(t)}</b>` : esc(t)}</td><td>${x ? pctCell(x.ann * 100) : DASH}</td><td class="num">${x ? plPct(x.vol) : '—'}</td><td class="num">${x && has(x.sharpe) ? `${N2.format(x.sharpe)}<br><span class="dash">${N2.format(x.sharpeMin)} … ${N2.format(x.sharpeMax)}</span>` : '—'}</td><td class="num">${x ? plPct(x.mdd) : '—'}</td><td class="num">${plPct(x?.turnover, 0)}</td><td class="num dash">${has(inside[k]?.sharpe) ? N2.format(inside[k].sharpe) : '—'}</td></tr>`; }).join('')}
     </tbody></table></div>
-    <p class="note">*Tüm dönemde, aynı dönemle seçilmiş ağırlıklarla (dönemler farklı: bire bir kıyas değil).${best ? ` Kalın yazılan yöntem ortalamada en yüksek Sharpe'a sahip; birinci olduğu takvim sayısı ${st[best].best}/${runs.length}.` : ''} Bir yöntemin örneklem içi Sharpe'ı dışarıdakinden çok yüksekse ağırlıkları geçmişe uydurulmuş demektir. Dönem kısa (yaklaşık ${N1.format(st.equal.weeks / 52)} yıl); yöntemler arasındaki farklar istatistiksel olarak kesin değildir. Hayatta kalanlar yanlılığı: yalnızca bugün işlem gören hisseler.</p>`;
+    <p class="note">*Aynı haftalarda ve aynı formülle, yukarıdaki tabloda bütün dönemi görerek seçilmiş ağırlıkların Sharpe'ı (maliyetsiz).${best ? ` Kalın yazılan yöntem ortalamada en yüksek Sharpe'a sahip; birinci olduğu takvim sayısı ${st[best].best}/${runs.length}.` : ''} Bu sütun soldaki Sharpe'tan ne kadar yüksekse, yöntemin ağırlıkları o kadar geçmişe uydurulmuştur; eşit ağırlıkta fark yalnızca maliyetten gelir. Dönem kısa (yaklaşık ${N1.format(st.equal.weeks / 52)} yıl); yöntemler arasındaki farklar istatistiksel olarak kesin değildir. Hayatta kalanlar yanlılığı: yalnızca bugün işlem gören hisseler.</p>`;
 }
 function plTip(svg, W, H, pts, fmt) {
   // Crosshair tooltip for an SVG line chart: pts = [{x, label, rows: [[name, colour, value]]}]
@@ -2029,7 +2035,7 @@ async function renderLabView() {
   plScenario($('plScen'), D, idx, X0, opt.methods[PL.method], sel[1]);
   plLocalProjections($('plLP'));
   // The walk-forward refits ~100 times: after the first paint, so the page does not wait for it.
-  setTimeout(() => plWalkForward($('plWf'), X0, rf, MS, ccy), 30);
+  setTimeout(() => plWalkForward($('plWf'), X0, rf, MS, ccy, opt.methods), 30);
   // frontier
   { const W = 520, H = 280, m = { l: 44, r: 12, t: 10, b: 30 };
     const rnd = []; for (let k = 0; k < 1200; k++) { let w = PL_BASKET.map(() => -Math.log(Math.random())); const s = w.reduce((a, b) => a + b, 0); rnd.push(opt.st(w.map(x => x / s))); }
@@ -2686,8 +2692,10 @@ function renderValuation(r) {
   const updown = per => `${sPct((per / x.price - 1) * 100, 0)} (fiyat ${N2.format(x.price)} TL)`;
   if (form.dataset.model === 'pb') {
     const res = V.justifiedPB({ roe: val('roe') / 100, r: val('r') / 100, g: val('g') / 100, bookPerShare: x.book });
-    box.innerHTML = !res ? '<p class="note">Girdiler eksik.</p>' : res.error ? `<p class="note">${esc(res.error)}</p>` :
-      `<div class="snap"><div><span>Gerekçeli PD/DD</span><b>${N2.format(res.pb)}×</b></div><div><span>Pay başına değer</span><b>${N2.format(res.perShare)} TL</b></div><div><span>Fiyata göre</span><b>${updown(res.perShare)}</b></div></div>${V.far(res.perShare, x.price) ? `${V_FAR}Değer fiyattan üç kattan fazla uzak. Son dönemin kârlılığı kalıcı olmayabilir; oranı şirketin olağan bir yılına göre değiştirin.</div>` : ''}`;
+    const need = V.impliedRoe({ price: x.price, bookPerShare: x.book, r: val('r') / 100, g: val('g') / 100 });
+    const today = has(need) ? `<p class="note">Bugünkü fiyat (PD/DD ${N2.format(x.price / x.book)}×), bu büyüme ve özkaynak maliyetiyle uzun vadede <b>%${N1.format(need * 100)}</b> özkaynak kârlılığı ima ediyor; son dönemin oranı yukarıdaki kutudadır.</p>` : '';
+    box.innerHTML = !res ? '<p class="note">Girdiler eksik.</p>' : res.error ? `<p class="note">${esc(res.error)}</p>${today}` :
+      `<div class="snap"><div><span>Gerekçeli PD/DD</span><b>${N2.format(res.pb)}×</b></div><div><span>Pay başına değer</span><b>${N2.format(res.perShare)} TL</b></div><div><span>Fiyata göre</span><b>${updown(res.perShare)}</b></div></div>${V.far(res.perShare, x.price) ? `${V_FAR}Değer fiyattan üç kattan fazla uzak. Son dönemin kârlılığı kalıcı olmayabilir; oranı şirketin olağan bir yılına göre değiştirin.</div>` : ''}${today}`;
     return;
   }
   const inp = { fcf0: val('fcf0'), growth: val('growth') / 100, years: Math.min(15, Math.max(1, Math.round(val('years')))), wacc: val('wacc') / 100, gTerm: val('gTerm') / 100, netDebt: x.netDebt, minority: x.minority, shares: x.shares };
@@ -2894,7 +2902,7 @@ const COLDEF = {
   mdd3: [r => r.q?.r?.maxDD3 ?? null, r => numCell(r.q?.r?.maxDD3, x => sPct(x * 100, 0))],
   adv: [r => r.q?.l?.adv20 ?? null, r => numCell(r.q?.l?.adv20, x => N1.format(x) + ' mn')],
   dc: [r => r.dc?.s ?? null, r => has(r.dc?.s) ? `<span class="num${r.dc.s < 60 ? ' neg' : ''}" title="${esc((r.dc.r || []).join('; ') || 'Kaynakların uyumu, dönem tazeliği, kalem eksiksizliği ve bilanço tutarlılığı')}; yatırım puanı değildir.">${N0.format(r.dc.s)}</span>` : DASH],
-  bbr: [r => recentBuyback(r) ? r.bbr ?? null : null, r => recentBuyback(r) && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH],
+  bbr: [r => recentBuyback(r) && r.bbCum ? r.bbr ?? null : null, r => recentBuyback(r) && r.bbCum && has(r.bbr) ? `<span class="num">%${N2.format(r.bbr)}</span>` : recentBuyback(r) ? '<span class="dash">var</span>' : DASH],
   ins: [r => r.ins ? insiderNet(r) : null, r => r.ins && has(insiderNet(r)) ? `<span class="num ${insiderNet(r) >= 0 ? 'up' : 'down'}">${N0.format(insiderNet(r))}</span>` : DASH],
   fhc: [r => r.fh ? r.fh.capital : null, r => has(r.fh?.capital) ? `<span class="num">%${N1.format(r.fh.capital)}</span>` : DASH],
   frn: [r => r.fr?.now ?? null, r => numCell(r.fr?.now, x => '%' + N1.format(x))],
@@ -3261,6 +3269,12 @@ function renderFile(r) {
       if (selected?.c !== code || !$('aiOut')) return;
       if (!t) { $('aiOut').textContent = 'Analiz yüklenemedi; bağlantıyı kontrol edip sayfayı yenileyin.'; return; }
       renderMd($('aiOut'), t);
+      // Prices move after the text was written; the header above is today's.
+      if (AI_META[code]?.on && AI_META[code].on < (DATA.meta.priceDate || '')) {
+        const n = document.createElement('p'); n.className = 'note';
+        n.textContent = `Metindeki fiyat, piyasa değeri ve çarpanlar ${AI_META[code].on.split('-').reverse().join('.')} tarihlidir; güncel olanlar dosyanın başındadır.`;
+        $('aiOut').prepend(n);
+      }
       // An analysis written before the company's newest statement says so (ai-analyses.py rewrites these first).
       const done = AI_META[code]?.periods, now = r.h?.p;
       if (done?.length && now?.length && done[done.length - 1] !== now[now.length - 1]) {
@@ -3447,8 +3461,8 @@ function renderIdx(S) {
     if (last == null) return '';
     const ch = daily ? q.chg : s && s.c.length > 1 ? (s.c[s.c.length - 1] / s.c[s.c.length - 2] - 1) * 100 : null;
     if (ch == null) return '';
-    const cls = ch > 0 ? 'up' : ch < 0 ? 'down' : '';
-    return `<span title="${daily ? 'Günün değişimi, önceki kapanışa göre (TradingView, ~15 dk gecikmeli)' : 'Haftalık değişim, son haftalık kapanışa göre (Yahoo)'}">${label} <b>${nf(d).format(last)}</b> <span class="${cls}">${ch > 0 ? '▲' : ch < 0 ? '▼' : ''}${pct(Math.abs(ch))}</span></span>`;
+    const cls = Math.abs(ch) < 0.05 ? '' : ch > 0 ? 'up' : 'down';      // no arrow or colour on a move that reads 0,0
+    return `<span title="${daily ? 'Günün değişimi, önceki kapanışa göre (TradingView, ~15 dk gecikmeli)' : 'Haftalık değişim, son haftalık kapanışa göre (Yahoo)'}">${label} <b>${nf(d).format(last)}</b> <span class="${cls}">${cls === 'up' ? '<span aria-hidden="true">▲ </span><span class="sr">+</span>' : cls === 'down' ? '<span aria-hidden="true">▼ </span><span class="sr">−</span>' : ''}${pct(Math.abs(ch))}</span></span>`;
   };
   const daily = ['XU100', 'USDTRY', 'GOLD'].some(k => inst[k] && Number.isFinite(inst[k].chg));
   $('idx').innerHTML = item('XU100', S.XU100, 0, 'XU100') + item('USD/TRY', S.USDTRY, 2, 'USDTRY') + item('Altın $', S.GOLD, 0, 'GOLD')
@@ -3936,7 +3950,7 @@ function dupontBlock(d, sc) {
 function scoreHtml(r) {
   if (r.co && !r.full) return `<p class="note">${r.detailFailed ? 'Skor kartı yüklenemedi; bağlantıyı kontrol edip dosyayı yeniden açın.' : 'Yükleniyor…'}</p>`;
   const sc = r.sc;
-  const foot = `<p class="note">Skorlar ${esc(DATA.meta.priceDate.split('-').reverse().join('.'))} fiyatı ve ${sc && sc.year ? (sc.fYear ? '2026 yılının ilk dokuz ayının (2026/9) tablolarıyla' : sc.months === 9 ? '2026 yılının ilk dokuz ayının (2026/9) tablolarıyla, bir önceki yılın aynı dönemine (2025/9) karşı' : '2025 yıl sonu tablolarıyla (bu şirketin 2026/9 veya 2025/9 tablosu yok)') : ''} hesaplandı.${sc && sc.stretched ? ' Geçen yılın karşılaştırılabilir ara dönemi olmadığı için dokuz aylık kâr ve nakit akışı 12/9 ile yıllığa çevrildi; mevsimsellik bu çevirmeyi yanıltabilir.' : sc && sc.months === 9 ? ' Bilanço ya da piyasa değeriyle oranlanan kâr ve nakit akışı son 12 aya aittir' + (!sc.f ? '.' : sc.fYear ? '; Piotroski 2025 yılını 2024 ile karşılaştırır, çünkü yeni halka açılan bu şirketin Eylül 2025 bilançosu yok.' : '; Piotroski dokuz ayı dokuz ayla karşılaştırır.') : ''} Yöntem, kaynaklar ve doğrulanamayan noktalar: <a href="${REPORT_URL}" target="_blank" rel="noreferrer">yöntem raporu ↗</a>. Bir ölçüt, tüm girdileri varsa hesaplanır; yoksa boş bırakılır. Skorlar geçmiş mali tabloları özetler.</p>`;
+  const foot = `<p class="note">Skorlar ${esc(DATA.meta.priceDate.split('-').reverse().join('.'))} fiyatı ve ${sc && sc.year ? (sc.fYear ? '2026 yılının ilk dokuz ayının (2026/9) tablolarıyla' : sc.months === 9 ? '2026 yılının ilk dokuz ayının (2026/9) tablolarıyla, bir önceki yılın aynı dönemine (2025/9) karşı' : `2025 yıl sonu tablolarıyla (${(r.h?.p || []).includes('2026/9') ? 'karşılaştırılabilir 2025/9 tablosu yok' : 'şirketin 2026/9 tablosu yok; ara dönem skoru bu tabloyla hesaplanır'})`) : ''} hesaplandı.${sc && sc.stretched ? ' Geçen yılın karşılaştırılabilir ara dönemi olmadığı için dokuz aylık kâr ve nakit akışı 12/9 ile yıllığa çevrildi; mevsimsellik bu çevirmeyi yanıltabilir.' : sc && sc.months === 9 ? ' Bilanço ya da piyasa değeriyle oranlanan kâr ve nakit akışı son 12 aya aittir' + (!sc.f ? '.' : sc.fYear ? '; Piotroski 2025 yılını 2024 ile karşılaştırır, çünkü yeni halka açılan bu şirketin Eylül 2025 bilançosu yok.' : '; Piotroski dokuz ayı dokuz ayla karşılaştırır.') : ''} Yöntem, kaynaklar ve doğrulanamayan noktalar: <a href="${REPORT_URL}" target="_blank" rel="noreferrer">yöntem raporu ↗</a>. Bir ölçüt, tüm girdileri varsa hesaplanır; yoksa boş bırakılır. Skorlar geçmiş mali tabloları özetler.</p>`;
   if (!sc) return `<p class="note">Bu şirket için skor kartı hesaplanamadı: geçmiş mali tablo yok.</p>`;
   if (sc.reason) return `<p class="note">Skor kartı hesaplanamadı: ${esc(sc.reason)}.</p>`;
   let html = '';
@@ -4022,6 +4036,7 @@ function buildPrompt(r) {
 // The AI prompt asks for these headings in sentence case; older outputs used title case ("Nakit Üretimi").
 const AI_HEADS = new Map(['Özet', 'Büyüme', 'Kârlılık', 'Borç ve likidite', 'Nakit üretimi', 'Riskler', 'Sırada neye bakmalı'].map(h => [h.toLocaleLowerCase('tr-TR'), h]));
 function renderMd(el, text) {
+  text = typeof AiText === 'undefined' ? text : AiText.clean(text);
   el.textContent = '';
   let ul = null;
   const inline = (parent, s) => s.split(/(\*\*[^*]+\*\*)/).forEach(part => {
@@ -4062,7 +4077,10 @@ async function analyze(r) {
 }
 
 // --- Selection, routing, events -------------------------------------------
+// Narrow screens: the file covers the list, so opening it is a step the phone's back button undoes.
+let filePushed = false;
 function select(r, fromHash, tab) {
+  if (!fromHash && window.innerWidth < 1180 && !document.body.classList.contains('open')) { history.pushState(null, '', location.pathname + location.search + location.hash); filePushed = true; }
   selected = r;
   wantTab = tab || '';
   renderFile(r);
@@ -4071,7 +4089,10 @@ function select(r, fromHash, tab) {
   document.querySelectorAll('#register tr[aria-selected]').forEach(tr => tr.setAttribute('aria-selected', tr.dataset.c === r.c));
   if (!fromHash) syncHash();
 }
-function closeFile() { document.body.classList.remove('open'); }
+function closeFile(byHand) {
+  if (byHand === true && filePushed) { filePushed = false; history.replaceState(null, '', location.pathname + location.search); history.back(); }
+  document.body.classList.remove('open');
+}
 // Workspace modes (workspace.js). Wide screens only; below 1180 px the file opens over the list as before.
 const WS_STORE = { getItem: k => { try { return localStorage.getItem(k); } catch { return null; } }, setItem: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
 const shownCodes = () => REG_LIST.map(r => r.c);
@@ -4152,7 +4173,7 @@ $('file').addEventListener('submit', e => {
 });
 $('file').addEventListener('click', e => {
   if (e.target.dataset?.del) { ALARMS = ALARMS.filter(a => a.id !== e.target.dataset.del); store.set('mercek.alarms', ALARMS); renderAlarmBox(selected); loadPrice(selected); return; }
-  if (e.target.id === 'back') closeFile();
+  if (e.target.id === 'back') closeFile(true);
   if (e.target.id === 'aiBtn' && selected) analyze(selected);
   const tab = e.target.closest('.tab');
   if (tab) pickTab(tab.dataset.tab);
@@ -4200,6 +4221,7 @@ $('file').addEventListener('pointermove', e => {
   }
 });
 $('file').addEventListener('pointerleave', () => { if (tip) { tip.remove(); tip = null; } });
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.value.trim() && REG_LIST.length) { e.preventDefault(); select(REG_LIST.find(r => r.c === e.target.value.trim().toLocaleUpperCase('tr-TR')) || REG_LIST[0]); } });
 $('q').addEventListener('input', e => { state.q = e.target.value; if (state.view !== 'list') showView('list'); renderRegister(); });
 const setMenu = on => { document.body.classList.toggle('menu', on); $('menuBtn').setAttribute('aria-expanded', on); $('bnavMenu').setAttribute('aria-expanded', on); };
 $('menuBtn').addEventListener('click', () => setMenu(!document.body.classList.contains('menu')));
@@ -4260,7 +4282,10 @@ document.addEventListener('click', e => {
 });
 $('fpQ').addEventListener('input', e => { fpQuery = e.target.value; renderScreens(); });
 window.addEventListener('hashchange', fromHash);
-window.addEventListener('popstate', fromHash);
+window.addEventListener('popstate', () => {
+  if (filePushed && window.innerWidth < 1180 && document.body.classList.contains('open')) { filePushed = false; document.body.classList.remove('open'); return; }
+  fromHash();
+});
 $('facts').addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (!b) return;
   const go = b.dataset.go;
