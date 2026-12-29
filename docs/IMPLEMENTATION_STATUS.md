@@ -1876,3 +1876,15 @@ trade, 16px inputs on touch screens, skip links, theme colour. The three open su
 - Kripto: a coin that changed its ticker one to one keeps its history (`crypto.RENAMED`: GRAMUSDT continues TONUSDT, joined only when the two series meet within 7 days and 5% of price) and is not a new listing. The distance from the all-time high uses the page's own close, and the exchange's highest close where it is above CoinGecko's record (`athSrc: exchange`; TEL, whose record starts with a new contract). Daily USDT volume is the coin volume at the typical price, on every exchange, so the thin-trading note uses 7 days everywhere.
 - Founders: the coin's own developer ("Solana Labs", "Ava Labs") is not another project; founders of an owner (Wikidata P127) are no longer listed; the founder of the company behind a coin is labelled so in the table; Binance is not PancakeSwap's founder (`WRONG`).
 - Snapshot: the "Geri alım" line showed the number of circuit breakers (`cb`); it is now "Devre kesici". İş Yatırım's upside there is against today's price, like the Kurumlar tab. Buybacks: 30 days everywhere (was 31), the week's list without programme announcements. Phone: 40 to 44 px targets in the menu and the market switch.
+
+## 2026-12-29: critic's round 3 (four auditors)
+- Research: "Sağlamlık sınandı" for a losing rule compared the net figure's sign, which cost can only make more negative; now the loss must exceed the cost (`stats.survives_cost`; Apex Algo Engine is out of sample only).
+  A screen's turnover counts the reweighting too (`screens.one_way`; 52-week high 0.64 to 0.74), and its chart is the portfolio's wealth over the universe's, not compounded differences (dividend dogs +32% to +59%, momentum 0% to −6%).
+  Indicator Lab's headline no longer explains the weak buy signals by a reversal that the Faktörler page does not show.
+- Insider notices: the dash of a price range was read as a minus (86 notices), and with spaces the range's upper end stood as the price; ranges are shown as ranges (`price_of`). A company's trade in "Reysaş GYO" belongs to RYGYO
+  (`targets_of`). Stored notices are re-derived at every run (`derive`, `--offline`).
+- Net debt keeps its definition (borrowings − cash), but the short-term financial investments beside it (İş Yatırım line 1AB, `shortInvestments`) are shown on the score card and in the valuation with the ratio and value they would give
+  (THYAO: 229 billion TL; 6.07× to 4.57×, 390 to 556 TL a share). They are in the stored history for the periods the fill reached; a full `history.py` run reads them everywhere.
+- Charts: MACD's histogram is the line minus its signal (KLineChart draws twice that under the name "MACD"); the Smart money chart draws the year its zones come from, not the whole history; a zone is "tested" only by a return after the break;
+  a zero volume on a day the price moved is unknown (SASA). These two reach the SMC files with the next run.
+- Words: funds that reached 3% were "Fondan satış" in the timeline; filters for takas (last report only), foreign share (0.5 points), low beta (not low volatility) and structure say what they test; Eğitim corrected in twelve places.

@@ -123,14 +123,17 @@ def fetch(code, reference=None, ref_day=None):
 
 
 def summary(s):
-    traded = [c * v / 1e6 for c, v in zip(s['c'], s['v'])]
-    last20, last60 = traded[-20:], traded[-60:]
+    """Liquidity of the last sessions. A volume of 0 on a day the price moved is an unknown volume, not a day without a trade
+    (SASA: 131 sessions of 2026): it counts neither in the averages nor as a session without a trade."""
+    lost = [v == 0 and hi > lo for v, hi, lo in zip(s['v'], s.get('h') or s['c'], s.get('l') or s['c'])]
+    traded = [None if x else c * v / 1e6 for c, v, x in zip(s['c'], s['v'], lost)]
+    last20, last60 = [t for t in traded[-20:] if t is not None], [t for t in traded[-60:] if t is not None]
     rets = [abs(b / a - 1) for a, b in zip(s['c'][-61:], s['c'][-60:]) if a]
-    pairs = [(r, t) for r, t in zip(rets, last60[-len(rets):]) if t > 0]
+    pairs = [(r, t) for r, t in zip(rets, traded[-60:][-len(rets):]) if t]
     return {'adv20': round(statistics.fmean(last20), 2) if last20 else None,
             'adv60': round(statistics.fmean(last60), 2) if last60 else None,
             'amihud': round(statistics.fmean(r / t for r, t in pairs) * 1000, 3) if pairs else None,
-            'zero60': sum(1 for v in s['v'][-60:] if v == 0),
+            'zero60': sum(1 for v, x in zip(s['v'][-60:], lost[-60:]) if v == 0 and not x),
             # First session in the five-year window: for recent IPOs, the first close after listing.
             'firstDay': (datetime(1970, 1, 1) + timedelta(days=s['d'][0])).strftime('%Y-%m-%d'), 'firstClose': s['c'][0]}
 

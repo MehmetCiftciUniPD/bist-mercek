@@ -281,6 +281,11 @@ def main():
             net_debt = add(now.shortDebt, now.longDebt, -now.cash if num(now.cash) else None)
             card['lev'] = {'netDebt': r(net_debt, 1), 'ebitda': r(ebitda, 1),
                            'ratio': r(net_debt / ebitda, 2) if num(net_debt) and num(ebitda) and ebitda > 0 else None}
+            # Deposits over three months, bonds and funds stand outside `cash` (THYAO 229 billion against 85): net debt keeps its
+            # definition, and the page says what it would be without them where that is a tenth of the borrowing or more.
+            aside, borrowed = now.shortInvestments, add(now.shortDebt, now.longDebt)
+            if num(aside) and num(borrowed) and aside >= 0.1 * borrowed > 0:
+                card['lev'].update(investments=r(aside, 1), ratioAfter=r((net_debt - aside) / ebitda, 2) if num(net_debt) and num(ebitda) and ebitda > 0 else None)
             # Greenblatt: EBIT / enterprise value and EBIT / (net working capital + net fixed assets).
             latest_debt = add(latest.shortDebt, latest.longDebt, -latest.cash if num(latest.cash) else None)
             owners_value = add(cap, statement_basis.outside_owners(latest.values))

@@ -420,7 +420,7 @@ def backtest(grid, px, codes, rows_of, shares, xu, usd, sector, adv, fill=None, 
             'spread': {'meanPerPeriod': round(mean, 4), 'annual': round((1 + mean) ** (52 / STEP) - 1, 4), 'tstat': round(tstat, 2) if tstat else None,
                        'tNW': round(nw, 2) if nw is not None else None, 'p': inference.p_two_sided(nw),
                        'hitVsXu100': round(beat / len(spread), 3) if spread else None,
-                       'halves': halves(spread, dates[1:]), '_net': net_spread(net[f][5], net[f][1]), '_series': list(zip(dates[1:], spread))}}
+                       'halves': halves(spread, dates[1:]), '_net': net_spread(net[f][5], net[f][1]), '_gross': statistics.fmean(spread) if spread else None, '_series': list(zip(dates[1:], spread))}}
     judge(result)
     result['rejectedBuys'] = round(buys[0] / buys[1], 4) if buys[1] else None
     result['delayedSells'] = round(sells[0] / sells[1], 4) if sells[1] else None
@@ -469,7 +469,7 @@ def combine(runs, shown):
                        'tNW': round(nw, 2) if nw is not None else None, 'p': inference.p_two_sided(nw),
                        'phases': [sp['annual'] for sp in spreads], 'hitVsXu100': average([sp['hitVsXu100'] for sp in spreads], 3),
                        'halves': halves(spread, ends, overlap=len(runs)),
-                       '_net': average([sp['_net'] for sp in spreads], 6)}
+                       '_net': average([sp['_net'] for sp in spreads], 6), '_gross': average([sp.get('_gross') for sp in spreads], 6)}
     judge(out)
     for k in ('rejectedBuys', 'delayedSells'):
         out[k] = mean_of(lambda r: r[k])
@@ -605,7 +605,7 @@ def classify(spreads, q_max=0.05):
             if sign * l['t'] <= 0 or l.get('q') is None or l['q'] > q_max:
                 sp['class'] = 'In-sample tested'
             else:
-                sp['class'] = 'Robustness tested' if sign * (sp.get('_net') or 0) > 0 else 'Out-of-sample tested'
+                sp['class'] = 'Robustness tested' if inference.survives_cost(sign, sp.get('_gross'), sp.get('_net')) else 'Out-of-sample tested'
 
 
 def main():
@@ -684,6 +684,7 @@ def main():
     bt = combine(runs, shown_schedule(grid))
     for v in bt['factors'].values():
         v['spread'].pop('_net', None)
+        v['spread'].pop('_gross', None)
     if index_div is not None:
         bt['benchmark'] = {'name': 'XU100 + tahmini temettü', **dividends.index_summary(index_div)}
     bt['entry'] = 'ertesi seans kapanışı (günlük veri)' if fill else 'haftalık kapanış (günlük veri yok)'

@@ -25,7 +25,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
 STOCKS = {'assets', 'currentAssets', 'noncurrentAssets', 'cash', 'currentLiabilities', 'noncurrentLiabilities', 'shortDebt',
-          'longDebt', 'equity', 'parentEquity', 'receivables', 'inventories', 'ppe', 'restrictedReserves',
+          'longDebt', 'equity', 'parentEquity', 'shortInvestments', 'receivables', 'inventories', 'ppe', 'restrictedReserves',
           'priorYearsEarnings', 'periodEarnings', 'loans', 'deposits'}
 FIRST_RESTATED = '2023/12'      # first reports under TMS 29
 SAME = 0.004                    # two figures of the same statement

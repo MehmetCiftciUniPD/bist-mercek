@@ -50,7 +50,7 @@ INDUSTRIAL = {
     '3I': 'pretax', '3L': 'groupNetIncome', '3Z': 'netIncome', '4B': 'depreciation',
     '4C': 'ocf', '4CAI': 'capex', '4CB': 'fcf',
     # Inputs for the fundamental scorecard (research/scorecard.py).
-    '1AC': 'receivables', '1AF': 'inventories', '1BG': 'ppe',
+    '1AB': 'shortInvestments', '1AC': 'receivables', '1AF': 'inventories', '1BG': 'ppe',
     '2OCD': 'restrictedReserves', '2OCE': 'priorYearsEarnings', '2OCF': 'periodEarnings',
     '3DA': 'marketingExpense', '3DB': 'adminExpense', '3DC': 'rdExpense', '4CBC': 'capitalIncrease',
     '3CAC': 'financeRevenue',   # interest, fees and premiums of a group's finance arm; `revenue` (3C) is the commercial part only

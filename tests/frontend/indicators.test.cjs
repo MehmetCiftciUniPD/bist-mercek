@@ -115,3 +115,12 @@ const calc = seen.find(x => x.name === 'DC').calc(tb, { calcParams: [2] });
 assert.equal(calc[2].up, 13);
 
 console.log('indicators tests passed');
+
+// MACD: the histogram is the line minus its signal (the chart library draws twice that and calls it "MACD").
+{
+  const bars = Array.from({ length: 60 }, (_, i) => ({ close: 100 + Math.sin(i / 5) * 8 + i * 0.3 }));
+  const out = I.macd(bars, [12, 26, 9]), last = out[59];
+  assert.ok(out[24].dif === undefined && Number.isFinite(out[25].dif) && out[32].macd === undefined && Number.isFinite(out[33].macd));
+  assert.ok(Math.abs(last.macd - (last.dif - last.dea)) < 1e-12);
+  assert.deepEqual(Array.from(I.macdFig('g', 'r'), f => f.title), ['MACD: ', 'Sinyal: ', 'Histogram: ']);
+}

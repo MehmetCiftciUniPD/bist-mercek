@@ -15,7 +15,7 @@
     capital: { label: 'Sermaye işlemi', chip: 'KAP' },
     div: { label: 'Kâr payı', chip: 'KAP' },
     spk: { label: 'SPK tedbiri', chip: 'KAP' },
-    funds3: { label: 'Fondan satış', chip: 'KAP' },
+    funds3: { label: 'Fon payı %3 eşiği', chip: 'KAP' },
     rep: { label: 'Mali tablo', chip: 'KAP' },
     bb: { label: 'Geri alım', chip: 'Patron' },
     ins: { label: 'Patron işlemi', chip: 'Patron' },
@@ -32,7 +32,7 @@
     for (const x of r.ev_capital || []) add(x.date, 'capital', `${x.type === 'bedelsiz' ? 'Bedelsiz' : x.type === 'bedelli' ? 'Bedelli' : 'Sermaye'}${x.summary ? ': ' + x.summary : ''}`, x.url);
     for (const x of r.ev_dividends || []) add(x.date, 'div', `${x.decision === 'dağıtım' ? 'Nakit kâr payı' : 'Kâr payı kararı'}${x.grossPerShare > 0 ? `, pay başına brüt ${num(x.grossPerShare)} TL` : ''}`, x.url);
     for (const x of r.ev_spk || []) add(x.date, 'spk', x.summary || 'SPK tedbir kararı', x.url);
-    for (const x of r.ev_funds3 || []) add(x.date, 'funds3', `${x.holder || 'Fon'} ${x.pct != null ? `%${num(x.pct, 1)} pay sattı` : 'pay sattı'}`, x.url);
+    for (const x of r.ev_funds3 || []) add(x.date, 'funds3', `${x.holder || 'Fon'}: fiili dolaşımdaki pay ${x.pct != null ? `%${num(x.pct)}` : '%3 eşiğini geçti'}`, x.url);
     for (const x of r.spk || []) add(x.date, 'spk', `Bülten ${x.bulletin}: ${x.type || ''}`, x.url);
     for (const d of r.rep?.recent || []) add(d, 'rep', `Mali tablo (${r.rep.year || ''} ${r.rep.rule || ''})`.replace(' )', ')'), d === r.rep.date ? r.rep.url : '');
     for (const x of r.bb || []) add(x.d, 'bb', `${x.s || 'Geri alım'}${x.r != null ? ` (toplam %${num(x.r)})` : ''}`, x.u);

@@ -618,6 +618,7 @@ async function mount(box, opts) {
         ...(osc || priceUnits ? { precision: priceUnits && last !== null && last < 20 ? 4 : 2 } : {}),
         // OBV with a missing volume left empty, not counted as 0 (indicators.js obv), and without the extra MAOBV line.
         ...(k === 'OBV' && MI ? { calcParams: [], precision: 0, shouldFormatBigNumber: true, figures: MI.OBV_FIG, regenerateFigures: () => MI.OBV_FIG, calc: list => MI.obv(list) } : {}),
+        ...(k === 'MACD' && MI ? { figures: MI.macdFig(pal().up, pal().down), regenerateFigures: () => MI.macdFig(pal().up, pal().down), calc: (list, ind) => MI.macd(list, ind.calcParams) } : {}),
         ...(k === 'RSI' ? { regenerateFigures: () => [{ key: 'rsi1', title: 'RSI: ', type: 'line' }], figures: [{ key: 'rsi1', title: 'RSI: ', type: 'line' }] } : {}),
         ...(k === 'BENCH' ? { extendData: { line: relativeLine(data, opts.bench, opts.benchKey || 'XU100') } } : {}),
         ...(d.kind === 'builtin' && MI && MI.LEVELS[k] ? { draw: ({ ctx, bounding, yAxis }) => { MI.levels(ctx, MI.LEVELS[k], bounding, yAxis, pal()); return false; } } : {}) };

@@ -210,7 +210,7 @@ def companies():
     for index, item in trades.items():
         for row in item['rows']:
             entry = {'date': row['date'], 'by': filer_of(item), 'pub': item.get('published'), 'start': row.get('start'), 'buy': row['buy'], 'sell': row['sell'], 'startPct': row.get('startPct'), 'endPct': row.get('endPct'),
-                     'who': item.get('who') or '', 'role': item.get('role') or '', 'price': item.get('price'),
+                     'who': item.get('who') or '', 'role': item.get('role') or '', 'price': item.get('price'), 'range': item.get('priceRange'),
                      'url': item['url'], 'off': item.get('offExchange', False), 'text': (item.get('text') or '')[:300]}
             for code in item.get('targets') or item['codes'][:1]:
                 ins_by_code.setdefault(code, []).append(entry)

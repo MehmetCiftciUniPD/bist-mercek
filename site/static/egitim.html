@@ -44,14 +44,14 @@
 <h3>Üç piyasa, bir eğitim alanı</h3>
 <p>Üst menüdeki <b>BIST</b> Borsa İstanbul’daki şirketleri, <b>ABD</b> S&amp;P 500 ve büyük Nasdaq şirketlerini, <b>Kripto</b> en büyük kripto paraların teknik görünümünü ve yeni listelenen coinleri gösterir. Bu sayfa üçünde kullanılan kavramları açıklar.</p>
 <h3>Hisse listesi ve filtreler</h3>
-<p>BIST sayfasında <b>Filtreler</b> düğmesiyle açılan filtre paneli alt başlıklar halinde gruplanmıştır (temel sağlamlık, teknik yapı, kurum ve yabancı akışı, şirket olayları, risk ve uyarılar…). Her filtrenin yanında ne için kullanılabileceği yazar. Bir şirkete tıklayınca şirket dosyası açılır: özet, mali tablolar, oranlar, teknik grafik, KAP bildirimleri ve riskler.</p>
+<p>BIST sayfasında <b>Filtreler</b> düğmesiyle açılan filtre paneli alt başlıklar halinde gruplanmıştır (temel sağlamlık, teknik yapı, kurum ve yabancı akışı, şirket olayları, risk ve uyarılar…). Her filtrenin yanında ne için kullanılabileceği yazar. Bir şirkete tıklayınca şirket dosyası açılır: Özet (teknik grafik burada), Mali tablolar, Skor kartı, Değerleme, Quant, KAP olayları, Zaman tüneli, Kurumlar, Smart money ve Risk.</p>
 <h3>Teknik grafik</h3>
 <p>Şirket özetindeki grafik verinin başladığı ilk günden bu yana günlük mumları gösterir. Üstteki düğmeler sık kullanılan zaman dilimleridir; ok işaretli menüde hepsi vardır: <b>15dk, 30dk</b>, <b>1sa, 2sa, 4sa</b> (saatlik), <b>Gün</b>, <b>Hft</b> (haftalık), <b>Ay</b>, <b>3Ay</b> (çeyreklik) ve <b>Yıl</b> mum. Gün içi mumlar Yahoo Finance’tan gelir: 15 dakikalık çubuklar son 60 günü, saatlik çubuklar son yılı kapsar; son kapanışı resmi günlük kapanıştan %1’den fazla ayrılan çubuklar o gün yenilenmez, önceki seansın çubukları kalır. Kapanış seansı çubuğu yalnızca son gün için vardır; önceki günlerin son mumu resmi kapanıştan biraz farklı olabilir. Alttaki <b>1G, 5G, 1A … Tümü</b> görünen dönemdir; son seans ve son beş seans gün içi mumlarla açılır. Soldaki araçlarla çizgi, kanal, Fibonacci ve not çizebilirsiniz. Bir çizimi seçince altta açılan çubuktan rengini, kalınlığını ve kesikli olup olmadığını değiştirir ya da silersiniz; çizimler tarayıcınızda saklanır. Telefonda çizim araçları kalem düğmesiyle açılır. <b>Göstergeler</b> menüsünden açtığınız her göstergenin kullanım notu grafiğin altında belirir; aynı notlar bu sayfanın <a href="#teknik">teknik analiz</a> modülündedir.</p>
 <h3>Araştırma araçları</h3>
 <p>İndikatör Lab, Strateji kurucu, Olay çalışması ve Faktörler sekmeleri kuralları geçmiş veride sınar. İndikatör Lab ve Faktörler sonuçları maliyetler düşülerek, sinyalden sonraki seansta işlem yapılmış gibi ve istatistiksel güvenirlik ölçüleriyle verir. Strateji kurucu haftalık kapanışlarla çalışır ve işlemi bir sonraki haftanın kapanışında yapar; Olay çalışması maliyetsiz (brüt) getiriyi gösterir. Her sekmenin kendi varsayımları sayfasında yazar (bkz. <a href="#arastirma">Araştırma ve istatistik</a>).</p>
 <details class="quiz"><summary>Kendini sına</summary>
 <ol>
-<li><details><summary>Grafiğin altındaki “1Y” ile üstteki “1H” aynı şey mi?</summary><p>Hayır. Alttaki 1Y görünen dönemi (son bir yıl), üstteki 1H her mumun bir haftayı temsil ettiğini söyler.</p></details></li>
+<li><details><summary>Grafiğin altındaki “1Y” ile üstteki “Hft” aynı şey mi?</summary><p>Hayır. Alttaki 1Y görünen dönemi (son bir yıl), üstteki Hft her mumun bir haftayı temsil ettiğini söyler.</p></details></li>
 <li><details><summary>Çizdiğiniz trend çizgileri nerede saklanır?</summary><p>Yalnızca kendi tarayıcınızda (localStorage). Sunucuya gönderilmez; başka bir cihazda görünmez.</p></details></li>
 </ol>
 </details>
@@ -67,7 +67,7 @@
 <p>Çoğu payda günlük fiyat değişimi baz fiyatın yaklaşık ±%10’u ile sınırlıdır (pazara ve duruma göre farklı kurallar olabilir). Tavanda kapanan bir hissede satıcı bulmak, tabanda alıcı bulmak zordur; bu yüzden İndikatör Lab ve Faktörler sınamaları tavan kapanışında alım yapmaz, taban kapanışındaki satışı bekletir. Hisse alım-satımının takası işlem gününden iki iş günü sonra (T+2) tamamlanır.</p>
 <h3>Temettü, bedelsiz ve bedelli</h3>
 <ul>
-<li><b>Nakit temettü:</b> Hak kullanım günü pay fiyatı temettü kadar düşürülerek açılır. Toplam getiri hesabında temettü geri eklenir; İndikatör Lab ve Faktörler sınamaları bu yüzden temettü düzeltilmiş fiyat kullanır (Strateji kurucu ham kapanışla çalışır).</li>
+<li><b>Nakit temettü:</b> Hak kullanım günü pay fiyatı temettü kadar düşürülerek açılır. Toplam getiri hesabında temettü geri eklenir; İndikatör Lab ve Faktörler sınamaları bu yüzden temettü düzeltilmiş fiyat kullanır (Strateji kurucu bölünme ve bedelsiz için düzeltilmiş, temettü eklenmemiş haftalık kapanışlarla çalışır).</li>
 <li><b>Bedelsiz sermaye artırımı:</b> Şirket iç kaynaklarını sermayeye ekler, pay sayısı artar, fiyat aynı oranda düşer. Şirketin değeri değişmez; “bedelsiz geliyor” tek başına değer yaratmaz.</li>
 <li><b>Bedelli sermaye artırımı:</b> Ortaklardan yeni para toplanır. Rüçhan hakkını kullanmayan ortağın payı sulanır.</li>
 <li><b>Geri alım:</b> Şirket kendi payını piyasadan alır; dolaşımdaki pay azalır. Yönetimin fiyatı ucuz bulduğu işareti olarak okunabilir ama garanti değildir.</li>
@@ -95,7 +95,7 @@
 <h3>Son 12 ay (TTM) ve çeyrekler</h3>
 <p>Gelir tablosu kalemleri birikimlidir: 9 aylık tablodan 6 aylığı çıkarılınca üçüncü çeyrek bulunur (enflasyon muhasebesi uygulanıyorsa önce iki tutar aynı satın alma gücüne taşınır). <b>Son 12 ay</b>, son dört çeyreğin toplamıdır ve mevsimselliği giderir. Dört çeyrekten biri eksikse son 12 ay hesaplanmaz; boş kalır.</p>
 <h3>Enflasyon muhasebesi (TMS 29)</h3>
-<p>Türkiye’de 31 Aralık 2023 ve sonrasında biten dönemlerin tabloları yüksek enflasyon düzeltmesiyle (TMS 29) hazırlanır: geçmiş tutarlar dönem sonu satın alma gücüne taşınır ve parasal pozisyondan doğan kazanç ya da kayıp ayrı bir kalem olarak görünür. Bu yüzden düzeltme öncesi ve sonrası yıllar doğrudan karşılaştırılamaz. Bankalarda uygulama düzenleyicinin kararlarına bağlıdır.</p>
+<p>Türkiye’de 31 Aralık 2023 ve sonrasında biten dönemlerin tabloları yüksek enflasyon düzeltmesiyle (TMS 29) hazırlanır: geçmiş tutarlar dönem sonu satın alma gücüne taşınır ve parasal pozisyondan doğan kazanç ya da kayıp ayrı bir kalem olarak görünür. Bu yüzden düzeltme öncesi ve sonrası yıllar doğrudan karşılaştırılamaz. Bankalar ve sigorta şirketleri enflasyon muhasebesi uygulamıyor; kârları nominaldir ve diğer şirketlerin kârıyla doğrudan karşılaştırılamaz.</p>
 <details class="quiz"><summary>Kendini sına</summary>
 <ol>
 <li><details><summary>Yıllık net kârı 1.000, 9 aylık net kârı 700 olan ve enflasyon muhasebesi uygulamayan şirketin dördüncü çeyrek kârı nedir?</summary><p>1.000 − 700 = 300. Enflasyon muhasebesi (TMS 29) uygulansaydı 700 önce yıl sonu parasına taşınırdı; fiyatlar o üç ayda %5 arttıysa 1.000 − 735 = 265.</p></details></li>
@@ -115,7 +115,7 @@
 <tr><td>PD/DD</td><td>Piyasa değeri ÷ özkaynak</td><td>Fiyatın defter değerine göre primi. Banka ve holdinglerde sık kullanılır.</td></tr>
 <tr><td>FD/FAVÖK</td><td>(Piyasa değeri + net borç) ÷ FAVÖK</td><td>Borcu da hesaba katan değerleme; farklı borçluluktaki şirketleri karşılaştırır.</td></tr>
 <tr><td>Özkaynak kârlılığı</td><td>Net kâr ÷ özkaynak</td><td>Ortakların parasıyla ne kadar kâr üretildiği.</td></tr>
-<tr><td>Net borç/FAVÖK</td><td>(Finansal borç − nakit) ÷ FAVÖK</td><td>Borcun kaç yıllık faaliyet kârıyla ödenebileceği. Banka ve diğer finansal şirketlerde hesaplanmaz.</td></tr>
+<tr><td>Net borç/FAVÖK</td><td>(Finansal borç − nakit) ÷ FAVÖK</td><td>Net borcun yıllık FAVÖK’ün (faiz, vergi ve amortisman öncesi kâr) kaç katı olduğu. Vergi, faiz ve yatırım harcaması düşülmediği için gerçek ödeme süresi daha uzundur. Banka ve diğer finansal şirketlerde hesaplanmaz.</td></tr>
 <tr><td>Cari oran</td><td>Dönen varlıklar ÷ kısa vadeli borçlar</td><td>Kısa vadeli borçları karşılama gücü.</td></tr>
 </tbody></table></div>
 <h3>Oranları doğru okumak</h3>
@@ -168,13 +168,13 @@
 <ul>
 <li><b>Geleceği bilmek:</b> Kapanışta oluşan sinyalle aynı kapanıştan işlem yapmak ya da henüz yayımlanmamış bir bilançoyu kullanmak. Mercek sinyalden sonraki seansta işlem yapar ve tabloları KAP yayımının ertesi gününden kullanır.</li>
 <li><b>Hayatta kalanlar yanılgısı:</b> Yalnızca bugün işlem gören şirketlerle geçmişe bakmak, batan ya da borsadan çıkan şirketleri unutur ve sonuçları iyileştirir. Bu sınır sayfalarda açıkça yazar.</li>
-<li><b>Maliyetler:</b> Komisyon, alış-satış farkı ve fiyat etkisi sık işlem yapan stratejilerin kazancını eritebilir. Sonuçlar düşük, temel ve yüksek maliyet senaryolarıyla verilir.</li>
+<li><b>Maliyetler:</b> Komisyon, alış-satış farkı ve fiyat etkisi sık işlem yapan stratejilerin kazancını eritebilir. Strateji kurucu ve literatür sınamaları düşük, temel ve yüksek maliyet senaryolarını gösterir; İndikatör Lab ve Faktörler tablolarında temel maliyet (işlem başına %0,2) düşülmüş sonuç yer alır.</li>
 <li><b>Aşırı uyum:</b> Yüzlerce kural denenip en iyisi seçilirse, şans eseri iyi görünen bir kural bulunur. Kuralı belirledikten sonra hiç dokunulmamış bir dönemde (örneğin 2025 ve sonrası) sınamak gerekir.</li>
 </ul>
 <h3>t istatistiği ve q değeri</h3>
-<p><b>t istatistiği</b>, ortalama getirinin kendi belirsizliğine göre sıfırdan ne kadar uzak olduğunu ölçer; kabaca 2’nin üstü “şansla açıklanması zor” sayılır. Getiriler birbirini izleyen günlerde ilişkili olduğunda belirsizlik olduğundan küçük görünür; Newey-West düzeltmesi bunu hesaba katar. Çok sayıda kural birlikte sınandığında bazıları tesadüfen anlamlı çıkar; Benjamini-Hochberg <b>q değeri</b>, “anlamlı” denenlerin içindeki yanlış keşif oranını sınırlar.</p>
+<p><b>t istatistiği</b>, ortalama getirinin kendi belirsizliğine göre sıfırdan ne kadar uzak olduğunu ölçer; mutlak değeri kabaca 2’den büyükse (+2 üstü ya da −2 altı) fark “yalnızca şansla açıklanması zor” sayılır. Getiriler birbirini izleyen günlerde ilişkili olduğunda belirsizlik olduğundan küçük görünür; Newey-West düzeltmesi bunu hesaba katar. Çok sayıda kural birlikte sınandığında bazıları tesadüfen anlamlı çıkar; Benjamini-Hochberg <b>q değeri</b> bunu hesaba katar: q ≤ 0,05 olanları “anlamlı” seçmek, bunların içinde yanlış çıkanların beklenen payını yaklaşık %5 ile sınırlamayı amaçlar.</p>
 <h3>Önce / sonra karşılaştırması</h3>
-<p>Mercek sonuçları 2025 öncesi ve 2025’ten itibaren diye ayrı verir. Bir etki yalnızca eski dönemde varsa ve yeni dönemde kaybolduysa, ya piyasa değişmiştir ya da etki baştan beri şanstır.</p>
+<p>İndikatör Lab, Faktörler ve Olay çalışması sonuçları 2025 öncesi ve 2025’ten itibaren diye ayırır; Strateji kurucu ise dönemin ilk %70’i ile son %30’unu ayrı verir. Bir etki eski dönemde varsa ve yeni dönemde görünmüyorsa piyasa değişmiş, etki baştan şans olmuş ya da yeni dönem onu ölçecek kadar uzun olmayabilir.</p>
 <details class="quiz"><summary>Kendini sına</summary>
 <ol>
 <li><details><summary>100 rastgele kural sınadınız ve 5’i %5 düzeyinde anlamlı çıktı. Bu neyi düşündürür?</summary><p>Hiçbir kural işe yaramasa bile yaklaşık 5’inin şansla anlamlı çıkması beklenir. Çoklu sınama düzeltmesi (q değeri) ve dokunulmamış dönemde sınama gerekir.</p></details></li>
@@ -190,7 +190,7 @@
 <h3>Kayıp ve geri dönüş</h3>
 <p>%50 kaybeden bir portföyün başa dönmesi için %100 kazanması gerekir; %20 kayıp %25 kazançla telafi edilir. Büyük düşüşlerden kaçınmak, büyük kazançları yakalamaktan çoğu zaman daha önemlidir.</p>
 <h3>Pozisyon büyüklüğü</h3>
-<p>Yaygın bir kural, tek işlemde sermayenin küçük bir yüzdesini (örneğin %1) riske atmaktır. Pozisyon büyüklüğü = sermaye × risk oranı ÷ (giriş fiyatı − zarar durdur fiyatı). 100.000 TL sermaye, %1 risk, 50 TL giriş ve 46 TL stop için: 1.000 ÷ 4 = 250 pay. Stop mesafesini ATR ile belirlemek oynak hisselerde pozisyonu otomatik küçültür.</p>
+<p>Yaygın bir kural, tek işlemde sermayenin küçük bir yüzdesini (örneğin %1) riske atmaktır. Pozisyon büyüklüğü = sermaye × risk oranı ÷ (giriş fiyatı − zarar durdur fiyatı). 100.000 TL sermaye, %1 risk, 50 TL giriş ve 46 TL stop için: 1.000 ÷ 4 = 250 pay. Stop mesafesini ATR ile belirlemek oynak hisselerde pozisyonu otomatik küçültür. Zarar durdur fiyatı garanti değildir: taban serisinde ya da boşluklu açılışta kayıp planlanandan büyük olabilir.</p>
 <h3>Çeşitlendirme</h3>
 <p>Aynı sektörden ya da aynı habere duyarlı hisselerle dolu bir portföy, hisse sayısı fazla olsa da çeşitlendirilmiş değildir. Kriz anlarında hisseler arasındaki ilişki artar; çeşitlendirmenin faydası en çok ihtiyaç duyulduğunda azalır. Sitenin Portföy Lab’ı bu ilişkileri geçmiş veriyle hesaplar (verileriniz tarayıcıda kalır).</p>
 <h3>Kur ve enflasyon</h3>
@@ -233,7 +233,7 @@
 <h3>Piyasa yapısı</h3>
 <p>Kripto paralar borsalarda kesintisiz işlem görür; tavan-taban, seans kapanışı ya da devre kesici yoktur. Bu yüzden “günlük mum” bir uzlaşmadır; Mercek günlük mumları UTC gece yarısında kapatır ve bitmemiş günü hiçbir hesaba katmaz. Aynı coin farklı borsalarda biraz farklı fiyattan işlem görebilir.</p>
 <h3>Arz ve kilit açılımları</h3>
-<p>Piyasa değeri = fiyat × dolaşımdaki arz. Tam seyreltilmiş değer ise toplam arzı kullanır; ikisi arasındaki büyük fark ileride piyasaya çıkacak çok coin olduğunu gösterir. Ekip ve erken yatırımcı paylarının kilit açılım takvimleri fiyat üzerinde baskı yaratabilir.</p>
+<p>Piyasa değeri = fiyat × dolaşımdaki arz. Tam seyreltilmiş değer ise azami ya da toplam arzı kullanır (kaynağa göre değişir); ikisi arasındaki büyük fark ileride piyasaya çıkacak çok coin olduğunu gösterir. Ekip ve erken yatırımcı paylarının kilit açılım takvimleri fiyat üzerinde baskı yaratabilir.</p>
 <h3>Yeni coinler ve kurucular</h3>
 <p>Yeni listelenen coinlerin geçmişi kısadır; teknik göstergeler için yeterli veri yoktur ve oynaklık çok yüksektir. Kurucuların önceki projeleri, ekibin açık kimliği ve kodun açık olup olmadığı önemli ipuçlarıdır; Mercek kurucu bilgisini Wikidata ve Wikipedia’dan gösterir ama bu bir güvence değildir.</p>
 <h3>Saklama ve düzenleme</h3>

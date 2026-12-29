@@ -1270,7 +1270,7 @@ Contract: valid · `daily-summary@1` · validation `passed` · as of 2026-12-28
 
 ## `data-confidence.json` (69 KB)
 
-Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-28
+Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-29
 
 - `schemaVersion`: number
 - `market`: string
@@ -1623,7 +1623,7 @@ Contract: valid in sidecar `history-gaps.meta.json` · `history@1` · validation
 
 - `<key>` × 14 (e.g. `BRKVY`): string
 
-## `history.json` (1,723 KB)
+## `history.json` (1,761 KB)
 
 Contract: valid · `history@2` · validation `not_validated` · as of 2026-09-30
 
@@ -1655,7 +1655,7 @@ Contract: valid · `history@2` · validation `not_validated` · as of 2026-09-30
     - `values`: object
 - `updatedAt`: string
 
-## `insider-trades.json` (1,286 KB)
+## `insider-trades.json` (1,309 KB)
 
 Contract: valid · `insider-trades@1` · validation `passed` · as of 2026-12-28
 
@@ -1680,8 +1680,8 @@ Contract: valid · `insider-trades@1` · validation `passed` · as of 2026-12-28
     - `who`: string
     - `role`: string
     - `text`: string
-    - `price`: number
     - `offExchange`: bool
+    - `priceRange`: array<number>
 
 ## `kap-statements.json` (1,604 KB)
 
@@ -2396,7 +2396,7 @@ Contract: valid · `run-plan@1` · validation `not_validated` · as of 2026-12-2
   - `noon`: string
   - `saturday`: string
 
-## `scorecard.json` (549 KB)
+## `scorecard.json` (553 KB)
 
 Contract: valid · `scorecard@13` · validation `passed` · as of 2026-12-28
 
@@ -2836,7 +2836,7 @@ Contract: valid · `trustees@1` · validation `passed` · as of 2026-12-28
 
 ## `validation-report.json` (487 KB)
 
-Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-28
+Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-29
 
 - `schemaVersion`: number
 - `market`: string

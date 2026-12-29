@@ -378,7 +378,7 @@ def research_class(x, q_max=0.05, min_months=24):
     sign = 1 if train['ex'] > 0 else -1
     if test.get('t') is None or sign * test['t'] <= 0 or test.get('q') is None or test['q'] > q_max:
         return 'In-sample tested'
-    return 'Robustness tested' if sign * (x.get('ex21NetHigh') or 0) > 0 else 'Out-of-sample tested'
+    return 'Robustness tested' if stats.survives_cost(sign, x.get('ex21'), x.get('ex21NetHigh')) else 'Out-of-sample tested'
 
 
 def holdout_q(items, q_max=0.05):

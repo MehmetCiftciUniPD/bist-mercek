@@ -270,7 +270,7 @@ const HELP = {
   AROON: { what: 'Son 14 mumda en yüksek ve en düşük seviyeden bu yana geçen süreyi 0–100 arasında gösterir.', read: 'Yukarı çizgi 70’in üstünde ve aşağı çizgi 30’un altındaysa yeni zirveler sık geliyor, eğilim yukarı. İkisi de düşükse piyasa yatay.', watch: 'Fiyatın ne kadar değiştiğini değil, ne zaman zirve/dip yaptığını ölçer.', src: 'Tushar Chande (1995).' },
   BOLL: { what: '20 günlük ortalama ve onun iki standart sapma üstü ile altı; oynaklığa göre genişleyip daralan bant.', read: 'Bantların daralması oynaklığın azaldığını ve sert bir hareketin gelebileceğini gösterir. Güçlü trendde fiyat üst bandı “yürüyebilir”.', watch: 'Üst banda değmek tek başına “pahalı” demek değildir; bant dışına çıkış trendin başlangıcı da olabilir.', src: 'John Bollinger (1980’ler); 20 dönem, 2σ.' },
   KC: { what: '20 günlük üssel ortalamanın 2 ATR üstü ve altı; Bollinger’e benzer ama sapma yerine gerçek aralığı kullanır.', read: 'Kanalın dışına kapanış güçlü bir hareket işaretidir; kanal içinde ortaya geri dönüşler sık görülür.', watch: 'Bollinger’den daha düzgün olduğu için ani sıçramaları daha geç yansıtır.', src: 'Chester Keltner (1960); ATR’li biçim Linda Raschke.' },
-  DC: { what: 'Son 20 mumun en yüksek ve en düşük seviyesi ile ortası.', read: 'Üst bandın kırılması yeni 20 günlük zirve demektir; “kaplumbağa” trend takip kuralları bu kırılımlarla işlem yapar.', watch: 'Kırılımların çoğu başarısız olur; kural, birkaç büyük trendin kazancıyla çok sayıdaki küçük kaybı karşılamaya dayanır.', src: 'Richard Donchian (1950’ler).' },
+  DC: { what: 'Son 20 mumun en yüksek ve en düşük seviyesi ile ortası.', read: 'Fiyatın önceki 20 mumun en yükseğini aşması (üst bandın yukarı sıçraması) yeni 20 mumluk zirve demektir; “kaplumbağa” trend takip kuralları bu kırılımlarla işlem yapar.', watch: 'Kırılımların çoğu başarısız olur; kural, birkaç büyük trendin kazancıyla çok sayıdaki küçük kaybı karşılamaya dayanır.', src: 'Richard Donchian (1950’ler).' },
   ATR: { what: 'Bir mumun ortalama gerçek aralığı (boşluklar dahil); fiyat biriminde oynaklık ölçüsü (14).', read: 'Zarar durdur mesafesini ve pozisyon büyüklüğünü ayarlamak için kullanılır: örneğin 2 ATR uzaklıkta stop.', watch: 'Yön göstermez; fiyat yükseldikçe TL cinsinden ATR de büyür, karşılaştırma için fiyata oranlayın.', src: 'J. Welles Wilder (1978).' },
   SQZ: { what: 'Bollinger bantları Keltner kanalının içine girince “sıkışma” (sıfır çizgisinde koyu nokta); histogram, kapanışın 20 mumluk Donchian ortası ile 20 günlük ortalamanın ortalamasından farkına uydurulan doğrusal regresyondur (momentum).', read: 'Sıkışma bitince (nokta açık renge dönünce) histogramın yönündeki sert hareket aranır; çubuklar küçülmeye başlarsa momentum zayıflıyor.', watch: 'Sıkışma yönü söylemez; yön histogramdan okunur ve sıkça yanıltır. Noktalar Carter’ın tanımıyla (Bollinger 2σ, Keltner 1,5 ATR) hesaplanır; LazyBear betiğinde bant sapması 1,5 ile çarpıldığından TradingView’daki noktalardan farklı olabilir.', src: 'John Carter (TTM Squeeze); momentum çizgisi LazyBear’ın TradingView’daki açık kaynak “Squeeze Momentum” betiğindeki gibi.' },
   RSI: { what: 'Son 14 mumdaki yükseliş ve düşüşlerin oranına göre 0–100 arasında momentum.', read: '70 üstü aşırı alım, 30 altı aşırı satım bölgesi sayılır. Fiyat yeni zirve yaparken RSI yapmıyorsa (uyumsuzluk) momentum zayıflıyor olabilir.', watch: 'Güçlü trendde RSI uzun süre 70’in üstünde kalabilir; aşırı alım tek başına satış gerekçesi değildir.', src: 'J. Welles Wilder (1978).' },
@@ -284,7 +284,7 @@ const HELP = {
   OBV: { what: 'Yükselen günlerin hacmini ekleyip düşen günlerinkini çıkaran birikimli toplam.', read: 'OBV fiyatla birlikte yükseliyorsa hareket hacimle destekleniyor; fiyat yatayken OBV yükseliyorsa birikim olabilir.', watch: 'Mutlak değeri anlamsızdır, yalnızca eğimi okunur. Hacmi eksik bir mumda çizgi kesilir ve toplam yeniden başlar.', src: 'Joseph Granville (1963).' },
   MFI: { what: 'Hacimle ağırlıklandırılmış RSI: tipik fiyat × hacim akışının yükselen ve düşen günler arasındaki oranı (14).', read: '80 üstü aşırı alım, 20 altı aşırı satım; fiyat ile MFI’ın ayrışması dikkat çekicidir.', watch: 'Hacmi eksik bir gün olan pencerede değer boş bırakılır.', src: 'Gene Quong ve Avrum Soudack (1989).' },
   CMF: { what: 'Son 20 mumda kapanışların mum aralığının üst yarısında mı alt yarısında mı olduğunu hacimle ağırlıklandırır; −1 ile +1 arası.', read: 'Sıfırın üstü alım baskısı (birikim), altı satış baskısı (dağıtım) olarak okunur.', watch: 'Boşluklu açılışları görmez (yalnızca gün içi aralığa bakar).', src: 'Marc Chaikin.' },
-  VWAP: { what: 'Son 20 mumun hacim ağırlıklı ortalama fiyatı; son 20 mumda alanların ortalama maliyetine yakın bir ölçü.', read: 'Fiyat VWAP’ın üstündeyse son dönemde alanlar kârda; geri çekilmelerde destek olarak izlenir.', watch: 'Gün içi VWAP değildir: burada günlük mumlarla 20 mumluk kayan bir hesap kullanılır. Hacmi eksik gün varsa o pencere boş kalır.', src: 'Hacim ağırlıklı ortalama fiyat; kayan pencere biçimi.' },
+  VWAP: { what: 'Son 20 mumun hacim ağırlıklı ortalama fiyatı; son 20 mumda alanların ortalama maliyetine yakın bir ölçü.', read: 'Fiyatın VWAP’ın üstünde olması son dönemde alanların ortalama olarak kârda olduğuna işaret eder; geri çekilmelerde destek olarak izlenir.', watch: 'Gün içi VWAP değildir: burada günlük mumlarla 20 mumluk kayan bir hesap kullanılır. Hacmi eksik gün varsa o pencere boş kalır.', src: 'Hacim ağırlıklı ortalama fiyat; kayan pencere biçimi.' },
   BENCH: { what: 'BIST 100 endeksinin haftalık kapanış çizgisi; hisse ile endeksin verisinin birlikte başladığı ilk günde hissenin fiyatına eşitlenir.', read: 'Çizgi hissenin mumlarının üstündeyse endeks o ilk günden bu yana daha çok kazandırmıştır; altındaysa hisse. Ekrandaki aralığın başından değil, ilk ortak günden ölçülür.', watch: 'Endeks haftalık kapanışlarla yayımlanır, günlük hareket etmez; çizgi bir eğilim karşılaştırmasıdır, işlem gören fiyat değildir. BIST 100 fiyat endeksidir, temettü dahil değildir.', src: 'Yahoo Finance haftalık kapanış.' },
 };
 
@@ -361,7 +361,28 @@ function levels(ctx, lv, bounding, yAxis, cs) {
   ctx.restore();
 }
 
-const MercekInd = { DEFS, HELP, obv, OBV_FIG, FIG, LEVELS, LINES, CALC, register, levels, sma, ema, rma, wma, rsi, linreg, stdev, trueRange };
+// MACD as in the textbooks and on TradingView: line, signal and their difference. KLineChart draws twice the difference and
+// titles it "MACD", so THYAO read "MACD −0,27" while its MACD line stood at +7,6. Averages start as the chart library's do.
+function macd(b, params) {
+  const [s, l, m] = params || [12, 26, 9], from = Math.max(s, l) - 1;
+  let sum = 0, es = 0, el = 0, difSum = 0, dea = 0;
+  return b.map((x, i) => {
+    sum += x.close;
+    if (i >= s - 1) es = i > s - 1 ? (2 * x.close + (s - 1) * es) / (s + 1) : sum / s;
+    if (i >= l - 1) el = i > l - 1 ? (2 * x.close + (l - 1) * el) / (l + 1) : sum / l;
+    if (i < from) return {};
+    const dif = es - el; difSum += dif;
+    if (i < from + m - 1) return { dif };
+    dea = i > from + m - 1 ? (2 * dif + (m - 1) * dea) / (m + 1) : difSum / m;
+    return { dif, dea, macd: dif - dea };
+  });
+}
+const macdFig = (up, down) => [{ key: 'dif', title: 'MACD: ', type: 'line' }, { key: 'dea', title: 'Sinyal: ', type: 'line' },
+  { key: 'macd', title: 'Histogram: ', type: 'bar', baseValue: 0, styles: ({ data }) => {
+    const v = data.current && data.current.macd, p = data.prev && data.prev.macd, color = v >= 0 ? up : down;
+    return { style: fin(p) && p < v ? 'stroke' : 'fill', color, borderColor: color };
+  } }];
+const MercekInd = { DEFS, HELP, obv, OBV_FIG, macd, macdFig, FIG, LEVELS, LINES, CALC, register, levels, sma, ema, rma, wma, rsi, linreg, stdev, trueRange };
 if (typeof window !== 'undefined') window.MercekInd = MercekInd;
 if (typeof module !== 'undefined') module.exports = MercekInd;
 })();

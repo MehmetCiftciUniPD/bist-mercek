@@ -468,20 +468,30 @@ def classify(screens, q_max=0.05, min_months=24, min_count=5, min_capacity=10.0)
             sign = 1 if (e.get('t') or 0) > 0 else -1
             if sign * (l.get('t') or 0) <= 0 or l.get('q') is None or l['q'] > q_max:
                 bt['class'] = 'In-sample tested'
-            elif sign * (bt.get('excessNetHigh') or 0) > 0 and (bt.get('capacityMTL') or 0) >= min_capacity:
+            elif stats.survives_cost(sign, bt.get('excess'), bt.get('excessNetHigh')) and (bt.get('capacityMTL') or 0) >= min_capacity:
                 bt['class'] = 'Robustness tested'
             else:
                 bt['class'] = 'Out-of-sample tested'
 
 
+def one_way(before, held):
+    """One-way turnover of an equal-weight portfolio: half the sum of the weight changes. A list that shrinks from 100 names
+    to 5 of them trades 95% although no name is new (until 2026-12-29 only new names counted)."""
+    if not before:
+        return 1.0
+    a, b = 1 / len(before), 1 / len(held)
+    return (sum(abs((b if c in held else 0) - (a if c in before else 0)) for c in before | held)) / 2
+
+
 def cumulative(rows, cost):
-    """Monthly cumulative excess over the universe, gross and net of costs (compounded), for the chart. Each
+    """Wealth of the screen's portfolio relative to the universe's, gross and net of costs, for the chart. Each
     point is dated at the end of its holding period (the next selection day; the last one about a month on)."""
     g = n = 1.0
     out = {'d': [], 'gross': [], 'net': []}
     for i, (x, c) in enumerate(zip(rows, cost)):
-        g *= 1 + x[0]
-        n *= 1 + x[0] - c
+        base = x[6] if len(x) > 6 else 0.0                        # the universe's return of the month
+        g *= (1 + base + x[0]) / (1 + base)
+        n *= (1 + base + x[0] - c) / (1 + base)
         end = rows[i + 1][3] if i + 1 < len(rows) else x[3] + 30
         out['d'].append((EPOCH + timedelta(days=end)).isoformat())
         out['gross'].append(round(g - 1, 4))
@@ -728,15 +738,14 @@ def main():
             if len(rs) >= 3:
                 held = {c for c in mem if c in rets}
                 before = previous.get(sid)
-                # One-way turnover: share of this month's names that were not held last month.
-                turnover = 1.0 if not before else len(held - before) / len(held)
+                turnover = one_way(before, held)
                 previous[sid] = held
                 advs = []
                 for c in held:
                     k = np.searchsorted(ind[c]['d'], d, side='right') - 1
                     advs.append(float(ind[c]['tv60'][k]) if k >= 0 and np.isfinite(ind[c]['tv60'][k]) else None)
                 results[sid].append((float(np.mean(rs)) - base, len(rs), None if xr is None else float(np.mean(rs)) - xr, int(d),
-                                     turnover, execution.capacity(advs)))
+                                     turnover, execution.capacity(advs), base))
     out = []
     for sid, group, name, rule, src in SCREENS:
         mem = today.get(sid, {}) if today else {}

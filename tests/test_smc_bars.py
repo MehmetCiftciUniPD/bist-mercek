@@ -101,3 +101,21 @@ def test_an_old_unadjusted_jump_cuts_the_chart_history_only(smc, monkeypatch):
 def test_the_request_asks_for_the_whole_daily_history(smc):
     url = smc.API.format('THYAO', 1800000000)
     assert 'period1=0' in url and 'interval=1d' in url and 'range=' not in url
+
+
+def test_zero_volume_on_a_moving_day_is_unknown(smc, monkeypatch):
+    p = payload([317.0] * 80, last_close=310.5)
+    q = p['chart']['result'][0]['indicators']['quote'][0]
+    q['volume'] = [1000] * 79 + [0, 500]                  # SASA 2026-12-02: 0 shares, yet a high above the low
+    monkeypatch.setattr(smc, 'fetch', lambda code: p)
+    rows, _ = smc.bars('SASA', 310.5, DAY)
+    assert [r[5] for r in rows[-3:]] == [1000, None, 500]
+
+
+def test_a_zone_is_tested_only_by_a_return_after_the_break(smc):
+    # A swing high at 12, a fall to 8, then a break above 12: the zone is the candle of the low.
+    path = [10 + 0.2 * i for i in range(11)] + [12 - 0.4 * i for i in range(1, 11)] + [8 + 0.5 * i for i in range(1, 25)]
+    rows = lambda extra=(): [(20000 + i, c, c + 0.1, c - 0.1, c, 1) for i, c in enumerate(path + list(extra))]
+    zone = lambda x: [z for z in x['zones']['demand'] if z['bot'] < 8.5]
+    assert zone(smc.analyse(rows()))[0]['tested'] is False
+    assert zone(smc.analyse(rows([14, 10, 8.15, 9, 11])))[0]['tested'] is True

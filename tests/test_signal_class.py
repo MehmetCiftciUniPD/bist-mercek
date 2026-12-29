@@ -17,6 +17,8 @@ def test_indicator_classes(research):
     assert sl.research_class(ind(test21={'t': 2.0, 'q': 0.04})) == 'In-sample tested'   # the sign flipped
     assert sl.research_class(ind(test21={'t': -2.0, 'q': 0.2})) == 'In-sample tested'   # not significant after BH
     assert sl.research_class(ind()) == 'Robustness tested'
+    assert sl.research_class(ind(ex21=-0.67, ex21NetHigh=-1.47)) == 'Out-of-sample tested'   # the loss is smaller than the cost
+    assert sl.research_class(ind(ex21=-1.2, ex21NetHigh=-1.6)) == 'Robustness tested'
     assert sl.research_class(ind(ex21NetHigh=0.1)) == 'Out-of-sample tested'
 
 

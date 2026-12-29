@@ -114,10 +114,50 @@ def pdf_notice(index):
     explanation = re.search(r'Açıklama\s*:\s*([\s\S]*?)\n\s*Ad Soyad', text)
     note = ' '.join(explanation[1].split()) if explanation else ''
     out = {'rows': rows, 'who': field('Ad Soyad / Ticaret Ünvanı'), 'role': field('Görevi'), 'text': note[:600]}
-    if m := re.search(rf'({NUM})\s*TL\s*(?:fiyat|ortalama)|ortalama\w*\s+({NUM})\s*TL', note, re.I):
-        out['price'] = ins.number(m.group(1) or m.group(2))
     out['offExchange'] = bool(re.search(r'borsa\s*dışı', note, re.I))
     return out
+
+
+# A price has no sign: the dash of a range ("44,72-45,10 TL") was read as a minus until 2026-12-29 (86 notices), and with
+# spaces around it the upper end was given as the price.
+PRICE = r'(?<![\d.,/])\d[\d.]*(?:,\d+)?(?![\d/])'
+RANGE = re.compile(rf'({PRICE})\s*(?:TL)?\s*(?:[-–—]|ile|ila)\s*({PRICE})\s*(?:TL)?[^.]{{0,25}}?(?:fiyat|TL)', re.I)
+SINGLE = [re.compile(p, re.I) for p in (rf'ağırlıklı\s+ortalama\w*\s+(?:fiyat\w*\s+)?({PRICE})\s*TL', rf'({PRICE})\s*TL\s*(?:fiyat|ortalama)',
+                                        rf'ortalama\w*\s+({PRICE})\s*TL', rf'pay\s+başına\s+({PRICE})\s*TL')]
+
+
+def price_of(text):
+    """{'price': x}, {'priceRange': [low, high]} when the notice gives a range, or {}."""
+    if m := re.search(SINGLE[0], text):
+        return {'price': ins.number(m[1])}
+    if m := RANGE.search(text):
+        low, high = sorted((ins.number(m[1]), ins.number(m[2])))
+        return {'price': low} if low == high else {'priceRange': [low, high]}
+    m = next((m for p in SINGLE if (m := p.search(text))), None)
+    return {'price': ins.number(m[1])} if m else {}
+
+
+REIT = 'GAYRIMENKULYATIRIMORTAKLIGI'
+
+
+def targets_of(text, codes):
+    """Listed companies whose shares the notice is about, other than the filer: named in full, as "… GYO", or by code."""
+    folded, known = ins.fold(text), {c for v in ins.NAMES.values() for c in v}
+    names = [(k, v) for k, v in ins.NAMES.items()] + [(k.split(REIT)[0] + 'GYO', v) for k, v in ins.NAMES.items() if REIT in k]
+    found = {c for key, own in names if len(key) > (8 if key.endswith('GYO') else 12)
+             and re.search(re.escape(key) + r'(?:AS)?.{0,25}?PAY', folded) for c in own}
+    found |= {c for c in re.findall(r'\(([A-Z0-9]{4,6})\)\s*pay', text) if c in known}
+    return sorted(found - set(codes))
+
+
+def derive(item):
+    """The fields read from the notice's words, again for stored items: a corrected rule reaches them without a download."""
+    for k in ('price', 'priceRange', 'targets'):
+        item.pop(k, None)
+    item.update(price_of(item.get('text') or ''))
+    if targets := targets_of(item.get('text') or '', item['codes']):
+        item['targets'] = targets
+    return item
 
 
 def parse(text):
@@ -138,11 +178,7 @@ def parse(text):
         cut = re.search(r'\b(?:Pursuant|Our (?:Company|shareholder)|The (?:Chairman|Board)|Mr\.|Ms\.|We hereby|This statement)\b|Pay Alım Satım Bilgileri', body)
         explanation = (body[:cut.start()] if cut else body).strip()
     out = {'rows': rows, 'text': explanation[:600]}
-    if m := re.search(rf'ağırlıklı\s+ortalama\w*\s+(?:fiyat\w*\s+)?({NUM})\s*TL', explanation, re.I) or \
-            re.search(rf'({NUM})\s*TL\s*(?:fiyat|ortalama)', explanation, re.I) or \
-            re.search(rf'pay\s+başına\s+({NUM})\s*TL', explanation, re.I):
-        out['price'] = ins.number(m.group(1))
-    if m := re.search(rf'({NUM})\s*TL\s*(?:işlem\s+)?bedel', explanation, re.I):
+    if m := re.search(rf'({PRICE})\s*TL\s*(?:işlem\s+)?bedel', explanation, re.I):
         out['amount'] = ins.number(m.group(1))
     return out
 
@@ -152,6 +188,7 @@ def main():
     parser.add_argument('--days', type=int, default=35)
     parser.add_argument('--cache', type=Path)
     parser.add_argument('--reparse', action='store_true', help="Re-read the stored insiders' own (PDF) notices")
+    parser.add_argument('--offline', action='store_true', help='No download: only re-derive prices and target companies of the stored notices')
     args = parser.parse_args()
     if args.cache:
         args.cache.mkdir(parents=True, exist_ok=True)
@@ -160,7 +197,7 @@ def main():
     old = json.loads(OUT.read_text()) if OUT.exists() else {'items': {}}
     items = old['items']
     todo = {}
-    for start, end in ins.windows(args.days):
+    for start, end in ([] if args.offline else ins.windows(args.days)):
         for row in ins.search([ins.INSIDER], start, end):
             index = str(row.get('disclosureIndex') or '')
             own = str(row.get('kapTitle') or '') == PLATFORM
@@ -184,14 +221,8 @@ def main():
         for index, parsed in zip(indexes, pool.map(read, indexes)):
             if not parsed or not parsed['rows']:
                 continue
-            item = {**todo[index], **parsed}
-            # A parent reporting trades in another listed company's shares.
-            folded = ins.fold(parsed.get('text', ''))
-            targets = sorted({c for key, codes in ins.NAMES.items() if len(key) > 12
-                              and re.search(re.escape(key) + r'(?:AS)?.{0,25}?PAY', folded) for c in codes} - set(item['codes']))
-            if targets:
-                item['targets'] = targets
-            items[index] = item
+            items[index] = {**todo[index], **parsed}
+    items = {k: derive(v) for k, v in items.items()}
     cutoff = (datetime.now(timezone(timedelta(hours=3))) - timedelta(days=365)).strftime('%Y-%m-%d')
     items = {k: v for k, v in items.items() if (v.get('published') or '') >= cutoff}
     OUT.write_text(json.dumps({**contract.store_envelope('BIST', items.values(), 'published', sources=['KAP pay alım-satım bildirimleri'], methodology='insider-trades@1', limitations=['Son 365 günün bildirimleri; kayıtlar Eylül 2026\'da başladı.', 'Adet, fiyat ve oran bildirim tablosundan okunur; okunamayan alan boş kalır.']), 'source': ins.SEARCH, 'items': dict(sorted(items.items()))}, ensure_ascii=False, indent=1) + '\n')

@@ -106,8 +106,10 @@ def bars(code, reference, reference_day):
             continue
         if rows and day <= rows[-1][0]:
             continue
-        # Volume in shares as Yahoo gives it; a missing or negative one stays None (never 0).
-        rows.append((day, o, h, l, c, int(v) if isinstance(v, (int, float)) and v >= 0 else None))
+        # Volume in shares as Yahoo gives it; a missing or negative one stays None (never 0), and so does a 0 on a day the
+        # price moved (SASA: 131 sessions of 2026): shares were traded, the number is not known.
+        known = isinstance(v, (int, float)) and v >= 0 and not (v == 0 and h > l)
+        rows.append((day, o, h, l, c, int(v) if known else None))
     for i in range(len(rows) - 1, 0, -1):
         move = rows[i][4] / rows[i - 1][4]
         if move > 1.25 or move < 0.75:
@@ -149,19 +151,21 @@ def analyse(rows):
             trend, top[2] = 1, True
             events.append({'k': kind, 'dir': 1, 'level': top[0], 'from': day[top[1]], 'd': day[t]})
             j = min(range(top[1], t), key=lambda k: l[k])
-            obs.append({'dir': 1, 'top': h[j], 'bot': l[j], 'd': day[j], 'i': j})
+            obs.append({'dir': 1, 'top': h[j], 'bot': l[j], 'd': day[j], 'i': j, 'b': t})
         if bottom and not bottom[2] and c[t] < bottom[0]:
             kind = 'CHoCH' if trend == 1 else 'BOS'
             trend, bottom[2] = -1, True
             events.append({'k': kind, 'dir': -1, 'level': bottom[0], 'from': day[bottom[1]], 'd': day[t]})
             j = max(range(bottom[1], t), key=lambda k: h[k])
-            obs.append({'dir': -1, 'top': h[j], 'bot': l[j], 'd': day[j], 'i': j})
+            obs.append({'dir': -1, 'top': h[j], 'bot': l[j], 'd': day[j], 'i': j, 'b': t})
 
     def active_ob(ob):
-        after = range(ob['i'] + 1, n)
+        # Tested: the price came back after the break. The way out of the zone counted as a test until 2026-12-29, which made
+        # nearly every zone "tested".
+        after, back = range(ob['i'] + 1, n), range(ob['b'] + 1, n)
         if ob['dir'] == 1:
-            return not any(c[k] < ob['bot'] for k in after), any(l[k] <= ob['top'] for k in after if day[k] > ob['d'] + 1)
-        return not any(c[k] > ob['top'] for k in after), any(h[k] >= ob['bot'] for k in after if day[k] > ob['d'] + 1)
+            return not any(c[k] < ob['bot'] for k in after), any(l[k] <= ob['top'] for k in back)
+        return not any(c[k] > ob['top'] for k in after), any(h[k] >= ob['bot'] for k in back)
 
     live_obs = []
     for ob in obs:

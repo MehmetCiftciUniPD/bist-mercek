@@ -67,3 +67,13 @@ def benjamini_hochberg(pvalues):
         running = min(running, pvalues[i] * m / rank)
         out[i] = min(running, 1.0)
     return out
+
+
+def survives_cost(sign, gross, net):
+    """Whether an effect of direction `sign` is still there after its trading cost (gross - net). For a negative effect the
+    cost works against the opposite trade: until 2026-12-29 the net figure's sign was compared, which every losing rule
+    passed, since cost only makes it more negative (Apex Algo Engine: -0.67% a month, cost 0.80%)."""
+    if net is None:
+        return False
+    gross = net if gross is None else gross
+    return sign * gross - (gross - net) > 0
