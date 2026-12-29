@@ -10,7 +10,7 @@
   "records": 1948
  },
  "validationStatus": "passed",
- "methodologyVersion": "buybacks@1",
+ "methodologyVersion": "buybacks@2",
  "limitations": [
   "Kayıtlar 19 Ekim 2026'da başladı.",
   "Sermaye oranı bildirim metninden okunur; metinde yoksa boştur."
@@ -491,7 +491,9 @@
    "date": "2026-10-19T19:07",
    "summary": "19.10.2026 tarihli pay geri alım işlemi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1684159",
-   "ratio": 0.7359
+   "ratio": 0.7359,
+   "bought": 2490900.0,
+   "cap": 5000000.0
   },
   "1684160": {
    "codes": [
@@ -634,7 +636,9 @@
    "date": "2026-10-20T17:49",
    "summary": "Pay Geri Alımı ve Pay Geri Alım Programının Sonlandırılması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1684519",
-   "ratio": 0.85
+   "ratio": 0.85,
+   "bought": 1500000.0,
+   "cap": 1500000.0
   },
   "1684559": {
    "codes": [
@@ -674,7 +678,9 @@
    "date": "2026-10-20T18:13",
    "summary": "20.10.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1684567",
-   "ratio": null
+   "ratio": null,
+   "bought": 125139.0,
+   "cap": 3000000.0
   },
   "1684569": {
    "codes": [
@@ -1888,7 +1894,9 @@
    "summary": "22.10.2026 Tarihli Pay Geri Alım İşlemleri ve Mevcut Geri Alım Programına İlave Yapılması Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1686001",
    "ratio": 5.0,
-   "cap": 165125000.0
+   "bought": 85125000.0,
+   "cap": 165125000.0,
+   "done": true
   },
   "1686003": {
    "codes": [
@@ -2018,7 +2026,9 @@
    "date": "2026-10-22T18:39",
    "summary": "22.10.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1686031",
-   "ratio": 0.00227
+   "ratio": 3.41431,
+   "bought": 8893118.0,
+   "cap": 12000000.0
   },
   "1686032": {
    "codes": [
@@ -2078,7 +2088,9 @@
    "date": "2026-10-22T18:44",
    "summary": "Pay Geri Alım İşlemi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1686038",
-   "ratio": 0.39011
+   "ratio": 0.39011,
+   "bought": 5200000.0,
+   "cap": 21000000.0
   },
   "1686039": {
    "codes": [
@@ -2118,7 +2130,9 @@
    "date": "2026-10-22T18:51",
    "summary": "22.10.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1686043",
-   "ratio": 0.64444
+   "ratio": 0.64444,
+   "bought": 4246828.0,
+   "cap": 15000000.0
   },
   "1686045": {
    "codes": [
@@ -2329,7 +2343,9 @@
    "date": "2026-10-23T14:33",
    "summary": "Pay Geri Alım Programı Başlatılması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1686556",
-   "ratio": null
+   "ratio": null,
+   "bought": null,
+   "cap": 21000000.0
   },
   "1686833": {
    "codes": [
@@ -2532,7 +2548,9 @@
    "date": "2026-10-23T18:28",
    "summary": "23.10.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1686964",
-   "ratio": 0.27
+   "ratio": 0.27,
+   "bought": 274843.0,
+   "cap": 10000000.0
   },
   "1686976": {
    "codes": [
@@ -2592,7 +2610,9 @@
    "date": "2026-10-23T18:34",
    "summary": "Pay geri Alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1686984",
-   "ratio": 0.12953
+   "ratio": 0.12953,
+   "bought": 3789000.0,
+   "cap": 50000000.0
   },
   "1686985": {
    "codes": [
@@ -2813,7 +2833,9 @@
    "date": "2026-10-23T20:42",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1687023",
-   "ratio": 0.66609
+   "ratio": 0.66609,
+   "bought": 9292000.0,
+   "cap": 100000000.0
   },
   "1687024": {
    "codes": [
@@ -2945,7 +2967,9 @@
    "date": "2026-10-26T18:15",
    "summary": "26.10.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1687549",
-   "ratio": null
+   "ratio": null,
+   "bought": 1175107.0,
+   "cap": 11400000.0
   },
   "1687562": {
    "codes": [
@@ -3135,7 +3159,9 @@
    "date": "2026-10-26T18:50",
    "summary": "26.10.2026 Tarihinde Gerçekleştirilen Pay Geri Alım İşlemleri Hakkında.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1687617",
-   "ratio": 0.03434
+   "ratio": null,
+   "bought": 1785867.0,
+   "cap": 4000000.0
   },
   "1687632": {
    "codes": [
@@ -3726,7 +3752,9 @@
    "date": "2026-10-27T21:40",
    "summary": "27.10.2026 Tarihinde Gerçekleştirilen Geri Alım İşlemi Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1688590",
-   "ratio": 3.18
+   "ratio": 3.18,
+   "bought": 4570328.0,
+   "cap": 10000000.0
   },
   "1688600": {
    "codes": [
@@ -4257,7 +4285,9 @@
    "date": "2026-10-30T18:17",
    "summary": "Pay Geri Alım İşlemleri Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1689965",
-   "ratio": 0.0713
+   "ratio": 0.0713,
+   "bought": 1150000.0,
+   "cap": 70000000.0
   },
   "1689994": {
    "codes": [
@@ -4538,7 +4568,9 @@
    "summary": "Pay Geri Alım Programının Tamamlanması Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1690229",
    "ratio": 1.33,
-   "cap": 1000000.0
+   "bought": 1000000.0,
+   "cap": 1000000.0,
+   "done": true
   },
   "1690246": {
    "codes": [
@@ -5500,7 +5532,9 @@
    "date": "2026-11-03T19:58",
    "summary": "03.11.2026 Tarihinde Gerçekleştirilen Pay Geri Alım İşlemleri Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1691944",
-   "ratio": 0.02107
+   "ratio": null,
+   "bought": 2285614.0,
+   "cap": 4000000.0
   },
   "1691945": {
    "codes": [
@@ -5510,7 +5544,9 @@
    "date": "2026-11-03T20:00",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1691945",
-   "ratio": 1.8
+   "ratio": 1.8,
+   "bought": 20179468.0,
+   "cap": 40000000.0
   },
   "1691950": {
    "codes": [
@@ -5822,7 +5858,10 @@
    "date": "2026-11-04T19:11",
    "summary": "Şirketimiz 02.08.2026 Tarihinde Açıkladığı Geri Alım Programının Süresinin Dolması Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1692746",
-   "ratio": null
+   "ratio": null,
+   "bought": null,
+   "cap": 150000000.0,
+   "done": true
   },
   "1692748": {
    "codes": [
@@ -5852,7 +5891,9 @@
    "date": "2026-11-04T19:30",
    "summary": "Geri Alım İşlemleri Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1692762",
-   "ratio": null
+   "ratio": null,
+   "bought": 22830189.0,
+   "cap": 220000000.0
   },
   "1692780": {
    "codes": [
@@ -6232,7 +6273,9 @@
    "date": "2026-11-06T18:11",
    "summary": "Şirket Paylarının Geri Alımı Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1694047",
-   "ratio": 0.18
+   "ratio": 0.18,
+   "bought": null,
+   "cap": 12000000.0
   },
   "1694062": {
    "codes": [
@@ -6734,7 +6777,10 @@
    "date": "2026-11-09T18:33",
    "summary": "09.11.2026 Tarihli Pay Geri Alım İşlemleri ve Pay Geri Alım Programının Tamamlanması hk",
    "url": "https://www.kap.org.tr/tr/Bildirim/1695537",
-   "ratio": 2.1026
+   "ratio": 2.1026,
+   "bought": 82000000.0,
+   "cap": 82000000.0,
+   "done": true
   },
   "1695549": {
    "codes": [
@@ -7165,7 +7211,9 @@
    "date": "2026-11-10T19:05",
    "summary": "Şirketimiz kendi paylarının geri alımı hakkında.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1696725",
-   "ratio": null
+   "ratio": 11.1,
+   "bought": 5800303.0,
+   "cap": 25000000.0
   },
   "1696726": {
    "codes": [
@@ -7355,7 +7403,9 @@
    "date": "2026-11-11T14:24",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1696949",
-   "ratio": 0.35
+   "ratio": 0.35,
+   "bought": 35000000.0,
+   "cap": 500000000.0
   },
   "1696961": {
    "codes": [
@@ -7365,7 +7415,9 @@
    "date": "2026-11-11T14:53",
    "summary": "10.11.2026 Tarihli Pay Geri Alım işlemleri Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1696961",
-   "ratio": 6.29527816
+   "ratio": 6.29527816,
+   "bought": 23922057.0,
+   "cap": 26000000.0
   },
   "1697148": {
    "codes": [
@@ -7505,7 +7557,9 @@
    "date": "2026-11-11T18:23",
    "summary": "11.11.2026 Tarihli Pay Geri Alım İşlemleri Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697280",
-   "ratio": 2.4338
+   "ratio": 2.4338,
+   "bought": 4672977.0,
+   "cap": 50000000.0
   },
   "1697294": {
    "codes": [
@@ -7766,7 +7820,8 @@
    "summary": "18.09.2026 Tarihli Mevcut Geri Alım Programına İlave Yapılması Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697367",
    "ratio": null,
-   "cap": 10000000.0
+   "bought": 8725420.0,
+   "cap": 24000000.0
   },
   "1697373": {
    "codes": [
@@ -7827,6 +7882,7 @@
    "summary": "Payların Geri Alım Programı Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697399",
    "ratio": null,
+   "bought": 15348564.0,
    "cap": 147848267.0
   },
   "1697401": {
@@ -7877,7 +7933,9 @@
    "date": "2026-11-12T09:39",
    "summary": "12.11.2026 Tarihli Geri Alım İşlemi Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697450",
-   "ratio": 7.69876
+   "ratio": 10.3176,
+   "bought": 22583190.0,
+   "cap": 24000000.0
   },
   "1697619": {
    "codes": [
@@ -7938,7 +7996,10 @@
    "date": "2026-11-12T18:21",
    "summary": "Pay Geri Alım Programının Tamamlanması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697758",
-   "ratio": 0.80515
+   "ratio": 0.80515,
+   "bought": 5000000.0,
+   "cap": 5000000.0,
+   "done": true
   },
   "1697760": {
    "codes": [
@@ -8009,6 +8070,7 @@
    "summary": "GÜNCELLEME - 28.09.2026 Tarihli Mevcut Geri Alım Programının Revize Edilmesi Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697781",
    "ratio": null,
+   "bought": 510000.0,
    "cap": 10000000.0
   },
   "1697782": {
@@ -8059,7 +8121,9 @@
    "date": "2026-11-12T19:32",
    "summary": "Payların Geri Alınması İşlemlerine İlişkin Bildirim hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697788",
-   "ratio": 2.6996
+   "ratio": 2.6996,
+   "bought": 3563435.0,
+   "cap": 10000000.0
   },
   "1697790": {
    "codes": [
@@ -8089,7 +8153,9 @@
    "date": "2026-11-12T19:59",
    "summary": "12.11.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697806",
-   "ratio": null
+   "ratio": null,
+   "bought": 8850000.0,
+   "cap": 125000000.0
   },
   "1697807": {
    "codes": [
@@ -8109,7 +8175,9 @@
    "date": "2026-11-12T20:49",
    "summary": "Pay Geri Alım Programı Kapsamında Borsa Dışı Pay Alımı",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697810",
-   "ratio": 6.2688
+   "ratio": 6.2688,
+   "bought": 7836046.0,
+   "cap": 8800000.0
   },
   "1697812": {
    "codes": [
@@ -8130,7 +8198,10 @@
    "date": "2026-11-12T21:46",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697814",
-   "ratio": null
+   "ratio": 13.6517,
+   "bought": 147848267.0,
+   "cap": 147848267.0,
+   "done": true
   },
   "1697815": {
    "codes": [
@@ -8140,7 +8211,9 @@
    "date": "2026-11-12T22:19",
    "summary": "12.11.2026 Tarihli Geri Alım İşlemi Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697815",
-   "ratio": null
+   "ratio": null,
+   "bought": 4199016.0,
+   "cap": 4524405.0
   },
   "1697824": {
    "codes": [
@@ -8190,7 +8263,8 @@
    "date": "2026-11-13T09:30",
    "summary": "Borsa Dışı Virman Yoluyla Yapılan Pay Geri Alımı",
    "url": "https://www.kap.org.tr/tr/Bildirim/1697850",
-   "ratio": 5.9637
+   "ratio": 5.9637,
+   "bought": 39200138.37
   },
   "1698118": {
    "codes": [
@@ -8592,7 +8666,9 @@
    "date": "2026-11-16T18:22",
    "summary": "16.11.2026 Tarihli Geri Alım İşlemi Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1698626",
-   "ratio": 0.0967
+   "ratio": 10.4143,
+   "bought": 22757254.0,
+   "cap": 24000000.0
   },
   "1698627": {
    "codes": [
@@ -9242,7 +9318,9 @@
    "date": "2026-11-18T18:14",
    "summary": "18.11.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1699975",
-   "ratio": 4.97613
+   "ratio": 4.97613,
+   "bought": 27866314.0,
+   "cap": 30000000.0
   },
   "1699977": {
    "codes": [
@@ -10045,7 +10123,9 @@
    "date": "2026-11-20T18:22",
    "summary": "20.11.2026 Tarihli Geri Alım İşlemi Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1700815",
-   "ratio": 0.20929
+   "ratio": 11.4285,
+   "bought": null,
+   "cap": 24000000.0
   },
   "1700819": {
    "codes": [
@@ -10065,7 +10145,9 @@
    "date": "2026-11-20T18:26",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1700821",
-   "ratio": null
+   "ratio": null,
+   "bought": 1825000.0,
+   "cap": 5000000.0
   },
   "1700822": {
    "codes": [
@@ -10366,7 +10448,9 @@
    "date": "2026-11-21T13:56",
    "summary": "20.11.2026 tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1700898",
-   "ratio": 1.46
+   "ratio": 1.46,
+   "bought": 2032519.0,
+   "cap": 3469200.0
   },
   "1700909": {
    "codes": [
@@ -10426,7 +10510,9 @@
    "date": "2026-11-23T09:52",
    "summary": "Tasfiye Kapsamındaki Yatırım Fonlarından Şirketimiz Paylarının Borsa Dışında Geri Alınması Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1700939",
-   "ratio": 3.977
+   "ratio": 3.977,
+   "bought": 3682781.0,
+   "cap": 9260000.0
   },
   "1701466": {
    "codes": [
@@ -10436,7 +10522,10 @@
    "date": "2026-11-23T18:11",
    "summary": "20.11.2026 Tarihli Pay Geri Alım Satım İşlemleri ve Pay Geri Alım Programının Sonlandırılması Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1701466",
-   "ratio": 1.7376
+   "ratio": 1.7376,
+   "bought": 69686718.0,
+   "cap": 100000000.0,
+   "done": true
   },
   "1701469": {
    "codes": [
@@ -10646,7 +10735,9 @@
    "date": "2026-11-23T18:59",
    "summary": "Koleksiyon Mobilya 23.11.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1701547",
-   "ratio": 0.06374
+   "ratio": 1.0068,
+   "bought": 275000.0,
+   "cap": 3000000.0
   },
   "1701548": {
    "codes": [
@@ -10697,7 +10788,9 @@
    "date": "2026-11-23T19:10",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1701556",
-   "ratio": 3.43672
+   "ratio": 3.43672,
+   "bought": 37116410.0,
+   "cap": 100000000.0
   },
   "1701557": {
    "codes": [
@@ -10837,7 +10930,9 @@
    "date": "2026-11-24T14:38",
    "summary": "Pay Geri Alım Programının Sonlandırılması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1701819",
-   "ratio": 5.9637
+   "ratio": 5.9637,
+   "bought": 39200138.37,
+   "done": true
   },
   "1701914": {
    "codes": [
@@ -10848,7 +10943,9 @@
    "summary": "Pay Geri Alım Programının Sonlandırılması Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1701914",
    "ratio": null,
-   "cap": 17500000.0
+   "bought": 3935266.0,
+   "cap": 17500000.0,
+   "done": true
   },
   "1701948": {
    "codes": [
@@ -10928,7 +11025,9 @@
    "date": "2026-11-24T18:23",
    "summary": "24.11.2026 Tarihinde Yapılan Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1702054",
-   "ratio": 0.04348
+   "ratio": 0.04348,
+   "bought": 20000.0,
+   "cap": 100000.0
   },
   "1702055": {
    "codes": [
@@ -10998,7 +11097,9 @@
    "date": "2026-11-24T18:44",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1702080",
-   "ratio": 0.02
+   "ratio": null,
+   "bought": 2127321.0,
+   "cap": 6000000.0
   },
   "1702086": {
    "codes": [
@@ -11118,7 +11219,9 @@
    "date": "2026-11-24T20:18",
    "summary": "24.11.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1702116",
-   "ratio": 0.64
+   "ratio": 0.64,
+   "bought": 1051355.0,
+   "cap": 16520000.0
   },
   "1702117": {
    "codes": [
@@ -11188,7 +11291,9 @@
    "date": "2026-11-24T22:56",
    "summary": "Payların Geri Alınması ve Geri Alım Programının Tamamlanması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1702131",
-   "ratio": 4.88
+   "ratio": 4.88,
+   "bought": 4412529.0,
+   "cap": 4524405.0
   },
   "1702133": {
    "codes": [
@@ -11228,7 +11333,9 @@
    "date": "2026-11-25T08:57",
    "summary": "24.11.2026 Tarihinde Gerçekleştirilen Pay Geri Alım İşlemleri Hakkında.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1702147",
-   "ratio": 0.01829
+   "ratio": null,
+   "bought": 2551117.0,
+   "cap": 4000000.0
   },
   "1702240": {
    "codes": [
@@ -11338,7 +11445,9 @@
    "date": "2026-11-25T18:21",
    "summary": "25/11/2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1702688",
-   "ratio": 2.037654
+   "ratio": 2.037654,
+   "bought": 11307506.0,
+   "cap": 12000000.0
   },
   "1702690": {
    "codes": [
@@ -11348,7 +11457,9 @@
    "date": "2026-11-25T18:21",
    "summary": "25.11.2026 Tarihli Geri Alım İşlemi Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1702690",
-   "ratio": 0.01739
+   "ratio": 11.4459,
+   "bought": null,
+   "cap": 24000000.0
   },
   "1702694": {
    "codes": [
@@ -11488,7 +11599,9 @@
    "date": "2026-11-25T19:07",
    "summary": "25.11.2026 Tarihli IZENR Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1702729",
-   "ratio": 1.8548
+   "ratio": 1.8548,
+   "bought": 45327987.0,
+   "cap": 300000000.0
   },
   "1702732": {
    "codes": [
@@ -11538,7 +11651,9 @@
    "date": "2026-11-25T19:42",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1702741",
-   "ratio": 0.5083
+   "ratio": 0.5083,
+   "bought": 15000.0,
+   "cap": 300000.0
   },
   "1702745": {
    "codes": [
@@ -12148,7 +12263,9 @@
    "date": "2026-11-27T19:30",
    "summary": "Pay Geri Alım Programının Sonlandırılması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1703447",
-   "ratio": 0.047
+   "ratio": null,
+   "bought": 1041904.0,
+   "done": true
   },
   "1703462": {
    "codes": [
@@ -12751,7 +12868,9 @@
    "date": "2026-12-02T18:12",
    "summary": "02.12.2026 Pay Geri Alım İşlemi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1705596",
-   "ratio": null
+   "ratio": null,
+   "bought": 7858588.0,
+   "cap": 100000000.0
   },
   "1705601": {
    "codes": [
@@ -12762,7 +12881,9 @@
    "summary": "Pay Geri Alım Programının Sonlandırılması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1705601",
    "ratio": null,
-   "cap": 5000000.0
+   "bought": 2548968.0,
+   "cap": 5000000.0,
+   "done": true
   },
   "1705605": {
    "codes": [
@@ -12862,7 +12983,9 @@
    "date": "2026-12-02T18:49",
    "summary": "02.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1705653",
-   "ratio": null
+   "ratio": 15.5606,
+   "bought": 55605658.0,
+   "cap": 100000000.0
   },
   "1705656": {
    "codes": [
@@ -12882,7 +13005,9 @@
    "date": "2026-12-02T19:06",
    "summary": "2 Aralık 2026 Tarihli Pay Geri Alım İşlemleri Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1705657",
-   "ratio": 1.96019
+   "ratio": 1.96019,
+   "bought": 6468629.0,
+   "cap": 33000000.0
   },
   "1705667": {
    "codes": [
@@ -12992,7 +13117,9 @@
    "date": "2026-12-02T21:57",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1705725",
-   "ratio": 0.13339
+   "ratio": 0.13339,
+   "bought": 1494000.0,
+   "cap": 20000000.0
   },
   "1705727": {
    "codes": [
@@ -13383,6 +13510,7 @@
    "summary": "Pay Geri Alım Programının Başlatılması Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1706940",
    "ratio": null,
+   "bought": null,
    "cap": 10000000.0
   },
   "1706945": {
@@ -13403,7 +13531,9 @@
    "date": "2026-12-04T18:14",
    "summary": "04.12.2026 Pay geri alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1706946",
-   "ratio": 0.1007
+   "ratio": null,
+   "bought": 21147758.0,
+   "cap": 70000000.0
   },
   "1706950": {
    "codes": [
@@ -13473,7 +13603,9 @@
    "date": "2026-12-04T18:25",
    "summary": "Pay Geri Alım Programının Sonlandırılması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1706964",
-   "ratio": 4.1596
+   "ratio": 4.1596,
+   "bought": 7986503.0,
+   "cap": 50000000.0
   },
   "1706974": {
    "codes": [
@@ -13553,7 +13685,9 @@
    "date": "2026-12-04T18:42",
    "summary": "04.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1706986",
-   "ratio": 0.72835
+   "ratio": 0.72835,
+   "bought": 997845.0,
+   "cap": 4000000.0
   },
   "1707014": {
    "codes": [
@@ -13653,7 +13787,9 @@
    "date": "2026-12-04T20:15",
    "summary": "Pay Geri Alım Bildirimi 5",
    "url": "https://www.kap.org.tr/tr/Bildirim/1707028",
-   "ratio": 0.2
+   "ratio": 0.2,
+   "bought": 2868344.0,
+   "cap": 380000000.0
   },
   "1707029": {
    "codes": [
@@ -14093,7 +14229,8 @@
    "date": "2026-12-07T21:14",
    "summary": "07.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1708091",
-   "ratio": 1.15134
+   "ratio": 1.15134,
+   "bought": 11513433.0
   },
   "1708094": {
    "codes": [
@@ -14345,7 +14482,9 @@
    "date": "2026-12-08T18:21",
    "summary": "08.12.2026 Tarihli Geri Alım İşlemi Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1708876",
-   "ratio": 0.12326
+   "ratio": 11.6578,
+   "bought": 24995625.0,
+   "cap": 26000000.0
   },
   "1708878": {
    "codes": [
@@ -14616,8 +14755,10 @@
    "date": "2026-12-08T19:45",
    "summary": "Pay Geri Alım Programının Sonlandırılması Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1708960",
-   "ratio": null,
-   "cap": 75000000.0
+   "ratio": 1.643,
+   "bought": 23000000.0,
+   "cap": 75000000.0,
+   "done": true
   },
   "1708964": {
    "codes": [
@@ -14707,7 +14848,9 @@
    "date": "2026-12-09T17:42",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1709469",
-   "ratio": 0.318
+   "ratio": 0.318,
+   "bought": 831000.0,
+   "cap": 5500000.0
   },
   "1709496": {
    "codes": [
@@ -14897,7 +15040,9 @@
    "date": "2026-12-09T19:03",
    "summary": "Pay Geri alımı hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1709556",
-   "ratio": null
+   "ratio": 1.08,
+   "bought": 139800.0,
+   "cap": 200000.0
   },
   "1709558": {
    "codes": [
@@ -15068,7 +15213,9 @@
    "date": "2026-12-10T18:16",
    "summary": "Pay Geri Alım Programı Kapsamında Gerçekleştirilen İşlem Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1710110",
-   "ratio": 2.2599
+   "ratio": 2.2599,
+   "bought": 5649668.0,
+   "cap": 15000000.0
   },
   "1710113": {
    "codes": [
@@ -15228,7 +15375,9 @@
    "date": "2026-12-10T18:53",
    "summary": "10.12.2026 Tarihli Pay Geri Alım işlemleri Hakkında",
    "url": "https://www.kap.org.tr/tr/Bildirim/1710152",
-   "ratio": 6.440015
+   "ratio": 6.440015,
+   "bought": 24472057.0,
+   "cap": 26000000.0
   },
   "1710153": {
    "codes": [
@@ -15279,6 +15428,7 @@
    "summary": "Pay Geri Alım Programı Başlatılması.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1710164",
    "ratio": null,
+   "bought": null,
    "cap": 50000000.0
   },
   "1710166": {
@@ -15309,7 +15459,9 @@
    "date": "2026-12-10T20:05",
    "summary": "10.12.2026 tarihli geri alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1710180",
-   "ratio": 1.1485
+   "ratio": 1.1485,
+   "bought": 3675314.0,
+   "cap": 5000000.0
   },
   "1710187": {
    "codes": [
@@ -15410,7 +15562,9 @@
    "date": "2026-12-11T17:50",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1710635",
-   "ratio": 0.203
+   "ratio": 0.203,
+   "bought": 1030000.0,
+   "cap": 25000000.0
   },
   "1710652": {
    "codes": [
@@ -15460,7 +15614,9 @@
    "date": "2026-12-11T18:16",
    "summary": "Pay Geri Alım Programı Kapsamında Gerçekleştirilen İşlem Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1710659",
-   "ratio": 1.8666
+   "ratio": 1.8666,
+   "bought": 7279692.0,
+   "cap": 10000000.0
   },
   "1710661": {
    "codes": [
@@ -15600,7 +15756,9 @@
    "date": "2026-12-11T18:47",
    "summary": "11.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1710694",
-   "ratio": null
+   "ratio": null,
+   "bought": 1300000.0,
+   "cap": 10000000.0
   },
   "1710695": {
    "codes": [
@@ -15830,7 +15988,9 @@
    "date": "2026-12-14T18:20",
    "summary": "Geri alım programının sona ermesi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1711316",
-   "ratio": 6.02
+   "ratio": 6.02,
+   "bought": 15063380.0,
+   "cap": 15063380.0
   },
   "1711317": {
    "codes": [
@@ -15910,7 +16070,9 @@
    "date": "2026-12-14T18:46",
    "summary": "14.12.2026 tarihindeki pay geri alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1711343",
-   "ratio": 0.22
+   "ratio": 0.22,
+   "bought": 221500.0,
+   "cap": 1000000.0
   },
   "1711344": {
    "codes": [
@@ -16010,7 +16172,9 @@
    "date": "2026-12-15T08:58",
    "summary": "14.12.2026 Tarihli Pay Alım İşlemleri hk",
    "url": "https://www.kap.org.tr/tr/Bildirim/1711388",
-   "ratio": 0.71
+   "ratio": 0.71,
+   "bought": 6180160.0,
+   "cap": 15000000.0
   },
   "1711422": {
    "codes": [
@@ -16340,7 +16504,9 @@
    "date": "2026-12-16T09:40",
    "summary": "15.12.2026 Tarihinde Gerçekleştirilen Pay Geri Alım İşlemleri Hakkında.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1712081",
-   "ratio": 0.03658
+   "ratio": null,
+   "bought": 2993907.0,
+   "cap": 4000000.0
   },
   "1712640": {
    "codes": [
@@ -16680,7 +16846,10 @@
    "date": "2026-12-17T08:29",
    "summary": "Pay Geri Alım İşleminin Tamamlanması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1712840",
-   "ratio": 0.2
+   "ratio": 0.2,
+   "bought": 673944.0,
+   "cap": 4000000.0,
+   "done": true
   },
   "1712841": {
    "codes": [
@@ -16710,7 +16879,9 @@
    "date": "2026-12-17T16:55",
    "summary": "17.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713201",
-   "ratio": 1.5552
+   "ratio": 1.5552,
+   "bought": 15552357.0,
+   "cap": 100000000.0
   },
   "1713337": {
    "codes": [
@@ -16750,7 +16921,10 @@
    "date": "2026-12-17T18:15",
    "summary": "Pay Geri Alım Programının Sonlandırılması Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713350",
-   "ratio": 0.3557
+   "ratio": 0.3557,
+   "bought": 13586696.0,
+   "cap": 20000000.0,
+   "done": true
   },
   "1713357": {
    "codes": [
@@ -16780,7 +16954,9 @@
    "date": "2026-12-17T18:23",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713363",
-   "ratio": 0.541
+   "ratio": 0.541,
+   "bought": 919740.0,
+   "cap": 5000000.0
   },
   "1713365": {
    "codes": [
@@ -16860,7 +17036,9 @@
    "date": "2026-12-17T18:48",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713386",
-   "ratio": 0.7457
+   "ratio": 0.7457,
+   "bought": 237500.0,
+   "cap": 300000.0
   },
   "1713390": {
    "codes": [
@@ -16870,7 +17048,9 @@
    "date": "2026-12-17T18:53",
    "summary": "17.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713390",
-   "ratio": 0.24735
+   "ratio": 0.24735,
+   "bought": 1731482.0,
+   "cap": 21000000.0
   },
   "1713392": {
    "codes": [
@@ -16930,7 +17110,9 @@
    "date": "2026-12-17T19:17",
    "summary": "17.12.2026 Tarihli Pay Geri Alım İşlemi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713401",
-   "ratio": 2.661
+   "ratio": 2.661,
+   "bought": 14517935.0,
+   "cap": 15000000.0
   },
   "1713402": {
    "codes": [
@@ -17010,7 +17192,9 @@
    "date": "2026-12-18T08:34",
    "summary": "17 Aralık 2026 Tarihli Pay Geri Alım İşlemleri Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713421",
-   "ratio": 0.45152
+   "ratio": 0.45152,
+   "bought": 1252025.0,
+   "cap": 11000000.0
   },
   "1713422": {
    "codes": [
@@ -17041,6 +17225,7 @@
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713836",
    "ratio": null,
+   "bought": null,
    "cap": 17500000.0
   },
   "1713838": {
@@ -17051,7 +17236,9 @@
    "date": "2026-12-18T18:11",
    "summary": "Pay Geri Alım Programı Kapsamında Gerçekleştirilen İşlemler Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713838",
-   "ratio": 6.4688
+   "ratio": 6.4688,
+   "bought": 8086046.0,
+   "cap": 8800000.0
   },
   "1713841": {
    "codes": [
@@ -17071,7 +17258,9 @@
    "date": "2026-12-18T18:13",
    "summary": "18.12.2026 tarihi Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713842",
-   "ratio": null
+   "ratio": 0.27178,
+   "bought": 511508.0,
+   "cap": 3500000.0
   },
   "1713845": {
    "codes": [
@@ -17111,7 +17300,9 @@
    "date": "2026-12-18T18:20",
    "summary": "18.12.2026 tarihli pay geri alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713856",
-   "ratio": 0.6
+   "ratio": 0.6,
+   "bought": 1500000.0,
+   "cap": 4000000.0
   },
   "1713857": {
    "codes": [
@@ -17141,7 +17332,9 @@
    "date": "2026-12-18T18:24",
    "summary": "Pay Geri Alım İşlemi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713860",
-   "ratio": 0.24042
+   "ratio": null,
+   "bought": 4174838.0,
+   "cap": 28481914.0
   },
   "1713863": {
    "codes": [
@@ -17211,7 +17404,9 @@
    "date": "2026-12-18T18:39",
    "summary": "18.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713880",
-   "ratio": 1.09
+   "ratio": 1.09,
+   "bought": 3835658.0,
+   "cap": 36000000.0
   },
   "1713882": {
    "codes": [
@@ -17261,7 +17456,9 @@
    "date": "2026-12-18T18:54",
    "summary": "Günlük Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713891",
-   "ratio": 1.2999
+   "ratio": 1.2999,
+   "bought": 54594148.0,
+   "cap": 85000000.0
   },
   "1713892": {
    "codes": [
@@ -17331,7 +17528,9 @@
    "date": "2026-12-18T22:20",
    "summary": "18.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1713947",
-   "ratio": 0.8955
+   "ratio": 0.8955,
+   "bought": 6715909.0,
+   "cap": 15000000.0
   },
   "1713948": {
    "codes": [
@@ -17391,7 +17590,9 @@
    "date": "2026-12-21T17:54",
    "summary": "21.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1714490",
-   "ratio": 0.03788
+   "ratio": 3.52795,
+   "bought": 9193118.0,
+   "cap": 12000000.0
   },
   "1714510": {
    "codes": [
@@ -17401,7 +17602,9 @@
    "date": "2026-12-21T18:01",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1714510",
-   "ratio": 7.1549
+   "ratio": 7.1549,
+   "bought": 6081702.0,
+   "cap": 8500000.0
   },
   "1714524": {
    "codes": [
@@ -17441,7 +17644,9 @@
    "date": "2026-12-21T18:15",
    "summary": "21.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1714532",
-   "ratio": 0.2787
+   "ratio": 0.2787,
+   "bought": 407623.0,
+   "cap": 2000000.0
   },
   "1714541": {
    "codes": [
@@ -17681,7 +17886,9 @@
    "date": "2026-12-22T13:45",
    "summary": "22.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1714945",
-   "ratio": 0.37326
+   "ratio": 0.37326,
+   "bought": 578547.0,
+   "cap": 750000.0
   },
   "1715266": {
    "codes": [
@@ -17712,7 +17919,10 @@
    "date": "2026-12-22T18:10",
    "summary": "Pay Geri Alım",
    "url": "https://www.kap.org.tr/tr/Bildirim/1715318",
-   "ratio": null
+   "ratio": null,
+   "bought": null,
+   "cap": 10000000.0,
+   "done": true
   },
   "1715319": {
    "codes": [
@@ -17842,7 +18052,9 @@
    "date": "2026-12-22T18:29",
    "summary": "22 Aralık 2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1715349",
-   "ratio": 8.02
+   "ratio": 8.02,
+   "bought": 28786949.0,
+   "cap": 60000000.0
   },
   "1715351": {
    "codes": [
@@ -17862,7 +18074,9 @@
    "date": "2026-12-22T18:30",
    "summary": "22.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1715353",
-   "ratio": 0.16127
+   "ratio": 0.16127,
+   "bought": 368668.0,
+   "cap": 5000000.0
   },
   "1715356": {
    "codes": [
@@ -17872,7 +18086,9 @@
    "date": "2026-12-22T18:31",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1715356",
-   "ratio": null
+   "ratio": null,
+   "bought": 537000.0,
+   "cap": 2000000.0
   },
   "1715358": {
    "codes": [
@@ -17932,7 +18148,9 @@
    "date": "2026-12-22T18:36",
    "summary": "Hisse Geri Alımı",
    "url": "https://www.kap.org.tr/tr/Bildirim/1715373",
-   "ratio": 6.23
+   "ratio": 6.23,
+   "bought": 11711035.0,
+   "cap": 21600000.0
   },
   "1715374": {
    "codes": [
@@ -17952,7 +18170,9 @@
    "date": "2026-12-22T18:41",
    "summary": "22.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1715377",
-   "ratio": 1.63
+   "ratio": 1.63,
+   "bought": 16260605.0,
+   "cap": 50000000.0
   },
   "1715378": {
    "codes": [
@@ -17962,7 +18182,9 @@
    "date": "2026-12-22T18:41",
    "summary": "Pay Geri Alım İşlemi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1715378",
-   "ratio": 4.05441
+   "ratio": 4.05441,
+   "bought": 8108829.0,
+   "cap": 13500000.0
   },
   "1715382": {
    "codes": [
@@ -17972,7 +18194,9 @@
    "date": "2026-12-22T18:42",
    "summary": "Günlük Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1715382",
-   "ratio": 1.4656
+   "ratio": 1.4656,
+   "bought": 293114228.0,
+   "cap": 600000000.0
   },
   "1715383": {
    "codes": [
@@ -18022,7 +18246,9 @@
    "date": "2026-12-22T19:14",
    "summary": "22.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1715417",
-   "ratio": null
+   "ratio": 3.329,
+   "bought": 200000.0,
+   "cap": 15000000.0
   },
   "1715426": {
    "codes": [
@@ -18135,7 +18361,9 @@
    "date": "2026-12-22T21:42",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1715463",
-   "ratio": 0.13713
+   "ratio": 0.13713,
+   "bought": 5183501.0,
+   "cap": 50000000.0
   },
   "1715465": {
    "codes": [
@@ -18165,7 +18393,9 @@
    "date": "2026-12-23T09:02",
    "summary": "22.12.2026 Tarihli Hisse Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1715486",
-   "ratio": 0.115
+   "ratio": 0.115,
+   "bought": 369504.0,
+   "cap": 5000000.0
   },
   "1716089": {
    "codes": [
@@ -18185,7 +18415,9 @@
    "date": "2026-12-23T18:09",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716093",
-   "ratio": 0.567
+   "ratio": 0.567,
+   "bought": 6166537.0,
+   "cap": 21739600.0
   },
   "1716096": {
    "codes": [
@@ -18325,7 +18557,9 @@
    "date": "2026-12-23T18:32",
    "summary": "23 Aralık 2026 tarihli pay geri alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716170",
-   "ratio": 1.3703
+   "ratio": 1.3703,
+   "bought": 562494.0,
+   "cap": 13409218.3
   },
   "1716171": {
    "codes": [
@@ -18458,7 +18692,9 @@
    "date": "2026-12-23T20:03",
    "summary": "23.12.2026 tarihli pay geri alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716225",
-   "ratio": 0.181
+   "ratio": 0.181,
+   "bought": 725760.0,
+   "cap": 4000000.0
   },
   "1716228": {
    "codes": [
@@ -18538,7 +18774,9 @@
    "date": "2026-12-24T08:13",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716253",
-   "ratio": 0.2
+   "ratio": 0.2,
+   "bought": 1000000.0,
+   "cap": 10000000.0
   },
   "1716254": {
    "codes": [
@@ -18568,7 +18806,9 @@
    "date": "2026-12-24T09:17",
    "summary": "23 Aralık 2026 Tarihli Geri Alım İşlemi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716278",
-   "ratio": 0.8609
+   "ratio": 0.8609,
+   "bought": 3742285.0,
+   "cap": 15000000.0
   },
   "1716279": {
    "codes": [
@@ -18578,7 +18818,9 @@
    "date": "2026-12-24T09:20",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716279",
-   "ratio": 2.26
+   "ratio": 2.26,
+   "bought": null,
+   "cap": 1000000.0
   },
   "1716839": {
    "codes": [
@@ -18598,7 +18840,9 @@
    "date": "2026-12-24T18:10",
    "summary": "24.12.2026 Tarihinde Yapılan Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716849",
-   "ratio": null
+   "ratio": null,
+   "bought": 450000.0,
+   "cap": 30000000.0
   },
   "1716858": {
    "codes": [
@@ -18678,7 +18922,9 @@
    "date": "2026-12-24T18:32",
    "summary": "Pay Geri Alım Bildirimi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716881",
-   "ratio": 0.004
+   "ratio": null,
+   "bought": 3915621.0,
+   "cap": 6000000.0
   },
   "1716885": {
    "codes": [
@@ -18688,7 +18934,9 @@
    "date": "2026-12-24T18:33",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716885",
-   "ratio": 2.91644
+   "ratio": 2.91644,
+   "bought": 3648464.0,
+   "cap": 10000000.0
   },
   "1716886": {
    "codes": [
@@ -18708,7 +18956,9 @@
    "date": "2026-12-24T18:38",
    "summary": "24.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716888",
-   "ratio": 0.839
+   "ratio": 0.839,
+   "bought": 4329537.0,
+   "cap": 25000000.0
   },
   "1716898": {
    "codes": [
@@ -18761,7 +19011,9 @@
    "date": "2026-12-24T19:05",
    "summary": "23.12.2026 Tarihinde Gerçekleştirilen Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716907",
-   "ratio": 3.6018
+   "ratio": 3.6018,
+   "bought": 489000.0,
+   "cap": 25000000.0
   },
   "1716910": {
    "codes": [
@@ -18781,7 +19033,9 @@
    "date": "2026-12-24T19:23",
    "summary": "Günlük Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716911",
-   "ratio": 0.11
+   "ratio": 0.11,
+   "bought": 555004.0,
+   "cap": 15000000.0
   },
   "1716913": {
    "codes": [
@@ -18791,7 +19045,9 @@
    "date": "2026-12-24T19:27",
    "summary": "24.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716913",
-   "ratio": null
+   "ratio": null,
+   "bought": 11254874.0,
+   "cap": 30000000.0
   },
   "1716915": {
    "codes": [
@@ -18831,7 +19087,9 @@
    "date": "2026-12-24T20:40",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1716924",
-   "ratio": 0.0404
+   "ratio": 0.0404,
+   "bought": 974597.0,
+   "cap": 30000000.0
   },
   "1716926": {
    "codes": [
@@ -18902,8 +19160,10 @@
    "date": "2026-12-25T18:12",
    "summary": "Pay Geri Alım Programının Sonlandırılması",
    "url": "https://www.kap.org.tr/tr/Bildirim/1717438",
-   "ratio": null,
-   "cap": 50000000.0
+   "ratio": 0.7026,
+   "bought": 6950000.0,
+   "cap": 50000000.0,
+   "done": true
   },
   "1717439": {
    "codes": [
@@ -19076,7 +19336,9 @@
    "date": "2026-12-25T18:52",
    "summary": "25.12.2026 tarihli pay geri alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1717478",
-   "ratio": 2.58
+   "ratio": 2.58,
+   "bought": 5158113.0,
+   "cap": 7000000.0
   },
   "1717479": {
    "codes": [
@@ -19156,7 +19418,9 @@
    "date": "2026-12-25T23:23",
    "summary": "25.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1717513",
-   "ratio": 0.01235
+   "ratio": 0.31521,
+   "bought": 1276597.0,
+   "cap": 2000000.0
   },
   "1717525": {
    "codes": [
@@ -19166,7 +19430,9 @@
    "date": "2026-12-28T08:44",
    "summary": "Geri Alım Kararı Kapsamında Pay Alımı",
    "url": "https://www.kap.org.tr/tr/Bildirim/1717525",
-   "ratio": 1.04
+   "ratio": 1.04,
+   "bought": 153500.0,
+   "cap": 2000000.0
   },
   "1717550": {
    "codes": [
@@ -19176,7 +19442,9 @@
    "date": "2026-12-28T09:07",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1717550",
-   "ratio": 2.0033
+   "ratio": 2.0033,
+   "bought": 8758233.0,
+   "cap": 11000000.0
   },
   "1718186": {
    "codes": [
@@ -19187,6 +19455,7 @@
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718186",
    "ratio": 7.7853,
+   "bought": 6617527.0,
    "cap": 8500000.0
   },
   "1718199": {
@@ -19198,6 +19467,7 @@
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718199",
    "ratio": 0.99748,
+   "bought": 2412648.0,
    "cap": 10000000.0
   },
   "1718206": {
@@ -19208,7 +19478,9 @@
    "date": "2026-12-28T18:15",
    "summary": "Pay Geri Alım İşlemi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718206",
-   "ratio": 0.58988
+   "ratio": 0.58988,
+   "bought": 6362490.0,
+   "cap": 28481914.0
   },
   "1718207": {
    "codes": [
@@ -19218,7 +19490,9 @@
    "date": "2026-12-28T18:15",
    "summary": "Pay Geri Alım47",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718207",
-   "ratio": 6.7354
+   "ratio": 6.7354,
+   "bought": 40412571.0,
+   "cap": 50000000.0
   },
   "1718209": {
    "codes": [
@@ -19229,6 +19503,7 @@
    "summary": "28.12.2026 Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718209",
    "ratio": 0.7729,
+   "bought": 3102825.0,
    "cap": 15000000.0
   },
   "1718213": {
@@ -19240,6 +19515,7 @@
    "summary": "28 Aralık 2026 Tarihinde Geri Alınan Paylar Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718213",
    "ratio": null,
+   "bought": 298150.0,
    "cap": 1000000.0
   },
   "1718216": {
@@ -19251,6 +19527,7 @@
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718216",
    "ratio": null,
+   "bought": 328689423.0,
    "cap": 500000000.0
   },
   "1718218": {
@@ -19262,6 +19539,7 @@
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718218",
    "ratio": 3.1065,
+   "bought": 33550000.0,
    "cap": 55000000.0
   },
   "1718222": {
@@ -19272,7 +19550,9 @@
    "date": "2026-12-28T18:22",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718222",
-   "ratio": 2.85
+   "ratio": 2.85,
+   "bought": 19984085.0,
+   "cap": 23696682.0
   },
   "1718223": {
    "codes": [
@@ -19282,7 +19562,9 @@
    "date": "2026-12-28T18:22",
    "summary": "28.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718223",
-   "ratio": 2.4277
+   "ratio": 2.4277,
+   "bought": 47340341.0,
+   "cap": 195000000.0
   },
   "1718224": {
    "codes": [
@@ -19292,7 +19574,9 @@
    "date": "2026-12-28T18:23",
    "summary": "28.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718224",
-   "ratio": 1.573
+   "ratio": 1.573,
+   "bought": 29704462.0,
+   "cap": 150000000.0
   },
   "1718226": {
    "codes": [
@@ -19302,7 +19586,9 @@
    "date": "2026-12-28T18:24",
    "summary": "28.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718226",
-   "ratio": null
+   "ratio": null,
+   "bought": 4768133.0,
+   "cap": 5000000.0
   },
   "1718229": {
    "codes": [
@@ -19312,7 +19598,9 @@
    "date": "2026-12-28T18:30",
    "summary": "28.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718229",
-   "ratio": 3.12
+   "ratio": 3.12,
+   "bought": 2389000.0,
+   "cap": 12000000.0
   },
   "1718230": {
    "codes": [
@@ -19322,7 +19610,9 @@
    "date": "2026-12-28T18:31",
    "summary": "Şirket Paylarının Geri Alımı Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718230",
-   "ratio": 3.16
+   "ratio": 3.16,
+   "bought": null,
+   "cap": 12000000.0
   },
   "1718232": {
    "codes": [
@@ -19332,7 +19622,9 @@
    "date": "2026-12-28T18:32",
    "summary": "28.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718232",
-   "ratio": 3.7324
+   "ratio": 3.7324,
+   "bought": 19510734.0,
+   "cap": 50000000.0
   },
   "1718233": {
    "codes": [
@@ -19342,7 +19634,9 @@
    "date": "2026-12-28T18:32",
    "summary": "28.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718233",
-   "ratio": 4.8994
+   "ratio": 4.8994,
+   "bought": 72420953.0,
+   "cap": 180000000.0
   },
   "1718234": {
    "codes": [
@@ -19352,7 +19646,9 @@
    "date": "2026-12-28T18:32",
    "summary": "Pay Geri Alım Bildirimi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718234",
-   "ratio": 0.07
+   "ratio": null,
+   "bought": 4380432.0,
+   "cap": 6000000.0
   },
   "1718239": {
    "codes": [
@@ -19362,7 +19658,9 @@
    "date": "2026-12-28T18:33",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718239",
-   "ratio": 1.34
+   "ratio": 1.34,
+   "bought": 3600000.0,
+   "cap": 10000000.0
   },
   "1718240": {
    "codes": [
@@ -19372,7 +19670,9 @@
    "date": "2026-12-28T18:33",
    "summary": "28.12.2026 tarihli pay geri alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718240",
-   "ratio": 5.4559
+   "ratio": 5.4559,
+   "bought": 34736587.0,
+   "cap": 100000000.0
   },
   "1718241": {
    "codes": [
@@ -19385,7 +19685,9 @@
    "date": "2026-12-28T18:36",
    "summary": "Pay Geri Alım Bildirimi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718241",
-   "ratio": 2.94
+   "ratio": 2.94,
+   "bought": 318620596.0,
+   "cap": 1000000000.0
   },
   "1718244": {
    "codes": [
@@ -19395,7 +19697,9 @@
    "date": "2026-12-28T18:39",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718244",
-   "ratio": null
+   "ratio": null,
+   "bought": 24226799.0,
+   "cap": 50000000.0
   },
   "1718245": {
    "codes": [
@@ -19405,7 +19709,9 @@
    "date": "2026-12-28T18:39",
    "summary": "28.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718245",
-   "ratio": 3.59
+   "ratio": 3.59,
+   "bought": 14027318.0,
+   "cap": 39725600.0
   },
   "1718249": {
    "codes": [
@@ -19415,7 +19721,9 @@
    "date": "2026-12-28T18:46",
    "summary": "Pay Geri Alım Bildirimi",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718249",
-   "ratio": null
+   "ratio": null,
+   "bought": 100000.0,
+   "cap": 75000000.0
   },
   "1718250": {
    "codes": [
@@ -19425,7 +19733,9 @@
    "date": "2026-12-28T18:46",
    "summary": "Günlük Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718250",
-   "ratio": 0.07
+   "ratio": 0.07,
+   "bought": 1476000.0,
+   "cap": 42000000.0
   },
   "1718252": {
    "codes": [
@@ -19435,7 +19745,9 @@
    "date": "2026-12-28T18:50",
    "summary": "28.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718252",
-   "ratio": null
+   "ratio": null,
+   "bought": 29979825.0,
+   "cap": 75000000.0
   },
   "1718259": {
    "codes": [
@@ -19454,7 +19766,8 @@
    "date": "2026-12-28T19:01",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718260",
-   "ratio": 1.866
+   "ratio": 1.866,
+   "bought": 4085961.0
   },
   "1718263": {
    "codes": [
@@ -19464,7 +19777,9 @@
    "date": "2026-12-28T19:12",
    "summary": "28.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718263",
-   "ratio": 2.65
+   "ratio": 2.65,
+   "bought": 6839713.0,
+   "cap": 15000000.0
   },
   "1718266": {
    "codes": [
@@ -19474,7 +19789,9 @@
    "date": "2026-12-28T19:25",
    "summary": "28 Aralık 2026 Tarihli Pay Geri Alım İşlemleri ve 23 Aralık 2026 Tarihli Pay Geri Alım İşlemleri Düzeltme",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718266",
-   "ratio": null
+   "ratio": 14.67,
+   "bought": 58699412.0,
+   "cap": 65000000.0
   },
   "1718268": {
    "codes": [
@@ -19484,7 +19801,9 @@
    "date": "2026-12-28T19:32",
    "summary": "28.12.2026 Tarihli Pay Geri Alımları",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718268",
-   "ratio": 0.04
+   "ratio": 0.04,
+   "bought": 300000.0,
+   "cap": 14000000.0
   },
   "1718270": {
    "codes": [
@@ -19494,7 +19813,9 @@
    "date": "2026-12-28T19:37",
    "summary": "Payların Geri Alınmasına İlişkin Bildirim",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718270",
-   "ratio": 4.158
+   "ratio": 4.158,
+   "bought": 3850321.0,
+   "cap": 9260000.0
   },
   "1718276": {
    "codes": [
@@ -19504,7 +19825,9 @@
    "date": "2026-12-28T19:59",
    "summary": "28 Aralık 2026 tarihli pay geri alım işlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718276",
-   "ratio": 4.17
+   "ratio": 4.17,
+   "bought": 34701846.0,
+   "cap": 40000000.0
   },
   "1718277": {
    "codes": [
@@ -19514,7 +19837,9 @@
    "date": "2026-12-28T20:03",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718277",
-   "ratio": 0.1523
+   "ratio": 0.1523,
+   "bought": 4830000.0,
+   "cap": 20000000.0
   },
   "1718279": {
    "codes": [
@@ -19524,7 +19849,9 @@
    "date": "2026-12-28T20:33",
    "summary": "28.12.2026 Tarihli Pay Geri Alım İşlemleri Hk",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718279",
-   "ratio": 0.06386
+   "ratio": 0.06386,
+   "bought": 348021.0,
+   "cap": 8000000.0
   },
   "1718280": {
    "codes": [
@@ -19534,7 +19861,9 @@
    "date": "2026-12-28T20:44",
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718280",
-   "ratio": 1.403
+   "ratio": 1.403,
+   "bought": 2700714.0,
+   "cap": 5000000.0
   },
   "1718282": {
    "codes": [
@@ -19544,7 +19873,9 @@
    "date": "2026-12-28T20:53",
    "summary": "Payların Geri Alınması İşlemi hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718282",
-   "ratio": 0.7387
+   "ratio": 0.7387,
+   "bought": 411804.0,
+   "cap": 3000000.0
   },
   "1718284": {
    "codes": [
@@ -19554,7 +19885,8 @@
    "date": "2026-12-28T21:59",
    "summary": "Pay Geri Alım Hk.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718284",
-   "ratio": 1.14
+   "ratio": 1.14,
+   "bought": 8650000.0
   },
   "1718285": {
    "codes": [
@@ -19564,7 +19896,9 @@
    "date": "2026-12-28T22:08",
    "summary": "28.12.2026 Tarihli Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718285",
-   "ratio": 1.69292
+   "ratio": 1.69292,
+   "bought": 2539387.0,
+   "cap": 7500000.0
   },
   "1718308": {
    "codes": [
@@ -19575,6 +19909,7 @@
    "summary": "Pay Geri Alım İşlemleri",
    "url": "https://www.kap.org.tr/tr/Bildirim/1718308",
    "ratio": 0.4,
+   "bought": 2000000.0,
    "cap": 10000000.0
   }
  }

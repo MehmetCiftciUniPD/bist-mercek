@@ -750,9 +750,9 @@ Contract: valid in sidecar `broker-summary-2026-09.meta.json` · `broker-summary
   - `groupNetIncome`: number
   - `netIncome`: number
 
-## `buybacks.json` (455 KB)
+## `buybacks.json` (463 KB)
 
-Contract: valid · `buybacks@1` · validation `passed` · as of 2026-12-29
+Contract: valid · `buybacks@2` · validation `passed` · as of 2026-12-29
 
 - `schemaVersion`: number
 - `market`: string

@@ -5,10 +5,10 @@
   LOOKBACK days in one request.
 - Buyback programmes announced under other subjects are picked up from the
   public latest-disclosures feed when their summary names a programme.
-- For each company the newest notices are opened (the public notice page) to
-  read the cumulative share of capital bought back ("sermayedeki payı %0,39").
-  Values outside 0-10% (the legal ceiling) are discarded. A notice whose text
-  has no such figure keeps ratio = null; nothing is estimated.
+- Every notice is opened once (the public notice page). Its table lists every
+  purchase of the running programme: their sum is `bought` (shares). `ratio` is
+  the share of capital the text says the company holds or has bought so far;
+  a text that names only the day's purchase leaves it null.
 
 Notices older than a year are dropped.
 """
@@ -37,7 +37,7 @@ ISTANBUL = timezone(timedelta(hours=3))
 HEADERS = {'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json', 'Referer': 'https://www.kap.org.tr/tr/bildirim-sorgu'}
 CAP = re.compile(r'(?:azami|en\s+fazla|üst\s+sınır\w*|maksimum)[^.]{0,80}?([0-9][0-9.]*(?:,[0-9]+)?)\s*(?:adet|TL\s+nominal|lot)', re.I)
 # KAP's own field first: a sentence may name an older ceiling, or one of two programmes (TRALT 85 of 165 million).
-CAP_FIELD = re.compile(r'Azami\)?\s+Pay\s+Miktarı\s+\(Nominal\s+TL\)\s*:?\s*([0-9][0-9.]*(?:,[0-9]+)?)')
+CAP_FIELD = re.compile(r'(?:Azami\)?|Geri\s+Alıma\s+Konu)\s+Pay\s+Miktarı\s+\(Nominal\s+TL\)\s*:?\s*([0-9][0-9.]*(?:,[0-9]+)?)')
 CAP_RAISED = re.compile(r'toplam(?:da)?\s+([0-9]{1,3}(?:\.[0-9]{3})+)[^.%]{0,60}?(?:yükselt|artır|çıkar)', re.I)
 # A notice about the programme itself, not a purchase; counts as one only when it also names a share bought.
 PROGRAMME_ONLY = re.compile(r'program[^.]{0,60}?(?:başlat|sonland|tamamlan|süresi|karar|artır|ilave|revize|güncelle|hk\b|hakkında)|(?:fiyat|sayı|miktar)\w*[^.]{0,80}?(?:artır|güncelle)|yönetim\s+kurulu\s+karar', re.I)
@@ -59,16 +59,64 @@ def stamp(text):
     return f'{match[3]}-{match[2]}-{match[1]}T{match[4]}' if match else None
 
 
-RATIO = [
-    re.compile(r'sermaye\w*\s+(?:içindeki|içerisindeki)?\s*(?:pay\w*|oran\w*)[^%]{0,40}%\s*([0-9]+(?:[.,][0-9]+)?)', re.I),
-    re.compile(r'sermaye\w*[^%.]{0,60}(?:pay\w*|oran\w*)[^%]{0,30}%\s*([0-9]+(?:[.,][0-9]+)?)', re.I),
-    re.compile(r'%\s*([0-9]+(?:[.,][0-9]+)?)[^%.]{0,40}(?:oranında|payına)[^.]{0,40}sermaye', re.I),
-    re.compile(r'sermaye\w*[^%.]{0,40}%\s*([0-9]+(?:[.,][0-9]+)?)\W{0,3}\s*oran', re.I),
-]
+NUMBER = r'([0-9]{1,3}(?:\.[0-9]{3})*(?:,[0-9]+)?|[0-9]+(?:,[0-9]+)?)(?=\s)'     # never the start of a date
+# One purchase in the form's own table: share class with its ISIN, day, nominal TL (= shares), % of capital, price.
+ROW = re.compile(r'([A-Z0-9]{4,6}),\s*TR[A-Z0-9]{10}\s+(\d{2})\.(\d{2})\.(\d{4})\s+' + NUMBER + r'\s+' + NUMBER + r'\s+' + NUMBER)
+SHARE = re.compile(r'%\s*([0-9]+(?:[.,][0-9]+)?)')
+DONE = re.compile(r'Sonlandı mı\s*\?\s*Evet|adet\s+pay\w*[^%]{0,60}?tamamı\s+geri\s+alın', re.I)     # the programme is over
+LIMIT = re.compile(r'azami|en\s+fazla|üst\s+sınır|aşma|aşama|geçeme', re.I)
 
 
-def ratio_of(index):
-    """(cumulative share of capital bought back %, programme ceiling in shares, read ok)."""
+def number(text):
+    return float(text.replace('.', '').replace(',', '.')) if ',' in text or re.fullmatch(r'\d{1,3}(?:\.\d{3})+', text) else float(text)
+
+
+def trades(text, codes=()):
+    """[(day, shares, % of capital)] of every purchase the running programme's table lists."""
+    start = text.find('Geri Alım İşlemlerinin Detayları')
+    end = text.find('Ek Açıklamalar', start)
+    rows = ROW.findall(text[start:end if end > 0 else None]) if start >= 0 else []
+    return [(f'{y}-{m}-{d}', number(n), number(p)) for code, d, m, y, n, p, _ in rows if not codes or code in codes]
+
+
+def held(text, day=None):
+    """The share of capital the company says it holds or has bought so far, or None. `day`: the last day's own share,
+    which many notices name first (CITAS: 0.12% bought that day, 11.66% held) and some alone (AKHAN)."""
+    at = text.find('Ek Açıklamalar')
+    body = re.split(r'\d+:\["\$"|Eklenen Dokümanlar', text[at + 14:] if at >= 0 else '')[0][:3000]
+    found = []
+    for hit in SHARE.finditer(body):
+        before, value = body[max(0, hit.start() - 110):hit.start()], number(hit.group(1))
+        near = re.split(r'[.;](?=\s)', before)[-1]
+        if not 0 < value <= 30 or LIMIT.search(near) or not re.search(r'sermaye', near + body[hit.end():hit.end() + 45], re.I):
+            continue
+        if re.search(r'hakim\s+ortağ', body[:hit.start()], re.I):      # the parent's own stake (EFOR 19.44%)
+            continue
+        if day is not None and abs(value - day) <= max(0.006, day * 0.01):
+            continue
+        found.append(value)
+    return max(found) if found else None
+
+
+def reading(text, codes=()):
+    """What a purchase notice says: shares the programme has bought (the table's sum) and its ceiling, and the share of
+    capital held. The sum is left out when it passes the ceiling: the table then lists more than this programme."""
+    rows, cap = trades(text, codes), ceiling(text)
+    last = max((r[0] for r in rows), default=None)
+    day = sum(p for d, _, p in rows if d == last) if rows else None
+    bought = round(sum(n for _, n, _ in rows), 3) if rows else None
+    # More than the ceiling, or purchases further apart than a programme's three years (EUYO since 2017): several programmes.
+    if bought and (cap and bought > cap * 1.01 or int(last[:4]) - int(min(r[0] for r in rows)[:4]) > 3):
+        bought = None
+    whole = rows and all(d == last for d, _, _ in rows)          # a programme of one day: that day's share is the total
+    share, total = held(text, None if whole else day), sum(p for _, _, p in rows)
+    if share and abs(share * 10 - total) <= total * 0.01:        # a misplaced comma (EUREN 0.1007 for 1.007)
+        share = None
+    return {'ratio': share, 'bought': bought, 'cap': cap, **({'done': True} if DONE.search(text) else {})}
+
+
+def read(index, codes=()):
+    """reading() of a notice, or None when KAP does not answer."""
     cached = CACHE / f'{index}.html' if CACHE else None
     if cached and cached.exists():
         raw = cached.read_text()
@@ -81,25 +129,13 @@ def ratio_of(index):
                 break
             except OSError:
                 if attempt == 2:
-                    return None, None, False
+                    return None
                 time.sleep(2 * (attempt + 1))
         if cached:
             cached.write_text(raw)
     text = raw.replace('\\u003c', '<').replace('\\u003e', '>').replace('\\"', '"')
     text = html.unescape(re.sub(r'<[^>]+>', ' ', text))
-    text = ' '.join(text.split())
-    found = []
-    for pattern in RATIO:
-        for match in pattern.finditer(text):
-            value = float(match.group(1).replace('.', '').replace(',', '.')) if match.group(1).count('.') and ',' in match.group(1) \
-                else float(match.group(1).replace(',', '.'))
-            if 0 < value <= 10:
-                found.append(value)
-        if found:
-            break
-    cap_value = ceiling(text)
-    # The cumulative total is the largest share named in the notice.
-    return (max(found) if found else None), cap_value, True
+    return reading(' '.join(text.split()), codes)
 
 
 def ceiling(text):
@@ -170,12 +206,10 @@ def main():
     # Every notice is opened once for the share of capital and the programme ceiling.
     todo = [i for i, item in items.items() if item['kind'] == 'islem' and 'ratio' not in item]
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for index, (value, cap, ok) in zip(todo, pool.map(ratio_of, todo)):
-            if ok:
-                items[index]['ratio'] = value
-                if cap:
-                    items[index]['cap'] = cap
-    OUT.write_text(json.dumps({**contract.store_envelope('BIST', items.values(), 'date', sources=['KAP pay geri alım bildirimleri'], methodology='buybacks@1', limitations=['Kayıtlar 19 Ekim 2026\'da başladı.', 'Sermaye oranı bildirim metninden okunur; metinde yoksa boştur.']),
+        for index, got in zip(todo, pool.map(lambda i: read(i, items[i]['codes']), todo)):
+            if got:
+                items[index].update({k: got[k] for k in ('ratio', 'bought', 'cap', 'done') if k in ('ratio', 'bought') or got.get(k)})
+    OUT.write_text(json.dumps({**contract.store_envelope('BIST', items.values(), 'date', sources=['KAP pay geri alım bildirimleri'], methodology='buybacks@2', limitations=['Kayıtlar 19 Ekim 2026\'da başladı.', 'Sermaye oranı bildirim metninden okunur; metinde yoksa boştur. Programda alınan pay sayısı (bought) formun tablosundaki alımların toplamıdır; 29 Aralık 2026 öncesinde okunan eski bildirimlerde yoktur ve oradaki oran günün alımı olabilir.']),
                                'source': SEARCH, 'since': min(v['date'] for v in items.values())[:10] if items else None,
                                'items': dict(sorted(items.items()))}, ensure_ascii=False, indent=1) + '\n')
     parsed = sum(1 for i in todo if items[i].get('ratio') is not None)

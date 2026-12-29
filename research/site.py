@@ -196,7 +196,7 @@ def companies():
     by_code = {}
     for index, item in buybacks['items'].items():
         for c in item['codes']:
-            by_code.setdefault(c, []).append({'k': item['kind'], 'd': item['date'], 's': item['summary'], 'u': item['url'], 'r': item.get('ratio'), 'cap': item.get('cap'), **({'p': 1} if buyback_notices.programme_only(item) else {})})
+            by_code.setdefault(c, []).append({'k': item['kind'], 'd': item['date'], 's': item['summary'], 'u': item['url'], 'r': item.get('ratio'), 'cap': item.get('cap'), **({'b': item['bought'], 't': 1} if 'bought' in item else {}), **({'end': 1} if item.get('done') else {}), **({'p': 1} if buyback_notices.programme_only(item) else {})})
     transfers = load('fund-transfers.json')['items'] if (DATA / 'fund-transfers.json').exists() else {}
     ft_by_code = {}
     for index, item in transfers.items():
@@ -415,14 +415,13 @@ def companies():
         bb = sorted((x for c in codes for x in by_code.get(c, [])), key=lambda x: x['d'], reverse=True)
         if bb:
             row['bb'] = bb[:12]
-            # Ratios that never fall over time are cumulative holdings; otherwise they may be daily amounts.
-            ratios = [x['r'] for x in sorted((x for x in bb if not x.get('p')), key=lambda x: x['d']) if x.get('r') is not None]
-            row['bbCum'] = len(ratios) >= 2 and all(b >= a - 0.01 for a, b in zip(ratios, ratios[1:]))
             capped = next((x for x in bb if x.get('cap')), {})     # none after the programme's end
-            cap = None if re.search(r'sonland|tamamlan', capped.get('s') or '', re.I) and not re.search(r'yeni|başlat', capped.get('s') or '', re.I) else capped.get('cap')
-            if cap and q.get('price') and q.get('marketCap'):
-                shares = q['marketCap'] * 1e6 / q['price']
+            cap = None if next((x for x in bb if x.get('t')), {}).get('end') or re.search(r'sonland|tamamlan', capped.get('s') or '', re.I) and not re.search(r'yeni|başlat', capped.get('s') or '', re.I) else capped.get('cap')
+            shares = q['marketCap'] * 1e6 / q['price'] if q.get('price') and q.get('marketCap') else None
+            if cap and shares:
                 row['bbCapPct'] = round(cap / shares * 100, 3)
+                if capped.get('b'):
+                    row['bbUsed'] = round(capped['b'] / cap * 100, 1)       # both from the same notice
             if series:
                 first = min(x['d'] for x in bb)[:10]
                 day = (datetime.fromisoformat(first) - datetime(1970, 1, 1)).days
@@ -430,9 +429,7 @@ def companies():
                 if price:
                     row['bbFrom'] = {'d': first, 'p': price}
             row['bbn'] = len(bb)
-            ratio = next((x['r'] for x in bb if x.get('r') is not None and not x.get('p')), None)
-            if ratio is not None:
-                row['bbr'] = ratio
+            row.update(buyback_total(bb, shares))
         ft = sorted((x for c in codes for x in ft_by_code.get(c, [])), key=lambda x: x['date'], reverse=True)
         if ft:
             row['ft'] = ft[:8]
@@ -562,6 +559,21 @@ def list_card(card):
         if isinstance(card.get(key), (int, float)) and not isinstance(card.get(key), bool):
             out[key] = card[key]
     return out
+
+
+def buyback_total(notices, shares):
+    """The bought-back share of capital from the newest notice that gives it (newest first): what the company says it holds
+    (bbr), else what the programme's own table adds up to (bbTable marks it). Notices read before buybacks@2 have no `t`:
+    their ratio may be one day's purchase, so it is not used."""
+    for x in notices:
+        if not x.get('t') or re.search(r'elden\s+çık', x.get('s') or '', re.I):
+            continue
+        out = {'bbN': x['b'], 'bbAsOf': x['d'][:10]} if x.get('b') else {}
+        if x.get('r') is not None:
+            return {**out, 'bbr': x['r']}
+        if x.get('b') and shares:
+            return {**out, 'bbr': round(x['b'] / shares * 100, 3), 'bbTable': 1}
+    return {}
 
 
 def split_windowed(row, detail, today):
