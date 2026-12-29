@@ -411,9 +411,22 @@ ul.plain { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; } ul.
 .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
 .up { color: var(--good); } .down { color: var(--bad); }
 .live small { display: block; color: var(--muted); font: 11px var(--mono); }
-.smc svg { display: block; width: 100%; height: auto; }
-.smc text { font: 10.5px var(--mono); fill: var(--muted); }
-.smc .lab { font: 600 10px var(--body); }
+.smc { overflow: hidden; }
+.smc svg { display: block; max-width: 100%; height: auto; }
+.smc text { font: 11px var(--mono); fill: var(--muted); }
+.smc .lab { font: 600 11px var(--body); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.smc .grid { stroke: var(--line); } .smc .tick { stroke: var(--line-strong); }
+.smc .wick { stroke-width: 1; } .smc .wick.up { stroke: var(--good); } .smc .wick.dn { stroke: var(--bad); }
+.smc .body.up { fill: var(--good); } .smc .body.dn { fill: var(--bad); }
+.smc .pd-prem { fill: var(--bad); opacity: .07; } .smc .pd-disc { fill: var(--good); opacity: .07; }
+.smc .eq { stroke: var(--muted); stroke-dasharray: 2 3; } .smc .lab.pd { fill: var(--ink2); font-weight: 500; }
+.smc .ob.up { fill: var(--good); opacity: .30; } .smc .ob.dn { fill: var(--bad); opacity: .30; } .smc .ob.tested { opacity: .14; }
+.smc .fvg { stroke-width: 1; stroke-dasharray: 3 2; } .smc .fvg.up { fill: url(#smcHatchUp); stroke: var(--good); } .smc .fvg.dn { fill: url(#smcHatchDn); stroke: var(--bad); }
+.smc .hatch { stroke-width: 1.4; opacity: .55; } .smc .hatch.up { stroke: var(--good); } .smc .hatch.dn { stroke: var(--bad); }
+.smc .lab.zn { font-size: 10px; } .smc .lab.up, .smc .lab.zn.up { fill: var(--good); } .smc .lab.dn, .smc .lab.zn.dn { fill: var(--bad); }
+.smc .liq { stroke: var(--violet); stroke-width: 1.5; stroke-dasharray: 6 4; } .smc .lab.liqt { fill: var(--violet); }
+.smc .brk { stroke-width: 1.5; } .smc .brk.up { stroke: var(--good); } .smc .brk.dn { stroke: var(--bad); }
+.smc .px { stroke: var(--ink); stroke-dasharray: 1 3; } .smc .pxtag { fill: var(--ink); } .smc .pxt { fill: var(--bg); font-weight: 600; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink2); margin-top: 6px; }
 .legend i { display: inline-block; width: 12px; height: 10px; border-radius: 0; margin-right: 5px; vertical-align: -1px; }
 .read { margin: 10px 0 0; padding-left: 18px; max-width: 75ch; }
@@ -914,6 +927,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="workspace.js"></script>
 <script src="marketstrip.js"></script>
 <script src="columns.js"></script>
+<script src="smcchart.js"></script>
 <script src="lazylist.js"></script>
 <script src="urlstate.js"></script>
 <script src="statements.js"></script>
@@ -3600,9 +3614,19 @@ function loadSmc(r) {
   const box = $('tabSmc');
   if (!box || box.dataset.drawn || state.tab !== 'smc') return;
   box.dataset.drawn = '1';
-  smcGet(r).then(x => { if (selected === r && $('tabSmc') === box) box.innerHTML = smcHtml(r, x); });
+  smcGet(r).then(x => {
+    if (selected !== r || $('tabSmc') !== box) return;
+    let w = box.clientWidth || 720;
+    box.innerHTML = smcHtml(r, x, w);
+    if (!x || typeof ResizeObserver === 'undefined') return;
+    new ResizeObserver(() => {
+      const now = box.clientWidth, el = box.querySelector('.smc');
+      if (!now || !el || Math.abs(now - w) < 24) return;
+      w = now; el.outerHTML = smcChart(x, livePrice(r)?.p ?? x.last, w);
+    }).observe(box);
+  });
 }
-function smcHtml(r, x) {
+function smcHtml(r, x, width) {
   if (!x) return `<p class="note">Bu şirket için günlük fiyat verisi doğrulanamadığından Smart Money okuması yapılmadı.</p>`;
   const px = livePrice(r)?.p ?? x.last, fmt = v => N2.format(v);
   const z = x.zones, rg = x.range, ev = x.events[x.events.length - 1];
@@ -3618,49 +3642,15 @@ function smcHtml(r, x) {
   read.push(`<b>Yukarıdaki arz bölgeleri:</b> ${z.supply.length ? zl(z.supply, 'emir bloğu') : 'aktif ayı emir bloğu yok'}${z.fvgDown.length ? '; ' + zl(z.fvgDown, 'açık değer boşluğu') : ''}.`);
   const liq = [...z.liqAbove.map(q => `${fmt(q.level)} TL üstünde eşit tepeler`), ...z.liqBelow.map(q => `${fmt(q.level)} TL altında eşit dipler`)];
   read.push(`<b>Likidite:</b> ${liq.length ? liq.join('; ') + '. Bu seviyelerin ötesinde bekleyen emirler fiyatı çekebilir.' : 'süpürülmemiş eşit tepe ya da dip yok.'}`);
-  return `${smcChart(x, px)}<div class="legend"><span><i style="background:var(--good);opacity:.35"></i>Talep emir bloğu</span><span><i style="background:var(--bad);opacity:.35"></i>Arz emir bloğu</span><span><i style="background:var(--pos);opacity:.25"></i>Açık değer boşluğu</span><span><i style="background:none;border-top:2px dashed var(--muted);height:0"></i>Likidite / denge</span></div>
+  return `${smcChart(x, px, width)}<div class="legend"><span><i style="background:var(--good);opacity:.4"></i>Talep emir bloğu (OB)</span><span><i style="background:var(--bad);opacity:.4"></i>Arz emir bloğu (OB)</span><span><i style="background:repeating-linear-gradient(135deg,var(--muted) 0 1.5px,transparent 1.5px 4px);outline:1px dashed var(--muted);outline-offset:-1px"></i>Açık değer boşluğu (FVG)</span><span><i style="background:var(--muted);opacity:.25"></i>Soluk: fiyat geri dönüp test etmiş</span><span><i style="background:none;border-top:2px dashed var(--violet);height:0"></i>Likidite (eşit tepe / dip)</span><span><i style="background:none;border-top:1px dashed var(--muted);height:0"></i>Denge (aralığın ortası)</span></div>
     <h3>Okuma</h3><ul class="read">${read.map(t => `<li>${t}</li>`).join('')}</ul>
     <h3>Son kırılımlar</h3><div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">Olay</th><th>Seviye</th></tr></thead><tbody>${x.events.slice().reverse().map(e => `<tr><td class="l">${D(e.d)}</td><td class="l">${e.k === 'CHoCH' ? pill(e.dir === 1 ? 'good' : 'bad', 'CHoCH ' + (e.dir === 1 ? '▲' : '▼')) : pill('', 'BOS ' + (e.dir === 1 ? '▲' : '▼'))}</td><td><span class="num">${fmt(e.level)}</span></td></tr>`).join('') || '<tr><td colspan="3">Kırılım yok</td></tr>'}</tbody></table></div>
-    <p class="note">Günlük mumlarla, son bir yıl. Salınım noktası her yanda 10 gün; tanımlar LuxAlgo'nun açık kaynak "Smart Money Concepts" uygulamasını izler: kapanışla geçilen son tepe ya da dip kırılım, kırılımdan önceki en uç mum emir bloğu, üç mumluk boşluk değer boşluğu sayılır. Bu, fiyat hareketinin mekanik bir okumasıdır; aynı kavramlar farklı ayarlarla farklı sonuç verir. Bu işaretler hacim ve emir defteri verisi kullanmaz.</p>`;
+    <p class="note">Günlük mumlarla; geniş ekranda son bir yıl, dar ekranda son altı ay. Premium ve indirim gölgesi yalnızca ölçüldüğü son salınım aralığının üzerinde çizilir. Salınım noktası her yanda 10 gün; tanımlar LuxAlgo'nun açık kaynak "Smart Money Concepts" uygulamasını izler: kapanışla geçilen son tepe ya da dip kırılım, kırılımdan önceki en uç mum emir bloğu, üç mumluk boşluk değer boşluğu sayılır. Bu, fiyat hareketinin mekanik bir okumasıdır; aynı kavramlar farklı ayarlarla farklı sonuç verir. Bu işaretler hacim ve emir defteri verisi kullanmaz.</p>`;
 }
-function smcChart(x, px) {
-  // The zones come from the last year (smc.py); the bars reach back to the listing, so only that year is drawn.
-  const start = x.bars.d.findIndex(d => d > x.bars.d[x.bars.d.length - 1] - 366);
-  const b = Object.fromEntries(['d', 'o', 'h', 'l', 'c'].map(k => [k, x.bars[k].slice(start)])), n = b.d.length, W = 720, H = 300, L = 8, R = 62, T = 10, B = 22, cw = (W - L - R) / n;
-  const all = [...b.h, ...b.l];
-  const zs = [...x.zones.demand, ...x.zones.supply, ...x.zones.fvgUp, ...x.zones.fvgDown];
-  const levels = [...x.zones.liqAbove, ...x.zones.liqBelow].map(q => q.level);
-  let hi = Math.max(...all), lo = Math.min(...all);
-  for (const z of zs) { if (z.top < hi * 1.25) hi = Math.max(hi, z.top); if (z.bot > lo * 0.75) lo = Math.min(lo, z.bot); }
-  for (const v of levels) { if (v < hi * 1.25 && v > lo * 0.75) { hi = Math.max(hi, v); lo = Math.min(lo, v); } }
-  const pad = (hi - lo) * 0.04; hi += pad; lo -= pad;
-  const y = v => T + (hi - v) / (hi - lo) * (H - T - B), xi = i => L + (i + 0.5) * cw;
-  const idx = d => { let k = b.d.findIndex(v => v >= d); return k < 0 ? n - 1 : k; };
-  let g = '';
-  for (const v of [lo + (hi - lo) * 0.1, (hi + lo) / 2, hi - (hi - lo) * 0.1]) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"></line><text x="${W - R + 4}" y="${y(v) + 3.5}">${N1.format(v)}</text>`;
-  for (let k = Math.ceil(n / 12); k < n; k += Math.ceil(n / 6)) g += `<text x="${xi(k)}" y="${H - 6}" text-anchor="middle">${new Date(b.d[k] * 864e5).toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: '2-digit' })}</text>`;
-  const rg = x.range;
-  if (rg) {
-    const top = Math.min(rg.hi, hi), bot = Math.max(rg.lo, lo);
-    g += `<rect x="${L}" width="${W - L - R}" y="${y(top)}" height="${Math.max(0, y(rg.eq) - y(top))}" fill="var(--bad)" opacity=".05"></rect><rect x="${L}" width="${W - L - R}" y="${y(rg.eq)}" height="${Math.max(0, y(bot) - y(rg.eq))}" fill="var(--good)" opacity=".05"></rect><line x1="${L}" x2="${W - R}" y1="${y(rg.eq)}" y2="${y(rg.eq)}" stroke="var(--muted)" stroke-dasharray="2 4"></line><text class="lab" x="${L + 4}" y="${y(top) + 11}">Premium</text><text class="lab" x="${L + 4}" y="${y(bot) - 4}">İndirim</text>`;
-  }
-  const box = (z, fill, op) => { const x0 = xi(Math.max(0, idx(z.d))) - cw / 2; return `<rect x="${Math.max(L, x0)}" width="${W - R - Math.max(L, x0)}" y="${y(z.top)}" height="${Math.max(1.5, y(z.bot) - y(z.top))}" fill="${fill}" opacity="${op}"></rect>`; };
-  for (const z of x.zones.fvgUp.concat(x.zones.fvgDown)) g += box(z, 'var(--pos)', .18);
-  for (const z of x.zones.demand) g += box(z, 'var(--good)', .28);
-  for (const z of x.zones.supply) g += box(z, 'var(--bad)', .28);
-  for (const q of [...x.zones.liqAbove, ...x.zones.liqBelow]) if (q.level <= hi && q.level >= lo) g += `<line x1="${xi(Math.max(0, idx(q.from)))}" x2="${W - R}" y1="${y(q.level)}" y2="${y(q.level)}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"></line><text class="lab" x="${W - R - 4}" y="${y(q.level) + (q.dir === 1 ? -4 : 11)}" text-anchor="end">${q.dir === 1 ? 'Eşit tepeler' : 'Eşit dipler'}</text>`;
-  for (let i = 0; i < n; i++) {
-    const up = b.c[i] >= b.o[i], col = up ? 'var(--good)' : 'var(--bad)', yo = y(b.o[i]), yc = y(b.c[i]);
-    g += `<line x1="${xi(i)}" x2="${xi(i)}" y1="${y(b.h[i])}" y2="${y(b.l[i])}" stroke="${col}" stroke-width="1"></line><rect x="${xi(i) - cw * 0.35}" width="${cw * 0.7}" y="${Math.min(yo, yc)}" height="${Math.max(1, Math.abs(yc - yo))}" fill="${col}"></rect>`;
-  }
-  for (const e of x.events) {
-    const a = b.d.findIndex(v => v >= e.from), z = b.d.findIndex(v => v >= e.d);
-    if (z < 0 || e.level > hi || e.level < lo) continue;
-    const x0 = xi(Math.max(0, a)), x1 = xi(z), col = e.dir === 1 ? 'var(--good)' : 'var(--bad)';
-    g += `<line x1="${x0}" x2="${x1}" y1="${y(e.level)}" y2="${y(e.level)}" stroke="${col}" stroke-width="1.5"></line><text class="lab" x="${(x0 + x1) / 2}" y="${y(e.level) + (e.dir === 1 ? -4 : 11)}" text-anchor="middle" style="fill:${col}">${e.k}</text>`;
-  }
-  if (px <= hi && px >= lo) g += `<line x1="${L}" x2="${W - R}" y1="${y(px)}" y2="${y(px)}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="1 3"></line><rect x="${W - R + 1}" y="${y(px) - 8}" width="${R - 2}" height="16" rx="3" fill="var(--ink)"></rect><text x="${W - R + 5}" y="${y(px) + 3.5}" style="fill:var(--bg)">${N2.format(px)}</text>`;
-  return `<div class="smc"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Günlük mum grafiği ve Smart Money bölgeleri">${g}</svg></div>`;
+// The chart itself is site/static/smcchart.js, drawn at the pane's width (redrawn when the pane is resized).
+const smcAxisFmt = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
+function smcChart(x, px, width) {
+  return `<div class="smc">${SmcChart.draw(x, px, { width, fmt: v => N2.format(v), axis: v => smcAxisFmt.format(v), month: d => new Date(d * 864e5).toLocaleDateString('tr-TR', { month: 'short', year: '2-digit', timeZone: 'UTC' }) })}</div>`;
 }
 
 // --- Price history ----------------------------------------------------------

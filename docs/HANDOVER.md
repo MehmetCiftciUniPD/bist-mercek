@@ -2,6 +2,15 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-29 · Claude Code · Smart money chart redrawn (smcchart.js)
+- The Smart money tab's candle chart moved out of `page.html` into `site/static/smcchart.js` (test:
+  `tests/frontend/smcchart.test.cjs`). It is drawn at the pane's own width (and redrawn on resize), so text stays 11 px;
+  a 720-unit drawing scaled to a phone had put labels near 5 px. Under 560 px it shows the last six months.
+- Order blocks are solid, fair value gaps hatched with a dashed edge (both were the same green before), each box named OB /
+  FVG at its start, tested zones paler. Premium / discount shading starts at the first bar of the swing range smc.py
+  measured (found from `range.hi` / `range.lo` in the bars), not at the left edge of the year. Liquidity is violet.
+  Labels have a halo in the pane colour. No change to `smc.py` or the data.
+
 ## 2026-12-29 · Claude Code · KAP's general notices, trustees, valuation tab
 - KAP renamed the subject "Özel Durum Açıklaması (Genel)" on 2026-12-22; looking the old title up gave an empty list and
   `insiders.py` skipped every such notice without a word (211 read late). `general_subjects()` takes both titles and a known id,
