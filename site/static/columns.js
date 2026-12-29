@@ -25,7 +25,7 @@
     pe: ['F/K', 'Fiyat / kazanç'],
     pb: ['PD/DD', 'Piyasa değeri / defter değeri'],
     roe: ['Özk. kârlılığı', 'Yıllık kâr (son 12 ay, yoksa son yıl) / ana ortaklık özkaynağı; ≈ banka ve sigortada enflasyondan arındırılmış yaklaşık değer'],
-    roic: ['ROIC', 'Vergi sonrası faaliyet kârı / yatırılan sermaye (özkaynak + finansal borç − nakit); son 12 ay, yoksa son yıl'],
+    roic: ['ROIC', 'Vergi sonrası faaliyet kârı / yatırılan sermaye (özkaynak + finansal borç − nakit ve kısa vadeli finansal yatırımlar); son 12 ay, yoksa son yıl'],
     eqa: ['Özkaynak/varlık', 'Özkaynak / toplam varlık'],
     nde: ['Net borç/özk.', 'Net borç / özkaynak'],
     lev: ['Net borç/FAVÖK', 'Finans şirketlerinde hesaplanmaz'],

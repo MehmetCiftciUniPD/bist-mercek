@@ -1883,8 +1883,9 @@ trade, 16px inputs on touch screens, skip links, theme colour. The three open su
   Indicator Lab's headline no longer explains the weak buy signals by a reversal that the Faktörler page does not show.
 - Insider notices: the dash of a price range was read as a minus (86 notices), and with spaces the range's upper end stood as the price; ranges are shown as ranges (`price_of`). A company's trade in "Reysaş GYO" belongs to RYGYO
   (`targets_of`). Stored notices are re-derived at every run (`derive`, `--offline`).
-- Net debt keeps its definition (borrowings − cash), but the short-term financial investments beside it (İş Yatırım line 1AB, `shortInvestments`) are shown on the score card and in the valuation with the ratio and value they would give
-  (THYAO: 229 billion TL; 6.07× to 4.57×, 390 to 556 TL a share). They are in the stored history for the periods the fill reached; a full `history.py` run reads them everywhere.
+- Net debt leaves out the short-term financial investments with the cash (İş Yatırım line 1AB, `shortInvestments`, read for every stored period; `statement_basis.liquid`, scorecard@14, BIST v72): THYAO 6.07× to 4.57×,
+  390 to 556 TL a share; ratios of about 170 industrial companies move, 3 lose the Greenblatt rank (mostly net cash or almost no operating capital). v71 showed the line beside net debt only.
+- Price limits in Eğitim follow the exchange's own procedure (Yıldız ±20%, Ana ±15%, Alt ±10%), with what the data shows: no share rose more than 10% in a day in the three months to 25 December 2026.
 - Charts: MACD's histogram is the line minus its signal (KLineChart draws twice that under the name "MACD"); the Smart money chart draws the year its zones come from, not the whole history; a zone is "tested" only by a return after the break;
   a zero volume on a day the price moved is unknown (SASA). These two reach the SMC files with the next run.
 - Words: funds that reached 3% were "Fondan satış" in the timeline; filters for takas (last report only), foreign share (0.5 points), low beta (not low volatility) and structure say what they test; Eğitim corrected in twelve places.

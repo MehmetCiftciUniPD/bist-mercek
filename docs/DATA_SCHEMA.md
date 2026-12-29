@@ -1623,7 +1623,7 @@ Contract: valid in sidecar `history-gaps.meta.json` · `history@1` · validation
 
 - `<key>` × 14 (e.g. `BRKVY`): string
 
-## `history.json` (1,761 KB)
+## `history.json` (1,762 KB)
 
 Contract: valid · `history@2` · validation `not_validated` · as of 2026-09-30
 
@@ -2373,7 +2373,7 @@ Contract: valid in sidecar `risk-flags.meta.json` · `risk-flags@1` · validatio
 
 ## `run-plan.json` (1 KB)
 
-Contract: valid · `run-plan@1` · validation `not_validated` · as of 2026-12-28T19:25+00:00
+Contract: valid · `run-plan@1` · validation `not_validated` · as of 2026-12-29T04:01+00:00
 
 - `schemaVersion`: number
 - `market`: string
@@ -2398,7 +2398,7 @@ Contract: valid · `run-plan@1` · validation `not_validated` · as of 2026-12-2
 
 ## `scorecard.json` (553 KB)
 
-Contract: valid · `scorecard@13` · validation `passed` · as of 2026-12-28
+Contract: valid · `scorecard@14` · validation `passed` · as of 2026-12-28
 
 - `schemaVersion`: number
 - `market`: string

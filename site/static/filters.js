@@ -34,7 +34,7 @@ const HELP = {
   streak: 'Son beş yılın her birinde kâr edenler: istikrarlı şirketleri bulmak için.',
   pscore: 'Son 12 ayda kâr eden ve kârı ana işinden gelenler: F/K’sı daha güvenilir okunur.',
   psother: 'Kârının çoğu yatırım, parasal kazanç ya da vergi gelirinden gelenler: F/K olduğundan düşük görünebilir.',
-  netcash: 'Nakdi borcundan fazla olanlar: borç riski düşük şirketler.',
+  netcash: 'Nakdi ve kısa vadeli yatırımları borcundan fazla olanlar: borç riski düşük şirketler.',
   equity: 'Varlıklarının en az yarısı özkaynakla finanse edilenler.',
   loss: 'Son dönemde zarar açıklayanlar.',
   fhigh: 'Piotroski F-skoru 7 ve üstü: finansal durumu iyileşen şirketler.',

@@ -66,3 +66,8 @@ near(V.meanCashFlow(flows), 40);
 assert.strictEqual(V.meanCashFlow(flows.slice(0, 2)), null);
 assert.strictEqual(V.meanCashFlow([...flows.slice(0, 3), { ocf: 40, capex: 3, k: 1 }]), null);
 console.log('valuation tests passed');
+
+{
+  const { liquid } = globalThis.Valuation || (globalThis.window && globalThis.window.Valuation) || require('../../site/static/valuation.js');
+  if (liquid(85, 229) !== 314 || liquid(85, null) !== 85 || liquid(null, 229) !== null) throw new Error('liquid');
+}

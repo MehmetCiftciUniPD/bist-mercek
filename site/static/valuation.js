@@ -89,7 +89,10 @@
     return last.reduce((s, x) => s + (x.ocf + x.capex) * x.k, 0) / n;
   }
 
-  const api = { owners, usesBook, far, meanCashFlow, dcf, impliedGrowth, sensitivity, justifiedPB, impliedRoe };
+  // Cash and the short-term financial investments beside it, the site's one definition of what net debt leaves out
+  // (statement_basis.liquid); cash alone where the line was not read, null without cash.
+  const liquid = (cash, invested) => (Number.isFinite(cash) ? cash + (Number.isFinite(invested) ? invested : 0) : null);
+  const api = { liquid, owners, usesBook, far, meanCashFlow, dcf, impliedGrowth, sensitivity, justifiedPB, impliedRoe };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Valuation = api;
 })(typeof window !== 'undefined' ? window : globalThis);

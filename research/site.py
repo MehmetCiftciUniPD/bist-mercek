@@ -130,7 +130,7 @@ def price_breaks(weekly):
     return out
 
 
-LIST_FIELDS = ('revenue', 'netIncome', 'assets', 'equity', 'cash', 'shortDebt', 'longDebt')
+LIST_FIELDS = ('revenue', 'netIncome', 'assets', 'equity', 'cash', 'shortInvestments', 'shortDebt', 'longDebt')
 
 
 def filer_of(item):

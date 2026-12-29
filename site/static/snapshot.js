@@ -49,7 +49,7 @@
     const quality = [
       f && it('F-Skor', `${f.score}/${f.n}`, '', f.n < 9 ? `${f.n} ölçüt değerlendirilebildi` : 'Piotroski, dokuz ölçüt'),
       fin(sc.dupont?.roe) && it('Özkaynak kârlılığı', signed(sc.dupont.roe * 100)),
-      fin(sc.roic) && it('ROIC', signed(sc.roic * 100), '', 'NOPAT / yatırılan sermaye (özkaynak + finansal borç − nakit).' + (sc.roicTax === 'statutory' ? ' Vergi oranı okunamadığı için yasal oran kullanıldı.' : ' Vergi, dönemin geçerli oranıdır.')),
+      fin(sc.roic) && it('ROIC', signed(sc.roic * 100), '', 'NOPAT / yatırılan sermaye (özkaynak + finansal borç − nakit ve kısa vadeli finansal yatırımlar).' + (sc.roicTax === 'statutory' ? ' Vergi oranı okunamadığı için yasal oran kullanıldı.' : ' Vergi, dönemin geçerli oranıdır.')),
       rank(q, 'quality'),
     ];
     const vs = md => (fin(md) ? `sektör ${num(md)}` : '');

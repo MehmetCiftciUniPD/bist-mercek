@@ -377,7 +377,7 @@ def fundamentals(rows, when, mcap):
     # null comes with whole statements in another template, mostly banks).
     debt = None if g(latest, 'longDebt') is None and g(latest, 'shortDebt') is None \
         else (g(latest, 'longDebt') or 0) + (g(latest, 'shortDebt') or 0)
-    cash = g(latest, 'cash')
+    cash = statement_basis.liquid(latest)
     ebit = g(a, 'coreOperating')   # gross profit less the operating expenses, as on the score card
     # Piotroski (ratios, so TMS 29 restatement matters less)
     if b and g(b, 'assets'):

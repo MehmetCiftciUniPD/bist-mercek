@@ -58,6 +58,11 @@ signal; nothing is estimated silently; results that use estimates say how many.
   last twelve months (`scorecard.twelve_months`: year-end + this interim - last year's, in today's money), as in the P/E; nine months times 12/9
   only without a comparable interim of last year (`stretched`, said on the page). Piotroski still compares nine months with nine months.
 
+Net debt is borrowings less cash and short-term financial investments (`statement_basis.liquid`, scorecard@14, 2026-12-29): İş Yatırım's
+line 1AB holds deposits over three months, bonds and funds (THYAO 229 billion TL beside 85 of cash; net debt / EBITDA 6.07 to 4.57). The same sum leaves
+enterprise value (Greenblatt, screens), invested capital (ROIC, `tangible_capital`), the DCF and the "Net nakitte" filter. Long-term financial investments
+stay out. Where the line was not read, cash alone is used and the card says so.
+
 ROIC (`scorecard.return_on_capital`, industrial template only): EBIT of the last twelve months × (1 − tax) ÷
 (equity + interest-bearing debt − cash). Tax is the same period's (pretax − net income) / pretax, zero for a negative rate; after a loss or
 with a rate above 100% it is the statutory 25%, and the page says so. Net income here is the group's, before the outside owners' part, which is not tax.

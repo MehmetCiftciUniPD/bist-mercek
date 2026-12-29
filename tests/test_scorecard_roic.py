@@ -97,3 +97,13 @@ def test_tangible_capital_needs_a_base():
     assert sb.tangible_capital({**firm, 'shortDebt': None}) is None
     escom = {**firm, 'currentAssets': 0.0, 'cash': 0.0, 'ppe': 2.9, 'currentLiabilities': 10.0, 'shortDebt': 0.0, 'assets': 4673.8}
     assert sb.tangible_capital(escom) is None
+
+
+def test_short_term_investments_count_with_the_cash(scorecard, research):
+    sb = research('statement_basis')
+    assert sb.liquid({'cash': 85.0, 'shortInvestments': 229.0}) == 314.0
+    assert sb.liquid({'cash': 85.0}) == 85.0 and sb.liquid({'shortInvestments': 229.0}) is None
+    # 400 + 200 - 100 - 100 = 400 instead of 500
+    assert scorecard.return_on_capital(period(scorecard, shortInvestments=100.0))[0] == 0.1875
+    firm = {'currentAssets': 1500.0, 'cash': 200.0, 'currentLiabilities': 900.0, 'shortDebt': 100.0, 'ppe': 1000.0, 'assets': 5000.0}
+    assert sb.tangible_capital(firm) - sb.tangible_capital({**firm, 'shortInvestments': 300.0}) == 300.0

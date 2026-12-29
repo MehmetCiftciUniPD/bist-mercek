@@ -177,7 +177,8 @@ def altman(now):
 
 
 def return_on_capital(now, scale=lambda v: v):
-    """(roic, rate_source) for one period: EBIT x (1 - tax) / (equity + interest-bearing debt - cash).
+    """(roic, rate_source) for one period: EBIT x (1 - tax) / (equity + interest-bearing debt - cash and
+    short-term investments).
 
     The tax rate is that period's own (pretax - net income) / pretax, the period the EBIT comes from; net income
     before the outside owners' part, which is not tax (AEFES). A negative
@@ -185,7 +186,8 @@ def return_on_capital(now, scale=lambda v: v):
     and says so ('statutory'). `scale` turns the period's EBIT into a yearly figure. Missing inputs give
     (None, None) rather than a guessed ratio."""
     ebit = scale(now.coreOperating)
-    invested = add(now.equity, now.shortDebt, now.longDebt, -now.cash if num(now.cash) else None)
+    cash = statement_basis.liquid(now.values)
+    invested = add(now.equity, now.shortDebt, now.longDebt, -cash if num(cash) else None)
     if not num(ebit) or not num(invested) or invested <= 0:
         return None, None
     rate, source = STATUTORY_TAX, 'statutory'
@@ -259,7 +261,8 @@ def main():
         if template in ('bank', 'financial'):
             card['bank' if template == 'bank' else 'fin'].update(real_return(record, now, year, cpi, stretched))
         if template not in ('bank', 'financial'):
-            net_debt = add(now.shortDebt, now.longDebt, -now.cash if num(now.cash) else None)
+            cash = statement_basis.liquid(now.values)
+            net_debt = add(now.shortDebt, now.longDebt, -cash if num(cash) else None)
             card['netDebtEquity'] = r(ratio(net_debt, now.equity))
         if template == 'industrial':
             if before:
@@ -278,16 +281,17 @@ def main():
             else:
                 value['fcfYield'] = r(ratio(add(now.ocf, now.capex), add(cap, statement_basis.outside_owners(now.values))))
             ebitda = add(now.coreOperating, now.depreciation)
-            net_debt = add(now.shortDebt, now.longDebt, -now.cash if num(now.cash) else None)
+            cash = statement_basis.liquid(now.values)
+            net_debt = add(now.shortDebt, now.longDebt, -cash if num(cash) else None)
             card['lev'] = {'netDebt': r(net_debt, 1), 'ebitda': r(ebitda, 1),
                            'ratio': r(net_debt / ebitda, 2) if num(net_debt) and num(ebitda) and ebitda > 0 else None}
-            # Deposits over three months, bonds and funds stand outside `cash` (THYAO 229 billion against 85): net debt keeps its
-            # definition, and the page says what it would be without them where that is a tenth of the borrowing or more.
-            aside, borrowed = now.shortInvestments, add(now.shortDebt, now.longDebt)
-            if num(aside) and num(borrowed) and aside >= 0.1 * borrowed > 0:
-                card['lev'].update(investments=r(aside, 1), ratioAfter=r((net_debt - aside) / ebitda, 2) if num(net_debt) and num(ebitda) and ebitda > 0 else None)
+            if num(now.shortInvestments) and now.shortInvestments > 0:
+                card['lev']['investments'] = r(now.shortInvestments, 1)   # counted with the cash (statement_basis.liquid)
+            elif not num(now.shortInvestments):
+                card['lev']['investUnknown'] = True
             # Greenblatt: EBIT / enterprise value and EBIT / (net working capital + net fixed assets).
-            latest_debt = add(latest.shortDebt, latest.longDebt, -latest.cash if num(latest.cash) else None)
+            cash = statement_basis.liquid(latest.values)
+            latest_debt = add(latest.shortDebt, latest.longDebt, -cash if num(cash) else None)
             owners_value = add(cap, statement_basis.outside_owners(latest.values))
             whole = add(owners_value, latest_debt)
             ev = statement_basis.usable_ev(whole, owners_value)
@@ -330,7 +334,7 @@ def main():
                 card['val'][key + 'Median'] = r(median, 2)
                 card['val'][key + 'Peers'] = len(values)
 
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@13', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@14', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
     out = {**meta, 'bases': [list(b) for b in BASES], 'priceDate': market['date'],
            'report': 'reports/Temel analiz skor kartı yöntemleri.md', 'companies': dict(sorted(cards.items()))}
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

@@ -2657,12 +2657,12 @@ function valuationInputs(r) {
     return { ...base, roe: ni / eq, roeOf: has(ttm) ? `son 12 ay, ${last}` : annual, real: h.m === 'tms29', book: eqLast / shares };
   }
   const ocf = v('ocf', annual), capex = v('capex', annual);
-  const sd = v('shortDebt', last), ld = v('longDebt', last), cash = v('cash', last);
+  const sd = v('shortDebt', last), ld = v('longDebt', last), cash = window.Valuation.liquid(v('cash', last), v('shortInvestments', last));
   const minority = window.Valuation.owners(v('equity', last), v('parentEquity', last), v('netIncome', last), v('groupNetIncome', last)).minority;
   if (![ocf, capex, sd, ld, cash, minority].every(has)) return { ...base, why: 'Nakit akışı ya da borç kalemleri eksik; değer hesaplanmaz.' };
   if (capex > 0) return { ...base, why: 'Net yatırım harcaması satırı artıda: duran varlık satışı alımdan fazla görünüyor. Gerçek yatırım harcaması bilinmediği için serbest nakit akışı hesaplanamıyor.' };
   const flows = h.p.filter(p => p.endsWith('/12')).map(p => ({ ocf: v('ocf', p), capex: v('capex', p), k: p === annual ? infl : h.fm ? null : m.cpi?.to?.[p] }));   // h.fm: another year-end, whose earlier CPI is not in the file
-  return { ...base, ocf, capex, fcfReported: ocf + capex, fcf3: window.Valuation.meanCashFlow(flows), netDebt: sd + ld - cash, invest: v('shortInvestments', last), minority, sd, ld, cash };
+  return { ...base, ocf, capex, fcfReported: ocf + capex, fcf3: window.Valuation.meanCashFlow(flows), netDebt: sd + ld - cash, investKnown: has(v('shortInvestments', last)), minority, sd, ld, cash };
 }
 function valuationHtml(r) {
   // The list keeps only a few statement lines; the inputs come with the stock file.
@@ -2684,8 +2684,7 @@ function valuationHtml(r) {
       <tr><td class="l">İşletme nakit akışı ${esc(x.annual)}</td><td class="num">${N1.format(x.ocf)}</td><td class="l">mali tablo</td></tr>
       <tr><td class="l">Yatırım harcaması ${esc(x.annual)}</td><td class="num">${N1.format(x.capex)}</td><td class="l">mali tablo</td></tr>
       <tr><td class="l">Serbest nakit akışı (fark)</td><td class="num">${N1.format(x.fcfReported)}</td><td class="l">hesap</td></tr>
-      <tr><td class="l">Net borç ${esc(x.last)} (finansal borç − nakit)</td><td class="num">${N1.format(x.netDebt)}</td><td class="l">mali tablo</td></tr>
-      ${x.invest > 0 ? `<tr><td class="l">Kısa vadeli finansal yatırımlar ${esc(x.last)} (net borçtan düşülmedi)</td><td class="num">${N1.format(x.invest)}</td><td class="l">mali tablo</td></tr>` : ''}
+      <tr><td class="l">Net borç ${esc(x.last)} (finansal borç − nakit${x.investKnown ? ' ve kısa vadeli finansal yatırımlar' : '; kısa vadeli finansal yatırımlar bilinmiyor'})</td><td class="num">${N1.format(x.netDebt)}</td><td class="l">mali tablo</td></tr>
       ${x.minority > 0 ? `<tr><td class="l">Bağlı şirketlerdeki dış ortakların payı ${esc(x.last)}</td><td class="num">${N1.format(x.minority)}</td><td class="l">mali tablo</td></tr>` : ''}
       <tr><td class="l">Pay sayısı (${has(r.sh) ? 'bütün pay grupları' : 'piyasa değeri / fiyat'})</td><td class="num">${N1.format(x.shares)} mn</td><td class="l">piyasa</td></tr></tbody></table></div>
       <p class="note">${esc(x.annual)} tutarları şirketin yayımladığı gibidir (o yılın sonundaki parayla). ${esc(DATA.meta.cpi.month.split('-').reverse().join('.'))} parasına ×${N2.format(x.infl)} ile taşınır (TÜFE, TCMB). Kiralama yükümlülükleri borçta olduğu için serbest nakit akışı, işletme nakit akışı ile yatırım harcamasının farkıdır.${holding ? ' <b>Holding ve GYO\'larda net aktif değeri genellikle daha uygun bir yöntemdir; bu hesap yalnız fikir verir.</b>' : ''}</p>
@@ -2719,10 +2718,7 @@ function renderValuation(r) {
   const mean = has(x.fcf3) ? V.dcf({ ...inp, fcf0: x.fcf3 }) : null;
   const year3 = mean && !mean.error && mean.equity > 0 ? ` Son üç yılın ortalama serbest nakit akışıyla (${N0.format(x.fcf3)} mn TL) aynı varsayımlar ${N2.format(mean.perShare)} TL verir.` : has(x.fcf3) ? ` Son üç yılın ortalama serbest nakit akışı (${N0.format(x.fcf3)} mn TL) pay değeri vermiyor.` : '';
   const warn = V.far(res.perShare, x.price) ? `${V_FAR}Değer fiyattan üç kattan fazla uzak ve tek bir yılın nakit akışına dayanıyor; stok ya da alacak hareketi o yılı olağan dışı yapmış olabilir.${year3}</div>` : '';
-  // Bonds, funds and longer deposits stand outside `cash`: what the value would be with them counted (THYAO 390 to 556 TL).
-  const more = x.invest > 0 ? V.dcf({ ...inp, netDebt: x.netDebt - x.invest }) : null;
-  const aside = more && !more.error && has(more.perShare) && more.perShare / res.perShare > 1.05 ? `<p class="note"><b>Kısa vadeli finansal yatırımlar hesaba katılmadı.</b> Mevduat, tahvil ve fon gibi bu varlıklar (${N0.format(x.invest)} mn TL) da borçtan düşülürse aynı varsayımlar pay başına ${N2.format(more.perShare)} TL verir: ${updown(more.perShare)}.</p>` : '';
-  box.innerHTML = `<div class="snap"><div><span>Pay başına değer</span><b>${has(res.perShare) ? N2.format(res.perShare) + ' TL' : '—'}</b></div><div><span>Fiyata göre</span><b>${updown(res.perShare)}</b></div><div><span>Uç değerin payı</span><b>%${N0.format(res.terminalShare * 100)}</b></div><div><span>Firma değeri</span><b>${N0.format(res.ev)} mn TL</b></div></div>${warn}${aside}
+  box.innerHTML = `<div class="snap"><div><span>Pay başına değer</span><b>${has(res.perShare) ? N2.format(res.perShare) + ' TL' : '—'}</b></div><div><span>Fiyata göre</span><b>${updown(res.perShare)}</b></div><div><span>Uç değerin payı</span><b>%${N0.format(res.terminalShare * 100)}</b></div><div><span>Firma değeri</span><b>${N0.format(res.ev)} mn TL</b></div></div>${warn}
     <p class="lead" style="font-size:14px">Ters DCF: bugünkü fiyat, diğer varsayımlar sabitken ilk ${inp.years} yıl boyunca yılda ${ig === null ? '<b>−%50 ile +%100 arasında hiçbir</b>' : `<b>${sPct(ig * 100, 1)}</b>`} reel serbest nakit akışı büyümesi ima ediyor.${ig === null ? ' Bu varsayımlarla fiyat açıklanamıyor.' : ''}</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Tablo: duyarlılık"><table class="ledger"><thead><tr><th class="l">İskonto \\ uç büyüme</th>${gs.map(g => `<th>%${N1.format(g * 100)}</th>`).join('')}</tr></thead><tbody>${grid.map((row, i) => `<tr><td class="l">%${N1.format(ws[i] * 100)}</td>${row.map(c => `<td class="num">${has(c) ? N2.format(c) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="note">Tablo: pay başına değer (TL). Uç değerin payı yüksekse sonuç büyük ölçüde uzak gelecek varsayımına bağlıdır.</p>`;
@@ -2967,7 +2963,7 @@ function derive(r) {
   const lastFive = YEARS.slice(1).map(y => at(r, 'netIncome', y));
   d.streak = lastFive.every(v => has(v) && v > 0);
   if (r.h && r.h.g === 'XI_29') {
-    const [cash, sd, ld] = ['cash', 'shortDebt', 'longDebt'].map(f => at(r, f, d.last));
+    const [money, inv, sd, ld] = ['cash', 'shortInvestments', 'shortDebt', 'longDebt'].map(f => at(r, f, d.last)), cash = window.Valuation.liquid(money, inv);
     if (has(cash) && has(sd) && has(ld)) d.netCash = cash - sd - ld > 0;
   }
   const eq = at(r, 'equity', d.last), as = at(r, 'assets', d.last);
@@ -3106,7 +3102,7 @@ function syncHash() {
 function pickTab(k) { wantTab = ''; state.tab = k; showTab(); syncHash(); }
 
 const FIELDS = [
-  ['assets', 'Toplam varlıklar'], ['currentAssets', 'Dönen varlıklar'], ['noncurrentAssets', 'Duran varlıklar'], ['cash', 'Nakit ve benzerleri'],
+  ['assets', 'Toplam varlıklar'], ['currentAssets', 'Dönen varlıklar'], ['noncurrentAssets', 'Duran varlıklar'], ['cash', 'Nakit ve benzerleri'], ['shortInvestments', 'Kısa vadeli finansal yatırımlar'],
   ['loans', 'Krediler'], ['deposits', 'Mevduat'],
   ['currentLiabilities', 'Kısa vadeli yükümlülükler'], ['noncurrentLiabilities', 'Uzun vadeli yükümlülükler'],
   ['shortDebt', 'Kısa vadeli finansal borç'], ['longDebt', 'Uzun vadeli finansal borç'],
@@ -3123,7 +3119,7 @@ function derivedRows(h) {
   const cash = col('cash'), sd = col('shortDebt'), ld = col('longDebt'), ni = col('netIncome'), rev = col('revenue'), eq = col('equity'), own = h.p.map((_, i) => window.Valuation.owners(eq[i], h.v.parentEquity?.[i], ni[i], h.v.groupNetIncome?.[i]).own), as = col('assets');
   const all = (...xs) => xs.every(has);
   const out = [
-    ['Net borç', h.p.map((_, i) => all(cash[i], sd[i], ld[i]) ? sd[i] + ld[i] - cash[i] : null), money],
+    ['Net borç', h.p.map((_, i) => all(cash[i], sd[i], ld[i]) ? sd[i] + ld[i] - window.Valuation.liquid(cash[i], h.v.shortInvestments?.[i]) : null), money],
     ['Net kâr marjı', h.p.map((_, i) => all(ni[i], rev[i]) && rev[i] > 0 ? ni[i] / rev[i] * 100 : null), pct],
     ['Özkaynak / varlık', h.p.map((_, i) => all(eq[i], as[i]) && as[i] > 0 ? eq[i] / as[i] * 100 : null), pct],
     ['Özkaynak kârlılığı (yıl sonu)', h.p.map((p, i) => p.endsWith('/12') && all(ni[i], own[i]) && own[i] > 0 ? ni[i] / own[i] * 100 : null), pct],
@@ -3974,16 +3970,13 @@ function scoreHtml(r) {
     const f = sc.f, z = sc.z, lev = sc.lev || {}, m = sc.magic || {};
     const fBand = !f ? '' : f.n < 9 ? pill('', `${f.n} ölçüt değerlendirildi`) : f.score >= 8 ? pill('good', '▲ Güçlü (8–9)') : f.score <= 1 ? pill('bad', '▼ Zayıf (0–1)') : pill('', '● Orta');
     const zBand = !z ? '' : z.zone === 'safe' ? pill('good', '✓ Güvenli bölge') : z.zone === 'grey' ? pill('mid', '● Gri bölge') : pill('bad', '✗ Sıkıntı bölgesi');
-    const levWord = v => v <= 0 ? 'net nakit' : v > 4 ? 'yüksek' : v > 2.5 ? 'orta' : 'düşük';
-    let levBand = !has(lev.ratio) ? (has(lev.netDebt) && lev.netDebt <= 0 ? pill('good', '✓ Net nakit') : '') : lev.ratio <= 0 ? pill('good', '✓ Net nakit') : lev.ratio > 4 ? pill('bad', '▲ Yüksek') : lev.ratio > 2.5 ? pill('mid', '● Orta') : pill('good', '✓ Düşük');
-    // Bonds, funds and longer deposits can cover most of the borrowing (BOBET 7.22 to 1.31): the band alone would mislead.
-    if (has(lev.ratioAfter) && levWord(lev.ratio) !== levWord(lev.ratioAfter) && lev.ratio > 0) levBand += ' ' + pill('', `yatırımlar düşülünce ${levWord(lev.ratioAfter)}`);
+    const levBand = !has(lev.ratio) ? (has(lev.netDebt) && lev.netDebt <= 0 ? pill('good', '✓ Net nakit') : '') : lev.ratio <= 0 ? pill('good', '✓ Net nakit') : lev.ratio > 4 ? pill('bad', '▲ Yüksek') : lev.ratio > 2.5 ? pill('mid', '● Orta') : pill('good', '✓ Düşük');
     html += `<div class="tiles">
       ${tile('Piotroski F-Skor', f ? `${f.score} / ${f.n}` : '—', fBand, 'Dokuz ölçütte finansal güç')}
       ${tile("Altman Z''", z ? N2.format(z.z) : '—', zBand, '2,60 üstü güvenli, 1,10 altı sıkıntı')}
-      ${tile('Net borç / FAVÖK', has(lev.ratio) ? N2.format(lev.ratio) + '×' : '—', levBand, 'FAVÖK = brüt kâr − faaliyet giderleri + amortisman; bantlar gayriresmî pratik kuraldır' + (has(lev.investments) ? `. Kısa vadeli finansal yatırımlar (${N0.format(lev.investments)} mn TL) düşülmedi${has(lev.ratioAfter) ? `; düşülürse ${N2.format(lev.ratioAfter)}×` : ''}` : ''))}
+      ${tile('Net borç / FAVÖK', has(lev.ratio) ? N2.format(lev.ratio) + '×' : '—', levBand, 'FAVÖK = brüt kâr − faaliyet giderleri + amortisman; bantlar gayriresmî pratik kuraldır' + (has(lev.investments) ? `. Borçtan nakitle birlikte kısa vadeli finansal yatırımlar da düşüldü (${N0.format(lev.investments)} mn TL)` : lev.investUnknown ? '. Kısa vadeli finansal yatırımlar okunamadı; yalnızca nakit düşüldü' : ''))}
       ${tile('Greenblatt sırası', m.rank ? `${m.rank} / ${m.of}` : '—', m.rank ? pill(m.rank <= m.of * 0.2 ? 'good' : '', m.rank <= m.of * 0.2 ? '▲ İlk %20' : `İlk %${Math.ceil(m.rank / m.of * 100)}`) : '', 'Kazanç verimi + sermaye getirisi')}
-      ${tile('ROIC', has(sc.roic) ? pct100(sc.roic) : '—', sc.roic != null && sc.roic > 0.15 ? pill('good', '▲ Yüksek getiri') : '', sc.roicTax === 'statutory' ? 'NOPAT / yatırılan sermaye; vergi oranı okunamadığı için %25 yasal oran kullanıldı' : 'NOPAT / yatırılan sermaye (özkaynak + finansal borç − nakit)')}
+      ${tile('ROIC', has(sc.roic) ? pct100(sc.roic) : '—', sc.roic != null && sc.roic > 0.15 ? pill('good', '▲ Yüksek getiri') : '', sc.roicTax === 'statutory' ? 'NOPAT / yatırılan sermaye; vergi oranı okunamadığı için %25 yasal oran kullanıldı' : 'NOPAT / yatırılan sermaye (özkaynak + finansal borç − nakit ve kısa vadeli finansal yatırımlar)')}
       ${tile('Serbest nakit akışı verimi', has(sc.fcfYield) ? pct100(sc.fcfYield) : '—', '', sc.stretched ? 'Yıllığa çevrilmiş serbest nakit akışı ÷ (güncel piyasa değeri + dış ortakların payı); karşılaştırılabilir ara dönem olmadığı için son 12 ay hesaplanamadı' : (sc.months === 12 ? periodLabel(sc.year) + ' yılının' : 'Son 12 ayın') + ' işletme nakdi − yatırım harcaması ÷ (güncel piyasa değeri + dış ortakların payı)')}
     </div>`;
     if (has(sc.assetSales)) html += `<p class="note">Serbest nakit akışı verimi boş: net yatırım harcaması satırı ${sc.months === 12 ? periodLabel(sc.year) + ' yılında' : 'son 12 ayda'} ${N1.format(sc.assetSales)} mn TL artıda; duran varlık satışı alımdan fazla görünüyor. Kaynak yalnızca farkı verdiği için gerçek yatırım harcaması bilinmiyor.</p>`;
@@ -3999,7 +3992,7 @@ function scoreHtml(r) {
     html += `<h3>Değerleme</h3>${valuationTable(sc)}`;
     if (has(m.yield) || has(m.roc)) html += `<div class="snap" style="margin-top:12px"><div><span>Kazanç verimi (FVÖK / firma değeri)</span><b>${has(m.yield) ? pct100(m.yield) : '—'}</b><br><small>sıra ${m.yieldRank ?? '—'} / ${m.of ?? '—'}</small></div><div><span>Sermaye getirisi (FVÖK / yatırılan sermaye)</span><b>${has(m.roc) ? pct100(m.roc) : '—'}</b><br><small>sıra ${m.rocRank ?? '—'} / ${m.of ?? '—'}</small></div><div><span>Brüt kârlılık (brüt kâr / varlık)</span><b>${has(sc.grossProfitability) ? pct100(sc.grossProfitability) : '—'}</b></div></div>`;
     if (m.thin) html += '<p class="note">Şirketin işletme sermayesi ve sabit varlıkları, toplam varlıklarının yüzde birinden az. Kâr, menkul kıymet, imtiyaz hakkı ya da yazılım gibi başka varlıklardan geldiği için sermaye getirisi anlamlı değildir; oran ve Greenblatt sırası verilmez.</p>';
-    if (m.netCash) html += '<p class="note">Şirketin nakdi, borcu düşülünce piyasa değerinin dörtte üçünden fazla. Firma değeri çok küçük ya da eksi kaldığı için kazanç verimi anlamlı değildir; oran ve Greenblatt sırası verilmez.</p>';
+    if (m.netCash) html += '<p class="note">Şirketin nakdi ve kısa vadeli yatırımları, borcu düşülünce piyasa değerinin dörtte üçünden fazla. Firma değeri çok küçük ya da eksi kaldığı için kazanç verimi anlamlı değildir; oran ve Greenblatt sırası verilmez.</p>';
     html += `<p class="note">Sektör medyanı, aynı sektördeki en az 5 şirketin pozitif çarpanlarından hesaplanır. Kazanç verimi ve serbest nakit akışı veriminde pay son tablo döneminin, payda güncel piyasa değerinin parasıyladır.</p>`;
   } else if (sc.t === 'bank' || sc.t === 'financial') {
     const b = sc.bank || sc.fin || {};

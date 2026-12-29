@@ -546,6 +546,14 @@ def outside_owners(values):
 MIN_EV_SHARE = 0.25
 
 
+def liquid(values):
+    """Cash and the short-term financial investments beside it (deposits over three months, bonds, funds): what net debt,
+    enterprise value and invested capital leave out. Until scorecard@14 only `cash` was: THYAO's 229 billion TL of investments
+    stood nowhere. Cash alone where the line was not read (seven issuers with another financial year); None without cash."""
+    cash, invested = values.get('cash'), values.get('shortInvestments')
+    return None if not _num(cash) else cash + (invested if _num(invested) else 0)
+
+
 def usable_ev(ev, owners_value):
     """`ev` when it can be divided by, else None (also when negative or unknown)."""
     return ev if _num(ev) and _num(owners_value) and owners_value > 0 and ev >= MIN_EV_SHARE * owners_value else None
@@ -555,13 +563,14 @@ MIN_CAPITAL_SHARE = 0.01
 
 
 def tangible_capital(values):
-    """Greenblatt's capital: net working capital without cash and short debt, not below zero, plus fixed assets. None when
+    """Greenblatt's capital: net working capital without cash, short-term investments and short debt, not below zero, plus fixed assets. None when
     a line is missing, and when it is under 1% of total assets: the business then runs on something else (ESCOM's
     securities, BASGZ's gas concession) and EBIT over a few million means nothing (ESCOM 43,499%, first of 448)."""
     parts = [values.get(k) for k in ('currentAssets', 'cash', 'currentLiabilities', 'shortDebt', 'ppe', 'assets')]
     if not all(_num(v) for v in parts):
         return None
-    current, cash, owed, loans, ppe, assets = parts
+    current, _, owed, loans, ppe, assets = parts
+    cash = liquid(values)
     capital = max(current - cash - owed + loans, 0) + ppe
     return capital if assets > 0 and capital >= MIN_CAPITAL_SHARE * assets else None
 
