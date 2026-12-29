@@ -5,7 +5,8 @@ weekly simple returns are built for every company, in TL and in US dollars
 (USDTRY from benchmarks.json), plus BIST 100 and the weekly USD/TRY change (`fx`). Risk-free rates come from FRED:
 the US 3-month Treasury yield (DGS3MO) for the dollar view and the OECD
 Turkish immediate interbank rate (IRSTCI01TRM156N, monthly) for the TL view.
-If FRED cannot be reached the rates are left empty and the page asks the
+Each rate also carries its value in every week of the matrix, so that the Sharpe ratios use the average of the weeks
+they cover. If FRED cannot be reached the rates are left empty and the page asks the
 reader to enter one. The optimisation itself runs in the browser.
 """
 import csv
@@ -42,10 +43,20 @@ def fred_rows(series, attempts=3):
     return out
 
 
-def fred(series):
-    """The newest observation, or None."""
+def fred(series, weeks=()):
+    """The newest observation and `w`, the rate known in each of `weeks` (the last observation up to that week's Friday;
+    None before the first). A return of three years is judged against the rate of those years, not today's: the TL rate
+    fell from 47% to 34.5% in that time. None when the series cannot be read."""
     rows = fred_rows(series)
-    return {'value': rows[-1][1], 'date': rows[-1][0].isoformat(), 'series': series} if rows else None
+    if not rows:
+        return None
+    by_week, i, seen = [], 0, None
+    for w in weeks:
+        friday = EPOCH + timedelta(days=w * 7 + 1)
+        while i < len(rows) and rows[i][0] <= friday:
+            seen, i = rows[i][1], i + 1
+        by_week.append(seen)
+    return {'value': rows[-1][1], 'date': rows[-1][0].isoformat(), 'series': series, **({'w': by_week} if by_week else {})}
 
 
 MACRO = {'brent': ('DCOILBRENTEU', 'pct'), 'vix': ('VIXCLS', 'diff'), 'us10y': ('DGS10', 'diff')}
@@ -123,7 +134,7 @@ def build(prices, bench):
     # label each week by its Friday
     return {**tr,'dates': [(EPOCH + timedelta(days=w * 7 + 1)).isoformat() for w in weeks[1:]], 'tl': out_tl, 'usd': out_usd, 'fx': fxr,
             'bench': {'tl': b_tl, 'usd': b_usd, 'label': 'BIST 100'},
-            'rf': {'usd': fred('DGS3MO'), 'tl': fred('IRSTCI01TRM156N')},
+            'rf': {'usd': fred('DGS3MO', weeks[1:]), 'tl': fred('IRSTCI01TRM156N', weeks[1:])},
             'macro': {**macro_weekly(weeks, wk), **({'policy': policy} if policy else {})},
             'macroSources': {**{k: f'FRED {v[0]} ({"haftalık % değişim" if v[1] == "pct" else "haftalık puan değişimi"})' for k, v in MACRO.items()},
                              **({'policy': 'TCMB EVDS TP.APIFON4 (ağırlıklı ortalama fonlama maliyeti, haftalık puan değişimi)'} if policy else {})}}

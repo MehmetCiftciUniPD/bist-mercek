@@ -11,7 +11,13 @@ its publication day:
            (left out of the hit rate);
 - 'süre'   neither within the horizon (10 trading days for short-term ideas,
            30 for medium-term ones); result is the close on the last day;
-- 'açık'   the horizon has not passed yet.
+- 'açık'   the horizon has not passed yet;
+- 'alınamadı' the price never came back to the reference within the horizon, so nobody could deal
+           at it (TKNSA 2026-11-30: reference 10.53, locked limit-up at 11.58 all day). Until
+           2026-12-29 such ideas counted as targets reached. Left out of the hit rate.
+The watch starts on the day the reference is dealt. When that day opens beyond the reference and also
+touches the target, the order of the two is unknown: 'belirsiz'. An idea whose reference is the closing
+price of its own publication day was written after that session and is watched from the next one.
 Results are in % from the reference price, without costs. An idea whose
 reference price is more than 15% from that day's close is skipped as a likely
 misread or unadjusted price. When the broker's own report closes an idea
@@ -32,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'broker-scorecard.json'
 CHART = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?range=6mo&interval=1d'
+METHOD = 'broker-scorecard@3'
 ISTANBUL = timezone(timedelta(hours=3))
 HORIZON = {'kısa': 10, 'orta': 30, 'uzun': 60}
 
@@ -51,7 +58,7 @@ def daily(code):
             rows = []
             for t, o, h, l, c in zip(result['timestamp'], q['open'], q['high'], q['low'], q['close']):
                 if None not in (h, l, c):
-                    rows.append((datetime.fromtimestamp(t, ISTANBUL).strftime('%Y-%m-%d'), h, l, c, o))
+                    rows.append((datetime.fromtimestamp(t, ISTANBUL).strftime('%Y-%m-%d'), *(round(v, 4) if v is not None else None for v in (h, l, c, o))))   # float32: a low of 73.80000305 is 73.8
             time.sleep(0.3)
             return rows
         except (OSError, KeyError, IndexError, TypeError, ValueError):
@@ -89,12 +96,26 @@ def judge(idea, bars, today):
         return {'outcome': 'açık', 'days': 0}
     if abs(days[0][3] / idea['entry'] - 1) > 0.15:
         return {'outcome': 'geçersiz'}
+    before = [b for b in bars if b[0] < idea['date']]
+    if days[0][0] == idea['date'] and abs(days[0][3] - idea['entry']) < 0.005 and before and abs(before[-1][3] - idea['entry']) >= 0.005:
+        days = days[1:]
+        if not days:
+            return {'outcome': 'açık', 'days': 0}
     limit = HORIZON.get(idea['horizon'], 10)
     sign = 1 if up else -1
     pct = lambda price: round((price / idea['entry'] - 1) * 100 * sign, 2)
+    held = False
     for n, (d, high, low, close, *more) in enumerate(days[:limit], start=1):
+        first = more[0] if more and more[0] else None
+        if not held:
+            if low > idea['entry'] if up else high < idea['entry']:
+                continue                       # the reference was not dealt today
+            held = True
+            beyond = first and (first > idea['entry'] if up else first < idea['entry'])
+            if beyond and (high >= idea['target'] if up else low <= idea['target']):
+                return {'outcome': 'belirsiz', 'days': n, 'end': d}
+            first = None
         # A later day that opens beyond a level is dealt at the open: a stop at 10 with an opening at 9 loses to 9.
-        first = more[0] if more and more[0] and n > 1 else None
         if first and (first <= idea['stop'] if up else first >= idea['stop']):
             return {'outcome': 'stop', 'days': n, 'end': d, 'result': pct(first)}
         if first and (first >= idea['target'] if up else first <= idea['target']):
@@ -107,6 +128,8 @@ def judge(idea, bars, today):
             return {'outcome': 'stop', 'days': n, 'end': d, 'result': pct(idea['stop'])}
         if hit_target:
             return {'outcome': 'hedef', 'days': n, 'end': d, 'result': pct(idea['target'])}
+    if not held:
+        return {'outcome': 'alınamadı', 'days': limit, 'end': days[limit - 1][0]} if len(days) >= limit else {'outcome': 'açık', 'days': len(days), 'waiting': True}
     if len(days) >= limit:
         d, close = days[limit - 1][0], days[limit - 1][3]
         return {'outcome': 'süre', 'days': limit, 'end': d, 'result': pct(close)}
@@ -140,6 +163,10 @@ def main():
             x.setdefault('own', {k: x.get(k) for k in ('outcome', 'result', 'end')})
             for k in ('by', 'outcome', 'result', 'end', 'days'):
                 x.pop(k, None)
+    if old.get('methodologyVersion') != METHOD:      # a new rule: every idea is judged again
+        for x in ideas.values():
+            for k in ('outcome', 'result', 'end', 'days', 'waiting'):
+                x.pop(k, None)
     today = datetime.now(ISTANBUL).strftime('%Y-%m-%d')
     todo = sorted({x['code'] for x in ideas.values() if x.get('outcome') in (None, 'açık')})
     bars = {}
@@ -149,6 +176,8 @@ def main():
             bars[code] = rows
     for idea in ideas.values():
         if idea.get('outcome') in (None, 'açık') and idea['code'] in bars:
+            idea.pop('waiting', None)
+            idea.pop('result', None)
             idea.update(judge(idea, bars[idea['code']], today))
     cutoff = (datetime.now(ISTANBUL) - timedelta(days=365)).strftime('%Y-%m-%d')
     ideas = {k: v for k, v in ideas.items() if v['date'] >= cutoff}
@@ -156,7 +185,7 @@ def main():
     for x in ideas.values():
         if x.get('outcome') in (None, 'geçersiz'):
             continue
-        b = brokers.setdefault(x['broker'], {'n': 0, 'hedef': 0, 'stop': 0, 'süre': 0, 'açık': 0, 'belirsiz': 0, 'results': [], 'days': []})
+        b = brokers.setdefault(x['broker'], {'n': 0, 'hedef': 0, 'stop': 0, 'süre': 0, 'açık': 0, 'belirsiz': 0, 'alınamadı': 0, 'results': [], 'days': []})
         b['n'] += 1
         b[x['outcome']] += 1
         if x['outcome'] in ('hedef', 'stop', 'süre') and x.get('result') is not None:
@@ -169,7 +198,7 @@ def main():
         b['avg'] = round(sum(b['results']) / len(b['results']), 2) if b['results'] else None
         b['avgDays'] = round(sum(b['days']) / len(b['days']), 1) if b['days'] else None
         del b['results'], b['days']
-    meta = contract.envelope('BIST', as_of=datetime.now(ISTANBUL).date(), sources=['Aracı kurum fikirleri (Paratic, Foreks)', 'Yahoo Finance günlük fiyat'], coverage={'brokers': len(brokers), 'ideas': len(ideas)}, validation='passed', methodology='broker-scorecard@2', limitations=['Yalnızca giriş, hedef ve stop seviyesi verilen fikirler; sonuç günün en yüksek ve en düşük fiyatıyla ölçülür; kurumun kendi kapanış kaydı karneye girmez.'])
+    meta = contract.envelope('BIST', as_of=datetime.now(ISTANBUL).date(), sources=['Aracı kurum fikirleri (Paratic, Foreks)', 'Yahoo Finance günlük fiyat'], coverage={'brokers': len(brokers), 'ideas': len(ideas)}, validation='passed', methodology=METHOD, limitations=['Yalnızca giriş, hedef ve stop seviyesi verilen fikirler; sonuç günün en yüksek ve en düşük fiyatıyla ölçülür; referans fiyatından hiç işlem görmeyen fikir sayılmaz; kurumun kendi kapanış kaydı karneye girmez.'])
     OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'source': 'Yahoo Finance günlük fiyatlar',
                                'brokers': dict(sorted(brokers.items(), key=lambda kv: -kv[1]['n'])), 'ideas': ideas},
                               ensure_ascii=False, indent=1) + '\n')

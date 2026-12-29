@@ -58,4 +58,7 @@ def test_buyback_programme_notices(research):
     assert b.ceiling('azami fiyatın 1 TL nominal değerli pay için') is None                               # PRKME
     only = lambda s, r=None: b.programme_only({'kind': 'islem', 'summary': s, 'ratio': r})
     assert only('Pay Geri Alım Programının Sonlandırılması') and only('Pay Geri Alım Programı Başlatılması') and only('Payların Elden Çıkarılması', 0.1)
+    assert only('Pay Geri Alım Programının Tamamlanması') and only('Payların Geri Alım Programı Hk.') and only('Geri Alım Programının Süresinin Dolması Hk.')
+    assert only('Azami Pay Geri Alım Fiyatının 2026 İlk 9 Aylık Finansal Sonuçlarına Göre Güncellenmesi')
+    assert not only('Payların Geri Alınmasına İlişkin Bildirim') and not only('19.10.2026 Tarihli Pay Geri Alım İşlemleri Hk.')
     assert not only('25.12.2026 Tarihli Pay Geri Alım İşlemleri') and not only('Program Başlatılması ve Pay Geri Alım İşlemi', 0.4)

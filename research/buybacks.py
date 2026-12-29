@@ -40,7 +40,7 @@ CAP = re.compile(r'(?:azami|en\s+fazla|üst\s+sınır\w*|maksimum)[^.]{0,80}?([0
 CAP_FIELD = re.compile(r'Azami\)?\s+Pay\s+Miktarı\s+\(Nominal\s+TL\)\s*:?\s*([0-9][0-9.]*(?:,[0-9]+)?)')
 CAP_RAISED = re.compile(r'toplam(?:da)?\s+([0-9]{1,3}(?:\.[0-9]{3})+)[^.%]{0,60}?(?:yükselt|artır|çıkar)', re.I)
 # A notice about the programme itself, not a purchase; counts as one only when it also names a share bought.
-PROGRAMME_ONLY = re.compile(r'program[^.]{0,60}?(?:başlat|sonland|karar|artır|ilave|revize|güncelle)|(?:fiyat|sayı|miktar)\w*[^.]{0,40}?(?:artır|güncelle)|yönetim\s+kurulu\s+karar', re.I)
+PROGRAMME_ONLY = re.compile(r'program[^.]{0,60}?(?:başlat|sonland|tamamlan|süresi|karar|artır|ilave|revize|güncelle|hk\b|hakkında)|(?:fiyat|sayı|miktar)\w*[^.]{0,80}?(?:artır|güncelle)|yönetim\s+kurulu\s+karar', re.I)
 CACHE = None
 
 

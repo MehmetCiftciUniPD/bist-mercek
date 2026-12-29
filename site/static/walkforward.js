@@ -14,7 +14,7 @@
     const out = {};
     let prev = null;
     for (let t0 = est; t0 < T; t0 += hold) {
-      const W = fit(X.slice(t0 - est, t0));
+      const W = fit(X.slice(t0 - est, t0), t0 - est);      // and where that window starts, for the rate of its weeks
       for (const [m, w] of Object.entries(W)) {
         const o = out[m] || (out[m] = { returns: [], turnover: [], drift: null });
         const from = o.drift || w.map(() => 0);
@@ -56,7 +56,7 @@
   const needed = ({ est = 52, hold = 4 } = {}) => est + hold - 1 + MIN_WEEKS;
   function schedule(X, fit, k, { est = 52, hold = 4, cost = 0.002 } = {}) {
     if (X.length < needed({ est, hold })) return null;
-    const res = run(X.slice(k), fit, { est, hold, cost });
+    const res = run(X.slice(k), (Xe, from) => fit(Xe, from + k), { est, hold, cost });
     const cut = hold - 1 - k;
     for (const o of Object.values(res.methods)) {
       o.returns = o.returns.slice(cut);
@@ -86,7 +86,10 @@
   // the whole period in view made in the very weeks the test above is scored on, by the same formula.
   const fixed = (X, w, weeks, rf = 0) => stats(X.slice(-weeks).map(row => row.reduce((s, x, i) => s + x * w[i], 0)), rf);
 
-  const api = { run, stats, schedule, combine, needed, fixed };
+  // The average yearly rate (decimal) of the weeks `idx`, from weekly percentages; null when none of them has one.
+  const meanRate = (w, idx) => { const v = (w ? idx.map(t => w[t]) : []).filter(Number.isFinite); return v.length ? v.reduce((a, b) => a + b, 0) / v.length / 100 : null; };
+
+  const api = { meanRate, run, stats, schedule, combine, needed, fixed };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.WalkForward = api;
 })(typeof window !== 'undefined' ? window : globalThis);

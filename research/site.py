@@ -256,6 +256,8 @@ def companies():
     for code, lst in idea_by_code.items():
         for x in lst:
             j = judged.get((x['b'], code, x['d'], x['e']))
+            if j and j.get('waiting') and j.get('outcome') == 'açık':
+                x['w'] = 1                       # the price has not come back to the reference yet
             if j and j.get('outcome') not in (None, 'açık', 'geçersiz'):
                 x['o'] = j['outcome']
                 if j.get('result') is not None:

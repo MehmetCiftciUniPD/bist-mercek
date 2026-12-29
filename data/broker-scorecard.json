@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-29T03:40+03:00",
+ "generatedAt": "2026-12-29T03:52+03:00",
  "asOf": "2026-12-29",
  "sources": [
   "Aracı kurum fikirleri (Paratic, Foreks)",
@@ -12,66 +12,71 @@
   "ideas": 239
  },
  "validationStatus": "passed",
- "methodologyVersion": "broker-scorecard@2",
+ "methodologyVersion": "broker-scorecard@3",
  "limitations": [
-  "Yalnızca giriş, hedef ve stop seviyesi verilen fikirler; sonuç günün en yüksek ve en düşük fiyatıyla ölçülür; kurumun kendi kapanış kaydı karneye girmez."
+  "Yalnızca giriş, hedef ve stop seviyesi verilen fikirler; sonuç günün en yüksek ve en düşük fiyatıyla ölçülür; referans fiyatından hiç işlem görmeyen fikir sayılmaz; kurumun kendi kapanış kaydı karneye girmez."
  ],
  "source": "Yahoo Finance günlük fiyatlar",
  "brokers": {
   "Şeker Yatırım": {
    "n": 75,
-   "hedef": 42,
-   "stop": 25,
+   "hedef": 18,
+   "stop": 26,
    "süre": 0,
-   "açık": 6,
-   "belirsiz": 2,
-   "hit": 62.7,
-   "avg": 0.66,
-   "avgDays": 1.6
+   "açık": 14,
+   "belirsiz": 14,
+   "alınamadı": 3,
+   "hit": 40.9,
+   "avg": -0.44,
+   "avgDays": 1.9
   },
   "Anadolu Yatırım": {
    "n": 46,
-   "hedef": 29,
-   "stop": 14,
-   "süre": 0,
-   "açık": 2,
-   "belirsiz": 1,
-   "hit": 67.4,
-   "avg": 0.97,
-   "avgDays": 1.4
+   "hedef": 8,
+   "stop": 16,
+   "süre": 1,
+   "açık": 11,
+   "belirsiz": 10,
+   "alınamadı": 0,
+   "hit": 32.0,
+   "avg": -0.46,
+   "avgDays": 2.4
   },
   "İş Yatırım": {
    "n": 39,
-   "hedef": 5,
+   "hedef": 4,
    "stop": 27,
    "süre": 2,
    "açık": 0,
-   "belirsiz": 5,
-   "hit": 14.7,
-   "avg": -0.82,
-   "avgDays": 3.2
+   "belirsiz": 6,
+   "alınamadı": 0,
+   "hit": 12.1,
+   "avg": -0.9,
+   "avgDays": 3.3
   },
   "Yapı Kredi Yatırım": {
    "n": 28,
-   "hedef": 9,
-   "stop": 12,
+   "hedef": 6,
+   "stop": 13,
    "süre": 2,
-   "açık": 5,
+   "açık": 6,
    "belirsiz": 0,
-   "hit": 39.1,
-   "avg": -0.65,
-   "avgDays": 3.7
+   "alınamadı": 1,
+   "hit": 28.6,
+   "avg": -1.29,
+   "avgDays": 4.4
   },
   "Phillip Capital": {
    "n": 19,
-   "hedef": 5,
-   "stop": 12,
+   "hedef": 4,
+   "stop": 11,
    "süre": 0,
-   "açık": 2,
-   "belirsiz": 0,
-   "hit": 29.4,
-   "avg": -0.22,
-   "avgDays": 1.7
+   "açık": 3,
+   "belirsiz": 1,
+   "alınamadı": 0,
+   "hit": 26.7,
+   "avg": -0.37,
+   "avgDays": 1.9
   },
   "A1 Capital": {
    "n": 14,
@@ -80,20 +85,22 @@
    "süre": 0,
    "açık": 0,
    "belirsiz": 1,
+   "alınamadı": 0,
    "hit": 38.5,
    "avg": -0.46,
    "avgDays": 1.5
   },
   "Kuveyt Türk Yatırım": {
    "n": 13,
-   "hedef": 7,
+   "hedef": 5,
    "stop": 4,
    "süre": 0,
    "açık": 1,
-   "belirsiz": 1,
-   "hit": 63.6,
-   "avg": 0.1,
-   "avgDays": 2.5
+   "belirsiz": 3,
+   "alınamadı": 0,
+   "hit": 55.6,
+   "avg": -0.55,
+   "avgDays": 2.9
   },
   "İkon Menkul": {
    "n": 4,
@@ -102,6 +109,7 @@
    "süre": 0,
    "açık": 0,
    "belirsiz": 0,
+   "alınamadı": 0,
    "hit": 0.0,
    "avg": -1.9,
    "avgDays": 1.8
@@ -248,10 +256,9 @@
    "horizon": "kısa",
    "url": "https://paratic.com/3-araci-kurumdan-14-hisse-icin-teknik-seviyeler-destek-ve-direncler-aciklandi/",
    "via": "Paratic",
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-11-13",
-   "result": 2.33
+   "end": "2026-11-13"
   },
   "A1 Capital|FROTO|2026-11-16|73.75": {
    "broker": "A1 Capital",
@@ -714,10 +721,9 @@
     "result": 2.5,
     "end": null
    },
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-11-23",
-   "result": 2.54
+   "end": "2026-11-23"
   },
   "Şeker Yatırım|ALARK|2026-11-23|102.7": {
    "broker": "Şeker Yatırım",
@@ -776,10 +782,9 @@
     "result": -2.5,
     "end": null
    },
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-11-23",
-   "result": 2.55
+   "end": "2026-11-23"
   },
   "İş Yatırım|THYAO|2026-11-24|323.5": {
    "broker": "İş Yatırım",
@@ -1209,10 +1214,9 @@
     "result": 1.0,
     "end": null
    },
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-11-26",
-   "result": 2.58
+   "end": "2026-11-26"
   },
   "Şeker Yatırım|SOKM|2026-11-26|40.12": {
    "broker": "Şeker Yatırım",
@@ -1246,10 +1250,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b07ce45a1097b6178f428ba/FRKS/tr/analiz-hisse-onerileri-ve-gunluk-bulten-phillipcapital-26-11-26/",
    "via": "Foreks",
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 2,
-   "end": "2026-11-27",
-   "result": 3.64
+   "end": "2026-11-27"
   },
   "Yapı Kredi Yatırım|TUPRS|2026-11-26|318.0": {
    "broker": "Yapı Kredi Yatırım",
@@ -1262,10 +1265,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b07d0154b1852391446986e/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-tuprs-al-yapi-kredi-yatirim-26-11-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-11-26",
-   "result": 2.83
+   "outcome": "alınamadı",
+   "days": 10,
+   "end": "2026-12-09"
   },
   "Kuveyt Türk Yatırım|CWENE|2026-11-26|17.8": {
    "broker": "Kuveyt Türk Yatırım",
@@ -1278,10 +1280,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b07c23f4b1852391446982b/FRKS/tr/analiz-teknik-bulten-kuveyt-turk-26-11-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-11-26",
-   "result": 2.98
+   "outcome": "belirsiz",
+   "days": 8,
+   "end": "2026-12-07"
   },
   "Şeker Yatırım|CIMSA|2026-11-27|38.12": {
    "broker": "Şeker Yatırım",
@@ -1320,10 +1321,9 @@
     "result": 2.5,
     "end": null
    },
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-11-27",
-   "result": 2.55
+   "end": "2026-11-27"
   },
   "Yapı Kredi Yatırım|KRDMD|2026-11-27|35.3": {
    "broker": "Yapı Kredi Yatırım",
@@ -1368,10 +1368,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b0924cdc573616b1a67b457/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-27-11-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-11-27",
-   "result": 2.36
+   "outcome": "belirsiz",
+   "days": 9,
+   "end": "2026-12-09"
   },
   "Anadolu Yatırım|CWENE|2026-11-27|18.45": {
    "broker": "Anadolu Yatırım",
@@ -1399,10 +1398,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b0924cdc573616b1a67b457/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-27-11-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-11-27",
-   "result": 2.35
+   "outcome": "belirsiz",
+   "days": 2,
+   "end": "2026-11-30"
   },
   "Phillip Capital|TAVHL|2026-11-30|287.75": {
    "broker": "Phillip Capital",
@@ -1494,10 +1492,9 @@
     "result": 2.6,
     "end": null
    },
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-11-30",
-   "result": 2.56
+   "outcome": "alınamadı",
+   "days": 10,
+   "end": "2026-12-11"
   },
   "Şeker Yatırım|ULKER|2026-11-30|64.65": {
    "broker": "Şeker Yatırım",
@@ -1531,8 +1528,8 @@
    "url": "https://www.foreks.com/haber/detay/6b0d1804c9bcba20caa3b9ce/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-30-11-26/",
    "via": "Foreks",
    "outcome": "hedef",
-   "days": 1,
-   "end": "2026-11-30",
+   "days": 8,
+   "end": "2026-12-09",
    "result": 2.37
   },
   "Anadolu Yatırım|OYAKC|2026-11-30|18.52": {
@@ -1562,10 +1559,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b0d1804c9bcba20caa3b9ce/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-30-11-26/",
    "via": "Foreks",
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-11-30",
-   "result": 2.37
+   "end": "2026-11-30"
   },
   "Kuveyt Türk Yatırım|AHGAZ|2026-12-01|43.24": {
    "broker": "Kuveyt Türk Yatırım",
@@ -1578,10 +1574,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b0e583a4b1852391446b87f/FRKS/tr/analiz-teknik-bulten-kuveyt-turk-01-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-12-01",
-   "result": 3.01
+   "end": "2026-12-01"
   },
   "Phillip Capital|KCHOL|2026-12-01|191.0": {
    "broker": "Phillip Capital",
@@ -1705,10 +1700,9 @@
     "result": -2.5,
     "end": null
    },
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-02",
-   "result": 2.54
+   "outcome": "belirsiz",
+   "days": 2,
+   "end": "2026-12-03"
   },
   "Şeker Yatırım|ASELS|2026-12-02|337.5": {
    "broker": "Şeker Yatırım",
@@ -1747,10 +1741,10 @@
     "result": -2.5,
     "end": null
    },
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-02",
-   "result": 2.52
+   "outcome": "stop",
+   "days": 2,
+   "end": "2026-12-03",
+   "result": -2.52
   },
   "Anadolu Yatırım|ASTOR|2026-12-02|161.2": {
    "broker": "Anadolu Yatırım",
@@ -1779,10 +1773,10 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b0fb92795131d72027e74b2/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-02-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-02",
-   "result": 2.32
+   "outcome": "stop",
+   "days": 2,
+   "end": "2026-12-03",
+   "result": -1.96
   },
   "Anadolu Yatırım|GLRMK|2026-12-02|117.4": {
    "broker": "Anadolu Yatırım",
@@ -2203,10 +2197,9 @@
     "result": 2.6,
     "end": null
    },
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-12-08",
-   "result": 2.57
+   "end": "2026-12-08"
   },
   "Yapı Kredi Yatırım|ISDMR|2026-12-08|47.28": {
    "broker": "Yapı Kredi Yatırım",
@@ -2256,10 +2249,9 @@
     "result": -1.1,
     "end": null
    },
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-12-09",
-   "result": 2.57
+   "end": "2026-12-09"
   },
   "Şeker Yatırım|BIMAS|2026-12-09|372.25": {
    "broker": "Şeker Yatırım",
@@ -2330,10 +2322,9 @@
     "result": -2.6,
     "end": null
    },
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-12-07",
-   "result": 2.51
+   "end": "2026-12-07"
   },
   "Kuveyt Türk Yatırım|AHGAZ|2026-12-10|47.04": {
    "broker": "Kuveyt Türk Yatırım",
@@ -2409,10 +2400,9 @@
     "result": 2.5,
     "end": null
    },
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-10",
-   "result": 2.55
+   "outcome": "alınamadı",
+   "days": 10,
+   "end": "2026-12-23"
   },
   "Phillip Capital|MGROS|2026-12-10|394.5": {
    "broker": "Phillip Capital",
@@ -2488,10 +2478,9 @@
     "result": 2.5,
     "end": null
    },
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-11",
-   "result": 2.55
+   "outcome": "alınamadı",
+   "days": 10,
+   "end": "2026-12-24"
   },
   "Yapı Kredi Yatırım|ANSGR|2026-12-11|20.86": {
    "broker": "Yapı Kredi Yatırım",
@@ -2573,10 +2562,10 @@
     "result": -2.5,
     "end": null
    },
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-14",
-   "result": 2.51
+   "outcome": "stop",
+   "days": 3,
+   "end": "2026-12-16",
+   "result": -2.51
   },
   "Şeker Yatırım|KARSN|2026-12-14|6.51": {
    "broker": "Şeker Yatırım",
@@ -2594,10 +2583,9 @@
     "result": -2.6,
     "end": null
    },
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-12-14",
-   "result": 2.61
+   "end": "2026-12-14"
   },
   "Şeker Yatırım|TTKOM|2026-12-14|40.86": {
    "broker": "Şeker Yatırım",
@@ -2631,10 +2619,10 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b1f8d3202cc4f6e734a20c4/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-krdmd-al-yapi-kredi-yatirim-14-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 2,
-   "end": "2026-12-15",
-   "result": 3.81
+   "outcome": "stop",
+   "days": 9,
+   "end": "2026-12-24",
+   "result": -3.87
   },
   "Yapı Kredi Yatırım|EKGYO|2026-12-14|15.2": {
    "broker": "Yapı Kredi Yatırım",
@@ -2663,10 +2651,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b1f8d9d5623134edb2db91d/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-14-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-12-14",
-   "result": 2.32
+   "end": "2026-12-14"
   },
   "Anadolu Yatırım|EKGYO|2026-12-14|15.1": {
    "broker": "Anadolu Yatırım",
@@ -2679,10 +2666,10 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b1f8d9d5623134edb2db91d/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-14-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-14",
-   "result": 2.32
+   "outcome": "stop",
+   "days": 3,
+   "end": "2026-12-16",
+   "result": -1.92
   },
   "Anadolu Yatırım|TAVHL|2026-12-14|287.0": {
    "broker": "Anadolu Yatırım",
@@ -2695,10 +2682,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b1f8d9d5623134edb2db91d/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-14-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-12-14",
-   "result": 2.44
+   "end": "2026-12-14"
   },
   "Anadolu Yatırım|MGROS|2026-12-14|400.25": {
    "broker": "Anadolu Yatırım",
@@ -2711,10 +2697,10 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b1f8d9d5623134edb2db91d/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-14-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-14",
-   "result": 2.37
+   "outcome": "süre",
+   "days": 10,
+   "end": "2026-12-25",
+   "result": 0.81
   },
   "Phillip Capital|CIMSA|2026-12-15|40.22": {
    "broker": "Phillip Capital",
@@ -2769,10 +2755,9 @@
     "result": 2.5,
     "end": null
    },
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-15",
-   "result": 2.51
+   "outcome": "açık",
+   "days": 9,
+   "waiting": true
   },
   "Şeker Yatırım|TRALT|2026-12-15|34.66": {
    "broker": "Şeker Yatırım",
@@ -2806,10 +2791,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b20dceb5623134edb2dc4b7/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-15-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-15",
-   "result": 2.35
+   "outcome": "belirsiz",
+   "days": 2,
+   "end": "2026-12-16"
   },
   "Anadolu Yatırım|BRSAN|2026-12-15|662.0": {
    "broker": "Anadolu Yatırım",
@@ -2822,10 +2806,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b20dceb5623134edb2dc4b7/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-15-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-15",
-   "result": 2.49
+   "outcome": "açık",
+   "days": 9,
+   "waiting": true
   },
   "Anadolu Yatırım|TCELL|2026-12-15|79.0": {
    "broker": "Anadolu Yatırım",
@@ -2996,10 +2979,9 @@
     "result": -0.2,
     "end": null
    },
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-12-16",
-   "result": 2.52
+   "end": "2026-12-16"
   },
   "Şeker Yatırım|AYGAZ|2026-12-17|231.8": {
    "broker": "Şeker Yatırım",
@@ -3017,10 +2999,9 @@
     "result": 2.5,
     "end": null
    },
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-12-17",
-   "result": 2.5
+   "end": "2026-12-17"
   },
   "Şeker Yatırım|CCOLA|2026-12-17|79.45": {
    "broker": "Şeker Yatırım",
@@ -3054,10 +3035,9 @@
     "result": 2.5,
     "end": null
    },
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-12-17",
-   "result": 2.54
+   "end": "2026-12-17"
   },
   "Yapı Kredi Yatırım|PETKM|2026-12-17|14.51": {
    "broker": "Yapı Kredi Yatırım",
@@ -3216,10 +3196,9 @@
     "result": 1.2,
     "end": "2026-12-17"
    },
-   "outcome": "hedef",
+   "outcome": "belirsiz",
    "days": 1,
-   "end": "2026-12-17",
-   "result": 1.86
+   "end": "2026-12-17"
   },
   "İş Yatırım|THYAO|2026-12-17|332.75": {
    "broker": "İş Yatırım",
@@ -3253,10 +3232,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b24cf5702cc4f6e734a521e/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-18-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-18",
-   "result": 2.45
+   "outcome": "belirsiz",
+   "days": 5,
+   "end": "2026-12-24"
   },
   "Anadolu Yatırım|GARAN|2026-12-18|138.0": {
    "broker": "Anadolu Yatırım",
@@ -3269,10 +3247,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b24cf5702cc4f6e734a521e/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-18-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 2,
-   "end": "2026-12-21",
-   "result": 2.39
+   "outcome": "açık",
+   "days": 6,
+   "waiting": true
   },
   "Anadolu Yatırım|ALARK|2026-12-18|104.3": {
    "broker": "Anadolu Yatırım",
@@ -3285,10 +3262,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b24cf5702cc4f6e734a521e/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-18-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-18",
-   "result": 2.59
+   "outcome": "açık",
+   "days": 6,
+   "result": 0.86
   },
   "Anadolu Yatırım|OYAKC|2026-12-18|17.6": {
    "broker": "Anadolu Yatırım",
@@ -3318,8 +3294,8 @@
    "url": "https://www.foreks.com/haber/detay/6b24cc7802cc4f6e734a5206/FRKS/tr/analiz-hisse-onerileri-ve-gunluk-bulten-phillipcapital-18-12-26/",
    "via": "Foreks",
    "outcome": "hedef",
-   "days": 2,
-   "end": "2026-12-21",
+   "days": 5,
+   "end": "2026-12-24",
    "result": 3.55
   },
   "Şeker Yatırım|AKBNK|2026-12-18|57.0": {
@@ -3397,8 +3373,8 @@
    "url": "https://www.foreks.com/haber/detay/6b24d01702cc4f6e734a5226/FRKS/tr/analiz-teknik-analiz-hisse-senedi-onerisi-sise-al-yapi-kredi-yatirim-yapi-kredi-yatirim-18-12-26/",
    "via": "Foreks",
    "outcome": "hedef",
-   "days": 2,
-   "end": "2026-12-21",
+   "days": 4,
+   "end": "2026-12-23",
    "result": 3.29
   },
   "Yapı Kredi Yatırım|SAHOL|2026-12-18|73.85": {
@@ -3469,10 +3445,9 @@
     "result": -0.4,
     "end": null
    },
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-21",
-   "result": 2.5
+   "outcome": "açık",
+   "days": 5,
+   "result": -0.07
   },
   "Şeker Yatırım|KCHOL|2026-12-21|181.1": {
    "broker": "Şeker Yatırım",
@@ -3500,10 +3475,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b28c68b7db2bb6f7a2a7d8b/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-21-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-21",
-   "result": 2.86
+   "outcome": "açık",
+   "days": 5,
+   "waiting": true
   },
   "Anadolu Yatırım|ASTOR|2026-12-21|159.5": {
    "broker": "Anadolu Yatırım",
@@ -3532,10 +3506,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b28c68b7db2bb6f7a2a7d8b/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-21-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-21",
-   "result": 2.53
+   "outcome": "belirsiz",
+   "days": 2,
+   "end": "2026-12-22"
   },
   "Yapı Kredi Yatırım|FROTO|2026-12-21|63.15": {
    "broker": "Yapı Kredi Yatırım",
@@ -3564,10 +3537,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b28c9b07db2bb6f7a2a7d9a/FRKS/tr/analiz-analiz-teknik-analiz-hisse-senedi-onerisi-asels-al-yapi-kredi-yatirim-21-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-21",
-   "result": 1.62
+   "outcome": "açık",
+   "days": 5,
+   "waiting": true
   },
   "Phillip Capital|ENKAI|2026-12-22|80.2": {
    "broker": "Phillip Capital",
@@ -3643,9 +3615,10 @@
     "result": -1.2,
     "end": null
    },
-   "outcome": "açık",
-   "days": 4,
-   "result": -1.45
+   "outcome": "stop",
+   "days": 1,
+   "end": "2026-12-22",
+   "result": -2.51
   },
   "Yapı Kredi Yatırım|VAKBN|2026-12-22|26.74": {
    "broker": "Yapı Kredi Yatırım",
@@ -3878,10 +3851,9 @@
     "result": 2.4,
     "end": null
    },
-   "outcome": "hedef",
-   "days": 2,
-   "end": "2026-12-24",
-   "result": 2.52
+   "outcome": "açık",
+   "days": 3,
+   "waiting": true
   },
   "Şeker Yatırım|ISCTR|2026-12-23|11.23": {
    "broker": "Şeker Yatırım",
@@ -3899,10 +3871,9 @@
     "result": 2.6,
     "end": null
    },
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-23",
-   "result": 2.58
+   "outcome": "açık",
+   "days": 3,
+   "waiting": true
   },
   "Şeker Yatırım|SISE|2026-12-23|30.32": {
    "broker": "Şeker Yatırım",
@@ -3920,10 +3891,9 @@
     "result": 2.5,
     "end": null
    },
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-23",
-   "result": 2.51
+   "outcome": "açık",
+   "days": 3,
+   "waiting": true
   },
   "İş Yatırım|EREGL|2026-12-22|30.36": {
    "broker": "İş Yatırım",
@@ -4010,7 +3980,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 2,
-   "result": 0.45
+   "waiting": true
   },
   "Şeker Yatırım|CCOLA|2026-12-24|76.45": {
    "broker": "Şeker Yatırım",
@@ -4043,10 +4013,9 @@
     "result": 2.5,
     "end": null
    },
-   "outcome": "hedef",
-   "days": 1,
-   "end": "2026-12-24",
-   "result": 2.52
+   "outcome": "açık",
+   "days": 2,
+   "waiting": true
   },
   "Şeker Yatırım|THYAO|2026-12-24|339.0": {
    "broker": "Şeker Yatırım",
@@ -4059,10 +4028,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b2cb9b25623134edb2e1917/FRKS/tr/analiz-teknik-bulten-seker-yatirim-24-12-26/",
    "via": "Foreks",
-   "outcome": "stop",
-   "days": 3,
-   "result": -2.51,
-   "end": "2026-12-28"
+   "outcome": "açık",
+   "days": 2,
+   "result": -0.52
   },
   "Phillip Capital|ASELS|2026-12-25|365.25": {
    "broker": "Phillip Capital",
@@ -4090,10 +4058,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b2e08ed02cc4f6e734a88c2/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-25-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 2,
-   "result": 2.52,
-   "end": "2026-12-28"
+   "outcome": "açık",
+   "days": 1,
+   "result": 1.26
   },
   "Anadolu Yatırım|AKBNK|2026-12-25|58.3": {
    "broker": "Anadolu Yatırım",
@@ -4108,7 +4075,7 @@
    "via": "Foreks",
    "outcome": "açık",
    "days": 1,
-   "result": 1.29
+   "waiting": true
   },
   "Anadolu Yatırım|TAVHL|2026-12-25|279.75": {
    "broker": "Anadolu Yatırım",
@@ -4121,10 +4088,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b2e08ed02cc4f6e734a88c2/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-25-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
+   "outcome": "açık",
    "days": 1,
-   "end": "2026-12-25",
-   "result": 2.23
+   "waiting": true
   },
   "Şeker Yatırım|MAVI|2026-12-25|25.2": {
    "broker": "Şeker Yatırım",
@@ -4173,10 +4139,9 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b2e0a3ff36a95291d7efc0d/FRKS/tr/analiz-teknik-bulten-seker-yatirim-25-12-26/",
    "via": "Foreks",
-   "outcome": "stop",
-   "days": 2,
-   "result": -2.54,
-   "end": "2026-12-28"
+   "outcome": "açık",
+   "days": 1,
+   "result": 0.35
   },
   "İş Yatırım|AGHOL|2026-07-01|34.24": {
    "broker": "İş Yatırım",
@@ -4322,10 +4287,8 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b31fb1102cc4f6e734a90c8/FRKS/tr/analiz-teknik-bulten-seker-yatirim-28-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "result": 2.56,
-   "end": "2026-12-28"
+   "outcome": "açık",
+   "days": 0
   },
   "Şeker Yatırım|HALKB|2026-12-28|38.9": {
    "broker": "Şeker Yatırım",
@@ -4352,10 +4315,8 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b31fb8c5623134edb2e2831/FRKS/tr/analiz-hisse-onerileri-ve-gunluk-bulten-phillipcapital-28-12-26/",
    "via": "Foreks",
-   "outcome": "stop",
-   "days": 1,
-   "result": -1.87,
-   "end": "2026-12-28"
+   "outcome": "açık",
+   "days": 0
   },
   "Yapı Kredi Yatırım|SISE|2026-12-28|31.34": {
    "broker": "Yapı Kredi Yatırım",
@@ -4382,10 +4343,8 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b3203266c2cc20124a97d2e/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-28-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "result": 2.33,
-   "end": "2026-12-28"
+   "outcome": "açık",
+   "days": 0
   },
   "Anadolu Yatırım|SISE|2026-12-28|31.1": {
    "broker": "Anadolu Yatırım",
@@ -4398,10 +4357,8 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b3203266c2cc20124a97d2e/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-28-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "result": 2.25,
-   "end": "2026-12-28"
+   "outcome": "açık",
+   "days": 0
   },
   "Anadolu Yatırım|MPARK|2026-12-28|444.0": {
    "broker": "Anadolu Yatırım",
@@ -4414,10 +4371,8 @@
    "horizon": "kısa",
    "url": "https://www.foreks.com/haber/detay/6b3203266c2cc20124a97d2e/FRKS/tr/analiz-teknik-analiz-bulteni-anadolu-yatirim-28-12-26/",
    "via": "Foreks",
-   "outcome": "hedef",
-   "days": 1,
-   "result": 2.25,
-   "end": "2026-12-28"
+   "outcome": "açık",
+   "days": 0
   }
  }
 }

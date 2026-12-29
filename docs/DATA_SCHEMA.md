@@ -95,7 +95,7 @@ Contract: valid in sidecar `broker-reports.meta.json` · `broker-reports@1` · v
 
 ## `broker-scorecard.json` (116 KB)
 
-Contract: valid · `broker-scorecard@2` · validation `passed` · as of 2026-12-29
+Contract: valid · `broker-scorecard@3` · validation `passed` · as of 2026-12-29
 
 - `schemaVersion`: number
 - `market`: string
@@ -111,7 +111,7 @@ Contract: valid · `broker-scorecard@2` · validation `passed` · as of 2026-12-
 - `source`: string
 - `brokers`: object
   - `<key>` × 8 (e.g. `Şeker Yatırım`): object
-    - `<key>` × 9 (e.g. `n`): number
+    - `<key>` × 10 (e.g. `n`): number
 - `ideas`: object
   - `İş Yatırım|SASA|2026-07-13|2.49`: object
     - `broker`: string
@@ -233,7 +233,6 @@ Contract: valid · `broker-scorecard@2` · validation `passed` · as of 2026-12-
     - `outcome`: string
     - `days`: number
     - `end`: string
-    - `result`: number
   - `A1 Capital|FROTO|2026-11-16|73.75`: object
     - `broker`: string
     - `code`: string
@@ -655,7 +654,6 @@ Contract: valid · `broker-scorecard@2` · validation `passed` · as of 2026-12-
     - `outcome`: string
     - `days`: number
     - `end`: string
-    - `result`: number
   - `Şeker Yatırım|ALARK|2026-11-23|102.7`: object
     - `broker`: string
     - `code`: string
@@ -702,7 +700,6 @@ Contract: valid · `broker-scorecard@2` · validation `passed` · as of 2026-12-
     - `outcome`: string
     - `days`: number
     - `end`: string
-    - `result`: number
   - `İş Yatırım|THYAO|2026-11-24|323.5`: object
     - `broker`: string
     - `code`: string

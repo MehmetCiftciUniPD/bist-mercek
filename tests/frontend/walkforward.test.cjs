@@ -56,5 +56,10 @@ assert.strictEqual(WF.needed(opt), 19);
 assert.strictEqual(WF.schedule(Y.slice(0, 18), () => ({ a: [1, 0] }), 0, opt), null);
 console.log('walkforward tests passed');
 
+// The rate of the weeks covered, and every fit is told where its window starts.
+assert.strictEqual(WF.meanRate([null, 40, 50, 30], [0, 1, 2]), 0.45);
+assert.strictEqual(WF.meanRate(undefined, [0]), null);
+const starts = []; WF.schedule(Array.from({ length: 20 }, () => [0.01, 0]), (Xe, from) => { starts.push(from); return { a: [1, 0] }; }, 1, { est: 4, hold: 3, cost: 0 });
+assert.deepStrictEqual(starts, [1, 4, 7, 10, 13]);
 // Fixed weights are scored on the last weeks by the same formula as the test.
 assert.deepStrictEqual(WF.fixed([[0.5, 0.5], ...X], [1, 0], 10, 0.1), WF.stats(X.map(r => r[0]), 0.1));
