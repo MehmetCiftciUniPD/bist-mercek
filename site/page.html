@@ -3116,10 +3116,11 @@ const FIRST_INCOME = 'revenue';
 let moneyMode = store.get('mercek.money', 'real') === 'filed' ? 'filed' : 'real';   // statement figures: today's money or as filed
 function derivedRows(h) {
   const col = f => h.p.map((_, i) => has(h.v[f]?.[i]) ? h.v[f][i] : null);
-  const cash = col('cash'), sd = col('shortDebt'), ld = col('longDebt'), ni = col('netIncome'), rev = col('revenue'), eq = col('equity'), own = h.p.map((_, i) => window.Valuation.owners(eq[i], h.v.parentEquity?.[i], ni[i], h.v.groupNetIncome?.[i]).own), as = col('assets');
+  const cash = col('cash'), inv = col('shortInvestments'), sd = col('shortDebt'), ld = col('longDebt'), ni = col('netIncome'), rev = col('revenue'), eq = col('equity'), own = h.p.map((_, i) => window.Valuation.owners(eq[i], h.v.parentEquity?.[i], ni[i], h.v.groupNetIncome?.[i]).own), as = col('assets');
   const all = (...xs) => xs.every(has);
   const out = [
-    ['Net borç', h.p.map((_, i) => all(cash[i], sd[i], ld[i]) ? sd[i] + ld[i] - window.Valuation.liquid(cash[i], h.v.shortInvestments?.[i]) : null), money],
+    // A period whose investments were not read is left empty where the company has them in another one: the row would mix two definitions.
+    ['Net borç', h.p.map((_, i) => all(cash[i], sd[i], ld[i]) && (has(inv[i]) || !inv.some(x => x > 0)) ? sd[i] + ld[i] - window.Valuation.liquid(cash[i], inv[i]) : null), money],
     ['Net kâr marjı', h.p.map((_, i) => all(ni[i], rev[i]) && rev[i] > 0 ? ni[i] / rev[i] * 100 : null), pct],
     ['Özkaynak / varlık', h.p.map((_, i) => all(eq[i], as[i]) && as[i] > 0 ? eq[i] / as[i] * 100 : null), pct],
     ['Özkaynak kârlılığı (yıl sonu)', h.p.map((p, i) => p.endsWith('/12') && all(ni[i], own[i]) && own[i] > 0 ? ni[i] / own[i] * 100 : null), pct],
