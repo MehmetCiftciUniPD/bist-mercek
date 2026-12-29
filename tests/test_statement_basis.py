@@ -191,6 +191,20 @@ def test_a_new_line_enters_in_the_stored_columns_money():
     assert history.same_money({}, stored, 0) == 0
 
 
+def test_a_balance_sheet_line_does_not_take_the_income_factor(monkeypatch):
+    """TMSN 2025/9: the source carried the income lines alone to 2026/9 money (1.2973); the investments stay 1,198.01."""
+    import history
+    sheet = {'assets': 26714.85, 'equity': 15000.0, 'currentAssets': 12000.0, 'cash': 144.134}
+    stored = {**sheet, 'revenue': 2449.0, 'grossProfit': 600.0, 'adminExpense': -100.0, 'netIncome': 100.0}
+    fresh = {**sheet, **{f: stored[f] * 1.2973 for f in ('revenue', 'grossProfit', 'adminExpense', 'netIncome')}, 'shortInvestments': 1198.01}
+    book = {'companies': {'TMSN': {'group': 'XI_29', 'periods': ['2025/9'], 'values': {f: [v] for f, v in stored.items()}}}}
+    monkeypatch.setattr(history, 'BATCHES', [['2025/9']])
+    monkeypatch.setattr(history, 'download', lambda *a: '{"value": []}')
+    monkeypatch.setattr(history, 'extract', lambda *a: (fresh,))
+    history.fill_field(book, 'shortInvestments', None, True, 1)
+    assert book['companies']['TMSN']['values']['shortInvestments'] == [1198.01]
+
+
 def test_a_first_filing_without_a_line_reads_zero_only_with_the_table():
     filed = {'grossProfit': 100.0, 'adminExpense': -20.0, 'rdExpense': -5.0}
     assert sb.first_filing(filed, {'marketingExpense': 0})['coreOperating'] == 75.0

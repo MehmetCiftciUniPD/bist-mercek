@@ -105,7 +105,8 @@ def prompt(row, meta):
         parts = [f'{name}={fmt(get(key))}' for key, name in FIELDS if any(num(v) for v in h['v'].get(key, []))]
         cash, sd, ld, ni, rev, eq, assets = (get(f) for f in ('cash', 'shortDebt', 'longDebt', 'netIncome', 'revenue', 'equity', 'assets'))
         if all(num(x) for x in (cash, sd, ld)):
-            parts.append(f'Net borç [hesaplanan]={fmt(sd + ld - cash - (get("shortInvestments") or 0))}')
+            aside = get('shortInvestments')
+            parts.append(f'Net borç [hesaplanan{"" if num(aside) else "; kısa vadeli finansal yatırımlar bilinmiyor, düşülmedi"}]={fmt(sd + ld - cash - (aside or 0))}')
         if num(ni) and num(rev) and rev > 0:
             parts.append(f'Net kâr marjı [hesaplanan]=%{ni / rev * 100:.1f}')
         if num(eq) and num(assets) and assets > 0:

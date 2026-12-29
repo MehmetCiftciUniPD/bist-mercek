@@ -549,7 +549,8 @@ MIN_EV_SHARE = 0.25
 def liquid(values):
     """Cash and the short-term financial investments beside it (deposits over three months, bonds, funds): what net debt,
     enterprise value and invested capital leave out. Until scorecard@14 only `cash` was: THYAO's 229 billion TL of investments
-    stood nowhere. Cash alone where the line was not read (seven issuers with another financial year); None without cash."""
+    stood nowhere. Cash alone where the line is not known (another financial year, or a table of
+    another scope than the KAP report: merge()); None without cash."""
     cash, invested = values.get('cash'), values.get('shortInvestments')
     return None if not _num(cash) else cash + (invested if _num(invested) else 0)
 

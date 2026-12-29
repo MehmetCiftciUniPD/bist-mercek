@@ -264,6 +264,8 @@ def main():
             cash = statement_basis.liquid(now.values)
             net_debt = add(now.shortDebt, now.longDebt, -cash if num(cash) else None)
             card['netDebtEquity'] = r(ratio(net_debt, now.equity))
+            if num(net_debt) and not num(now.shortInvestments):
+                card['investUnknown'] = True   # cash alone was taken off; said on the page (RYGYO: the table is another scope than KAP's)
         if template == 'industrial':
             if before:
                 card['prev'] = previous
@@ -287,8 +289,6 @@ def main():
                            'ratio': r(net_debt / ebitda, 2) if num(net_debt) and num(ebitda) and ebitda > 0 else None}
             if num(now.shortInvestments) and now.shortInvestments > 0:
                 card['lev']['investments'] = r(now.shortInvestments, 1)   # counted with the cash (statement_basis.liquid)
-            elif not num(now.shortInvestments):
-                card['lev']['investUnknown'] = True
             # Greenblatt: EBIT / enterprise value and EBIT / (net working capital + net fixed assets).
             cash = statement_basis.liquid(latest.values)
             latest_debt = add(latest.shortDebt, latest.longDebt, -cash if num(cash) else None)

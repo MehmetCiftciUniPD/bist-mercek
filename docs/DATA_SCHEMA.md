@@ -2396,7 +2396,7 @@ Contract: valid · `run-plan@1` · validation `not_validated` · as of 2026-12-2
   - `noon`: string
   - `saturday`: string
 
-## `scorecard.json` (553 KB)
+## `scorecard.json` (554 KB)
 
 Contract: valid · `scorecard@14` · validation `passed` · as of 2026-12-28
 

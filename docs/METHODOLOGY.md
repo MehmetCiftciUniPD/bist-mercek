@@ -61,10 +61,11 @@ signal; nothing is estimated silently; results that use estimates say how many.
 Net debt is borrowings less cash and short-term financial investments (`statement_basis.liquid`, scorecard@14, 2026-12-29): İş Yatırım's
 line 1AB holds deposits over three months, bonds and funds (THYAO 229 billion TL beside 85 of cash; net debt / EBITDA 6.07 to 4.57). The same sum leaves
 enterprise value (Greenblatt, screens), invested capital (ROIC, `tangible_capital`), the DCF and the "Net nakitte" filter. Long-term financial investments
-stay out. Where the line was not read, cash alone is used and the card says so.
+stay out. Where the line is not known (another
+financial year; or the table covers another scope than the KAP report, so its figure is not taken: seven real-estate trusts such as RYGYO), cash alone is used and the card says so (`investUnknown`).
 
 ROIC (`scorecard.return_on_capital`, industrial template only): EBIT of the last twelve months × (1 − tax) ÷
-(equity + interest-bearing debt − cash). Tax is the same period's (pretax − net income) / pretax, zero for a negative rate; after a loss or
+(equity + net debt as above). Tax is the same period's (pretax − net income) / pretax, zero for a negative rate; after a loss or
 with a rate above 100% it is the statutory 25%, and the page says so. Net income here is the group's, before the outside owners' part, which is not tax.
 
 Return on equity (score card, statements tab, valuation form, factor model) is the parent's net income over the parent's equity

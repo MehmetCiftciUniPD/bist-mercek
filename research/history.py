@@ -24,6 +24,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+import statement_basis
 import statement_store
 import contract
 
@@ -235,12 +236,16 @@ def fill_parent_equity(history, cache, offline):
     return added
 
 
-def same_money(fresh, stored, value):
-    """An income line of a column the source has since carried to another month's money, in the stored column's money: a zero
-    stays zero, another figure is divided by the one factor revenue, gross profit and administration share (MAVI 1.2973)."""
+STOCK_LINES = ('assets', 'equity', 'currentAssets')
+
+
+def same_money(fresh, stored, value, lines=('revenue', 'grossProfit', 'adminExpense')):
+    """A line of a column the source has since carried to another month's money, in the stored column's money: a zero
+    stays zero, another figure is divided by the one factor `lines` share (MAVI's income lines 1.2973). A balance-sheet line
+    needs STOCK_LINES: the source carries the income lines of last year's interim column alone and leaves its balance sheet."""
     if not value:
         return value
-    pairs = [(fresh.get(f), stored.get(f)) for f in ('revenue', 'grossProfit', 'adminExpense')]
+    pairs = [(fresh.get(f), stored.get(f)) for f in lines]
     ratios = [a / b for a, b in pairs if a and b]
     return round(value / ratios[0], 3) if len(ratios) == 3 and max(ratios) - min(ratios) < 1e-3 * abs(ratios[0]) else None
 
@@ -271,7 +276,8 @@ def fill_field(history, field, cache, offline, workers):
                     continue
                 i, column = record['periods'].index(period), record['values'].setdefault(field, [])
                 column.extend([None] * (len(record['periods']) - len(column)))
-                value = same_money(values, {f: v[i] for f, v in record['values'].items() if i < len(v)}, values.get(field))
+                value = same_money(values, {f: v[i] for f, v in record['values'].items() if i < len(v)}, values.get(field),
+                                   *([STOCK_LINES] if field in statement_basis.STOCKS else []))
                 if column[i] is None and value is not None:
                     column[i] = value
                     added.append((code, period))

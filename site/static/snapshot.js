@@ -72,7 +72,7 @@
       fin(q.r?.beta1) && it('Beta', num(q.r.beta1, 2), '', 'BIST 100’e göre, son 1 yıl.'),
       fin(q.r?.maxDD3) && it('3 yılda en büyük düşüş', signed(q.r.maxDD3 * 100), 'down'),
       z && it('Altman Z″', num(z.z, 2), '', '', ZONE[z.zone]),
-      fin(sc.netDebtEquity) && it('Net borç/özkaynak', num(sc.netDebtEquity, 2)),
+      fin(sc.netDebtEquity) && it('Net borç/özkaynak', num(sc.netDebtEquity, 2), '', sc.investUnknown ? 'Yalnızca nakit düşüldü; kısa vadeli finansal yatırımlar okunamadı.' : ''),
     ];
     const st = Array.isArray(r.rep?.first) && r.rep.first[0];
     const dv = (r.ev_dividends || []).filter(x => x && x.decision === 'dağıtım' && x.grossPerShare > 0 && !/düzeltme/i.test(x.summary || ''))
