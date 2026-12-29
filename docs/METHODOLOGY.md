@@ -383,3 +383,9 @@ Yahoo Finance) and, more recently, asks the source itself:
   carry (Sınai endeksi, ABD 10 yıllık getirisi) keep the weekly change from `benchmarks.json`; the strip's note
   and each cell's title say which basis is shown. The sparkline is still the last 26 weekly closes, the value is
   the day's quote when there is one. Brent is TradingView's UKOIL, gold is TVC:GOLD, VIX is TVC:VIX.
+
+## AI company texts (`ai-analyses.py`, `ai_facts.py`)
+Written by a free language model from about ten findings computed here: the newest period against the same period a year earlier, both in
+the newest period's money where the company restates (TMS 29), otherwise nominal and said so. No percentage is given through zero or
+between periods of unknown purchasing power. Every figure of the reply must be one of the findings (same unit, rounding allowed); a reply
+with another figure, or with a percentage in the wrong direction, is not used. The comments themselves are not verified.

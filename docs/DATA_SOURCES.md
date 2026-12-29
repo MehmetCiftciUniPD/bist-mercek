@@ -7,6 +7,7 @@ Every research script, what it reads from outside the repository, which data fil
 | Script | What it does | External hosts | Data files | Run by |
 |---|---|---|---|---|
 | `ai-analyses.py` | Pre-generate Turkish company analyses with a free OpenRouter model. | openrouter.ai | `ai-analyses.json` | analyses: Analizleri üret |
+| `ai_facts.py` | The few computed findings an AI text is written from, and the check of the text's figures against them. | — | — | manual / imported |
 | `bank_enrichment.py` | Reviewed BDDK tables and dipnotes for the 2026/09 bank snapshot. | kap.org.tr, www.borsaistanbul.com, www.halkbank.com.tr, www.kap.org.tr, www.sekeryatirim.com.tr | — | manual / imported |
 | `broker-calls.py` | Weekly trade ideas of brokerages compiled from public news pages. | paratic.com | `broker-calls.json`, `kap-universe.json` | manual / imported |
 | `broker-reports.py` | Brokerage research: recommendations, target prices and analyst consensus. | www.isyatirim.com.tr | `broker-reports.json`, `kap-universe.json`, `market-latest.json` | manual / imported |

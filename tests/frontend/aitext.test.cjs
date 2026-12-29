@@ -18,7 +18,6 @@ const row = { px: 41, h: { g: 'XI_29', p: ['2025/12', '2026/9'], v: { shortInves
 const fresh = { text: 'fiyat 41,5 TL, net borç 5,0', on: '2026-12-29', basis: BASIS, periods: ['2026/9'] };
 assert.deepEqual(status(fresh, row), { on: '29.12.2026', old: false, reasons: [] });
 assert.match(status({ ...fresh, text: 'fiyat 116,0 TL' }, row).reasons[0], /fiyat 116 TL idi, son kapanış 41 TL/);
-assert.match(status({ ...fresh, px: 30 }, row).reasons[0], /30 TL idi/, 'the stored price counts before the one in the text');
 assert.match(status({ ...fresh, periods: ['2026/6'] }, row).reasons[0], /^2026\/6 dönemine kadarki/);
 assert.match(status({ ...fresh, basis: undefined }, row).reasons.join(), /enflasyon düzeltmesinden önceki.*Net borç/);
 assert.deepEqual(status({ ...fresh, basis: 'kap-power@2' }, row).reasons.length, 1);

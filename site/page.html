@@ -1011,7 +1011,7 @@ let DATA = null, ANALYSES = {}, LIVE_PX = null, rows = [], selected = null, aiAb
 const AI_TEXT = {};
 const AI_META = {};
 const aiText = code => AI_TEXT[code] || (AI_TEXT[code] = fetch(`ai/${encodeURIComponent(code)}.json`)
-  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => { AI_META[code] = { periods: a.periods, basis: a.basis, px: a.px, on: (a.generatedAt || '').slice(0, 10) }; return a.text || null; })
+  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => { AI_META[code] = { periods: a.periods, basis: a.basis, on: (a.generatedAt || '').slice(0, 10) }; return a.text || null; })
   .catch(() => { delete AI_TEXT[code]; return null; }));
 const LIVE = typeof window.claude?.use === 'function';
 const state = { q: '', sector: '', screens: new Set(), sort: 'mc', dir: -1, tab: 'ozet', view: 'list' };
@@ -3308,8 +3308,8 @@ function renderFile(r) {
         return;
       }
       renderMd(out, t);
-      // Prices move after the text was written; the header above is today's.
-      if (AI_META[code]?.on && (AI_META[code].on < (DATA.meta.priceDate || '') || lender && AI_META[code].on < '2026-12-29'))
+      // Prices move after the text was written; the header above is today's. Texts since kap-power@3 quote none.
+      if (/fiyat|F\/K|PD\/DD/.test(t) && AI_META[code]?.on && (AI_META[code].on < (DATA.meta.priceDate || '') || lender && AI_META[code].on < '2026-12-29'))
         out.prepend(note(`Metindeki fiyat, piyasa değeri ve çarpanlar ${s.on} tarihlidir${lender ? ' ve F/K ile PD/DD o tarihte başka bir kaynaktan alınıyordu' : ''}; güncel olanlar dosyanın başındadır.`));
     });
   }
@@ -4032,7 +4032,7 @@ function buildPrompt(r) {
   ].join('\n');
 }
 // The AI prompt asks for these headings in sentence case; older outputs used title case ("Nakit Üretimi").
-const AI_HEADS = new Map(['Özet', 'Büyüme', 'Kârlılık', 'Borç ve likidite', 'Nakit üretimi', 'Riskler', 'Sırada neye bakmalı'].map(h => [h.toLocaleLowerCase('tr-TR'), h]));
+const AI_HEADS = new Map(['Özet', 'Güçlü ve zayıf yanlar', 'Neye bakmalı', 'Büyüme', 'Kârlılık', 'Borç ve likidite', 'Nakit üretimi', 'Riskler', 'Sırada neye bakmalı'].map(h => [h.toLocaleLowerCase('tr-TR'), h]));
 function renderMd(el, text) {
   text = typeof AiText === 'undefined' ? text : AiText.clean(text);
   el.textContent = '';

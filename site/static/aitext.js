@@ -22,7 +22,7 @@
     return num(v) && v > 0 ? v : null;
   }
 
-  // meta: { text, on, basis, periods, px }; row: the company ({ px, h: { g, p, v } }). -> { on, old, reasons: [] }.
+  // meta: { text, on, basis, periods }; row: the company ({ px, h: { g, p, v } }). -> { on, old, reasons: [] }.
   function status(meta, row) {
     const reasons = [], text = String(meta.text || ''), h = row?.h || {}, last = a => (a?.length ? a[a.length - 1] : null);
     const wrote = last(meta.periods), now = last(h.p);
@@ -31,7 +31,7 @@
     else if (meta.basis === 'kap-power@1' && h.g === 'XI_29') reasons.push('Serbest nakit akışı 27.12.2026 düzeltmesinden önceki satırdan alındı.');
     const aside = last(h.v?.shortInvestments);
     if (meta.basis !== BASIS && num(aside) && aside !== 0 && /net borç|net nakit/i.test(text)) reasons.push('Net borç, kısa vadeli finansal yatırımlar düşülmeden hesaplandı; sayfadaki oranlar düşülmüş hâlini kullanır.');
-    const then = num(meta.px) ? meta.px : price(text);
+    const then = price(text);
     if (then && num(row?.px) && Math.abs(row.px / then - 1) > MOVED) reasons.push(`Yazıldığında fiyat ${tl(then)} TL idi, son kapanış ${tl(row.px)} TL.`);
     return { on: day(meta.on), old: reasons.length > 0, reasons };
   }

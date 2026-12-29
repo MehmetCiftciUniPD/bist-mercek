@@ -2,6 +2,15 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-29 · Claude Code · Short AI texts from computed findings (ai_facts.py)
+- Owner's choice: three short paragraphs (Özet, Güçlü ve zayıf yanlar, Neye bakmalı), about ten figures in units a reader uses.
+- The model no longer sees the statement table. `ai_facts.facts` gives it about ten finished sentences (amount, real change, margin, net
+  debt, free cash flow, profit source); add a new finding there, never a table to the prompt. No prices or multiples: they go stale.
+- `ai-analyses.problems` refuses a reply with other headings, more than 14 figures, any figure the findings do not hold (compared with its
+  unit, rounding allowed) or a percentage said to move the other way. The reason is printed in the run's log.
+- Same models as before (free Nemotron first). The first run with this prompt is the night of 29 to 30 December: read the log's
+  "reddedildi" lines before loosening a check.
+
 ## 2026-12-29 · Claude Code · Missing return table, old AI texts, weekly changes in the strip
 - 12:51: İş Yatırım's page came with prices and ratios but without its return table, and all weekly, monthly and year-to-date
   returns were overwritten with nothing. `prices.read_table` now reads such a page again (30 s, 90 s); if it stays short, `keep_returns` takes
