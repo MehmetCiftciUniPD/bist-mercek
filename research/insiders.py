@@ -143,7 +143,7 @@ def relevant(text):
     for marker in (BLOCK, 'Ek Açıklamalar'):
         body = section(text, marker)
         if body and RELEVANT.search(body[:2000]):
-            return body[:1500]
+            return body[:3000]
     if BLOCK in text:
         return ''
     text = trustees.prose(text)
@@ -177,12 +177,18 @@ def number(text):
 PURCHASE = re.compile(r'virman|borsa\s*dışı\w*\s+(?:yoluyla|olarak|işlem)|borsa\s+İstanbul\s+dışında|geri\s+alın\w*|geri\s+alım\w*\s+gerçekleş|satın\s+alın\w*|devral\w*|özel\s+işlem\s+bildirimi|(?:tarafımızdan|şirketimizce|şirketimiz\s+tarafından)[\s\S]{0,120}?(?:pay|hisse|lot)\w*[\s\S]{0,80}?alın\w*|(?:pay|hisse|lot)\w*[\s\S]{0,120}?(?:tarafımızdan|şirketimizce)[\s\S]{0,80}?alın\w*', re.I)
 
 
-FUNDISH = re.compile(r'\bfon|tasfiye|TMSF|tasarruf\s+mevduatı|7596', re.I)
+# The funds SPK closed, or TMSF. The winding up of a subsidiary ("tasfiye" alone; Koza Ltd., Vesit) is another matter.
+FUNDISH = re.compile(r'\bfon(?!ksiyon)|TMSF|tasarruf\s+mevduatı|7596|tedrici\s+tasfiye', re.I)
+# A finished trade. A board's decision to buy ("alınmasına karar verilmiştir") or a programme's ceiling is not one.
+DONE = re.compile(r'(?:satın|geri)\s+al(?:ın)?mış(?:tır|\s+olup)|devral(?:ın)?mış(?:tır|\s+olup)|hesab\w+\s+aktarılmıştır'
+                  r'|(?:alım|alış|işlem|devir)\w*[\s\S]{0,160}?gerçekleş(?:tir(?:il)?)?miş(?:tir|\s+olup)', re.I)
+TAKEN = re.compile(r'([0-9]{1,3}(?:\.[0-9]{3})+(?:,[0-9]+)?)\s*TL\s+nominal\s+değerli\s+pay\s+devral', re.I)
+ROSE = re.compile(r'\(%\s*([0-9]+(?:,[0-9]+)?)\)[^()%]{0,80}?\(%\s*([0-9]+(?:,[0-9]+)?)\)')     # "... TL'den (%47,64) ... TL'ye (%50,37)"
 TENDER = re.compile(r'zorunlu\s+pay\s+alım\s+teklif', re.I)
 
 
 def details(text):
-    purchase = PURCHASE.search(text) and FUNDISH.search(text) and not TENDER.search(text)
+    purchase = PURCHASE.search(text) and FUNDISH.search(text) and DONE.search(text) and not TENDER.search(text)
     out = {'kind': 'purchase' if purchase else 'statement'}
     if m := re.search(r'pay\s+başına\s+([0-9][0-9.]*(?:,[0-9]+)?)\s*TL', text, re.I):
         out['price'] = number(m.group(1))
@@ -200,7 +206,12 @@ def details(text):
     elif m := re.search(r'([0-9]{1,3}(?:\.[0-9]{3})+(?:,[0-9]+)?)\s*TL\s*nominal|nominal\s+(?:değeri\s+)?([0-9]{1,3}(?:\.[0-9]{3})+(?:,[0-9]+)?)\s*TL', text, re.I):
         # Nominal value in TL; BIST shares have a 1 TL nominal value.
         out['shares'] = number(m.group(1) or m.group(2))
-    if m := re.search(r'sermaye\w*[^%]{0,60}?%\s*([0-9]+(?:,[0-9]+)?)', text, re.I):
+    if len(taken := TAKEN.findall(text)) > 1:      # several buyers in one notice: all of what the fund handed over
+        out['shares'] = round(sum(map(number, taken)), 2)
+    if rose := ROSE.findall(text):
+        if len(rose) == 1:                        # the share after the trade; with several holders there is no single one
+            out['ratio'] = number(rose[0][1])
+    elif m := re.search(r'sermaye\w*[^%]{0,60}?%\s*([0-9]+(?:,[0-9]+)?)', text, re.I):
         value = number(m.group(1))
         if value is not None and 0 < value <= 100:
             out['ratio'] = value
@@ -297,7 +308,7 @@ def main():
     trustees.save(named)
     cutoff = (datetime.now(ISTANBUL) - timedelta(days=365)).strftime('%Y-%m-%d')
     items = {k: v for k, v in items.items() if v['date'] >= cutoff}
-    meta = contract.store_envelope('BIST', items.values(), 'date', sources=['KAP bildirimleri (borsa dışı alımlar)'], methodology='fund-transfers@1', coverage={'checked': len(checked)}, limitations=['Fiyat, adet ve oran bildirim metninden okunur; metinde yoksa boştur.'])
+    meta = contract.store_envelope('BIST', items.values(), 'date', sources=['KAP bildirimleri (borsa dışı alımlar)'], methodology='fund-transfers@2', coverage={'checked': len(checked)}, limitations=['Fiyat, adet ve oran bildirim metninden okunur; metinde yoksa boştur.'])
     OUT.write_text(json.dumps({**meta, 'source': SEARCH, 'since': (datetime.now(ISTANBUL) - timedelta(days=args.days)).strftime('%Y-%m-%d')
                                if not old.get('since') else old['since'],
                                'items': dict(sorted(items.items())), 'checked': sorted(checked, key=int)[-5000:]},

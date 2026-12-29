@@ -11,7 +11,7 @@
   "checked": 5001
  },
  "validationStatus": "passed",
- "methodologyVersion": "fund-transfers@1",
+ "methodologyVersion": "fund-transfers@2",
  "limitations": [
   "Fiyat, adet ve oran bildirim metninden okunur; metinde yoksa boştur."
  ],
@@ -293,21 +293,6 @@
    "offExchange": false,
    "text": "Sermaye Piyasası Kurulu (\"SPK\") tarafından yatırım fonlarının portföy yapılarına ve sermaye piyasası araçlarına ilişkin gerçekleştirilen düzenlemeler kapsamında, yatırımcılarımızdan gelen bilgilendirme talepleri doğrultusunda mevcut durumun kamuoyuyla paylaşılması gerekli görülmüştür. Portföy yönetim şirketleri tarafından Kamuyu Aydınlatma Platformu (\"KAP\") ve Türkiye Elektronik Fon Alım Satım Platformu (\"TEFAS\") üzerinden kamuya açıklanan en güncel portföy bilgileri esas alınarak yapılan değerlendirme sonucunda, tasfiye sürecinde olan fonların ve ilgili portföy yönetim şirketleri fonlarının Şirketimizde herhangi bir pozisyonu bulunmamaktadır. Şirketimiz, sermaye piyasalarının şeffaf, sağlıklı ve güvenilir şekilde işlemesine yönelik düzenlemeleri yakından takip etmekte olup, ilgili mevzuat kapsamında gerekli değerlendirme ve uygulamaları titizlikle sürdürmektedir. Kamuoyunun ve yatırımcılarımızın bilgisine saygıyla sunulur.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1665788"
-  },
-  "1666277": {
-   "codes": [
-    "BTCIM"
-   ],
-   "date": "2026-09-21T18:24",
-   "subject": "Özel Durum Açıklaması (Genel)",
-   "summary": "Batıliman ve Lydia Birleşmesine İlişkin",
-   "kind": "statement",
-   "buyer": "holder",
-   "side": "buy",
-   "fund": true,
-   "offExchange": false,
-   "text": "Şirketimiz Batıçim Batı Anadolu Sanayi ve Ticaret AŞ'nin %90 sermaye payına sahip olduğu \"Batıliman Liman İşletmeleri AŞ\" nin 27.02.2026 tarihli Yönetim Kurulu kararı ile; Batıliman'ın tüm aktif ve pasifleri ile birlikte bir kül halinde tasfiyesiz infisah yoluyla devrolması suretiyle payları Borsa İstanbul Ana Pazar'da işlem görmekte olan \"Lydia Yeşil Enerji Kaynakları AŞ\" bünyesinde birleşmesine ilişkin Sermaye Piyasası Kurulu'na yapılan başvuru, bağlı ortaklığımız ve şirketimiz tarafından yeniden değerlendirilmiş ve birleşme işleminin beklenen stratejik, operasyonel ve finansal faydaları sağlamayacağı sonucuna varılarak birleşme işleminden vazgeçilmiştir. Kamuoyuna ve yatırımcılarımıza saygıyla duyurulur.",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1666277"
   },
   "1666364": {
    "codes": [
@@ -614,36 +599,6 @@
    "text": "30.09.2026 tarihli Kamuyu Aydınlatma Platformu (KAP) bildirimizde; Destek Yatırım Bankası A.Ş.'de nitelikli paya sahip olan AltunçKUMOVA tarafından kontrol edilen Şirketimiz Destek Finans Faktoring A.Ş.'ye ait %99,99 oranındaki paylara ilişkin temettü dışındaki ortaklık haklarının Tasarruf Mevduatı Sigorta Fonu (TMSF) tarafından kullanılmasına karar verildiğini bildirmiştik. 01.10.2026 tarihinde Tasarruf Mevduatı Sigorta Fonu (TMSF) tarafından Bağlı Ortaklığımız Destek Yatırım Bankası A.Ş.'ye yapılan yazılı bildirim ile, BDDK'nın bildirimi üzerine Fon Kurulunun 01.10.2026 tarihli ve 2026/650 sayılı kararıyla, 5411 sayılı Bankacılık Kanununun 18'inci maddesinin beşinci fıkrasına istinaden; · Destek Yatırım Bankası AŞ'nin Destek Finans Faktoring AŞ'ye ait %99,99 oranındaki hisselerine ilişkin temettü dışındaki ortaklık haklarının Fon tarafından kullanılmasına, · Temettü hariç ortaklık haklarının Fon tarafından kullanılmasını teminen, Destek Yatırım Bankası AŞ nezdinde görev yapan Yönetim Kurulu Başkan ve üyeleri ile Genel Müdürün görevden alınmasına, · Görevden alınan bu kişilerin yerine Yönetim Kurulu Başkanı olarak Cemal OKUMUŞ'un, Yönetim Kurulu Başkan Vekili olarak İrem SOYDAN GÜ",
    "url": "https://www.kap.org.tr/tr/Bildirim/1670991"
   },
-  "1671545": {
-   "codes": [
-    "DIRIT"
-   ],
-   "date": "2026-10-02T18:21",
-   "subject": "Özel Durum Açıklaması (Genel)",
-   "summary": "30.09.2026 MALİ RAPORLARIN SOLO YAYINLANMASI HUSUSUNDA",
-   "kind": "statement",
-   "buyer": "holder",
-   "side": "buy",
-   "fund": true,
-   "offExchange": false,
-   "text": "Şirketimiz bağlı ortaklıklarından DİRİTAŞ - DİRİLİŞ DIŞ TİCARET A.Ş. tasfiye sürecinde olması ve DİRİİPLİK - DİRİLİŞ İPLİK SAN.VE TİC.A.Ş. halihazırda iştirakimiz olmaması hasebi ile, 30.09.2026 tarihinden itibaren mali tablolarınız SOLO olarak yayınlanacaktır. Kamuoyunun bilgisine sunarız.",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1671545"
-  },
-  "1672405": {
-   "codes": [
-    "AKSGY"
-   ],
-   "date": "2026-10-05T16:54",
-   "subject": "Özel Durum Açıklaması (Genel)",
-   "summary": "Şirketimizin Sınırlı Sorumlu Ortak Olduğu WMG London Developments L.P.nin Tasfiyesi Hk.",
-   "kind": "statement",
-   "buyer": "holder",
-   "side": "buy",
-   "fund": true,
-   "offExchange": false,
-   "text": "Şirketimizin Sınırlı Sorumlu Ortak (Limited Partner) olarak %89,50 oranında ortaklık payına sahip olduğu WMG LONDON DEVELOPMENTS L.P.'nin portföyündeki tek varlık olan OXR LIMITED hisselerinin tamamının tüm hakları, borçları ve yükümlülükleriyle birlikte Temmuz 2025 itibarıyla satışı ve devri neticesinde WMG LONDON DEVELOPMENTS L.P.'nin kuruluş ve faaliyet amacının sona ermesi nedeniyle tüzel kişiliği bulunmayan WMG LONDON DEVELOPMENTS L.P.'nin tasfiyesine ve tasfiye sürecinin tamamlanmasına yönelik tüm iş ve işlemlerin Ortaklık Sözleşmesi'nde öngörülen usul ve esaslar dahilinde General Partner WMG ALDGATE LIMITED tarafından yerine getirilmesi ile ilgili olarak; Ortaklık Sözleşmesi'nin ilgili maddeleri ve \"Reserved Matters\" başlıklı Ek-1'inin 11. maddesi gereğince WMG LONDON DEVELOPMENTS L.P.'nin tasfiyesine Limited Partner sıfatıyla Şirketimizce onay verilmesine ve tasfiye süreci ile ilgili olarak Limited Partner sıfatıyla Şirketimizce gereken belgelerin (varsa) imzalanmasına , karar verilmiştir. Saygılarımızla, Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. It has been resolved that, with respect to the liquidation of WMG LONDON DEVELOPMENTS L.P., in which our Company holds an 89.50% li",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1672405"
-  },
   "1672562": {
    "codes": [
     "ULUUN"
@@ -658,21 +613,6 @@
    "offExchange": false,
    "text": "Ulusoy Un Sanayi ve Ticaret A.Ş. (\"Şirket\") tarafından 28.09.2026 tarihli açıklamada, basın yayın organları ile çeşitli dijital platformlarda İstanbul Cumhuriyet Başsavcılığı tarafından başlatılan soruşturmaya ilişkin olarak yayınlanan haber ve paylaşımlara ilişkin kamuoyunun doğru bilgilendirilmesi amacıyla gerekli bilgilendirmeler yapılmıştı. Bu açıklamaya ek olarak 29.09.2026 tarihli açıklamamızda ise, SPK tarafından tasfiye sürecine tabi tutulduğu açıklanan yatırım fonlarında Şirketimizin açıklamanın yapıldığı tarih itibariyle herhangi bir yatırımının bulunmadığı kamuoyu ile paylaşılmıştır. Yatırımcılarımız tarafından Şirketimizin geçmiş dönem fon işlemlerine ilişkin yöneltilen sorular kapsamında, ilave şeffaflık sağlamak amacıyla işbu bilgilendirme yapılmaktadır. Ancak bu bilgilendirme içeriğinde yer alan beyanların hiçbiri Şirketimizin henüz kamuya açıklanmamış finansal sonuçları, dönem kârlılığı veya geleceğe yönelik beklentilerine ilişkin bir değerlendirme ya da yönlendirme içermemektedir. 01.07.2026-30.09.2026 döneminde Şirketimiz nakit ve likit varlıklarını, Banka Mevduatları, Doğrudan Borçlanma Araçları, BIST Hisse Senetleri ve Sermaye Piyasası Kurulu düzenlemeleri çerçe",
    "url": "https://www.kap.org.tr/tr/Bildirim/1672562"
-  },
-  "1673887": {
-   "codes": [
-    "TRALT"
-   ],
-   "date": "2026-10-06T19:11",
-   "subject": "Özel Durum Açıklaması (Genel)",
-   "summary": "Koza Ltd. Hk.",
-   "kind": "statement",
-   "buyer": "holder",
-   "side": "buy",
-   "fund": true,
-   "offExchange": false,
-   "text": "Daha önce kamuoyuna açıklandığı üzere; Şirketimizin pay sahibi olduğu, Birleşik Krallık'ta mukim Koza Ltd. unvanlı iştirakimizin tasfiyesi amacıyla İngiltere ve Galler Mahkemeleri nezdinde hukuki süreç yürütülmektedir. Söz konusu süreç kapsamında, Mahkeme tarafından bugün (06.10.2026 tarihinde) açıklanan gerekçeli karar ile, Koza Ltd.'nin tasfiyesi talebiyle yapılan başvuru bakımından Şirketimiz lehine özet karar verilmesine ve tasfiye talebimizin kabulüne karar verilmiştir. Bununla birlikte, tasfiye sürecine ilişkin nihai hukuki ve usuli işlemler henüz tamamlanmamıştır. Mahkemenin, tasfiye talebimizin kabulüne ilişkin gerekçeli kararını müteakip tasfiyeye ilişkin esas kararını; önümüzdeki günlerde yapılması öngörülen duruşmada vermesi beklenmektedir. Anılan duruşmada ayrıca, Koza Ltd.'ye resmi tasfiye memuru atanması da dahil olmak üzere tasfiye kararının uygulanmasına ilişkin hususlar ile Hamdi Akın İpek tarafından yapılabilecek istinaf izni başvurusunun değerlendirilmesi beklenmektedir. Süreç kapsamında meydana gelecek önemli gelişmeler, ilgili mevzuat çerçevesinde kamuoyuyla paylaşılacaktır. Yatırımcılarımızın bilgilerine sunarız. Saygılarımızla,",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1673887"
   },
   "1674298": {
    "codes": [
@@ -750,21 +690,6 @@
    "text": "Şirketimiz, finansal yönetim prensipleri doğrultusunda nakit ve likit varlıklarının değerlendirilmesinde düşük risk ve sermayenin korunması yaklaşımını esas almaktadır. Bu kapsamda, şirketimizin toplam finansal varlıkları yaklaşık 2,52 milyar TL seviyesinde olup, güçlü özkaynak yapısı, yüksek operasyonel nakit üretme kapasitesi ve finansal kaynaklarıyla ticari faaliyetlerini sürdürülebilir şekilde yürütmektedir. Şirketimizin finansal varlıklarının yaklaşık %20,4 'lük bölümü, ilan edilen risk değeri 1/7 ( En Düşük Risk) olan Hedef Portföy Para Piyasası Katılım Fonu'nda (HPH) değerlendirilmiş olup, ilgili fon tasfiye sürecine alınmıştır. Şirketimiz tarafından anapara ve birikmiş getirilerin tahsiline yönelik hukuki ve idari süreçler ilgili kurumlar nezdinde yakından ve titizlikle takip edilmekte olup, tasfiye ve geri ödeme süreci ilgili mevzuat ve resmî prosedürler çerçevesinde yürütülmektedir. Şirketimizin mevcut finansal kaynakları, güçlü özkaynak yapısı, operasyonel nakit üretme kapasitesi ve diğer finansal varlıkları dikkate alındığında, söz konusu süreç şirketimizin mevcut ticari faaliyetlerinin sürekliliğinde, operasyonlarında ve finansal yükümlülüklerini yerine getirmesinde he",
    "url": "https://www.kap.org.tr/tr/Bildirim/1678624"
   },
-  "1680959": {
-   "codes": [
-    "TTKOM"
-   ],
-   "date": "2026-10-13T18:01",
-   "subject": "Özel Durum Açıklaması (Genel)",
-   "summary": "Organizasyonel Atama",
-   "kind": "statement",
-   "buyer": "holder",
-   "side": "buy",
-   "fund": true,
-   "offExchange": false,
-   "text": "Temmuz 2021 - Temmuz 2026 tarihleri arasında Ticaret Bakanlığı Destek Hizmetleri, Tasfiye İşleri ve Döner Sermaye Genel Müdürlüğü görevinde bulunmuştur. Şirketimize Temmuz 2026'da İcra & CEO Genel Yönetişim Koordinatörü olarak göreve başlamış olup, Ekim 2026'da Kurumsal Risk Başkanı olarak atanmıştır. Evli ve iki çocuk babası olup İngilizce bilmektedir. Yukarıdaki açıklamamız Türkçe ve İngilizce dilindedir. İki versiyon arasında çelişki halinde Türkçe versiyon esas alınacaktır. Our Company's IT Assistant General Manager, Gökhan Evren left Türk Telekom. Bilal Topal, who has been serving as Legal Collections Director in our Company, has been appointed as the IT Assistant General Manager (acting). Our Company's Head of Enterprise Risk, Serdar Toraman left Türk Telekom. Oğuzhan Şatıroğlu, who has been serving as Executive & CEO General Management Coordinator in our Company, has been appointed as the Head of Enterprise Risk. Bilal Topal Bilal Topal graduated from Haliç University with a degree in Computer Engineering. He also completed his master's degree in Computer Engineering Department of the same university, specializing in IT Law and Cybercrime. He began his professional career in",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1680959"
-  },
   "1681092": {
    "codes": [
     "IZMDC"
@@ -802,21 +727,6 @@
    "offExchange": false,
    "text": "Sermaye Piyasası Kurulunca tasfiyeye konu edilen fonlara ilişkin Şirketimize ulaşan yatırımcı bilgilendirme talepleri ile kamuoyunda konuya ilişkin oluşan hassasiyet dikkate alınarak Şirketimizin yatırım fonu yatırımlarına ilişkin genel bir açıklama yapılması uygun görülmüştür. Şirketimizin hiçbir dönemde ve mevcut durum itibarıyla bahsi geçen fonlarda herhangi bir yatırımı bulunmamıştır. Şirketimizin fon yatırımları geçmiş dönemlerde ve mevcut durum itibarıyla Ziraat Portföy, Garanti Portföy, İş Portföy, Ak Portföy, Deniz Portföy ve Emlak Katılım Portföy'ün kurucusu ve yöneticisi olduğu para piyasası ve kısa vadeli borçlanma araçları fonlarında değerlendirilmektedir. Kamuoyuna ve Sayın Ortaklarımıza saygı ile duyurulur. In light of the investor inquiries received by our Company regarding the funds subject to liquidation by the Capital Markets Board of Türkiye (CMB), as well as the public sensitivity surrounding this matter, it has been deemed appropriate to make a general statement regarding our Company's investments in investment funds.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1682258"
-  },
-  "1682796": {
-   "codes": [
-    "METEN"
-   ],
-   "date": "2026-10-15T21:14",
-   "subject": "Özel Durum Açıklaması (Genel)",
-   "summary": "Tasfiye Sürecinin Tamamlanması Hakkında",
-   "kind": "statement",
-   "buyer": "holder",
-   "side": "buy",
-   "fund": true,
-   "offExchange": false,
-   "text": "Tasfiye Sürecinin Tamamlanması Hakkında Şirketimiz paylarının ilk halka arzına ilişkin olarak, Sermaye Piyasası Kurulu tarafından 16.07.2026 tarihinde onaylanan ve 17.07.2026 tarihinde KAP'ta ilan edilen izahnamenin \"7. Faaliyetler Hakkında Genel Bilgiler\" başlığı altındaki 84. sayfasında, Şirketimizin %20 oranında pay sahibi olduğu Tasfiye Halinde Yeka Res Elektrik Üretim A.Ş.'nin tasfiye sürecinde olduğu ve tasfiye işlemlerinin devam ettiği belirtilmiştir. Yeka Res Elektrik Üretim A.Ş.'nin tasfiye süreci 15.10.2026 tarihinde tamamlanmıştır. Tasfiye sürecinin tamamlanmasına ilişkin (Yeka Res Elektrik Üretim A.Ş.'nin Ticaret Sicilinden Terkini) işlemler, 15.10.2026 tarihinde İstanbul Ticaret Sicili Müdürlüğü nezdinde tescil edilmiş ve 15.10.2026 tarihli, 11688 sayılı Türkiye Ticaret Sicili Gazetesi'nde ilan edilmiştir. Kamuoyunun bilgisine sunulur. Bu açıklamamızın İngilizce çevirisi eş anlı kamuya açıklanmış olup, açıklama metinlerinde herhangi bir farklılık olması durumunda Türkçe açıklama esas kabul edilecektir. Regarding the Completion of the Liquidation Process Regarding the initial public offering (IPO) of our Company's shares, it was stated on page 84 under the section title",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1682796"
   },
   "1682833": {
    "codes": [
@@ -924,21 +834,6 @@
    "text": "Basın ve sosyal medyada yer alan \"MetropolCard yemek kartı ile Tera arasındaki finansal bağlantı ortaya çıktı\" şeklindeki ifade, Şirketimizin yatırım fonlarıyla ilişkisinin niteliği bakımından kamuoyunda yanıltıcı bir izlenim oluşmasına neden olabilecek mahiyettedir. Daha önce açıklandığı üzere, Şirketimizin ve ortaklarımızın, Sermaye Piyasası Kurulu kararları kapsamında tasfiyeye konu edilen yatırım fonlarında herhangi bir yatırımı bulunmadığı gibi, söz konusu fonların tasfiye sürecinden kaynaklanan herhangi bir alacağı ya da borcu bulunmamaktadır. Şirketimiz, sürdürülebilir büyüme hedefleri doğrultusunda faaliyetlerini sürdürmekte; yatırımcılarımızın doğru, eş zamanlı ve şeffaf şekilde bilgilendirilmesini esas almaktadır. Şirketimizin faaliyetlerini, finansal durumunu veya yatırımcıların yatırım kararlarını etkileyebilecek nitelikteki ve kamuya açıklanması gereken gelişmeler, sermaye piyasası mevzuatı çerçevesinde Kamuyu Aydınlatma Platformu aracılığıyla paylaşılmaya devam edilecektir. Kamuoyunun ve yatırımcılarımızın bilgisine saygıyla sunarız. İşbu özel durum açıklaması Türkçe ve İngilizce olarak hazırlanmış olup, iki metin arasında herhangi bir farklılık veya çelişki olması du",
    "url": "https://www.kap.org.tr/tr/Bildirim/1685176"
   },
-  "1686936": {
-   "codes": [
-    "TRALT"
-   ],
-   "date": "2026-10-23T18:16",
-   "subject": "Özel Durum Açıklaması (Genel)",
-   "summary": "Koza Ltd. Hk.",
-   "kind": "statement",
-   "buyer": "holder",
-   "side": "buy",
-   "fund": true,
-   "offExchange": false,
-   "text": "Daha önce kamuoyuna açıklandığı üzere, Şirketimizin pay sahibi olduğu, Birleşik Krallık'ta mukim Koza Ltd. unvanlı iştirakimizin tasfiyesi amacıyla İngiltere ve Galler Mahkemeleri nezdinde hukuki süreç yürütülmektedir. Bu kapsamda, 06.10.2026 tarihli özel durum açıklamamızda, Mahkeme tarafından Koza Ltd.'nin tasfiyesi talebimiz bakımından Şirketimiz lehine özet karar verildiği ve tasfiye talebimizin kabul edildiği, tasfiyeye ilişkin nihai hukuki ve usuli işlemlerin ise devam ettiği kamuoyuna duyurulmuştu. Söz konusu süreçte, İngiltere ve Galler Yüksek Mahkemesi tarafından 16.10.2026 tarihinde Koza Ltd.'nin tasfiyesine karar verilmiş olup, anılan karara ilişkin Mahkeme tarafından onaylanmış ve resmiyet kazanmış mühürlü karar Şirketimize ulaşmıştır. Mahkeme kararı uyarınca, Koza Ltd.'nin tasfiyesine hükmedilmiş ve Mahkemeye bağlı Resmî Tasfiye Memuru (Official Receiver), Koza Ltd.'nin tasfiye memuru olarak görevlendirilmiştir. Ayrıca, Akın İpek tarafından yapılan yargılamanın ertelenmesine yönelik başvurular ile karara karşı istinaf izni talebi reddedilmiştir. Bununla birlikte, Akın İpek'in karara karşı İngiltere ve Galler İstinaf Mahkemesi (Court of Appeal) nezdinde yeniden kanun yo",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1686936"
-  },
   "1687053": {
    "codes": [
     "EPLAS"
@@ -992,6 +887,7 @@
    "subject": "Özel Durum Açıklaması (Genel)",
    "summary": "30.09.2026 Tarihli Finansal Tablolar, SPK'dan Ek Süre Talebi ve Finansal Yatırımlara İlişkin Karşılıklar Hakkında",
    "kind": "statement",
+   "shares": 141401116.58,
    "buyer": "holder",
    "side": "buy",
    "fund": true,
@@ -1058,21 +954,6 @@
    "offExchange": false,
    "text": "İstanbul 11. Sulh Ceza Hakimliğinin 03.11.2026 tarihli ve 2026/11155 D. iş sayılı kararıyla Tasarruf Mevduatı Sigorta Fonu (Fon) Şirketimize kayyım olarak atanmış olup anılan karar uyarınca Fon Kurulu tarafından Şirketimizin Yönetim Kurulu oluşturularak Yönetim Kurulu Başkanlığına Enis Güçlü ŞİRİN, Yönetim Kurulu Başkan Vekilliğine Cüneyt ARDAĞ, Yönetim Kurulu üyeliklerine Melek İNCEKÖSE İMERT, Ercan DOĞAN, Mert Can AKTI, Aybike KAYNAR BARDAKCI ve Tolga YENİCE atanmıştır. Şirketin CEO'luk görevine Tolga YENİCE atanmıştır. Şirketimizin yönetimi ve temsili Fon Kurulunca atanan Yönetim Kurulu tarafından yerine getirilmekte olup gerekli çalışmalara büyük bir titizlikle ve ivedilikle başlanmıştır. Süreçle ilgili gelişmeler Kamuyu Aydınlatma Platformu'nda (KAP) paylaşılacaktır. Tasarruf sahiplerinin ve kamuoyunun bilgisine sunarız.",
    "url": "https://www.kap.org.tr/tr/Bildirim/1692695"
-  },
-  "1693525": {
-   "codes": [
-    "TRALT"
-   ],
-   "date": "2026-11-06T09:07",
-   "subject": "Özel Durum Açıklaması (Genel)",
-   "summary": "Koza Ltd Hk.",
-   "kind": "statement",
-   "buyer": "holder",
-   "side": "buy",
-   "fund": true,
-   "offExchange": false,
-   "text": "Daha önce kamuoyuna açıklandığı üzere; Şirketimizin pay sahibi olduğu, Birleşik Krallık'ta mukim Koza Ltd. unvanlı iştirakimizin tasfiyesine ilişkin yürütülen hukuki süreç kapsamında, İngiltere ve Galler Yüksek Mahkemesi tarafından Koza Ltd.'nin tasfiyesine karar verilmiş olup söz konusu karar 23.10.2026 tarihli özel durum açıklamamızla kamuoyuna duyurulmuştur. Önceki özel durum açıklamamızda, Hamdi Akın İpek'in söz konusu karara karşı İngiltere ve Galler İstinaf Mahkemesi (Court of Appeal) nezdinde kanun yoluna başvurma izni talep etme hakkı bulunduğu kamuoyu ile paylaşılmıştır. Daha önce kamuoyuna açıklanan kanun yolu süreci kapsamında, Hamdi Akın İpek tarafından tasfiye kararına karşı İngiltere ve Galler İstinaf Mahkemesi nezdinde istinaf izni başvurusunda bulunulmuştur. Söz konusu başvuru kapsamında, istinaf izni talebinin ve izin verilmesi halinde istinaf incelemesinin ivedilikle değerlendirilmesi ile istinaf süreci sonuçlanıncaya kadar tasfiye kararının uygulanmasının kısmen durdurulması talep edilmiştir. İstinaf izni başvurusunda bulunulması, tek başına mevcut tasfiye kararını ortadan kaldırmamakta veya kararın uygulanmasını durdurmamaktadır. Başvuru kapsamında, istinaf izni",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1693525"
   },
   "1693907": {
    "codes": [
@@ -1155,7 +1036,7 @@
    "date": "2026-11-11T20:00",
    "subject": "Payların Geri Alınmasına İlişkin Bildirim",
    "summary": "18.09.2026 Tarihli Mevcut Geri Alım Programına İlave Yapılması Hk.",
-   "kind": "purchase",
+   "kind": "statement",
    "shares": 10000000.0,
    "buyer": "company",
    "side": "buy",
@@ -1171,7 +1052,7 @@
    "date": "2026-11-11T21:24",
    "subject": "Payların Geri Alınmasına İlişkin Bildirim",
    "summary": "Payların Geri Alım Programı Hk.",
-   "kind": "purchase",
+   "kind": "statement",
    "price": 2.37,
    "amount": 35736159.0,
    "shares": 37500000.0,
@@ -1247,7 +1128,7 @@
    "date": "2026-11-12T19:06",
    "subject": "Payların Geri Alınmasına İlişkin Bildirim",
    "summary": "GÜNCELLEME - 28.09.2026 Tarihli Mevcut Geri Alım Programının Revize Edilmesi Hk.",
-   "kind": "purchase",
+   "kind": "statement",
    "shares": 10000000.0,
    "buyer": "company",
    "side": "buy",
@@ -1342,6 +1223,9 @@
    "summary": "12.11.2026 Tarihli Geri Alım İşlemi Hakkında",
    "kind": "purchase",
    "price": 33.94,
+   "shares": 4199016.0,
+   "amount": 142514603.04,
+   "amountCalc": true,
    "buyer": "company",
    "side": "buy",
    "fund": true,
@@ -1407,8 +1291,7 @@
    "subject": "Özel Durum Açıklaması (Genel)",
    "summary": "Şirket Paylarının Devri Hakkında",
    "kind": "purchase",
-   "shares": 8787434.34,
-   "ratio": 47.64,
+   "shares": 17611558.14,
    "buyer": "holder",
    "side": "buy",
    "fund": true,
@@ -1675,51 +1558,6 @@
    "text": "Tasarruf Mevduatı Sigorta Fonu'nun 10.12.2026 tarihli kararı ve İstanbul 3. Asliye Ceza Mahkemesi'nin 04.12.2026 ve 07.12.2026 tarihli dayanak kararlarıyla, Şirketimiz hakkındaki yönetim kayyımı atanmasına ilişkin tedbirin denetim kayyımı olarak değiştirilmesine, bu şirketlere Fon Kurulunun muhtelif kararlarıyla atanan Yönetim Kurulu Başkanı, Yönetim Kurulu Üyeleri ve Genel Müdürün görevlerine son verilmesine, Aynı şirketlerin yönetim organının karar ve işlemlerinin geçerliliği onaylarına bağlı Yönetim Kurulu üyeliklerine Mehmet Nihat ARCAGÖK, Abdulkadir Han HASBAYRAM, Vedat AKMAN, Çağrı KAPLAN, Mustafa Can GÜLER, Oğuzhan Miraç TARBAK, Adnan YÜMLÜ, Şengül ŞEN ÖZDEMİR, Hande ŞARLANOĞLU, Burak ATLI ve Hümeyra DİREK AKTI'nın herhangi ikisi müştereken işlem yapmaya yetkili olmak üzere atanmasına karar verilmiştir. Şirketimizin faaliyetleri herhangi bir aksama olmaksızın kesintisiz olarak devam etmektedir. Bu açıklama, bilgilendirme amacıyla İngilizce olarak da sunulmuştur. Türkçe ve İngilizce versiyonlar arasında herhangi bir uyumsuzluk olması halinde Türkçe versiyon geçerli olacaktır. Kamuoyunun bilgilerine sunarız. By the decision of the Savings Deposit Insurance Fund dated 10.12.202",
    "url": "https://www.kap.org.tr/tr/Bildirim/1710177"
   },
-  "1710647": {
-   "codes": [
-    "TRALT"
-   ],
-   "date": "2026-12-11T18:08",
-   "subject": "Özel Durum Açıklaması (Genel)",
-   "summary": "Koza Ltd.Hk.",
-   "kind": "statement",
-   "buyer": "holder",
-   "side": "buy",
-   "fund": true,
-   "offExchange": false,
-   "text": "Daha önce kamuoyuna açıklandığı üzere; Şirketimizin pay sahibi olduğu, Birleşik Krallık'ta mukim Koza Ltd. unvanlı iştirakimizin tasfiyesine ilişkin yürütülen hukuki süreç kapsamında, İngiltere ve Galler Yüksek Mahkemesi tarafından Koza Ltd.'nin tasfiyesine karar verilmiş olup söz konusu karar 23.10.2026 tarihli özel durum açıklamamızla kamuoyuna duyurulmuştur. Önceki özel durum açıklamamızda, Hamdi Akın İpek tarafından söz konusu tasfiye kararına karşı İngiltere ve Galler İstinaf Mahkemesi (Court of Appeal) nezdinde istinaf izni başvurusunda bulunulduğu ve istinaf süreci sonuçlanıncaya kadar tasfiye kararının uygulanmasının kısmen durdurulmasının talep edildiği kamuoyu ile paylaşılmıştır. Gelinen son aşamada, İngiltere ve Galler İstinaf Mahkemesi; Hamdi Akın İpek'in istinaf izni başvurusu ve tasfiye kararının uygulanmasının durdurulmasına ilişkin talebini, Koza Ltd.'nin yönetimindeki kilitlenmenin devam ettiğine ilişkin ilk derece mahkemesinin tespitine müdahale edilmesini gerektiren bir neden bulunmadığı gerekçesine dayanarak reddetmiştir. Söz konusu ret kararı kesin nitelikte olup bu karara karşı yeniden inceleme talebinde bulunulması veya başka bir kanun yoluna başvurulması müm",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1710647"
-  },
-  "1711313": {
-   "codes": [
-    "GZNMI"
-   ],
-   "date": "2026-12-14T18:18",
-   "subject": "Özel Durum Açıklaması (Genel)",
-   "summary": "Bağlı Ortaklığın Tasfiyesi Hakkında",
-   "kind": "statement",
-   "buyer": "holder",
-   "side": "buy",
-   "fund": true,
-   "offExchange": false,
-   "text": "Şirketimiz Yönetim Kurulunun 14/12/2026 tarihli kararı ile %100 oranında pay sahibi olduğumuz bağlı ortaklığımız Creastyle Expo Fuarcılık Hizmetleri Anonim Şirketi'nin tasfiye edilmesine yönelik gerekli işlemlerin başlatılmasına karar verilmiştir. Kamuoyunun ve yatırımcılarımızın bilgisine sunarız. İ şbu açıklamanın Türkçe ve İngilizce metinleri arasında herhangi bir farklılık bulunması hâlinde, Türkçe metin esas alınacaktır. Saygılarımızla.",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1711313"
-  },
-  "1712021": {
-   "codes": [
-    "VESTL"
-   ],
-   "date": "2026-12-15T19:57",
-   "subject": "Özel Durum Açıklaması (Genel)",
-   "summary": "Gruppo Industriale Vesit S.p.A.?nın gönüllü tasfiye sürecinin başlatılması hakkında alınan karar",
-   "kind": "statement",
-   "buyer": "holder",
-   "side": "buy",
-   "fund": true,
-   "offExchange": false,
-   "text": "Şirketimizin Avrupa pazarında uzun vadeli değer yaratma ve rekabet gücünü artırma stratejisi doğrultusunda, operasyonel verimliliğin artırılması, organizasyonel yapının sadeleştirilmesi ve ticari faaliyetlerin daha etkin ve sürdürülebilir bir iş modeliyle yürütülmesi amacıyla, İtalya'daki bağlı ortaklığımız Gruppo Industriale Vesit S.p.A. nezdinde gönüllü tasfiye sürecinin başlatılmasına karar verilmiştir. İtalya pazarındaki ticari faaliyetlerimiz doğrudan ihracat ve/veya yerel iş ortaklıkları aracılığıyla sürdürülecektir. Bu yapısal dönüşümle operasyonel kaynaklarımızın daha verimli kullanılması ve Avrupa faaliyetlerimizin maliyet yapısının optimize edilmesi hedeflenmektedir. Konuya ilişkin gelişmeler ilgili mevzuat çerçevesinde tam ve zamanında kamuoyuyla paylaşılacaktır. Kamuoyunun bilgisine saygıyla sunulur. In line with our Company's strategy to create long-term value and enhance its competitiveness in the European market, it has been resolved to initiate the voluntary liquidation process of our subsidiary in Italy, Gruppo Industriale Vesit S.p.A., with the aim of improving operational efficiency, streamlining the organizational structure, and conducting commercial activities ",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1712021"
-  },
   "1713851": {
    "codes": [
     "CITAS"
@@ -1727,7 +1565,7 @@
    "date": "2026-12-18T18:17",
    "subject": "Özel Durum Açıklaması (Genel)",
    "summary": "Tasfiyesine Karar Verilen Fonlardan Geri Alınan Payların Yakın Vadede Satışa Konu Edilmemesine İlişkin Karar Hakkında",
-   "kind": "purchase",
+   "kind": "statement",
    "buyer": "company",
    "side": "buy",
    "fund": true,
@@ -1854,21 +1692,6 @@
    "offExchange": false,
    "text": "Grup şirketlerimizden Ege Yıldız Plastik Pazarlama Ticaret Sanayi A.Ş.'nin iştiraki Güçbirliği Tekstil A.Ş.'ye ait, Tire/İbni Melek OSB'deki iplik üretim fabrikasında bulunan 26.000 iğ kapasiteli makine parkında yer alan makine ve ekipmanların satışına ilişkin ihale ilanı Tasarruf Mevduatı Sigorta Fonu tarafından ( TMSF) tarafından yayımlanmıştır. İhale kapsamında söz konusu makine ve ekipmanlar için 14.260.000 TL muhammen bedel belirlenmiş olup son teklif verme tarihi 05.01.2027, ihale tarihi ise 06.01.2027 olarak açıklanmıştır. Kamuoyunun ve yatırımcılarımızın bilgilerine sunarız. The tender announcement regarding the sale of machinery and equipment located within the machinery park, which has a capacity of 26,000 spindles, at the yarn production facility of Güçbirliği Tekstil A.Ş., an affiliate of Ege Yıldız Plastik Pazarlama Ticaret Sanayi A.Ş., one of our group companies, located in Tire/İbni Melek Organized Industrial Zone (OIZ), has been published by the Savings Deposit Insurance Fund (SDIF).",
    "url": "https://www.kap.org.tr/tr/Bildirim/1714539"
-  },
-  "1717452": {
-   "codes": [
-    "SDTTR"
-   ],
-   "date": "2026-12-25T18:26",
-   "subject": "Özel Durum Açıklaması",
-   "summary": "Cey Savunma ve Simülasyon Sistemleri Sanayi ve Ticaret Anonim Şirketi'nin Tasfiyesi Hakkında",
-   "kind": "statement",
-   "buyer": "holder",
-   "side": "buy",
-   "fund": true,
-   "offExchange": false,
-   "text": "Şirketimiz Yönetim Kurulu, 25.12.2026 tarihinde Şirket merkezinde toplanarak, bağlı ortaklığımız Cey Savunma ve Simülasyon Sistemleri Sanayi ve Ticaret Anonim Şirketi.'nin mevcut faaliyetleri, finansal durumu ve geleceğe yönelik iş planları ile Şirketimizin stratejik hedefleri ve kaynakların etkin kullanımı hususlarını değerlendirmiş ve yapılan görüşmeler sonucunda; 1. Şirketimizin sermayesinin tamamına sahip olduğu bağlı ortaklığımız Cey Savunma ve Simülasyon Sistemleri Sanayi ve Ticaret Anonim Şirketi 'nin , operasyonel verimliliğin artırılması, kaynakların etkin kullanılması ve grup şirketlerinin organizasyonel yapısının sadeleştirilmesi amacıyla, 6102 sayılı Türk Ticaret Kanunu'nun 529'uncu ve devamı maddeleri uyarınca sona erdirilerek tasfiye sürecine alınmasının uygun görülmesine, 2. Bağlı ortaklığımızın yapılacak genel kurul toplantısında, şirketin sona erdirilmesi, tasfiyeye girmesi ve tasfiye memuru atanmasına ilişkin gündem maddeleri hakkında olumlu oy kullanılmasına, 3. Söz konusu Genel Kurul toplantısında Şirketimizi temsil etmek, Şirketimiz adına oy kullanmak ve ilgili belgeleri imzalamak üzere Sayın Ömer KORKUT'un yetkilendirilmesine, 4. Tasfiye sürecine ilişkin olara",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1717452"
   },
   "1718087": {
    "codes": [

@@ -1025,7 +1025,8 @@ function drawdown(r) {
   return has(p) && has(r.hi52) && r.hi52 > 0 ? Math.min(0, p / r.hi52 - 1) * 100 : null;   // above it: a new high, not a distance
 }
 const BB_DAYS = 30;
-const fundBuy = r => (r.ft || []).some(x => x.kind === 'purchase');
+const fundBought = x => x.kind === 'purchase' && !x.other;   // other: this company bought another company's shares
+const fundBuy = r => (r.ft || []).some(fundBought);
 // A price quoted before a split or bonus (spl) or an unadjusted price break (pxb) is on another share basis:
 // it is not set against today's price.
 const comparable = (r, day) => !(r.pxb && day < r.pxb) && !(r.spl && day < r.spl);
@@ -1048,7 +1049,7 @@ function fundHtml(r) {
   const p = livePrice(r)?.p ?? r.px, money2 = v => has(v) ? (v >= 1e6 ? N1.format(v / 1e6) + '\u00a0mn TL' : N0.format(v) + '\u00a0TL') : null;
   const line = x => {
     const parts = [x.via ? `${esc(x.via)} bu şirketin paylarını aldı` : x.targets?.length ? `Bu şirket ${esc(x.targets.join(', '))} paylarını aldı` : x.buyer === 'company' ? 'Şirket kendi payını aldı' : 'Ortak / yönetici alımı'];
-    if (has(x.price)) parts.push(`fiyat ${N2.format(x.price)} TL${has(p) && comparable(r, x.date.slice(0, 10)) ? ` (bugün ${N2.format(p)} TL, <span class="${p >= x.price ? 'up' : 'down'}">${sPct((p / x.price - 1) * 100)}</span>)` : ''}`);
+    if (has(x.price)) parts.push(`fiyat ${N2.format(x.price)} TL${has(p) && !x.other && comparable(r, x.date.slice(0, 10)) ? ` (bugün ${N2.format(p)} TL, <span class="${p >= x.price ? 'up' : 'down'}">${sPct((p / x.price - 1) * 100)}</span>)` : ''}`);
     if (has(x.shares)) parts.push(`${N0.format(x.shares)} adet`);
     if (has(x.amount)) parts.push(`tutar ${money2(x.amount)}${x.amountCalc ? ' (fiyat × adet)' : ''}`);
     if (has(x.ratio)) parts.push(`metinde geçen sermaye oranı %${N2.format(x.ratio)}`);
@@ -1191,7 +1192,7 @@ function feedEvents(days, list = rows) {
   const num4 = v => v.toLocaleString('tr-TR', { maximumFractionDigits: 4 });
   for (const r of list) {
     for (const x of r.bb || []) add(x.d, r.c, 'bb', pill('', x.p ? 'Geri alım duyurusu' : 'Geri alım'), `${esc(x.s)}${has(x.r) ? ` · ${r.bbCum ? 'toplam ' : 'bildirimdeki oran '}%${N2.format(x.r)}` : ''}`, x.u, x.p);
-    for (const x of r.ft || []) if (x.kind === 'purchase') add(x.date, r.c, 'fund', pill('good', 'Fondan alım'), has(x.price) ? `${N2.format(x.price)} TL` : '', x.url);
+    for (const x of r.ft || []) if (fundBought(x)) add(x.date, r.c, 'fund', pill('good', 'Fondan alım'), has(x.price) ? `${N2.format(x.price)} TL` : '', x.url);
     for (const x of r.ins || []) { const buy = (x.buy || 0) >= (x.sell || 0); add(x.date, r.c, 'ins', pill(buy ? 'good' : 'bad', buy ? 'Patron alışı' : 'Patron satışı'), `${esc(x.who || '')} ${N0.format(Math.max(x.buy || 0, x.sell || 0))} adet`, x.url); }
     for (const x of r.ev_dividends || []) add(x.date, r.c, 'div', pill(x.decision === 'dağıtım' ? 'good' : '', 'Temettü'), `${esc(x.summary || '')}${has(x.grossPerShare) ? ` · pay başı brüt ${num4(x.grossPerShare)} TL` : ''}`, x.url);
     for (const x of r.ev_capital || []) add(x.date, r.c, 'cap', pill('', x.type === 'bedelsiz' ? 'Bedelsiz' : x.type === 'bedelli' ? 'Bedelli' : 'Sermaye'), `${esc(x.summary || '')}${has(x.bonusPct) ? ` · bedelsiz %${N2.format(x.bonusPct)}` : ''}${has(x.rightsPct) ? ` · bedelli %${N2.format(x.rightsPct)}` : ''}`, x.url);
@@ -1289,7 +1290,7 @@ function renderFeed() {
   const perf = [];
   for (const r of rows) {
     const p = livePrice(r)?.p ?? r.px;
-    for (const x of r.ft || []) if (x.kind === 'purchase' && has(x.price) && has(p) && !x.via && comparable(r, x.date.slice(0, 10))) perf.push(['Fondan alım', r.c, x.date.slice(0, 10), x.price, p]);
+    for (const x of r.ft || []) if (fundBought(x) && has(x.price) && has(p) && comparable(r, x.date.slice(0, 10))) perf.push(['Fondan alım', r.c, x.date.slice(0, 10), x.price, p]);
     if (r.bbFrom && has(p) && recentBuyback(r)) perf.push(['Geri alım başlangıcı', r.c, r.bbFrom.d, r.bbFrom.p, p]);
   }
   const avg = kind => { const v = perf.filter(x => x[0] === kind).map(x => (x[4] / x[3] - 1) * 100); return v.length ? [v.length, v.reduce((a, b) => a + b, 0) / v.length, v.filter(y => y > 0).length] : null; };
@@ -1568,7 +1569,7 @@ function renderWeekly() {
   const netWeek = r => (r.ins || []).filter(x => x.date >= from).reduce((a, x) => a + (x.buy || 0) - (x.sell || 0), 0);
   html += `<h3>Haftanın akışı</h3><div class="cards">
     <div class="card"><h4>Geri alım yapanlar</h4>${codeBtns(pick(r => (r.bb || []).some(x => !x.p && x.d.slice(0, 10) >= from)))}</div>
-    <div class="card"><h4>Fondan borsa dışı alım</h4>${codeBtns(pick(r => (r.ft || []).some(x => x.kind === 'purchase' && x.date.slice(0, 10) >= from)))}</div>
+    <div class="card"><h4>Fondan borsa dışı alım</h4>${codeBtns(pick(r => (r.ft || []).some(x => fundBought(x) && x.date.slice(0, 10) >= from)))}</div>
     <div class="card"><h4>Patron net alımı</h4>${codeBtns(rows.filter(r => netWeek(r) > 0).sort((a, b) => netWeek(b) - netWeek(a)).map(r => r.c))}</div>
     <div class="card"><h4>Patron net satışı</h4>${codeBtns(rows.filter(r => netWeek(r) < 0).sort((a, b) => netWeek(a) - netWeek(b)).map(r => r.c))}</div>
     <div class="card"><h4>Fonların %3'ü aştığı hisseler</h4>${codeBtns(pick(r => (r.ev_funds3 || []).some(x => x.date.slice(0, 10) >= from)))}</div>
@@ -3511,7 +3512,7 @@ function renderTape(patch) {
   for (const r of rows) {
     for (const x of r.bb || []) if (x.d.slice(0, 10) >= since) ev.push([x.d, r.c, 'geri alım']);
     for (const x of r.ins || []) if (x.date >= since) ev.push([x.date, r.c, (x.buy || 0) >= (x.sell || 0) ? 'patron alışı' : 'patron satışı']);
-    for (const x of r.ft || []) if (x.kind === 'purchase' && x.date.slice(0, 10) >= since) ev.push([x.date, r.c, 'fondan alım']);
+    for (const x of r.ft || []) if (fundBought(x) && x.date.slice(0, 10) >= since) ev.push([x.date, r.c, 'fondan alım']);
   }
   ev.sort((a, b) => b[0].localeCompare(a[0]));
   const kap = ev.slice(0, 30).map(([, c, t]) => `<a class="t" href="#${esc(c)}"><span class="k">KAP</span> <b>${esc(c)}</b> ${t}</a>`);

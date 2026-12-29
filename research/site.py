@@ -202,7 +202,8 @@ def companies():
     for index, item in transfers.items():
         entry = {k: item.get(k) for k in ('kind', 'buyer', 'date', 'price', 'amount', 'amountCalc', 'shares', 'ratio', 'url', 'offExchange', 'targets')}
         entry['text'] = item.get('text', '')[:900]
-        ft_by_code.setdefault(item['codes'][0], []).append(entry)
+        # other: the notice is about another company's shares (IZMDC bought IZENR); its price is not on this share
+        ft_by_code.setdefault(item['codes'][0], []).append({**entry, 'other': 1} if item.get('targets') else entry)
         for target in item.get('targets', []):
             ft_by_code.setdefault(target, []).append({**entry, 'via': item['codes'][0]})
     trades = load('insider-trades.json')['items'] if (DATA / 'insider-trades.json').exists() else {}

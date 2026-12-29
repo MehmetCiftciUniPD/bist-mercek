@@ -1558,9 +1558,9 @@ Contract: valid · `fund-holdings@1` · validation `passed` · as of 2026-12-29
     - `floatRatio`: number
     - `value`: number
 
-## `fund-transfers.json` (245 KB)
+## `fund-transfers.json` (227 KB)
 
-Contract: valid · `fund-transfers@1` · validation `passed` · as of 2026-12-28
+Contract: valid · `fund-transfers@2` · validation `passed` · as of 2026-12-28
 
 - `schemaVersion`: number
 - `market`: string
@@ -1576,7 +1576,7 @@ Contract: valid · `fund-transfers@1` · validation `passed` · as of 2026-12-28
 - `source`: string
 - `since`: string
 - `items`: object
-  - `<key>` × 120 (e.g. `1661828`): object
+  - `<key>` × 108 (e.g. `1661828`): object
     - `codes`: array<string>
     - `date`: string
     - `subject`: string
