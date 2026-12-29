@@ -25,6 +25,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 import contract
+from netread import GZIP, read_all
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -36,13 +37,16 @@ CARD = BASE + '/hisse/Sayfalar/sirket-karti.aspx?hisse={}'
 ISTANBUL = timezone(timedelta(hours=3))
 
 
-def get(url):
-    for attempt in range(3):
+NOTES_SECONDS = 360   # for all theses together: optional text, an unread one is asked for again the next day
+
+
+def get(url, tries=3):
+    for attempt in range(tries):
         try:
-            with urlopen(Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as r:
-                return r.read().decode('utf-8', 'replace')
+            with urlopen(Request(url, headers={'User-Agent': 'Mozilla/5.0', **GZIP}), timeout=60) as r:
+                return read_all(r, 180).decode('utf-8', 'replace')
         except OSError:
-            if attempt == 2:
+            if attempt == tries - 1:
                 raise
             time.sleep(3)
 
@@ -95,7 +99,7 @@ def isy_model(known):
 def isy_note(code):
     """The analyst's one-paragraph thesis from the company card (first sentences)."""
     try:
-        page = get(CARD.format(code))
+        page = get(CARD.format(code), tries=1)
     except OSError:
         return None
     at = page.find('Hisse Önerisi')
@@ -153,9 +157,14 @@ def main():
             now['note'] = prev['note']
     if args.notes:
         cutoff = (datetime.now(ISTANBUL) - timedelta(days=14)).strftime('%Y-%m-%d')
+        end, unread = time.monotonic() + NOTES_SECONDS, 0
         for code, now in isy.items():
             if (now['date'] or '') >= cutoff and not now.get('note') and now['rec'] in ('AL', 'TUT', 'SAT', 'Ö.Y.'):
-                now['note'] = isy_note(code)
+                if time.monotonic() < end:
+                    now['note'] = isy_note(code)
+                unread += not now.get('note')
+        if unread:
+            print(f'{unread} görüş metni okunamadı; sonraki çalışmada yeniden denenir.')
     market = json.loads((DATA / 'market-latest.json').read_text())['companies']
     big = [c['code'] for c in sorted(market, key=lambda c: -(c.get('marketCap') or 0))[:args.top] if c['code'] in known]
     cons = old.get('consensus', {}) if args.no_consensus else (consensus(sorted(set(isy) | set(big))) or old.get('consensus', {}))

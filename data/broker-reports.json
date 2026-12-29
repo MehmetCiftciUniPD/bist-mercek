@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-29T13:11+03:00",
+ "fetchedAt": "2026-12-29T21:34+03:00",
  "sources": {
   "isy": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "model": "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -9,9 +9,9 @@
   "AEFES": {
    "rec": "AL",
    "target": 32.0,
-   "upside": 130.0,
+   "upside": 122.0,
    "date": "2026-12-17",
-   "close": 13.92,
+   "close": 14.39,
    "w1": {
     "rec": "AL",
     "target": 32.0
@@ -29,9 +29,9 @@
   "AKCNS": {
    "rec": "AL",
    "target": 302.03,
-   "upside": 116.0,
+   "upside": 110.0,
    "date": "2026-09-14",
-   "close": 140.1,
+   "close": 143.9,
    "w1": {
     "rec": "AL",
     "target": 302.03
@@ -48,9 +48,9 @@
   "AKSEN": {
    "rec": "AL",
    "target": 117.5,
-   "upside": 92.0,
+   "upside": 87.0,
    "date": "2026-04-13",
-   "close": 61.3,
+   "close": 62.85,
    "w1": {
     "rec": "AL",
     "target": 117.5
@@ -67,9 +67,9 @@
   "ARCLK": {
    "rec": "TUT",
    "target": 98.16,
-   "upside": 77.0,
+   "upside": 73.0,
    "date": "2026-12-17",
-   "close": 55.4,
+   "close": 56.6,
    "w1": {
     "rec": "TUT",
     "target": 98.16
@@ -87,9 +87,9 @@
   "ASELS": {
    "rec": "AL",
    "target": 534.57,
-   "upside": 46.0,
+   "upside": 34.0,
    "date": "2026-10-28",
-   "close": 365.0,
+   "close": 397.5,
    "w1": {
     "rec": "AL",
     "target": 534.57
@@ -106,9 +106,9 @@
   "AYGAZ": {
    "rec": "AL",
    "target": 445.35,
-   "upside": 75.0,
+   "upside": 71.0,
    "date": "2026-11-09",
-   "close": 254.0,
+   "close": 260.75,
    "w1": {
     "rec": "AL",
     "target": 445.35
@@ -125,9 +125,9 @@
   "BIMAS": {
    "rec": "AL",
    "target": 592.09,
-   "upside": 52.0,
+   "upside": 45.0,
    "date": "2026-12-15",
-   "close": 389.0,
+   "close": 409.0,
    "w1": {
     "rec": "AL",
     "target": 592.09
@@ -147,7 +147,7 @@
    "target": null,
    "upside": null,
    "date": "2025-10-31",
-   "close": 11.82,
+   "close": 12.0,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -166,7 +166,7 @@
    "target": null,
    "upside": null,
    "date": "2003-12-31",
-   "close": 1.02,
+   "close": 1.1,
    "w1": {
     "rec": "Ö.Y.",
     "target": null
@@ -183,9 +183,9 @@
   "BRSAN": {
    "rec": "AL",
    "target": 952.0,
-   "upside": 38.0,
+   "upside": 33.0,
    "date": "2026-11-23",
-   "close": 687.5,
+   "close": 716.5,
    "w1": {
     "rec": "AL",
     "target": 952.0
@@ -203,9 +203,9 @@
   "CCOLA": {
    "rec": "AL",
    "target": 130.0,
-   "upside": 70.0,
+   "upside": 67.0,
    "date": "2026-12-17",
-   "close": 76.6,
+   "close": 77.95,
    "w1": {
     "rec": "AL",
     "target": 130.0
@@ -223,9 +223,9 @@
   "CIMSA": {
    "rec": "AL",
    "target": 69.33,
-   "upside": 89.0,
+   "upside": 85.0,
    "date": "2026-12-17",
-   "close": 36.64,
+   "close": 37.5,
    "w1": {
     "rec": "AL",
     "target": 69.33
@@ -243,9 +243,9 @@
   "DOAS": {
    "rec": "TUT",
    "target": 148.7,
-   "upside": 60.0,
+   "upside": 54.0,
    "date": "2026-12-17",
-   "close": 92.8,
+   "close": 96.5,
    "w1": {
     "rec": "TUT",
     "target": 148.7
@@ -263,9 +263,9 @@
   "ENKAI": {
    "rec": "AL",
    "target": 120.0,
-   "upside": 54.0,
+   "upside": 44.0,
    "date": "2026-11-09",
-   "close": 77.95,
+   "close": 83.2,
    "w1": {
     "rec": "AL",
     "target": 120.0
@@ -282,9 +282,9 @@
   "EREGL": {
    "rec": "AL",
    "target": 45.0,
-   "upside": 46.0,
+   "upside": 42.0,
    "date": "2026-12-17",
-   "close": 30.9,
+   "close": 31.68,
    "w1": {
     "rec": "AL",
     "target": 45.0
@@ -302,9 +302,9 @@
   "FROTO": {
    "rec": "TUT",
    "target": 112.0,
-   "upside": 87.0,
+   "upside": 81.0,
    "date": "2026-12-17",
-   "close": 59.75,
+   "close": 61.95,
    "w1": {
     "rec": "TUT",
     "target": 112.0
@@ -322,9 +322,9 @@
   "KRDMD": {
    "rec": "AL",
    "target": 48.0,
-   "upside": 52.0,
+   "upside": 47.0,
    "date": "2026-04-24",
-   "close": 31.48,
+   "close": 32.68,
    "w1": {
     "rec": "AL",
     "target": 48.0
@@ -341,9 +341,9 @@
   "LOGO": {
    "rec": "AL",
    "target": 200.26,
-   "upside": 73.0,
+   "upside": 70.0,
    "date": "2026-12-17",
-   "close": 116.0,
+   "close": 118.1,
    "w1": {
     "rec": "AL",
     "target": 200.26
@@ -361,9 +361,9 @@
   "MGROS": {
    "rec": "AL",
    "target": 957.17,
-   "upside": 140.0,
+   "upside": 131.0,
    "date": "2026-12-15",
-   "close": 399.0,
+   "close": 413.5,
    "w1": {
     "rec": "AL",
     "target": 957.17
@@ -381,9 +381,9 @@
   "PETKM": {
    "rec": "SAT",
    "target": 18.0,
-   "upside": 22.0,
+   "upside": 18.0,
    "date": "2025-01-16",
-   "close": 14.72,
+   "close": 15.2,
    "w1": {
     "rec": "SAT",
     "target": 18.0
@@ -400,9 +400,9 @@
   "PGSUS": {
    "rec": "AL",
    "target": 232.0,
-   "upside": 43.0,
+   "upside": 38.0,
    "date": "2026-11-16",
-   "close": 162.5,
+   "close": 168.2,
    "w1": {
     "rec": "AL",
     "target": 232.0
@@ -422,7 +422,7 @@
    "target": null,
    "upside": null,
    "date": "2026-11-10",
-   "close": 117.8,
+   "close": 111.6,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -439,9 +439,9 @@
   "TAVHL": {
    "rec": "AL",
    "target": 470.0,
-   "upside": 72.0,
+   "upside": 68.0,
    "date": "2026-12-17",
-   "close": 273.75,
+   "close": 279.0,
    "w1": {
     "rec": "AL",
     "target": 470.0
@@ -459,9 +459,9 @@
   "TCELL": {
    "rec": "AL",
    "target": 124.05,
-   "upside": 53.0,
+   "upside": 49.0,
    "date": "2026-12-17",
-   "close": 80.85,
+   "close": 83.25,
    "w1": {
     "rec": "AL",
     "target": 124.05
@@ -479,9 +479,9 @@
   "THYAO": {
    "rec": "AL",
    "target": 584.5,
-   "upside": 75.0,
+   "upside": 74.0,
    "date": "2026-12-17",
-   "close": 333.5,
+   "close": 336.0,
    "w1": {
     "rec": "AL",
     "target": 584.5
@@ -501,7 +501,7 @@
    "target": null,
    "upside": null,
    "date": "2025-04-14",
-   "close": 171.0,
+   "close": 172.0,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -520,7 +520,7 @@
    "target": null,
    "upside": null,
    "date": "2026-12-17",
-   "close": 10.78,
+   "close": 10.88,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -537,9 +537,9 @@
   "TTKOM": {
    "rec": "AL",
    "target": 71.06,
-   "upside": 75.0,
+   "upside": 70.0,
    "date": "2026-12-17",
-   "close": 40.58,
+   "close": 41.86,
    "w1": {
     "rec": "AL",
     "target": 71.06
@@ -557,9 +557,9 @@
   "TTRAK": {
    "rec": "AL",
    "target": 500.0,
-   "upside": 48.0,
+   "upside": 44.0,
    "date": "2026-12-17",
-   "close": 338.0,
+   "close": 347.0,
    "w1": {
     "rec": "AL",
     "target": 500.0
@@ -577,9 +577,9 @@
   "ULKER": {
    "rec": "AL",
    "target": 151.01,
-   "upside": 164.0,
+   "upside": 146.0,
    "date": "2026-12-17",
-   "close": 57.25,
+   "close": 61.3,
    "w1": {
     "rec": "AL",
     "target": 151.01
@@ -599,7 +599,7 @@
    "target": null,
    "upside": null,
    "date": "2026-12-17",
-   "close": 2.98,
+   "close": 3.1,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -618,7 +618,7 @@
    "target": null,
    "upside": null,
    "date": "2026-12-17",
-   "close": 10.88,
+   "close": 11.74,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -635,9 +635,9 @@
   "YATAS": {
    "rec": "AL",
    "target": 37.78,
-   "upside": 115.0,
+   "upside": 107.0,
    "date": "2026-12-17",
-   "close": 17.57,
+   "close": 18.27,
    "w1": {
     "rec": "AL",
     "target": 37.78
@@ -655,9 +655,9 @@
   "MAVI": {
    "rec": "AL",
    "target": 57.14,
-   "upside": 131.0,
+   "upside": 123.0,
    "date": "2026-12-10",
-   "close": 24.74,
+   "close": 25.6,
    "w1": {
     "rec": "AL",
     "target": 57.14
@@ -674,9 +674,9 @@
   "ENJSA": {
    "rec": "AL",
    "target": 173.54,
-   "upside": 66.0,
+   "upside": 58.0,
    "date": "2026-05-05",
-   "close": 104.6,
+   "close": 109.8,
    "w1": {
     "rec": "AL",
     "target": 173.54
@@ -693,9 +693,9 @@
   "MPARK": {
    "rec": "AL",
    "target": 735.42,
-   "upside": 63.0,
+   "upside": 60.0,
    "date": "2026-12-17",
-   "close": 451.0,
+   "close": 459.75,
    "w1": {
     "rec": "AL",
     "target": 735.42
@@ -713,9 +713,9 @@
   "SOKM": {
    "rec": "AL",
    "target": 95.86,
-   "upside": 172.0,
+   "upside": 166.0,
    "date": "2026-12-15",
-   "close": 35.2,
+   "close": 36.02,
    "w1": {
     "rec": "AL",
     "target": 95.86
@@ -733,9 +733,9 @@
   "OYAKC": {
    "rec": "AL",
    "target": 34.76,
-   "upside": 119.0,
+   "upside": 110.0,
    "date": "2026-11-04",
-   "close": 15.88,
+   "close": 16.53,
    "w1": {
     "rec": "AL",
     "target": 34.76
@@ -752,9 +752,9 @@
   "GWIND": {
    "rec": "AL",
    "target": 31.61,
-   "upside": 95.0,
+   "upside": 92.0,
    "date": "2026-12-17",
-   "close": 16.18,
+   "close": 16.48,
    "w1": {
     "rec": "AL",
     "target": 31.61
@@ -774,7 +774,7 @@
    "target": 30.14,
    "upside": 84.0,
    "date": "2026-12-17",
-   "close": 16.36,
+   "close": 16.38,
    "w1": {
     "rec": "AL",
     "target": 30.14
@@ -792,9 +792,9 @@
   "HTTBT": {
    "rec": "AL",
    "target": 51.7,
-   "upside": 123.0,
+   "upside": 118.0,
    "date": "2026-12-17",
-   "close": 23.14,
+   "close": 23.72,
    "w1": {
     "rec": "AL",
     "target": 51.7
@@ -812,9 +812,9 @@
   "GRSEL": {
    "rec": "AL",
    "target": 399.33,
-   "upside": 80.0,
+   "upside": 66.0,
    "date": "2026-11-24",
-   "close": 221.7,
+   "close": 240.1,
    "w1": {
     "rec": "AL",
     "target": 399.33
@@ -832,9 +832,9 @@
   "KCAER": {
    "rec": "AL",
    "target": 18.83,
-   "upside": 87.0,
+   "upside": 78.0,
    "date": "2026-05-08",
-   "close": 10.08,
+   "close": 10.6,
    "w1": {
     "rec": "AL",
     "target": 18.83
@@ -851,9 +851,9 @@
   "ASTOR": {
    "rec": "AL",
    "target": 297.24,
-   "upside": 112.0,
+   "upside": 109.0,
    "date": "2026-11-10",
-   "close": 140.3,
+   "close": 141.9,
    "w1": {
     "rec": "AL",
     "target": 297.24
@@ -870,9 +870,9 @@
   "AKFYE": {
    "rec": "AL",
    "target": 3.57,
-   "upside": 43.0,
+   "upside": 38.0,
    "date": "2026-12-17",
-   "close": 2.49,
+   "close": 2.58,
    "w1": {
     "rec": "AL",
     "target": 3.57
@@ -892,7 +892,7 @@
    "target": null,
    "upside": null,
    "date": "2026-03-12",
-   "close": 11.85,
+   "close": 11.89,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -909,9 +909,9 @@
   "ATAKP": {
    "rec": "TUT",
    "target": 40.23,
-   "upside": 27.0,
+   "upside": 26.0,
    "date": "2026-12-17",
-   "close": 31.66,
+   "close": 31.82,
    "w1": {
     "rec": "TUT",
     "target": 40.23
@@ -929,9 +929,9 @@
   "TABGD": {
    "rec": "AL",
    "target": 337.58,
-   "upside": 99.0,
+   "upside": 83.0,
    "date": "2026-12-17",
-   "close": 169.8,
+   "close": 184.3,
    "w1": {
     "rec": "AL",
     "target": 337.58
@@ -949,9 +949,9 @@
   "MOGAN": {
    "rec": "AL",
    "target": 10.96,
-   "upside": 58.0,
+   "upside": 56.0,
    "date": "2026-12-17",
-   "close": 6.92,
+   "close": 7.01,
    "w1": {
     "rec": "AL",
     "target": 10.96
@@ -969,9 +969,9 @@
   "ENTRA": {
    "rec": "AL",
    "target": 6.7,
-   "upside": 47.0,
+   "upside": 44.0,
    "date": "2026-12-17",
-   "close": 4.55,
+   "close": 4.64,
    "w1": {
     "rec": "AL",
     "target": 6.7
@@ -989,9 +989,9 @@
   "KOTON": {
    "rec": "AL",
    "target": 18.37,
-   "upside": 148.0,
+   "upside": 143.0,
    "date": "2026-12-17",
-   "close": 7.41,
+   "close": 7.57,
    "w1": {
     "rec": "AL",
     "target": 18.37
@@ -1009,9 +1009,9 @@
   "LILAK": {
    "rec": "AL",
    "target": 42.0,
-   "upside": 138.0,
+   "upside": 133.0,
    "date": "2026-12-17",
-   "close": 17.64,
+   "close": 18.02,
    "w1": {
     "rec": "AL",
     "target": 42.0
@@ -1029,9 +1029,9 @@
   "TOASO": {
    "rec": "AL",
    "target": 450.0,
-   "upside": 57.0,
+   "upside": 51.0,
    "date": "2026-12-17",
-   "close": 287.0,
+   "close": 297.25,
    "w1": {
     "rec": "AL",
     "target": 450.0
@@ -1049,9 +1049,9 @@
   "TUPRS": {
    "rec": "AL",
    "target": 477.0,
-   "upside": 36.0,
+   "upside": 32.0,
    "date": "2026-11-09",
-   "close": 351.0,
+   "close": 362.0,
    "w1": {
     "rec": "AL",
     "target": 477.0
@@ -1070,7 +1070,7 @@
    "target": null,
    "upside": null,
    "date": "2026-10-06",
-   "close": 7.72,
+   "close": 7.9,
    "w1": {
     "rec": "G.G.",
     "target": null
@@ -1087,9 +1087,9 @@
   "TRALT": {
    "rec": "AL",
    "target": 56.0,
-   "upside": 73.0,
+   "upside": 70.0,
    "date": "2026-11-10",
-   "close": 32.44,
+   "close": 32.86,
    "w1": {
     "rec": "AL",
     "target": 56.0
@@ -1107,102 +1107,102 @@
  "model": {
   "ASELS": {
    "since": "2025-01-16",
-   "close": 365.0,
+   "close": 397.5,
    "target": 534.57,
-   "upside": 46.0,
-   "retTl": 356.01,
-   "retUsd": 213.08,
-   "retRel": 307.42,
+   "upside": 34.0,
+   "retTl": 396.61,
+   "retUsd": 240.79,
+   "retRel": 326.97,
    "weight": 12.0
   },
   "BRSAN": {
    "since": "2026-11-26",
-   "close": 687.5,
+   "close": 716.5,
    "target": 952.0,
-   "upside": 38.0,
-   "retTl": 7.25,
-   "retUsd": 5.23,
-   "retRel": 4.34,
+   "upside": 33.0,
+   "retTl": 11.78,
+   "retUsd": 9.62,
+   "retRel": 4.64,
    "weight": 12.0
   },
   "CCOLA": {
    "since": "2026-11-30",
-   "close": 76.6,
+   "close": 77.95,
    "target": 130.0,
-   "upside": 70.0,
-   "retTl": -1.16,
-   "retUsd": -2.77,
-   "retRel": -2.04,
+   "upside": 67.0,
+   "retTl": 0.58,
+   "retUsd": -1.1,
+   "retRel": -4.07,
    "weight": 9.0
   },
   "ENJSA": {
    "since": "2026-03-12",
-   "close": 104.6,
+   "close": 109.8,
    "target": 173.54,
-   "upside": 66.0,
-   "retTl": -8.29,
-   "retUsd": -21.68,
-   "retRel": 10.34,
+   "upside": 58.0,
+   "retTl": -3.73,
+   "retUsd": -17.82,
+   "retRel": 11.46,
    "weight": 8.0
   },
   "GARAN": {
    "since": "2024-07-08",
-   "close": 138.3,
+   "close": 143.1,
    "target": 195.0,
-   "upside": 41.0,
-   "retTl": 20.52,
-   "retUsd": -23.7,
-   "retRel": 18.57,
+   "upside": 36.0,
+   "retTl": 24.71,
+   "retUsd": -21.09,
+   "retRel": 18.06,
    "weight": 7.0
   },
   "MPARK": {
    "since": "2025-12-23",
-   "close": 451.0,
+   "close": 459.75,
    "target": 735.42,
-   "upside": 63.0,
-   "retTl": 23.06,
-   "retUsd": 2.03,
-   "retRel": 25.81,
+   "upside": 60.0,
+   "retTl": 25.44,
+   "retUsd": 3.96,
+   "retRel": 23.42,
    "weight": 8.0
   },
   "THYAO": {
    "since": "2026-07-03",
-   "close": 333.5,
+   "close": 336.0,
    "target": 584.5,
-   "upside": 75.0,
-   "retTl": -0.15,
-   "retUsd": -9.69,
-   "retRel": 30.36,
+   "upside": 74.0,
+   "retTl": 0.6,
+   "retUsd": -9.05,
+   "retRel": 26.39,
    "weight": 14.0
   },
   "TOASO": {
    "since": "2026-12-16",
-   "close": 287.0,
+   "close": 297.25,
    "target": 450.0,
-   "upside": 57.0,
-   "retTl": 2.96,
-   "retUsd": 2.22,
-   "retRel": -0.17,
+   "upside": 51.0,
+   "retTl": 6.64,
+   "retUsd": 5.82,
+   "retRel": -0.5,
    "weight": 12.0
   },
   "TUPRS": {
    "since": "2026-04-09",
-   "close": 351.0,
+   "close": 362.0,
    "target": 477.0,
-   "upside": 36.0,
-   "retTl": 40.11,
-   "retUsd": 20.96,
-   "retRel": 73.68,
+   "upside": 32.0,
+   "retTl": 44.5,
+   "retUsd": 24.69,
+   "retRel": 72.37,
    "weight": 10.0
   },
   "YKBNK": {
    "since": "2026-12-24",
-   "close": 33.22,
+   "close": 34.32,
    "target": 48.0,
-   "upside": 44.0,
-   "retTl": 1.1,
-   "retUsd": 0.82,
-   "retRel": 1.56,
+   "upside": 40.0,
+   "retTl": 4.44,
+   "retUsd": 4.1,
+   "retRel": 0.97,
    "weight": 8.0
   }
  },

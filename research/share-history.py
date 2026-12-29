@@ -24,19 +24,24 @@ A failed download keeps the stored values; nothing is estimated.
 Guard (2026-12-18): a run hung for 4 hours when İş Yatırım stopped answering the GitHub runner (every share
 waited 3 x 60 s). New downloads stop after LIMIT failures in a row or when --minutes is spent; the shares
 not read keep their stored values and the file says how many were skipped (validation: partial).
+A download already running is waited for GRACE seconds more, then left (2026-12-29: one that never ended cost the
+step its whole result).
 """
 import argparse
 import importlib.util
 import json
+import os
 import re
+import sys
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 import contract
 import isyatirim
+from netread import GZIP, read_all
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -45,6 +50,7 @@ ISTANBUL = timezone(timedelta(hours=3))
 EPOCH = date(1970, 1, 1)
 STEP = 0.005      # a share-count change above 0.5% starts a new step
 LIMIT = 12        # failures in a row that mean the source is down
+GRACE = 120       # seconds a running download may take after the time budget
 
 _spec = importlib.util.spec_from_file_location('history', Path(__file__).with_name('history.py'))
 history = importlib.util.module_from_spec(_spec)
@@ -70,7 +76,7 @@ class Guard:
     def __init__(self, minutes, limit=LIMIT, clock=time.monotonic):
         self.clock, self.limit = clock, limit
         self.end = clock() + minutes * 60
-        self.row = self.skipped = 0
+        self.row = self.skipped = self.hung = 0
         self.lock = threading.Lock()
 
     def allow(self):
@@ -85,14 +91,26 @@ class Guard:
             self.row = 0 if ok else self.row + 1
 
 
+def run_all(fn, items, guard, workers, grace=GRACE):
+    """[(item, result)] of fn over the items; the result is None for those not finished `grace` seconds after the guard's
+    time budget. Such threads cannot be stopped: main() leaves the process without waiting for them."""
+    pool = ThreadPoolExecutor(max_workers=workers)
+    jobs = [(item, pool.submit(fn, item)) for item in items]
+    left = wait([f for _, f in jobs], timeout=max(0, guard.end - guard.clock()) + grace).not_done
+    pool.shutdown(wait=False, cancel_futures=True)
+    with guard.lock:
+        guard.hung += len(left)
+    return [(item, None if f in left else f.result()) for item, f in jobs]
+
+
 def collect(code, group, periods):
     out = {}
     for start in range(0, len(periods), 4):
         batch = periods[start:start + 4]
         padded = (batch + [batch[0]] * 4)[:4]
-        request = Request(history.url_for(code, group, padded), headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'})
+        request = Request(history.url_for(code, group, padded), headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json', **GZIP})
         with urlopen(request, timeout=30) as response:
-            items = json.loads(response.read()).get('value') or []
+            items = json.loads(read_all(response, 60)).get('value') or []
         for slot, period in enumerate(padded, start=1):
             if period not in out:
                 shares = paid_in(items, group, slot)
@@ -153,19 +171,18 @@ def main():
     def run(job):
         code, group, periods = job
         if not guard.allow():
-            return code, None
+            return None
         try:
             got = collect(code, group, periods)
         except (OSError, ValueError):
             got = None
         guard.done(got is not None)
-        return code, got
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for code, got in pool.map(run, jobs):
-            if got is None:
-                failed += 1
-                continue
-            stored.setdefault(code, {}).update(got)
+        return got
+    for (code, _, _), got in run_all(run, jobs, guard, args.workers):
+        if got is None:
+            failed += 1
+            continue
+        stored.setdefault(code, {}).update(got)
     # Daily share counts (SERMAYE): exact, dated, and current where the statements lag.
     # Every share in the market list is read, not only those with statements (QNBFK, QNBTR, KSTUR, ISATR
     # have no statement periods here but do have a daily SERMAYE series).
@@ -176,23 +193,22 @@ def main():
     if market.exists():
         universe |= {c['code'] for c in json.loads(market.read_text())['companies']}
 
-    skipped_before = guard.skipped
+    skipped_before = guard.skipped + guard.hung
 
     def run_steps(code):
         if not guard.allow():
-            return code, old_steps.get(code)
+            return old_steps.get(code)
         try:
             got = share_steps(code, old_steps.get(code), today)
             guard.done(True)
-            return code, got
+            return got
         except Exception:      # one share's timeout keeps its stored steps
             guard.done(False)
-            return code, old_steps.get(code)
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        steps = {c: v for c, v in pool.map(run_steps, sorted(universe)) if v}
-    steps_skipped = guard.skipped - skipped_before
-    if guard.skipped:
-        print(f'::warning::share-history: {guard.skipped} indirme yapılmadı (kaynak yanıt vermiyor ya da süre doldu); '
+            return old_steps.get(code)
+    steps = {c: got for c, v in run_all(run_steps, sorted(universe), guard, args.workers) if (got := v or old_steps.get(c))}
+    steps_skipped = guard.skipped + guard.hung - skipped_before
+    if guard.skipped or guard.hung:
+        print(f'::warning::share-history: {guard.skipped + guard.hung} indirme yapılmadı ya da bitmedi (kaynak yanıt vermiyor ya da süre doldu); '
               'saklı değerler kaldı.')
     meta = contract.envelope('BIST', as_of=today, sources=['İş Yatırım mali tablolar (ödenmiş sermaye)', 'İş Yatırım günlük sermaye (HisseTekil)'],
                              coverage={'companies': len(stored), 'periods': sum(len(v) for v in stored.values()), 'failed': failed,
@@ -207,6 +223,9 @@ def main():
                               ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f'{len(stored)} şirket · {sum(len(v) for v in stored.values())} dönem · {failed} başarısız · '
           f'{len(steps)} hissede {sum(len(v) for v in steps.values())} pay sayısı adımı')
+    if guard.hung:           # threads that still wait for the source would keep the finished script alive
+        sys.stdout.flush()
+        os._exit(0)
 
 
 if __name__ == '__main__':

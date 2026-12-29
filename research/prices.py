@@ -6,7 +6,6 @@ Runs on GitHub's servers from the daily workflow, so it costs no assistant
 usage. If the page cannot be read or looks incomplete, the previous file is
 kept and the script exits with an error.
 """
-import gzip
 import json
 import sys
 import time
@@ -18,6 +17,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 import contract
+from netread import read_all
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -131,10 +131,7 @@ def fetch(url, opener=urlopen, sleep=time.sleep):
             sleep(wait)
         try:
             with opener(request, timeout=90) as response:
-                body = response.read()
-                if body[:2] == b'\x1f\x8b':
-                    body = gzip.decompress(body)
-                return body.decode('utf-8', 'replace')
+                return read_all(response, 180).decode('utf-8', 'replace')
         # URLError and socket timeouts are OSError; a connection cut mid-body is http.client.IncompleteRead,
         # an HTTPException (2026-12-10: the close run lost the day's prices to one after 1.36 of 1.70 MB).
         # A compressed body that ends early is EOFError or zlib.error.

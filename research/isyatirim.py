@@ -31,6 +31,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from netread import GZIP, read_all
+
 SOURCE = 'https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/HisseTekil'
 CACHE = Path('/tmp/mercek-isyatirim.json.gz')
 EPOCH = date(1970, 1, 1)
@@ -67,14 +69,14 @@ def parse(raw):
 def fetch(code, start, end, opener=urlopen, sleep=time.sleep):
     """Parsed series for one code between two dates (inclusive). Retried after WAITS; the last error is raised."""
     url = f'{SOURCE}?hisse={code}&startdate={start:%d-%m-%Y}&enddate={end:%d-%m-%Y}'
-    request = Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json', 'Accept-Language': 'tr-TR,tr;q=0.9'})
+    request = Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json', 'Accept-Language': 'tr-TR,tr;q=0.9', **GZIP})
     last = None
     for attempt, wait in enumerate((0,) + WAITS):
         if wait:
             sleep(wait)
         try:
             with opener(request, timeout=60) as response:
-                body = json.loads(response.read().decode('utf-8-sig'))
+                body = json.loads(read_all(response, 60).decode('utf-8-sig'))
             if not body.get('ok', True):
                 raise ValueError(f"İş Yatırım {code}: {body.get('errorDescription') or body.get('errorCode')}")
             return parse(body.get('value'))

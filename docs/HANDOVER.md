@@ -2,6 +2,16 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-29 (round, 18:21 UTC): a slow or cut İş Yatırım answer no longer costs a step its result
+- The close run lost two steps: `share-history.py` was stopped after 30 minutes with nothing written, `broker-reports.py` ended on
+  `IncompleteRead` (also on 12-28). İş Yatırım sends slowly (its share list: 629 KB in 22 to 33 s from here). `urlopen(timeout=)` limits
+  each wait for bytes, not the download, and `IncompleteRead` is not an OSError, so no retry saw it.
+- `research/netread.py` `read_all(response, seconds)`: limit for the whole answer, cut answers as ConnectionError, gzip unpacked. Used by every
+  İş Yatırım reader of the scheduled runs (prices, isyatirim, history, statement-update, share-history, broker-reports), which now ask for gzip (3 to 5 times smaller). Use it in new readers.
+- `share-history.py` leaves downloads that do not end two minutes after its budget, writes what it has and says how many were not read.
+  Analyst theses get 6 minutes in all, one try each; an unread one is asked for again the next day.
+- Checked: three real runs against the slow source end in time and every stored share count is unchanged.
+
 ## 2026-12-29 · Claude Code · Short AI texts from computed findings (ai_facts.py)
 - Owner's choice: three short paragraphs (Özet, Güçlü ve zayıf yanlar, Neye bakmalı), about ten figures in units a reader uses.
 - The model no longer sees the statement table. `ai_facts.facts` gives it about ten finished sentences (amount, real change, margin, net

@@ -58,6 +58,7 @@ Every research script, what it reads from outside the repository, which data fil
 | `madp_scenario.py` | Exploratory long/cash scenario, separate from close-to-close labels. | — | — | manual / imported |
 | `market-events.py` | Corporate and market events from KAP for the site, in data/market-events.json. | — | `kap-universe.json`, `market-events.json` | analyses: Şirket olaylarını ve borsa tedbirlerini topla |
 | `market.py` | — | www.isyatirim.com.tr, www.sekeryatirim.com.tr | `market-tables.json` | manual / imported |
+| `netread.py` | Read a whole HTTP response within a time limit. | — | — | manual / imported |
 | `note-enrichment.py` | — | — | — | manual / imported |
 | `notes.py` | — | www.kap.org.tr | `financials.json` | manual / imported |
 | `notify.py` | Telegram notifications for a watchlist, sent from the scheduled workflow. | api.telegram.org, mehmetciftciunipd.github.io | `broker-reports.json`, `broker-scorecard.json`, `buybacks.json`, `fund-transfers.json`, `health.json`, `insider-trades.json`, `live.json`, `market-events.json`, `market-latest.json`, `notify-state.json`, `spk-actions.json`, `takas.json` | analyses: Telegram bildirimleri |

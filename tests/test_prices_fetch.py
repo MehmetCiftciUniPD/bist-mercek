@@ -35,6 +35,7 @@ def test_fetch_retries_a_body_cut_off_mid_read(research):
     class Cut(Page):
         def read(self, *a):
             raise IncompleteRead(b'<table>par', 332066)
+        read1 = read
 
     def opener(request, timeout):
         calls.append(timeout)

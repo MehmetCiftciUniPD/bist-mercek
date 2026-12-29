@@ -45,6 +45,7 @@ import statement_store  # noqa: E402
 from statement_store import append_period, classify, compare, history_envelope, sort_key, year_before  # noqa: E402,F401
 
 import contract
+from netread import GZIP, read_all
 
 _spec = importlib.util.spec_from_file_location('history', Path(__file__).with_name('history.py'))
 history = importlib.util.module_from_spec(_spec)
@@ -54,9 +55,9 @@ _spec.loader.exec_module(history)
 def fetch_batch(code, group, periods):
     """{period: (values, labels)} for up to four periods; columns whose balance sheet does not close are left out."""
     batch = (list(dict.fromkeys(periods)) + [periods[0]] * 4)[:4]
-    request = Request(history.url_for(code, group, batch), headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'})
+    request = Request(history.url_for(code, group, batch), headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json', **GZIP})
     with urlopen(request, timeout=30) as response:
-        raw = response.read()
+        raw = read_all(response, 60)
     items = json.loads(raw).get('value') or []
     out = {}
     for slot, period in enumerate(batch, start=1):

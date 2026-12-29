@@ -1926,3 +1926,7 @@ trade, 16px inputs on touch screens, skip links, theme colour. The three open su
 Returns guard, AI texts folded and requeued by contradiction, daily/weekly split in the strip: see `docs/HANDOVER.md`. Next from the report:
 points 4 to 16 wait for the owner's choice (data confidence score, Markov list order, departed companies, phone header, analysis menu,
 shorter AI texts, small notes, ABD phone menu, 23 codes not listed, rollback branches, repository description and licence).
+
+## 2026-12-29 (round, 18:21 UTC)
+Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shares, but the share-count and broker steps had failed on a slow
+İş Yatırım. Fixed with `research/netread.py` (see `docs/HANDOVER.md`). Next: points 4 to 16 of the critic's report wait for the owner's choice.

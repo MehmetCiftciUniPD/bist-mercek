@@ -271,7 +271,7 @@ jobs:
           pip install -q yfinance pillow || true
           # Each source on its own: one failing script must not stop the others.
           for s in "broker-reports.py --notes" broker-calls.py foreks-reports.py foreign-ratios.py foreign-flows.py takas.py broker-scorecard.py; do
-            python research/$s || echo "::warning::research/$s başarısız oldu"
+            timeout -k 30 25m python research/$s || echo "::warning::research/$s başarısız oldu ya da 25 dakikada bitmedi"
           done
       - name: Geri alım bildirimlerini topla
         continue-on-error: true

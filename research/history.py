@@ -27,6 +27,7 @@ from urllib.request import Request, urlopen
 import statement_basis
 import statement_store
 import contract
+from netread import GZIP, read_all
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -112,11 +113,11 @@ def download(code, group, index, cache, offline):
     if not path.exists():
         if offline:
             return None
-        request = Request(url_for(code, group, BATCHES[index]), headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'})
+        request = Request(url_for(code, group, BATCHES[index]), headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json', **GZIP})
         for attempt in range(4):
             try:
                 with urlopen(request, timeout=30) as response:
-                    raw = response.read()
+                    raw = read_all(response, 60)
                 json.loads(raw)
                 path.write_bytes(raw)
                 break
