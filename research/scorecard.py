@@ -325,7 +325,7 @@ def main():
                 card['val'][key + 'Median'] = r(median, 2)
                 card['val'][key + 'Peers'] = len(values)
 
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@12', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@13', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
     out = {**meta, 'bases': [list(b) for b in BASES], 'priceDate': market['date'],
            'report': 'reports/Temel analiz skor kartı yöntemleri.md', 'companies': dict(sorted(cards.items()))}
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

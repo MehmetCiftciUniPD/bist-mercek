@@ -1857,3 +1857,11 @@ trade, 16px inputs on touch screens, skip links, theme colour. The three open su
   a tax gain is said (34 companies: LYFT 2.2, QCOM, CVNA, AFRM, NTNX) and not called cheap; dividend days decades old; Turkish dates.
 - Tested and not adopted: a three-year mean cash flow as the DCF's base. It predicts the next year no better than the last year alone
   (549 company-years: median error 6.6% of assets against 6.1%); it is shown inside the warning only.
+
+## 2026-12-29 (night): figures against a second source, critic agents
+- Compared with TradingView's scanner (605 companies): prices, market values (theirs are a session old), betas and one-year returns agree. Same-quarter trailing profit agrees within
+  25% for 324 of 348 issuers; 23 of the others differ because TradingView adds quarters of different purchasing power.
+- scorecard@13: P/E and P/B of banks and insurers come from their own reports (`statement_basis.multiples`, `lender`). İş Yatırım's were off: ALBRK P/E 2.2 to 1.7 and P/B 0.6 to 0.49,
+  VAKBN P/E 3.6 to 3.3, SKBNK 3.1 to 2.8, ANSGR P/B 0.9 to 1.04. The second source gives the new figure for all.
+- Weekly report: the median took the upper of two middle values (banks +2.25% to +0.83%, "Diğer" changed sign). Literature: the t beside a net result was the gross one (`half` now also gives
+  `tNet`; until the next weekly run the page says "maliyetsiz t"). Indicator Lab: the counters use the table's t, the chance expectation is 2.3% of the tests. Ideas older than a split say so.

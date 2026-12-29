@@ -495,9 +495,9 @@ def half(rows):
         return {'months': len(rows)}
     ex = np.array([x[0] for x in rows])
     net = ex - execution.rebalance_cost(np.array([x[4] for x in rows]))
-    t = stats.newey_west_t(list(ex), lags=1)
+    t, after = stats.newey_west_t(list(ex), lags=1), stats.newey_west_t(list(net), lags=1)
     return {'months': len(rows), 'excess': round(float(ex.mean()) * 100, 2), 'excessNet': round(float(net.mean()) * 100, 2),
-            't': round(t, 2) if t is not None else None}
+            't': round(t, 2) if t is not None else None, 'tNet': round(after, 2) if after is not None else None}
 
 
 def pct_rank(values):

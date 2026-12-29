@@ -1485,6 +1485,7 @@ const OUTCOME = { hedef: ['good', 'hedefe ulaştı'], stop: ['bad', 'stop oldu']
 function ideaStatus(r, x) {
   if (x.o && OUTCOME[x.o] && x.st !== 'kapalı') return `${pill(OUTCOME[x.o][0], OUTCOME[x.o][1])} ${has(x.or) ? pctCell(x.or) : ''}${x.oe ? `<small> ${esc(new Date(x.oe).toLocaleDateString('tr-TR'))}</small>` : ''}`;
   if (x.st === 'kapalı') return `${pill(has(x.res) && x.res >= 0 ? 'good' : 'bad', 'kapandı')} ${has(x.res) ? pctCell(x.res) : ''}<small>${x.xd ? ' ' + esc(new Date(x.xd).toLocaleDateString('tr-TR')) : ''} · kurumun kaydı</small>`;
+  if (x.d && !comparable(r, x.d)) return pill('', 'bölünmeden önce');   // its levels are of the old share
   const p = nowPx(r); if (!has(p)) return DASH;
   const t = (x.t || []).filter(has), stop = has(x.s) ? x.s : null;
   if (stop !== null && p <= stop) return pill('bad', 'stop altında');
@@ -1542,7 +1543,7 @@ function renderWeekly() {
   const week = r => r.wk, codeBtns = (list, n = 24) => list.length > n ? codeBtnsAll(list.slice(0, n), week) + `<p class="note" style="margin:4px 0 0">+${list.length - n} hisse daha (toplam ${list.length})</p>` : codeBtnsAll(list, week);
   const by = (k, n, desc = true) => rows.filter(r => has(r[k])).sort((a, b) => desc ? b[k] - a[k] : a[k] - b[k]).slice(0, n);
   const wk = rows.filter(r => has(r.wk));
-  const med = a => { const v = a.filter(has).sort((x, y) => x - y); return v.length ? v[Math.floor(v.length / 2)] : null; };
+  const med = a => { const v = a.filter(has).sort((x, y) => x - y); return v.length ? (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2 : null; };
   const from = daysAgo(7);
   let html = `<h2>Haftalık rapor</h2><p class="note">Son 7 gün. Fiyatlar ${esc(new Date(DATA.meta.priceDate).toLocaleDateString('tr-TR'))} kapanışına göre; kodların yanındaki yüzde hissenin haftalık değişimidir. Olaylar KAP bildirimlerinden.</p>
   <h3>Haftanın piyasası</h3><div class="cards" id="wkBench"><div class="card"><h4>Endeks, dolar, altın</h4><p class="note" style="margin:0">Yükleniyor…</p></div>
@@ -2181,7 +2182,8 @@ function halvesNote(hv) {
   if (!hv?.before2025?.excessNet && hv?.before2025?.excessNet !== 0) return '';
   const a = hv.before2025, b = hv.from2025;
   const both = a.excessNet > 0 && b.excessNet > 0, mixed = (a.excessNet > 0) !== (b.excessNet > 0);
-  return `<br><span class="note" style="margin:0">Dönemlere göre net: 2023–24 ${sPct(a.excessNet, 2)} (t ${has(a.t) ? N2.format(a.t) : '—'}), 2025 ve sonrası ${sPct(b.excessNet, 2)} (t ${has(b.t) ? N2.format(b.t) : '—'})${both ? ' · iki dönemde de pozitif' : mixed ? ' · dönemler arasında işaret değişiyor' : ''}.</span>`;
+  const t = x => has(x.tNet) ? `t ${N2.format(x.tNet)}` : has(x.t) ? `maliyetsiz t ${N2.format(x.t)}` : 't —';
+  return `<br><span class="note" style="margin:0">Dönemlere göre net: 2023–24 ${sPct(a.excessNet, 2)} (${t(a)}), 2025 ve sonrası ${sPct(b.excessNet, 2)} (${t(b)})${both ? ' · iki dönemde de pozitif' : mixed ? ' · dönemler arasında işaret değişiyor' : ''}.</span>`;
 }
 // Research class of a screen (screens.py research_class, master prompt §14).
 const LIT_CLASS = { 'Robustness tested': ['good', 'sağlamlık sınandı'], 'Out-of-sample tested': ['good', 'örneklem dışı sınandı'],
@@ -2514,7 +2516,8 @@ async function renderSignals() {
   const shown = sigAll ? list : list.slice(0, 30);
   const sig = x => has(x.q21) && x.q21 <= SIG_Q;
   const strong = tested.filter(x => sig(x) && x.ex21 > 0).length, strongNeg = tested.filter(x => sig(x) && x.ex21 < 0).length;
-  const pos = tested.filter(x => x.t21 >= 2).length, neg = tested.filter(x => x.t21 <= -2).length;
+  const tOf = x => x.tNW21 ?? x.t21;   // the t of the table's column
+  const pos = tested.filter(x => tOf(x) >= 2).length, neg = tested.filter(x => tOf(x) <= -2).length;
   const th = (k, label, cls = '') => `<th class="${cls}"><button type="button" class="sortbtn" data-sigsort="${k}" aria-pressed="${sigSort === k}">${label}${sigSort === k ? ' ▾' : ''}</button></th>`;
   const fmtT = t => !has(t) ? DASH : t >= 2 ? `<b>${N2.format(t)}</b>` : t <= -2 ? `<span class="down">${N2.format(t)}</span>` : N2.format(t);
   const fmtQ = x => !has(x.q21) ? DASH : sig(x) ? `<b class="${x.ex21 > 0 ? 'up' : 'down'}">${fq(x.q21)}</b>` : fq(x.q21);
@@ -2533,7 +2536,7 @@ async function renderSignals() {
   <details class="foot" style="margin-bottom:12px"><summary>Nasıl sınandı?</summary>
   <p>${N0.format(L.indicators.length)} teknik indikatörün al ve sat işaretleri ${esc(new Date(L.from).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' }))} – ${esc(new Date(L.studyAsOf || L.asOf).toLocaleDateString('tr-TR'))} arası ${N0.format(L.stocks)} hissenin günlük verisinde sınandı. Her al işaretinden sonraki 10 ve 21 işlem gününün getirisi, aynı günlerde tüm likit hisselerin eşit ağırlıklı getirisiyle karşılaştırılır; aynı gün gelen işaretler birbirine bağlı olduğu için t değeri aylık ortalamalardan hesaplanır. Yalnız o gün likit olan hisseler (60 günlük işlem hacmi en düşük %${Math.round(L.liquidityCut * 100)} dışında) sayılır; tek bir işaretin farkı ±${Math.round(L.clip * 100)} puanda kırpılır.</p>
   <p><b>Geleceği gören indikatörler ayıklandı.</b> Grafik indikatörlerinin bir kısmı işareti, sonraki mumlar onayladıktan sonra geçmişe koyar (tepe-dip, zig-zag, order block) ya da bir mum erken çizer. Grafikte kusursuz görünürler ama o gün kimse o işareti göremezdi. Her indikatör, veri yalnız işaret gününe kadar kesilerek yeniden çalıştırıldı. İşaret ${L.maxDelay} gün içinde ve sabit gecikmeyle beliriyorsa getiri işaretin görülebildiği günden ölçülür; daha geç ya da düzensiz beliriyorsa indikatör aşağıdaki listeye ayrılır.</p>
-  <p><b>Okurken:</b> ${tested.length} indikatör aynı veride denendiği için yalnız şansla 5–6 tanesinin t ≥ 2 çıkması beklenir. Bu yüzden anlamlılık q değeriyle okunur: Benjamini-Hochberg yöntemiyle düzeltilmiş p değeri; q ≤ 0,05 olanlar arasında yanlış keşif oranı en fazla %5'tir. t değeri Newey-West (1 gecikme) hatasıyla hesaplanır, çünkü 21 günlük tutma süresi bir sonraki aya taşar. Birçok indikatör aynı şeyi (trend, momentum) ölçtüğü için testler birbirinden bağımsız değildir. Getiri, işaretin görüldüğü kapanıştan değil bir sonraki seansın kapanışından başlar. "Net" sütunu her işarette %0,4 gidiş-dönüş maliyeti düşülmüş farktır; "Ham" sütunu uç değerler kırpılmadan hesaplanır.</p>
+  <p><b>Okurken:</b> ${tested.length} indikatör aynı veride denendiği için yalnız şansla ${N0.format(tested.length * 0.0228)} kadarının t ≥ 2 çıkması beklenir. Bu yüzden anlamlılık q değeriyle okunur: Benjamini-Hochberg yöntemiyle düzeltilmiş p değeri; q ≤ 0,05 olanlar arasında yanlış keşif oranı en fazla %5'tir. t değeri Newey-West (1 gecikme) hatasıyla hesaplanır, çünkü 21 günlük tutma süresi bir sonraki aya taşar. Birçok indikatör aynı şeyi (trend, momentum) ölçtüğü için testler birbirinden bağımsız değildir. Getiri, işaretin görüldüğü kapanıştan değil bir sonraki seansın kapanışından başlar. "Net" sütunu her işarette %0,4 gidiş-dönüş maliyeti düşülmüş farktır; "Ham" sütunu uç değerler kırpılmadan hesaplanır.</p>
   </details>
   <div class="scroll" tabindex="0" role="region" aria-label="Tablo: işlem yapılabilir indikatörler"><table class="ledger"><thead><tr><th class="l">İndikatör</th><th>Gecikme</th>${th('n', 'Al işareti')}${th('ex10', '10 gün fark')}${th('ex21', '21 gün fark')}<th>Ham</th>${th('net', 'Net')}${th('hit21', 'İsabet')}${th('t21', 't (NW)')}${th('q', 'q')}${th('sell', 'Sat sonrası')}${th('today', 'Son 3 gün')}<th class="l">Sınıf</th></tr></thead><tbody>${shown.map(x => `<tr><td class="l"><a href="#sig-${x.id}">${esc(x.name)}</a></td><td class="num">${x.delay ? x.delay + ' gün' : ''}</td><td class="num">${N0.format(x.n)}</td><td>${ex(x.ex10)}</td><td>${ex(x.ex21)}</td><td>${ex(x.ex21Raw)}</td><td>${ex(x.ex21Net)}</td><td class="num">${has(x.hit21) ? '%' + x.hit21 : DASH}</td><td class="num">${fmtT(x.tNW21 ?? x.t21)}</td><td class="num">${fmtQ(x)}</td><td>${ex(x.sellEx21)}</td><td class="num">${x.today.length || ''}</td><td class="l">${x.class ? litClass(x) : ''}</td></tr>`).join('')}</tbody></table></div>
   ${list.length > 30 ? `<p><button type="button" class="chip" id="sigAll">${sigAll ? 'İlk 30' : `Tümünü göster (${list.length})`}</button></p>` : ''}

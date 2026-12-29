@@ -652,7 +652,10 @@ def multiples(record, quote, cap):
     own = record.get('origin') == 'kap'
     # The source adds a new listing's year in March money to nine months in September money (VEYAS 18.5 against 16.1).
     inflated = record['group'] == 'XI_29' and record['mode'] == 'nominal' or bool(record.get('yearLifted'))
-    out = {'pe': None if own or inflated else pe, 'pb': None if own else pb}
+    # Banks and insurers: the source's trailing profit is not the parent's of the consolidated reports (ALBRK 2.2 against 1.7,
+    # VAKBN 3.6 against 3.3); the sum of the reports gives a second source's figure for all sixteen (2026-12-29).
+    lender = record['group'] != 'XI_29' and record['mode'] == 'nominal' and trailing is not None and bool(cap)
+    out = {'pe': None if own or inflated or lender else pe, 'pb': None if own else pb}
     if own and cap:
         equity = (record['values'].get('parentEquity') or record['values'].get('equity') or [None])[-1]
         out['pb'] = round(cap / equity, 1) if equity and equity > 0 else None
@@ -661,8 +664,11 @@ def multiples(record, quote, cap):
     # The source rounds to one decimal: 0.07 and 0.14 both read 0.1, and most of the exchange trades below book value. The
     # exact ratio takes its place where it rounds to the source's.
     exact = owners_equity({f: v[-1] for f, v in record['values'].items() if v})
-    if out['pb'] and cap and _num(exact) and exact > 0 and abs(cap / exact - out['pb']) <= 0.0501:
-        out['pb'] = round(cap / exact, 2)
+    if out['pb'] and cap and _num(exact) and exact > 0:
+        if abs(cap / exact - out['pb']) <= 0.0501:
+            out['pb'] = round(cap / exact, 2)
+        elif lender:      # ALBRK 0.6 against 0.49, ANSGR 0.9 against 1.04: not the last balance sheet's equity
+            out['pb'], out['pbOwn'] = round(cap / exact, 2), True
     if not out['pe']:
         out['pe'] = None
         if trailing is not None and trailing <= 0:

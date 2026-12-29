@@ -317,3 +317,12 @@ def test_financial_year_end_is_read_from_the_companys_own_factor():
         assert (r.get('fiscalShift') == 5) is off
     r = sb.build({'companies': {'AAA': record}}, kap, cpi, {'companies': {'AAA': {'offCalendar': True}}})['AAA']
     assert r['mode'] == 'tms29' and r['k'][2] == pytest.approx(club.factor('2025/12', '2026/3'), abs=1e-5) and r['k'][3] == 1.0
+
+
+def test_a_banks_pe_is_the_parents_profit_of_its_reports():
+    bank = {'group': 'UFRS_K', 'mode': 'nominal', 'periods': ['2025/9', '2025/12', '2026/9'], 'k': [1.0, 1.0, 1.0],
+            'values': {'netIncome': [11181.0, 15017.4, 5783.0], 'equity': [23881.0, 28681.0, 33847.0]}}
+    got = sb.multiples(bank, {'pe': 2.2, 'pb': 0.6}, 16575)
+    assert got['pe'] == 1.7 and got['peOwn'] is True      # ALBRK
+    assert got['pb'] == 0.49 and got['pbOwn'] is True
+    assert sb.multiples(bank, {'pe': 2.2, 'pb': 0.5}, None)['pe'] == 2.2   # no market value: the source's
