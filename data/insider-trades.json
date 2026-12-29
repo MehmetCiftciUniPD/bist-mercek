@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-29T16:18+03:00",
+ "generatedAt": "2026-12-29T21:00+03:00",
  "asOf": "2026-12-29",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1300
+  "records": 1305
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@2",
@@ -35283,6 +35283,141 @@
     9.89,
     9.99
    ]
+  },
+  "1718875": {
+   "codes": [
+    "BLUME"
+   ],
+   "published": "2026-12-29T18:08",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718875",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-25",
+     "buy": 99656.0,
+     "sell": 0.0,
+     "start": 9671400.0,
+     "end": 9771056.0,
+     "startPct": 5.54,
+     "endPct": 5.59
+    },
+    {
+     "date": "2026-12-28",
+     "buy": 105000.0,
+     "sell": 0.0,
+     "start": 9771056.0,
+     "end": 9876056.0,
+     "startPct": 5.59,
+     "endPct": 5.65
+    }
+   ],
+   "who": "BİROL BULUT",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "25/12/2026-28/12/2026 tarihleri arasında BLUME METAL KİMYA A.Ş. payları ile ilgili olarak 31.08 TL fiyat aralığından 6.361.639 TL değeri olan 204.656 LOT hisse senedi alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte şirket sermayesindeki paylarım/oy haklarım 29/12/2026 tarihi itibari ile 9.876.056 lot ile %5.65 sınırına ulaşmıştır.",
+   "offExchange": false,
+   "price": 31.08
+  },
+  "1718910": {
+   "codes": [
+    "RYSAS"
+   ],
+   "published": "2026-12-29T18:19",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718910",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-29",
+     "buy": 364071.0,
+     "sell": 0.0,
+     "start": 1240122583.41,
+     "end": 1240486654.41,
+     "startPct": 62.0061,
+     "endPct": 62.0243
+    }
+   ],
+   "text": "29.12.2026 tarihinde Reysaş GYO A.Ş. payları ile ilgili olarak 41,00 TL – 43,94 TL fiyat aralığından 364.071 TL toplam nominal tutarlı alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte Reysaş GYO A.Ş. sermayesindeki paylarımız 29.12.2026 tarihi itibarıyla %62,0243 sınırına ulaşmıştır. Kamuoyunun ve yatırımcılarımızın bilgilerine sunarız. On 29.12.2026, our Company executed a purchase transaction of Reysaş Gayrimenkul Yatırım Ortaklığı A.Ş. shares with a total nominal value of TRY 364,071 within the price range of TRY 41,00 – TRY 43,94 Following this transaction, our sharehol",
+   "priceRange": [
+    41.0,
+    43.94
+   ],
+   "targets": [
+    "RYGYO"
+   ]
+  },
+  "1718932": {
+   "codes": [
+    "QUICK"
+   ],
+   "published": "2026-12-29T18:30",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718932",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-29",
+     "buy": 2158906.0,
+     "sell": 0.0,
+     "start": 1243369435.75,
+     "end": 1245528341.75,
+     "startPct": 66.82,
+     "endPct": 66.94
+    }
+   ],
+   "text": "29.12.2026 tarihinde bağlı ortaklığımız MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 2,79 TL - 2,86 TL fiyat aralığından 2.158.906 TL nominal tutarlı pay alış işlemi Şirketimiz tarafından gerçekleştirilmiştir. MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.'ndeki pay oranımız, bu işlemlerle birlikte %66,82'den %66,94'e ulaşmıştır.",
+   "priceRange": [
+    2.79,
+    2.86
+   ],
+   "targets": [
+    "MHRGY"
+   ]
+  },
+  "1718942": {
+   "codes": [
+    "ECZYT"
+   ],
+   "published": "2026-12-29T18:40",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718942",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-29",
+     "buy": 114700.0,
+     "sell": 0.0,
+     "start": 211666260.39,
+     "end": 211780960.39,
+     "startPct": 30.89,
+     "endPct": 30.91
+    }
+   ],
+   "text": "29.12.2026 tarihinde EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. (ECILC) payları ile ilgili olarak 44,26-44,46 TL fiyat aralığından 114.700 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir. Bu işlemle birlikte EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. sermayesindeki payımız 29.12.2026 tarihi itibarıyla %30,91 olmuştur. Alım işlemine ilişkin detaylı bilgilere aşağıdaki tabloda yer verilmiştir. On 29.12.2026, our Company executed a purchase transaction regarding the shares of EİS Eczacıbaşı İlaç, Sınai ve Finansal",
+   "priceRange": [
+    44.26,
+    44.46
+   ],
+   "targets": [
+    "ECILC"
+   ]
+  },
+  "1718980": {
+   "codes": [
+    "INVES"
+   ],
+   "published": "2026-12-29T20:45",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718980",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-29",
+     "buy": 4290858.0,
+     "sell": 0.0,
+     "start": 44711071.5,
+     "end": 49001929.5,
+     "startPct": 63.87,
+     "endPct": 70.0
+    }
+   ],
+   "text": "Şirketimiz Yönetim Kurulu'nun 29.12.2026 tarihli ve 2026/31 sayılı kararı doğrultusunda, Verusa Holding A.Ş.'nin (VERUS) sahip olduğu 3.343.041 adet VERUS payının tamamı, 29.12.2026 tarihinde Borsa İstanbul'da özel emirle, pay başına 472,00 TL fiyattan Şirketimiz tarafından satın alınmıştır. Ayrıca %100 bağlı ortaklığımız Investat Holding Limited'in sahip olduğu ve Verusa Holding sermayesinin %1,35'ini temsil eden toplam 947.817 adet VERUS payı 29.12.2026 tarihinde Borsa İstanbul'da özel emirle pay başına 472,00 TL fiyatla Şirketimiz tarafından satın alınmıştır. Bu açıklama, bilgilendirme amac",
+   "price": 472.0
   }
  }
 }

@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-29T07:51+03:00",
- "asOf": "2026-12-28",
+ "generatedAt": "2026-12-29T21:04+03:00",
+ "asOf": "2026-12-29",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,96 +16,95 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "breadth": {
-   "up": 162,
-   "down": 444,
-   "flat": 23,
-   "median": -1.35
+   "up": 521,
+   "down": 84,
+   "flat": 24,
+   "median": 2.15
   },
   "gainers": [
    {
-    "c": "TKNKA",
+    "c": "ONCSM",
     "r": 10.0
    },
    {
-    "c": "RTALB",
+    "c": "LYDHO",
     "r": 10.0
    },
    {
-    "c": "BEGYO",
+    "c": "GLRYH",
     "r": 10.0
    },
    {
-    "c": "NETAS",
+    "c": "AHSGY",
     "r": 9.99
    },
    {
-    "c": "DGNMO",
+    "c": "SARAE",
     "r": 9.98
    }
   ],
   "losers": [
    {
-    "c": "KGYO",
-    "r": -10.0
+    "c": "USAK",
+    "r": -9.38
    },
    {
     "c": "USHOL",
-    "r": -9.98
+    "r": -7.26
    },
    {
-    "c": "BAHKM",
-    "r": -9.97
+    "c": "BRMEN",
+    "r": -6.15
    },
    {
-    "c": "NETGL",
-    "r": -9.97
+    "c": "TEHOL",
+    "r": -5.58
    },
    {
-    "c": "ORZAX",
-    "r": -9.97
+    "c": "KERVN",
+    "r": -5.53
    }
   ],
   "buybacks": {
-   "notices": 188,
-   "companies": 67
+   "notices": 165,
+   "companies": 60
   },
   "fundPurchases": [],
   "insiderBuyers": [
    "BUCIM",
-   "BALSU",
-   "MHRGY",
    "AHSGY",
+   "BALSU",
+   "HEKTS",
+   "MHRGY",
    "AKSA",
-   "LXGYO",
-   "EFOR",
-   "RUZYE"
+   "SKBNK",
+   "INVES"
   ],
   "insiderSellers": [
    "MAGEN",
    "LIDER",
-   "EREGL",
-   "GLYHO",
-   "PNLSN"
+   "EREGL"
   ],
   "choch": {
    "up": [
+    "ALTNY",
     "ARFYE",
     "ASELS",
+    "BIMAS",
     "DGNMO",
-    "DMRGD",
     "DOHOL",
+    "ISCTR",
     "LXGYO",
     "QUICK",
-    "RTALB",
     "SELEC",
     "TRILC",
+    "TUPRS",
     "ULUFA"
    ],
    "down": [
     "AKSA",
-    "KATMR",
     "TAVHL"
    ]
   }
