@@ -121,8 +121,22 @@ def test_six_image_side_by_side_layout(monkeypatch):
     monkeypatch.setattr(takas, 'ocr', fake_ocr(pages))
     monkeypatch.setattr(takas, 'halves', lambda image: [image + b'L', image + b'R'])
     rows = takas.parse([str(i).encode() for i in range(6)], known, takas.LAYOUTS[6])
-    # all parts positive and no ARTAN/AZALAN vote (only two codes here): the sign is not settled, left out
-    assert 'd' not in rows['SAHOL']
+    # all parts positive and no minus in any read: a plus (left out as unsettled until takas@4)
+    assert rows['SAHOL']['d'] == {'t': 147.8, 'y': 68.2, 'f': 79.6, 'tp': 0.17}
     assert rows['SAHOL']['w10'] == {'t': -3504.3, 'y': -4763.0, 'f': 1258.7, 'tp': -4.0}
     assert rows['EKGYO']['w20'] == {'t': -769.6, 'y': -178.0, 'f': -591.6, 'tp': -2.34}
     assert set(rows['EKGYO']) == set(takas.PERIODS)
+
+
+def test_a_stray_minus_does_not_turn_a_row_around(research):
+    """2026-12-28: one read of 14 showed a minus on THYAO's ten-day change; the image says +5,865.9."""
+    from collections import Counter
+    takas = research('takas')
+    votes = lambda v: Counter({v: 7})
+    row = (votes(5865.9), votes(5865.9), votes(4164.3), votes(1701.6))
+    stray = {'t': [2, 28], 'y': [0, 14], 'f': [0, 14]}
+    assert takas.solve(*row, stray, clear=True) == {'t': 5865.9, 'y': 4164.3, 'f': 1701.6}
+    assert takas.solve(*row, {c: [0, 14] for c in 'tyf'}, clear=True)['t'] == 5865.9          # no minus at all is a plus
+    assert takas.solve(*row, {c: [13, 14] for c in 'tyf'}, clear=True)['t'] == -5865.9
+    assert takas.solve(*row, {c: [4, 14] for c in 'tyf'}, clear=True) is None                 # neither: no sign, no value
+    assert takas.solve(*row, {c: [0, 14] for c in 'tyf'}, section=-7, clear=True) is None     # against its own section

@@ -17,7 +17,11 @@ source as the daily bars (smc.py). Rules, nothing estimated or filled:
 - the last close must be the reading's session close within 1% of the official close in market-latest.json
   (İş Yatırım), otherwise the interval is left out ('tutmuyor', transient: the published file stays);
 - a move beyond +25% / -25% between two bars (outside BIST's daily limits) is taken as an unadjusted split and the
-  bars before it are dropped.
+  bars before it are dropped;
+- each session is held against its daily candle (data/smc/<CODE>.json, whose range and volume equal İş Yatırım's): a wick
+  outside the day's range falls back to the bar's own open and close (on 2026-10-16 Yahoo printed the previous close inside
+  half of the shares' sessions), and a session whose bars add up to more than the day's whole volume loses its volumes
+  (4% of sessions: TRMET 2026-10-30, 11.8 of 7.0 million shares).
 Runs after smc.py on the after-close duty (and when smc.py catches up). data/intraday is not committed; the publish
 step carries the published files over when a run does not rebuild them (intraday_merge.py).
 """
@@ -41,6 +45,8 @@ INTERVALS = {'h': ('60m', '1y'), 'm': ('15m', '60d')}
 TZ = 3 * 3600            # Europe/Istanbul, UTC+3 all year since 2016
 MATCH = 0.01             # last intraday close vs the official close
 FLOAT32 = 1e-6
+WICK = 0.001             # a wick this far outside the day's range is not a trade of that day
+OVER = 1.02              # bars above the day's volume by more than this are not its volume
 STALE = 'Yahoo\'da son seansın gün içi çubukları yok'
 MISMATCH = 'Son gün içi kapanış İş Yatırım ile tutmuyor'
 
@@ -96,6 +102,33 @@ def parse(payload, reference, reference_day):
     return rows, None
 
 
+def against_daily(rows, daily):
+    """The rows with each session checked against its daily candle; daily: {day: (high, low, close, volume or None)}. A session
+    without a candle, or whose last price is over 10% from the candle's close (another price basis), stays as it is."""
+    sessions = {}
+    for r in rows:
+        sessions.setdefault(local_day(r[0]), []).append(r)
+    out = []
+    for day, bars in sessions.items():
+        high, low, close, volume = daily.get(day) or (None, None, None, None)
+        if not (high and low and close) or abs(bars[-1][4] / close - 1) > 0.1:
+            out += bars
+            continue
+        void = bool(volume) and sum(b[5] or 0 for b in bars) > volume * OVER
+        for t, o, h, l, c, v in bars:
+            h = max(o, c) if h > high * (1 + WICK) else h
+            l = min(o, c) if l < low * (1 - WICK) else l
+            out.append((t, o, h, l, c, None if void else v))
+    return out
+
+
+def candles(code):
+    """{day: (high, low, close, volume)} of the share's daily candles, {} when smc.py wrote none."""
+    path = DATA / 'smc' / f'{code}.json'
+    b = (json.loads(path.read_text()).get('bars') or {}) if path.exists() else {}
+    return {d: x for d, *x in zip(b.get('d') or [], b.get('h') or [], b.get('l') or [], b.get('c') or [], b.get('v') or [None] * len(b.get('d') or []))}
+
+
 def rnd(value):
     return round(value, 2 if value >= 10 else 4)
 
@@ -113,12 +146,13 @@ def pack(rows, date=None):
     return out
 
 
-def run(code, reference, reference_day, date, get=fetch):
+def run(code, reference, reference_day, date, get=fetch, daily=None):
     """(code, document or None, reason of the hourly bars or None)."""
     doc, reasons = {'date': date}, {}
     for key, (interval, span) in INTERVALS.items():
         rows, reason = parse(get(code, interval, span), reference, reference_day)
         if rows:
+            rows = against_daily(rows, daily or {})
             doc[key] = pack(rows, date)
         else:
             reasons[key] = reason
@@ -137,7 +171,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     done, gaps = 0, {}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = [pool.submit(run, code, closes.get(code), reference_day, market['date']) for code in codes]
+        futures = [pool.submit(run, code, closes.get(code), reference_day, market['date'], daily=candles(code)) for code in codes]
         for count, future in enumerate(as_completed(futures), start=1):
             code, doc, reason = future.result()
             if doc:
@@ -150,8 +184,8 @@ def main():
                 print(f'{count}/{len(codes)} · gün içi: {done} · açık: {len(gaps)}', flush=True)
     meta = contract.envelope('BIST', as_of=market['date'], sources=['Yahoo Finance gün içi çubuklar (60 ve 15 dakika)'],
                              coverage={'written': done, 'gaps': len(gaps)},
-                             validation='partial' if len(gaps) > 0.1 * max(len(codes), 1) else 'passed', methodology='intraday@1',
-                             limitations=['Açılış ve kapanış seansı çubuklarında Yahoo hacim vermez; hacim boş kalır.'])
+                             validation='partial' if len(gaps) > 0.1 * max(len(codes), 1) else 'passed', methodology='intraday@2',
+                             limitations=['Açılış ve kapanış seansı çubuklarında Yahoo hacim vermez; hacim boş kalır.', 'Çubukların toplamı günün hacmini aşan seansta hacim boş bırakılır; günün aralığını aşan fitil alınmaz.'])
     (DATA / 'intraday-summary.json').write_text(json.dumps({**meta, 'date': market['date'], 'gaps': dict(sorted(gaps.items()))},
                                                            ensure_ascii=False, separators=(',', ':')) + '\n')
     return 0 if done else 1

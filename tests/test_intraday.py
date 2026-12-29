@@ -67,6 +67,18 @@ def test_broken_bars_are_dropped_and_a_split_cuts_the_history(intraday):
     assert len(got) == 20 and got[0][0] == rows[10][0]
 
 
+def test_each_session_is_held_against_its_daily_candle(intraday):
+    at = lambda day, h: day * 86400 - 3 * 3600 + h * 3600
+    rows = [(at(DAY - 1, 10), 100, 110, 99, 101, 500), (at(DAY - 1, 11), 101, 102, 100, 101, 600),      # 110 was the close before
+            (at(DAY, 10), 100, 102, 98, 101, 400), (at(DAY, 11), 101, 103, 100, 102, 300)]
+    daily = {DAY - 1: (102, 99, 101, 1000), DAY: (103, 98, 102, 750)}
+    got = intraday.against_daily(rows, daily)
+    assert got[0][2] == 101 and got[1][2] == 102                    # the false wick falls back to the bar's body
+    assert [r[5] for r in got] == [None, None, 400, 300]            # 1,100 shares in the bars of a 1,000-share day
+    assert intraday.against_daily(rows, {}) == rows
+    assert intraday.against_daily(rows, {DAY - 1: (51, 49, 50, 1), DAY: (52, 49, 51, 1)}) == rows   # another price basis
+
+
 def test_run_keeps_the_intervals_that_passed(intraday):
     good = payload(session(OPEN - 2 * 86400, n=30))
     close = session(OPEN - 2 * 86400, n=30)[-1][4]

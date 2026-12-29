@@ -17,6 +17,7 @@ checked before it is kept:
 A value that fails any check is left out. Output: data/takas.json, 60 days.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -44,8 +45,9 @@ PERIODS = ['d', 'w5', 'w10', 'w20']
 # Stored days read with an older method are read again while their report is still listed (takas@2,
 # 2026-12-07: three-image layout, minus signs only from whole rows, rounded parts, share-change identity;
 # takas@3, 2026-12-08: the new side-by-side design).
-METHOD = 'takas@3'
-CURRENT = {'takas@2', METHOD}   # takas@3 changed only the new layout; takas@2 readings stay
+# takas@4, 2026-12-29: in the new design the share of reads with a minus settles the sign.
+METHOD = 'takas@4'
+CURRENT = {'takas@2', METHOD}   # takas@3 and @4 changed only the new layout; takas@2 readings stay
 # Where each table sits: (image, nth appearance of a code in that image). 'sum' is the period summary
 # table (ARTAN first, then AZALAN), each period block lists foreign, funds and total.
 # Four images until 2026-12-03: written summary (skipped), summary + daily, 5 + 10 days, 20 days.
@@ -81,7 +83,8 @@ def ocr(image_bytes, scale, mode, cut):
         gray = im.convert('L')
     with tempfile.NamedTemporaryFile(suffix='.png') as f:
         gray.point(lambda p: 255 if p > cut else 0).save(f.name)
-        return subprocess.run(['tesseract', f.name, '-', '--psm', '6', *WHITELIST], capture_output=True, text=True).stdout
+        return subprocess.run(['tesseract', f.name, '-', '--psm', '6', *WHITELIST], capture_output=True, text=True,
+                              env={**os.environ, 'OMP_THREAD_LIMIT': '1'}).stdout   # its own threads slow it down twentyfold here
 
 
 def table_part(image_bytes):
@@ -179,14 +182,24 @@ def best(counter, n):
     return [v for v, _ in counter.most_common(n)]
 
 
-def solve(t_sum, t_blk, y_c, f_c, minus, section=None):
+def shown_signs(minus):
+    """cell -> -1 or +1 where the reads settle it. In the 2026-12-08 design a real minus is read in at least half of a cell's
+    reads and a stray one in at most a fifth (2,300 cells of 14 days), so few minuses mean a plus; in between, no sign."""
+    share = {cell: neg / n for cell, (neg, n) in minus.items() if n >= 6}
+    return {cell: -1 if x >= 0.4 else 1 for cell, x in share.items() if x >= 0.4 or x <= 0.2}
+
+
+def solve(t_sum, t_blk, y_c, f_c, minus, section=None, clear=False):
     """Pick (total, foreign, funds) that satisfy every check, or None.
 
     minus: cell -> [reads showing a minus sign, reads of that cell] for cells
     't', 'y', 'f' (amounts and percentages). OCR often drops a minus sign and
     rarely invents one, so a minus seen in a cell is the stronger evidence.
-    section: +n / -n votes from the daily ARTAN/AZALAN sections."""
-    found = []
+    section: +n / -n votes from the daily ARTAN/AZALAN sections.
+    clear: the layout prints its minus signs so that the reads settle them (shown_signs): a candidate against one of
+    them, or against the section, is out. Until takas@4 one stray minus in 14 reads turned an all-positive row
+    around (2026-12-28: THYAO +5,865.9 over ten days came out as -5,865.9) and one without any was dropped."""
+    found, shown = [], shown_signs(minus) if clear else {}
     for t1, t2, y, f in product(best(t_sum, 3), best(t_blk, 3), best(y_c, 3), best(f_c, 3)):
         if abs(t1 - t2) > (0.55 if t1 == int(t1) or t2 == int(t2) else 0.05):
             continue
@@ -199,12 +212,15 @@ def solve(t_sum, t_blk, y_c, f_c, minus, section=None):
                 continue
             yv, fv = fits[0]
             expected = {'t': sign, 'y': 1 if yv >= 0 else -1, 'f': 1 if fv >= 0 else -1}
-            evidence = 0
-            for cell, (neg, n) in minus.items():
+            size = {'t': t, 'y': y, 'f': f}
+            if clear and (section and section * sign < 0 or any(expected[c] != s for c, s in shown.items() if size[c] >= 0.05)):
+                continue
+            evidence = 3 * sum(size[c] >= 0.05 for c in shown)
+            for cell, (neg, n) in ({} if clear else minus).items():
                 if abs({'t': t, 'y': y, 'f': f}[cell]) < 0.05:
                     continue
                 evidence += neg if expected[cell] < 0 else -2 * neg
-            evidence += 3 * section * sign if section else 0
+            evidence += 3 * section * sign if section and not clear else 0
             score = t_sum[t1] + t_blk[t2] + y_c[y] + f_c[f]
             found.append((score, evidence, round(t * sign, 1), round(yv, 1), round(fv, 1)))
     if not found:
@@ -310,7 +326,7 @@ def parse(images, known=None, layout=LAYOUTS[4]):
                             seen(cell, token)
             if not (t_sum and t_blk and y_c and f_c):
                 continue
-            value = solve(t_sum, t_blk, y_c, f_c, minus, section[code] if period == 'd' else None)
+            value = solve(t_sum, t_blk, y_c, f_c, minus, section[code] if period == 'd' else None, clear=bool(layout.get('tr')))
             if value:
                 tp = share_change(value, tp_sum, tp_blk, yp_c, fp_c)
                 if tp is not None:
