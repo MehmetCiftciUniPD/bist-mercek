@@ -233,6 +233,7 @@ Contract: valid · `broker-scorecard@3` · validation `passed` · as of 2026-12-
     - `outcome`: string
     - `days`: number
     - `end`: string
+    - `result`: number
   - `A1 Capital|FROTO|2026-11-16|73.75`: object
     - `broker`: string
     - `code`: string

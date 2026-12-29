@@ -16,7 +16,8 @@ its publication day:
            at it (TKNSA 2026-11-30: reference 10.53, locked limit-up at 11.58 all day). Until
            2026-12-29 such ideas counted as targets reached. Left out of the hit rate.
 The watch starts on the day the reference is dealt. When that day opens beyond the reference and also
-touches the target, the order of the two is unknown: 'belirsiz'. An idea whose reference is the closing
+touches the target, the order of the two is unknown: 'belirsiz', unless the stop was not touched and the day closed at
+or above the target, which can only be after the purchase: 'hedef'. An idea whose reference is the closing
 price of its own publication day was written after that session and is watched from the next one.
 Results are in % from the reference price, without costs. An idea whose
 reference price is more than 15% from that day's close is skipped as a likely
@@ -56,6 +57,13 @@ def daily(code):
                 result = json.load(r)['chart']['result'][0]
             q = result['indicators']['quote'][0]
             rows = []
+            # Yahoo often gives the newest session a high and a low but no close until the next one: the same reply holds the
+            # last price and its time, which is that session's close once the closing auction is over.
+            meta = result.get('meta') or {}
+            last = datetime.fromtimestamp(meta['regularMarketTime'], ISTANBUL) if meta.get('regularMarketTime') else None
+            if last and q['close'][-1] is None and last.strftime('%H:%M') >= '18:05' \
+                    and last.date() == datetime.fromtimestamp(result['timestamp'][-1], ISTANBUL).date():
+                q['close'][-1] = meta.get('regularMarketPrice')
             for t, o, h, l, c in zip(result['timestamp'], q['open'], q['high'], q['low'], q['close']):
                 if None not in (h, l, c):
                     rows.append((datetime.fromtimestamp(t, ISTANBUL).strftime('%Y-%m-%d'), *(round(v, 4) if v is not None else None for v in (h, l, c, o))))   # float32: a low of 73.80000305 is 73.8
@@ -113,7 +121,8 @@ def judge(idea, bars, today):
             held = True
             beyond = first and (first > idea['entry'] if up else first < idea['entry'])
             if beyond and (high >= idea['target'] if up else low <= idea['target']):
-                return {'outcome': 'belirsiz', 'days': n, 'end': d}
+                sure = (close >= idea['target'] and low > idea['stop']) if up else (close <= idea['target'] and high < idea['stop'])
+                return {'outcome': 'hedef', 'days': n, 'end': d, 'result': pct(idea['target'])} if sure else {'outcome': 'belirsiz', 'days': n, 'end': d}
             first = None
         # A later day that opens beyond a level is dealt at the open: a stop at 10 with an opening at 9 loses to 9.
         if first and (first <= idea['stop'] if up else first >= idea['stop']):

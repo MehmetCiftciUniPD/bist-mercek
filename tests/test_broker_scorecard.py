@@ -30,6 +30,20 @@ def test_watch_starts_when_the_reference_is_dealt(card):
 def test_order_unknown_on_the_day_of_the_deal(card):
     assert card.judge(IDEA, bars((11.2, 9.9, 10.1, 10.6)), '')['outcome'] == 'belirsiz'
     assert card.judge(IDEA, bars((11.2, 9.9, 10.1, 9.95)), '')['outcome'] == 'hedef'
+    # TOASO, 2026-11-13: closed beyond the target with the stop untouched, so the target came after the purchase.
+    assert card.judge(IDEA, bars((11.2, 9.9, 11.1, 10.6)), '')['outcome'] == 'hedef'
+    assert card.judge(IDEA, bars((11.2, 8.9, 11.1, 10.6)), '')['outcome'] == 'belirsiz'
+
+
+def test_the_newest_session_without_a_close(card, monkeypatch):
+    import io, json
+    reply = lambda at: json.dumps({'chart': {'result': [{'timestamp': [1798180200, 1798439400], 'meta': {'regularMarketTime': at, 'regularMarketPrice': 333.5},
+                                   'indicators': {'quote': [{'open': [340.5, 336.25], 'high': [341.0, 336.5], 'low': [336.0, 329.75], 'close': [337.25, None]}]}}]}}).encode()
+    monkeypatch.setattr(card.time, 'sleep', lambda s: None)
+    monkeypatch.setattr(card, 'urlopen', lambda *a, **k: io.BytesIO(reply(1798470583)))      # 18:09
+    assert card.daily('THYAO')[-1] == ('2026-12-28', 336.5, 329.75, 333.5, 336.25)
+    monkeypatch.setattr(card, 'urlopen', lambda *a, **k: io.BytesIO(reply(1798460000)))      # still trading
+    assert card.daily('THYAO')[-1][0] == '2026-12-25'
 
 
 def test_a_gap_is_dealt_at_the_open(card):
