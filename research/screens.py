@@ -45,6 +45,7 @@ import scorecard  # noqa: E402
 import statement_basis  # noqa: E402
 import stats  # noqa: E402
 import execution  # noqa: E402
+import insider_rows  # noqa: E402
 AVAILABILITY = point_in_time.Availability()
 SHARES = None   # point_in_time.Shares, set in main() once today's share counts are known
 AVAILABILITY_SHARES = point_in_time.Availability()   # separate counter: share lookups must not inflate statement counts
@@ -667,11 +668,13 @@ def main():
     for x in load('buybacks.json', {'items': {}})['items'].values():
         for c in x['codes']:
             buy_days.setdefault(c, []).append(day_of(x['date']))
+    # One row per trade, as on the company page: until 2026-12-29 a trade filed by the insider and by the company counted twice.
+    trades = insider_rows.by_code(load('insider-trades.json', {'items': {}})['items'].values())
     insider_days = {}
-    for x in load('insider-trades.json', {'items': {}})['items'].values():
-        for c in (x.get('targets') or x['codes']):
-            for r in x['rows']:
-                insider_days.setdefault(c, []).append((day_of(r['date']), (r.get('buy') or 0) - (r.get('sell') or 0)))
+    for issuer in load('kap-universe.json')['companies']:
+        days = [(day_of(r['date']), (r['buy'] or 0) - (r['sell'] or 0)) for c in issuer['codes'] for r in trades.get(c, [])]
+        if days:
+            insider_days.update({c: days for c in issuer['codes']})
 
     # Today
     last_day = max(int(x['d'][-1]) for x in ind.values())

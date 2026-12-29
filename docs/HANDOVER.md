@@ -324,7 +324,8 @@ Checked against the KAP notice pages and their PDF attachments.
   are now read by position (first two numbers buy/sell, last four capital and
   vote shares before/after); dot-decimal percentages ("36.680") are handled.
   `--reparse` re-reads stored PDF notices.
-- **Insider de-duplication (`site.py`)**: members of a group acting together
+- **Insider de-duplication (`site.py`; since 2026-12-29 `research/insider_rows.py`, where equal amounts by
+  different people are separate trades: KAP lists 29% of KLRHO for each brother)**: members of a group acting together
   each file the same trade (KLRHO: three filings, identical amounts and
   shares before/after) and companies refile their insiders' trades; one is
   kept. The page got only the newest 10 trades, so the 30-day net was cut for

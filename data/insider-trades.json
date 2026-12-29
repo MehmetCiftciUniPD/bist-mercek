@@ -1,22 +1,374 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-29T13:09+03:00",
+ "generatedAt": "2026-12-29T15:40+03:00",
  "asOf": "2026-12-29",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1262
+  "records": 1288
  },
  "validationStatus": "passed",
- "methodologyVersion": "insider-trades@1",
+ "methodologyVersion": "insider-trades@2",
  "limitations": [
   "Son 365 günün bildirimleri; kayıtlar Eylül 2026'da başladı.",
-  "Adet, fiyat ve oran bildirim tablosundan okunur; okunamayan alan boş kalır."
+  "Adet, fiyat ve oran bildirim tablosundan okunur; okunamayan alan boş kalır. Taranmış görüntü olarak gönderilen ve tablosu olmayan bildirimler sayılmaz."
  ],
  "source": "https://www.kap.org.tr/tr/api/disclosure/members/byCriteria",
+ "noTable": {
+  "1659570": "2026-09-07T16:11",
+  "1661021": "2026-09-09T16:47",
+  "1661970": "2026-09-11T16:52",
+  "1661971": "2026-09-11T16:53",
+  "1662574": "2026-09-14T18:15",
+  "1662653": "2026-09-15T09:23",
+  "1662654": "2026-09-15T09:23",
+  "1662655": "2026-09-15T09:24",
+  "1662657": "2026-09-15T09:25",
+  "1662660": "2026-09-15T09:26",
+  "1662662": "2026-09-15T09:27",
+  "1662663": "2026-09-15T09:28",
+  "1662664": "2026-09-15T09:29",
+  "1662665": "2026-09-15T09:29",
+  "1662666": "2026-09-15T09:30",
+  "1662668": "2026-09-15T09:30",
+  "1662669": "2026-09-15T09:31",
+  "1662673": "2026-09-15T09:32",
+  "1662675": "2026-09-15T09:33",
+  "1662677": "2026-09-15T09:33",
+  "1662679": "2026-09-15T09:34",
+  "1663023": "2026-09-15T17:19",
+  "1663062": "2026-09-15T17:24",
+  "1663066": "2026-09-15T17:26",
+  "1663069": "2026-09-15T17:28",
+  "1663077": "2026-09-15T17:34",
+  "1664317": "2026-09-16T19:12",
+  "1664388": "2026-09-17T09:05",
+  "1664389": "2026-09-17T09:05",
+  "1664775": "2026-09-17T17:29",
+  "1664776": "2026-09-17T17:33",
+  "1664777": "2026-09-17T17:34",
+  "1664778": "2026-09-17T17:36",
+  "1664780": "2026-09-17T17:36",
+  "1664781": "2026-09-17T17:38",
+  "1664782": "2026-09-17T17:39",
+  "1664784": "2026-09-17T17:40",
+  "1664927": "2026-09-17T19:30",
+  "1664932": "2026-09-17T19:57",
+  "1664933": "2026-09-17T19:57",
+  "1665399": "2026-09-18T16:17",
+  "1665405": "2026-09-18T16:22",
+  "1665406": "2026-09-18T16:23",
+  "1665424": "2026-09-18T16:45",
+  "1665431": "2026-09-18T16:50",
+  "1665465": "2026-09-18T17:12",
+  "1665468": "2026-09-18T17:18",
+  "1665488": "2026-09-18T18:00",
+  "1665612": "2026-09-18T21:45",
+  "1666170": "2026-09-21T16:39",
+  "1666171": "2026-09-21T16:41",
+  "1666185": "2026-09-21T17:04",
+  "1666194": "2026-09-21T17:07",
+  "1666330": "2026-09-21T19:58",
+  "1666377": "2026-09-22T09:21",
+  "1666378": "2026-09-22T09:22",
+  "1666739": "2026-09-22T17:52",
+  "1666741": "2026-09-22T17:54",
+  "1666742": "2026-09-22T17:55",
+  "1666833": "2026-09-22T19:27",
+  "1666943": "2026-09-23T10:41",
+  "1666985": "2026-09-23T12:27",
+  "1667236": "2026-09-23T17:06",
+  "1667263": "2026-09-23T17:30",
+  "1667264": "2026-09-23T17:31",
+  "1667281": "2026-09-23T17:55",
+  "1667407": "2026-09-23T21:22",
+  "1667466": "2026-09-24T09:20",
+  "1667467": "2026-09-24T09:20",
+  "1667468": "2026-09-24T09:20",
+  "1667469": "2026-09-24T09:20",
+  "1667504": "2026-09-24T10:11",
+  "1667750": "2026-09-24T16:39",
+  "1667752": "2026-09-24T16:42",
+  "1667756": "2026-09-24T16:46",
+  "1667760": "2026-09-24T16:51",
+  "1667761": "2026-09-24T16:51",
+  "1668197": "2026-09-25T16:22",
+  "1668201": "2026-09-25T16:24",
+  "1668974": "2026-09-28T16:13",
+  "1668975": "2026-09-28T16:13",
+  "1668976": "2026-09-28T16:14",
+  "1668977": "2026-09-28T16:16",
+  "1669823": "2026-09-30T09:01",
+  "1669825": "2026-09-30T09:02",
+  "1669826": "2026-09-30T09:03",
+  "1669827": "2026-09-30T09:04",
+  "1669828": "2026-09-30T09:05",
+  "1669830": "2026-09-30T09:06",
+  "1670226": "2026-09-30T16:02",
+  "1670564": "2026-09-30T22:32",
+  "1671089": "2026-10-02T08:58",
+  "1671090": "2026-10-02T08:58",
+  "1671091": "2026-10-02T08:58",
+  "1671092": "2026-10-02T08:59",
+  "1671448": "2026-10-02T16:53",
+  "1671449": "2026-10-02T16:53",
+  "1671450": "2026-10-02T16:54",
+  "1672345": "2026-10-05T16:32",
+  "1672349": "2026-10-05T16:34",
+  "1672355": "2026-10-05T16:36",
+  "1673313": "2026-10-06T16:07",
+  "1673314": "2026-10-06T16:08",
+  "1673324": "2026-10-06T16:13",
+  "1674025": "2026-10-07T09:04",
+  "1674030": "2026-10-07T09:10",
+  "1674878": "2026-10-07T16:33",
+  "1677056": "2026-10-08T16:24",
+  "1677709": "2026-10-08T18:04",
+  "1677776": "2026-10-08T18:46",
+  "1678242": "2026-10-09T09:05",
+  "1678259": "2026-10-09T09:12",
+  "1678653": "2026-10-09T18:41",
+  "1679809": "2026-10-12T19:11",
+  "1681323": "2026-10-14T08:33",
+  "1681324": "2026-10-14T08:33",
+  "1681325": "2026-10-14T08:33",
+  "1681326": "2026-10-14T08:33",
+  "1682069": "2026-10-14T17:17",
+  "1682190": "2026-10-14T17:48",
+  "1682246": "2026-10-14T18:08"
+ },
  "items": {
+  "1659274": {
+   "codes": [
+    "BAHKM"
+   ],
+   "published": "2026-09-07T09:10",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1659274",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-04",
+     "buy": 33723.0,
+     "sell": 0.0,
+     "start": 32945730.0,
+     "end": 32979453.0,
+     "startPct": 59.9,
+     "endPct": 59.963
+    }
+   ],
+   "who": "SERKAN BAHADIR",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "04/09/2026 - 04/09/2026 tarihinde BAHADIR KİMYA SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 159,80 - 168,7 TL fiyat aralığından 33.723 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BAHADIR KİMYA SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 04/09/2026 tarihi itibariyle %59,963 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    159.8,
+    168.7
+   ]
+  },
+  "1659275": {
+   "codes": [
+    "MAGEN"
+   ],
+   "published": "2026-09-07T09:10",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1659275",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-04",
+     "buy": 1786357.0,
+     "sell": 0.0,
+     "start": 17066837.0,
+     "end": 18853194.0,
+     "startPct": 0.579,
+     "endPct": 0.639
+    }
+   ],
+   "who": "YUSUF ŞENEL",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "04/09/2026 - 04/09/2026 tarihinde MARGÜN ENERJİ ÜRETİM SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 33,20 - 34 TL fiyat aralığından 1.786.357 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte MARGÜN ENERJİ ÜRETİM SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 04/09 /2026 tarihi itibariyle %0,639 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    33.2,
+    34.0
+   ]
+  },
+  "1659276": {
+   "codes": [
+    "GSDHO"
+   ],
+   "published": "2026-09-07T09:11",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1659276",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-04",
+     "buy": 2500000.0,
+     "sell": 0.0,
+     "start": 27000000.0,
+     "end": 29500000.0,
+     "startPct": 2.7,
+     "endPct": 2.95
+    }
+   ],
+   "who": "DELTA GLOBAL AG",
+   "role": "Şirket Ortağı",
+   "text": "4 Eylül 2026 tarihinde GSD Holding A.Ş. payları ile ilgili olarak 4,42-4,50 TL fiyat aralığından 2.500.000 TL nominal tutarlı alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ortaklığımız Delta Global AG’nin GSD Holding A.Ş.’nin sermayesindeki payları 4 Eylül 2026 tarihi itibariyle %2,95 seviyesine ulaşmıştır. GSD Holding A.Ş. paylarına ilişkin olarak; Mehmet Turgut Yılmaz’ın %25,50, MTY Delta Denizcilik İç ve Dış Ticaret A.Ş.’nin %4,50, Adeo Turizm Otelcilik Ticaret Limited Şirketi’nin %0,1388 ve bu bildirime konu olan Delta Global AG’nin %2,95 oranındaki sermaye payı birl",
+   "offExchange": false,
+   "joint": true,
+   "priceRange": [
+    4.42,
+    4.5
+   ]
+  },
+  "1659277": {
+   "codes": [
+    "TKFEN"
+   ],
+   "published": "2026-09-07T09:11",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1659277",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-04",
+     "buy": 500000.0,
+     "sell": 0.0,
+     "start": 134999329.0,
+     "end": 135499329.0,
+     "startPct": 36.486,
+     "endPct": 36.621
+    }
+   ],
+   "who": "CEVAHİR TAAHHÜT İNŞAAT VE TİCARET ANONİM ŞİRKETİ",
+   "role": "Yönetim Kurulu Ofisi Direktörü",
+   "text": "Cevahir Taahhüt İnşaat ve Ticaret Anonim Şirketi olarak, 04.09.2026 tarihinde Tekfen Holding Anonim Şirketi payları ile ilgili olarak 201,90 TL - 212,30 TL fiyat aralığından toplam 500.000 adet pay karşılığı 103.542.000 TL tutarında alış işlemi gerçekleştirilmiştir. Bu işlemle birlikte, Tekfen Holding A.Ş. sermayesindeki paylarımız 04.09.2026 tarihi itibarıyla %0,622'e ulaşmıştır. Libco İnşaat ve Sanayi ve Ticaret Anonim Şirketi’nin sahip olduğu %.23,397 oranındaki paylar, Vera Ticari Danışmanlık Anonim Şirketi'nin sahip olduğu %8,679 oranındaki paylar ve CDC Taahhüt İnşaat Sanayi ve Ticaret A",
+   "offExchange": false,
+   "joint": true,
+   "priceRange": [
+    201.9,
+    212.3
+   ]
+  },
+  "1659475": {
+   "codes": [
+    "AKSGY"
+   ],
+   "published": "2026-09-07T13:33",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1659475",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-07",
+     "buy": 1000000.0,
+     "sell": 0.0,
+     "start": 20307170.91,
+     "end": 21307170.91,
+     "startPct": 0.84,
+     "endPct": 0.88
+    }
+   ],
+   "who": "MEHMET EMİN ÇİFTÇİ",
+   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler    :",
+   "text": "07.09.2026 tarihinde Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. payları ile ilgili olarak 9.91 TL-9.95 TL fiyat aralığından toplam 1.000.000,00 nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. sermayesindeki paylarım 07.09.2026 tarihi itibarı ile %0,88 olmuştur.",
+   "offExchange": false,
+   "priceRange": [
+    9.91,
+    9.95
+   ],
+   "targets": [
+    "ISGYO"
+   ]
+  },
+  "1659572": {
+   "codes": [
+    "GENKM"
+   ],
+   "published": "2026-09-07T16:17",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1659572",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-07",
+     "buy": 3434.0,
+     "sell": 0.0,
+     "start": 183307133.0,
+     "end": 183310567.0,
+     "startPct": 30.0997,
+     "endPct": 30.1003
+    },
+    {
+     "date": "2026-09-07",
+     "buy": 81566.0,
+     "sell": 0.0,
+     "start": 183310567.0,
+     "end": 183392133.0,
+     "startPct": 30.1003,
+     "endPct": 30.1137
+    },
+    {
+     "date": "2026-09-07",
+     "buy": 50000.0,
+     "sell": 0.0,
+     "start": 183392133.0,
+     "end": 183442133.0,
+     "startPct": 30.1137,
+     "endPct": 30.1219
+    }
+   ],
+   "who": "MACİT AYDIN",
+   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler    :",
+   "text": "07/09/2026 - 07/09/2026 tarihinde GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. payları ile ilgili olarak 10,82 - 10,84 TL fiyat aralığından 135.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. sermayesindeki paylarım/oy haklarım 07/09 /2026 tarihi itibariyle %30,1219 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    10.82,
+    10.84
+   ]
+  },
+  "1659787": {
+   "codes": [
+    "KCHOL"
+   ],
+   "published": "2026-09-07T19:00",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1659787",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-09-07",
+     "buy": 0.0,
+     "sell": 11000000.0,
+     "start": 82297871.0,
+     "end": 71297871.0,
+     "startPct": 4.27,
+     "endPct": 3.7
+    }
+   ],
+   "text": "Türkiye Petrol Rafinerileri A.Ş. (\" Tüpraş \") payları ile ilgili olarak 1 TL nominal değerli paylar için satış fiyatı 384,50 TL olmak üzere Şirketimizin sahip olduğu toplam 11.000.000 TL nominal değerli payların ve Ş irketimizin dolaylı ana ortağı Temel Ticaret ve Yatırım A.Ş.'nin sahip olduğu toplam 5.019.979 TL nominal değerli payların satış işleminin takası 07.09.2026 tarihinde tamamlanmıştır. Bu işlemle birlikte, Temel Ticaret ve Yatırım A.Ş.'nin Tüpraş sermayesindeki doğrudan pay sahipliği oranı %0,0'a, Koç Holding A.Ş.'nin Tüpraş sermayesindeki doğrudan pay sahipliği oranı %3,7'ye, Koç H"
+  },
+  "1659820": {
+   "codes": [
+    "GEREL"
+   ],
+   "published": "2026-09-07T23:14",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1659820",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-09-07",
+     "buy": 1201000.0,
+     "sell": 1000.0,
+     "start": 54634245.0,
+     "end": 55834245.0,
+     "startPct": 14.67,
+     "endPct": 14.99
+    }
+   ],
+   "text": "07/09/2026 tarihinde GERSAN ELEKTRİK TİCARET VE SANAYİ A.Ş. payları ile ilgili olarak 37,46 - 42,36 TL fiyat aralığından 1.201.000 TL toplam nominal tutarlı alış işlemi ve 37,56 fiyattan 1.000 TL toplam nominal tutarlı satış işlemi İzgi Holding A.Ş. tarafınca gerçekleştirilmiştir. Bu işlemle birlikte GERSAN ELEKTRİK TİCARET VE SANAYİ A.Ş. sermayesindeki paylarım/oy haklarım 07/09/2026 tarihi itibariyle %14,99 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "priceRange": [
+    37.46,
+    42.36
+   ]
+  },
   "1659839": {
    "codes": [
     "BAHKM"
@@ -1314,15 +1666,6 @@
      "end": 2250000.0,
      "startPct": 0.375,
      "endPct": 0.5625
-    },
-    {
-     "date": "2026-09-15",
-     "buy": 750000.0,
-     "sell": 0.0,
-     "start": 1500000.0,
-     "end": 2250000.0,
-     "startPct": 0.375,
-     "endPct": 0.5625
     }
    ],
    "text": "15.09.2026 tarihinde Dagi Giyim Sanayi ve Ticaret A.Ş. payları (DAGI) ile ilgili olarak 8,72–8,81 TL fiyat aralığından 750.000 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir. Bu işlemle birlikte Dagi Giyim Sanayi ve Ticaret A.Ş. sermayesindeki payımız 15.09.2026 tarihi itibarıyla % 0,5625 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır. İşbu açıklama II-15.1 sayılı Özel Durumlar Tebliği'nin 11'inci maddesi kapsamında yapılmaktadır. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama e",
@@ -1672,15 +2015,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1664274",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-09-16",
-     "buy": 2035550.0,
-     "sell": 0.0,
-     "start": 9491089.0,
-     "end": 11526642.0,
-     "startPct": 4.94,
-     "endPct": 6.0
-    },
     {
      "date": "2026-09-16",
      "buy": 2035550.0,
@@ -2087,6 +2421,33 @@
     233.6
    ]
   },
+  "1664407": {
+   "codes": [
+    "AKSA"
+   ],
+   "published": "2026-09-17T09:22",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1664407",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-16",
+     "buy": 1750000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 40.18,
+     "endPct": 40.22
+    }
+   ],
+   "who": "AKKÖK HOLDİNG A.Ş.",
+   "role": "Mali İşler ve Vergi Yönetimi Direktörü",
+   "text": "\"16.09.2026 tarihinde Aksa Akrilik Kimya Sanayii A.Ş. payları ile ilgili olarak 10.41 TL-10.69 TL fiyat aralığından toplam 1.750.000 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte Aksa Akrilik Kimya Sanayii A.Ş. sermayesindeki paylarımız 16.09.2026 tarihi itibarı ile %40,2186 olmuştur.\"",
+   "offExchange": false,
+   "priceRange": [
+    10.41,
+    10.69
+   ]
+  },
   "1664408": {
    "codes": [
     "GLYHO"
@@ -2253,15 +2614,6 @@
      "end": 4550696.0,
      "startPct": 0.9375,
      "endPct": 1.1377
-    },
-    {
-     "date": "2026-09-17",
-     "buy": 800696.0,
-     "sell": 0.0,
-     "start": 3750000.0,
-     "end": 4550696.0,
-     "startPct": 0.9375,
-     "endPct": 1.1377
     }
    ],
    "text": "17.09.2026 tarihinde Dagi Giyim Sanayi ve Ticaret A.Ş. payları (DAGI) ile ilgili olarak 7,47 - 8,10 TL fiyat aralığından 800.696 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir. Bu işlemle birlikte Dagi Giyim Sanayi ve Ticaret A.Ş. sermayesindeki payımız 17.09.2026 tarihi itibarıyla % 1,1377 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır. İşbu açıklama II-15.1 sayılı Özel Durumlar Tebliği'nin 11'inci maddesi kapsamında yapılmaktadır. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama",
@@ -2289,15 +2641,6 @@
      "end": 11184348.0,
      "startPct": 4.3,
      "endPct": 4.3052
-    },
-    {
-     "date": "2026-09-17",
-     "buy": 9876.0,
-     "sell": 0.0,
-     "start": 11174472.0,
-     "end": 11184348.0,
-     "startPct": 4.3,
-     "endPct": 4.3052
     }
    ],
    "text": "Şirketimiz Yönetim Kurulu'nun 29.06.2026 tarihli kararı ile başlatılan pay alım işlemleri kapsamında; 17.09.2026 tarihinde Dolaylı İştiraki olduğumuz, TR Doğal Enerji Kaynakları Araştırma ve Üretim A.Ş. paylarında, 101,00 – 101,00 TL (ağırlıklı ortalama 101,00 TL) fiyat aralığından 9.876 TL toplam nominal tutarlı alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlem ile birlikte TR Doğal Enerji Kaynakları Araştırma ve Üretim A.Ş. sermayesindeki paylarımız 17.09.2026 tarihi itibariyle %4,3052 olmuştur. Kamuoyunun bilgilerine sunarız. Saygılarımızla.",
@@ -2314,15 +2657,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1664862",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-09-17",
-     "buy": 80000.0,
-     "sell": 0.0,
-     "start": 14355780.0,
-     "end": 14435780.0,
-     "startPct": 3.7,
-     "endPct": 3.72
-    },
     {
      "date": "2026-09-17",
      "buy": 80000.0,
@@ -2538,6 +2872,33 @@
    "priceRange": [
     128.5,
     131.3
+   ]
+  },
+  "1664968": {
+   "codes": [
+    "AKSA"
+   ],
+   "published": "2026-09-18T09:10",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1664968",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-18",
+     "buy": 1300000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 40.22,
+     "endPct": 40.25
+    }
+   ],
+   "who": "AKKÖK HOLDİNG A.Ş.",
+   "role": "Mali İşler ve Vergi Yönetimi Direktörü",
+   "text": "17.09.2026 tarihinde Aksa Akrilik Kimya Sanayii A.Ş. payları ile ilgili olarak 10.70 TL-11.17 TL fiyat aralığından toplam 1.300.000 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte Aksa Akrilik Kimya Sanayii A.Ş. sermayesindeki paylarımız 17.09.2026 tarihi itibarı ile %40,2521 olmuştur.",
+   "offExchange": false,
+   "priceRange": [
+    10.7,
+    11.17
    ]
   },
   "1664975": {
@@ -2861,6 +3222,33 @@
     17.5
    ]
   },
+  "1665656": {
+   "codes": [
+    "AKSA"
+   ],
+   "published": "2026-09-21T09:19",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1665656",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-18",
+     "buy": 3300000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 40.25,
+     "endPct": 40.34
+    }
+   ],
+   "who": "AKKÖK HOLDİNG A.Ş.",
+   "role": "Mali İşler ve Vergi Yönetimi Direktörü",
+   "text": "\"18.09.2026 tarihinde Aksa Akrilik Kimya Sanayii A.Ş. payları ile ilgili olarak 10.70 TL-11.05 TL fiyat aralığından toplam 3.300.000 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte Aksa Akrilik Kimya Sanayii A.Ş. sermayesindeki paylarımız 18.09.2026 tarihi itibarı ile %40,3370 olmuştur.\"",
+   "offExchange": false,
+   "priceRange": [
+    10.7,
+    11.05
+   ]
+  },
   "1665657": {
    "codes": [
     "ENTRA"
@@ -2975,6 +3363,30 @@
     137.0
    ]
   },
+  "1666057": {
+   "codes": [
+    "PSGYO"
+   ],
+   "published": "2026-09-21T13:56",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1666057",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-21",
+     "buy": 18676127.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 15.9,
+     "endPct": 16.17
+    }
+   ],
+   "who": "ABDULKERİM FIRAT",
+   "role": "Ortak",
+   "text": "21/09/2026 - 21/09/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 2,01 - 2,01 TL fiyat aralığından 18.676.127 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 21/09/2026 tarihi itibariyle %16,17 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 2.01
+  },
   "1666089": {
    "codes": [
     "CVKMD"
@@ -3055,15 +3467,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1666249",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-09-21",
-     "buy": 70000.0,
-     "sell": 0.0,
-     "start": 11184348.0,
-     "end": 11254348.0,
-     "startPct": 4.3052,
-     "endPct": 4.3322
-    },
     {
      "date": "2026-09-21",
      "buy": 70000.0,
@@ -3193,15 +3596,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1666326",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-09-21",
-     "buy": 500000.0,
-     "sell": 0.0,
-     "start": 5693592.2,
-     "end": 6193592.2,
-     "startPct": 1.05,
-     "endPct": 1.15
-    },
     {
      "date": "2026-09-21",
      "buy": 500000.0,
@@ -4617,6 +5011,54 @@
    "offExchange": false,
    "price": 453.25
   },
+  "1667739": {
+   "codes": [
+    "PSGYO"
+   ],
+   "published": "2026-09-24T16:27",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1667739",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-18",
+     "buy": 25600000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 15.8,
+     "endPct": 16.17
+    }
+   ],
+   "who": "MEHMET ERDOĞAN",
+   "role": "Ortak",
+   "text": "18/09/2026 - 18/09/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 2,11 - 2,11 TL fiyat aralığından 25.600.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 18/09/2026 tarihi itibariyle %16,17 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 2.11
+  },
+  "1667748": {
+   "codes": [
+    "PSGYO"
+   ],
+   "published": "2026-09-24T16:37",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1667748",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-18",
+     "buy": 25600000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 15.8,
+     "endPct": 16.17
+    }
+   ],
+   "who": "FATİH ERDOĞAN",
+   "role": "Ortak",
+   "text": "18/09/2026 - 18/09/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 2,11 - 2,11 TL fiyat aralığından 25.600.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 18/09/2026 tarihi itibariyle %16,17 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 2.11
+  },
   "1667855": {
    "codes": [
     "OZKGY"
@@ -4877,6 +5319,30 @@
     17.9,
     18.3
    ]
+  },
+  "1667979": {
+   "codes": [
+    "PSGYO"
+   ],
+   "published": "2026-09-25T09:09",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1667979",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-24",
+     "buy": 3677311.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 16.17,
+     "endPct": 16.23
+    }
+   ],
+   "who": "FATİH ERDOĞAN",
+   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "text": "24/09/2026 - 24/09/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,88 - 1,88 TL fiyat aralığından 3.677.311 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 24/09/2026 tarihi itibariyle %16,2276 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 1.88
   },
   "1667980": {
    "codes": [
@@ -5413,15 +5879,6 @@
      "end": 90195980.17,
      "startPct": 44.84,
      "endPct": 45.1
-    },
-    {
-     "date": "2026-09-25",
-     "buy": 509271.0,
-     "sell": 0.0,
-     "start": 89686709.17,
-     "end": 90195980.17,
-     "startPct": 44.84,
-     "endPct": 45.1
     }
    ],
    "text": "25.09.2026 tarihinde İştirakimiz, Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş. Payları (DMSAS) ile ilgili olarak 5,68 - 5,97 fiyat aralığından 509.271 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir.Bu işlemle birlikte Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş.sermayesindeki payımız 25.09.2026 tarihi itibariyle %45,10 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır. İşbu açıklama II-15.1 Sayılı Özel Durumlar Tebliği'nin 11'nci maddesi kapsamında yer almaktadır. \"İşbu açıklamamızın İngilizce çevirisi ekte yer almakta olup",
@@ -5486,6 +5943,78 @@
     10.34,
     11.5
    ]
+  },
+  "1668770": {
+   "codes": [
+    "PSGYO"
+   ],
+   "published": "2026-09-28T13:48",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1668770",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-28",
+     "buy": 5000000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 16.17,
+     "endPct": 16.24
+    }
+   ],
+   "who": "FATİH ERDOĞAN",
+   "role": "Ortak",
+   "text": "28/09/2026 - 28/09/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,77 - 1,77 TL fiyat aralığından 5.000.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 28/09/2026 tarihi itibariyle %16,24 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 1.77
+  },
+  "1668781": {
+   "codes": [
+    "PSGYO"
+   ],
+   "published": "2026-09-28T13:57",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1668781",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-28",
+     "buy": 5000000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 16.17,
+     "endPct": 16.24
+    }
+   ],
+   "who": "ABDULKERİM FIRAT",
+   "role": "Ortak",
+   "text": "28/09/2026 - 28/09/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,7733 - 1,7733 TL fiyat aralığından 5.000.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 28/09/2026 tarihi itibariyle %16,24 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 1.7733
+  },
+  "1668793": {
+   "codes": [
+    "PSGYO"
+   ],
+   "published": "2026-09-28T14:02",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1668793",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-09-28",
+     "buy": 5000000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 16.17,
+     "endPct": 16.24
+    }
+   ],
+   "who": "MEHMET ERDOĞAN",
+   "role": "Ortak",
+   "text": "28/09/2026 - 28/09/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,77 - 1,77 TL fiyat aralığından 5.000.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 28/09/2026 tarihi itibariyle %16,24 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 1.77
   },
   "1669107": {
    "codes": [
@@ -5576,15 +6105,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1669191",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-09-28",
-     "buy": 7798184.0,
-     "sell": 0.0,
-     "start": 1155376395.58,
-     "end": 1163174579.58,
-     "startPct": 63.56,
-     "endPct": 63.99
-    },
     {
      "date": "2026-09-28",
      "buy": 7798184.0,
@@ -8496,6 +9016,30 @@
     264.5
    ]
   },
+  "1675528": {
+   "codes": [
+    "PSGYO"
+   ],
+   "published": "2026-10-08T08:57",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1675528",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-07",
+     "buy": 143529.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 16.3,
+     "endPct": 16.3
+    }
+   ],
+   "who": "FATİH ERDOĞAN",
+   "role": "Şirket Ortağı",
+   "text": "07/10/2026 - 07/10/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,67 - 1,67 TL fiyat aralığından 143.529 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 07/10/2026 tarihi itibariyle %16,3021 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 1.67
+  },
   "1675529": {
    "codes": [
     "BALSU"
@@ -9182,15 +9726,6 @@
      "end": 92075980.17,
      "startPct": 45.89,
      "endPct": 46.04
-    },
-    {
-     "date": "2026-10-08",
-     "buy": 300000.0,
-     "sell": 0.0,
-     "start": 91775980.17,
-     "end": 92075980.17,
-     "startPct": 45.89,
-     "endPct": 46.04
     }
    ],
    "text": "08.10.2026 tarihinde İştirakimiz, Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş. Payları (DMSAS) ile ilgili olarak 6,34 - 6,54 fiyat aralığından 300.000 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir. Bu işlemle birlikte Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş.sermayesindeki payımız 08.10.2026 tarihi itibariyle %46,04 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır. İşbu açıklama II-15.1 Sayılı Özel Durumlar Tebliği'nin 11'nci maddesi kapsamında yer almaktadır. \"İşbu açıklamamızın İngilizce çevirisi ekte yer almakta olu",
@@ -9750,15 +10285,6 @@
      "end": 1213126424.75,
      "startPct": 64.98,
      "endPct": 65.2
-    },
-    {
-     "date": "2026-10-12",
-     "buy": 4005524.0,
-     "sell": 0.0,
-     "start": 1209120900.75,
-     "end": 1213126424.75,
-     "startPct": 64.98,
-     "endPct": 65.2
     }
    ],
    "text": "12.10.2026 tarihinde bağlı ortaklığımız MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,75 - 1,95 TL fiyat aralığından 4.005.524 TL nominal tutarlı pay alış işlemi Şirketimizce gerçekleştirilmiştir. MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.'ndeki pay oranımız, bu işlemlerle birlikte %64,98 'den %65,20'ye ulaşmıştır.",
@@ -9876,6 +10402,33 @@
    "priceRange": [
     11.95,
     11.98
+   ]
+  },
+  "1679883": {
+   "codes": [
+    "PAHOL"
+   ],
+   "published": "2026-10-13T09:14",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1679883",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-12",
+     "buy": 10000000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 26.71,
+     "endPct": 26.76
+    }
+   ],
+   "who": "FATİH ERDOĞAN",
+   "role": "Şirket Ortağı",
+   "text": "12/10/2026 - 12/10/2026 tarihinde PASİFİK HOLDİNG A.Ş. payları ile ilgili olarak 1,02 - 1,04 TL fiyat aralığından 10.000.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 12/10/2026 tarihi itibariyle %26,76 sınırına ulaşmıştır/aşmıştır /altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    1.02,
+    1.04
    ]
   },
   "1679885": {
@@ -10078,6 +10631,30 @@
     3.43
    ]
   },
+  "1680314": {
+   "codes": [
+    "PAHOL"
+   ],
+   "published": "2026-10-13T15:07",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1680314",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-12",
+     "buy": 2532883.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 26.8,
+     "endPct": 26.81
+    }
+   ],
+   "who": "MEHMET ERDOĞAN",
+   "role": "Şirket Ortağı",
+   "text": "12/10/2026 - 12/10/2026 tarihinde PASİFİK HOLDİNG A.Ş. payları ile ilgili olarak 1,04 - 1,04 TL fiyat aralığından 2.532.883,00 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 12/10/2026 tarihi itibariyle %26,81 sınırına ulaşmıştır/aşmıştır /altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 1.04
+  },
   "1680980": {
    "codes": [
     "NTHOL"
@@ -10113,15 +10690,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1681090",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-10-13",
-     "buy": 2203048.0,
-     "sell": 0.0,
-     "start": 1213126424.75,
-     "end": 1215329472.75,
-     "startPct": 65.2,
-     "endPct": 65.31
-    },
     {
      "date": "2026-10-13",
      "buy": 2203048.0,
@@ -10300,6 +10868,78 @@
     11.9
    ]
   },
+  "1681317": {
+   "codes": [
+    "PAHOL"
+   ],
+   "published": "2026-10-14T08:32",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1681317",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-13",
+     "buy": 10000000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 26.69,
+     "endPct": 26.76
+    }
+   ],
+   "who": "ABDULKERİM FIRAT",
+   "role": "Şirket Ortağı",
+   "text": "13/10/2026 - 13/10/2026 tarihinde PASİFİK HOLDİNG A.Ş. payları ile ilgili olarak 1,03 - 1,03 TL fiyat aralığından 10.000.000,00 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 13/10/2026 tarihi itibariyle %26,76 sınırına ulaşmıştır/aşmıştır /altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 1.03
+  },
+  "1681318": {
+   "codes": [
+    "PAHOL"
+   ],
+   "published": "2026-10-14T08:32",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1681318",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-13",
+     "buy": 9641424.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 26.81,
+     "endPct": 26.86
+    }
+   ],
+   "who": "MEHMET ERDOĞAN",
+   "role": "Şirket Ortağı",
+   "text": "13/10/2026 - 13/10/2026 tarihinde PASİFİK HOLDİNG A.Ş. payları ile ilgili olarak 1,03 - 1,03 TL fiyat aralığından 9.641.424,00 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 13/10/2026 tarihi itibariyle %26,86 sınırına ulaşmıştır/aşmıştır /altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 1.03
+  },
+  "1681319": {
+   "codes": [
+    "PSGYO"
+   ],
+   "published": "2026-10-14T08:32",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1681319",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-13",
+     "buy": 1718903.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 16.25,
+     "endPct": 16.27
+    }
+   ],
+   "who": "MEHMET ERDOĞAN",
+   "role": "Şirket Ortağı",
+   "text": "13/10/2026 - 13/10/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,72 - 1,72 TL fiyat aralığından 1.718.903,00 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 13/10/2026 tarihi itibariyle %16,27 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 1.72
+  },
   "1681320": {
    "codes": [
     "BURVA"
@@ -10397,15 +11037,6 @@
      "end": 92131494.17,
      "startPct": 46.05,
      "endPct": 46.07
-    },
-    {
-     "date": "2026-10-13",
-     "buy": 20000.0,
-     "sell": 0.0,
-     "start": 92111494.17,
-     "end": 92131494.17,
-     "startPct": 46.05,
-     "endPct": 46.07
     }
    ],
    "text": "13.10.2026 tarihinde İştirakimiz, Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş. Payları (DMSAS) ile ilgili olarak 6,57 - 6,59 fiyat aralığından 20.000 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir.Bu işlemle birlikte Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş.sermayesindeki payımız 13.10.2026 tarihi itibariyle %46,07 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır. İşbu açıklama II-15.1 Sayılı Özel Durumlar Tebliği'nin 11'nci maddesi kapsamında yer almaktadır. \"İşbu açıklamamızın İngilizce çevirisi ekte yer almakta olup,",
@@ -10415,6 +11046,60 @@
    ],
    "targets": [
     "DMSAS"
+   ]
+  },
+  "1682085": {
+   "codes": [
+    "PAHOL"
+   ],
+   "published": "2026-10-14T17:26",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1682085",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-14",
+     "buy": 10000000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 26.86,
+     "endPct": 26.91
+    }
+   ],
+   "who": "MEHMET ERDOĞAN",
+   "role": "Şirket Ortağı",
+   "text": "14/10/2026 - 14/10/2026 tarihinde PASİFİK HOLDİNG A.Ş. payları ile ilgili olarak 1,02 - 1,03 TL fiyat aralığından 10.000.000,00 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 14/10/2026 tarihi itibariyle %26,91 sınırına ulaşmıştır/aşmıştır /altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    1.02,
+    1.03
+   ]
+  },
+  "1682094": {
+   "codes": [
+    "PSGYO"
+   ],
+   "published": "2026-10-14T17:34",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1682094",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-14",
+     "buy": 15000000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 16.27,
+     "endPct": 16.49
+    }
+   ],
+   "who": "MEHMET ERDOĞAN",
+   "role": "Şirket Ortağı",
+   "text": "14/10/2026 - 14/10/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,69 - 1,72 TL fiyat aralığından 15.000.000,00 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 14/10/2026 tarihi itibariyle %16,49 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    1.69,
+    1.72
    ]
   },
   "1682257": {
@@ -10578,15 +11263,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1682299",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-10-14",
-     "buy": 0.0,
-     "sell": 590000.0,
-     "start": 590000.0,
-     "end": 0.0,
-     "startPct": 3.93,
-     "endPct": 0.0
-    },
     {
      "date": "2026-10-14",
      "buy": 0.0,
@@ -12536,15 +13212,6 @@
      "end": 92671494.17,
      "startPct": 46.29,
      "endPct": 46.34
-    },
-    {
-     "date": "2026-10-19",
-     "buy": 100000.0,
-     "sell": 0.0,
-     "start": 92571494.17,
-     "end": 92671494.17,
-     "startPct": 46.29,
-     "endPct": 46.34
     }
    ],
    "text": "19.10.2026 tarihinde İştirakimiz, Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş. Payları (DMSAS) ile ilgili olarak 5,81 - 5,85 fiyat aralığından 100.000 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir.Bu işlemle birlikte Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş.sermayesindeki payımız 19.10.2026 tarihi itibariyle %46,34 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır. İşbu açıklama II-15.1 Sayılı Özel Durumlar Tebliği'nin 11'nci maddesi kapsamında yer almaktadır. \"İşbu açıklamamızın İngilizce çevirisi ekte yer almakta olup",
@@ -12781,15 +13448,6 @@
      "end": 92694126.17,
      "startPct": 46.34,
      "endPct": 46.35
-    },
-    {
-     "date": "2026-10-20",
-     "buy": 22632.0,
-     "sell": 0.0,
-     "start": 92671494.17,
-     "end": 92694126.17,
-     "startPct": 46.34,
-     "endPct": 46.35
     }
    ],
    "text": "20.10.2026 tarihinde İştirakimiz, Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş. Payları (DMSAS) ile ilgili olarak 5,68 - 5,69 fiyat aralığından 22.632 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir.Bu işlemle birlikte Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş.sermayesindeki payımız 20.10.2026 tarihi itibariyle %46,35 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır. İşbu açıklama II-15.1 Sayılı Özel Durumlar Tebliği'nin 11'nci maddesi kapsamında yer almaktadır. \"İşbu açıklamamızın İngilizce çevirisi ekte yer almakta olup,",
@@ -12907,15 +13565,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1685433",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-10-21",
-     "buy": 115110.0,
-     "sell": 0.0,
-     "start": 11582504.0,
-     "end": 11697614.0,
-     "startPct": 4.46,
-     "endPct": 4.5
-    },
     {
      "date": "2026-10-21",
      "buy": 115110.0,
@@ -13375,15 +14024,6 @@
      "end": 11871614.0,
      "startPct": 4.5,
      "endPct": 4.57
-    },
-    {
-     "date": "2026-10-22",
-     "buy": 174000.0,
-     "sell": 0.0,
-     "start": 11697614.0,
-     "end": 11871614.0,
-     "startPct": 4.5,
-     "endPct": 4.57
     }
    ],
    "text": "Şirketimiz Yönetim Kurulu'nun 29.06.2026 tarihli kararı ile başlatılan pay alım işlemleri kapsamında; 22.10.2026 tarihinde Dolaylı İştiraki olduğumuz, TR Doğal Enerji Kaynakları Araştırma ve Üretim A.Ş. paylarında, 80,35 – 83,10 TL (ağırlıklı ortalama 81,94 TL) fiyat aralığından 174.000 TL toplam nominal tutarlı alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlem ile birlikte TR Doğal Enerji Kaynakları Araştırma ve Üretim A.Ş. sermayesindeki paylarımız 22.10.2026 tarihi itibariyle %4,57 olmuştur. Kamuoyunun bilgilerine sunarız. Saygılarımızla",
@@ -13802,15 +14442,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1686998",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-10-23",
-     "buy": 582595.0,
-     "sell": 0.0,
-     "start": 71742422.0,
-     "end": 72325017.0,
-     "startPct": 4.78,
-     "endPct": 4.82
-    },
     {
      "date": "2026-10-23",
      "buy": 582595.0,
@@ -14395,15 +15026,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1687102",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-10-23",
-     "buy": 0.0,
-     "sell": 2000000.0,
-     "start": 12597825.0,
-     "end": 10597825.0,
-     "startPct": 22.6,
-     "endPct": 19.01
-    },
     {
      "date": "2026-10-23",
      "buy": 0.0,
@@ -15245,15 +15867,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1688533",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-10-27",
-     "buy": 0.0,
-     "sell": 750000.0,
-     "start": 6193592.2,
-     "end": 5443592.2,
-     "startPct": 1.15,
-     "endPct": 1.01
-    },
     {
      "date": "2026-10-27",
      "buy": 0.0,
@@ -16481,15 +17094,6 @@
      "end": 93006428.17,
      "startPct": 46.45,
      "endPct": 46.5
-    },
-    {
-     "date": "2026-10-30",
-     "buy": 100000.0,
-     "sell": 0.0,
-     "start": 92906428.17,
-     "end": 93006428.17,
-     "startPct": 46.45,
-     "endPct": 46.5
     }
    ],
    "text": "30.10.2026 tarihinde İştirakimiz, Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş. Payları (DMSAS) ile ilgili olarak 5,49 - 5,53 fiyat aralığından 100.000 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir.Bu işlemle birlikte Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş.sermayesindeki payımız 30.10.2026 tarihi itibariyle %46,50 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır. İşbu açıklama II-15.1 Sayılı Özel Durumlar Tebliği'nin 11'nci maddesi kapsamında yer almaktadır. \"İşbu açıklamamızın İngilizce çevirisi ekte yer almakta olup",
@@ -17591,15 +18195,6 @@
      "end": 1541111361.0,
      "startPct": 62.99,
      "endPct": 63.06
-    },
-    {
-     "date": "2026-11-04",
-     "buy": 1875970.0,
-     "sell": 0.0,
-     "start": 1538929052.0,
-     "end": 1541111361.0,
-     "startPct": 62.99,
-     "endPct": 63.06
     }
    ],
    "text": "04.11.2026 tarihinde, İzdemir Enerji Elektrik Üretim A.Ş. paylarında Borsa İstanbul'da 3,53 - 3,60 TL fiyat aralığından toplam 1.875.970 TL nominal değerli pay alış işlemi gerçekleştirilmiştir. Söz konusu alış işlemi sonucunda, ortaklığımızın İzdemir Enerji Elektrik Üretim A.Ş. sermayesindeki pay oranı % 63,06'ya yükselmiştir. İşlem detaylarına ilişkin bilgiler aşağıda verilmektedir. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama esas kabul edilecektir. On November 4, 2026, a total of 1,875,970 TL in nominal value of shares in İzdemir ",
@@ -18668,15 +19263,6 @@
      "end": 23784079.0,
      "startPct": 3.02,
      "endPct": 2.99
-    },
-    {
-     "date": "2026-11-06",
-     "buy": 0.0,
-     "sell": 200000.0,
-     "start": 23984079.0,
-     "end": 23784079.0,
-     "startPct": 3.02,
-     "endPct": 2.99
     }
    ],
    "text": "Özel Durumlar Tebliği (II.-15.1)'nin sermaye yapısına ve yönetim kontrolüne ilişkin değişiklikler ile ilgili 12.1.b maddesinde; bir kurucuya ait yatırım fonlarının doğrudan veya dolaylı olarak ihraççının sermayesindeki payının veya toplam oy haklarının %3, %5, %10, %15, %20, %25, %33, %50, %67 veya %95'ine ulaşması ve söz konusu oranların altına düşmesi halinde, açıklama yükümlülüğünün kurucu tarafından yerine getirileceği ifade edilmiştir. Bu çerçevede, 06 Kasım 2026 tarihinde Anadolu Hayat Emeklilik A.Ş.'nin kurucusu olduğu emeklilik yatırım fonlarının portföylerindeki Mavi Giyim Sanayi ve T"
@@ -19628,15 +20214,6 @@
      "end": 16305468.0,
      "startPct": 4.17,
      "endPct": 4.2
-    },
-    {
-     "date": "2026-11-12",
-     "buy": 136500.0,
-     "sell": 0.0,
-     "start": 16168968.0,
-     "end": 16305468.0,
-     "startPct": 4.17,
-     "endPct": 4.2
     }
    ],
    "text": "Şirketimiz Yönetim Kurulu'nun 29.06.2026 tarihli kararı ile başlatılan pay alım işlemleri kapsamında; 12.11.2026 tarihinde Dolaylı İştiraki olduğumuz, TR Anadolu Metal Madencilik İşletmeleri A.Ş. paylarında, 109,20 - 110,60 TL (ağırlıklı ortalama 110,05 TL) fiyat aralığından 136.500 TL toplam nominal tutarlı alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlem ile birlikte TR Anadolu Metal Madencilik İşletmeleri A.Ş. sermayesindeki paylarımız 12.11.2026 tarihi itibariyle %4,20 olmuştur. Kamuoyunun bilgilerine sunarız. Saygılarımızla",
@@ -20358,15 +20935,6 @@
      "end": 78636665.0,
      "startPct": 5.15,
      "endPct": 5.24
-    },
-    {
-     "date": "2026-11-17",
-     "buy": 1441736.0,
-     "sell": 0.0,
-     "start": 75238948.0,
-     "end": 78636665.0,
-     "startPct": 5.15,
-     "endPct": 5.24
     }
    ],
    "text": "17.11.2026 tarihinde, İzmir Demir Çelik Sanayi A.Ş. paylarında Borsa İstanbul'da 5,66 - 5,94TL fiyat aralığından toplam 1.441.736 TL nominal değerli pay alış işlemi gerçekleştirilmiştir. Söz konusu alış işlemi sonucunda, ortaklığımızın İzmir Demir Çelik Sanayi A.Ş. sermayesindeki pay oranı % 5,24'e yükselmiştir. İşlem detaylarına ilişkin bilgiler aşağıda verilmektedir. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama esas kabul edilecektir. On November 17, 2026, a total of 1,441,736 TL in nominal value of shares in İzmir Demir Çelik Sana",
@@ -20648,15 +21216,6 @@
      "buy": 800000.0,
      "sell": 0.0,
      "start": 78636665.0,
-     "end": 79436665.0,
-     "startPct": 5.24,
-     "endPct": 5.3
-    },
-    {
-     "date": "2026-11-18",
-     "buy": 800000.0,
-     "sell": 0.0,
-     "start": 77194929.0,
      "end": 79436665.0,
      "startPct": 5.24,
      "endPct": 5.3
@@ -21041,15 +21600,6 @@
      "end": 93106428.17,
      "startPct": 46.5,
      "endPct": 46.55
-    },
-    {
-     "date": "2026-11-18",
-     "buy": 100000.0,
-     "sell": 0.0,
-     "start": 93006428.17,
-     "end": 93106428.17,
-     "startPct": 46.5,
-     "endPct": 46.55
     }
    ],
    "text": "18.11.2026 tarihinde İştirakimiz, Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş. Payları (DMSAS) ile ilgili olarak 5,90 - 5,94 fiyat aralığından 100.000 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir.Bu işlemle birlikte Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş.sermayesindeki payımız 18.11.2026 tarihi itibariyle %46,55 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır. İşbu açıklama II-15.1 Sayılı Özel Durumlar Tebliği'nin 11'nci maddesi kapsamında yer almaktadır. \"İşbu açıklamamızın İngilizce çevirisi ekte yer almakta olup",
@@ -21092,15 +21642,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1700416",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-11-19",
-     "buy": 757795.0,
-     "sell": 0.0,
-     "start": 79436665.0,
-     "end": 80194460.0,
-     "startPct": 5.3,
-     "endPct": 5.35
-    },
     {
      "date": "2026-11-19",
      "buy": 757795.0,
@@ -21922,15 +22463,6 @@
      "end": 82724775.0,
      "startPct": 5.37,
      "endPct": 5.51
-    },
-    {
-     "date": "2026-11-23",
-     "buy": 2100000.0,
-     "sell": 0.0,
-     "start": 80194460.0,
-     "end": 82724775.0,
-     "startPct": 5.37,
-     "endPct": 5.51
     }
    ],
    "text": "23.11.2026 tarihinde, İzmir Demir Çelik Sanayi A.Ş. paylarında Borsa İstanbul'da 5,53 - 6,03 TL fiyat aralığından toplam 2.100.000 TL nominal değerli pay alış işlemi gerçekleştirilmiştir. Söz konusu alış işlemi sonucunda, ortaklığımızın İzmir Demir Çelik Sanayi A.Ş. sermayesindeki pay oranı % 5,51'e yükselmiştir. İşlem detaylarına ilişkin bilgiler aşağıda verilmektedir. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama esas kabul edilecektir. On November 23, 2026, a total of 2,100,000 TL nominal value of shares in İzmir Demir Çelik Sanayi",
@@ -22358,15 +22890,6 @@
      "end": 83690852.0,
      "startPct": 5.51,
      "endPct": 5.58
-    },
-    {
-     "date": "2026-11-24",
-     "buy": 966077.0,
-     "sell": 0.0,
-     "start": 82724775.0,
-     "end": 83690852.0,
-     "startPct": 5.51,
-     "endPct": 5.58
     }
    ],
    "text": "24.11.2026 tarihinde, İzmir Demir Çelik Sanayi A.Ş. paylarında Borsa İstanbul'da 5,47 TL - 5,80 TL fiyat aralığından toplam 966.077 TL nominal değerli pay alış işlemi gerçekleştirilmiştir. Söz konusu alış işlemi sonucunda, ortaklığımızın İzmir Demir Çelik Sanayi A.Ş. sermayesindeki pay oranı % 5,58'e yükselmiştir. İşlem detaylarına ilişkin bilgiler aşağıda verilmektedir. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama esas kabul edilecektir. On November 24, 2026, shares of İzmir Demir Çelik Sanayi A.Ş. were purchased on Borsa Istanbul a",
@@ -22622,15 +23145,6 @@
      "buy": 713464.0,
      "sell": 0.0,
      "start": 83690852.0,
-     "end": 84404316.0,
-     "startPct": 5.58,
-     "endPct": 5.63
-    },
-    {
-     "date": "2026-11-25",
-     "buy": 713464.0,
-     "sell": 0.0,
-     "start": 82724775.0,
      "end": 84404316.0,
      "startPct": 5.58,
      "endPct": 5.63
@@ -23060,15 +23574,6 @@
      "end": 93206428.17,
      "startPct": 46.55,
      "endPct": 46.6
-    },
-    {
-     "date": "2026-11-25",
-     "buy": 100000.0,
-     "sell": 0.0,
-     "start": 93106428.17,
-     "end": 93206428.17,
-     "startPct": 46.55,
-     "endPct": 46.6
     }
    ],
    "text": "25.11.2026 tarihinde İştirakimiz, Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş. Payları (DMSAS) ile ilgili olarak 5,42 - 5,46 fiyat aralığından 100.000 TL toplam nominal tutarlı alış işlemi Şirketimizce gerçekleştirilmiştir.Bu işlemle birlikte Demisaş Döküm Emaye Mamülleri Sanayi ve Ticaret A.Ş.sermayesindeki payımız 25.11.2026 tarihi itibariyle %46,60 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır. İşbu açıklama II-15.1 Sayılı Özel Durumlar Tebliği'nin 11'nci maddesi kapsamında yer almaktadır. \"İşbu açıklamamızın İngilizce çevirisi ekte yer almakta olup",
@@ -23115,15 +23620,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1703069",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-11-23",
-     "buy": 100000.0,
-     "sell": 0.0,
-     "start": 23341891.14,
-     "end": 23441891.14,
-     "startPct": 2.99,
-     "endPct": 3.0
-    },
     {
      "date": "2026-11-23",
      "buy": 100000.0,
@@ -23657,15 +24153,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1703431",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-11-27",
-     "buy": 669187.0,
-     "sell": 0.0,
-     "start": 84808536.0,
-     "end": 85477723.0,
-     "startPct": 5.67,
-     "endPct": 5.7
-    },
     {
      "date": "2026-11-27",
      "buy": 669187.0,
@@ -24264,15 +24751,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1703944",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-11-30",
-     "buy": 940622.0,
-     "sell": 0.0,
-     "start": 85477723.0,
-     "end": 86418345.0,
-     "startPct": 5.7,
-     "endPct": 5.76
-    },
     {
      "date": "2026-11-30",
      "buy": 940622.0,
@@ -25018,15 +25496,6 @@
      "end": 87532091.0,
      "startPct": 5.77,
      "endPct": 5.84
-    },
-    {
-     "date": "2026-12-02",
-     "buy": 952741.0,
-     "sell": 0.0,
-     "start": 86579350.0,
-     "end": 87532091.0,
-     "startPct": 5.77,
-     "endPct": 5.84
     }
    ],
    "text": "02.12.2026 tarihinde, İzmir Demir Çelik Sanayi A.Ş. paylarında Borsa İstanbul'da 6,51 TL - 6,71 TL fiyat aralığından toplam 952.741 TL nominal değerli pay alış işlemi gerçekleştirilmiştir. Söz konusu alış işlemi sonucunda, ortaklığımızın İzmir Demir Çelik Sanayi A.Ş. sermayesindeki pay oranı % 5,84'e yükselmiştir. İşlem detaylarına ilişkin bilgiler aşağıda verilmektedir. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama esas kabul edilecektir. On December 2, 2026, shares of İzmir Demir Çelik Sanayi A.Ş. were purchased on Borsa Istanbul at",
@@ -25628,15 +26097,6 @@
      "end": 87837091.0,
      "startPct": 5.85,
      "endPct": 5.86
-    },
-    {
-     "date": "2026-12-04",
-     "buy": 105000.0,
-     "sell": 0.0,
-     "start": 87532091.0,
-     "end": 87837091.0,
-     "startPct": 5.85,
-     "endPct": 5.86
     }
    ],
    "text": "04.12.2026 tarihinde, İzmir Demir Çelik Sanayi A.Ş. paylarında Borsa İstanbul'da 6,56 TL - 6,57 TL fiyat aralığından toplam 105.000 TL nominal değerli pay alış işlemi gerçekleştirilmiştir. Söz konusu alış işlemi sonucunda, ortaklığımızın İzmir Demir Çelik Sanayi A.Ş. sermayesindeki pay oranı % 5,86'ya yükselmiştir. İşlem detaylarına ilişkin bilgiler aşağıda verilmektedir. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama esas kabul edilecektir. On December 4, 2026, shares of İzmir Demir Çelik Sanayi A.Ş. were purchased on Borsa Istanbul a",
@@ -26216,15 +26676,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1708041",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-12-07",
-     "buy": 700000.0,
-     "sell": 0.0,
-     "start": 87837091.0,
-     "end": 88537091.0,
-     "startPct": 5.86,
-     "endPct": 5.9
-    },
     {
      "date": "2026-12-07",
      "buy": 700000.0,
@@ -26851,15 +27302,6 @@
      "end": 88664394.0,
      "startPct": 5.9,
      "endPct": 5.91
-    },
-    {
-     "date": "2026-12-08",
-     "buy": 700000.0,
-     "sell": 0.0,
-     "start": 88537091.0,
-     "end": 88664394.0,
-     "startPct": 5.9,
-     "endPct": 5.91
     }
    ],
    "text": "08.12.2026 tarihinde, İzmir Demir Çelik Sanayi A.Ş. paylarında Borsa İstanbul'da 5,95 TL - 5,99 TL fiyat aralığından toplam 127.303 TL nominal değerli pay alış işlemi gerçekleştirilmiştir. Söz konusu alış işlemi sonucunda, ortaklığımızın İzmir Demir Çelik Sanayi A.Ş. sermayesindeki pay oranı % 5,91'e yükselmiştir. İşlem detaylarına ilişkin bilgiler aşağıda verilmektedir. İşbu açıklamamızın İngilizce çeviri metinlerinde herhangi bir farklılık olması durumunda, Türkçe açıklama esas kabul edilecektir. On December 8, 2026, shares of İzmir Demir Çelik Sanayi A.Ş. were purchased on Borsa Istanbul at",
@@ -27350,24 +27792,6 @@
      "end": 5318592.2,
      "startPct": 1.01,
      "endPct": 0.98
-    },
-    {
-     "date": "2026-12-08",
-     "buy": 0.0,
-     "sell": 125000.0,
-     "start": 5443592.2,
-     "end": 5318592.2,
-     "startPct": 1.01,
-     "endPct": 0.98
-    },
-    {
-     "date": "2026-12-09",
-     "buy": 0.0,
-     "sell": 600000.0,
-     "start": 5318592.2,
-     "end": 4718592.2,
-     "startPct": 0.98,
-     "endPct": 0.87
     },
     {
      "date": "2026-12-09",
@@ -29621,15 +30045,6 @@
      "end": 974364.96,
      "startPct": 5.62,
      "endPct": 6.5
-    },
-    {
-     "date": "2026-12-16",
-     "buy": 131838.0,
-     "sell": 0.0,
-     "start": 842526.96,
-     "end": 974364.96,
-     "startPct": 5.62,
-     "endPct": 6.5
     }
    ],
    "text": "Şirket Yönetim Kurulu Başkanı ve hissedarı Sayın Serkan LEKE, 16 Aralık 2026 tarihinde, Borsa İstanbul'da işlem gören B Grubu paylardan toplam 131.838 adedini, 99,00-104,00 fiyat aralığından satın almıştır. Bu işlemin ardından, Sayın Serkan LEKE'nin Şirket sermayesindeki payı %6,50 seviyesine ulaşmıştır. Kamuoyuna saygıyla duyurulur. Saygılarımızla, Bu açıklama bilgilendirme amacıyla İngilizceye çevrilmiştir. Bu açıklamanın Türkçe ve İngilizce versiyonları arasında herhangi bir tutarsızlık olması durumunda Türkçe metin esas alınacaktır. On December 16, 2026, Mr. Serkan LEKE, Chairman of the Bo",
@@ -30128,15 +30543,6 @@
      "end": 58519199.0,
      "startPct": 2.98,
      "endPct": 3.0
-    },
-    {
-     "date": "2026-12-15",
-     "buy": 403454.0,
-     "sell": 0.0,
-     "start": 58115745.0,
-     "end": 58519199.0,
-     "startPct": 2.98,
-     "endPct": 3.0
     }
    ],
    "who": "",
@@ -30287,15 +30693,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1713377",
    "filer": "company",
    "rows": [
-    {
-     "date": "2026-12-17",
-     "buy": 5000.0,
-     "sell": 0.0,
-     "start": 974364.96,
-     "end": 979364.96,
-     "startPct": 6.5,
-     "endPct": 6.53
-    },
     {
      "date": "2026-12-17",
      "buy": 5000.0,
@@ -31937,15 +32334,6 @@
      "end": 8471807.0,
      "startPct": 19.7,
      "endPct": 11.3
-    },
-    {
-     "date": "2026-12-22",
-     "buy": 0.0,
-     "sell": 6300000.0,
-     "start": 14771807.0,
-     "end": 8471807.0,
-     "startPct": 19.7,
-     "endPct": 11.3
     }
    ],
    "text": "Şirketimiz ortaklarından Azimut Portföy Yönetimi A.Ş.'den pay alım satımı ile ilgili olarak şirketimize gönderilen açıklama aşağıdaki gibidir. Kamuoyuna saygıyla duyurulur: 22.12.2026 tarihinde PANELSAN ÇATI CEPHE SİSTEMLERİ SANAYİ VE TİCARET A.Ş. ile ilgili olarak, ortalama 27,12 TL fiyat seviyesinden 6,300,000 adet satış işlemi Kurucusu olduğumuz fonlar tarafından gerçekleştirilmiştir. Bu işlemle birlikte; PANELSAN ÇATI CEPHE SİSTEMLERİ SANAYİ VE TİCARET A.Ş. sermayesinde kurucusu olduğumuz fonların toplam pay oranı 22.12.2026 tarihi itibariyle %11,30 olmuştur. The statement received by our ",
@@ -33450,15 +33838,6 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1717116",
    "filer": "insider",
    "rows": [
-    {
-     "date": "2026-12-23",
-     "buy": 0.0,
-     "sell": 395767.0,
-     "start": 58865767.0,
-     "end": 58470000.0,
-     "startPct": 3.01,
-     "endPct": 2.99
-    },
     {
      "date": "2026-12-23",
      "buy": 0.0,

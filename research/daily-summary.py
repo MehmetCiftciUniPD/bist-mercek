@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import contract
+import insider_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -44,13 +45,8 @@ def facts():
     out['buybacks'] = {'notices': len(recent), 'companies': len({b['codes'][0] for b in recent})}
     fund = load('fund-transfers.json', {'items': {}})['items'].values()
     out['fundPurchases'] = sorted({(f.get('targets') or f['codes'])[0] for f in fund if f['kind'] == 'purchase' and f['date'][:10] >= since})
-    trades = load('insider-trades.json', {'items': {}})['items'].values()
-    net = {}
-    for t in trades:
-        code = (t.get('targets') or t['codes'])[0]
-        for r in t['rows']:
-            if r['date'] >= since:
-                net[code] = net.get(code, 0) + (r['buy'] or 0) - (r['sell'] or 0)
+    trades = insider_rows.by_code(load('insider-trades.json', {'items': {}})['items'].values())   # one row per trade
+    net = {c: v for c, rows in trades.items() if (v := sum((r['buy'] or 0) - (r['sell'] or 0) for r in rows if r['date'] >= since))}
     out['insiderBuyers'] = [c for c, v in sorted(net.items(), key=lambda kv: -kv[1]) if v > 0][:8]
     out['insiderSellers'] = [c for c, v in sorted(net.items(), key=lambda kv: kv[1]) if v < 0][:5]
     smc = load('smc-summary.json', {'companies': {}})['companies']
