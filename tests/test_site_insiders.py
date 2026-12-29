@@ -101,11 +101,13 @@ def test_a_full_request_limit_keeps_what_was_read(research, tmp_path, monkeypatc
     monkeypatch.setattr(t, 'DATA', tmp_path); monkeypatch.setattr(t, 'OUT', tmp_path / 'out.json')
     day = t.datetime.now(t.timezone.utc).strftime('%d.%m.%Y')
     monkeypatch.setattr(t.ins, 'windows', lambda days: [('a', 'b')])
-    monkeypatch.setattr(t.ins, 'search', lambda *a: [{'disclosureIndex': i, 'kapTitle': t.PLATFORM, 'relatedStocks': 'THYAO', 'publishDate': f'{day} 09:0{9 - i}:00'} for i in (1, 2, 3, 4)])
+    monkeypatch.setattr(t.ins, 'search', lambda *a: [{'disclosureIndex': i, 'kapTitle': t.PLATFORM, 'relatedStocks': 'THYAO', 'publishDate': f'{day} 09:0{9 - i % 5}:00'} for i in (5, 1, 2, 3, 4)])
     asked = []
 
     def read(index):
         asked.append(index)
+        if index == '5':
+            raise TypeError('a figure that cannot be read')
         if index == '3':
             raise urllib.error.HTTPError('u', 429, 'limit', {}, None)
         rows = [row(10.0, 0.0, 10.0, 0.0, 0.1)] if index in '14' else []
@@ -114,6 +116,6 @@ def test_a_full_request_limit_keeps_what_was_read(research, tmp_path, monkeypatc
     monkeypatch.setattr(sys, 'argv', ['x', '--workers', '1', '--wait', '0'])
     t.main()
     out = json.loads((tmp_path / 'out.json').read_text())
-    assert list(out['items']) == ['1'] and list(out['noTable']) == ['2'] and asked == ['1', '2', '3']      # before 2026-12-29 the run failed and lost '1'
+    assert list(out['items']) == ['1'] and list(out['skipped']) == ['2'] and asked == ['5', '1', '2', '3']      # before 2026-12-29 the run failed and lost '1'
     asked.clear(); t.main()
-    assert asked == ['3']                       # neither the read notice nor the one without a table is asked for again
+    assert asked == ['5', '3']                  # neither the read notice nor the one without a table is asked for again

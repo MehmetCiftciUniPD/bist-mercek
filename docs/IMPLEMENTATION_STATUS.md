@@ -1911,7 +1911,13 @@ trade, 16px inputs on touch screens, skip links, theme colour. The three open su
   change in the holding (11,469,465). 785 consecutive filings chain (end = next start); the 29 gaps are missing or corrected notices.
 - `insider-trades.py@2`: 290 of KAP's 1,552 notices since September were not stored. Most are bank forms (Bank of America,
   Goldman Sachs: market making, no insider) or scans; 26 insider notices were added (PSGYO, PAHOL, AKSA …). KAP's request limit
-  (429) stops the reading and keeps what was read; notices without a table are listed in `noTable` and not fetched again;
+  (429) stops the reading and keeps what was read; notices without a table are listed in `skipped` and not fetched again;
   the daily run looks back 21 days instead of 7.
-- **Open:** 143 notices from 10 October on are still unread (110 from October and November). Next round:
-  `python3 research/insider-trades.py --days 85 --workers 1 --wait 3`, repeated until none are left.
+- Done the same day (owner: "Eksikleri düzelt"): all 1,552 notices since September are judged, 1,300 stored and 252 `skipped`.
+  - Only the standard form ("Ad Soyad / Ticaret Ünvanı") is an insider's; investment houses use their own (Bank of America,
+    Goldman Sachs, Morgan Stanley, Fidelity, Helikon, Norges Bank) for threshold notices. Three of those had got in and are out.
+  - One odd notice (KRSTL 1698541) made the reader fail, and with it the whole step while the notice was in the window; a
+    notice that cannot be read is now printed and left for the next run. A lone dash in the table counts as 0.
+  - The role of 192 notices was the form's next label; empty now. Names of two lines are read whole (ISCTR 1705597).
+  - 795 filings chain; the 22 gaps left between days have no notice in KAP's list. CELHA 10-06 (Ali İhsan and Mahmut Arslan,
+    3.2m each) was checked and is two trades: a third holder's notice gives each of them an own share.

@@ -62,12 +62,13 @@ def pdf_rows(text):
         m = re.match(r'\s*(\d{2}/\d{2}/\d{4})\s+(.*)', line)
         if not m:
             continue
-        nums = re.findall(r'-?[0-9](?:[0-9.,]*[0-9])?', m[2])
+        # A lone dash is an empty amount: left out, it moved the columns (ASTOR 2026-10-28: the net read as a sale).
+        nums = re.findall(r'-?[0-9](?:[0-9.,]*[0-9])?', re.sub(r'(?<!\S)-(?!\S)', '0', m[2]))
         if len(nums) < 7:
             continue
         # Some filers write percentages with a decimal point ("36.680" = 36.68%).
         pcts = [float(x) if re.fullmatch(r'\d{1,3}\.\d{1,3}', x) and ins.number(x) > 100 else ins.number(x) for x in nums[-4:]]
-        if not all(0 <= x <= 100 for x in pcts):
+        if None in pcts or not all(0 <= x <= 100 for x in pcts):
             continue
         d, mth, y = m[1].split('/')
         # Some write amounts the English way ("403,454" and "58,115,745" shares): read as 403.454 before 2026-12-29.
@@ -77,8 +78,27 @@ def pdf_rows(text):
                'start': None, 'end': None, 'startPct': pcts[0], 'endPct': pcts[2]}
         if len(nums) >= 9:
             row['start'], row['end'] = amount(nums[3]), amount(nums[4])
+        if row['buy'] is None or row['sell'] is None:
+            continue
         rows.append(row)
     return rows
+
+
+FORM = 'Ad Soyad / Ticaret Ünvanı'   # the standard form of insiders and shareholders
+
+
+def form_field(text, label):
+    """The value of a field of the standard form. It stands on the label's own line: with an empty field the next label
+    was read as the value (180 roles until 2026-12-29). A value of two lines leaves the label alone between them."""
+    lines = [x.strip() for x in text.splitlines() if x.strip()]
+    for i, x in enumerate(lines):
+        if x.startswith(label):
+            rest = x[len(label):].strip()
+            if rest.startswith(':'):
+                return rest[1:].strip()
+            first = lines[i - 1][1:].strip() if i and lines[i - 1].startswith(':') else ''
+            return ' '.join(v for v in (first, rest or (lines[i + 1] if i + 1 < len(lines) and first and ':' not in lines[i + 1] else '')) if v)
+    return ''
 
 
 def pdf_notice(index):
@@ -115,11 +135,13 @@ def pdf_notice(index):
         text = subprocess.run(['pdftotext', '-layout', str(pdf), '-'], capture_output=True, text=True, timeout=30).stdout
     except (OSError, subprocess.SubprocessError):
         return None
-    field = lambda label: (re.search(label + r'\s*:\s*(.*)', text) or [None, ''])[1].strip()
+    if FORM not in text:   # an investment house's own form (Bank of America, Morgan Stanley, Helikon): a threshold notice, no insider
+        return {'rows': [], 'who': '', 'role': '', 'text': ''}
+    field = lambda label: form_field(text, label)
     rows = pdf_rows(text)
     explanation = re.search(r'Açıklama\s*:\s*([\s\S]*?)\n\s*Ad Soyad', text)
     note = ' '.join(explanation[1].split()) if explanation else ''
-    out = {'rows': rows, 'who': field('Ad Soyad / Ticaret Ünvanı'), 'role': field('Görevi'), 'text': note[:600]}
+    out = {'rows': rows, 'who': field(FORM), 'role': field('Görevi'), 'text': note[:600]}
     out['offExchange'] = bool(re.search(r'borsa\s*dışı', note, re.I))
     if insider_rows.JOINT.search(note):   # one table for a group acting together; the stored text is cut at 600 characters
         out['joint'] = True
@@ -162,6 +184,8 @@ def derive(item):
     """The fields read from the notice's words, again for stored items: a corrected rule reaches them without a download."""
     for k in ('price', 'priceRange', 'targets'):
         item.pop(k, None)
+    if re.match(r':|Varsa Birlikte', item.get('role') or ''):   # the form's next field, read as the role until 2026-12-29
+        item['role'] = ''
     item['rows'] = insider_rows.clean(item.get('rows') or [])
     item.update(price_of(item.get('text') or ''))
     if targets := targets_of(item.get('text') or '', item['codes']):
@@ -196,7 +220,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--days', type=int, default=35)
     parser.add_argument('--cache', type=Path)
-    parser.add_argument('--reparse', action='store_true', help="Re-read the stored insiders' own (PDF) notices")
+    parser.add_argument('--reparse', action='store_true', help="Re-read the stored insiders' own (PDF) notices and the skipped ones")
     parser.add_argument('--offline', action='store_true', help='No download: only re-derive prices and target companies of the stored notices')
     parser.add_argument('--workers', type=int, default=2)
     parser.add_argument('--wait', type=float, default=0.2, help='Seconds between two notices of a worker')
@@ -221,8 +245,8 @@ def main():
         ins.NAMES[re.sub(r'AS$', '', ins.fold(issuer['name']))] = issuer['codes']
     if args.reparse:
         todo = {k: {f: v[f] for f in ('codes', 'published', 'url', 'filer')} for k, v in items.items() if v.get('filer') == 'insider'}
-    # Notices read before that hold no table (a bank's own form, a scan) are not downloaded again: about 60 a day were.
-    noted = {} if args.reparse else dict(old.get('noTable', {}))
+    # Notices read before that are no insider's trade (an investment house's form, a scan) are not downloaded again.
+    noted = {} if args.reparse else dict(old.get('skipped', {}))
     indexes = sorted((k for k in todo if k not in noted), key=lambda k: todo[k]['published'] or '', reverse=True)   # newest first
     got, full = 0, []   # full: KAP's request limit: what has been read is kept, the rest waits for the next run
 
@@ -235,6 +259,9 @@ def main():
         except OSError as e:
             if getattr(e, 'code', None) == 429:
                 full.append(index)
+            return None
+        except (TypeError, ValueError, AttributeError) as e:   # one odd notice (KRSTL 1698541) lost the whole run until 2026-12-29
+            print(f'{index} okunamadı: {type(e).__name__} {e}')
             return None
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -250,7 +277,7 @@ def main():
     cutoff = (datetime.now(timezone(timedelta(hours=3))) - timedelta(days=365)).strftime('%Y-%m-%d')
     items = {k: v for k, v in items.items() if (v.get('published') or '') >= cutoff}
     noted = {k: v for k, v in noted.items() if (v or '') >= cutoff}
-    OUT.write_text(json.dumps({**contract.store_envelope('BIST', items.values(), 'published', sources=['KAP pay alım-satım bildirimleri'], methodology='insider-trades@2', limitations=['Son 365 günün bildirimleri; kayıtlar Eylül 2026\'da başladı.', 'Adet, fiyat ve oran bildirim tablosundan okunur; okunamayan alan boş kalır. Taranmış görüntü olarak gönderilen ve tablosu olmayan bildirimler sayılmaz.']), 'source': ins.SEARCH, 'noTable': dict(sorted(noted.items())), 'items': dict(sorted(items.items()))}, ensure_ascii=False, indent=1) + '\n')
+    OUT.write_text(json.dumps({**contract.store_envelope('BIST', items.values(), 'published', sources=['KAP pay alım-satım bildirimleri'], methodology='insider-trades@2', limitations=['Son 365 günün bildirimleri; kayıtlar Eylül 2026\'da başladı.', 'Adet, fiyat ve oran bildirim tablosundan okunur; okunamayan alan boş kalır. Taranmış görüntüler, tablosu olmayan bildirimler ve yatırım kuruluşlarının (ör. Bank of America) kendi formuyla verdiği pay eşiği bildirimleri sayılmaz.']), 'source': ins.SEARCH, 'skipped': dict(sorted(noted.items())), 'items': dict(sorted(items.items()))}, ensure_ascii=False, indent=1) + '\n')
     print(f'{got}/{len(indexes)} bildirim okundu · toplam {len(items)} işlem bildirimi')
 
 

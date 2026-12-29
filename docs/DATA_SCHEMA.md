@@ -1657,7 +1657,7 @@ Contract: valid · `history@2` · validation `not_validated` · as of 2026-09-30
     - `values`: object
 - `updatedAt`: string
 
-## `insider-trades.json` (1,349 KB)
+## `insider-trades.json` (1,354 KB)
 
 Contract: valid · `insider-trades@2` · validation `passed` · as of 2026-12-29
 
@@ -1672,10 +1672,10 @@ Contract: valid · `insider-trades@2` · validation `passed` · as of 2026-12-29
 - `methodologyVersion`: string
 - `limitations`: array<string>
 - `source`: string
-- `noTable`: object
-  - `<key>` × 121 (e.g. `1659570`): string
+- `skipped`: object
+  - `<key>` × 252 (e.g. `1659570`): string
 - `items`: object
-  - `<key>` × 1288 (e.g. `1659274`): object
+  - `<key>` × 1300 (e.g. `1659274`): object
     - `codes`: array<string>
     - `published`: string
     - `url`: string

@@ -1,22 +1,22 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-29T15:40+03:00",
+ "generatedAt": "2026-12-29T16:18+03:00",
  "asOf": "2026-12-29",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1288
+  "records": 1300
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@2",
  "limitations": [
   "Son 365 günün bildirimleri; kayıtlar Eylül 2026'da başladı.",
-  "Adet, fiyat ve oran bildirim tablosundan okunur; okunamayan alan boş kalır. Taranmış görüntü olarak gönderilen ve tablosu olmayan bildirimler sayılmaz."
+  "Adet, fiyat ve oran bildirim tablosundan okunur; okunamayan alan boş kalır. Taranmış görüntüler, tablosu olmayan bildirimler ve yatırım kuruluşlarının (ör. Bank of America) kendi formuyla verdiği pay eşiği bildirimleri sayılmaz."
  ],
  "source": "https://www.kap.org.tr/tr/api/disclosure/members/byCriteria",
- "noTable": {
+ "skipped": {
   "1659570": "2026-09-07T16:11",
   "1661021": "2026-09-09T16:47",
   "1661970": "2026-09-11T16:52",
@@ -130,6 +130,9 @@
   "1678242": "2026-10-09T09:05",
   "1678259": "2026-10-09T09:12",
   "1678653": "2026-10-09T18:41",
+  "1678900": "2026-10-12T09:25",
+  "1679586": "2026-10-12T17:42",
+  "1679654": "2026-10-12T18:05",
   "1679809": "2026-10-12T19:11",
   "1681323": "2026-10-14T08:33",
   "1681324": "2026-10-14T08:33",
@@ -137,7 +140,135 @@
   "1681326": "2026-10-14T08:33",
   "1682069": "2026-10-14T17:17",
   "1682190": "2026-10-14T17:48",
-  "1682246": "2026-10-14T18:08"
+  "1682246": "2026-10-14T18:08",
+  "1682819": "2026-10-16T09:01",
+  "1682820": "2026-10-16T09:01",
+  "1682821": "2026-10-16T09:01",
+  "1682822": "2026-10-16T09:02",
+  "1682823": "2026-10-16T09:02",
+  "1682824": "2026-10-16T09:02",
+  "1683233": "2026-10-16T17:24",
+  "1683877": "2026-10-19T17:24",
+  "1683880": "2026-10-19T17:25",
+  "1684211": "2026-10-20T08:57",
+  "1684216": "2026-10-20T09:08",
+  "1684553": "2026-10-20T17:57",
+  "1685557": "2026-10-22T09:06",
+  "1685560": "2026-10-22T09:09",
+  "1685563": "2026-10-22T09:10",
+  "1685565": "2026-10-22T09:12",
+  "1686845": "2026-10-23T17:18",
+  "1686861": "2026-10-23T17:22",
+  "1686867": "2026-10-23T17:26",
+  "1687141": "2026-10-26T10:11",
+  "1687163": "2026-10-26T10:44",
+  "1687165": "2026-10-26T10:45",
+  "1687166": "2026-10-26T10:45",
+  "1687742": "2026-10-27T09:14",
+  "1688641": "2026-10-28T09:03",
+  "1688643": "2026-10-28T09:06",
+  "1689188": "2026-10-30T09:07",
+  "1689189": "2026-10-30T09:11",
+  "1689191": "2026-10-30T09:14",
+  "1689193": "2026-10-30T09:16",
+  "1689194": "2026-10-30T09:17",
+  "1689497": "2026-10-30T15:19",
+  "1690390": "2026-11-02T09:16",
+  "1690404": "2026-11-02T09:26",
+  "1690883": "2026-11-02T15:32",
+  "1690898": "2026-11-02T15:46",
+  "1690912": "2026-11-02T15:52",
+  "1691293": "2026-11-03T09:11",
+  "1691766": "2026-11-03T17:38",
+  "1691767": "2026-11-03T17:41",
+  "1692004": "2026-11-04T09:09",
+  "1693248": "2026-11-05T18:06",
+  "1693252": "2026-11-05T18:08",
+  "1693514": "2026-11-06T09:00",
+  "1694604": "2026-11-09T09:03",
+  "1694605": "2026-11-09T09:04",
+  "1696202": "2026-11-10T09:12",
+  "1696203": "2026-11-10T09:13",
+  "1696204": "2026-11-10T09:13",
+  "1696546": "2026-11-10T17:39",
+  "1696562": "2026-11-10T17:48",
+  "1696603": "2026-11-10T18:12",
+  "1696792": "2026-11-11T09:06",
+  "1696793": "2026-11-11T09:09",
+  "1696794": "2026-11-11T09:11",
+  "1696797": "2026-11-11T09:12",
+  "1697429": "2026-11-12T08:50",
+  "1697430": "2026-11-12T08:50",
+  "1697431": "2026-11-12T08:50",
+  "1697433": "2026-11-12T08:50",
+  "1697714": "2026-11-12T17:46",
+  "1697717": "2026-11-12T17:48",
+  "1697836": "2026-11-13T08:52",
+  "1697837": "2026-11-13T08:52",
+  "1697838": "2026-11-13T08:52",
+  "1698242": "2026-11-16T08:33",
+  "1698243": "2026-11-16T08:33",
+  "1698244": "2026-11-16T08:33",
+  "1698245": "2026-11-16T08:33",
+  "1698541": "2026-11-16T17:24",
+  "1698584": "2026-11-16T18:08",
+  "1698606": "2026-11-16T18:14",
+  "1698696": "2026-11-17T09:01",
+  "1698699": "2026-11-17T09:02",
+  "1698700": "2026-11-17T09:02",
+  "1698711": "2026-11-17T09:15",
+  "1699140": "2026-11-17T17:22",
+  "1699142": "2026-11-17T17:23",
+  "1699178": "2026-11-17T18:03",
+  "1699316": "2026-11-18T08:41",
+  "1700105": "2026-11-19T08:42",
+  "1700106": "2026-11-19T08:43",
+  "1700347": "2026-11-19T17:22",
+  "1700481": "2026-11-20T08:52",
+  "1700920": "2026-11-23T08:59",
+  "1701460": "2026-11-23T18:09",
+  "1701465": "2026-11-23T18:11",
+  "1702141": "2026-11-25T08:49",
+  "1702606": "2026-11-25T17:46",
+  "1703125": "2026-11-27T09:09",
+  "1703126": "2026-11-27T09:09",
+  "1703130": "2026-11-27T09:10",
+  "1703337": "2026-11-27T16:10",
+  "1703824": "2026-11-30T17:14",
+  "1704047": "2026-12-01T09:07",
+  "1704050": "2026-12-01T09:08",
+  "1704913": "2026-12-02T08:58",
+  "1704914": "2026-12-02T08:58",
+  "1705534": "2026-12-02T17:28",
+  "1705535": "2026-12-02T17:28",
+  "1706243": "2026-12-03T18:01",
+  "1706456": "2026-12-04T08:54",
+  "1706457": "2026-12-04T08:55",
+  "1706458": "2026-12-04T08:55",
+  "1706459": "2026-12-04T08:55",
+  "1706460": "2026-12-04T08:55",
+  "1707089": "2026-12-07T09:10",
+  "1709943": "2026-12-10T16:07",
+  "1711165": "2026-12-14T16:15",
+  "1712063": "2026-12-16T09:00",
+  "1712064": "2026-12-16T09:00",
+  "1712667": "2026-12-16T18:14",
+  "1712860": "2026-12-17T09:10",
+  "1713190": "2026-12-17T16:27",
+  "1713431": "2026-12-18T08:52",
+  "1713986": "2026-12-21T09:04",
+  "1713989": "2026-12-21T09:07",
+  "1713991": "2026-12-21T09:08",
+  "1715516": "2026-12-23T09:32",
+  "1716272": "2026-12-24T08:56",
+  "1716273": "2026-12-24T08:57",
+  "1716576": "2026-12-24T15:12",
+  "1716779": "2026-12-24T17:13",
+  "1717116": "2026-12-25T13:08",
+  "1717538": "2026-12-28T09:02",
+  "1717539": "2026-12-28T09:02",
+  "1718604": "2026-12-29T14:30",
+  "1718609": "2026-12-29T14:34"
  },
  "items": {
   "1659274": {
@@ -269,7 +400,7 @@
     }
    ],
    "who": "MEHMET EMİN ÇİFTÇİ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler    :",
+   "role": "",
    "text": "07.09.2026 tarihinde Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. payları ile ilgili olarak 9.91 TL-9.95 TL fiyat aralığından toplam 1.000.000,00 nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. sermayesindeki paylarım 07.09.2026 tarihi itibarı ile %0,88 olmuştur.",
    "offExchange": false,
    "priceRange": [
@@ -317,7 +448,7 @@
     }
    ],
    "who": "MACİT AYDIN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler    :",
+   "role": "",
    "text": "07/09/2026 - 07/09/2026 tarihinde GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. payları ile ilgili olarak 10,82 - 10,84 TL fiyat aralığından 135.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. sermayesindeki paylarım/oy haklarım 07/09 /2026 tarihi itibariyle %30,1219 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -595,7 +726,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler   :",
+   "role": "",
    "text": "08/09/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,21 – 11,50 TL fiyat aralığından ortalama 11,34 TL fiyatla, 106.289 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. sermayesindeki paylarım/oy haklarım % 12,99 iken % 13,10 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -703,7 +834,7 @@
     }
    ],
    "who": "MEHMET KUTMAN",
-   "role": ": TURKCOM TURİZM ENERJİ İNŞAAT GIDA YATIRIMLARI A.Ş. ;ROTA PORTFÖY ABİS",
+   "role": "",
    "text": "08/09/2026 - 08/09/2026 tarihinde GLOBAL YATIRIM HOLDİNG A.Ş. payları ile ilgili olarak 16,91 - 16,91 TL fiyat aralığından 200.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GLOBAL YATIRIM HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 08/09/2026 tarihi itibariyle %36,338 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 16.91
@@ -826,7 +957,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler   :",
+   "role": "",
    "text": "09/09/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,81 – 11,90 TL fiyat aralığından ortalama 11,87 TL fiyatla, 120.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. sermayesindeki paylarım/oy haklarım % 13,10 iken % 13,23 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -853,7 +984,7 @@
     }
    ],
    "who": "MEHMET EMİN ÇİFTÇİ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler    :",
+   "role": "",
    "text": "\"09.09.2026 tarihinde Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. payları ile ilgili olarak 9,91 TL-10,90 TL fiyat aralığından toplam 1.000.000,00 nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. sermayesindeki paylarım 09.09.2026 tarihi itibarı ile %0,92 olmuştur.\"",
    "offExchange": false,
    "priceRange": [
@@ -1091,7 +1222,7 @@
     }
    ],
    "who": "SERKAN LEKE",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler   : Re-Pie Portföy Yönetimi A.Ş.",
+   "role": "",
    "text": "10/09/2026 - 10/09/2026 tarihinde TGS DIŞ TİCARET A.Ş. payları ile ilgili olarak 247 - 247 TL fiyat aralığından 265.406 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte TGS DIŞ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 10/09/2026 tarihi itibariyle %5,45 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 247.0
@@ -1115,7 +1246,7 @@
     }
    ],
    "who": "AYDIN VELİ SERİN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler   :",
+   "role": "",
    "text": "KARTN payları ile ilgili olarak 11.09.2026 tarihinde tarafımca borsa dışında toplam 2.990.000 TL nominal tutarlı B grubu pay senedi yabancı kurumsal yatırımcıya satılmış olup, işlemler sonucunda KARTN sermayesindeki paylarım/oy haklarım 11.09.2026 tarihi itibariyle %29,45 sınırına ulaşmıştır.",
    "offExchange": true
   },
@@ -1162,7 +1293,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler   :",
+   "role": "",
    "text": "11/09/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,88 – 11,90 TL fiyat aralığından ortalama 11,89 TL fiyatla, 44.969 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR.A. Ş. sermayesindeki paylarım/oy haklarım % 13,23 iken % 13,27 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -1189,7 +1320,7 @@
     }
    ],
    "who": "SERKAN LEKE",
-   "role": ": RE-PİE Portföy Yönetimi Anonim Şirketi ( Satışa Konu Payların Tamamı, zorunlu",
+   "role": "",
    "text": "11/09/2026 - 11/09/2026 tarihinde TGS DIŞ TİCARET A.Ş. payları ile ilgili olarak 247 - 247 TL fiyat aralığından 115.224 TL toplam nominal tutarlı alış işlemi ve/veya 149.008 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte TGS DIŞ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 11/09/2026 tarihi itibariyle %5,22 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 247.0
@@ -1267,7 +1398,7 @@
     }
    ],
    "who": "ALİ GÖL",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler    :",
+   "role": "",
    "text": "11/09/2026 - 11/09/2026 tarihinde GEN İLAÇ VE SAĞLIK ÜRÜNLERİ SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 11,95 - 12,00 TL fiyat aralığından 10.000.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GEN İLAÇ VE SAĞLIK ÜRÜNLERİ SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 11 /09/2026 tarihi itibariyle %7,3333 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -1420,7 +1551,7 @@
     }
    ],
    "who": "SERKAN LEKE",
-   "role": ": RE-PİE Portföy Yönetimi Anonim Şirketi ( Satışa Konu Payların Tamamı, zorunlu",
+   "role": "",
    "text": "14/09/2026 - 14/09/2026 tarihinde TGS DIŞ TİCARET A.Ş. payları ile ilgili olarak 247 - 247 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 57.612 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte TGS DIŞ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 14/09/2026 tarihi itibariyle %4,83 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 247.0
@@ -1618,7 +1749,7 @@
     }
    ],
    "who": "MEHMET KUTMAN",
-   "role": ": TURKCOM TURİZM ENERJİ İNŞAAT GIDA YATIRIMLARI A.Ş. ;ROTA PORTFÖY ABİS",
+   "role": "",
    "text": "14/09/2026 - 14/09/2026 tarihinde GLOBAL YATIRIM HOLDİNG A.Ş. payları ile ilgili olarak 16,46 - 16,46 TL fiyat aralığından 186.753 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GLOBAL YATIRIM HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 14/09/2026 tarihi itibariyle %36,347 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 16.46
@@ -1720,7 +1851,7 @@
     }
    ],
    "who": "ALİ GÖL",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "15/09/2026 - 15/09/2026 tarihinde GEN İLAÇ VE SAĞLIK ÜRÜNLERİ SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 11,10 - 11,50 TL fiyat aralığından 15.564.433 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GEN İLAÇ VE SAĞLIK ÜRÜNLERİ SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 15 /09/2026 tarihi itibariyle %7,6792 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -1774,7 +1905,7 @@
     }
    ],
    "who": "MEHMET EMİN ÇİFTÇİ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "\"15.09.2026 tarihinde Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. payları ile ilgili olarak 9,78 TL-9,86 TL fiyat aralığından toplam 1.000.000,00 nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. sermayesindeki paylarım 15.09.2026 tarihi itibarı ile % 0,97 olmuştur.\"",
    "offExchange": false,
    "priceRange": [
@@ -1972,7 +2103,7 @@
     }
    ],
    "who": "MACİT AYDIN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "16/09/2026 - 16/09/2026 tarihinde GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. payları ile ilgili olarak 10,04 - 10,16 TL fiyat aralığından 347.747 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. sermayesindeki paylarım/oy haklarım 16/09 /2026 tarihi itibariyle %30,1790 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -2152,7 +2283,7 @@
     }
    ],
    "who": "RAMAZAN BURAK TELLİ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "16/09/2026 - 16/09/2026 tarihinde AVRUPA YATIRIM HOLDİNG A.Ş. payları ile ilgili olarak 32,40 - 33,32 TL fiyat aralığından 165.538 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte AVRUPA YATIRIM HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 16/09/2026 tarihi itibariyle %1,18 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -2206,7 +2337,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "16/09/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,79 – 11,90 TL fiyat aralığından ortalama 11,82 TL fiyatla, 155.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. sermayesindeki paylarım/oy haklarım % 13,27 iken % 13,44 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -2233,7 +2364,7 @@
     }
    ],
    "who": "ALİ GÖL",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "16/09/2026 - 16/09/2026 tarihinde GEN İLAÇ VE SAĞLIK ÜRÜNLERİ SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 9,99 - 10,65 TL fiyat aralığından 60.000.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GEN İLAÇ VE SAĞLIK ÜRÜNLERİ SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 16 /09/2026 tarihi itibariyle %9,01 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -2314,7 +2445,7 @@
     }
    ],
    "who": "ÜMİT KİLER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler        :",
+   "role": "",
    "text": "16/09/2026 - 16/09/2026 tarihinde KİLER HOLDİNG A.Ş. payları ile ilgili olarak 52,25 - 52,25 TL fiyat aralığından 5.800.000,00 TL toplam nominal tutarlı alış işlemi ve/veya 0,00 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KİLER HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 16/09/2026 tarihi itibariyle %30,31 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 52.25
@@ -2338,7 +2469,7 @@
     }
    ],
    "who": "VAHİT KİLER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler        :",
+   "role": "",
    "text": "16/09/2026 - 16/09/2026 tarihinde KİLER HOLDİNG A.Ş. payları ile ilgili olarak 52,25 - 52,25 TL fiyat aralığından 5.800.000,00 TL toplam nominal tutarlı alış işlemi ve/veya 0,00 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KİLER HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 16/09/2026 tarihi itibariyle %30,31 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 52.25
@@ -2362,7 +2493,7 @@
     }
    ],
    "who": "NAHİT KİLER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler        :",
+   "role": "",
    "text": "16/09/2026 - 16/09/2026 tarihinde KİLER HOLDİNG A.Ş. payları ile ilgili olarak 52,25 - 52,25 TL fiyat aralığından 5.800.000,00 TL toplam nominal tutarlı alış işlemi ve/veya 0,00 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KİLER HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 16/09/2026 tarihi itibariyle %30,31 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 52.25
@@ -2467,7 +2598,7 @@
     }
    ],
    "who": "MEHMET KUTMAN",
-   "role": ": TURKCOM TURİZM ENERJİ İNŞAAT GIDA YATIRIMLARI A.Ş. ;ROTA PORTFÖY ABİS",
+   "role": "",
    "text": "16/09/2026 - 16/09/2026 tarihinde GLOBAL YATIRIM HOLDİNG A.Ş. payları ile ilgili olarak 16,00 - 16,00 TL fiyat aralığından 250.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GLOBAL YATIRIM HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 16/09/2026 tarihi itibariyle %36,36 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 16.0
@@ -2545,7 +2676,7 @@
     }
    ],
    "who": "MACİT AYDIN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "17/09/2026 - 17/09/2026 tarihinde GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. payları ile ilgili olarak 9,55 - 9,55 TL fiyat aralığından 50.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. sermayesindeki paylarım/oy haklarım 17/09 /2026 tarihi itibariyle %30,1872 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 9.55
@@ -2737,7 +2868,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "17/09/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,14 – 11,34 TL fiyat aralığından ortalama 11,27 TL fiyatla, 112.009 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. sermayesindeki paylarım/oy haklarım % 13,44 iken % 13,56 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -2788,7 +2919,7 @@
     }
    ],
    "who": "METİN GÜNEŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "17.09.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 15,47 - 17,80 TL fiyat aralığından 10.870.874 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 17.09.2026 tarihi itibariyle %33,31'den %35,02'ye ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -2815,7 +2946,7 @@
     }
    ],
    "who": "İBRAHİM YİĞİT YURTSEVEN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "17.09.2026 tarihinde LORAS HOLDİNG A.Ş. payları ile ilgili olarak 2,10 -2,14TL fiyat aralığından 750.000 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte LORAS HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 17.09.2026 tarihi itibariyle % 3,12 sınırına ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -2947,7 +3078,7 @@
     }
    ],
    "who": "MACİT AYDIN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "17/09/2026 - 17/09/2026 tarihinde GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. payları ile ilgili olarak 9,28 - 9,28 TL fiyat aralığından 100.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. sermayesindeki paylarım/oy haklarım 17/09 /2026 tarihi itibariyle %30,2036 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 9.28
@@ -2998,7 +3129,7 @@
     }
    ],
    "who": "MEHMET EMİN ÇİFTÇİ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "\"18.09.2026 tarihinde Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. payları ile ilgili olarak 9,30 TL-9,51 TL fiyat aralığından toplam 582.500,00 nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. sermayesindeki paylarım 18.09.2026 tarihi itibarı ile % 0,99 olmuştur.\"",
    "offExchange": false,
    "priceRange": [
@@ -3082,7 +3213,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "18/09/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,30 – 11,40 TL fiyat aralığından ortalama 11,36 TL fiyatla, 105.282 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. sermayesindeki paylarım/oy haklarım % 13,56 iken % 13,67 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -3214,7 +3345,7 @@
     }
    ],
    "who": "METİN GÜNEŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "18.09.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 17,00 - 17,50 TL fiyat aralığından 3.079.387 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 18.09.2026 tarihi itibariyle %35,02'den %35,51'e ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -3319,7 +3450,7 @@
     }
    ],
    "who": "ŞÜKRÜ TÜRKMEN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "18/09/2026 - 18/09/2026 tarihinde GEN İLAÇ VE SAĞLIK ÜRÜNLERİ SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 8,18 - 8,60 TL fiyat aralığından 800.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GEN İLAÇ VE SAĞLIK ÜRÜNLERİ SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 18 /09/2026 tarihi itibariyle %0,57 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -3451,7 +3582,7 @@
     }
    ],
    "who": "MACİT AYDIN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "21/09/2026 - 21/09/2026 tarihinde GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. payları ile ilgili olarak 8,16 - 8,24 TL fiyat aralığından 400.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. sermayesindeki paylarım/oy haklarım 21/09 /2026 tarihi itibariyle %30,2693 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -3634,7 +3765,7 @@
     }
    ],
    "who": "MEHMET EMİN ÇİFTÇİ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "\"21.09.2026 tarihinde Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. payları ile ilgili olarak 9,32 TL-9,47 TL fiyat aralığından toplam 1.000.000,00 nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. sermayesindeki paylarım 21.09.2026 tarihi itibarı ile % 1,03 olmuştur.\"",
    "offExchange": false,
    "priceRange": [
@@ -3664,7 +3795,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "21/09/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,10 – 11,35 TL fiyat aralığından ortalama 11,23 TL fiyatla, 200.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. sermayesindeki paylarım/oy haklarım % 13,56 iken % 13,88 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -3691,7 +3822,7 @@
     }
    ],
    "who": "MEHMET KUTMAN",
-   "role": ": Turkcom Turizm Enerji İnşaat Gıda ve Yatırımları A.Ş. Rota Portföy Abis Hisse",
+   "role": "",
    "text": "21/09/2026 - 21/09/2026 tarihinde GLOBAL YATIRIM HOLDİNG A.Ş. payları ile ilgili olarak 15,00 - 15,00 TL fiyat aralığından 300.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GLOBAL YATIRIM HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 21/09/2026 tarihi itibariyle %36,376 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 15.0
@@ -3715,7 +3846,7 @@
     }
    ],
    "who": "METİN GÜNEŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "21.09.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 17,00 - 17,36 TL fiyat aralığından 1.744.662 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 21.09.2026 tarihi itibariyle %35,51'den %35,78'e ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -3805,7 +3936,7 @@
     }
    ],
    "who": "MAZLUM HÜSEYİN ÜTEBAY",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       : Hasan Hüseyin Ütebay, Nuray Gökşen",
+   "role": "",
    "text": "17/09/2026 tarihinde AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. payları ile ilgili olarak 3,05 – 3,46 TL fiyat aralığından 3.505.687 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. sermayesindeki paylarım 17/09/2026 tarihi itibariyle %37,20, oy haklarım da %39,15 sınırına ulaşmıştır. Söz konusu işlem, gerçekleştirildiği tarih itibarıyla ilgili mevzuat kapsamında açıklama yükümlülüğü doğurmamış olup, 21/09/2026 tarihinde gerçekleştirilen işlemle birlikte ilgili parasal eşiğin aşılması nedeniyle işbu açıklamaya dahil edil",
    "offExchange": false,
    "priceRange": [
@@ -3913,7 +4044,7 @@
     }
    ],
    "who": "MERT KIZILIRMAK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "18/09/2026 - 18/09/2026 tarihinde PAPİLON SAVUNMA TEKNOLOJİ VE TİCARET A.Ş. payları ile ilgili olarak 9,95 - 10,03 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 67.726 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PAPİLON SAVUNMA TEKNOLOJİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 18/09/2026 tarihi itibariyle %2,98 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -4027,7 +4158,7 @@
     }
    ],
    "who": "MACİT AYDIN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "22/09/2026 - 22/09/2026 tarihinde GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. payları ile ilgili olarak 8,12 - 8,19 TL fiyat aralığından 550.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. sermayesindeki paylarım/oy haklarım 22/09 /2026 tarihi itibariyle %30,3596 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -4117,7 +4248,7 @@
     }
    ],
    "who": "METİN GÜNEŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "22.09.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 17,80 TL'den 30.000 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 22.09.2026 tarihi itibariyle % 35,780'den %35,785'e ulaşmıştır.",
    "offExchange": false
   },
@@ -4815,7 +4946,7 @@
     }
    ],
    "who": "METİN GÜNEŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "23.09.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 17,75 - 18,00 TL fiyat aralığından 290.000 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 23.09.2026 tarihi itibariyle %35,785'ten %35,83'e ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -5261,7 +5392,7 @@
     }
    ],
    "who": "CAHİT BALYEN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "24/09/2026 - 24/09/2026 tarihinde KUYAŞ YATIRIM A.Ş. payları ile ilgili olarak 33,40 - 33,40 TL fiyat aralığından 30.000.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KUYAŞ YATIRIM A.Ş. sermayesindeki paylarım/oy haklarım 24/09/2026 tarihi itibariyle %17,6098 sınırına ulaşmıştır/aşmıştır /altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 33.4
@@ -5312,7 +5443,7 @@
     }
    ],
    "who": "METİN GÜNEŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "24.09.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 17,90 - 18,30 TL fiyat aralığından 1.714.621 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 24.09.2026 tarihi itibariyle %35,83'ten %36,10'a ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -5339,7 +5470,7 @@
     }
    ],
    "who": "FATİH ERDOĞAN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "24/09/2026 - 24/09/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,88 - 1,88 TL fiyat aralığından 3.677.311 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 24/09/2026 tarihi itibariyle %16,2276 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 1.88
@@ -5363,7 +5494,7 @@
     }
    ],
    "who": "MEHMET EMİN ÇİFTÇİ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "\"24.09.2026 tarihinde Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. payları ile ilgili olarak 9,36 TL-9,47 TL fiyat aralığından toplam 1.000.000,00 nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. sermayesindeki paylarım 24.09.2026 tarihi itibarı ile %1,07 olmuştur.\"",
    "offExchange": false,
    "priceRange": [
@@ -5441,7 +5572,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "24/09/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,80 TL fiyatla, 60.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR.A.Ş. sermayesindeki paylarım/oy haklarım % 13,88 iken % 13,95 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "price": 11.8
@@ -5594,7 +5725,7 @@
     }
    ],
    "who": "RİFAT HASAN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "25/09/2026 - 25/09/2026 tarihinde AKMERKEZ GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 226,50 - 226,50 TL fiyat aralığından 239.975 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte AKMERKEZ GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 25/09 /2026 tarihi itibariyle %2,36 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 226.5,
@@ -5675,7 +5806,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "25/09/2026 - 25/09/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 37,14 - 38,00 TL fiyat aralığından 149.450 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 25/09/2026 tarihi itibariyle %37,65 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -5834,7 +5965,7 @@
     }
    ],
    "who": "MAHMUT ÖZBIYIK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "25/09/2026 - 25/09/2026 tarihinde ERBOSAN ERCİYAS BORU SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 117,90 - 117,90 TL fiyat aralığından 755.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ERBOSAN ERCİYAS BORU SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 25/09 /2026 tarihi itibariyle %8,79 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 117.9
@@ -5858,7 +5989,7 @@
     }
    ],
    "who": "MEHMET ÖZBIYIK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "25/09/2026 - 25/09/2026 tarihinde ERBOSAN ERCİYAS BORU SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 117,90 - 117,90 TL fiyat aralığından 755.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ERBOSAN ERCİYAS BORU SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 25/09 /2026 tarihi itibariyle %8,79 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 117.9
@@ -6062,7 +6193,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "28/09/2026 - 28/09/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 36,70 - 41,32 TL fiyat aralığından 750.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 28/09/2026 tarihi itibariyle %37,80 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -6221,7 +6352,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "28/09/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,90 TL fiyatla, 56.592 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR.A.Ş. sermayesindeki paylarım/oy haklarım % 13,95 iken % 14,01 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "price": 11.9
@@ -6299,7 +6430,7 @@
     }
    ],
    "who": "METİN GÜNEŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "28.09.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 17,67 - 18,09 TL fiyat aralığından 1.149.706 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 28.09.2026 tarihi itibariyle %36,10'dan %36,28'e ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -6407,7 +6538,7 @@
     }
    ],
    "who": "HALİS EZER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "28.09.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 16,55 - 17,95 TL fiyat aralığından 1.610.585 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 28.09.2026 tarihi itibariyle %10,70'ten %10,95'e ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -6484,7 +6615,7 @@
     }
    ],
    "who": "MEHMET EMİN ÇİFTÇİ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "\"28.09.2026 tarihinde Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. payları ile ilgili olarak 9,16 TL-9,40 TL fiyat aralığından toplam 1.000.000,00 nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. sermayesindeki paylarım 28.09.2026 tarihi itibarı ile %1,11 olmuştur.\"",
    "offExchange": false,
    "priceRange": [
@@ -6559,7 +6690,7 @@
     }
    ],
    "who": "HASAN CUNEYD ZAPSU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "28/09/2026 - 28/09/2026 tarihinde BALSU GIDA SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 6,66 - 7,10 TL fiyat aralığından 47.561.292,19 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BALSU GIDA SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 28/09/2026 tarihi itibariyle %4,27 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -6586,7 +6717,7 @@
     }
    ],
    "who": "HASAN CUNEYD ZAPSU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler      :",
+   "role": "",
    "text": "28/09/2026 - 28/09/2026 tarihinde BALSU GIDA SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 6,66 - 7,10 TL fiyat aralığından 7.015.896 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte BALSU GIDA SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 28/09/2026 tarihi itibariyle %0,6 sınırına ulaşmıştır düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır. Bu açıklama 29.09.2026 tarih saat 09:24 de yapılan açıklamanın düzeltmesidir.",
    "offExchange": false,
    "priceRange": [
@@ -6739,7 +6870,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "29/09/2026 - 29/09/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 37,98 - 39,00 TL fiyat aralığından 500.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 29/09/2026 tarihi itibariyle %37,90 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -6919,7 +7050,7 @@
     }
    ],
    "who": "HALİS EZER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "29.09.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 17,56 - 18,17 TL fiyat aralığından 311.302 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 29.09.2026 tarihi itibariyle %10,95'ten %11,00'e ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -7078,7 +7209,7 @@
     }
    ],
    "who": "HAKAN ALTINAY",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "28/09/2026 - 28/09/2026 tarihinde ALTINAY SAVUNMA TEKNOLOJİLERİ A.Ş. payları ile ilgili olarak 12,80 - 12,80 TL fiyat aralığından 29.898.749,00 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ALTINAY SAVUNMA TEKNOLOJİLERİ A.Ş. sermayesindeki paylarım/oy haklarım 28/09/2026 tarihi itibariyle %63 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 12.8
@@ -7321,7 +7452,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "30/09/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,77 – 11,90 TL fiyat aralığından ortalama 11,86 TL fiyatla, 144.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. sermayesindeki paylarım/oy haklarım % 14,01 iken % 14,16 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -7348,7 +7479,7 @@
     }
    ],
    "who": "HALİS EZER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "30.09.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 18,08 - 18,20 TL fiyat aralığından 240.048 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 30.09.2026 tarihi itibariyle %11,00'den %11,04'e ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -7635,7 +7766,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "30/09/2026 - 30/09/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 35,64 - 37,50 TL fiyat aralığından 300.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 30/09/2026 tarihi itibariyle %37,96 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -7770,7 +7901,7 @@
     }
    ],
    "who": "HAKAN ALTINAY",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler         :",
+   "role": "",
    "text": "30/09/2026 - 30/09/2026 tarihinde ALTINAY SAVUNMA TEKNOLOJİLERİ A.Ş. payları ile ilgili olarak 11,51 - 12,80 TL fiyat aralığından 3.700.000,00 TL toplam nominal tutarlı alış işlemi ve/veya 0,00 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ALTINAY SAVUNMA TEKNOLOJİLERİ A.Ş. sermayesindeki paylarım/oy haklarım 30/09/2026 tarihi itibariyle %63,37 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -7994,7 +8125,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "01/10/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,70 – 11,84 TL fiyat aralığından ortalama 11,80 TL fiyatla, 103.402 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. sermayesindeki paylarım/oy haklarım % 14,16 iken % 14,27 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -8200,7 +8331,7 @@
     }
    ],
    "who": "MEHMET EMİN ÇİFTÇİ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "\"02.10.2026 tarihinde Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. payları ile ilgili olarak 9,33 TL-9,49 TL fiyat aralığından toplam 1.000.000,00 nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. sermayesindeki paylarım 02.10.2026 tarihi itibarı ile %1,15 olmuştur.\"",
    "offExchange": false,
    "priceRange": [
@@ -8230,7 +8361,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "02/10/2026 - 02/10/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 36,20 - 36,78 TL fiyat aralığından 150.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 02/10/2026 tarihi itibariyle %37,99 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -8257,7 +8388,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "02/10/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 12,16 – 12,30 TL fiyat aralığından ortalama 12,30 TL fiyatla, 84.857 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR.A. Ş. sermayesindeki paylarım/oy haklarım % 14,27 iken % 14,36 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -8284,7 +8415,7 @@
     }
    ],
    "who": "HALİS EZER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "02.10.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 18,74 - 19,41 TL fiyat aralığından 460.211 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 02.10.2026 tarihi itibariyle %11,04'ten %11,11'e ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -8505,7 +8636,7 @@
     }
    ],
    "who": "MACİT AYDIN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "05/10/2026 - 05/10/2026 tarihinde GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. payları ile ilgili olarak 7,74 - 7,78 TL fiyat aralığından 500.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. sermayesindeki paylarım/oy haklarım 05/10 /2026 tarihi itibariyle %30,4417 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -8532,7 +8663,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "05/10/2026 - 05/10/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 37,10 - 37,38 TL fiyat aralığından 50.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 05/10/2026 tarihi itibariyle %38,00 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -8559,7 +8690,7 @@
     }
    ],
    "who": "HALİS EZER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "05.10.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 19,68 - 20,22 TL fiyat aralığından 1.800.777 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 05.10.2026 tarihi itibariyle %11,11'den %11,39'a ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -8739,7 +8870,7 @@
     }
    ],
    "who": "ALİ İHSAN ARSLAN",
-   "role": ": Aslan Lena Yatırım Demir Çelik Sanayi A.Ş, Mustafa Cihad Arslan, Mahmut Arslan,",
+   "role": "",
    "text": "06/10/2026 - 06/10/2026 tarihinde ÇELİK HALAT VE TEL SANAYİİ A.Ş. payları ile ilgili olarak 22 - 22 TL fiyat aralığından 3.200.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ÇELİK HALAT VE TEL SANAYİİ A.Ş. sermayesindeki paylarım/oy haklarım 06/10/2026 tarihi itibariyle %0,83 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. Birlikte işlem yaptığım Aslan Lena Yatırım Demir Çelik Sanayi A.Ş., Mustafa Cihad Arslan, Mahmut Arslan ve Harun Çevik ile birlikte toplam pay oranımız %79,15 toplam",
    "offExchange": false,
    "price": 22.0
@@ -8763,7 +8894,7 @@
     }
    ],
    "who": "HALİS EZER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "06.10.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 20,00 - 20,30 TL fiyat aralığından 183.173 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 06.10.2026 tarihi itibariyle %11,39'dan %11,42'ye ulaşmıştır",
    "offExchange": false,
    "priceRange": [
@@ -8921,7 +9052,7 @@
     }
    ],
    "who": "MEHMET KUTMAN",
-   "role": ": TURKCOM TURİZM ENERJİ İNŞAAT GIDA YATIRIMLARI A.Ş. ;ROTA PORTFÖY ABİS",
+   "role": "",
    "text": "06/10/2026 - 06/10/2026 tarihinde GLOBAL YATIRIM HOLDİNG A.Ş. payları ile ilgili olarak 16,88 - 16,88 TL fiyat aralığından 500.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GLOBAL YATIRIM HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 06/10/2026 tarihi itibariyle %36,401 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 16.88
@@ -8981,7 +9112,7 @@
     }
    ],
    "who": "HALİS EZER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "07.10.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 20,10 - 20,40 TL fiyat aralığından 460.000 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 07.10.2026 tarihi itibariyle %11,42'den %11,50'ye ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -9221,7 +9352,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "07/10/2026 - 07/10/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 36,48 - 37,20 TL fiyat aralığından 300.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 07/10/2026 tarihi itibariyle %38,06 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -9298,7 +9429,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "07/10/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,58 – 11,80 TL fiyat aralığından ortalama 11,71 TL fiyatla, 292.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. sermayesindeki paylarım/oy haklarım % 14,36 iken % 14,68 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -9417,7 +9548,7 @@
     }
    ],
    "who": "HÜSEYİN ÇAĞRI GÜLEÇ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "07/10/2026 - 08/10/2026 tarihinde KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 73,5 - 74,1627 TL fiyat aralığından 260.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 08/10/2026 tarihi itibariyle %0,0910 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -9597,7 +9728,7 @@
     }
    ],
    "who": "HALİS EZER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "08.10.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 20,10 - 20,30 TL fiyat aralığından 234.825 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 08.10.2026 tarihi itibariyle %11,50'den %11,53'e ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -9756,7 +9887,7 @@
     }
    ],
    "who": "GÖKHAN SAYGI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "08/10/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,30 – 11,44 TL fiyat aralığından ortalama 11,38 TL fiyatla, 52.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR.A. Ş. sermayesindeki paylarım/oy haklarım % 14,68 iken % 14,73 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -9783,7 +9914,7 @@
     }
    ],
    "who": "MEHMET KUTMAN",
-   "role": ": TURKCOM TURİZM ENERJİ İNŞAAT GIDA YATIRIMLARI A.Ş. ;ROTA PORTFÖY ABİS",
+   "role": "",
    "text": "08/10/2026 - 08/10/2026 tarihinde GLOBAL YATIRIM HOLDİNG A.Ş. payları ile ilgili olarak 16,90 - 16,90 TL fiyat aralığından 4.000.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GLOBAL YATIRIM HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 08/10/2026 tarihi itibariyle %36,606 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 16.9
@@ -9807,7 +9938,7 @@
     }
    ],
    "who": "GÜRKAN GENÇLER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "08/10/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 11,14 – 11,29 TL fiyat aralığından ortalama 11,21 TL fiyatla, 118.118 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. sermayesindeki paylarım/oy haklarım % 13,00 iken % 13,13 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -9836,7 +9967,7 @@
     }
    ],
    "who": "HÜSEYİN ÇAĞRI GÜLEÇ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "09/10/2026 - 09/10/2026 tarihinde KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 77,20 - 81,50 TL fiyat aralığından 1.700.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 09/10/2026 tarihi itibariyle %0,24 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -9890,7 +10021,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "09/10/2026 - 09/10/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 36,58 - 37,00 TL fiyat aralığından 180.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 09/10/2026 tarihi itibariyle %38,10 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -10207,7 +10338,7 @@
     }
    ],
    "who": "BEKİR İLKER YILMAZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "09/10/2026 - 09/10/2026 tarihinde KUYAŞ YATIRIM A.Ş. payları ile ilgili olarak 12,86 - 13,43 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 9.411.326 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KUYAŞ YATIRIM A.Ş. sermayesindeki paylarım/oy haklarım 09/10/2026 tarihi itibariyle %2,97 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -10234,7 +10365,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "12/10/2026 - 12/10/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 36,22 - 36,58 TL fiyat aralığından 150.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 12/10/2026 tarihi itibariyle %38,13 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -10369,7 +10500,7 @@
     }
    ],
    "who": "GÜRKAN GENÇLER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "12/10/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 10,90 – 11,00 TL fiyat aralığından ortalama 10,93 TL fiyatla, 81.464 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR.A. Ş. sermayesindeki paylarım/oy haklarım % 13,13 iken % 13,21 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -10674,7 +10805,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "13/10/2026 - 13/10/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 35,78 - 36,30 TL fiyat aralığından 500.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 13/10/2026 tarihi itibariyle %38,23 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -10806,7 +10937,7 @@
     }
    ],
    "who": "VELİ CENGİZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "13/10/2026 - 13/10/2026 tarihinde GÜLER YATIRIM HOLDİNG A.Ş. payları ile ilgili olarak 1,88 - 1,90 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 28.850.000 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GÜLER YATIRIM HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 13/10/2026 tarihi itibariyle %0 sınırına ulaşmıştır /aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -11121,7 +11252,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "14/10/2026 - 14/10/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 35,50 - 35,76 TL fiyat aralığından 50.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 14/10/2026 tarihi itibariyle %38,24 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -11324,7 +11455,7 @@
     }
    ],
    "who": "GÜRKAN GENÇLER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "14/10/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 10,80 – 10,98 TL fiyat aralığından ortalama 10,91 TL fiyatla, 186.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. sermayesindeki paylarım/oy haklarım % 13,21 iken % 13,41 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -11383,6 +11514,30 @@
    "offExchange": false,
    "price": 11.01
   },
+  "1682448": {
+   "codes": [
+    "PAHOL"
+   ],
+   "published": "2026-10-15T08:55",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1682448",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-14",
+     "buy": 10000000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 26.76,
+     "endPct": 26.81
+    }
+   ],
+   "who": "ABDULKERİM FIRAT",
+   "role": "Şirket Ortağı",
+   "text": "14/10/2026 - 14/10/2026 tarihinde PASİFİK HOLDİNG A.Ş. payları ile ilgili olarak 1,03 - 1,03 TL fiyat aralığından 10.000.000,00 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 14/10/2026 tarihi itibariyle %26,81 sınırına ulaşmıştır/aşmıştır /altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 1.03
+  },
   "1682449": {
    "codes": [
     "BEGYO"
@@ -11416,6 +11571,30 @@
    "offExchange": false,
    "price": 2.8534
   },
+  "1682450": {
+   "codes": [
+    "PSGYO"
+   ],
+   "published": "2026-10-15T08:55",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1682450",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-14",
+     "buy": 12966472.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 16.27,
+     "endPct": 16.43
+    }
+   ],
+   "who": "ABDULKERİM FIRAT",
+   "role": "Şirket Ortağı",
+   "text": "14/10/2026 - 14/10/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,72 - 1,72 TL fiyat aralığından 12.966.472,00 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 14/10/2026 tarihi itibariyle %16,43 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 1.72
+  },
   "1682451": {
    "codes": [
     "CEMAS"
@@ -11442,6 +11621,30 @@
     2.99,
     3.02
    ]
+  },
+  "1682452": {
+   "codes": [
+    "PAHOL"
+   ],
+   "published": "2026-10-15T08:55",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1682452",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-14",
+     "buy": 10000000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 26.76,
+     "endPct": 26.81
+    }
+   ],
+   "who": "FATİH ERDOĞAN",
+   "role": "Şirket Ortağı",
+   "text": "14/10/2026 - 14/10/2026 tarihinde PASİFİK HOLDİNG A.Ş. payları ile ilgili olarak 1,03 - 1,03 TL fiyat aralığından 10.000.000,00 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 14/10/2026 tarihi itibariyle %26,81 sınırına ulaşmıştır/aşmıştır /altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 1.03
   },
   "1682453": {
    "codes": [
@@ -11659,7 +11862,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "15/10/2026 - 15/10/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 35,66 - 35,98 TL fiyat aralığından 320.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 15/10/2026 tarihi itibariyle %38,30 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -11760,6 +11963,30 @@
    "offExchange": false,
    "price": 5.19
   },
+  "1682807": {
+   "codes": [
+    "PSGYO"
+   ],
+   "published": "2026-10-16T08:59",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1682807",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-15",
+     "buy": 1436193.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 16.49,
+     "endPct": 16.51
+    }
+   ],
+   "who": "MEHMET ERDOĞAN",
+   "role": "Şirket Ortağı",
+   "text": "15/10/2026 - 15/10/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,74 - 1,74 TL fiyat aralığından 1.436.193,00 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 15/10/2026 tarihi itibariyle %16,51 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 1.74
+  },
   "1682808": {
    "codes": [
     "OZKGY"
@@ -11809,6 +12036,33 @@
    "priceRange": [
     2.99,
     3.02
+   ]
+  },
+  "1682810": {
+   "codes": [
+    "PSGYO"
+   ],
+   "published": "2026-10-16T08:59",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1682810",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-15",
+     "buy": 15000000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 16.3,
+     "endPct": 16.52
+    }
+   ],
+   "who": "FATİH ERDOĞAN",
+   "role": "Şirket Ortağı",
+   "text": "15/10/2026 - 15/10/2026 tarihinde PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 1,70 - 1,74 TL fiyat aralığından 15.000.000,00 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte PASİFİK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 15/10/2026 tarihi itibariyle %16,52 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    1.7,
+    1.74
    ]
   },
   "1682811": {
@@ -11927,7 +12181,7 @@
     }
    ],
    "who": "HASAN İNANÇ KABADAYI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "15/10/2026 - 15/10/2026 tarihinde EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 15,21 - 15,53 TL fiyat aralığından 300.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 15 /10/2026 tarihi itibariyle %6,035 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -12035,7 +12289,7 @@
     }
    ],
    "who": "İHSAN ÜNAL",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "16/10/2026 - 16/10/2026 tarihinde MİA TEKNOLOJİ A.Ş. payları ile ilgili olarak 26,93 - 26,93 TL fiyat aralığından 1.897.892 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte MİA TEKNOLOJİ A.Ş. sermayesindeki paylarım/oy haklarım 16/10/2026 tarihi itibariyle %11,20 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 26.93
@@ -12059,7 +12313,7 @@
     }
    ],
    "who": "ALİ GÖKHAN BELTEKİN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "16/10/2026 - 16/10/2026 tarihinde MİA TEKNOLOJİ A.Ş. payları ile ilgili olarak 27,50 - 27,50 TL fiyat aralığından 10.213.926 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte MİA TEKNOLOJİ A.Ş. sermayesindeki paylarım/oy haklarım 16/10/2026 tarihi itibariyle %12,88 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 27.5
@@ -12652,7 +12906,7 @@
     }
    ],
    "who": "MUSTAFA LATİF TOPBAŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "BİMAŞ - BİM BİRLEŞİK MAĞAZALAR A.Ş. payları ile ilgili olarak ayrıntısı aşağıda belirtilen; 15.10.2026 tarihinde, 1 Adet Hisse; 399,88 TL/Ad ortalama fiyattan 10.000 TL nominal tutarlı 10.000 Adet, 16.10.2026 tarihinde, 1 Adet Hisse; 385,80 TL/Ad ortalama fiyattan 250.000 TL nominal tutarlı 250.000 Adet, 19.10.2026 tarihinde, 1 Adet Hisse; 375,92 TL/Ad ortalama fiyattan 150.000 TL nominal tutarlı 150.000 Adet, hisse alım işlemleri gerçekleştirilmiştir. Bu işlemler ile birlikte BİMAŞ - BİM BİRLEŞİK MAĞAZALAR A.Ş. sermayesindeki paylarım/oy haklarım; 19.10.2026 tarihi itibariyle % 0,2783 olmuştu",
    "offExchange": false
   },
@@ -12725,7 +12979,7 @@
     }
    ],
    "who": "SERRA SABANCI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "19.10.2026 tarihinde HACI ÖMER SABANCI HOLDİNG A.Ş. payları ile ilgili olarak 85,20 – 86,20 TL fiyat aralığından 1.155.000 TL toplam nominal tutarlı alış işlemi, portföy yönetim esasları dahilinde değerlendirilmek üzere yatırımcısı olduğum serbest özel fon tarafından gerçekleştirilmiştir. Bu işlemle birlikte, söz konusu özel fonun HACI ÖMER SABANCI HOLDİNG A.Ş. sermayesindeki payları/oy hakları 19.10.2026 tarihi itibariyle %0,6448 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -12752,7 +13006,7 @@
     }
    ],
    "who": "DİLEK SABANCI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "19.10.2026 tarihinde HACI ÖMER SABANCI HOLDİNG A.Ş payları ile ilgili olarak 85,20 – 86,30 TL fiyat aralığından 1.155.000 TL toplam nominal tutarlı alış işlemi, tarafımca gerçekleştirilmiştir. Bu işlemle birlikte, söz konusu HACI ÖMER SABANCI HOLDİNG A.Ş. sermayesindeki doğrudan sahip olduğum paylarım/oy haklarım 19.10.2026 tarihi itibariyle %0,055 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -13087,7 +13341,7 @@
     }
    ],
    "who": "HASAN İNANÇ KABADAYI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "19/10/2026 - 19/10/2026 tarihinde EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 14,58 - 15,25 TL fiyat aralığından 260.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 19 /10/2026 tarihi itibariyle %6,16 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -13114,7 +13368,7 @@
     }
    ],
    "who": "GÜRKAN GENÇLER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "19/10/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak ortalama 10,32 TL fiyatla, 95.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR.A.Ş. sermayesindeki paylarım /oy haklarım % 13,41 iken % 13,51 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "price": 10.32
@@ -13165,7 +13419,7 @@
     }
    ],
    "who": "METİN GÜNEŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "19.10.2026 tarihinde Metgün Enerji Yatırımları A.Ş. payları ile ilgili olarak; 19,79 - 20,00 TL fiyat aralığından 6.064.058 nominal değerli payların alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Metgün Enerji Yatırımları A.Ş. sermayesindeki paylarım 19.10.2026 tarihi itibariyle %36,28'den %37,24'e ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -13481,6 +13735,33 @@
    "role": "FİNANS MÜDÜRÜ",
    "text": "20.10.2026 tarihinde IC Enterra Yenilenebilir Enerji A.Ş. payları ile ilgili olarak 4,38 ortalama fiyattan 809.424 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte IC Enterra Yenilenebilir Enerji A.Ş. sermayesindeki payımız %7,79’a ulaşmıştır. IC grubu olarak IC Enterra Yenilenebilir A.Ş.’ye desteğimizi tam olarak sürdürmekteyiz.",
    "offExchange": false
+  },
+  "1684723": {
+   "codes": [
+    "AKSA"
+   ],
+   "published": "2026-10-21T09:09",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1684723",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-20",
+     "buy": 400000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 40.34,
+     "endPct": 40.35
+    }
+   ],
+   "who": "AKKÖK HOLDİNG A.Ş.",
+   "role": "Mali İşler ve Vergi Yönetimi Direktörü",
+   "text": "\"20.10.2026 tarihinde Aksa Akrilik Kimya Sanayii A.Ş. payları ile ilgili olarak 10.14 TL-10.25 TL fiyat aralığından toplam 400.000 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte Aksa Akrilik Kimya Sanayii A.Ş. sermayesindeki paylarımız 20.10.2026 tarihi itibarı ile %40,3473 olmuştur.\"",
+   "offExchange": false,
+   "priceRange": [
+    10.14,
+    10.25
+   ]
   },
   "1684729": {
    "codes": [
@@ -13878,7 +14159,7 @@
     }
    ],
    "who": "MACİT AYDIN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "21/10/2026 - 21/10/2026 tarihinde GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. payları ile ilgili olarak 6,25 - 6,31 TL fiyat aralığından 550.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. sermayesindeki paylarım/oy haklarım 21/10 /2026 tarihi itibariyle %30,5320 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -13958,6 +14239,33 @@
    "priceRange": [
     9.6,
     10.37
+   ]
+  },
+  "1685568": {
+   "codes": [
+    "AKSA"
+   ],
+   "published": "2026-10-22T09:13",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1685568",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-21",
+     "buy": 4000000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 40.35,
+     "endPct": 40.45
+    }
+   ],
+   "who": "AKKÖK HOLDİNG A.Ş.",
+   "role": "Mali İşler ve Vergi Yönetimi Direktörü",
+   "text": "\"21.10.2026 tarihinde Aksa Akrilik Kimya Sanayii A.Ş. payları ile ilgili olarak 10.06 TL-10.35 TL fiyat aralığından toplam 4.000.000 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte Aksa Akrilik Kimya Sanayii A.Ş. sermayesindeki paylarımız 21.10.2026 tarihi itibarı ile %40,4503 olmuştur.\"",
+   "offExchange": false,
+   "priceRange": [
+    10.06,
+    10.35
    ]
   },
   "1685636": {
@@ -14275,6 +14583,33 @@
     174.4
    ]
   },
+  "1686113": {
+   "codes": [
+    "AKSA"
+   ],
+   "published": "2026-10-23T08:56",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1686113",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-22",
+     "buy": 2400000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 40.45,
+     "endPct": 40.51
+    }
+   ],
+   "who": "AKKÖK HOLDİNG A.Ş.",
+   "role": "Mali İşler ve Vergi Yönetimi Direktörü",
+   "text": "\"22.10.2026 tarihinde Aksa Akrilik Kimya Sanayii A.Ş. payları ile ilgili olarak 10.00 TL-10.30 TL fiyat aralığından toplam 2.400.000 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte Aksa Akrilik Kimya Sanayii A.Ş. sermayesindeki paylarımız 22.10.2026 tarihi itibarı ile %40,5121 olmuştur.\"",
+   "offExchange": false,
+   "priceRange": [
+    10.0,
+    10.3
+   ]
+  },
   "1686114": {
    "codes": [
     "BIMAS"
@@ -14294,7 +14629,7 @@
     }
    ],
    "who": "MUSTAFA LATİF TOPBAŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "22.10.2026 tarihinde, BİMAŞ - BİM BİRLEŞİK MAĞAZALAR A.Ş. payları ile ilgili olarak; 1 Adet Hisse; 371,26 TL ortalama fiyattan, toplam; 200.000 TL nominal tutarlı; 200.000 Adet Hisse alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte BİMAŞ - BİM BİRLEŞİK MAĞAZALAR A.Ş. sermayesindeki paylarım/oy haklarım; 22.10.2026 tarihi itibariyle % 0,2950 olmuştur",
    "offExchange": false,
    "price": 371.26
@@ -14717,7 +15052,7 @@
     }
    ],
    "who": "HİKMET ÇAVUŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "23.10.2026 tarihinde MLP Sağlık Hizmetleri A.Ş payları ile ilgili olarak, 370,16 TL fiyattan 4.938.143 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte MLP Sağlık Hizmetleri A.Ş sermayesindeki paylarımız 23.10.2026 tarihi itibarıyla %0’ dan %2,59’a yükselmiştir. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir. İşbu açıklama Sermaye Piyasası Kurulu’ nun II-15.1 Özel Durumlar Tebliğ madde 11 hükmü uyarınca yapılmıştır.",
    "offExchange": false,
    "price": 370.16
@@ -14788,7 +15123,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "23/10/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 17,55 - 18,96 TL fiyat aralığından 2.000.000 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 23/10/2026 tarihi itibarıyla %17,61'e ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -14815,7 +15150,7 @@
     }
    ],
    "who": "MUSTAFA LATİF TOPBAŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "23.10.2026 tarihinde, BİMAŞ - BİM BİRLEŞİK MAĞAZALAR A.Ş. payları ile ilgili olarak; 1 Adet Hisse; 364,80 TL ortalama fiyattan, toplam; 3.272 TL nominal tutarlı; 3.272 Adet Hisse alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte BİMAŞ - BİM BİRLEŞİK MAĞAZALAR A.Ş. sermayesindeki paylarım/oy haklarım; 23.10.2026 tarihi itibariyle % 0,2953 olmuştur.",
    "offExchange": false,
    "price": 364.8
@@ -14844,6 +15179,33 @@
    "offExchange": false,
    "price": 3.81
   },
+  "1687094": {
+   "codes": [
+    "AKSA"
+   ],
+   "published": "2026-10-26T09:36",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1687094",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-10-23",
+     "buy": 738000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 40.51,
+     "endPct": 40.53
+    }
+   ],
+   "who": "AKKÖK HOLDİNG A.Ş.",
+   "role": "Mali İşler ve Vergi Yönetimi Direktörü",
+   "text": "\"23.10.2026 tarihinde Aksa Akrilik Kimya Sanayii A.Ş. payları ile ilgili olarak 10.05 TL-10.26 TL fiyat aralığından toplam 738.000 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte Aksa Akrilik Kimya Sanayii A.Ş. sermayesindeki paylarımız 23.10.2026 tarihi itibarı ile %40,5311 olmuştur.\"",
+   "offExchange": false,
+   "priceRange": [
+    10.05,
+    10.26
+   ]
+  },
   "1687095": {
    "codes": [
     "TGSAS"
@@ -14863,7 +15225,7 @@
     }
    ],
    "who": "SERKAN LEKE",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "23/10/2026 - 23/10/2026 tarihinde TGS DIŞ TİCARET A.Ş. payları ile ilgili olarak 120 - 120 TL fiyat aralığından 25.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte TGS DIŞ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 23/10/2026 tarihi itibariyle %5,61 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 120.0
@@ -15057,7 +15419,7 @@
     }
    ],
    "who": "ADEM ELBAŞI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "23.10.2026 tarihinde MLP Sağlık Hizmetleri A.Ş payları ile ilgili olarak, 370,16 TL fiyattan 394.758 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte MLP Sağlık Hizmetleri A.Ş sermayesindeki paylarımız 23.10.2026 tarihi itibarıyla %2,76’ dan %2,97’ye yükselmiştir. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir. İşbu açıklama Sermaye Piyasası Kurulu’ nun II-15.1 Özel Durumlar Tebliğ madde 11 hükmü uyarınca yapılmıştır.",
    "offExchange": false,
    "price": 370.16
@@ -15177,7 +15539,7 @@
     }
    ],
    "who": "HASAN İNANÇ KABADAYI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "23/10/2026 - 23/10/2026 tarihinde EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 14,52 - 14,52 TL fiyat aralığından 100.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 23 /10/2026 tarihi itibariyle %6,215 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 14.52
@@ -15224,7 +15586,7 @@
     }
    ],
    "who": "HAKAN ÖZCAN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "23.10.2026 tarihinde MLP Sağlık Hizmetleri A.Ş payları ile ilgili olarak, 370,16 TL fiyattan 4.938.143 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte MLP Sağlık Hizmetleri A.Ş sermayesindeki paylarım 23.10.2026 tarihi itibarıyla %0’dan %2,59’a yükselmiştir. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir. İşbu açıklama Sermaye Piyasası Kurulu’nun II- 15.1 Özel Durumlar Tebliğ madde 11 hükmü uyarınca yapılmıştır.",
    "offExchange": false,
    "price": 370.16
@@ -15325,7 +15687,7 @@
     }
    ],
    "who": "HAMDİ AKIN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler        :",
+   "role": "",
    "text": "23.10.2026 tarihinde AKFIS payları ile ilgili olarak 4.649.942,565 TL toplam nominal tutarlı edinim işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte AKFIS sermayesindeki paylarım/oy haklarım 23.10.2026 tarihi itibarıyla %0,12/%0,07 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false
   },
@@ -15348,7 +15710,7 @@
     }
    ],
    "who": "HASAN CUNEYD ZAPSU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "23.10.2026 tarihinde BALSU GIDA SAN.VE TİC.A.Ş. payları ile ilgili olarak 7,26 TL fiyatla 67.494.000 TL toplam nominal tutarlı alış tarafımca gerçekleştirilmiştir. Bu işlemle birlikte BALSU GIDA SAN.VE TİC.AŞ. sermayesindeki paylarım 23.10.2026 tarihi itibariyle %6,7 sınırına ulaşmıştır.",
    "offExchange": false,
    "price": 7.26
@@ -15480,7 +15842,7 @@
     }
    ],
    "who": "RAMAZAN KAYA",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "21/10/2026 tarihinde SAAT VE SAAT SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 21,90–23,66 TL fiyat aralığından toplam 265.798 TL nominal tutarlı pay alım işlemi tarafımca gerçekleştirilmiş olup, işlemin toplam bedeli 6.103.361,26 TL’dir. 22/10/2026 tarihinde SAAT VE SAAT SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 22,52–23,06 TL fiyat aralığından toplam 290.000 TL nominal tutarlı ilave pay alım işlemi tarafımca gerçekleştirilmiş olup, işlemin toplam bedeli 6.612.900,00 TL’dir. 23/10/2026 tarihinde SAAT VE SAAT SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 21,04–21,90 TL fiyat aral",
    "offExchange": false,
    "priceRange": [
@@ -16100,7 +16462,7 @@
     }
    ],
    "who": "HASAN İNANÇ KABADAYI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "27/10/2026 - 27/10/2026 tarihinde EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 14,42 - 14,42 TL fiyat aralığından 100.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 27 /10/2026 tarihi itibariyle %6,265 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 14.42
@@ -16810,7 +17172,7 @@
     }
    ],
    "who": "HASAN İNANÇ KABADAYI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "30/10/2026 - 30/10/2026 tarihinde EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 14,45 - 14,57 TL fiyat aralığından 250.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 30 /10/2026 tarihi itibariyle %6,39 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -16861,7 +17223,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "30/10/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 17,41 - 18,60 TL fiyat aralığından 1.000.000 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 30/10/2026 tarihi itibarıyla %17,86'ya ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -17046,7 +17408,7 @@
     }
    ],
    "who": "MUSTAFA LATİF TOPBAŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "30.10.2026 tarihinde, BİMAŞ - BİM BİRLEŞİK MAĞAZALAR A.Ş. payları ile ilgili olarak; 1 Adet Hisse; 355,72 TL ortalama fiyattan, toplam; 125.000 TL nominal tutarlı; 125.000 Adet Hisse alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte BİMAŞ - BİM BİRLEŞİK MAĞAZALAR A.Ş. sermayesindeki paylarım/oy haklarım; 30.10.2026 tarihi itibariyle % 0,3057 olmuştur.",
    "offExchange": false,
    "price": 355.72
@@ -17151,7 +17513,7 @@
     }
    ],
    "who": "MACİT AYDIN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "02/11/2026 - 02/11/2026 tarihinde GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. payları ile ilgili olarak 5,33 - 5,70 TL fiyat aralığından 625.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GENTAŞ KİMYA SANAYİ VE TİCARET PAZARLAMA A.Ş. sermayesindeki paylarım/oy haklarım 02/11 /2026 tarihi itibariyle %30,6346 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -17290,6 +17652,33 @@
     "IZENR"
    ]
   },
+  "1691285": {
+   "codes": [
+    "ARSAN"
+   ],
+   "published": "2026-11-03T09:06",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1691285",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-11-02",
+     "buy": 921478.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 43.19,
+     "endPct": 43.24
+    }
+   ],
+   "who": "FARSAN İNŞAAT_TEKSTİSANAYİ VE TİCAREA.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "02/11/2026 - 02/11/2026 tarihinde ARSAN HOLDİNG A.Ş. payları ile ilgili olarak 2,73 - 2,93 TL fiyat aralığından 921.478 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ARSAN HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 02/11/2026 tarihi itibariyle %43,24 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    2.73,
+    2.93
+   ]
+  },
   "1691286": {
    "codes": [
     "EBEBK"
@@ -17309,7 +17698,7 @@
     }
    ],
    "who": "MAHMUD MUHAMMED TOPBAŞ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "02/11/2026 tarihinde EBEBK-EBEBEK MAĞAZACILIK A.Ş. payları ile ilgili olarak 1 ADET HİSSE 76,90-77.00 TL fiyat aralığından 5050 TL toplam nominal tutarlı 388.787,38 TL karşılığı 5050 adet hisse alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Mahmud Muhammed TOPBAŞ ve çocuklarının EBEBK-EBEBEK MAĞAZACILIK A.Ş. sermayesindeki payları 2/11/2026 tarihi itibariyle %17,19 sınırına ulaşmıştır.",
    "offExchange": false,
    "priceRange": [
@@ -17471,7 +17860,7 @@
     }
    ],
    "who": "GÜRKAN GENÇLER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "02/11/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 8,40 – 8,61 TL fiyat aralığından, ortalama 8,51 TL fiyatla, 218.829 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR.A. Ş. sermayesindeki paylarım/oy haklarım % 13,51 iken % 13,75 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -17579,7 +17968,7 @@
     }
    ],
    "who": "MEHMET TUĞRUL TEKBULUT",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "02/11/2026 - 02/11/2026 tarihinde LOGO YAZILIM SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 113,9 - 114,8 TL fiyat aralığından 31.718 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LOGO YAZILIM SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 02/11/2026 tarihi itibariyle %0,44 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -17606,7 +17995,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "02/11/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 17,73 - 18,23 TL fiyat aralığından 810.200 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 02/11/2026 tarihi itibarıyla %18,06'ya ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -17941,7 +18330,7 @@
     }
    ],
    "who": "HASAN İNANÇ KABADAYI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "03/11/2026 - 03/11/2026 tarihinde EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 14,34 - 15,27 TL fiyat aralığından 55.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 03 /11/2026 tarihi itibariyle %6,41 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -18042,7 +18431,7 @@
     }
    ],
    "who": "ALİ GÖKHAN BELTEKİN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "03.11.2026 tarihinde MİA TEKNOLOJİ A.Ş. payları ile ilgili olarak 23 TL fiyattan 3.550.000 TL toplam nominal tutarlı hissemin özel emir yoluyla satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte MİA TEKNOLOJİ A.Ş. sermayesindeki paylarım 03.11.2026 tarihi itibariyle %12,16, oy haklarım ise %25,21 olmuştur.",
    "offExchange": false,
    "price": 23.0
@@ -18117,7 +18506,7 @@
     }
    ],
    "who": "GÜRKAN GENÇLER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "03/11/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 8,72 – 9,30 TL fiyat aralığından, ortalama 8,99 TL fiyatla, 100.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR.A. Ş. sermayesindeki paylarım/oy haklarım % 13,75 iken % 13,85 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -18252,7 +18641,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "04/11/2026 - 04/11/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 36,44 - 36,64 TL fiyat aralığından 157.711 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 04/11/2026 tarihi itibariyle %38,33 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -18306,7 +18695,7 @@
     }
    ],
    "who": "MUSTAFA SÜRMEGÖZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "04/11/2026 - 04/11/2026 tarihinde YÜNSA YÜNLÜ SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 5,50 - 5,50 TL fiyat aralığından 4.909.815 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte YÜNSA YÜNLÜ SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 04/11/2026 tarihi itibariyle %1,38 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 5.5
@@ -18488,7 +18877,7 @@
     }
    ],
    "who": "GÜRKAN GENÇLER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "04/11/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 9,65 – 9,80 TL fiyat aralığından, ortalama 9,70 TL fiyatla, 162.341 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR.A. Ş. sermayesindeki paylarım/oy haklarım % 13,85 iken % 14,03 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -18590,7 +18979,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "05/11/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 17,60 - 18,00 TL fiyat aralığından 700.000 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 05/11/2026 tarihi itibarıyla %18,23'e ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -18617,7 +19006,7 @@
     }
    ],
    "who": "HASAN İNANÇ KABADAYI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "05/11/2026 - 05/11/2026 tarihinde EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 15,78 - 15,83 TL fiyat aralığından 103.304 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 05 /11/2026 tarihi itibariyle %6,47 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -18644,7 +19033,7 @@
     }
    ],
    "who": "SEYİTHAN KIRTIL",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "05/11/2026 - 05/11/2026 tarihinde KRİSTAL KOLA VE MEŞRUBAT SANAYİ TİCARET A.Ş. payları ile ilgili olarak 6,35 - 6,38 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 800.000 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KRİSTAL KOLA VE MEŞRUBAT SANAYİ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 05/11 /2026 tarihi itibariyle %2,6041666 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -18983,7 +19372,7 @@
     }
    ],
    "who": "GÜRKAN GENÇLER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "06/11/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 9,90 – 10,05 TL fiyat aralığından, ortalama 9,95 TL fiyatla, 110.000 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. sermayesindeki paylarım/oy haklarım % 14,03 iken % 14,14 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -19043,6 +19432,33 @@
    "priceRange": [
     12.41,
     12.86
+   ]
+  },
+  "1696195": {
+   "codes": [
+    "ENKAI"
+   ],
+   "published": "2026-11-10T09:09",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1696195",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-11-09",
+     "buy": 500000.0,
+     "sell": 0.0,
+     "start": 69300000.33,
+     "end": 69800000.33,
+     "startPct": 1.15,
+     "endPct": 1.16
+    }
+   ],
+   "who": "MEHMET SİNAN TARA",
+   "role": "Şirket Ortağı",
+   "text": "09/11/2026 - 09/11/2026 tarihinde ENKA İNŞAAT VE SANAYİ A.Ş. payları ile ilgili olarak 77,50 - 80,85 TL fiyat aralığından 500.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ENKA İNŞAAT VE SANAYİ A.Ş. sermayesindeki paylarım/oy haklarım 09/11/2026 tarihi itibariyle %1,163 sınırına ulaşmıştır /aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    77.5,
+    80.85
    ]
   },
   "1696196": {
@@ -19124,6 +19540,33 @@
    "priceRange": [
     3.83,
     3.89
+   ]
+  },
+  "1696199": {
+   "codes": [
+    "SKBNK"
+   ],
+   "published": "2026-11-10T09:10",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1696199",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-11-09",
+     "buy": 5196367.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 30.77,
+     "endPct": 30.92
+    }
+   ],
+   "who": "ŞEKERBANK TAŞ PERS MUN SOS GÜV YARD SAN VAKFI",
+   "role": "Birim Müdürü",
+   "text": "09/11/2026 - 09/11/2026 tarihinde ŞEKERBANK T.A.Ş. payları ile ilgili olarak 3,80 - 3,82 TL fiyat aralığından 5.196.367 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ŞEKERBANK T.A.Ş. sermayesindeki paylarım/oy haklarım 09/11/2026 tarihi itibariyle %30,92 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    3.8,
+    3.82
    ]
   },
   "1696200": {
@@ -19337,7 +19780,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "10/11/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 18,02 - 19,00 TL fiyat aralığından 1.000.000 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 10/11/2026 tarihi itibarıyla %18,48'e ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -19418,7 +19861,7 @@
     }
    ],
    "who": "GÜRKAN GENÇLER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "10/11/2026 tarihinde FLAP KONGRE TOPLANTI HİZ.OTO.TUR. A.Ş. payları ile ilgili olarak 9,95 – 10,11 TL fiyat aralığından, ortalama 10,03 TL fiyatla, 80.198 TL nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte FLAP KONGRE TOPLANTI HİZ.OTO.TUR.A. Ş. sermayesindeki paylarım/oy haklarım % 14,14 iken % 14,23 olmuştur. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda verilmektedir.",
    "offExchange": false,
    "priceRange": [
@@ -19472,7 +19915,7 @@
     }
    ],
    "who": "MEHMET ÇEKER",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "10/11/2026 tarihinde IŞIK PLASTİK SANAYİ VE DIŞ TİCARET PAZARLAMA A.Ş. payları ile ilgili olarak 2,54 TL fiyattan 106.851.501 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte IŞIK PLASTİK SANAYİ VE DIŞ TİCARET PAZARLAMA A.Ş. sermayesindeki paylarım 10/11/2026 tarihi itibarıyla %9,08’e çıkmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 2.54
@@ -19873,7 +20316,7 @@
     }
    ],
    "who": "HASAN İNANÇ KABADAYI",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "11/11/2026 - 11/11/2026 tarihinde EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 16,19 - 16,23 TL fiyat aralığından 50.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte EGEYAPI AVRUPA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 11 /11/2026 tarihi itibariyle %6,49 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -19918,7 +20361,7 @@
     }
    ],
    "who": "HASAN CUNEYD ZAPSU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler         :",
+   "role": "",
    "text": "23.10.2026 ile 10.11.2026 tarihleri arasında BALSU payları ile ilgili olarak 7,36 fiyattan 6.990.941,33 TL nominal tutarlı borsa dışı alış ve 7,76-7,86 fiyat aralığında 6.990.941,33 TL nominal tutarlı borsa dışı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlem ile birlikte BALSU sermayesindeki paylarım/oy haklarım 10.11.2026 tarihi itibariyle %6,7 olarak sabit kalmış ve değişmemiştir.",
    "offExchange": true,
    "priceRange": [
@@ -20026,7 +20469,7 @@
     }
    ],
    "who": "ALİZE DİNÇKÖK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "\"10.11.2026 tarihinde Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. payları ile ilgili olarak 9,05 TL-9,14 TL fiyat aralığından toplam 1.225.000,00 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte Akiş Gayrimenkul Yatırım Ortaklığı A.Ş. sermayesindeki paylarımız 10.11.2026 tarihi itibarı ile %9,10 olmuştur.\"",
    "offExchange": false,
    "priceRange": [
@@ -20433,7 +20876,7 @@
     }
    ],
    "who": "BEYZA ZAPSU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler        :",
+   "role": "",
    "text": "24.06.2026 ile 09.07.2026 tarihleri arasında BALSU payları ile ilgili olarak 16,32 ortalama fiyattan 13.846,00 TL ve 23.10.2026 ile 06.11.2026 tarihleri arasında 7,69 ortalama fiyattan 2.119.454,00 TL nominal tutarlı borsa dışı alımlar tarafımca gerçekleştirilmiştir. Bu işlemler ile birlikte BALSU sermayesindeki paylarım/oy haklarım 06.11.2026 tarihi itibariyle binde 2 oranına ulaşmıştır. İş bu açıklama Sermaye Piyasası Kurulu'nun özel durumlar tebliği madde 11 hükmü çerçevesinde yapılmaktadır.",
    "offExchange": true
   },
@@ -20594,6 +21037,33 @@
    "priceRange": [
     6.02,
     6.06
+   ]
+  },
+  "1698240": {
+   "codes": [
+    "SANEL"
+   ],
+   "published": "2026-11-16T08:32",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1698240",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-11-13",
+     "buy": 51906.0,
+     "sell": 0.0,
+     "start": 3370395.0,
+     "end": 3422301.0,
+     "startPct": 18.46,
+     "endPct": 18.74
+    }
+   ],
+   "who": "ALİ YILDIRIM",
+   "role": "Yönetim Kurulu Üyesi",
+   "text": "13/11/2026 - 13/11/2026 tarihinde SAN-EL MÜHENDİSLİK ELEKTRİK TAAHHÜT SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 29,76 - 31 TL fiyat aralığından 51.906 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte SAN-EL MÜHENDİSLİK ELEKTRİK TAAHHÜT SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 13/11/2026 tarihi itibariyle %18,74 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    29.76,
+    31.0
    ]
   },
   "1698241": {
@@ -20911,7 +21381,7 @@
     }
    ],
    "who": "KEMAL ŞEDELE",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "13/11/2026 - 13/11/2026 tarihinde DURAN DOĞAN BASIM VE AMBALAJ SANAYİ A.Ş. payları ile ilgili olarak 5,43 - 5,94 TL fiyat aralığından 1.700.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte DURAN DOĞAN BASIM VE AMBALAJ SANAYİ A.Ş. sermayesindeki paylarım/oy haklarım 13/11/2026 tarihi itibariyle %10 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -21195,7 +21665,7 @@
     }
    ],
    "who": "MEHMET İLKER SOYLU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "18/11/2026 - 18/11/2026 tarihinde TR ANADOLU METAL MADENCİLİK İŞLETMELERİ A.Ş. payları ile ilgili olarak 110,80 - 112,90 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 50.000 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte TR ANADOLU METAL MADENCİLİK İŞLETMELERİ A.Ş. sermayesindeki paylarım/oy haklarım 18/11 /2026 tarihi itibariyle %2,9942 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -21327,7 +21797,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "18/11/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 18,00 - 18,20 TL fiyat aralığından 606.393 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 18/11/2026 tarihi itibarıyla %18,64'e ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -21758,7 +22228,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "19/11/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 18,27 TL fiyattan 300.000 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 19/11/2026 tarihi itibarıyla %18,71'e ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 18.27
@@ -21845,7 +22315,7 @@
     }
    ],
    "who": "NESLİHAN MUMCU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "18/11/2026 - 19/11/2026 tarihinde LYDİA HOLDİNG A.Ş. payları ile ilgili olarak 22,48 - 30,48 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 5.250.001 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LYDİA HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 19/11/2026 tarihi itibariyle %2,95 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -22080,7 +22550,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "20/11/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 17,71 - 18,00 TL fiyat aralığından 656.521 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 20/11/2026 tarihi itibarıyla %18,87'ye ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -22176,7 +22646,7 @@
     }
    ],
    "who": "YILMAZ KÜÇÜKÇALIK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "30/10/2026 - 20/11/2026 tarihinde NUH ÇİMENTO SANAYİ A.Ş. payları ile ilgili olarak 152,90 - 176,70 TL fiyat aralığından 131.934 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NUH ÇİMENTO SANAYİ A.Ş. sermayesindeki paylarım/oy haklarım 20/11/2026 tarihi itibariyle %0,60 sınırına ulaşmıştır /aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -22733,7 +23203,7 @@
     }
    ],
    "who": "MEHMET KUTMAN",
-   "role": ": TURKCOM TURİZM ENERJİ İNŞAAT GIDA YATIRIMLARI A.Ş. ;ROTA PORTFÖY ABİS",
+   "role": "",
    "text": "23/11/2026 - 23/11/2026 tarihinde GLOBAL YATIRIM HOLDİNG A.Ş. payları ile ilgili olarak 14,96 - 14,96 TL fiyat aralığından 50.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GLOBAL YATIRIM HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 23/11/2026 tarihi itibariyle %36,609 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 14.96
@@ -23364,7 +23834,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "25/11/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 17,40 - 17,58 TL fiyat aralığından 242.842 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 25/11/2026 tarihi itibarıyla %18,94'e ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -23807,7 +24277,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "26/11/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 17,42 - 17,50 TL fiyat aralığından 181.145 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 26/11/2026 tarihi itibarıyla %18,98'e ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -24110,7 +24580,7 @@
     }
    ],
    "who": "NAMIK KEMAL GÖKALP",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler        :",
+   "role": "",
    "text": "26/11/2026 - 27/11/2026 tarihinde HEDEF HOLDİNG A.Ş. payları ile ilgili olarak 3,69 - 4,3 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 24.802.461 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte HEDEF HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 27/11/2026 tarihi itibariyle %2,23 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -24373,7 +24843,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "27/11/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 17,35 - 17,49 TL fiyat aralığından 300.000 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 27/11/2026 tarihi itibarıyla %19,06'ya ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -24400,7 +24870,7 @@
     }
    ],
    "who": "MAZLUM HÜSEYİN ÜTEBAY",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "27/11/2026 tarihinde AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. payları ile ilgili olarak 1,99 – 2,01 TL fiyat aralığından 2.145.674 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. sermayesindeki paylarım 27/11/2026 tarihi itibariyle %37,73, oy haklarım da %39,60 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -24526,7 +24996,7 @@
     }
    ],
    "who": "ENVER ÇEVİK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "25/11/2026 - 27/11/2026 tarihinde LYDİA HOLDİNG A.Ş. payları ile ilgili olarak 14,80 - 21,10 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 10.500.000 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LYDİA HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 27/11/2026 tarihi itibariyle %75,02 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -24553,7 +25023,7 @@
     }
    ],
    "who": "ABDULKADİR KONUKOĞLU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "27/11/2026 - 27/11/2026 tarihinde ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 8,63 - 8,63 TL fiyat aralığından 998 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 27/11/2026 tarihi itibariyle %51,20 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 8.63
@@ -24735,7 +25205,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "30/11/2026 - 30/11/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 31,70 - 32,90 TL fiyat aralığından 150.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 30/11/2026 tarihi itibariyle %38,36 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -24894,7 +25364,7 @@
     }
    ],
    "who": "MAZLUM HÜSEYİN ÜTEBAY",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "30/11/2026 tarihinde AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. payları ile ilgili olarak 2,11 – 2,16 TL fiyat aralığından 1.025.497 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. sermayesindeki paylarım 30/11/2026 tarihi itibariyle %37,84, oy haklarım da %39,69 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -24921,7 +25391,7 @@
     }
    ],
    "who": "ABDULKADİR KONUKOĞLU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "30/11/2026 - 30/11/2026 tarihinde ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 8,64 - 8,91 TL fiyat aralığından 299.002 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 30/11/2026 tarihi itibariyle %51,24 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -24948,7 +25418,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "30/11/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 16,92 - 17,00 TL fiyat aralığından 300.000 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 30/11/2026 tarihi itibarıyla %19,13'e ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -25316,7 +25786,7 @@
     }
    ],
    "who": "MEHMET KUTMAN",
-   "role": ": TURKCOM TURİZM ENERJİ İNŞAAT GIDA YATIRIMLARI A.Ş. ROTA PORTFÖY ABİS",
+   "role": "",
    "text": "01/12/2026 - 01/12/2026 tarihinde GLOBAL YATIRIM HOLDİNG A.Ş. payları ile ilgili olarak 14,58 - 14,58 TL fiyat aralığından 500.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte GLOBAL YATIRIM HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 01/12/2026 tarihi itibariyle %36,635 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 14.58
@@ -25447,7 +25917,7 @@
      "endPct": 0.0
     }
    ],
-   "who": "",
+   "who": "TECİM YAPI ELEMANLARI İNŞAAT SERVİS VE YÖNETİM HİZMETLERİ SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
    "role": "MÜDÜR",
    "text": "Şirketimiz tarafından 02.12.2026 tarihinde Türkiye İş Bankası A.Ş. payları ile ilgili olarak Borsa İstanbul A.Ş. nezdinde İş Yatırım Menkul Değerler A.Ş. aracılığı ve özel emir işlemi ile Efes Holding A.Ş.’ne 12,10 TL fiyattan 56.064.670 TL nominal tutarlı satış işlemi gerçekleştirilmiştir. Bu işlemle birlikte Türkiye İş Bankası A.Ş. sermayesindeki paylarım/oy haklarım 02.12.2026 tarihi itibarıyla sona ermiştir. İşlem detaylarına ilişkin bilgiler aşağıda tabloda yer almaktadır. : TECİM YAPI ELEMANLARI İNŞAAT SERVİS VE YÖNETİM HİZMETLERİ SANAYİ VE",
    "offExchange": false,
@@ -25766,7 +26236,7 @@
     }
    ],
    "who": "MAZLUM HÜSEYİN ÜTEBAY",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler      :",
+   "role": "",
    "text": "01.12.2026 tarihinde Kamuyu Aydınlatma Platformu’nda yayımlanan pay alımı bildirimimde, 30.11.2026 tarihinde gerçekleştirilen pay alım işlemlerine ilişkin toplam nominal TL tutarı sehven 168.053 TL eksik bildirilmiştir. 30.11.2026 tarihinde AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. payları ile ilgili olarak 2,11 – 2,16 TL fiyat aralığından 1.193.550 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. sermayesindeki paylarım 30.11.2026 tarihi itibarıyla %37,85, oy haklarım ise %39,71 seviyesine ulaşmıştır. İşlemin detayları",
    "offExchange": false,
    "priceRange": [
@@ -25895,7 +26365,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "03/12/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 16,59 - 16,76 TL fiyat aralığından 399.638 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 03/12/2026 tarihi itibarıyla %19,23'e ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -25980,29 +26450,6 @@
    "text": "02.12.2026 tarihinde IC Enterra Yenilenebilir Enerji A.Ş. payları ile ilgili olarak 4,54 ortalama fiyattan 582.443 nominal tutarlı alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte IC Enterra Yenilenebilir Enerji A.Ş. sermayesindeki payımız %8,63’e ulaşmıştır. IC grubu olarak IC Enterra Yenilenebilir A.Ş.’ye desteğimizi tam olarak sürdürmekteyiz.",
    "offExchange": false
   },
-  "1706457": {
-   "codes": [
-    "KRSTL"
-   ],
-   "published": "2026-12-04T08:55",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1706457",
-   "filer": "insider",
-   "rows": [
-    {
-     "date": "2026-12-01",
-     "buy": 211726.0,
-     "sell": 385719.0,
-     "start": 5832564.0,
-     "end": 5658571.0,
-     "startPct": 3.04,
-     "endPct": 2.95
-    }
-   ],
-   "who": "",
-   "role": "",
-   "text": "",
-   "offExchange": false
-  },
   "1706544": {
    "codes": [
     "RUZYE"
@@ -26073,7 +26520,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "04/12/2026 - 04/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 30,14 - 30,46 TL fiyat aralığından 170.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 04/12/2026 tarihi itibariyle %38,39 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -26251,7 +26698,7 @@
     }
    ],
    "who": "HARİS POJATA",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "04.12.2026 tarihinde BINHO payları ile ilgili olarak 2,72 TL fiyat aralığından 79.004.531 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte şirket sermayesindeki paylarım 04.12.2026 tarihi itibariyle %14,32 sınırına, oy haklarım %19,99 sınırına ulaşmıştır. Devralınan söz konusu BINHO paylarının Borsada İşlem Görmeyen statüsünde herhangi bir değişiklik olmamıştır.",
    "offExchange": false,
    "price": 2.72
@@ -26455,7 +26902,7 @@
     }
    ],
    "who": "ABDULKADİR KONUKOĞLU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "04/12/2026 - 04/12/2026 tarihinde ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 8,50 - 8,67 TL fiyat aralığından 279.673 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 04/12/2026 tarihi itibariyle %51,29 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -26660,7 +27107,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "07/12/2026 - 07/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 29,34 - 29,60 TL fiyat aralığından 90.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 07/12/2026 tarihi itibariyle %38,41 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -26792,7 +27239,7 @@
     }
    ],
    "who": "ABDULKADİR KONUKOĞLU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "07/12/2026 - 07/12/2026 tarihinde ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 8,42 - 8,47 TL fiyat aralığından 220.327 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 07/12/2026 tarihi itibariyle %51,32 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -27452,7 +27899,7 @@
     }
    ],
    "who": "MAZLUM HÜSEYİN ÜTEBAY",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "08/12/2026 tarihinde AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. payları ile ilgili olarak 1,97 – 2,03 TL fiyat aralığından 829.613 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. sermayesindeki paylarım 08/12/2026 tarihi itibariyle %37,94, oy haklarım da %39,78 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -27741,7 +28188,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "09/12/2026 - 09/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 28,38 - 28,76 TL fiyat aralığından 52.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 09/12/2026 tarihi itibariyle %38,42 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -27909,7 +28356,7 @@
     }
    ],
    "who": "ABDULKADİR KONUKOĞLU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "09/12/2026 - 09/12/2026 tarihinde ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 8,42 - 8,45 TL fiyat aralığından 64.176 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 09/12/2026 tarihi itibariyle %51,33 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -28005,7 +28452,7 @@
     }
    ],
    "who": "YILMAZ KÜÇÜKÇALIK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "08/12/2026 - 09/12/2026 tarihinde NUH ÇİMENTO SANAYİ A.Ş. payları ile ilgili olarak 163,00 - 172,00 TL fiyat aralığından 16.937 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NUH ÇİMENTO SANAYİ A.Ş. sermayesindeki paylarım/oy haklarım 09/12/2026 tarihi itibariyle %0,61 sınırına ulaşmıştır/aşmıştır /altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -28164,7 +28611,7 @@
     }
    ],
    "who": "TARZAN TARIK SARVAN",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler        :",
+   "role": "",
    "text": "09/12/2026 - 09/12/2026 tarihinde CW ENERJİ MÜHENDİSLİK TİCARET VE SANAYİ A.Ş. payları ile ilgili olarak 17,62 - 17,62 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 12.000.000 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte CW ENERJİ MÜHENDİSLİK TİCARET VE SANAYİ A.Ş. sermayesindeki paylarım/oy haklarım 09/12 /2026 tarihi itibariyle %52,27 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 17.62
@@ -29204,7 +29651,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "14/12/2026 - 14/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 29,10 - 29,98 TL fiyat aralığından 84.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 14/12/2026 tarihi itibariyle %38,44 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -29282,7 +29729,7 @@
     }
    ],
    "who": "MAZLUM HÜSEYİN ÜTEBAY",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "14/12/2026 tarihinde AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. payları ile ilgili olarak 2,07 – 2,11 TL fiyat aralığından 1.274.378 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. sermayesindeki paylarım 14/12/2026 tarihi itibariyle %38,06 oy haklarım da %39,88 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -29441,7 +29888,7 @@
     }
    ],
    "who": "HAKAN ALTINAY",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "14.12.2026 tarihinde ALTINAY SAVUNMA TEKNOLOJİLERİ A.Ş. payları ile ilgili olarak 10,23 TL fiyat aralığından 425 TL toplam nominal tutarlı B tipi hisseyi borsa dışında pay devri yoluyla alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ALTINAY SAVUNMA TEKNOLOJİLERİ A.Ş. sermayesindeki paylarım 14.12.2026 tarihi itibariyle %63,37 sınırına ulaşmıştır.",
    "offExchange": true,
    "price": 10.23
@@ -30255,7 +30702,7 @@
     }
    ],
    "who": "MAZLUM HÜSEYİN ÜTEBAY",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "16/12/2026 tarihinde AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. payları ile ilgili olarak 2,04 – 2,12 TL fiyat aralığından 390.000 TL toplam nominal tutarlı alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş. sermayesindeki paylarım 16/12/2026 tarihi itibariyle %38,10 oy haklarım da %39,92 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -30444,7 +30891,7 @@
     }
    ],
    "who": "HARUN ÇEVİK",
-   "role": ": Aslan Lena Yatırım Demir Çelik Sanayi A.Ş., Mahmut Arslan, Mustafa Cihad Arslan,",
+   "role": "",
    "text": "16.12.2026 tarihinde Çelik Halat ve Tel Sanayii A.Ş.'nin borsada işlem gören nitelikteki paylarına ilişkin olarak, 31,45 TL fiyat üzerinden toplam 12.500.000 TL nominal tutarlı satış işlemi tarafımca borsa dışında virman yoluyla gerçekleştirilmiştir. Bu işlemle birlikte Çelik Halat ve Tel Sanayii A.Ş. sermayesindeki paylarım ve oy haklarım 16.12.2026 tarihi itibarıyla %10 sınırının altına düşerek %8,76 olmuştur. Aslan Lena Yatırım Demir Çelik Sanayi A.Ş.'nin sahip olduğu %46,90, Mahmut Arslan'ın sahip olduğu %12,83, Mustafa Cihad Arslan'ın sahip olduğu %6,58 ve Ali İhsan Arslan'ın sahip olduğu",
    "offExchange": true,
    "price": 31.45
@@ -30468,7 +30915,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "16/12/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 16,90 TL fiyattan 100.000 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 16/12/2026 tarihi itibarıyla %19,26'ya ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 16.9
@@ -30526,29 +30973,6 @@
     12.96,
     13.38
    ]
-  },
-  "1713190": {
-   "codes": [
-    "GLYHO"
-   ],
-   "published": "2026-12-17T16:27",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1713190",
-   "filer": "insider",
-   "rows": [
-    {
-     "date": "2026-12-15",
-     "buy": 403454.0,
-     "sell": 0.0,
-     "start": 58115745.0,
-     "end": 58519199.0,
-     "startPct": 2.98,
-     "endPct": 3.0
-    }
-   ],
-   "who": "",
-   "role": "",
-   "text": "",
-   "offExchange": false
   },
   "1713338": {
    "codes": [
@@ -30629,7 +31053,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "17/12/2026 - 17/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 28,38 - 28,48 TL fiyat aralığından 30.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 17/12/2026 tarihi itibariyle %38,45 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -30856,7 +31280,7 @@
     }
    ],
    "who": "CEMAL GÜZELCİ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler        :",
+   "role": "",
    "text": "17/12/2026 - 17/12/2026 tarihinde DERLÜKS YATIRIM HOLDİNG A.Ş. payları ile ilgili olarak 0,80 - 0,87 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 16.200.520 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte DERLÜKS YATIRIM HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 17/12/2026 tarihi itibariyle %38,41 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -30961,7 +31385,7 @@
     }
    ],
    "who": "YILMAZ KÜÇÜKÇALIK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "17/12/2026 - 17/12/2026 tarihinde NUH ÇİMENTO SANAYİ A.Ş. payları ile ilgili olarak 160,7 - 165,0 TL fiyat aralığından 4.667 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NUH ÇİMENTO SANAYİ A.Ş. sermayesindeki paylarım/oy haklarım 17/12/2026 tarihi itibariyle %0,61 sınırına ulaşmıştır/aşmıştır /altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -31093,7 +31517,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "17/12/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 16,84 - 17,10 TL fiyat aralığından 100.000 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 17/12/2026 tarihi itibarıyla %19,28'e ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -31503,7 +31927,7 @@
     }
    ],
    "who": "ABDULKADİR KONUKOĞLU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "18/12/2026 - 18/12/2026 tarihinde ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 8,12 - 8,16 TL fiyat aralığından 130.949 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 18/12/2026 tarihi itibariyle %51,35 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -32165,7 +32589,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "22/12/2026 - 22/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 26,44 - 26,84 TL fiyat aralığından 100.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 22/12/2026 tarihi itibariyle %38,47 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -32556,7 +32980,7 @@
     }
    ],
    "who": "ABDULKADİR KONUKOĞLU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "22/12/2026 - 22/12/2026 tarihinde ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 8,03 - 8,05 TL fiyat aralığından 300,000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 22/12/2026 tarihi itibariyle %51,40 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -32763,7 +33187,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "22/12/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 16,91 - 17,50 TL fiyat aralığından 200.000 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 22/12/2026 tarihi itibarıyla %19,33'e ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -32894,7 +33318,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "23/12/2026 - 23/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 25,66 - 25,92 TL fiyat aralığından 100.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 23/12/2026 tarihi itibariyle %38,49 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -33239,7 +33663,7 @@
     }
    ],
    "who": "ABDULKADİR KONUKOĞLU",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "23/12/2026 - 23/12/2026 tarihinde ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 7,99 - 8,09 TL fiyat aralığından 135.059 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 23/12/2026 tarihi itibariyle %51,42 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -33374,7 +33798,7 @@
     }
    ],
    "who": "NEVHAN GÜNDÜZ",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "23/12/2026 tarihinde ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. payları ile ilgili olarak 16,72 TL fiyattan 100.000 TL toplam nominal tutarlı alış işlemi ve 0 TL toplam nominal tutarlı satış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte ORGE ENERJİ ELEKTRİK TAAHHÜT A.Ş. sermayesindeki paylarım/oy haklarım 23/12/2026 tarihi itibarıyla %19,36'ya ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "price": 16.72
@@ -33830,29 +34254,6 @@
     5.21
    ]
   },
-  "1717116": {
-   "codes": [
-    "GLYHO"
-   ],
-   "published": "2026-12-25T13:08",
-   "url": "https://www.kap.org.tr/tr/Bildirim/1717116",
-   "filer": "insider",
-   "rows": [
-    {
-     "date": "2026-12-23",
-     "buy": 0.0,
-     "sell": 395767.0,
-     "start": 58865767.0,
-     "end": 58470000.0,
-     "startPct": 3.01,
-     "endPct": 2.99
-    }
-   ],
-   "who": "",
-   "role": "",
-   "text": "",
-   "offExchange": false
-  },
   "1717289": {
    "codes": [
     "AKSA"
@@ -33899,7 +34300,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "25/12/2026 - 25/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 25,22 - 25,34 TL fiyat aralığından 50.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 25/12/2026 tarihi itibariyle %38,5 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -34450,7 +34851,7 @@
     }
    ],
    "who": "BESİM TİBUK",
-   "role": "Varsa Birlikte Hareket Eden Diğer Gerçek-Tüzel Kişiler       :",
+   "role": "",
    "text": "28/12/2026 - 28/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 24,30 - 24,76 TL fiyat aralığından 690.442 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 28/12/2026 tarihi itibariyle %38,63 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
    "offExchange": false,
    "priceRange": [
@@ -34827,6 +35228,60 @@
    "priceRange": [
     6.56,
     6.75
+   ]
+  },
+  "1718532": {
+   "codes": [
+    "RUZYE"
+   ],
+   "published": "2026-12-29T13:11",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718532",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-29",
+     "buy": 1000000.0,
+     "sell": 0.0,
+     "start": 98030940.0,
+     "end": 99030940.0,
+     "startPct": 35.65,
+     "endPct": 36.01
+    }
+   ],
+   "who": "MEHMED NUREDDİN ÇEVİK",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "29/12/2026 - 29/12/2026 tarihinde RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 4,73 - 5,05 TL fiyat aralığından 1.000.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca /ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte RUZY MADENCİLİK VE ENERJİ YATIRIMLARI SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 29/12/2026 tarihi itibariyle %36,01 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    4.73,
+    5.05
+   ]
+  },
+  "1718596": {
+   "codes": [
+    "AKSA"
+   ],
+   "published": "2026-12-29T14:26",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718596",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-29",
+     "buy": 3081121.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 26.09,
+     "endPct": 26.17
+    }
+   ],
+   "who": "EMNİYET TİCARET VE SANAYİ A.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "29/12/2026 - 29/12/2026 tarihinde AKSA AKRİLİK KİMYA SANAYİİ A.Ş. payları ile ilgili olarak 9,89 - 9,99 TL fiyat aralığından 3.081.121 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte AKSA AKRİLİK KİMYA SANAYİİ A.Ş. sermayesindeki paylarım/oy haklarım 29/12/2026 tarihi itibariyle %26,176811 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    9.89,
+    9.99
    ]
   }
  }
