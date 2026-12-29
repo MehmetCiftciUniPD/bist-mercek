@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-29T07:03+03:00",
+ "generatedAt": "2026-12-29T12:51+03:00",
  "asOf": "2026-12-28",
  "sources": [
   "İş Yatırım temel değerler ve oranlar tablosu"
@@ -17,7 +17,7 @@
   "Fiyat ve çarpanlar İş Yatırım tablosundandır; bağımsız denetim health.py ve validate-sources.py'dedir."
  ],
  "date": "2026-12-28",
- "fetchedAt": "2026-12-29T07:03+03:00",
+ "fetchedAt": "2026-12-29T12:51+03:00",
  "source": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Temel-Degerler-Ve-Oranlar.aspx",
  "companies": [
   {
@@ -30,11 +30,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -4.44,
-   "weekReturn": 2.16,
-   "monthReturn": -10.23,
-   "ytdReturn": -79.92
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "A1YEN",
@@ -46,11 +42,7 @@
    "multiple": 2.4,
    "evSales": 1.5,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -4.24,
-   "weekReturn": -3.42,
-   "monthReturn": -16.3,
-   "ytdReturn": -57.36
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AAGYO",
@@ -62,11 +54,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -6.25,
-   "weekReturn": 2.04,
-   "monthReturn": 5.78,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ACSEL",
@@ -78,11 +66,7 @@
    "multiple": 5.8,
    "evSales": 1.0,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.0,
-   "weekReturn": -0.6,
-   "monthReturn": -1.71,
-   "ytdReturn": -23.69
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ADEL",
@@ -94,11 +78,7 @@
    "multiple": null,
    "evSales": 2.6,
    "pb": 3.7,
-   "ratioPeriod": "9/2026",
-   "return": -2.89,
-   "weekReturn": -6.44,
-   "monthReturn": -4.47,
-   "ytdReturn": -44.94
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ADESE",
@@ -110,11 +90,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": -4.76,
-   "monthReturn": -14.89,
-   "ytdReturn": -73.68
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ADGYO",
@@ -126,11 +102,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.4,
-   "ratioPeriod": "9/2026",
-   "return": 2.73,
-   "weekReturn": 3.84,
-   "monthReturn": -3.23,
-   "ytdReturn": 0.95
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AEFES",
@@ -142,11 +114,7 @@
    "multiple": 4.8,
    "evSales": 0.8,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -2.52,
-   "weekReturn": -6.89,
-   "monthReturn": -9.79,
-   "ytdReturn": -9.79
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AFYON",
@@ -158,11 +126,7 @@
    "multiple": 1.8,
    "evSales": 0.5,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.23,
-   "weekReturn": -4.56,
-   "monthReturn": -10.17,
-   "ytdReturn": -18.39
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AGESA",
@@ -174,11 +138,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 2.7,
-   "ratioPeriod": "9/2026",
-   "return": 0.57,
-   "weekReturn": 1.29,
-   "monthReturn": 3.92,
-   "ytdReturn": -1.04
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AGHOL",
@@ -190,11 +150,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -0.44,
-   "weekReturn": -4.79,
-   "monthReturn": -6.13,
-   "ytdReturn": -19.39
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AGROT",
@@ -206,11 +162,7 @@
    "multiple": null,
    "evSales": 1.2,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.05,
-   "weekReturn": 1.0,
-   "monthReturn": -11.32,
-   "ytdReturn": -68.35
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AGYO",
@@ -222,11 +174,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -0.54,
-   "weekReturn": -0.89,
-   "monthReturn": 2.02,
-   "ytdReturn": -21.47
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AHGAZ",
@@ -238,11 +186,7 @@
    "multiple": 12.6,
    "evSales": 4.0,
    "pb": 2.1,
-   "ratioPeriod": "9/2026",
-   "return": 0.8,
-   "weekReturn": 8.06,
-   "monthReturn": 19.37,
-   "ytdReturn": 124.4
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AHSGY",
@@ -254,11 +198,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 2.29,
-   "weekReturn": 1.82,
-   "monthReturn": -8.46,
-   "ytdReturn": -59.72
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKBNK",
@@ -270,11 +210,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -1.78,
-   "weekReturn": -1.44,
-   "monthReturn": -3.25,
-   "ytdReturn": -14.24
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKCNS",
@@ -286,11 +222,7 @@
    "multiple": 6.6,
    "evSales": 0.8,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -2.1,
-   "weekReturn": -4.04,
-   "monthReturn": -17.35,
-   "ytdReturn": -14.59
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKENR",
@@ -302,11 +234,7 @@
    "multiple": 36.5,
    "evSales": 1.7,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.96,
-   "weekReturn": -5.8,
-   "monthReturn": -0.91,
-   "ytdReturn": -42.32
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKFGY",
@@ -318,11 +246,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.73,
-   "weekReturn": -5.56,
-   "monthReturn": -17.07,
-   "ytdReturn": -33.59
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKFIS",
@@ -334,11 +258,7 @@
    "multiple": null,
    "evSales": 5.5,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.45,
-   "weekReturn": 5.76,
-   "monthReturn": -13.35,
-   "ytdReturn": 315.18
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKFYE",
@@ -350,11 +270,7 @@
    "multiple": 7.8,
    "evSales": 4.1,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.97,
-   "weekReturn": -3.86,
-   "monthReturn": -7.43,
-   "ytdReturn": -9.12
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKGRT",
@@ -366,11 +282,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.57,
-   "weekReturn": -3.58,
-   "monthReturn": -11.5,
-   "ytdReturn": -44.56
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKHAN",
@@ -382,11 +294,7 @@
    "multiple": 12.4,
    "evSales": 0.9,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": 2.24,
-   "weekReturn": -1.16,
-   "monthReturn": 6.32,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKMGY",
@@ -398,11 +306,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 2.7,
-   "weekReturn": 1.36,
-   "monthReturn": -2.25,
-   "ytdReturn": -4.87
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKSA",
@@ -414,11 +318,7 @@
    "multiple": 6.8,
    "evSales": 1.3,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": 4.32,
-   "weekReturn": -0.2,
-   "monthReturn": -13.4,
-   "ytdReturn": 6.12
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKSEN",
@@ -430,11 +330,7 @@
    "multiple": 8.8,
    "evSales": 3.1,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": 0.16,
-   "weekReturn": -3.08,
-   "monthReturn": -3.77,
-   "ytdReturn": -15.45
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKSGY",
@@ -446,11 +342,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": 1.38,
-   "weekReturn": 7.72,
-   "monthReturn": -3.23,
-   "ytdReturn": 12.83
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKSUE",
@@ -462,11 +354,7 @@
    "multiple": null,
    "evSales": 13.1,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -4.63,
-   "weekReturn": -2.9,
-   "monthReturn": 10.38,
-   "ytdReturn": -48.46
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AKYHO",
@@ -478,11 +366,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -1.47,
-   "weekReturn": -4.29,
-   "monthReturn": -11.26,
-   "ytdReturn": -51.09
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ALARK",
@@ -494,11 +378,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -0.19,
-   "weekReturn": -2.14,
-   "monthReturn": -0.19,
-   "ytdReturn": 6.49
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ALBRK",
@@ -510,11 +390,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.49,
-   "weekReturn": -4.35,
-   "monthReturn": -15.92,
-   "ytdReturn": -13.5
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ALBTN",
@@ -526,11 +402,7 @@
    "multiple": 11.0,
    "evSales": 1.5,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -2.01,
-   "weekReturn": -1.91,
-   "monthReturn": -11.73,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ALCAR",
@@ -542,11 +414,7 @@
    "multiple": null,
    "evSales": 1.1,
    "pb": 3.9,
-   "ratioPeriod": "9/2026",
-   "return": -3.17,
-   "weekReturn": -0.74,
-   "monthReturn": 20.72,
-   "ytdReturn": -21.01
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ALCTL",
@@ -558,11 +426,7 @@
    "multiple": 2.1,
    "evSales": 0.2,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 1.91,
-   "weekReturn": -0.17,
-   "monthReturn": -8.36,
-   "ytdReturn": -43.33
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ALFAS",
@@ -574,11 +438,7 @@
    "multiple": 10.3,
    "evSales": 0.9,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -0.32,
-   "weekReturn": -3.49,
-   "monthReturn": -14.8,
-   "ytdReturn": -53.87
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ALGYO",
@@ -590,11 +450,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -2.16,
-   "weekReturn": -1.3,
-   "monthReturn": -11.67,
-   "ytdReturn": -46.21
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ALKA",
@@ -606,11 +462,7 @@
    "multiple": 19.1,
    "evSales": 1.1,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": -0.93,
-   "weekReturn": 3.88,
-   "monthReturn": -1.38,
-   "ytdReturn": -59.55
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ALKIM",
@@ -622,11 +474,7 @@
    "multiple": 7.1,
    "evSales": 0.5,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -2.32,
-   "weekReturn": -2.91,
-   "monthReturn": -4.72,
-   "ytdReturn": -47.34
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ALKLC",
@@ -638,11 +486,7 @@
    "multiple": 7.1,
    "evSales": 0.9,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": 1.64,
-   "weekReturn": -5.39,
-   "monthReturn": -7.01,
-   "ytdReturn": -87.77
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ALTNY",
@@ -654,11 +498,7 @@
    "multiple": 13.6,
    "evSales": 3.5,
    "pb": 2.0,
-   "ratioPeriod": "9/2026",
-   "return": 0.85,
-   "weekReturn": 5.73,
-   "monthReturn": 15.57,
-   "ytdReturn": -19.45
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ALVES",
@@ -670,11 +510,7 @@
    "multiple": 1.7,
    "evSales": 0.2,
    "pb": null,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": 6.9,
-   "monthReturn": -34.04,
-   "ytdReturn": -87.94
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ANELE",
@@ -686,11 +522,7 @@
    "multiple": null,
    "evSales": 0.9,
    "pb": null,
-   "ratioPeriod": "9/2026",
-   "return": -5.31,
-   "weekReturn": -17.72,
-   "monthReturn": 12.25,
-   "ytdReturn": -39.07
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ANGEN",
@@ -702,11 +534,7 @@
    "multiple": 39.2,
    "evSales": 3.0,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.46,
-   "weekReturn": 44.02,
-   "monthReturn": 82.82,
-   "ytdReturn": -6.48
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ANHYT",
@@ -718,11 +546,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 2.4,
-   "ratioPeriod": "9/2026",
-   "return": -0.91,
-   "weekReturn": -2.11,
-   "monthReturn": 0.43,
-   "ytdReturn": -11.38
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ANSGR",
@@ -734,11 +558,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": 1.61,
-   "weekReturn": 7.98,
-   "monthReturn": 9.64,
-   "ytdReturn": 3.22
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ARASE",
@@ -750,11 +570,7 @@
    "multiple": 1.3,
    "evSales": 0.3,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": -6.36,
-   "monthReturn": -16.59,
-   "ytdReturn": -39.55
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ARCLK",
@@ -766,11 +582,7 @@
    "multiple": 8.8,
    "evSales": 0.4,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -0.18,
-   "weekReturn": -2.21,
-   "monthReturn": -13.03,
-   "ytdReturn": -45.15
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ARDYZ",
@@ -782,11 +594,7 @@
    "multiple": 3.8,
    "evSales": 1.9,
    "pb": 2.0,
-   "ratioPeriod": "9/2026",
-   "return": -3.0,
-   "weekReturn": -0.63,
-   "monthReturn": 3.19,
-   "ytdReturn": 42.32
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ARENA",
@@ -798,11 +606,7 @@
    "multiple": null,
    "evSales": 0.2,
    "pb": 0.8,
-   "ratioPeriod": "6/2026",
-   "return": -1.47,
-   "weekReturn": -6.11,
-   "monthReturn": -8.31,
-   "ytdReturn": -66.86
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "ARFYE",
@@ -814,11 +618,7 @@
    "multiple": null,
    "evSales": 3.6,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.55,
-   "weekReturn": 5.83,
-   "monthReturn": 8.54,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ARMGD",
@@ -830,11 +630,7 @@
    "multiple": 7.4,
    "evSales": 1.0,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": 0.1,
-   "weekReturn": 1.06,
-   "monthReturn": -43.49,
-   "ytdReturn": -40.24
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ARSAN",
@@ -846,11 +642,7 @@
    "multiple": 30.1,
    "evSales": 6.8,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -2.27,
-   "weekReturn": 1.34,
-   "monthReturn": -1.63,
-   "ytdReturn": -20.53
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ARTMS",
@@ -862,11 +654,7 @@
    "multiple": 11.1,
    "evSales": 4.8,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": 1.08,
-   "weekReturn": 2.85,
-   "monthReturn": 29.15,
-   "ytdReturn": -24.93
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ARZUM",
@@ -878,11 +666,7 @@
    "multiple": null,
    "evSales": 0.4,
    "pb": null,
-   "ratioPeriod": "9/2026",
-   "return": -2.7,
-   "weekReturn": -5.26,
-   "monthReturn": -18.18,
-   "ytdReturn": -70.97
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ASELS",
@@ -894,11 +678,7 @@
    "multiple": 24.6,
    "evSales": 6.7,
    "pb": 5.0,
-   "ratioPeriod": "9/2026",
-   "return": 0.21,
-   "weekReturn": 1.81,
-   "monthReturn": 9.94,
-   "ytdReturn": 57.74
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ASGYO",
@@ -910,11 +690,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.82,
-   "weekReturn": -0.49,
-   "monthReturn": -6.9,
-   "ytdReturn": -24.16
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ASTOR",
@@ -926,11 +702,7 @@
    "multiple": 8.7,
    "evSales": 2.9,
    "pb": 3.4,
-   "ratioPeriod": "9/2026",
-   "return": 9.95,
-   "weekReturn": -3.84,
-   "monthReturn": -12.8,
-   "ytdReturn": 21.4
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ASUZU",
@@ -942,11 +714,7 @@
    "multiple": null,
    "evSales": 0.7,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.63,
-   "weekReturn": -3.25,
-   "monthReturn": -3.86,
-   "ytdReturn": -38.51
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ATAGY",
@@ -958,11 +726,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 1.85,
-   "weekReturn": 11.53,
-   "monthReturn": 6.23,
-   "ytdReturn": -53.75
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ATAKP",
@@ -974,11 +738,7 @@
    "multiple": 8.2,
    "evSales": 0.9,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -0.81,
-   "weekReturn": -1.98,
-   "monthReturn": -5.27,
-   "ytdReturn": -38.66
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ATATP",
@@ -990,11 +750,7 @@
    "multiple": 3.3,
    "evSales": 2.3,
    "pb": 2.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.32,
-   "weekReturn": -5.92,
-   "monthReturn": 1.41,
-   "ytdReturn": 35.61
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ATATR",
@@ -1006,11 +762,7 @@
    "multiple": 9.0,
    "evSales": 1.7,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -2.99,
-   "weekReturn": -3.77,
-   "monthReturn": -19.59,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ATEKS",
@@ -1022,11 +774,7 @@
    "multiple": null,
    "evSales": 3.3,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": 7.75,
-   "weekReturn": 7.55,
-   "monthReturn": -0.08,
-   "ytdReturn": -65.39
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ATLAS",
@@ -1038,11 +786,7 @@
    "multiple": 7.0,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -2.99,
-   "weekReturn": -1.38,
-   "monthReturn": -16.39,
-   "ytdReturn": -39.18
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ATSYH",
@@ -1054,11 +798,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 3.9,
-   "ratioPeriod": "9/2026",
-   "return": -5.14,
-   "weekReturn": 12.83,
-   "monthReturn": 2.34,
-   "ytdReturn": -12.9
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AVGYO",
@@ -1070,11 +810,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 8.15,
-   "weekReturn": 5.8,
-   "monthReturn": -10.94,
-   "ytdReturn": 44.05
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AVHOL",
@@ -1086,11 +822,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.88,
-   "weekReturn": 2.29,
-   "monthReturn": -17.54,
-   "ytdReturn": -49.16
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AVOD",
@@ -1102,11 +834,7 @@
    "multiple": 17.3,
    "evSales": 0.7,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -8.0,
-   "weekReturn": -8.61,
-   "monthReturn": -21.59,
-   "ytdReturn": -62.4
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AVPGY",
@@ -1118,11 +846,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.03,
-   "weekReturn": -2.15,
-   "monthReturn": 0.04,
-   "ytdReturn": -3.5
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AVTUR",
@@ -1134,11 +858,7 @@
    "multiple": null,
    "evSales": 7.7,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -3.71,
-   "weekReturn": -7.04,
-   "monthReturn": -13.04,
-   "ytdReturn": -54.25
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AYCES",
@@ -1150,11 +870,7 @@
    "multiple": null,
    "evSales": 16.3,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.7,
-   "weekReturn": -1.17,
-   "monthReturn": -8.65,
-   "ytdReturn": -33.37
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AYDEM",
@@ -1166,11 +882,7 @@
    "multiple": 5.8,
    "evSales": 2.2,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": 2.25,
-   "weekReturn": 4.8,
-   "monthReturn": -10.6,
-   "ytdReturn": -27.42
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AYEN",
@@ -1182,11 +894,7 @@
    "multiple": 5.5,
    "evSales": 1.9,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.15,
-   "weekReturn": 1.08,
-   "monthReturn": -5.58,
-   "ytdReturn": -14.84
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AYES",
@@ -1198,11 +906,7 @@
    "multiple": 10.6,
    "evSales": 0.2,
    "pb": 0.7,
-   "ratioPeriod": "6/2026",
-   "return": -3.71,
-   "weekReturn": -3.71,
-   "monthReturn": -8.01,
-   "ytdReturn": 14.59
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "AYGAZ",
@@ -1214,11 +918,7 @@
    "multiple": 10.6,
    "evSales": 0.4,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 5.39,
-   "weekReturn": 7.1,
-   "monthReturn": 3.67,
-   "ytdReturn": 36.68
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "AZTEK",
@@ -1230,11 +930,7 @@
    "multiple": 16.5,
    "evSales": 0.3,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.44,
-   "weekReturn": -3.76,
-   "monthReturn": -7.24,
-   "ytdReturn": -50.24
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BAGFS",
@@ -1246,11 +942,7 @@
    "multiple": 6.5,
    "evSales": 1.3,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.97,
-   "weekReturn": -0.62,
-   "monthReturn": -9.01,
-   "ytdReturn": -49.61
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BAHKM",
@@ -1262,11 +954,7 @@
    "multiple": null,
    "evSales": 9.9,
    "pb": 6.2,
-   "ratioPeriod": "9/2026",
-   "return": -9.97,
-   "weekReturn": -10.26,
-   "monthReturn": -20.26,
-   "ytdReturn": 143.19
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BAKAB",
@@ -1278,11 +966,7 @@
    "multiple": 3.5,
    "evSales": 0.3,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.6,
-   "weekReturn": -11.75,
-   "monthReturn": -14.78,
-   "ytdReturn": -44.02
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BALAT",
@@ -1294,11 +978,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 11.9,
-   "ratioPeriod": "6/2026",
-   "return": -9.75,
-   "weekReturn": -19.45,
-   "monthReturn": -33.95,
-   "ytdReturn": -70.22
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "BALSU",
@@ -1310,11 +990,7 @@
    "multiple": 6.7,
    "evSales": 0.9,
    "pb": 0.8,
-   "ratioPeriod": "3/2026",
-   "return": 0.26,
-   "weekReturn": 8.73,
-   "monthReturn": 14.2,
-   "ytdReturn": -55.35
+   "ratioPeriod": "3/2026"
   },
   {
    "code": "BANVT",
@@ -1326,11 +1002,7 @@
    "multiple": null,
    "evSales": 0.3,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -4.17,
-   "weekReturn": -15.57,
-   "monthReturn": 17.1,
-   "ytdReturn": -27.72
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BARMA",
@@ -1342,11 +1014,7 @@
    "multiple": 14.2,
    "evSales": 1.8,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -9.76,
-   "weekReturn": -23.71,
-   "monthReturn": -38.08,
-   "ytdReturn": -92.15
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BASCM",
@@ -1358,11 +1026,7 @@
    "multiple": 4.9,
    "evSales": 0.4,
    "pb": 0.7,
-   "ratioPeriod": "6/2026",
-   "return": 1.47,
-   "weekReturn": 1.58,
-   "monthReturn": -8.44,
-   "ytdReturn": -27.42
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "BASGZ",
@@ -1374,11 +1038,7 @@
    "multiple": 2.7,
    "evSales": 0.4,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 1.66,
-   "weekReturn": 9.24,
-   "monthReturn": 2.63,
-   "ytdReturn": -23.37
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BAYRK",
@@ -1390,11 +1050,7 @@
    "multiple": 7.2,
    "evSales": 2.6,
    "pb": 2.6,
-   "ratioPeriod": "9/2026",
-   "return": -2.83,
-   "weekReturn": -11.21,
-   "monthReturn": -21.67,
-   "ytdReturn": -61.21
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BEGYO",
@@ -1406,11 +1062,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 10.0,
-   "weekReturn": 25.99,
-   "monthReturn": 12.16,
-   "ytdReturn": -37.28
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BERA",
@@ -1422,11 +1074,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -2.8,
-   "weekReturn": -3.84,
-   "monthReturn": -4.25,
-   "ytdReturn": -48.46
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BESLR",
@@ -1438,11 +1086,7 @@
    "multiple": 2.2,
    "evSales": 0.3,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.07,
-   "weekReturn": 0.24,
-   "monthReturn": -8.48,
-   "ytdReturn": -30.31
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BESTE",
@@ -1454,11 +1098,7 @@
    "multiple": 10.5,
    "evSales": 5.1,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -1.6,
-   "weekReturn": -4.8,
-   "monthReturn": -18.93,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BETAE",
@@ -1470,11 +1110,7 @@
    "multiple": 17.8,
    "evSales": 4.3,
    "pb": 2.8,
-   "ratioPeriod": "9/2026",
-   "return": -2.51,
-   "weekReturn": -4.37,
-   "monthReturn": 1.61,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BEYAZ",
@@ -1486,11 +1122,7 @@
    "multiple": 3.1,
    "evSales": 0.0,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -1.98,
-   "weekReturn": -9.81,
-   "monthReturn": -7.34,
-   "ytdReturn": -55.76
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BFREN",
@@ -1502,11 +1134,7 @@
    "multiple": 36.6,
    "evSales": 2.9,
    "pb": 11.8,
-   "ratioPeriod": "9/2026",
-   "return": -0.86,
-   "weekReturn": -3.25,
-   "monthReturn": -12.57,
-   "ytdReturn": -44.17
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BIENY",
@@ -1518,11 +1146,7 @@
    "multiple": 5.3,
    "evSales": 0.8,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": 1.95,
-   "weekReturn": 9.94,
-   "monthReturn": 14.85,
-   "ytdReturn": -45.69
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BIGCH",
@@ -1534,11 +1158,7 @@
    "multiple": 1.4,
    "evSales": 0.3,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -4.47,
-   "weekReturn": 3.01,
-   "monthReturn": -22.27,
-   "ytdReturn": -82.74
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BIGEN",
@@ -1550,11 +1170,7 @@
    "multiple": 18.2,
    "evSales": 11.6,
    "pb": 3.6,
-   "ratioPeriod": "9/2026",
-   "return": -9.95,
-   "weekReturn": -23.64,
-   "monthReturn": 69.38,
-   "ytdReturn": 168.54
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BIGTK",
@@ -1566,11 +1182,7 @@
    "multiple": 5.9,
    "evSales": 1.4,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -1.66,
-   "weekReturn": -5.56,
-   "monthReturn": -15.68,
-   "ytdReturn": -88.03
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BIMAS",
@@ -1582,11 +1194,7 @@
    "multiple": 8.3,
    "evSales": 0.5,
    "pb": 2.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.02,
-   "weekReturn": -2.2,
-   "monthReturn": 5.59,
-   "ytdReturn": 47.58
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BINBN",
@@ -1598,11 +1206,7 @@
    "multiple": null,
    "evSales": 4.8,
    "pb": 1.7,
-   "ratioPeriod": "9/2026",
-   "return": 0.15,
-   "weekReturn": -3.53,
-   "monthReturn": -18.7,
-   "ytdReturn": -84.83
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BINHO",
@@ -1614,11 +1218,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -2.89,
-   "weekReturn": -6.27,
-   "monthReturn": -26.3,
-   "ytdReturn": -69.54
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BIOEN",
@@ -1630,11 +1230,7 @@
    "multiple": null,
    "evSales": 4.0,
    "pb": 2.0,
-   "ratioPeriod": "9/2026",
-   "return": 4.77,
-   "weekReturn": 20.71,
-   "monthReturn": -15.7,
-   "ytdReturn": -26.35
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BIZIM",
@@ -1646,11 +1242,7 @@
    "multiple": 1.3,
    "evSales": 0.1,
    "pb": null,
-   "ratioPeriod": "9/2026",
-   "return": -1.58,
-   "weekReturn": -6.93,
-   "monthReturn": -11.13,
-   "ytdReturn": -54.36
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BJKAS",
@@ -1662,11 +1254,7 @@
    "multiple": null,
    "evSales": 1.0,
    "pb": 1.1,
-   "ratioPeriod": "3/2026",
-   "return": 9.68,
-   "weekReturn": 8.51,
-   "monthReturn": -12.07,
-   "ytdReturn": -37.42
+   "ratioPeriod": "3/2026"
   },
   {
    "code": "BKRGY",
@@ -1678,11 +1266,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": 0.27,
-   "weekReturn": 2.45,
-   "monthReturn": 1.34,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BLCYT",
@@ -1694,11 +1278,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": -0.78,
-   "monthReturn": -10.56,
-   "ytdReturn": -60.56
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BLUME",
@@ -1710,11 +1290,7 @@
    "multiple": null,
    "evSales": 10.6,
    "pb": 8.6,
-   "ratioPeriod": "9/2026",
-   "return": -2.1,
-   "weekReturn": -0.07,
-   "monthReturn": 3.3,
-   "ytdReturn": -41.49
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BMSCH",
@@ -1726,11 +1302,7 @@
    "multiple": null,
    "evSales": 0.5,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -1.43,
-   "weekReturn": -2.4,
-   "monthReturn": -10.39,
-   "ytdReturn": -77.3
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BMSTL",
@@ -1742,11 +1314,7 @@
    "multiple": 34.9,
    "evSales": 2.6,
    "pb": 5.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.64,
-   "weekReturn": -6.89,
-   "monthReturn": -7.01,
-   "ytdReturn": -34.02
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BNTAS",
@@ -1758,11 +1326,7 @@
    "multiple": 1.5,
    "evSales": 0.2,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 0.2,
-   "weekReturn": 5.21,
-   "monthReturn": 2.23,
-   "ytdReturn": -20.22
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BOBET",
@@ -1774,11 +1338,7 @@
    "multiple": 6.8,
    "evSales": 0.5,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -0.51,
-   "weekReturn": -0.51,
-   "monthReturn": -5.78,
-   "ytdReturn": -26.47
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BORLS",
@@ -1790,11 +1350,7 @@
    "multiple": 7.8,
    "evSales": 2.2,
    "pb": null,
-   "ratioPeriod": "9/2026",
-   "return": -1.71,
-   "weekReturn": -8.73,
-   "monthReturn": -22.3,
-   "ytdReturn": -70.96
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BORSK",
@@ -1806,11 +1362,7 @@
    "multiple": 7.5,
    "evSales": 0.9,
    "pb": 0.6,
-   "ratioPeriod": "6/2026",
-   "return": 0.21,
-   "weekReturn": 16.42,
-   "monthReturn": 7.22,
-   "ytdReturn": -11.87
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "BOSSA",
@@ -1822,11 +1374,7 @@
    "multiple": 16.3,
    "evSales": 1.1,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -0.65,
-   "weekReturn": 0.0,
-   "monthReturn": -1.29,
-   "ytdReturn": -26.87
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BRISA",
@@ -1838,11 +1386,7 @@
    "multiple": 3.0,
    "evSales": 0.5,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -0.77,
-   "weekReturn": -4.44,
-   "monthReturn": -7.92,
-   "ytdReturn": -24.96
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BRKO",
@@ -1854,11 +1398,7 @@
    "multiple": 10.0,
    "evSales": 4.4,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 3.62,
-   "weekReturn": 4.62,
-   "monthReturn": -13.51,
-   "ytdReturn": -42.13
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BRKSN",
@@ -1870,11 +1410,7 @@
    "multiple": 1.5,
    "evSales": 0.3,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.34,
-   "weekReturn": -6.75,
-   "monthReturn": -14.17,
-   "ytdReturn": -38.53
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BRKVY",
@@ -1886,11 +1422,7 @@
    "multiple": 0.0,
    "evSales": 1.2,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -2.46,
-   "weekReturn": -5.72,
-   "monthReturn": -16.19,
-   "ytdReturn": -74.04
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BRLSM",
@@ -1902,11 +1434,7 @@
    "multiple": 4.2,
    "evSales": 0.3,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.18,
-   "weekReturn": -1.18,
-   "monthReturn": 2.71,
-   "ytdReturn": -36.67
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BRMEN",
@@ -1918,11 +1446,7 @@
    "multiple": null,
    "evSales": 1.4,
    "pb": null,
-   "ratioPeriod": "9/2026",
-   "return": -3.86,
-   "weekReturn": 3.68,
-   "monthReturn": -15.06,
-   "ytdReturn": -50.41
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BRSAN",
@@ -1934,11 +1458,7 @@
    "multiple": 11.0,
    "evSales": 0.9,
    "pb": 2.0,
-   "ratioPeriod": "9/2026",
-   "return": 1.78,
-   "weekReturn": -1.15,
-   "monthReturn": 2.84,
-   "ytdReturn": 23.87
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BRYAT",
@@ -1950,11 +1470,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -0.54,
-   "weekReturn": -5.85,
-   "monthReturn": -2.12,
-   "ytdReturn": -45.43
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BSOKE",
@@ -1966,11 +1482,7 @@
    "multiple": 13.1,
    "evSales": 1.4,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -2.57,
-   "weekReturn": -3.19,
-   "monthReturn": -34.06,
-   "ytdReturn": -72.09
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BTCIM",
@@ -1982,11 +1494,7 @@
    "multiple": 7.8,
    "evSales": 0.7,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -6.37,
-   "weekReturn": -9.26,
-   "monthReturn": -19.23,
-   "ytdReturn": -61.42
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BUCIM",
@@ -1998,11 +1506,7 @@
    "multiple": 5.9,
    "evSales": 0.8,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": -3.55,
-   "monthReturn": -21.39,
-   "ytdReturn": -59.4
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BULGS",
@@ -2014,11 +1518,7 @@
    "multiple": 2.4,
    "evSales": 0.5,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -3.0,
-   "weekReturn": 9.73,
-   "monthReturn": -18.35,
-   "ytdReturn": -88.87
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BURCE",
@@ -2030,11 +1530,7 @@
    "multiple": null,
    "evSales": 1.7,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -1.1,
-   "weekReturn": -5.56,
-   "monthReturn": -6.3,
-   "ytdReturn": -75.01
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BURVA",
@@ -2046,11 +1542,7 @@
    "multiple": null,
    "evSales": 3.7,
    "pb": 15.2,
-   "ratioPeriod": "9/2026",
-   "return": 0.54,
-   "weekReturn": -15.38,
-   "monthReturn": -19.39,
-   "ytdReturn": -73.27
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BVSAN",
@@ -2062,11 +1554,7 @@
    "multiple": 5.4,
    "evSales": 0.9,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -2.26,
-   "weekReturn": 0.68,
-   "monthReturn": -4.0,
-   "ytdReturn": -47.25
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "BYDNR",
@@ -2078,11 +1566,7 @@
    "multiple": 3.0,
    "evSales": 0.4,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": 0.43,
-   "weekReturn": -2.74,
-   "monthReturn": -21.0,
-   "ytdReturn": -56.28
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CANTE",
@@ -2094,11 +1578,7 @@
    "multiple": 5.4,
    "evSales": 0.7,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -2.6,
-   "weekReturn": -2.6,
-   "monthReturn": -16.67,
-   "ytdReturn": -55.36
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CASA",
@@ -2110,11 +1590,7 @@
    "multiple": 0.0,
    "evSales": 0.1,
    "pb": 3.1,
-   "ratioPeriod": "9/2026",
-   "return": -0.84,
-   "weekReturn": -3.38,
-   "monthReturn": 1.56,
-   "ytdReturn": -64.75
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CATES",
@@ -2126,11 +1602,7 @@
    "multiple": null,
    "evSales": 0.3,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.24,
-   "weekReturn": -2.19,
-   "monthReturn": -24.81,
-   "ytdReturn": -32.34
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CCOLA",
@@ -2142,11 +1614,7 @@
    "multiple": 5.0,
    "evSales": 0.9,
    "pb": 2.0,
-   "ratioPeriod": "9/2026",
-   "return": 0.33,
-   "weekReturn": -1.16,
-   "monthReturn": 0.0,
-   "ytdReturn": 32.43
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CELHA",
@@ -2158,11 +1626,7 @@
    "multiple": null,
    "evSales": 5.0,
    "pb": 2.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.21,
-   "weekReturn": 0.45,
-   "monthReturn": -3.3,
-   "ytdReturn": 192.93
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CEMAS",
@@ -2174,11 +1638,7 @@
    "multiple": null,
    "evSales": 1.1,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -3.85,
-   "weekReturn": -5.66,
-   "monthReturn": -23.86,
-   "ytdReturn": -62.87
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CEMTS",
@@ -2190,11 +1650,7 @@
    "multiple": 4.1,
    "evSales": 0.4,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -0.45,
-   "weekReturn": -10.8,
-   "monthReturn": -23.24,
-   "ytdReturn": -59.16
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CEMZY",
@@ -2206,11 +1662,7 @@
    "multiple": 21.2,
    "evSales": 4.6,
    "pb": 3.4,
-   "ratioPeriod": "9/2026",
-   "return": -6.18,
-   "weekReturn": -6.71,
-   "monthReturn": -2.1,
-   "ytdReturn": -13.16
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CEOEM",
@@ -2222,11 +1674,7 @@
    "multiple": 7.3,
    "evSales": 0.2,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -2.59,
-   "weekReturn": -4.79,
-   "monthReturn": -14.41,
-   "ytdReturn": -41.45
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CGCAM",
@@ -2238,11 +1686,7 @@
    "multiple": 9.6,
    "evSales": 0.9,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -2.39,
-   "weekReturn": -2.9,
-   "monthReturn": -18.99,
-   "ytdReturn": -53.93
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CIMSA",
@@ -2254,11 +1698,7 @@
    "multiple": 5.9,
    "evSales": 1.1,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -2.4,
-   "weekReturn": -9.89,
-   "monthReturn": -6.1,
-   "ytdReturn": -19.98
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CITAS",
@@ -2270,11 +1710,7 @@
    "multiple": 9.3,
    "evSales": 1.5,
    "pb": 2.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.91,
-   "weekReturn": -6.76,
-   "monthReturn": -14.09,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CLEBI",
@@ -2286,11 +1722,7 @@
    "multiple": 4.5,
    "evSales": 1.2,
    "pb": 3.2,
-   "ratioPeriod": "9/2026",
-   "return": 0.25,
-   "weekReturn": -5.96,
-   "monthReturn": -1.07,
-   "ytdReturn": -17.14
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CMBTN",
@@ -2302,11 +1734,7 @@
    "multiple": null,
    "evSales": 0.3,
    "pb": 7.0,
-   "ratioPeriod": "9/2026",
-   "return": -2.21,
-   "weekReturn": -4.16,
-   "monthReturn": -7.4,
-   "ytdReturn": -55.6
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CMENT",
@@ -2318,11 +1746,7 @@
    "multiple": 7.2,
    "evSales": 1.0,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -1.87,
-   "weekReturn": -4.73,
-   "monthReturn": -3.02,
-   "ytdReturn": -37.38
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CONSE",
@@ -2334,11 +1758,7 @@
    "multiple": 14.4,
    "evSales": 1.2,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": -3.31,
-   "monthReturn": -8.59,
-   "ytdReturn": -59.93
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "COSMO",
@@ -2350,11 +1770,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 4.0,
-   "ratioPeriod": "9/2026",
-   "return": 0.73,
-   "weekReturn": -5.5,
-   "monthReturn": -7.69,
-   "ytdReturn": -78.51
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CRDFA",
@@ -2366,11 +1782,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.6,
-   "ratioPeriod": "9/2026",
-   "return": 4.64,
-   "weekReturn": -14.42,
-   "monthReturn": -36.75,
-   "ytdReturn": -79.1
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CRFSA",
@@ -2382,11 +1794,7 @@
    "multiple": 14.2,
    "evSales": 0.3,
    "pb": 1.9,
-   "ratioPeriod": "9/2026",
-   "return": -0.08,
-   "weekReturn": 4.61,
-   "monthReturn": -8.04,
-   "ytdReturn": 13.94
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CUSAN",
@@ -2398,11 +1806,7 @@
    "multiple": null,
    "evSales": 1.0,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -1.11,
-   "weekReturn": -3.36,
-   "monthReturn": -32.17,
-   "ytdReturn": -49.53
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CVKMD",
@@ -2414,11 +1818,7 @@
    "multiple": 14.9,
    "evSales": 6.3,
    "pb": 2.6,
-   "ratioPeriod": "9/2026",
-   "return": -4.73,
-   "weekReturn": 5.97,
-   "monthReturn": -11.56,
-   "ytdReturn": 2.44
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "CWENE",
@@ -2430,11 +1830,7 @@
    "multiple": 5.3,
    "evSales": 1.1,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": 0.63,
-   "weekReturn": -1.23,
-   "monthReturn": -24.15,
-   "ytdReturn": -48.47
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DAGI",
@@ -2446,11 +1842,7 @@
    "multiple": 4.3,
    "evSales": 0.9,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": 2.9,
-   "weekReturn": -0.86,
-   "monthReturn": -13.02,
-   "ytdReturn": -38.62
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DAPGM",
@@ -2462,11 +1854,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -3.21,
-   "weekReturn": -4.52,
-   "monthReturn": -12.45,
-   "ytdReturn": -82.21
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DARDL",
@@ -2478,11 +1866,7 @@
    "multiple": 9.1,
    "evSales": 0.5,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.3,
-   "weekReturn": 0.0,
-   "monthReturn": -14.61,
-   "ytdReturn": -65.14
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DCTTR",
@@ -2494,11 +1878,7 @@
    "multiple": null,
    "evSales": 1.1,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": 6.35,
-   "weekReturn": 5.35,
-   "monthReturn": 7.03,
-   "ytdReturn": -63.15
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DENGE",
@@ -2510,11 +1890,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -4.1,
-   "weekReturn": -6.4,
-   "monthReturn": -8.59,
-   "ytdReturn": -61.51
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DERHL",
@@ -2526,11 +1902,7 @@
    "multiple": 2.9,
    "evSales": 0.5,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.32,
-   "weekReturn": -1.32,
-   "monthReturn": -29.91,
-   "ytdReturn": -71.37
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DERIM",
@@ -2542,11 +1914,7 @@
    "multiple": 1.3,
    "evSales": 0.1,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -3.82,
-   "weekReturn": -8.98,
-   "monthReturn": -28.78,
-   "ytdReturn": -60.3
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DESA",
@@ -2558,11 +1926,7 @@
    "multiple": 1.7,
    "evSales": 0.3,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -0.65,
-   "weekReturn": 0.33,
-   "monthReturn": -12.75,
-   "ytdReturn": -43.07
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DESPC",
@@ -2574,11 +1938,7 @@
    "multiple": 2.3,
    "evSales": 0.1,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -2.3,
-   "weekReturn": -9.99,
-   "monthReturn": -20.7,
-   "ytdReturn": -65.06
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DEVA",
@@ -2590,11 +1950,7 @@
    "multiple": 4.7,
    "evSales": 0.7,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -6.77,
-   "weekReturn": 3.47,
-   "monthReturn": 5.92,
-   "ytdReturn": 14.19
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DGATE",
@@ -2606,11 +1962,7 @@
    "multiple": 0.9,
    "evSales": 0.0,
    "pb": 1.9,
-   "ratioPeriod": "9/2026",
-   "return": 0.45,
-   "weekReturn": -0.63,
-   "monthReturn": -19.07,
-   "ytdReturn": -55.59
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DGGYO",
@@ -2622,11 +1974,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -2.71,
-   "weekReturn": -7.54,
-   "monthReturn": -7.12,
-   "ytdReturn": -36.75
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DGNMO",
@@ -2638,11 +1986,7 @@
    "multiple": null,
    "evSales": 0.7,
    "pb": 1.8,
-   "ratioPeriod": "9/2026",
-   "return": 9.98,
-   "weekReturn": 23.9,
-   "monthReturn": 14.63,
-   "ytdReturn": 47.18
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DIRIT",
@@ -2654,11 +1998,7 @@
    "multiple": null,
    "evSales": 4.3,
    "pb": null,
-   "ratioPeriod": "9/2026",
-   "return": -2.63,
-   "weekReturn": -2.63,
-   "monthReturn": -3.27,
-   "ytdReturn": -46.38
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DITAS",
@@ -2670,11 +2010,7 @@
    "multiple": null,
    "evSales": 0.4,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -2.56,
-   "weekReturn": -2.56,
-   "monthReturn": -26.81,
-   "ytdReturn": -85.41
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DMRGD",
@@ -2686,11 +2022,7 @@
    "multiple": null,
    "evSales": 7.2,
    "pb": 5.6,
-   "ratioPeriod": "9/2026",
-   "return": -9.95,
-   "weekReturn": 8.13,
-   "monthReturn": 16.1,
-   "ytdReturn": 157.1
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DMSAS",
@@ -2702,11 +2034,7 @@
    "multiple": 10.4,
    "evSales": 0.5,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -5.76,
-   "weekReturn": -9.84,
-   "monthReturn": -21.98,
-   "ytdReturn": -54.52
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DNISI",
@@ -2718,11 +2046,7 @@
    "multiple": 13.0,
    "evSales": 2.0,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -2.99,
-   "weekReturn": -6.11,
-   "monthReturn": -21.51,
-   "ytdReturn": -33.94
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DOAS",
@@ -2734,11 +2058,7 @@
    "multiple": 4.9,
    "evSales": 0.2,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.21,
-   "weekReturn": -9.9,
-   "monthReturn": -18.6,
-   "ytdReturn": -42.3
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DOCO",
@@ -2750,11 +2070,7 @@
    "multiple": 8.6,
    "evSales": 1.1,
    "pb": 5.0,
-   "ratioPeriod": "6/2026",
-   "return": 0.3,
-   "weekReturn": -2.1,
-   "monthReturn": 6.14,
-   "ytdReturn": 29.96
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "DOFER",
@@ -2766,11 +2082,7 @@
    "multiple": 4.6,
    "evSales": 0.1,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -2.39,
-   "weekReturn": -1.91,
-   "monthReturn": -13.64,
-   "ytdReturn": -70.51
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DOFRB",
@@ -2782,11 +2094,7 @@
    "multiple": 18.2,
    "evSales": 5.3,
    "pb": 3.0,
-   "ratioPeriod": "9/2026",
-   "return": -4.34,
-   "weekReturn": -9.34,
-   "monthReturn": -10.38,
-   "ytdReturn": -40.1
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DOGUB",
@@ -2798,11 +2106,7 @@
    "multiple": null,
    "evSales": 22.4,
    "pb": 18.8,
-   "ratioPeriod": "9/2026",
-   "return": -7.27,
-   "weekReturn": -3.77,
-   "monthReturn": -28.04,
-   "ytdReturn": -43.08
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DOHOL",
@@ -2814,11 +2118,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -0.85,
-   "weekReturn": 3.1,
-   "monthReturn": 24.41,
-   "ytdReturn": 9.73
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DOKTA",
@@ -2830,11 +2130,7 @@
    "multiple": 8.8,
    "evSales": 0.8,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 2.74,
-   "weekReturn": 5.63,
-   "monthReturn": -1.39,
-   "ytdReturn": -43.8
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DSTKF",
@@ -2846,11 +2142,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 2.5,
-   "ratioPeriod": "9/2026",
-   "return": 4.55,
-   "weekReturn": -13.39,
-   "monthReturn": 24.63,
-   "ytdReturn": -81.59
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DUNYH",
@@ -2862,11 +2154,7 @@
    "multiple": 5.2,
    "evSales": null,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -4.05,
-   "weekReturn": -1.92,
-   "monthReturn": -22.74,
-   "ytdReturn": -91.24
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DURDO",
@@ -2878,11 +2166,7 @@
    "multiple": 7.7,
    "evSales": 0.9,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -3.32,
-   "weekReturn": -8.7,
-   "monthReturn": -34.6,
-   "ytdReturn": 3.85
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DURKN",
@@ -2894,11 +2178,7 @@
    "multiple": 7.4,
    "evSales": 1.8,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": 0.21,
-   "weekReturn": -2.47,
-   "monthReturn": -33.29,
-   "ytdReturn": -67.98
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DYOBY",
@@ -2910,11 +2190,7 @@
    "multiple": 4.8,
    "evSales": 0.7,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -2.85,
-   "weekReturn": -2.59,
-   "monthReturn": -6.04,
-   "ytdReturn": -44.74
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "DZGYO",
@@ -2926,11 +2202,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": 5.51,
-   "weekReturn": 15.52,
-   "monthReturn": 12.61,
-   "ytdReturn": 7.34
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EBEBK",
@@ -2942,11 +2214,7 @@
    "multiple": 1.8,
    "evSales": 0.2,
    "pb": 1.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.08,
-   "weekReturn": -0.16,
-   "monthReturn": -4.48,
-   "ytdReturn": 17.02
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ECILC",
@@ -2958,11 +2226,7 @@
    "multiple": null,
    "evSales": 2.9,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -7.37,
-   "weekReturn": 3.38,
-   "monthReturn": -3.68,
-   "ytdReturn": -45.09
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ECOGR",
@@ -2974,11 +2238,7 @@
    "multiple": 6.1,
    "evSales": 2.0,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 1.58,
-   "weekReturn": 3.07,
-   "monthReturn": -14.59,
-   "ytdReturn": -33.86
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ECZYT",
@@ -2990,11 +2250,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -8.18,
-   "weekReturn": -0.67,
-   "monthReturn": -3.88,
-   "ytdReturn": -52.71
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EDATA",
@@ -3006,11 +2262,7 @@
    "multiple": null,
    "evSales": 0.5,
    "pb": 1.5,
-   "ratioPeriod": "9/2026",
-   "return": 9.82,
-   "weekReturn": 9.5,
-   "monthReturn": 15.31,
-   "ytdReturn": -39.11
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EDIP",
@@ -3022,11 +2274,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": -3.09,
-   "weekReturn": -6.23,
-   "monthReturn": -13.1,
-   "ytdReturn": -46.19
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EFOR",
@@ -3038,11 +2286,7 @@
    "multiple": 16.5,
    "evSales": 2.2,
    "pb": 6.3,
-   "ratioPeriod": "9/2026",
-   "return": 9.61,
-   "weekReturn": 17.27,
-   "monthReturn": 39.83,
-   "ytdReturn": -32.11
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EGEEN",
@@ -3054,11 +2298,7 @@
    "multiple": 16.2,
    "evSales": 2.1,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": -0.52,
-   "weekReturn": -4.2,
-   "monthReturn": -12.79,
-   "ytdReturn": -52.82
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EGEGY",
@@ -3070,11 +2310,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": -7.03,
-   "weekReturn": -7.31,
-   "monthReturn": -0.37,
-   "ytdReturn": -27.88
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EGEPO",
@@ -3086,11 +2322,7 @@
    "multiple": 11.7,
    "evSales": 1.0,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -9.83,
-   "weekReturn": 9.04,
-   "monthReturn": 5.24,
-   "ytdReturn": -48.47
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EGGUB",
@@ -3102,11 +2334,7 @@
    "multiple": 2.8,
    "evSales": 1.5,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -2.01,
-   "weekReturn": 0.14,
-   "monthReturn": -17.81,
-   "ytdReturn": -22.12
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EGPRO",
@@ -3118,11 +2346,7 @@
    "multiple": 3.9,
    "evSales": 1.0,
    "pb": 1.4,
-   "ratioPeriod": "9/2026",
-   "return": 0.26,
-   "weekReturn": 2.23,
-   "monthReturn": -2.44,
-   "ytdReturn": 33.16
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EGSER",
@@ -3134,11 +2358,7 @@
    "multiple": 7.5,
    "evSales": 0.5,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -2.53,
-   "weekReturn": -7.23,
-   "monthReturn": -16.3,
-   "ytdReturn": -48.49
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EKDMR",
@@ -3150,11 +2370,7 @@
    "multiple": 4.7,
    "evSales": 0.3,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": 1.01,
-   "weekReturn": -1.09,
-   "monthReturn": -7.58,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EKGYO",
@@ -3166,11 +2382,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": 1.31,
-   "weekReturn": -3.35,
-   "monthReturn": -10.78,
-   "ytdReturn": -25.87
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EKIM",
@@ -3182,11 +2394,7 @@
    "multiple": 4.9,
    "evSales": 1.1,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -4.32,
-   "weekReturn": -7.8,
-   "monthReturn": -15.23,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EKIZ",
@@ -3198,11 +2406,7 @@
    "multiple": null,
    "evSales": 1.0,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -0.53,
-   "weekReturn": 1.74,
-   "monthReturn": -4.51,
-   "ytdReturn": -76.92
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EKOS",
@@ -3214,11 +2418,7 @@
    "multiple": null,
    "evSales": 1.1,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -2.09,
-   "weekReturn": 0.86,
-   "monthReturn": 4.93,
-   "ytdReturn": -60.2
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EKSUN",
@@ -3230,11 +2430,7 @@
    "multiple": 7.7,
    "evSales": 0.3,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -5.01,
-   "weekReturn": -3.13,
-   "monthReturn": -12.11,
-   "ytdReturn": -35.42
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ELITE",
@@ -3246,11 +2442,7 @@
    "multiple": 4.2,
    "evSales": 0.8,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -0.51,
-   "weekReturn": 8.23,
-   "monthReturn": 2.5,
-   "ytdReturn": -37.24
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EMKEL",
@@ -3262,11 +2454,7 @@
    "multiple": 5.7,
    "evSales": 0.9,
    "pb": 0.6,
-   "ratioPeriod": "6/2026",
-   "return": -4.96,
-   "weekReturn": -18.62,
-   "monthReturn": -26.1,
-   "ytdReturn": -88.35
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "EMNIS",
@@ -3278,11 +2466,7 @@
    "multiple": 18.9,
    "evSales": 1.3,
    "pb": 2.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.55,
-   "weekReturn": -9.7,
-   "monthReturn": -13.39,
-   "ytdReturn": -23.42
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EMPAE",
@@ -3294,11 +2478,7 @@
    "multiple": 8.2,
    "evSales": 0.8,
    "pb": 2.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.64,
-   "weekReturn": -8.19,
-   "monthReturn": -13.61,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ENDAE",
@@ -3310,11 +2490,7 @@
    "multiple": 0.8,
    "evSales": 0.4,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -5.94,
-   "weekReturn": 0.71,
-   "monthReturn": -23.8,
-   "ytdReturn": -59.6
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ENERY",
@@ -3326,11 +2502,7 @@
    "multiple": 16.7,
    "evSales": 3.2,
    "pb": 2.2,
-   "ratioPeriod": "9/2026",
-   "return": 0.94,
-   "weekReturn": 8.29,
-   "monthReturn": 19.22,
-   "ytdReturn": 78.89
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ENJSA",
@@ -3342,11 +2514,7 @@
    "multiple": 3.6,
    "evSales": 0.7,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -0.1,
-   "weekReturn": -1.69,
-   "monthReturn": -3.77,
-   "ytdReturn": 20.69
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ENKAI",
@@ -3358,11 +2526,7 @@
    "multiple": 6.6,
    "evSales": 1.3,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.08,
-   "weekReturn": -2.81,
-   "monthReturn": -0.06,
-   "ytdReturn": 2.19
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ENPRA",
@@ -3374,11 +2538,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 18.4,
-   "ratioPeriod": "9/2026",
-   "return": 0.27,
-   "weekReturn": 1.65,
-   "monthReturn": -4.0,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ENSRI",
@@ -3390,11 +2550,7 @@
    "multiple": 39.1,
    "evSales": 2.8,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -3.09,
-   "weekReturn": -7.39,
-   "monthReturn": -16.44,
-   "ytdReturn": -89.08
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ENTRA",
@@ -3406,11 +2562,7 @@
    "multiple": 10.7,
    "evSales": 7.1,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -0.66,
-   "weekReturn": -0.22,
-   "monthReturn": -1.09,
-   "ytdReturn": -4.01
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EPLAS",
@@ -3422,11 +2574,7 @@
    "multiple": 5.8,
    "evSales": 0.3,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -0.48,
-   "weekReturn": -2.56,
-   "monthReturn": -12.71,
-   "ytdReturn": -17.03
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ERBOS",
@@ -3438,11 +2586,7 @@
    "multiple": 6.5,
    "evSales": 0.4,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -0.8,
-   "weekReturn": -3.06,
-   "monthReturn": -15.02,
-   "ytdReturn": -58.09
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ERCB",
@@ -3454,11 +2598,7 @@
    "multiple": null,
    "evSales": 1.7,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -3.04,
-   "weekReturn": -8.45,
-   "monthReturn": -22.46,
-   "ytdReturn": -69.2
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EREGL",
@@ -3470,11 +2610,7 @@
    "multiple": 8.1,
    "evSales": 0.9,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.02,
-   "weekReturn": 1.51,
-   "monthReturn": 0.98,
-   "ytdReturn": 31.49
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ERSU",
@@ -3486,11 +2622,7 @@
    "multiple": null,
    "evSales": 5.5,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": -1.12,
-   "monthReturn": -16.92,
-   "ytdReturn": -28.28
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ESCAR",
@@ -3502,11 +2634,7 @@
    "multiple": 6.5,
    "evSales": 0.9,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": 9.96,
-   "weekReturn": 24.05,
-   "monthReturn": 3.78,
-   "ytdReturn": -59.91
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ESCOM",
@@ -3518,11 +2646,7 @@
    "multiple": 0.6,
    "evSales": 0.6,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.7,
-   "weekReturn": -4.62,
-   "monthReturn": -7.67,
-   "ytdReturn": -21.89
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ESEN",
@@ -3534,11 +2658,7 @@
    "multiple": 21.3,
    "evSales": 7.6,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -2.07,
-   "weekReturn": -11.25,
-   "monthReturn": -24.06,
-   "ytdReturn": -68.02
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ETILR",
@@ -3550,11 +2670,7 @@
    "multiple": 9.5,
    "evSales": 1.0,
    "pb": 3.0,
-   "ratioPeriod": "9/2026",
-   "return": -2.39,
-   "weekReturn": 0.35,
-   "monthReturn": 8.95,
-   "ytdReturn": 53.35
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ETYAT",
@@ -3566,11 +2682,7 @@
    "multiple": null,
    "evSales": 6.7,
    "pb": 6.1,
-   "ratioPeriod": "9/2026",
-   "return": 2.5,
-   "weekReturn": -5.68,
-   "monthReturn": -23.72,
-   "ytdReturn": -5.42
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EUHOL",
@@ -3582,11 +2694,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": -4.53,
-   "weekReturn": -4.05,
-   "monthReturn": -32.68,
-   "ytdReturn": -65.86
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EUKYO",
@@ -3598,11 +2706,7 @@
    "multiple": null,
    "evSales": 11.2,
    "pb": 6.6,
-   "ratioPeriod": "9/2026",
-   "return": -2.65,
-   "weekReturn": -0.68,
-   "monthReturn": -0.56,
-   "ytdReturn": 53.75
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EUPWR",
@@ -3614,11 +2718,7 @@
    "multiple": 6.2,
    "evSales": 1.2,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": -0.07,
-   "weekReturn": -10.6,
-   "monthReturn": -17.61,
-   "ytdReturn": -18.72
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EUREN",
@@ -3630,11 +2730,7 @@
    "multiple": 5.9,
    "evSales": 0.5,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.97,
-   "weekReturn": -3.4,
-   "monthReturn": -10.36,
-   "ytdReturn": -68.61
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EUYO",
@@ -3646,11 +2742,7 @@
    "multiple": 22.3,
    "evSales": 1.4,
    "pb": 1.8,
-   "ratioPeriod": "9/2026",
-   "return": -6.02,
-   "weekReturn": -13.01,
-   "monthReturn": -21.21,
-   "ytdReturn": -49.68
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "EYGYO",
@@ -3662,11 +2754,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 0.54,
-   "weekReturn": 7.56,
-   "monthReturn": 6.94,
-   "ytdReturn": -51.19
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "FADE",
@@ -3678,11 +2766,7 @@
    "multiple": 8.3,
    "evSales": 0.7,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -3.87,
-   "weekReturn": 0.39,
-   "monthReturn": -15.66,
-   "ytdReturn": -42.28
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "FENER",
@@ -3694,11 +2778,7 @@
    "multiple": null,
    "evSales": 1.0,
    "pb": 1.4,
-   "ratioPeriod": "3/2026",
-   "return": 9.88,
-   "weekReturn": 8.62,
-   "monthReturn": -2.58,
-   "ytdReturn": -44.74
+   "ratioPeriod": "3/2026"
   },
   {
    "code": "FLAP",
@@ -3710,11 +2790,7 @@
    "multiple": null,
    "evSales": 2.7,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -5.65,
-   "weekReturn": -4.64,
-   "monthReturn": 26.54,
-   "ytdReturn": 28.99
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "FMIZP",
@@ -3726,11 +2802,7 @@
    "multiple": 11.2,
    "evSales": 2.2,
    "pb": 3.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.19,
-   "weekReturn": -3.55,
-   "monthReturn": -11.44,
-   "ytdReturn": -41.84
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "FONET",
@@ -3742,11 +2814,7 @@
    "multiple": 5.4,
    "evSales": 2.5,
    "pb": 1.4,
-   "ratioPeriod": "9/2026",
-   "return": -2.8,
-   "weekReturn": -0.29,
-   "monthReturn": -9.64,
-   "ytdReturn": 24.37
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "FORMT",
@@ -3758,11 +2826,7 @@
    "multiple": null,
    "evSales": 0.9,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.6,
-   "weekReturn": -3.85,
-   "monthReturn": -11.76,
-   "ytdReturn": -76.49
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "FORTE",
@@ -3774,11 +2838,7 @@
    "multiple": 3.7,
    "evSales": 1.2,
    "pb": 1.5,
-   "ratioPeriod": "9/2026",
-   "return": -1.67,
-   "weekReturn": 3.56,
-   "monthReturn": -1.95,
-   "ytdReturn": 2.54
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "FRIGO",
@@ -3790,11 +2850,7 @@
    "multiple": null,
    "evSales": 1.5,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": -3.95,
-   "weekReturn": 12.89,
-   "monthReturn": -8.75,
-   "ytdReturn": -16.09
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "FRMPL",
@@ -3806,11 +2862,7 @@
    "multiple": 3.0,
    "evSales": 0.6,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.16,
-   "weekReturn": -4.85,
-   "monthReturn": -9.57,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "FROTO",
@@ -3822,11 +2874,7 @@
    "multiple": 7.3,
    "evSales": 0.4,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.08,
-   "weekReturn": -5.46,
-   "monthReturn": -12.45,
-   "ytdReturn": -30.09
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "FZLGY",
@@ -3838,11 +2886,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.4,
-   "ratioPeriod": "9/2026",
-   "return": -4.53,
-   "weekReturn": -6.23,
-   "monthReturn": -27.61,
-   "ytdReturn": -59.08
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GARAN",
@@ -3854,11 +2898,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.0,
-   "weekReturn": -1.78,
-   "monthReturn": 0.14,
-   "ytdReturn": 0.27
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GARFA",
@@ -3870,11 +2910,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -2.16,
-   "weekReturn": -1.12,
-   "monthReturn": -10.4,
-   "ytdReturn": -33.05
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GATEG",
@@ -3886,11 +2922,7 @@
    "multiple": 10.9,
    "evSales": 1.0,
    "pb": 2.3,
-   "ratioPeriod": "9/2026",
-   "return": 0.72,
-   "weekReturn": -7.89,
-   "monthReturn": -23.08,
-   "ytdReturn": -75.18
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GEDIK",
@@ -3902,11 +2934,7 @@
    "multiple": 3.1,
    "evSales": 0.0,
    "pb": 1.7,
-   "ratioPeriod": "9/2026",
-   "return": 0.22,
-   "weekReturn": 0.0,
-   "monthReturn": -0.44,
-   "ytdReturn": -15.23
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GEDZA",
@@ -3918,11 +2946,7 @@
    "multiple": 1.2,
    "evSales": 0.3,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -0.59,
-   "weekReturn": -7.83,
-   "monthReturn": -13.4,
-   "ytdReturn": -46.33
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GENIL",
@@ -3934,11 +2958,7 @@
    "multiple": 6.2,
    "evSales": 1.0,
    "pb": 1.4,
-   "ratioPeriod": "9/2026",
-   "return": -7.55,
-   "weekReturn": 5.25,
-   "monthReturn": 1.61,
-   "ytdReturn": -66.69
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GENKM",
@@ -3950,11 +2970,7 @@
    "multiple": 3.0,
    "evSales": 0.5,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.3,
-   "weekReturn": -0.19,
-   "monthReturn": -8.45,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GENTS",
@@ -3966,11 +2982,7 @@
    "multiple": 3.0,
    "evSales": 0.3,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -2.53,
-   "weekReturn": -5.71,
-   "monthReturn": -20.07,
-   "ytdReturn": -75.24
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GEREL",
@@ -3982,11 +2994,7 @@
    "multiple": 8.0,
    "evSales": 2.7,
    "pb": 1.6,
-   "ratioPeriod": "9/2026",
-   "return": 3.54,
-   "weekReturn": -0.59,
-   "monthReturn": -17.31,
-   "ytdReturn": -2.59
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GESAN",
@@ -3998,11 +3006,7 @@
    "multiple": 4.0,
    "evSales": 0.7,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 0.96,
-   "weekReturn": -3.95,
-   "monthReturn": -19.35,
-   "ytdReturn": -45.56
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GIPTA",
@@ -4014,11 +3018,7 @@
    "multiple": null,
    "evSales": 0.8,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -5.34,
-   "weekReturn": -10.01,
-   "monthReturn": -17.06,
-   "ytdReturn": -71.05
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GLBMD",
@@ -4030,11 +3030,7 @@
    "multiple": 6.1,
    "evSales": 0.0,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": 0.38,
-   "weekReturn": -2.24,
-   "monthReturn": -15.24,
-   "ytdReturn": -61.82
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GLCVY",
@@ -4046,11 +3042,7 @@
    "multiple": 0.0,
    "evSales": 0.6,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": 1.37,
-   "weekReturn": -1.9,
-   "monthReturn": -6.17,
-   "ytdReturn": -59.63
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GLRMK",
@@ -4062,11 +3054,7 @@
    "multiple": 6.1,
    "evSales": 0.7,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": -0.57,
-   "weekReturn": 5.19,
-   "monthReturn": 5.37,
-   "ytdReturn": -30.46
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GLRYH",
@@ -4078,11 +3066,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": 3.17,
-   "weekReturn": 25.0,
-   "monthReturn": 14.04,
-   "ytdReturn": -65.24
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GLYHO",
@@ -4094,11 +3078,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.6,
-   "ratioPeriod": "9/2026",
-   "return": -3.42,
-   "weekReturn": 2.41,
-   "monthReturn": 2.97,
-   "ytdReturn": 28.64
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GMTAS",
@@ -4110,11 +3090,7 @@
    "multiple": 21.0,
    "evSales": 2.0,
    "pb": 2.8,
-   "ratioPeriod": "9/2026",
-   "return": -2.19,
-   "weekReturn": -3.12,
-   "monthReturn": 0.54,
-   "ytdReturn": 100.18
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GOKNR",
@@ -4126,11 +3102,7 @@
    "multiple": 2.7,
    "evSales": 0.3,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.95,
-   "weekReturn": 7.73,
-   "monthReturn": 4.04,
-   "ytdReturn": -37.8
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GOLDA",
@@ -4142,11 +3114,7 @@
    "multiple": 9.4,
    "evSales": 0.3,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": 0.55,
-   "weekReturn": 2.64,
-   "monthReturn": 5.63,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GOLTS",
@@ -4158,11 +3126,7 @@
    "multiple": 8.1,
    "evSales": 0.6,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": 0.31,
-   "weekReturn": -2.6,
-   "monthReturn": -10.23,
-   "ytdReturn": -37.03
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GOODY",
@@ -4174,11 +3138,7 @@
    "multiple": 2.5,
    "evSales": 0.1,
    "pb": 2.0,
-   "ratioPeriod": "9/2026",
-   "return": -2.56,
-   "weekReturn": -3.18,
-   "monthReturn": -10.59,
-   "ytdReturn": -41.76
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GOZDE",
@@ -4190,11 +3150,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -6.13,
-   "weekReturn": 2.81,
-   "monthReturn": 16.21,
-   "ytdReturn": -22.42
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GRNYO",
@@ -4206,11 +3162,7 @@
    "multiple": null,
    "evSales": 0.4,
    "pb": 2.5,
-   "ratioPeriod": "9/2026",
-   "return": -0.58,
-   "weekReturn": -5.14,
-   "monthReturn": -22.6,
-   "ytdReturn": -65.49
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GRSEL",
@@ -4222,11 +3174,7 @@
    "multiple": 4.3,
    "evSales": 1.4,
    "pb": 1.5,
-   "ratioPeriod": "9/2026",
-   "return": 0.86,
-   "weekReturn": 2.88,
-   "monthReturn": -6.26,
-   "ytdReturn": -30.4
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GRTHO",
@@ -4238,11 +3186,7 @@
    "multiple": 10.3,
    "evSales": 1.0,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -0.51,
-   "weekReturn": 2.09,
-   "monthReturn": 5.5,
-   "ytdReturn": -79.57
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GSDDE",
@@ -4254,11 +3198,7 @@
    "multiple": 1.0,
    "evSales": 0.5,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -0.7,
-   "weekReturn": 1.31,
-   "monthReturn": -9.86,
-   "ytdReturn": -17.23
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GSDHO",
@@ -4270,11 +3210,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": 2.95,
-   "monthReturn": 1.32,
-   "ytdReturn": -15.97
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GSRAY",
@@ -4286,11 +3222,7 @@
    "multiple": 4.9,
    "evSales": 0.7,
    "pb": 0.5,
-   "ratioPeriod": "3/2026",
-   "return": 4.69,
-   "weekReturn": 1.52,
-   "monthReturn": -1.47,
-   "ytdReturn": -42.24
+   "ratioPeriod": "3/2026"
   },
   {
    "code": "GUBRF",
@@ -4302,11 +3234,7 @@
    "multiple": 5.5,
    "evSales": 1.1,
    "pb": 2.0,
-   "ratioPeriod": "9/2026",
-   "return": 0.19,
-   "weekReturn": -4.7,
-   "monthReturn": -9.86,
-   "ytdReturn": -24.96
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GUNDG",
@@ -4318,11 +3246,7 @@
    "multiple": null,
    "evSales": 0.6,
    "pb": 1.9,
-   "ratioPeriod": "6/2026",
-   "return": 2.86,
-   "weekReturn": 0.79,
-   "monthReturn": -66.53,
-   "ytdReturn": -83.75
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "GWIND",
@@ -4334,11 +3258,7 @@
    "multiple": 6.8,
    "evSales": 4.1,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -0.92,
-   "weekReturn": -4.26,
-   "monthReturn": -3.4,
-   "ytdReturn": -24.32
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "GZNMI",
@@ -4350,11 +3270,7 @@
    "multiple": 16.8,
    "evSales": 0.5,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -3.09,
-   "weekReturn": -3.09,
-   "monthReturn": -19.62,
-   "ytdReturn": -73.05
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HALKB",
@@ -4366,11 +3282,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": 0.87,
-   "weekReturn": 8.28,
-   "monthReturn": 4.25,
-   "ytdReturn": 6.69
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HATEK",
@@ -4382,11 +3294,7 @@
    "multiple": 20.1,
    "evSales": 1.9,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -2.52,
-   "weekReturn": -15.35,
-   "monthReturn": -21.44,
-   "ytdReturn": -65.33
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HATSN",
@@ -4398,11 +3306,7 @@
    "multiple": null,
    "evSales": 1.3,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -1.95,
-   "weekReturn": -4.17,
-   "monthReturn": 0.0,
-   "ytdReturn": -42.86
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HDFGS",
@@ -4414,11 +3318,7 @@
    "multiple": 1.2,
    "evSales": 1.1,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -0.88,
-   "weekReturn": -3.45,
-   "monthReturn": 2.75,
-   "ytdReturn": -64.44
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HEDEF",
@@ -4430,11 +3330,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 2.2,
-   "ratioPeriod": "9/2026",
-   "return": -2.73,
-   "weekReturn": -18.04,
-   "monthReturn": 12.07,
-   "ytdReturn": -83.61
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HEKTS",
@@ -4446,11 +3342,7 @@
    "multiple": null,
    "evSales": 3.3,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -2.74,
-   "weekReturn": -2.74,
-   "monthReturn": -8.97,
-   "ytdReturn": -53.59
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HKTM",
@@ -4462,11 +3354,7 @@
    "multiple": null,
    "evSales": 1.6,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -1.26,
-   "weekReturn": -6.5,
-   "monthReturn": -2.07,
-   "ytdReturn": 8.26
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HLGYO",
@@ -4478,11 +3366,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.06,
-   "weekReturn": -2.62,
-   "monthReturn": -12.26,
-   "ytdReturn": -15.07
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HOROZ",
@@ -4494,11 +3378,7 @@
    "multiple": 3.9,
    "evSales": 0.4,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -0.96,
-   "weekReturn": -5.65,
-   "monthReturn": -19.27,
-   "ytdReturn": -58.18
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HRKET",
@@ -4510,11 +3390,7 @@
    "multiple": 8.7,
    "evSales": 2.1,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": 1.48,
-   "weekReturn": -16.46,
-   "monthReturn": 1.78,
-   "ytdReturn": 36.73
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HTTBT",
@@ -4526,11 +3402,7 @@
    "multiple": 6.8,
    "evSales": 2.7,
    "pb": 1.9,
-   "ratioPeriod": "9/2026",
-   "return": -4.93,
-   "weekReturn": 2.48,
-   "monthReturn": -16.52,
-   "ytdReturn": -44.85
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HUBVC",
@@ -4542,11 +3414,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": 3.63,
-   "weekReturn": 3.09,
-   "monthReturn": -4.31,
-   "ytdReturn": -19.68
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HUNER",
@@ -4558,11 +3426,7 @@
    "multiple": 7.4,
    "evSales": 4.8,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -2.43,
-   "weekReturn": 1.69,
-   "monthReturn": -3.22,
-   "ytdReturn": 16.83
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "HURGZ",
@@ -4574,11 +3438,7 @@
    "multiple": null,
    "evSales": 1.4,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -3.34,
-   "weekReturn": -9.92,
-   "monthReturn": -7.56,
-   "ytdReturn": -41.0
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ICBCT",
@@ -4590,11 +3450,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -0.75,
-   "weekReturn": -0.64,
-   "monthReturn": -17.75,
-   "ytdReturn": -29.24
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ICUGS",
@@ -4606,11 +3462,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": -2.7,
-   "monthReturn": -6.9,
-   "ytdReturn": -58.62
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "IDGYO",
@@ -4622,11 +3474,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": -9.95,
-   "weekReturn": -20.5,
-   "monthReturn": -31.41,
-   "ytdReturn": -47.8
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "IEYHO",
@@ -4638,11 +3486,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.9,
-   "ratioPeriod": "9/2026",
-   "return": 1.48,
-   "weekReturn": -10.34,
-   "monthReturn": -30.81,
-   "ytdReturn": -89.71
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "IHAAS",
@@ -4654,11 +3498,7 @@
    "multiple": null,
    "evSales": 2.0,
    "pb": 4.5,
-   "ratioPeriod": "9/2026",
-   "return": -1.5,
-   "weekReturn": -2.07,
-   "monthReturn": -10.97,
-   "ytdReturn": -79.27
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "IHEVA",
@@ -4670,11 +3510,7 @@
    "multiple": 3.8,
    "evSales": 0.3,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -2.19,
-   "weekReturn": -13.55,
-   "monthReturn": -25.56,
-   "ytdReturn": -39.64
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "IHGZT",
@@ -4686,11 +3522,7 @@
    "multiple": null,
    "evSales": 0.3,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": -5.33,
-   "monthReturn": -12.35,
-   "ytdReturn": -54.49
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "IHLAS",
@@ -4702,11 +3534,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -2.86,
-   "weekReturn": -4.23,
-   "monthReturn": -9.33,
-   "ytdReturn": -60.47
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "IHLGM",
@@ -4718,11 +3546,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -4.13,
-   "weekReturn": -9.38,
-   "monthReturn": -7.94,
-   "ytdReturn": -43.41
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "IHYAY",
@@ -4734,11 +3558,7 @@
    "multiple": null,
    "evSales": 0.2,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -1.37,
-   "weekReturn": -2.7,
-   "monthReturn": -16.28,
-   "ytdReturn": -63.27
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "IMASM",
@@ -4750,11 +3570,7 @@
    "multiple": 9.1,
    "evSales": 0.6,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": 1.34,
-   "monthReturn": 12.69,
-   "ytdReturn": -67.8
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "INDES",
@@ -4766,11 +3582,7 @@
    "multiple": 0.9,
    "evSales": 0.0,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -0.26,
-   "weekReturn": -0.51,
-   "monthReturn": -2.86,
-   "ytdReturn": 1.43
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "INFO",
@@ -4782,11 +3594,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 1.2,
-   "weekReturn": -6.67,
-   "monthReturn": 6.33,
-   "ytdReturn": -52.0
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "INGRM",
@@ -4798,11 +3606,7 @@
    "multiple": 8.5,
    "evSales": 0.2,
    "pb": 1.7,
-   "ratioPeriod": "9/2026",
-   "return": -2.72,
-   "weekReturn": -10.98,
-   "monthReturn": -16.68,
-   "ytdReturn": -61.73
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "INTEK",
@@ -4814,11 +3618,7 @@
    "multiple": 7.3,
    "evSales": 2.6,
    "pb": 13.6,
-   "ratioPeriod": "6/2026",
-   "return": 4.27,
-   "weekReturn": -13.98,
-   "monthReturn": 28.57,
-   "ytdReturn": -36.43
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "INTEM",
@@ -4830,11 +3630,7 @@
    "multiple": 4.7,
    "evSales": 1.1,
    "pb": 2.1,
-   "ratioPeriod": "9/2026",
-   "return": -6.73,
-   "weekReturn": -3.91,
-   "monthReturn": -15.18,
-   "ytdReturn": -52.83
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "INTET",
@@ -4846,11 +3642,7 @@
    "multiple": 4.2,
    "evSales": 1.4,
    "pb": 1.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.1,
-   "weekReturn": 6.63,
-   "monthReturn": 0.9,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "INVEO",
@@ -4862,11 +3654,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.2,
-   "weekReturn": 0.92,
-   "monthReturn": -8.84,
-   "ytdReturn": -60.43
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "INVES",
@@ -4878,11 +3666,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 4.2,
-   "ratioPeriod": "9/2026",
-   "return": -3.74,
-   "weekReturn": 2.69,
-   "monthReturn": 1.83,
-   "ytdReturn": 93.07
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ISATR",
@@ -4894,11 +3678,7 @@
    "multiple": null,
    "evSales": null,
    "pb": null,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": 0.0,
-   "monthReturn": 0.0,
-   "ytdReturn": 0.0
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ISBIR",
@@ -4910,11 +3690,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "6/2026",
-   "return": 0.0,
-   "weekReturn": 7.01,
-   "monthReturn": -6.15,
-   "ytdReturn": -51.1
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "ISBTR",
@@ -4926,11 +3702,7 @@
    "multiple": null,
    "evSales": null,
    "pb": null,
-   "ratioPeriod": "9/2026",
-   "return": -1.13,
-   "weekReturn": 2.26,
-   "monthReturn": -5.96,
-   "ytdReturn": -21.36
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ISCTR",
@@ -4942,11 +3714,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -0.51,
-   "weekReturn": 18.48,
-   "monthReturn": 14.56,
-   "ytdReturn": 0.15
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ISDMR",
@@ -4958,11 +3726,7 @@
    "multiple": 7.8,
    "evSales": 0.9,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": 1.68,
-   "monthReturn": 9.36,
-   "ytdReturn": 56.42
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ISFIN",
@@ -4974,11 +3738,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -0.52,
-   "weekReturn": 5.51,
-   "monthReturn": -4.29,
-   "ytdReturn": -18.04
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ISGSY",
@@ -4990,11 +3750,7 @@
    "multiple": 2.2,
    "evSales": 1.5,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.81,
-   "weekReturn": 1.68,
-   "monthReturn": -6.03,
-   "ytdReturn": -11.14
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ISGYO",
@@ -5006,11 +3762,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": 2.6,
-   "weekReturn": 6.93,
-   "monthReturn": 3.32,
-   "ytdReturn": -15.11
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ISKPL",
@@ -5022,11 +3774,7 @@
    "multiple": 6.8,
    "evSales": 1.5,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -1.69,
-   "weekReturn": -6.07,
-   "monthReturn": -18.02,
-   "ytdReturn": -80.07
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ISKUR",
@@ -5038,11 +3786,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.0,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": 0.0,
-   "monthReturn": 0.0,
-   "ytdReturn": 14.58
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ISMEN",
@@ -5054,11 +3798,7 @@
    "multiple": 0.6,
    "evSales": 0.0,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": 0.24,
-   "weekReturn": 0.08,
-   "monthReturn": 0.95,
-   "ytdReturn": -30.65
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ISSEN",
@@ -5070,11 +3810,7 @@
    "multiple": 12.5,
    "evSales": 1.1,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -3.34,
-   "weekReturn": 21.52,
-   "monthReturn": 4.51,
-   "ytdReturn": -35.52
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ISVEA",
@@ -5086,11 +3822,7 @@
    "multiple": 8.4,
    "evSales": 2.4,
    "pb": 1.5,
-   "ratioPeriod": "9/2026",
-   "return": -4.94,
-   "weekReturn": -15.24,
-   "monthReturn": -26.42,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ISYAT",
@@ -5102,11 +3834,7 @@
    "multiple": 0.2,
    "evSales": 0.0,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -2.43,
-   "weekReturn": -1.51,
-   "monthReturn": -4.93,
-   "ytdReturn": -40.11
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "IZENR",
@@ -5118,11 +3846,7 @@
    "multiple": 15.3,
    "evSales": 0.9,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -2.22,
-   "weekReturn": -4.94,
-   "monthReturn": -14.44,
-   "ytdReturn": -67.2
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "IZFAS",
@@ -5134,11 +3858,7 @@
    "multiple": null,
    "evSales": 2.3,
    "pb": 2.9,
-   "ratioPeriod": "9/2026",
-   "return": -9.94,
-   "weekReturn": -19.18,
-   "monthReturn": -37.5,
-   "ytdReturn": -87.19
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "IZINV",
@@ -5150,11 +3870,7 @@
    "multiple": null,
    "evSales": 4.0,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -6.1,
-   "weekReturn": -12.41,
-   "monthReturn": -27.73,
-   "ytdReturn": -72.11
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "IZMDC",
@@ -5166,11 +3882,7 @@
    "multiple": 29.2,
    "evSales": 0.4,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.18,
-   "weekReturn": -5.19,
-   "monthReturn": -7.15,
-   "ytdReturn": -13.61
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "JANTS",
@@ -5182,11 +3894,7 @@
    "multiple": 11.1,
    "evSales": 0.9,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -1.13,
-   "weekReturn": -3.71,
-   "monthReturn": -5.33,
-   "ytdReturn": -48.47
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KAPLM",
@@ -5198,11 +3906,7 @@
    "multiple": null,
    "evSales": 0.6,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 1.43,
-   "weekReturn": -6.81,
-   "monthReturn": -30.87,
-   "ytdReturn": -73.98
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KARCL",
@@ -5214,11 +3918,7 @@
    "multiple": 17.6,
    "evSales": 1.7,
    "pb": 1.8,
-   "ratioPeriod": "9/2026",
-   "return": 0.97,
-   "weekReturn": -6.59,
-   "monthReturn": -21.59,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KAREL",
@@ -5230,11 +3930,7 @@
    "multiple": 4.4,
    "evSales": 0.5,
    "pb": 4.7,
-   "ratioPeriod": "9/2026",
-   "return": 1.3,
-   "weekReturn": 0.52,
-   "monthReturn": 0.52,
-   "ytdReturn": -53.69
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KARSN",
@@ -5246,11 +3942,7 @@
    "multiple": 3.6,
    "evSales": 0.5,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.52,
-   "weekReturn": -4.43,
-   "monthReturn": -17.77,
-   "ytdReturn": -36.63
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KARTN",
@@ -5262,11 +3954,7 @@
    "multiple": null,
    "evSales": 1.1,
    "pb": 1.6,
-   "ratioPeriod": "9/2026",
-   "return": 9.96,
-   "weekReturn": 18.78,
-   "monthReturn": -19.73,
-   "ytdReturn": -13.21
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KATMR",
@@ -5278,11 +3966,7 @@
    "multiple": 8.7,
    "evSales": 1.9,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -0.95,
-   "weekReturn": -3.7,
-   "monthReturn": -15.45,
-   "ytdReturn": -62.72
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KAYSE",
@@ -5294,11 +3978,7 @@
    "multiple": null,
    "evSales": 0.7,
    "pb": 0.1,
-   "ratioPeriod": "6/2026",
-   "return": -2.21,
-   "weekReturn": -2.21,
-   "monthReturn": -14.08,
-   "ytdReturn": -59.22
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "KBORU",
@@ -5310,11 +3990,7 @@
    "multiple": 5.6,
    "evSales": 1.2,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -3.06,
-   "weekReturn": -3.57,
-   "monthReturn": -14.04,
-   "ytdReturn": -36.56
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KCAER",
@@ -5326,11 +4002,7 @@
    "multiple": 5.3,
    "evSales": 0.8,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": 2.13,
-   "weekReturn": 10.28,
-   "monthReturn": -3.17,
-   "ytdReturn": -3.36
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KCHOL",
@@ -5342,11 +4014,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -1.28,
-   "weekReturn": -2.1,
-   "monthReturn": -6.28,
-   "ytdReturn": 9.08
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KENT",
@@ -5358,11 +4026,7 @@
    "multiple": null,
    "evSales": 3.7,
    "pb": 8.8,
-   "ratioPeriod": "9/2026",
-   "return": -0.23,
-   "weekReturn": -0.72,
-   "monthReturn": -8.53,
-   "ytdReturn": -53.66
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KERVN",
@@ -5374,11 +4038,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -1.65,
-   "weekReturn": -22.53,
-   "monthReturn": -33.97,
-   "ytdReturn": 85.71
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KFEIN",
@@ -5390,11 +4050,7 @@
    "multiple": 2.0,
    "evSales": 0.2,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 1.39,
-   "weekReturn": -8.35,
-   "monthReturn": -5.59,
-   "ytdReturn": -49.42
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KGYO",
@@ -5406,11 +4062,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 3.4,
-   "ratioPeriod": "9/2026",
-   "return": -10.0,
-   "weekReturn": -14.91,
-   "monthReturn": -35.54,
-   "ytdReturn": -6.59
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KIMMR",
@@ -5422,11 +4074,7 @@
    "multiple": 1.8,
    "evSales": 0.2,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.06,
-   "weekReturn": -1.25,
-   "monthReturn": -0.39,
-   "ytdReturn": -20.3
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KLGYO",
@@ -5438,11 +4086,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": 1.99,
-   "weekReturn": 0.33,
-   "monthReturn": -8.06,
-   "ytdReturn": -49.43
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KLKIM",
@@ -5454,11 +4098,7 @@
    "multiple": 2.2,
    "evSales": 0.5,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -0.7,
-   "weekReturn": -5.42,
-   "monthReturn": -7.91,
-   "ytdReturn": -50.79
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KLMSN",
@@ -5470,11 +4110,7 @@
    "multiple": 7.9,
    "evSales": 0.5,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.43,
-   "weekReturn": -2.12,
-   "monthReturn": -18.89,
-   "ytdReturn": -56.07
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KLNMA",
@@ -5486,11 +4122,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.33,
-   "weekReturn": -6.35,
-   "monthReturn": -17.89,
-   "ytdReturn": -44.85
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KLRHO",
@@ -5502,11 +4134,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -3.32,
-   "weekReturn": -9.35,
-   "monthReturn": -25.07,
-   "ytdReturn": -95.56
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KLSER",
@@ -5518,11 +4146,7 @@
    "multiple": 17.2,
    "evSales": 0.9,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.84,
-   "weekReturn": -5.34,
-   "monthReturn": -13.77,
-   "ytdReturn": -48.09
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KLSYN",
@@ -5534,11 +4158,7 @@
    "multiple": 21.5,
    "evSales": 3.1,
    "pb": 1.6,
-   "ratioPeriod": "9/2026",
-   "return": 2.79,
-   "weekReturn": 6.1,
-   "monthReturn": 17.01,
-   "ytdReturn": 119.26
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KLYPV",
@@ -5550,11 +4170,7 @@
    "multiple": 12.6,
    "evSales": 3.3,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -0.61,
-   "weekReturn": 1.19,
-   "monthReturn": -3.82,
-   "ytdReturn": -16.12
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KMPUR",
@@ -5566,11 +4182,7 @@
    "multiple": 4.6,
    "evSales": 0.7,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": 1.78,
-   "weekReturn": 3.43,
-   "monthReturn": 5.74,
-   "ytdReturn": -31.29
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KNFRT",
@@ -5582,11 +4194,7 @@
    "multiple": 10.5,
    "evSales": 0.3,
    "pb": 1.4,
-   "ratioPeriod": "9/2026",
-   "return": 2.44,
-   "weekReturn": -0.86,
-   "monthReturn": 32.57,
-   "ytdReturn": -29.14
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KOCMT",
@@ -5598,11 +4206,7 @@
    "multiple": 12.0,
    "evSales": 0.2,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -4.28,
-   "weekReturn": -7.73,
-   "monthReturn": -19.37,
-   "ytdReturn": -28.11
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KONKA",
@@ -5614,11 +4218,7 @@
    "multiple": 8.9,
    "evSales": 0.7,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.9,
-   "weekReturn": -5.35,
-   "monthReturn": -0.8,
-   "ytdReturn": -60.55
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KONTR",
@@ -5630,11 +4230,7 @@
    "multiple": null,
    "evSales": 1.0,
    "pb": 0.4,
-   "ratioPeriod": "6/2026",
-   "return": -3.57,
-   "weekReturn": -7.95,
-   "monthReturn": -26.36,
-   "ytdReturn": -85.94
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "KONYA",
@@ -5646,11 +4242,7 @@
    "multiple": 10.4,
    "evSales": 1.5,
    "pb": 2.2,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": -2.91,
-   "monthReturn": -7.42,
-   "ytdReturn": -43.42
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KOPOL",
@@ -5662,11 +4254,7 @@
    "multiple": 6.6,
    "evSales": 0.7,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -0.41,
-   "weekReturn": -0.41,
-   "monthReturn": -11.4,
-   "ytdReturn": -54.7
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KORDS",
@@ -5678,11 +4266,7 @@
    "multiple": 7.4,
    "evSales": 0.5,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.42,
-   "weekReturn": -5.88,
-   "monthReturn": -6.73,
-   "ytdReturn": -18.43
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KOTON",
@@ -5694,11 +4278,7 @@
    "multiple": 2.2,
    "evSales": 0.4,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -0.4,
-   "weekReturn": -0.67,
-   "monthReturn": -4.26,
-   "ytdReturn": -52.5
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KPEKS",
@@ -5710,11 +4290,7 @@
    "multiple": 9.2,
    "evSales": 1.3,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": 9.09,
-   "weekReturn": 16.22,
-   "monthReturn": 4.48,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KRDMA",
@@ -5726,11 +4302,7 @@
    "multiple": 2.6,
    "evSales": 0.3,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -3.52,
-   "weekReturn": -7.42,
-   "monthReturn": -19.01,
-   "ytdReturn": 5.61
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KRDMB",
@@ -5742,11 +4314,7 @@
    "multiple": 4.0,
    "evSales": 0.5,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -4.26,
-   "weekReturn": 0.53,
-   "monthReturn": -13.9,
-   "ytdReturn": 65.35
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KRDMD",
@@ -5758,11 +4326,7 @@
    "multiple": 3.3,
    "evSales": 0.4,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.18,
-   "weekReturn": -10.87,
-   "monthReturn": -13.47,
-   "ytdReturn": 24.62
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KRGYO",
@@ -5774,11 +4338,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": -0.55,
-   "weekReturn": 1.12,
-   "monthReturn": 6.78,
-   "ytdReturn": 28.83
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KRONT",
@@ -5790,11 +4350,7 @@
    "multiple": 13.0,
    "evSales": 5.2,
    "pb": 3.8,
-   "ratioPeriod": "9/2026",
-   "return": 1.19,
-   "weekReturn": 10.35,
-   "monthReturn": 50.68,
-   "ytdReturn": 72.34
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KRPLS",
@@ -5806,11 +4362,7 @@
    "multiple": 4.1,
    "evSales": 0.9,
    "pb": 1.9,
-   "ratioPeriod": "9/2026",
-   "return": 1.1,
-   "weekReturn": 1.18,
-   "monthReturn": 6.77,
-   "ytdReturn": 54.11
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KRSTL",
@@ -5822,11 +4374,7 @@
    "multiple": 1.8,
    "evSales": 0.2,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -2.4,
-   "weekReturn": -10.93,
-   "monthReturn": -8.43,
-   "ytdReturn": -47.81
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KRTEK",
@@ -5838,11 +4386,7 @@
    "multiple": 10.3,
    "evSales": 0.5,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -3.92,
-   "weekReturn": -17.67,
-   "monthReturn": -13.62,
-   "ytdReturn": -48.6
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KRVGD",
@@ -5854,11 +4398,7 @@
    "multiple": 5.2,
    "evSales": 0.5,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -6.06,
-   "weekReturn": -10.14,
-   "monthReturn": -24.85,
-   "ytdReturn": -54.24
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KSTUR",
@@ -5870,11 +4410,7 @@
    "multiple": 30.6,
    "evSales": 10.5,
    "pb": 7.0,
-   "ratioPeriod": "6/2026",
-   "return": -4.25,
-   "weekReturn": 2.39,
-   "monthReturn": -1.34,
-   "ytdReturn": -54.48
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "KTLEV",
@@ -5886,11 +4422,7 @@
    "multiple": 0.0,
    "evSales": 0.0,
    "pb": 2.2,
-   "ratioPeriod": "6/2026",
-   "return": -9.86,
-   "weekReturn": 1.66,
-   "monthReturn": 30.09,
-   "ytdReturn": 64.87
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "KTSKR",
@@ -5902,11 +4434,7 @@
    "multiple": null,
    "evSales": 0.7,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -4.08,
-   "weekReturn": -6.41,
-   "monthReturn": -14.29,
-   "ytdReturn": -45.47
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KUTPO",
@@ -5918,11 +4446,7 @@
    "multiple": 2.8,
    "evSales": 0.4,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -2.97,
-   "weekReturn": -4.84,
-   "monthReturn": -7.66,
-   "ytdReturn": -53.79
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KUVVA",
@@ -5934,11 +4458,7 @@
    "multiple": 5.0,
    "evSales": 3.4,
    "pb": 4.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.93,
-   "weekReturn": -10.72,
-   "monthReturn": 19.07,
-   "ytdReturn": -56.07
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KUYAS",
@@ -5950,11 +4470,7 @@
    "multiple": 22.3,
    "evSales": 2.6,
    "pb": 1.5,
-   "ratioPeriod": "6/2026",
-   "return": 3.65,
-   "weekReturn": -11.24,
-   "monthReturn": -24.38,
-   "ytdReturn": -85.68
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "KZBGY",
@@ -5966,11 +4482,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": 0.98,
-   "monthReturn": -4.63,
-   "ytdReturn": -68.5
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "KZGYO",
@@ -5982,11 +4494,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -4.75,
-   "weekReturn": -5.94,
-   "monthReturn": 3.15,
-   "ytdReturn": -35.13
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "LIDER",
@@ -5998,11 +4506,7 @@
    "multiple": 8.5,
    "evSales": 2.6,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": -8.88,
-   "weekReturn": -12.47,
-   "monthReturn": -20.0,
-   "ytdReturn": -94.25
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "LIDFA",
@@ -6014,11 +4518,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": 10.27,
-   "monthReturn": 5.92,
-   "ytdReturn": 9.52
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "LILAK",
@@ -6030,11 +4530,7 @@
    "multiple": 2.5,
    "evSales": 0.4,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -3.34,
-   "weekReturn": -2.38,
-   "monthReturn": -1.29,
-   "ytdReturn": -36.5
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "LINK",
@@ -6046,11 +4542,7 @@
    "multiple": 2.7,
    "evSales": 1.3,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -2.28,
-   "weekReturn": -1.83,
-   "monthReturn": -15.08,
-   "ytdReturn": -59.55
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "LKMNH",
@@ -6062,11 +4554,7 @@
    "multiple": 2.9,
    "evSales": 0.7,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -3.36,
-   "weekReturn": 12.33,
-   "monthReturn": -1.08,
-   "ytdReturn": -50.38
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "LMKDC",
@@ -6078,11 +4566,7 @@
    "multiple": 2.3,
    "evSales": 0.8,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -1.45,
-   "weekReturn": -6.49,
-   "monthReturn": -9.41,
-   "ytdReturn": -31.59
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "LOGO",
@@ -6094,11 +4578,7 @@
    "multiple": 3.9,
    "evSales": 1.3,
    "pb": 2.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.78,
-   "weekReturn": -2.68,
-   "monthReturn": -2.03,
-   "ytdReturn": -20.03
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "LRSHO",
@@ -6110,11 +4590,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": 3.17,
-   "weekReturn": 0.0,
-   "monthReturn": -8.45,
-   "ytdReturn": -66.92
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "LUKSK",
@@ -6126,11 +4602,7 @@
    "multiple": null,
    "evSales": 1.8,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -6.3,
-   "weekReturn": -12.22,
-   "monthReturn": -21.56,
-   "ytdReturn": -63.58
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "LXGYO",
@@ -6142,11 +4614,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -3.03,
-   "weekReturn": 16.03,
-   "monthReturn": 23.83,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "LYDHO",
@@ -6158,11 +4626,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -3.72,
-   "weekReturn": 0.0,
-   "monthReturn": -30.92,
-   "ytdReturn": -93.99
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "LYDYE",
@@ -6174,11 +4638,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 3.0,
-   "ratioPeriod": "9/2026",
-   "return": -3.6,
-   "weekReturn": -3.46,
-   "monthReturn": -7.48,
-   "ytdReturn": -85.01
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MAALT",
@@ -6190,11 +4650,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -0.86,
-   "weekReturn": -7.21,
-   "monthReturn": -13.62,
-   "ytdReturn": -29.32
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MACKO",
@@ -6206,11 +4662,7 @@
    "multiple": 3.7,
    "evSales": 1.9,
    "pb": 3.1,
-   "ratioPeriod": "9/2026",
-   "return": 0.38,
-   "weekReturn": -2.69,
-   "monthReturn": 4.27,
-   "ytdReturn": -23.13
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MAGEN",
@@ -6222,11 +4674,7 @@
    "multiple": 22.1,
    "evSales": 8.8,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -9.9,
-   "weekReturn": -15.61,
-   "monthReturn": -48.36,
-   "ytdReturn": -95.46
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MAKIM",
@@ -6238,11 +4686,7 @@
    "multiple": 4.9,
    "evSales": 0.8,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -1.31,
-   "weekReturn": -5.79,
-   "monthReturn": -2.49,
-   "ytdReturn": -29.23
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MAKTK",
@@ -6254,11 +4698,7 @@
    "multiple": 6.0,
    "evSales": 0.9,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.79,
-   "weekReturn": -8.33,
-   "monthReturn": -15.71,
-   "ytdReturn": -71.52
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MANAS",
@@ -6270,11 +4710,7 @@
    "multiple": null,
    "evSales": 4.9,
    "pb": 4.6,
-   "ratioPeriod": "9/2026",
-   "return": 9.95,
-   "weekReturn": -7.23,
-   "monthReturn": 26.33,
-   "ytdReturn": -43.25
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MARBL",
@@ -6286,11 +4722,7 @@
    "multiple": 3.9,
    "evSales": 0.6,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -2.07,
-   "weekReturn": -1.8,
-   "monthReturn": -12.7,
-   "ytdReturn": -42.3
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MARMR",
@@ -6302,11 +4734,7 @@
    "multiple": null,
    "evSales": 0.0,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 1.12,
-   "weekReturn": -8.16,
-   "monthReturn": -15.89,
-   "ytdReturn": -42.68
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MARTI",
@@ -6318,11 +4746,7 @@
    "multiple": null,
    "evSales": 3.1,
    "pb": 0.2,
-   "ratioPeriod": "6/2026",
-   "return": -4.26,
-   "weekReturn": 0.0,
-   "monthReturn": -10.89,
-   "ytdReturn": -47.67
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "MASFN",
@@ -6334,11 +4758,7 @@
    "multiple": 4.0,
    "evSales": 1.2,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": 0.22,
-   "weekReturn": -5.41,
-   "monthReturn": -14.15,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MAVI",
@@ -6350,11 +4770,7 @@
    "multiple": 2.0,
    "evSales": 0.3,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": -0.56,
-   "weekReturn": -4.55,
-   "monthReturn": -21.96,
-   "ytdReturn": -40.93
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MCARD",
@@ -6366,11 +4782,7 @@
    "multiple": 5.2,
    "evSales": 1.1,
    "pb": 2.8,
-   "ratioPeriod": "9/2026",
-   "return": -0.92,
-   "weekReturn": -7.61,
-   "monthReturn": -16.54,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MEDTR",
@@ -6382,11 +4794,7 @@
    "multiple": 3.8,
    "evSales": 0.5,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -4.54,
-   "weekReturn": 3.8,
-   "monthReturn": 2.38,
-   "ytdReturn": -39.05
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MEGAP",
@@ -6398,11 +4806,7 @@
    "multiple": 4.2,
    "evSales": 0.2,
    "pb": 0.1,
-   "ratioPeriod": "3/2026",
-   "return": 0.0,
-   "weekReturn": 0.0,
-   "monthReturn": -3.41,
-   "ytdReturn": -74.24
+   "ratioPeriod": "3/2026"
   },
   {
    "code": "MEGMT",
@@ -6414,11 +4818,7 @@
    "multiple": 7.1,
    "evSales": 0.4,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.05,
-   "weekReturn": -4.71,
-   "monthReturn": -18.68,
-   "ytdReturn": -49.82
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MEKAG",
@@ -6430,11 +4830,7 @@
    "multiple": 12.7,
    "evSales": 0.2,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -5.38,
-   "weekReturn": -0.81,
-   "monthReturn": -12.14,
-   "ytdReturn": -68.22
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MEPET",
@@ -6446,11 +4842,7 @@
    "multiple": 2.5,
    "evSales": 0.2,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -0.35,
-   "weekReturn": -2.25,
-   "monthReturn": -4.97,
-   "ytdReturn": -6.09
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MERCN",
@@ -6462,11 +4854,7 @@
    "multiple": 6.1,
    "evSales": 0.9,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -3.48,
-   "weekReturn": 0.36,
-   "monthReturn": -10.36,
-   "ytdReturn": -51.49
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MERIT",
@@ -6478,11 +4866,7 @@
    "multiple": 14.3,
    "evSales": 7.3,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.15,
-   "weekReturn": -6.45,
-   "monthReturn": -20.22,
-   "ytdReturn": -50.26
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MERKO",
@@ -6494,11 +4878,7 @@
    "multiple": 9.7,
    "evSales": 1.6,
    "pb": 0.3,
-   "ratioPeriod": "3/2026",
-   "return": -5.05,
-   "weekReturn": -10.48,
-   "monthReturn": 8.05,
-   "ytdReturn": -48.91
+   "ratioPeriod": "3/2026"
   },
   {
    "code": "METEN",
@@ -6510,11 +4890,7 @@
    "multiple": 15.1,
    "evSales": 8.2,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -0.8,
-   "weekReturn": -1.98,
-   "monthReturn": -4.45,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "METRO",
@@ -6526,11 +4902,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -1.39,
-   "weekReturn": 2.77,
-   "monthReturn": -9.62,
-   "ytdReturn": 96.47
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MEYSU",
@@ -6542,11 +4914,7 @@
    "multiple": 8.2,
    "evSales": 1.4,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -3.59,
-   "weekReturn": -2.27,
-   "monthReturn": -6.52,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MGROS",
@@ -6558,11 +4926,7 @@
    "multiple": 2.3,
    "evSales": 0.1,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -1.12,
-   "weekReturn": -4.14,
-   "monthReturn": -2.74,
-   "ytdReturn": -22.02
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MHRGY",
@@ -6574,11 +4938,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": 2.19,
-   "weekReturn": 25.56,
-   "monthReturn": 51.35,
-   "ytdReturn": 23.89
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MIATK",
@@ -6590,11 +4950,7 @@
    "multiple": 12.1,
    "evSales": 9.4,
    "pb": 2.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.19,
-   "weekReturn": -1.37,
-   "monthReturn": 0.37,
-   "ytdReturn": -45.15
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MMCAS",
@@ -6606,11 +4962,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 4.6,
-   "ratioPeriod": "9/2026",
-   "return": -2.53,
-   "weekReturn": 0.0,
-   "monthReturn": -22.96,
-   "ytdReturn": -92.59
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MNDRS",
@@ -6622,11 +4974,7 @@
    "multiple": 22.1,
    "evSales": 0.3,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": -2.77,
-   "weekReturn": -3.53,
-   "monthReturn": -15.09,
-   "ytdReturn": -44.96
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MNDTR",
@@ -6638,11 +4986,7 @@
    "multiple": null,
    "evSales": 0.2,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -0.78,
-   "weekReturn": 0.0,
-   "monthReturn": -10.8,
-   "ytdReturn": -61.04
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MOBTL",
@@ -6654,11 +4998,7 @@
    "multiple": 9.5,
    "evSales": 0.6,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -4.03,
-   "weekReturn": -5.82,
-   "monthReturn": 2.76,
-   "ytdReturn": -5.41
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MOGAN",
@@ -6670,11 +5010,7 @@
    "multiple": 6.7,
    "evSales": 3.7,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -0.86,
-   "weekReturn": -5.34,
-   "monthReturn": -11.85,
-   "ytdReturn": -15.51
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MOPAS",
@@ -6686,11 +5022,7 @@
    "multiple": 1.1,
    "evSales": 0.1,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.78,
-   "weekReturn": -1.93,
-   "monthReturn": -9.49,
-   "ytdReturn": -67.72
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MPARK",
@@ -6702,11 +5034,7 @@
    "multiple": 4.6,
    "evSales": 1.4,
    "pb": 2.0,
-   "ratioPeriod": "9/2026",
-   "return": 0.67,
-   "weekReturn": 0.22,
-   "monthReturn": 4.1,
-   "ytdReturn": 18.53
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MRGYO",
@@ -6718,11 +5046,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.1,
-   "ratioPeriod": "6/2026",
-   "return": -5.95,
-   "weekReturn": -1.25,
-   "monthReturn": -21.0,
-   "ytdReturn": -49.36
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "MRSHL",
@@ -6734,11 +5058,7 @@
    "multiple": 11.4,
    "evSales": 2.0,
    "pb": 9.6,
-   "ratioPeriod": "9/2026",
-   "return": -2.36,
-   "weekReturn": -5.59,
-   "monthReturn": -12.31,
-   "ytdReturn": -40.72
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MSGYO",
@@ -6750,11 +5070,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.73,
-   "weekReturn": -1.73,
-   "monthReturn": -1.49,
-   "ytdReturn": -32.43
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MTRKS",
@@ -6766,11 +5082,7 @@
    "multiple": 2.6,
    "evSales": 0.6,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -4.64,
-   "weekReturn": 3.2,
-   "monthReturn": -2.05,
-   "ytdReturn": -45.32
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MTRYO",
@@ -6782,11 +5094,7 @@
    "multiple": 9.7,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -6.27,
-   "weekReturn": -17.01,
-   "monthReturn": -23.76,
-   "ytdReturn": -44.61
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "MZHLD",
@@ -6798,11 +5106,7 @@
    "multiple": 3.0,
    "evSales": 0.2,
    "pb": 4.7,
-   "ratioPeriod": "9/2026",
-   "return": -2.33,
-   "weekReturn": -12.01,
-   "monthReturn": -15.56,
-   "ytdReturn": -53.19
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "NATEN",
@@ -6814,11 +5118,7 @@
    "multiple": 30.2,
    "evSales": 7.3,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -4.2,
-   "weekReturn": -8.43,
-   "monthReturn": -16.48,
-   "ytdReturn": -73.7
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "NETAS",
@@ -6830,11 +5130,7 @@
    "multiple": 7.0,
    "evSales": 0.3,
    "pb": null,
-   "ratioPeriod": "9/2026",
-   "return": 9.99,
-   "weekReturn": 9.38,
-   "monthReturn": 11.78,
-   "ytdReturn": -10.65
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "NETCD",
@@ -6846,11 +5142,7 @@
    "multiple": 5.9,
    "evSales": 4.5,
    "pb": 2.4,
-   "ratioPeriod": "9/2026",
-   "return": 1.0,
-   "weekReturn": -0.56,
-   "monthReturn": -16.18,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "NETGL",
@@ -6862,11 +5154,7 @@
    "multiple": 12.2,
    "evSales": 2.8,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": -9.97,
-   "weekReturn": 5.64,
-   "monthReturn": 43.06,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "NIBAS",
@@ -6878,11 +5166,7 @@
    "multiple": null,
    "evSales": 4.4,
    "pb": 2.2,
-   "ratioPeriod": "9/2026",
-   "return": -3.92,
-   "weekReturn": -5.31,
-   "monthReturn": -7.98,
-   "ytdReturn": -45.86
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "NTGAZ",
@@ -6894,11 +5178,7 @@
    "multiple": 2.3,
    "evSales": 0.5,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": 1.49,
-   "weekReturn": 1.86,
-   "monthReturn": -0.12,
-   "ytdReturn": -16.67
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "NTHOL",
@@ -6910,11 +5190,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.6,
-   "weekReturn": -9.96,
-   "monthReturn": -21.9,
-   "ytdReturn": -47.49
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "NUGYO",
@@ -6926,11 +5202,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -3.76,
-   "weekReturn": 1.7,
-   "monthReturn": -14.47,
-   "ytdReturn": -51.53
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "NUHCM",
@@ -6942,11 +5214,7 @@
    "multiple": 4.4,
    "evSales": 0.9,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": 0.77,
-   "weekReturn": 0.77,
-   "monthReturn": 5.36,
-   "ytdReturn": -18.07
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OBAMS",
@@ -6958,11 +5226,7 @@
    "multiple": 11.3,
    "evSales": 0.2,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -1.61,
-   "weekReturn": 2.68,
-   "monthReturn": -2.24,
-   "ytdReturn": -61.56
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OBASE",
@@ -6974,11 +5238,7 @@
    "multiple": 3.3,
    "evSales": 0.7,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -6.98,
-   "weekReturn": -8.54,
-   "monthReturn": -15.69,
-   "ytdReturn": -54.51
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ODAS",
@@ -6990,11 +5250,7 @@
    "multiple": 1.5,
    "evSales": 0.3,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.23,
-   "weekReturn": -4.18,
-   "monthReturn": -21.13,
-   "ytdReturn": -36.69
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ODINE",
@@ -7006,11 +5262,7 @@
    "multiple": null,
    "evSales": 1.7,
    "pb": 2.4,
-   "ratioPeriod": "9/2026",
-   "return": -2.09,
-   "weekReturn": -3.49,
-   "monthReturn": -31.04,
-   "ytdReturn": -84.91
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OFSYM",
@@ -7022,11 +5274,7 @@
    "multiple": 4.5,
    "evSales": 0.4,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -5.35,
-   "weekReturn": -6.67,
-   "monthReturn": -13.49,
-   "ytdReturn": -48.47
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ONCSM",
@@ -7038,11 +5286,7 @@
    "multiple": 6.4,
    "evSales": 2.5,
    "pb": 4.3,
-   "ratioPeriod": "9/2026",
-   "return": -3.63,
-   "weekReturn": 15.96,
-   "monthReturn": 9.69,
-   "ytdReturn": -61.94
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ONRYT",
@@ -7054,11 +5298,7 @@
    "multiple": 10.6,
    "evSales": 2.0,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -2.08,
-   "weekReturn": -3.42,
-   "monthReturn": -2.35,
-   "ytdReturn": -55.58
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ORCAY",
@@ -7070,11 +5310,7 @@
    "multiple": 10.5,
    "evSales": 1.5,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 0.68,
-   "weekReturn": 6.43,
-   "monthReturn": -15.82,
-   "ytdReturn": -58.61
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ORGE",
@@ -7086,11 +5322,7 @@
    "multiple": 2.5,
    "evSales": 1.2,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": 1.67,
-   "weekReturn": 2.98,
-   "monthReturn": 0.91,
-   "ytdReturn": 28.46
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ORMA",
@@ -7102,11 +5334,7 @@
    "multiple": 10.5,
    "evSales": 1.2,
    "pb": 0.4,
-   "ratioPeriod": "6/2026",
-   "return": 0.19,
-   "weekReturn": -3.73,
-   "monthReturn": -9.72,
-   "ytdReturn": -37.3
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "ORZAX",
@@ -7118,11 +5346,7 @@
    "multiple": 8.1,
    "evSales": 2.7,
    "pb": 3.4,
-   "ratioPeriod": "9/2026",
-   "return": -9.97,
-   "weekReturn": -2.75,
-   "monthReturn": 0.08,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OSMEN",
@@ -7134,11 +5358,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -0.53,
-   "weekReturn": -0.26,
-   "monthReturn": -13.5,
-   "ytdReturn": -50.52
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OSTIM",
@@ -7150,11 +5370,7 @@
    "multiple": 11.6,
    "evSales": 1.5,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.15,
-   "weekReturn": -2.27,
-   "monthReturn": -7.53,
-   "ytdReturn": -60.91
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OTKAR",
@@ -7166,11 +5382,7 @@
    "multiple": null,
    "evSales": 1.4,
    "pb": 9.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.91,
-   "weekReturn": -4.97,
-   "monthReturn": -7.15,
-   "ytdReturn": -41.92
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OTTO",
@@ -7182,11 +5394,7 @@
    "multiple": null,
    "evSales": 1.5,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -1.87,
-   "weekReturn": 1.03,
-   "monthReturn": -6.0,
-   "ytdReturn": -84.34
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OYAKC",
@@ -7198,11 +5406,7 @@
    "multiple": 3.9,
    "evSales": 1.0,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -2.28,
-   "weekReturn": -9.52,
-   "monthReturn": -12.31,
-   "ytdReturn": -29.08
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OYAYO",
@@ -7214,11 +5418,7 @@
    "multiple": 7.6,
    "evSales": 0.6,
    "pb": 2.7,
-   "ratioPeriod": "9/2026",
-   "return": -1.78,
-   "weekReturn": -3.88,
-   "monthReturn": -13.58,
-   "ytdReturn": -55.37
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OYLUM",
@@ -7230,11 +5430,7 @@
    "multiple": 6.5,
    "evSales": 0.5,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -0.88,
-   "weekReturn": -7.44,
-   "monthReturn": -15.79,
-   "ytdReturn": -39.91
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OYYAT",
@@ -7246,11 +5442,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 0.56,
-   "weekReturn": -7.66,
-   "monthReturn": -19.59,
-   "ytdReturn": -52.96
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OZATD",
@@ -7262,11 +5454,7 @@
    "multiple": null,
    "evSales": 2.7,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": 2.61,
-   "weekReturn": -14.4,
-   "monthReturn": 0.34,
-   "ytdReturn": -44.42
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OZGYO",
@@ -7278,11 +5466,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.53,
-   "weekReturn": -2.27,
-   "monthReturn": -7.86,
-   "ytdReturn": -37.07
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OZKGY",
@@ -7294,11 +5478,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": 0.19,
-   "weekReturn": -0.38,
-   "monthReturn": -4.91,
-   "ytdReturn": -25.45
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OZRDN",
@@ -7310,11 +5490,7 @@
    "multiple": 8.4,
    "evSales": 1.0,
    "pb": 3.0,
-   "ratioPeriod": "9/2026",
-   "return": -0.59,
-   "weekReturn": -2.13,
-   "monthReturn": -34.86,
-   "ytdReturn": -26.17
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OZSUB",
@@ -7326,11 +5502,7 @@
    "multiple": 6.6,
    "evSales": 1.3,
    "pb": 1.9,
-   "ratioPeriod": "9/2026",
-   "return": -3.45,
-   "weekReturn": -6.95,
-   "monthReturn": -11.27,
-   "ytdReturn": 37.24
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "OZYSR",
@@ -7342,11 +5514,7 @@
    "multiple": 19.4,
    "evSales": 1.0,
    "pb": 1.8,
-   "ratioPeriod": "9/2026",
-   "return": 0.55,
-   "weekReturn": -0.97,
-   "monthReturn": 13.45,
-   "ytdReturn": 62.3
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PAGYO",
@@ -7358,11 +5526,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.84,
-   "weekReturn": -2.61,
-   "monthReturn": -15.61,
-   "ytdReturn": 18.11
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PAHOL",
@@ -7374,11 +5538,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": -3.13,
-   "monthReturn": -16.22,
-   "ytdReturn": -60.0
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PAMEL",
@@ -7390,11 +5550,7 @@
    "multiple": null,
    "evSales": 20.3,
    "pb": 2.0,
-   "ratioPeriod": "9/2026",
-   "return": 2.03,
-   "weekReturn": 0.32,
-   "monthReturn": 4.15,
-   "ytdReturn": -53.54
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PAPIL",
@@ -7406,11 +5562,7 @@
    "multiple": null,
    "evSales": 14.4,
    "pb": 3.1,
-   "ratioPeriod": "6/2026",
-   "return": 1.96,
-   "weekReturn": 1.96,
-   "monthReturn": -4.07,
-   "ytdReturn": -67.62
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "PARSN",
@@ -7422,11 +5574,7 @@
    "multiple": null,
    "evSales": 1.4,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -0.6,
-   "weekReturn": -3.4,
-   "monthReturn": -13.76,
-   "ytdReturn": -61.81
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PASEU",
@@ -7438,11 +5586,7 @@
    "multiple": null,
    "evSales": 5.7,
    "pb": 3.3,
-   "ratioPeriod": "9/2026",
-   "return": 2.96,
-   "weekReturn": -7.47,
-   "monthReturn": -10.25,
-   "ytdReturn": -84.1
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PATEK",
@@ -7454,11 +5598,7 @@
    "multiple": null,
    "evSales": 1.8,
    "pb": 1.7,
-   "ratioPeriod": "9/2026",
-   "return": -2.38,
-   "weekReturn": -10.77,
-   "monthReturn": -12.56,
-   "ytdReturn": -68.39
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PCILT",
@@ -7470,11 +5610,7 @@
    "multiple": 2.4,
    "evSales": 0.1,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": -2.09,
-   "weekReturn": -9.53,
-   "monthReturn": 0.31,
-   "ytdReturn": 28.31
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PEKGY",
@@ -7486,11 +5622,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "6/2026",
-   "return": -2.53,
-   "weekReturn": -6.1,
-   "monthReturn": -52.17,
-   "ytdReturn": -93.89
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "PENGD",
@@ -7502,11 +5634,7 @@
    "multiple": null,
    "evSales": 0.7,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -3.71,
-   "weekReturn": 4.77,
-   "monthReturn": 0.0,
-   "ytdReturn": -24.77
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PENTA",
@@ -7518,11 +5646,7 @@
    "multiple": 2.6,
    "evSales": 0.1,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.49,
-   "weekReturn": -3.16,
-   "monthReturn": -14.22,
-   "ytdReturn": -39.19
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PETKM",
@@ -7534,11 +5658,7 @@
    "multiple": null,
    "evSales": 0.7,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -0.67,
-   "weekReturn": 0.48,
-   "monthReturn": -5.09,
-   "ytdReturn": -9.3
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PETUN",
@@ -7550,11 +5670,7 @@
    "multiple": 4.5,
    "evSales": 0.5,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -5.17,
-   "weekReturn": -0.24,
-   "monthReturn": -3.62,
-   "ytdReturn": -23.26
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PGSUS",
@@ -7566,11 +5682,7 @@
    "multiple": 6.2,
    "evSales": 1.2,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -0.91,
-   "weekReturn": -5.14,
-   "monthReturn": 6.49,
-   "ytdReturn": -15.23
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PINSU",
@@ -7582,11 +5694,7 @@
    "multiple": 3.9,
    "evSales": 0.7,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -4.13,
-   "weekReturn": -1.15,
-   "monthReturn": -7.93,
-   "ytdReturn": -45.93
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PKART",
@@ -7598,11 +5706,7 @@
    "multiple": 3.9,
    "evSales": 0.4,
    "pb": 2.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.48,
-   "weekReturn": -7.45,
-   "monthReturn": -19.04,
-   "ytdReturn": -15.11
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PKENT",
@@ -7614,11 +5718,7 @@
    "multiple": 8.9,
    "evSales": 1.1,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": -3.82,
-   "weekReturn": -5.0,
-   "monthReturn": -6.16,
-   "ytdReturn": -47.05
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PLTUR",
@@ -7630,11 +5730,7 @@
    "multiple": 1.9,
    "evSales": 0.5,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.06,
-   "weekReturn": -3.32,
-   "monthReturn": -4.87,
-   "ytdReturn": -38.77
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PNLSN",
@@ -7646,11 +5742,7 @@
    "multiple": 3.5,
    "evSales": 0.5,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -2.43,
-   "weekReturn": -8.26,
-   "monthReturn": -16.79,
-   "ytdReturn": -31.84
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PNSUT",
@@ -7662,11 +5754,7 @@
    "multiple": 10.0,
    "evSales": 0.6,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.93,
-   "weekReturn": 1.49,
-   "monthReturn": -3.78,
-   "ytdReturn": -26.31
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "POLHO",
@@ -7678,11 +5766,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -5.0,
-   "weekReturn": 9.99,
-   "monthReturn": 59.69,
-   "ytdReturn": 29.86
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "POLTK",
@@ -7694,11 +5778,7 @@
    "multiple": null,
    "evSales": 5.4,
    "pb": 20.4,
-   "ratioPeriod": "9/2026",
-   "return": -3.55,
-   "weekReturn": -9.99,
-   "monthReturn": -17.87,
-   "ytdReturn": -79.85
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PRDGS",
@@ -7710,11 +5790,7 @@
    "multiple": 0.0,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -3.7,
-   "weekReturn": -1.72,
-   "monthReturn": -18.75,
-   "ytdReturn": -52.96
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PRKAB",
@@ -7726,11 +5802,7 @@
    "multiple": 3.5,
    "evSales": 0.1,
    "pb": 6.4,
-   "ratioPeriod": "9/2026",
-   "return": -3.26,
-   "weekReturn": -5.63,
-   "monthReturn": -1.57,
-   "ytdReturn": -44.78
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PRKME",
@@ -7742,11 +5814,7 @@
    "multiple": 5.0,
    "evSales": 1.9,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -3.44,
-   "weekReturn": -5.27,
-   "monthReturn": -13.15,
-   "ytdReturn": -51.41
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PRZMA",
@@ -7758,11 +5826,7 @@
    "multiple": 0.7,
    "evSales": null,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 2.33,
-   "weekReturn": -15.74,
-   "monthReturn": -45.3,
-   "ytdReturn": -65.14
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PSDTC",
@@ -7774,11 +5838,7 @@
    "multiple": 5.6,
    "evSales": null,
    "pb": 1.4,
-   "ratioPeriod": "9/2026",
-   "return": 0.15,
-   "weekReturn": -18.56,
-   "monthReturn": -18.18,
-   "ytdReturn": -62.93
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "PSGYO",
@@ -7790,11 +5850,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -0.93,
-   "weekReturn": -4.46,
-   "monthReturn": -10.08,
-   "ytdReturn": -56.85
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "QNBFK",
@@ -7806,11 +5862,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 8.6,
-   "ratioPeriod": "9/2026",
-   "return": -2.87,
-   "weekReturn": -1.55,
-   "monthReturn": -4.88,
-   "ytdReturn": -32.74
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "QNBTR",
@@ -7822,11 +5874,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 3.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.13,
-   "weekReturn": 2.19,
-   "monthReturn": -4.52,
-   "ytdReturn": -52.4
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "QUAGR",
@@ -7838,11 +5886,7 @@
    "multiple": 5.9,
    "evSales": 0.8,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.33,
-   "weekReturn": -4.55,
-   "monthReturn": -10.0,
-   "ytdReturn": -55.79
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "QUICK",
@@ -7854,11 +5898,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": 2.13,
-   "weekReturn": 22.39,
-   "monthReturn": 25.22,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "RALYH",
@@ -7870,11 +5910,7 @@
    "multiple": 4.3,
    "evSales": 0.6,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -3.41,
-   "weekReturn": -2.22,
-   "monthReturn": -16.95,
-   "ytdReturn": -98.26
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "RAYSG",
@@ -7886,11 +5922,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": -6.6,
-   "weekReturn": 6.77,
-   "monthReturn": -13.87,
-   "ytdReturn": -61.32
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "REEDR",
@@ -7902,11 +5934,7 @@
    "multiple": 6.0,
    "evSales": 1.4,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": 0.57,
-   "weekReturn": -13.37,
-   "monthReturn": -17.45,
-   "ytdReturn": -73.52
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "RGYAS",
@@ -7918,11 +5946,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": 0.53,
-   "weekReturn": -1.87,
-   "monthReturn": -2.06,
-   "ytdReturn": 14.77
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "RNPOL",
@@ -7934,11 +5958,7 @@
    "multiple": 7.6,
    "evSales": 1.1,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": -2.5,
-   "weekReturn": 1.3,
-   "monthReturn": 15.27,
-   "ytdReturn": 10.38
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "RODRG",
@@ -7950,11 +5970,7 @@
    "multiple": 24.1,
    "evSales": 3.3,
    "pb": 3.4,
-   "ratioPeriod": "9/2026",
-   "return": -3.96,
-   "weekReturn": -3.58,
-   "monthReturn": -9.35,
-   "ytdReturn": -54.46
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "RTALB",
@@ -7966,11 +5982,7 @@
    "multiple": null,
    "evSales": 5.8,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": 10.0,
-   "weekReturn": 60.15,
-   "monthReturn": 140.23,
-   "ytdReturn": 21.87
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "RUBNS",
@@ -7982,11 +5994,7 @@
    "multiple": 2.8,
    "evSales": 0.4,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": -0.67,
-   "weekReturn": -5.19,
-   "monthReturn": -17.84,
-   "ytdReturn": -55.05
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "RUZYE",
@@ -7998,11 +6006,7 @@
    "multiple": null,
    "evSales": 5.4,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -5.51,
-   "weekReturn": -11.47,
-   "monthReturn": 29.33,
-   "ytdReturn": -58.66
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "RYGYO",
@@ -8014,11 +6018,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -0.89,
-   "weekReturn": -6.42,
-   "monthReturn": -4.63,
-   "ytdReturn": 90.29
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "RYSAS",
@@ -8030,11 +6030,7 @@
    "multiple": 8.0,
    "evSales": 3.2,
    "pb": 1.4,
-   "ratioPeriod": "9/2026",
-   "return": -0.63,
-   "weekReturn": -2.03,
-   "monthReturn": -8.33,
-   "ytdReturn": 52.71
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SAFKR",
@@ -8046,11 +6042,7 @@
    "multiple": 4.3,
    "evSales": 0.6,
    "pb": 1.5,
-   "ratioPeriod": "9/2026",
-   "return": -4.67,
-   "weekReturn": -2.06,
-   "monthReturn": -13.68,
-   "ytdReturn": -51.36
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SAHOL",
@@ -8062,11 +6054,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.61,
-   "weekReturn": -4.03,
-   "monthReturn": -3.9,
-   "ytdReturn": -12.39
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SAMAT",
@@ -8078,11 +6066,7 @@
    "multiple": 0.0,
    "evSales": 4.5,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -3.68,
-   "weekReturn": -12.78,
-   "monthReturn": -4.85,
-   "ytdReturn": -47.05
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SANEL",
@@ -8094,11 +6078,7 @@
    "multiple": 4.5,
    "evSales": 1.2,
    "pb": 2.0,
-   "ratioPeriod": "9/2026",
-   "return": -1.24,
-   "weekReturn": -13.45,
-   "monthReturn": 4.62,
-   "ytdReturn": -22.64
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SANFM",
@@ -8110,11 +6090,7 @@
    "multiple": null,
    "evSales": 1.8,
    "pb": 2.8,
-   "ratioPeriod": "9/2026",
-   "return": -8.64,
-   "weekReturn": -14.31,
-   "monthReturn": 0.94,
-   "ytdReturn": -25.24
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SANKO",
@@ -8126,11 +6102,7 @@
    "multiple": null,
    "evSales": 0.5,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -3.06,
-   "weekReturn": 1.71,
-   "monthReturn": -2.81,
-   "ytdReturn": -6.59
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SARAE",
@@ -8142,11 +6114,7 @@
    "multiple": 11.5,
    "evSales": 2.0,
    "pb": 1.5,
-   "ratioPeriod": "9/2026",
-   "return": -3.5,
-   "weekReturn": -12.01,
-   "monthReturn": 15.39,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SARKY",
@@ -8158,11 +6126,7 @@
    "multiple": 8.4,
    "evSales": 0.2,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -2.43,
-   "weekReturn": -4.18,
-   "monthReturn": -5.59,
-   "ytdReturn": -27.7
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SASA",
@@ -8174,11 +6138,7 @@
    "multiple": 13.3,
    "evSales": 2.4,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.38,
-   "weekReturn": -5.38,
-   "monthReturn": -15.17,
-   "ytdReturn": -55.76
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SAYAS",
@@ -8190,11 +6150,7 @@
    "multiple": 3.9,
    "evSales": 0.8,
    "pb": 1.5,
-   "ratioPeriod": "9/2026",
-   "return": -1.2,
-   "weekReturn": -4.74,
-   "monthReturn": -16.23,
-   "ytdReturn": -11.92
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SDTTR",
@@ -8206,11 +6162,7 @@
    "multiple": null,
    "evSales": 2.7,
    "pb": 2.3,
-   "ratioPeriod": "9/2026",
-   "return": -0.1,
-   "weekReturn": -1.1,
-   "monthReturn": 3.9,
-   "ytdReturn": -38.64
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SEGMN",
@@ -8222,11 +6174,7 @@
    "multiple": 5.0,
    "evSales": 0.6,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.16,
-   "weekReturn": -1.38,
-   "monthReturn": -4.08,
-   "ytdReturn": -26.02
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SEGYO",
@@ -8238,11 +6186,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -3.16,
-   "weekReturn": -12.8,
-   "monthReturn": -24.9,
-   "ytdReturn": -64.62
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SEKFK",
@@ -8254,11 +6198,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -7.41,
-   "weekReturn": -7.02,
-   "monthReturn": -21.05,
-   "ytdReturn": -48.86
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SEKUR",
@@ -8270,11 +6210,7 @@
    "multiple": 6.9,
    "evSales": 0.2,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": 5.7,
-   "weekReturn": 21.9,
-   "monthReturn": -40.36,
-   "ytdReturn": -52.96
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SELEC",
@@ -8286,11 +6222,7 @@
    "multiple": 5.3,
    "evSales": 0.3,
    "pb": 1.9,
-   "ratioPeriod": "9/2026",
-   "return": -5.76,
-   "weekReturn": 0.94,
-   "monthReturn": 32.51,
-   "ytdReturn": 36.07
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SELVA",
@@ -8302,11 +6234,7 @@
    "multiple": 15.8,
    "evSales": 0.8,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.41,
-   "weekReturn": 0.0,
-   "monthReturn": -4.71,
-   "ytdReturn": -67.34
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SERNT",
@@ -8318,11 +6246,7 @@
    "multiple": 7.4,
    "evSales": 2.0,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": 9.03,
-   "weekReturn": 13.22,
-   "monthReturn": -0.42,
-   "ytdReturn": -39.62
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SEYKM",
@@ -8334,11 +6258,7 @@
    "multiple": 9.8,
    "evSales": 0.7,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": 9.88,
-   "weekReturn": 27.75,
-   "monthReturn": 13.14,
-   "ytdReturn": -46.92
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SILVR",
@@ -8350,11 +6270,7 @@
    "multiple": 2.6,
    "evSales": 0.3,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -4.46,
-   "weekReturn": -0.93,
-   "monthReturn": -24.11,
-   "ytdReturn": -63.61
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SISE",
@@ -8366,11 +6282,7 @@
    "multiple": 15.9,
    "evSales": 0.9,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.72,
-   "weekReturn": -1.85,
-   "monthReturn": -3.45,
-   "ytdReturn": -18.71
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SKBNK",
@@ -8382,11 +6294,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 1.65,
-   "weekReturn": 2.67,
-   "monthReturn": -4.35,
-   "ytdReturn": -48.84
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SKTAS",
@@ -8398,11 +6306,7 @@
    "multiple": null,
    "evSales": 0.7,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -0.81,
-   "weekReturn": 9.91,
-   "monthReturn": 5.17,
-   "ytdReturn": -67.81
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SKYLP",
@@ -8414,11 +6318,7 @@
    "multiple": 5.2,
    "evSales": 0.7,
    "pb": 1.7,
-   "ratioPeriod": "9/2026",
-   "return": 8.12,
-   "weekReturn": 10.54,
-   "monthReturn": 2.96,
-   "ytdReturn": -79.43
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SKYMD",
@@ -8430,11 +6330,7 @@
    "multiple": 4.1,
    "evSales": 0.0,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -1.35,
-   "weekReturn": -9.19,
-   "monthReturn": -39.65,
-   "ytdReturn": -50.47
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SMART",
@@ -8446,11 +6342,7 @@
    "multiple": 3.5,
    "evSales": 2.6,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -3.35,
-   "weekReturn": 0.79,
-   "monthReturn": 23.7,
-   "ytdReturn": -12.69
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SMRTG",
@@ -8462,11 +6354,7 @@
    "multiple": 5.5,
    "evSales": 1.3,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": 2.38,
-   "weekReturn": -5.75,
-   "monthReturn": -14.21,
-   "ytdReturn": -55.15
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SMRVA",
@@ -8478,11 +6366,7 @@
    "multiple": 0.0,
    "evSales": 1.1,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -2.67,
-   "weekReturn": -10.43,
-   "monthReturn": -31.46,
-   "ytdReturn": -86.94
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SNGYO",
@@ -8494,11 +6378,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": 1.0,
-   "weekReturn": -1.93,
-   "monthReturn": -12.88,
-   "ytdReturn": -55.29
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SNICA",
@@ -8510,11 +6390,7 @@
    "multiple": 3.1,
    "evSales": 0.6,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": -1.59,
-   "monthReturn": -4.62,
-   "ytdReturn": -56.34
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SNPAM",
@@ -8526,11 +6402,7 @@
    "multiple": null,
    "evSales": 5.5,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -0.77,
-   "weekReturn": -5.15,
-   "monthReturn": -14.01,
-   "ytdReturn": -47.04
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SODSN",
@@ -8542,11 +6414,7 @@
    "multiple": null,
    "evSales": 1.7,
    "pb": 3.1,
-   "ratioPeriod": "6/2026",
-   "return": -0.4,
-   "weekReturn": -4.55,
-   "monthReturn": -10.18,
-   "ytdReturn": -59.37
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "SOHOE",
@@ -8558,11 +6426,7 @@
    "multiple": 3.9,
    "evSales": 1.0,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -5.25,
-   "weekReturn": 1.88,
-   "monthReturn": -20.55,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SOKE",
@@ -8574,11 +6438,7 @@
    "multiple": 6.1,
    "evSales": 0.2,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -6.38,
-   "weekReturn": 1.41,
-   "monthReturn": 0.16,
-   "ytdReturn": -37.52
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SOKM",
@@ -8590,11 +6450,7 @@
    "multiple": 1.9,
    "evSales": 0.1,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -2.49,
-   "weekReturn": -0.56,
-   "monthReturn": -10.3,
-   "ytdReturn": -31.05
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SONME",
@@ -8606,11 +6462,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.98,
-   "weekReturn": 0.36,
-   "monthReturn": -13.67,
-   "ytdReturn": -51.67
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SRVGY",
@@ -8622,11 +6474,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": -2.82,
-   "weekReturn": -4.83,
-   "monthReturn": -13.75,
-   "ytdReturn": -50.89
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SSAAT",
@@ -8638,11 +6486,7 @@
    "multiple": 3.8,
    "evSales": 1.0,
    "pb": 2.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.26,
-   "weekReturn": -2.5,
-   "monthReturn": 4.96,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SUMAS",
@@ -8654,11 +6498,7 @@
    "multiple": 5.2,
    "evSales": 1.1,
    "pb": 1.6,
-   "ratioPeriod": "6/2026",
-   "return": 0.29,
-   "weekReturn": -0.72,
-   "monthReturn": -9.46,
-   "ytdReturn": -50.5
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "SUNTK",
@@ -8670,11 +6510,7 @@
    "multiple": 3.4,
    "evSales": 0.3,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -2.5,
-   "weekReturn": -3.71,
-   "monthReturn": -22.7,
-   "ytdReturn": -81.74
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SURGY",
@@ -8686,11 +6522,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -6.41,
-   "weekReturn": -3.38,
-   "monthReturn": -12.81,
-   "ytdReturn": -70.14
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SUWEN",
@@ -8702,11 +6534,7 @@
    "multiple": 3.4,
    "evSales": 0.6,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": -2.96,
-   "weekReturn": -8.63,
-   "monthReturn": -21.91,
-   "ytdReturn": -62.22
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "SVGYO",
@@ -8718,11 +6546,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -1.99,
-   "weekReturn": -6.82,
-   "monthReturn": -16.33,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TABGD",
@@ -8734,11 +6558,7 @@
    "multiple": 3.6,
    "evSales": 0.7,
    "pb": 1.5,
-   "ratioPeriod": "9/2026",
-   "return": 1.07,
-   "weekReturn": 3.22,
-   "monthReturn": -3.58,
-   "ytdReturn": -17.31
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TARKM",
@@ -8750,11 +6570,7 @@
    "multiple": 16.3,
    "evSales": 2.5,
    "pb": 1.7,
-   "ratioPeriod": "9/2026",
-   "return": -0.18,
-   "weekReturn": -4.62,
-   "monthReturn": -14.65,
-   "ytdReturn": -15.77
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TATEN",
@@ -8766,11 +6582,7 @@
    "multiple": 5.1,
    "evSales": 2.9,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 0.0,
-   "weekReturn": -4.09,
-   "monthReturn": -16.21,
-   "ytdReturn": -76.17
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TATGD",
@@ -8782,11 +6594,7 @@
    "multiple": 5.4,
    "evSales": 0.7,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -4.18,
-   "weekReturn": -0.14,
-   "monthReturn": 6.56,
-   "ytdReturn": 22.98
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TAVHL",
@@ -8798,11 +6606,7 @@
    "multiple": 4.9,
    "evSales": 1.6,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -2.75,
-   "weekReturn": -4.45,
-   "monthReturn": -4.87,
-   "ytdReturn": -7.0
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TBORG",
@@ -8814,11 +6618,7 @@
    "multiple": 2.0,
    "evSales": 0.6,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -0.4,
-   "weekReturn": -1.85,
-   "monthReturn": -10.5,
-   "ytdReturn": -36.83
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TCELL",
@@ -8830,11 +6630,7 @@
    "multiple": 2.2,
    "evSales": 1.0,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": 0.56,
-   "weekReturn": -2.82,
-   "monthReturn": -4.89,
-   "ytdReturn": -8.68
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TCKRC",
@@ -8846,11 +6642,7 @@
    "multiple": 5.7,
    "evSales": 2.5,
    "pb": 2.1,
-   "ratioPeriod": "9/2026",
-   "return": -2.5,
-   "weekReturn": -4.18,
-   "monthReturn": -12.95,
-   "ytdReturn": 80.65
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TDGYO",
@@ -8862,11 +6654,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -3.46,
-   "weekReturn": -5.39,
-   "monthReturn": -2.87,
-   "ytdReturn": -87.52
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TEHOL",
@@ -8878,11 +6666,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "6/2026",
-   "return": 9.69,
-   "weekReturn": -6.52,
-   "monthReturn": -11.89,
-   "ytdReturn": -93.17
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "TEKTU",
@@ -8894,11 +6678,7 @@
    "multiple": 9.3,
    "evSales": 4.8,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": -3.24,
-   "weekReturn": -1.97,
-   "monthReturn": -14.33,
-   "ytdReturn": -67.5
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TEZOL",
@@ -8910,11 +6690,7 @@
    "multiple": 6.0,
    "evSales": 0.3,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -3.43,
-   "weekReturn": 0.49,
-   "monthReturn": -6.21,
-   "ytdReturn": -46.55
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TGSAS",
@@ -8926,11 +6702,7 @@
    "multiple": 7.5,
    "evSales": 4.6,
    "pb": 3.5,
-   "ratioPeriod": "9/2026",
-   "return": 1.87,
-   "weekReturn": 7.45,
-   "monthReturn": -12.93,
-   "ytdReturn": -40.5
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "THYAO",
@@ -8942,11 +6714,7 @@
    "multiple": 6.1,
    "evSales": 0.8,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.11,
-   "weekReturn": -1.77,
-   "monthReturn": 6.21,
-   "ytdReturn": 24.21
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TKFEN",
@@ -8958,11 +6726,7 @@
    "multiple": 28.1,
    "evSales": 1.3,
    "pb": 1.6,
-   "ratioPeriod": "9/2026",
-   "return": -2.56,
-   "weekReturn": -5.0,
-   "monthReturn": -9.62,
-   "ytdReturn": 142.9
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TKNKA",
@@ -8974,11 +6738,7 @@
    "multiple": 5.5,
    "evSales": 1.2,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": 10.0,
-   "weekReturn": 10.81,
-   "monthReturn": -9.04,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TKNSA",
@@ -8990,11 +6750,7 @@
    "multiple": 2.3,
    "evSales": 0.1,
    "pb": null,
-   "ratioPeriod": "9/2026",
-   "return": -1.1,
-   "weekReturn": 1.03,
-   "monthReturn": 2.37,
-   "ytdReturn": -50.87
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TLMAN",
@@ -9006,11 +6762,7 @@
    "multiple": 2.3,
    "evSales": 0.6,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.11,
-   "weekReturn": -4.66,
-   "monthReturn": -12.9,
-   "ytdReturn": -57.62
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TMPOL",
@@ -9022,11 +6774,7 @@
    "multiple": 5.2,
    "evSales": 0.7,
    "pb": 0.8,
-   "ratioPeriod": "9/2026",
-   "return": -3.05,
-   "weekReturn": -11.11,
-   "monthReturn": -17.63,
-   "ytdReturn": -80.91
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TMSN",
@@ -9038,11 +6786,7 @@
    "multiple": null,
    "evSales": 2.6,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -4.91,
-   "weekReturn": -5.65,
-   "monthReturn": -6.72,
-   "ytdReturn": -59.06
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TNZTP",
@@ -9054,11 +6798,7 @@
    "multiple": 4.3,
    "evSales": 1.4,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -9.95,
-   "weekReturn": -1.53,
-   "monthReturn": -13.67,
-   "ytdReturn": -15.02
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TOASO",
@@ -9070,11 +6810,7 @@
    "multiple": 14.7,
    "evSales": 0.4,
    "pb": 2.0,
-   "ratioPeriod": "9/2026",
-   "return": 0.17,
-   "weekReturn": -1.71,
-   "monthReturn": 12.44,
-   "ytdReturn": 24.79
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TRALT",
@@ -9086,11 +6822,7 @@
    "multiple": 7.4,
    "evSales": 3.1,
    "pb": 1.9,
-   "ratioPeriod": "9/2026",
-   "return": -0.61,
-   "weekReturn": -1.34,
-   "monthReturn": -8.72,
-   "ytdReturn": -19.92
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TRCAS",
@@ -9102,11 +6834,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 1.31,
-   "weekReturn": 1.79,
-   "monthReturn": -12.08,
-   "ytdReturn": -14.72
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TRENJ",
@@ -9118,11 +6846,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": 0.37,
-   "weekReturn": -1.88,
-   "monthReturn": -3.62,
-   "ytdReturn": -27.08
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TRGYO",
@@ -9134,11 +6858,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": 0.12,
-   "weekReturn": -2.88,
-   "monthReturn": -2.3,
-   "ytdReturn": 14.94
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TRHOL",
@@ -9150,11 +6870,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.4,
-   "ratioPeriod": "6/2026",
-   "return": 0.0,
-   "weekReturn": 0.0,
-   "monthReturn": -9.95,
-   "ytdReturn": -88.75
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "TRILC",
@@ -9166,11 +6882,7 @@
    "multiple": 3.3,
    "evSales": 0.9,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 9.59,
-   "weekReturn": 31.15,
-   "monthReturn": 21.21,
-   "ytdReturn": -68.13
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TRMET",
@@ -9182,11 +6894,7 @@
    "multiple": 1.7,
    "evSales": 0.7,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": 0.5,
-   "weekReturn": 0.4,
-   "monthReturn": -1.08,
-   "ytdReturn": -3.93
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TSGYO",
@@ -9198,11 +6906,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -1.3,
-   "weekReturn": -8.21,
-   "monthReturn": -7.77,
-   "ytdReturn": -44.2
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TSKB",
@@ -9214,11 +6918,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -0.35,
-   "weekReturn": 2.25,
-   "monthReturn": -8.08,
-   "ytdReturn": -26.57
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TSPOR",
@@ -9230,11 +6930,7 @@
    "multiple": null,
    "evSales": 1.2,
    "pb": 0.4,
-   "ratioPeriod": "3/2026",
-   "return": 2.99,
-   "weekReturn": -2.82,
-   "monthReturn": -4.17,
-   "ytdReturn": -35.51
+   "ratioPeriod": "3/2026"
   },
   {
    "code": "TTKOM",
@@ -9246,11 +6942,7 @@
    "multiple": 2.0,
    "evSales": 0.8,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -0.29,
-   "weekReturn": -2.64,
-   "monthReturn": -11.55,
-   "ytdReturn": -29.43
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TTRAK",
@@ -9262,11 +6954,7 @@
    "multiple": 16.7,
    "evSales": 0.8,
    "pb": 1.7,
-   "ratioPeriod": "9/2026",
-   "return": -0.81,
-   "weekReturn": -4.52,
-   "monthReturn": 6.29,
-   "ytdReturn": -34.94
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TUCLK",
@@ -9278,11 +6966,7 @@
    "multiple": 5.1,
    "evSales": 1.6,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.37,
-   "weekReturn": -8.86,
-   "monthReturn": -57.4,
-   "ytdReturn": -85.0
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TUKAS",
@@ -9294,11 +6978,7 @@
    "multiple": 5.6,
    "evSales": 1.2,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.16,
-   "weekReturn": -4.47,
-   "monthReturn": -4.47,
-   "ytdReturn": -30.77
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TUPRS",
@@ -9310,11 +6990,7 @@
    "multiple": 2.6,
    "evSales": 0.3,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": 1.67,
-   "weekReturn": 0.0,
-   "monthReturn": 6.36,
-   "ytdReturn": 101.7
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TUREX",
@@ -9326,11 +7002,7 @@
    "multiple": 1.5,
    "evSales": 0.4,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -0.25,
-   "weekReturn": -0.75,
-   "monthReturn": -8.94,
-   "ytdReturn": -43.85
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TURGG",
@@ -9342,11 +7014,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.0,
-   "ratioPeriod": "9/2026",
-   "return": -2.49,
-   "weekReturn": -6.63,
-   "monthReturn": -0.94,
-   "ytdReturn": -21.25
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "TURSG",
@@ -9358,11 +7026,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -1.56,
-   "weekReturn": -2.32,
-   "monthReturn": -9.96,
-   "ytdReturn": -56.08
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "UCAYM",
@@ -9374,11 +7038,7 @@
    "multiple": 2.4,
    "evSales": 0.4,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -1.48,
-   "weekReturn": -8.6,
-   "monthReturn": -10.44,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "UFUK",
@@ -9390,11 +7050,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.1,
-   "ratioPeriod": "9/2026",
-   "return": -1.43,
-   "weekReturn": -8.2,
-   "monthReturn": -40.13,
-   "ytdReturn": -96.11
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ULAS",
@@ -9406,11 +7062,7 @@
    "multiple": 2.8,
    "evSales": 1.5,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -1.3,
-   "weekReturn": -2.04,
-   "monthReturn": -9.77,
-   "ytdReturn": -67.57
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ULKER",
@@ -9422,11 +7074,7 @@
    "multiple": 4.3,
    "evSales": 0.5,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 0.7,
-   "weekReturn": -0.09,
-   "monthReturn": -11.45,
-   "ytdReturn": -44.26
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ULUFA",
@@ -9438,11 +7086,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": 3.31,
-   "weekReturn": 10.64,
-   "monthReturn": 12.23,
-   "ytdReturn": -9.3
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ULUSE",
@@ -9454,11 +7098,7 @@
    "multiple": 8.3,
    "evSales": 0.7,
    "pb": 5.4,
-   "ratioPeriod": "9/2026",
-   "return": -2.25,
-   "weekReturn": -13.79,
-   "monthReturn": -15.94,
-   "ytdReturn": -35.6
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ULUUN",
@@ -9470,11 +7110,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -5.17,
-   "weekReturn": -0.19,
-   "monthReturn": -2.74,
-   "ytdReturn": -18.28
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "UNLU",
@@ -9486,11 +7122,7 @@
    "multiple": 3.8,
    "evSales": 1.5,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -3.89,
-   "weekReturn": -6.61,
-   "monthReturn": -19.35,
-   "ytdReturn": -58.04
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "USAK",
@@ -9502,11 +7134,7 @@
    "multiple": 4.2,
    "evSales": 0.6,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": -8.57,
-   "weekReturn": -8.57,
-   "monthReturn": -17.95,
-   "ytdReturn": -84.39
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "USHOL",
@@ -9518,11 +7146,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 3.4,
-   "ratioPeriod": "9/2026",
-   "return": -9.98,
-   "weekReturn": -3.8,
-   "monthReturn": 3.81,
-   "ytdReturn": 32.02
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VAKBN",
@@ -9534,11 +7158,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -0.37,
-   "weekReturn": -0.6,
-   "monthReturn": -12.28,
-   "ytdReturn": -13.36
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VAKFA",
@@ -9550,11 +7170,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": -3.77,
-   "weekReturn": -6.54,
-   "monthReturn": -13.86,
-   "ytdReturn": -36.39
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VAKFN",
@@ -9566,11 +7182,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -2.67,
-   "weekReturn": -6.41,
-   "monthReturn": -9.88,
-   "ytdReturn": -52.29
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VAKKO",
@@ -9582,11 +7194,7 @@
    "multiple": 3.0,
    "evSales": 0.3,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -0.41,
-   "weekReturn": -3.85,
-   "monthReturn": -14.61,
-   "ytdReturn": -27.26
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VANGD",
@@ -9598,11 +7206,7 @@
    "multiple": null,
    "evSales": 5.1,
    "pb": 1.8,
-   "ratioPeriod": "9/2026",
-   "return": 2.51,
-   "weekReturn": 1.63,
-   "monthReturn": -15.4,
-   "ytdReturn": -3.33
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VBTYZ",
@@ -9614,11 +7218,7 @@
    "multiple": 2.9,
    "evSales": 0.7,
    "pb": 1.7,
-   "ratioPeriod": "9/2026",
-   "return": 0.45,
-   "weekReturn": 6.7,
-   "monthReturn": 1.32,
-   "ytdReturn": 4.37
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VERTU",
@@ -9630,11 +7230,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -2.95,
-   "weekReturn": -6.86,
-   "monthReturn": 3.91,
-   "ytdReturn": -40.9
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VERUS",
@@ -9646,11 +7242,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 5.8,
-   "ratioPeriod": "9/2026",
-   "return": -1.45,
-   "weekReturn": 2.93,
-   "monthReturn": 7.47,
-   "ytdReturn": 30.67
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VESBE",
@@ -9662,11 +7254,7 @@
    "multiple": null,
    "evSales": 0.8,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": 2.05,
-   "weekReturn": -3.25,
-   "monthReturn": -10.78,
-   "ytdReturn": -61.79
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VESTL",
@@ -9678,11 +7266,7 @@
    "multiple": null,
    "evSales": 1.2,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": 0.93,
-   "weekReturn": -7.33,
-   "monthReturn": -12.61,
-   "ytdReturn": -62.09
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VEYAS",
@@ -9694,11 +7278,7 @@
    "multiple": 5.1,
    "evSales": 1.7,
    "pb": 1.9,
-   "ratioPeriod": "9/2026",
-   "return": -6.64,
-   "weekReturn": -3.87,
-   "monthReturn": 14.39,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VKFYO",
@@ -9710,11 +7290,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 9.6,
-   "ratioPeriod": "9/2026",
-   "return": -0.54,
-   "weekReturn": -1.67,
-   "monthReturn": -12.19,
-   "ytdReturn": -65.87
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VKGYO",
@@ -9726,11 +7302,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -0.74,
-   "weekReturn": -1.47,
-   "monthReturn": -6.94,
-   "ytdReturn": -28.72
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VKING",
@@ -9742,11 +7314,7 @@
    "multiple": null,
    "evSales": 5.2,
    "pb": null,
-   "ratioPeriod": "9/2026",
-   "return": -4.78,
-   "weekReturn": -11.05,
-   "monthReturn": -27.34,
-   "ytdReturn": -74.71
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VRGYO",
@@ -9758,11 +7326,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": -4.0,
-   "weekReturn": -2.7,
-   "monthReturn": -18.18,
-   "ytdReturn": -70.0
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "VSNMD",
@@ -9774,11 +7338,7 @@
    "multiple": 24.9,
    "evSales": 1.7,
    "pb": 0.7,
-   "ratioPeriod": "9/2026",
-   "return": 0.97,
-   "weekReturn": -3.77,
-   "monthReturn": -13.13,
-   "ytdReturn": -71.23
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "YAPRK",
@@ -9790,11 +7350,7 @@
    "multiple": 5.8,
    "evSales": 4.5,
    "pb": 1.8,
-   "ratioPeriod": "9/2026",
-   "return": -2.17,
-   "weekReturn": -14.01,
-   "monthReturn": -22.86,
-   "ytdReturn": -57.61
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "YATAS",
@@ -9806,11 +7362,7 @@
    "multiple": 3.7,
    "evSales": 0.4,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -0.79,
-   "weekReturn": -1.24,
-   "monthReturn": -5.44,
-   "ytdReturn": -55.9
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "YAYLA",
@@ -9822,11 +7374,7 @@
    "multiple": null,
    "evSales": 4.3,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": -3.23,
-   "weekReturn": -12.02,
-   "monthReturn": -24.4,
-   "ytdReturn": -75.6
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "YBTAS",
@@ -9838,11 +7386,7 @@
    "multiple": 5.8,
    "evSales": 1.2,
    "pb": 1.3,
-   "ratioPeriod": "6/2026",
-   "return": -2.16,
-   "weekReturn": -4.33,
-   "monthReturn": -7.42,
-   "ytdReturn": -59.58
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "YEOTK",
@@ -9854,11 +7398,7 @@
    "multiple": 4.1,
    "evSales": 1.0,
    "pb": 3.1,
-   "ratioPeriod": "9/2026",
-   "return": 1.68,
-   "weekReturn": 0.08,
-   "monthReturn": -8.0,
-   "ytdReturn": 54.57
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "YESIL",
@@ -9870,11 +7410,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.3,
-   "ratioPeriod": "9/2026",
-   "return": 9.62,
-   "weekReturn": 9.62,
-   "monthReturn": -18.57,
-   "ytdReturn": -70.92
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "YGGYO",
@@ -9886,11 +7422,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 1.3,
-   "ratioPeriod": "9/2026",
-   "return": -4.16,
-   "weekReturn": -7.23,
-   "monthReturn": -7.01,
-   "ytdReturn": 30.28
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "YIGIT",
@@ -9902,11 +7434,7 @@
    "multiple": 2.6,
    "evSales": 0.2,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": -1.5,
-   "weekReturn": -2.39,
-   "monthReturn": -1.0,
-   "ytdReturn": -47.47
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "YKBNK",
@@ -9918,11 +7446,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": 0.67,
-   "weekReturn": 5.13,
-   "monthReturn": 0.91,
-   "ytdReturn": -8.28
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "YKSLN",
@@ -9934,11 +7458,7 @@
    "multiple": 3.0,
    "evSales": 0.7,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": -3.01,
-   "weekReturn": -12.24,
-   "monthReturn": -24.56,
-   "ytdReturn": -59.05
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "YONGA",
@@ -9950,11 +7470,7 @@
    "multiple": null,
    "evSales": 1.6,
    "pb": 0.6,
-   "ratioPeriod": "6/2026",
-   "return": 2.13,
-   "weekReturn": -1.96,
-   "monthReturn": -2.36,
-   "ytdReturn": -59.32
+   "ratioPeriod": "6/2026"
   },
   {
    "code": "YUNSA",
@@ -9966,11 +7482,7 @@
    "multiple": 4.3,
    "evSales": 0.6,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": 0.17,
-   "weekReturn": -2.11,
-   "monthReturn": -4.13,
-   "ytdReturn": -16.8
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "YYAPI",
@@ -9982,11 +7494,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": 9.52,
-   "weekReturn": 15.0,
-   "monthReturn": 0.0,
-   "ytdReturn": -75.14
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "YYLGD",
@@ -9998,11 +7506,7 @@
    "multiple": 10.7,
    "evSales": 0.8,
    "pb": 0.4,
-   "ratioPeriod": "9/2026",
-   "return": 4.17,
-   "weekReturn": 9.46,
-   "monthReturn": 8.32,
-   "ytdReturn": -35.63
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ZEDUR",
@@ -10014,11 +7518,7 @@
    "multiple": null,
    "evSales": 7.6,
    "pb": 0.2,
-   "ratioPeriod": "9/2026",
-   "return": -2.22,
-   "weekReturn": -10.95,
-   "monthReturn": -24.26,
-   "ytdReturn": -61.9
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ZERGY",
@@ -10030,11 +7530,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.6,
-   "ratioPeriod": "9/2026",
-   "return": 0.34,
-   "weekReturn": -1.68,
-   "monthReturn": -23.5,
-   "ytdReturn": -70.31
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ZGYO",
@@ -10046,11 +7542,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.5,
-   "ratioPeriod": "9/2026",
-   "return": -3.35,
-   "weekReturn": -5.23,
-   "monthReturn": -28.06,
-   "ytdReturn": null
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ZOREN",
@@ -10062,11 +7554,7 @@
    "multiple": 14.4,
    "evSales": 1.9,
    "pb": 0.1,
-   "ratioPeriod": "9/2026",
-   "return": 1.75,
-   "weekReturn": 0.87,
-   "monthReturn": -12.12,
-   "ytdReturn": -62.21
+   "ratioPeriod": "9/2026"
   },
   {
    "code": "ZRGYO",
@@ -10078,11 +7566,7 @@
    "multiple": null,
    "evSales": null,
    "pb": 0.9,
-   "ratioPeriod": "9/2026",
-   "return": -2.35,
-   "weekReturn": 15.57,
-   "monthReturn": 1.0,
-   "ytdReturn": -21.7
+   "ratioPeriod": "9/2026"
   }
  ]
 }

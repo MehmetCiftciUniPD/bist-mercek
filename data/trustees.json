@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-29T07:48+03:00",
+ "generatedAt": "2026-12-29T13:09+03:00",
  "asOf": "2026-12-28",
  "sources": [
   "KAP özel durum açıklamaları"
@@ -15,7 +15,7 @@
   "Yalnızca şirketin KAP bildiriminde yazan kayyım kararları; taranan ilk günden önce atanıp hiç bildirim yapılmayanlar listede olmayabilir."
  ],
  "since": "2025-11-04",
- "checkedAt": "2026-12-29T07:48:47+03:00",
+ "checkedAt": "2026-12-29T13:09:41+03:00",
  "items": {
   "1543906": {
    "codes": [
