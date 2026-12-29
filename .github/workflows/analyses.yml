@@ -250,7 +250,7 @@ jobs:
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq poppler-utils >/dev/null || true
-          python research/insider-trades.py --days 7
+          python research/insider-trades.py --days 21
       - name: Fondan borsa dışı alımları topla
         continue-on-error: true
         run: python research/insiders.py --days 7

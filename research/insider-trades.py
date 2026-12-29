@@ -23,6 +23,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import contract
+import insider_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -101,10 +102,15 @@ def pdf_notice(index):
                 with urlopen(Request(DOWNLOAD.format(obj[1]), headers={'User-Agent': 'Mozilla/5.0'}), timeout=30) as r:
                     pdf.write_bytes(r.read())
                 break
-            except OSError:
+            except OSError as e:
+                if getattr(e, 'code', None) == 429:
+                    raise
                 if attempt == 2:
                     return None
                 time.sleep(2)
+        if b'%PDF' not in pdf.read_bytes():   # an error page: read again next time
+            pdf.unlink()
+            return None
     try:
         text = subprocess.run(['pdftotext', '-layout', str(pdf), '-'], capture_output=True, text=True, timeout=30).stdout
     except (OSError, subprocess.SubprocessError):
@@ -115,6 +121,8 @@ def pdf_notice(index):
     note = ' '.join(explanation[1].split()) if explanation else ''
     out = {'rows': rows, 'who': field('Ad Soyad / Ticaret Ünvanı'), 'role': field('Görevi'), 'text': note[:600]}
     out['offExchange'] = bool(re.search(r'borsa\s*dışı', note, re.I))
+    if insider_rows.JOINT.search(note):   # one table for a group acting together; the stored text is cut at 600 characters
+        out['joint'] = True
     return out
 
 
@@ -154,6 +162,7 @@ def derive(item):
     """The fields read from the notice's words, again for stored items: a corrected rule reaches them without a download."""
     for k in ('price', 'priceRange', 'targets'):
         item.pop(k, None)
+    item['rows'] = insider_rows.clean(item.get('rows') or [])
     item.update(price_of(item.get('text') or ''))
     if targets := targets_of(item.get('text') or '', item['codes']):
         item['targets'] = targets
@@ -189,6 +198,8 @@ def main():
     parser.add_argument('--cache', type=Path)
     parser.add_argument('--reparse', action='store_true', help="Re-read the stored insiders' own (PDF) notices")
     parser.add_argument('--offline', action='store_true', help='No download: only re-derive prices and target companies of the stored notices')
+    parser.add_argument('--workers', type=int, default=2)
+    parser.add_argument('--wait', type=float, default=0.2, help='Seconds between two notices of a worker')
     args = parser.parse_args()
     if args.cache:
         args.cache.mkdir(parents=True, exist_ok=True)
@@ -210,23 +221,37 @@ def main():
         ins.NAMES[re.sub(r'AS$', '', ins.fold(issuer['name']))] = issuer['codes']
     if args.reparse:
         todo = {k: {f: v[f] for f in ('codes', 'published', 'url', 'filer')} for k, v in items.items() if v.get('filer') == 'insider'}
-    indexes = list(todo)
+    # Notices read before that hold no table (a bank's own form, a scan) are not downloaded again: about 60 a day were.
+    noted = {} if args.reparse else dict(old.get('noTable', {}))
+    indexes = sorted((k for k in todo if k not in noted), key=lambda k: todo[k]['published'] or '', reverse=True)   # newest first
+    got, full = 0, []   # full: KAP's request limit: what has been read is kept, the rest waits for the next run
 
     def read(index):
-        if todo[index]['filer'] == 'insider':
-            return pdf_notice(index)
-        return parse(page_text(index))
+        if full:
+            return None
+        time.sleep(args.wait)
+        try:
+            return pdf_notice(index) if todo[index]['filer'] == 'insider' else parse(page_text(index))
+        except OSError as e:
+            if getattr(e, 'code', None) == 429:
+                full.append(index)
+            return None
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
         for index, parsed in zip(indexes, pool.map(read, indexes)):
-            if not parsed or not parsed['rows']:
-                continue
-            items[index] = {**todo[index], **parsed}
+            got += parsed is not None
+            if parsed and parsed['rows']:
+                items[index] = {**todo[index], **parsed}
+            elif parsed and index not in items:
+                noted[index] = todo[index]['published']
+    if full:
+        print('KAP istek sınırı doldu; kalan bildirimler sonraki çalışmada okunur.')
     items = {k: derive(v) for k, v in items.items()}
     cutoff = (datetime.now(timezone(timedelta(hours=3))) - timedelta(days=365)).strftime('%Y-%m-%d')
     items = {k: v for k, v in items.items() if (v.get('published') or '') >= cutoff}
-    OUT.write_text(json.dumps({**contract.store_envelope('BIST', items.values(), 'published', sources=['KAP pay alım-satım bildirimleri'], methodology='insider-trades@1', limitations=['Son 365 günün bildirimleri; kayıtlar Eylül 2026\'da başladı.', 'Adet, fiyat ve oran bildirim tablosundan okunur; okunamayan alan boş kalır.']), 'source': ins.SEARCH, 'items': dict(sorted(items.items()))}, ensure_ascii=False, indent=1) + '\n')
-    print(f'{len(indexes)} bildirim okundu · toplam {len(items)} işlem bildirimi')
+    noted = {k: v for k, v in noted.items() if (v or '') >= cutoff}
+    OUT.write_text(json.dumps({**contract.store_envelope('BIST', items.values(), 'published', sources=['KAP pay alım-satım bildirimleri'], methodology='insider-trades@2', limitations=['Son 365 günün bildirimleri; kayıtlar Eylül 2026\'da başladı.', 'Adet, fiyat ve oran bildirim tablosundan okunur; okunamayan alan boş kalır. Taranmış görüntü olarak gönderilen ve tablosu olmayan bildirimler sayılmaz.']), 'source': ins.SEARCH, 'noTable': dict(sorted(noted.items())), 'items': dict(sorted(items.items()))}, ensure_ascii=False, indent=1) + '\n')
+    print(f'{got}/{len(indexes)} bildirim okundu · toplam {len(items)} işlem bildirimi')
 
 
 if __name__ == '__main__':

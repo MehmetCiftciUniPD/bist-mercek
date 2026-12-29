@@ -11,6 +11,7 @@ from pathlib import Path
 
 import buybacks as buyback_notices
 import contract
+import insider_rows
 import trustees
 import point_in_time
 import price_checks
@@ -133,49 +134,6 @@ def price_breaks(weekly):
 LIST_FIELDS = ('revenue', 'netIncome', 'assets', 'equity', 'cash', 'shortInvestments', 'shortDebt', 'longDebt')
 
 
-def filer_of(item):
-    """Who traded: the insider, or the company a company notice names or comes from; '' when the text does not say."""
-    if item.get('who'):
-        return item['who']
-    named = re.match(r'(.{4,80}?(?:A\.\s?Ş\.|Fonu)) olarak\b', item.get('text') or '')
-    return named[1] if named else item['codes'][0] if item.get('targets') else ''
-
-
-def dedupe_insider_trades(trades):
-    """One row per trade.
-
-    The same trade is often filed more than once: by the insider and by the
-    company (whose "share after" may differ slightly), and by each member of a
-    group acting together (same amounts, same shares before and after). Insider
-    filings are keyed by day, amounts and shares before/after; a company filing
-    is dropped when an insider filed the same day and amounts.
-
-    A row covers a filer's whole day, so of two notices by one filer about one day, from the same holding or of the same
-    amounts, the later one is the correction (AZTEK 2026-11-30: "168.053 TL eksik bildirilmiştir"; both counted before
-    2026-12-29). METRO's two sellers of 600,000 shares are two companies: the filer keeps them apart.
-    """
-    newest = {}
-    trades = list(trades)
-    for x in trades:
-        if x.get('by'):
-            newest[(x['by'], x['date'])] = max(newest.get((x['by'], x['date'])) or ('',), (x.get('pub') or '', x['url']))
-    def replaced(x):
-        last = newest.get((x.get('by'), x['date']))
-        if not x.get('by') or (x.get('pub') or '', x['url']) >= last:
-            return False
-        return any(y['url'] == last[1] and y['date'] == x['date'] and ((x.get('start') if x.get('start') is not None else x.get('startPct')) ==
-                   (y.get('start') if x.get('start') is not None else y.get('startPct')) or (x['buy'], x['sell']) == (y['buy'], y['sell'])) for y in trades)
-    trades = [x for x in trades if not replaced(x)]
-    unique, seen = {}, set()
-    for x in sorted(trades, key=lambda x: not x['who']):
-        if x['who']:
-            unique.setdefault((x['date'], x['buy'], x['sell'], x.get('startPct'), x.get('endPct')), x)
-            seen.add((x['date'], x['buy'], x['sell']))
-        elif (x['date'], x['buy'], x['sell']) not in seen:
-            unique.setdefault((x['date'], x['buy'], x['sell'], None, x.get('endPct')), x)
-    return [{k: v for k, v in x.items() if k not in ('by', 'pub', 'start')} for x in unique.values()]   # needed only here
-
-
 def companies():
     # The dated snapshot belongs to the Mercek app; the public site prefers the refreshed one.
     latest = 'market-latest.json' if (DATA / 'market-latest.json').exists() else 'market-2026-11-09.json'
@@ -207,14 +165,7 @@ def companies():
         for target in item.get('targets', []):
             ft_by_code.setdefault(target, []).append({**entry, 'via': item['codes'][0]})
     trades = load('insider-trades.json')['items'] if (DATA / 'insider-trades.json').exists() else {}
-    ins_by_code = {}
-    for index, item in trades.items():
-        for row in item['rows']:
-            entry = {'date': row['date'], 'by': filer_of(item), 'pub': item.get('published'), 'start': row.get('start'), 'buy': row['buy'], 'sell': row['sell'], 'startPct': row.get('startPct'), 'endPct': row.get('endPct'),
-                     'who': item.get('who') or '', 'role': item.get('role') or '', 'price': item.get('price'), 'range': item.get('priceRange'),
-                     'url': item['url'], 'off': item.get('offExchange', False), 'text': (item.get('text') or '')[:300]}
-            for code in item.get('targets') or item['codes'][:1]:
-                ins_by_code.setdefault(code, []).append(entry)
+    ins_by_code = insider_rows.by_code(trades.values())
     summary = load('daily-summary.json') if (DATA / 'daily-summary.json').exists() else None
     holdings = load('fund-holdings.json') if (DATA / 'fund-holdings.json').exists() else {'companies': {}}
     events = load('market-events.json')['events'] if (DATA / 'market-events.json').exists() else {}
@@ -433,8 +384,7 @@ def companies():
         ft = sorted((x for c in codes for x in ft_by_code.get(c, [])), key=lambda x: x['date'], reverse=True)
         if ft:
             row['ft'] = ft[:8]
-        unique = dedupe_insider_trades(x for c in codes for x in ins_by_code.get(c, []))
-        trades_here = sorted(unique, key=lambda x: x['date'], reverse=True)
+        trades_here = sorted((x for c in codes for x in ins_by_code.get(c, [])), key=lambda x: x['date'], reverse=True)
         if trades_here:
             # Every trade of the last 45 days (the 30-day net needs all of them), at least 10.
             recent = [x for x in trades_here if x['date'] >= ins_from]

@@ -1901,3 +1901,17 @@ trade, 16px inputs on touch screens, skip links, theme colour. The three open su
 - Charts: MACD's histogram is the line minus its signal (KLineChart draws twice that under the name "MACD"); the Smart money chart draws the year its zones come from, not the whole history; a zone is "tested" only by a return after the break;
   a zero volume on a day the price moved is unknown (SASA). These two reach the SMC files with the next run.
 - Words: funds that reached 3% were "Fondan satış" in the timeline; filters for takas (last report only), foreign share (0.5 points), low beta (not low volatility) and structure say what they test; Eğitim corrected in twelve places.
+
+## 2026-12-29 (round, 12:21 UTC): insider trades, one row per trade and none left out
+- `research/insider_rows.py` is now the only place that counts insider trades (site, screens, daily summary). Equal amounts
+  by different people are separate trades: KAP lists 29% of KLRHO, 35.57% of KOPOL and 8.79% of ERBOS for *each* holder. Only
+  filers that say "birlikte hareket eden" (TKFEN) share one table. 14 trades came back; BINHO's transfer between founders nets
+  to 0 (was −79.0m), EUHOL's 30-day net is 750,000 (was 250,000).
+- A row left in the form from the day before is dropped (IZMDC 12-08, 700,000): purchases since 11-17 now sum to exactly the
+  change in the holding (11,469,465). 785 consecutive filings chain (end = next start); the 29 gaps are missing or corrected notices.
+- `insider-trades.py@2`: 290 of KAP's 1,552 notices since September were not stored. Most are bank forms (Bank of America,
+  Goldman Sachs: market making, no insider) or scans; 26 insider notices were added (PSGYO, PAHOL, AKSA …). KAP's request limit
+  (429) stops the reading and keeps what was read; notices without a table are listed in `noTable` and not fetched again;
+  the daily run looks back 21 days instead of 7.
+- **Open:** 143 notices from 10 October on are still unread (110 from October and November). Next round:
+  `python3 research/insider-trades.py --days 85 --workers 1 --wait 3`, repeated until none are left.
