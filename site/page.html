@@ -169,7 +169,7 @@ table { border-collapse: collapse; width: 100%; }
 .register tbody tr { cursor: pointer; }
 .register tbody tr:hover { background: var(--sunk); }
 .register tbody tr[aria-selected=true] { background: var(--sunk); box-shadow: inset 2px 0 0 var(--accent); }
-.trend { font-size: 12.5px; white-space: nowrap; } .trend.back { opacity: .6; }
+.trend { font-size: 12.5px; white-space: nowrap; } .trend.faded { color: var(--muted); }
 .co b { font: 600 14px var(--display); letter-spacing: .02em; }
 .co span { display: block; color: var(--muted); font-size: 12px; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; }
 .co span.flag { display: inline-block; max-width: none; font-size: 11px; padding: 0 5px; margin: 0 0 0 5px; line-height: 16px; vertical-align: 1px; }
@@ -2905,8 +2905,8 @@ const COLDEF = {
   lo52: [r => r.lo52 ?? null, r => numCell(r.lo52, x => N2.format(x))],
   rv20: [r => r.rv20 ?? null, r => has(r.rv20) ? `<span class="num">${N1.format(r.rv20)}×</span>` : DASH],
   smcT: [r => r.smc ? r.smc.trend : null, r => trendPill(r.smc)],
-  smcB: [r => SmcFilters.cell(r.smc)?.sort ?? null, r => { const x = SmcFilters.cell(r.smc); return x ? `<span class="trend ${x.up ? 'up' : 'down'}${x.back ? ' back' : ''}" title="${esc(x.title)}">${esc(x.text)}</span>${x.age ? `<small class="dash nowrap"> ${esc(x.age)}</small>` : ''}` : DASH; }],
-  smcZ: [r => r.smc?.zone || null, r => r.smc?.zone ? ({ premium: 'Premium', discount: 'İndirim', eq: 'Denge' })[r.smc.zone] || DASH : DASH],
+  smcB: [r => SmcFilters.cell(r.smc)?.sort ?? null, r => { const x = SmcFilters.cell(r.smc); return x ? `<span class="trend ${x.up ? 'up' : 'down'}${x.back ? ' faded' : ''}" title="${esc(x.title)}">${esc(x.text)}</span>${x.age ? `<small class="dash nowrap"> ${esc(x.age)}</small>` : ''}` : DASH; }],
+  smcZ: [r => r.smc?.zone || null, r => r.smc?.zone ? ({ premium: 'Pahalı yarı', discount: 'Ucuz yarı', eq: 'Orta' })[r.smc.zone] || DASH : DASH],
   mc: [r => r.mc, r => cell(r.mc)],
   pe: [r => r.pe, r => peCell(r)], pb: [r => r.pb, r => has(r.pb) ? `<span class="num">${pbText(r.pb)}</span>` : DASH],
   roe: [r => Roe.of(r.sc).value, r => { const x = Roe.of(r.sc); return has(x.value) ? `<span class="num" title="${Roe.title(x)}">${x.approx ? '≈ ' : ''}${pct100(x.value)}</span>` : DASH; }],
@@ -3630,14 +3630,14 @@ function smcHtml(r, x, width) {
   const read = [];
   read.push(`<b>Piyasa yapısı:</b> ${x.trend === 1 ? 'Yükseliş. Son kırılım yukarı yönde; önceki tepe kapanışla aşıldı.' : x.trend === -1 ? 'Düşüş. Son kırılım aşağı yönde; önceki dibin altına kapanışla inildi.' : 'Belirsiz; bir yılda net bir kırılım yok.'}`);
   if (ev) read.push(`<b>Son olay:</b> ${evName(ev)}, ${D(ev.d)}. ${fmt(ev.level)} TL seviyesi kapanışla geçildi.${ev.k === 'CHoCH' ? ' Karakter değişimi, önceki eğilimin bozulabileceğine dair ilk işarettir; tek başına dönüş teyidi sayılmaz.' : ''}`);
-  if (x.sweep) read.push(`<b>Likidite süpürmesi:</b> ${D(x.sweep.d)} günü fiyat ${fmt(x.sweep.level)} TL’deki önceki ${x.sweep.dir === 1 ? 'dibin altına sarkıp üstünde' : 'tepeyi aşıp altında'} kapattı; o günden beri bu seviye kapanışla kırılmadı.`);
+  if (x.sweep) read.push(`<b>${x.sweep.dir === 1 ? 'Dip' : 'Tepe'} süpürmesi:</b> ${D(x.sweep.d)} günü fiyat ${fmt(x.sweep.level)} TL’deki önceki ${x.sweep.dir === 1 ? 'dibin altına sarkıp üstünde' : 'tepeyi aşıp altında'} kapattı; o günden beri bu seviye kapanışla kırılmadı.`);
   if (rg) read.push(`<b>Fiyat bölgesi:</b> ${zoneName[rg.zone]}. Son salınım aralığı ${fmt(rg.lo)}–${fmt(rg.hi)} TL, orta nokta ${fmt(rg.eq)} TL; fiyat aralığın %${N0.format(rg.pos * 100)} seviyesinde.`);
   const zl = (arr, name) => arr.map(q => `${name} ${fmt(q.bot)}–${fmt(q.top)} TL (${D(q.d)}${q.tested ? ', test edildi' : ''})`).join('; ');
   if (z.inside?.length) read.push(`<b>Fiyat şu an bir bölgenin içinde:</b> ${z.inside.map(q => `${fmt(q.bot)}–${fmt(q.top)} TL`).join('; ')}.`);
   read.push(`<b>Aşağıdaki talep bölgeleri:</b> ${z.demand.length ? zl(z.demand, 'emir bloğu') : 'aktif boğa emir bloğu yok'}${z.fvgUp.length ? '; ' + zl(z.fvgUp, 'açık değer boşluğu') : ''}.`);
   read.push(`<b>Yukarıdaki arz bölgeleri:</b> ${z.supply.length ? zl(z.supply, 'emir bloğu') : 'aktif ayı emir bloğu yok'}${z.fvgDown.length ? '; ' + zl(z.fvgDown, 'açık değer boşluğu') : ''}.`);
   const liq = [...z.liqAbove.map(q => `${fmt(q.level)} TL üstünde eşit tepeler`), ...z.liqBelow.map(q => `${fmt(q.level)} TL altında eşit dipler`)];
-  read.push(`<b>Likidite:</b> ${liq.length ? liq.join('; ') + '. Bu seviyelerin ötesinde bekleyen emirler fiyatı çekebilir.' : 'süpürülmemiş eşit tepe ya da dip yok.'}`);
+  read.push(`<b>Eşit tepe / dip:</b> ${liq.length ? liq.join('; ') + '. Bu seviyelerin ötesinde bekleyen emirler fiyatı çekebilir.' : 'süpürülmemiş eşit tepe ya da dip yok.'}`);
   return `${smcChart(x, px, width)}<div class="legend"><span><i style="background:var(--good);opacity:.4"></i>Talep emir bloğu (OB)</span><span><i style="background:var(--bad);opacity:.4"></i>Arz emir bloğu (OB)</span><span><i style="background:repeating-linear-gradient(135deg,var(--muted) 0 1.5px,transparent 1.5px 4px);outline:1px dashed var(--muted);outline-offset:-1px"></i>Açık değer boşluğu (FVG)</span><span><i style="background:var(--muted);opacity:.25"></i>Soluk: fiyat geri dönüp test etmiş</span><span><i style="background:none;border-top:2px dashed var(--violet);height:0"></i>Likidite (eşit tepe / dip)</span><span><i style="background:none;border-top:1px dashed var(--muted);height:0"></i>Denge (aralığın ortası)</span></div>
     <h3>Okuma</h3><ul class="read">${read.map(t => `<li>${t}</li>`).join('')}</ul>
     <h3>Son kırılımlar</h3><div class="scroll"><table class="ledger"><thead><tr><th class="l">Tarih</th><th class="l">Olay</th><th>Seviye</th></tr></thead><tbody>${x.events.slice().reverse().map(e => `<tr><td class="l">${D(e.d)}</td><td class="l">${e.k === 'CHoCH' ? pill(e.dir === 1 ? 'good' : 'bad', 'CHoCH ' + (e.dir === 1 ? '▲' : '▼')) : pill('', 'BOS ' + (e.dir === 1 ? '▲' : '▼'))}</td><td><span class="num">${fmt(e.level)}</span></td></tr>`).join('') || '<tr><td colspan="3">Kırılım yok</td></tr>'}</tbody></table></div>

@@ -66,6 +66,10 @@ function smcFixture() {
       await p.selectOption('#colView', 'temettu');
       if (!await p.locator('#register th[data-k="divY"]').count()) fail('column view: Temettü has no dividend column');
       // Teknik analiz: the 52-week price line loads for rows on screen only.
+      // Every last break in the list shows its direction and kind, also the ones that fell back (a class name once hid them).
+      await p.selectOption('#colView', 'smart');
+      const breaks = await p.locator('#register td .trend').evaluateAll(els => els.filter(e => /CHoCH|BOS/.test(e.textContent)).map(e => getComputedStyle(e).display));
+      if (!breaks.length || breaks.some(d => d !== 'inline')) fail(`last break column: ${breaks.filter(d => d !== 'inline').length} of ${breaks.length} not drawn in line`);
       await p.selectOption('#colView', 'teknik');
       await p.waitForSelector('#register .psk svg', { timeout: 8000 }).catch(() => fail('column view: no 52-week price line in Teknik analiz'));
       const pskN = await p.evaluate(() => document.querySelectorAll('#register .psk svg, #register .psk .none').length);

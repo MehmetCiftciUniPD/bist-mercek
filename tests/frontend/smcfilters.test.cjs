@@ -29,9 +29,11 @@ for (const g of groups) { assert.ok(g.help.length > 30, g.title); for (const i o
 
 // The column: direction, kind, age; the newest sorts first.
 const c = S.cell(brk(1, 'CHoCH', 2));
-same([c.text, c.age, c.back], ['▲ CHoCH', '2 seans', false]);
+same([c.text, c.age, c.back], ['▲ CHoCH', '2 seans önce', false]);
 assert.equal(S.cell(brk(-1, 'BOS', 0)).age, 'son seans');
-assert.ok(S.cell(brk(-1, 'BOS', 3, false)).title.includes('gerisine döndü'));
+const gone = S.cell(brk(-1, 'BOS', 3, false));
+same([gone.text, gone.age, gone.back], ['▽ BOS', 'geri döndü', true]);
+assert.ok(gone.title.includes('3 seans önce') && gone.title.includes('gerisine döndü'));
 assert.ok(S.cell(brk(1, 'BOS', 0)).sort > c.sort);
 assert.equal(S.cell({ trend: 0, last: null }), null); assert.equal(S.cell(undefined), null);
 console.log('smcfilters tests passed');
