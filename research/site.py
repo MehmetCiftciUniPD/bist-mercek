@@ -411,7 +411,7 @@ def companies():
             if cb:
                 row['cb'] = {'n30': sum(1 for d in cb if d >= d30), 'n': len(cb), 'last': cb[-1]}
             pick = lambda kind, n, keys: [{k: x.get(k) for k in keys} for x in sorted((x for x in evs if x['kind'] == kind), key=lambda x: x['date'], reverse=True)[:n]]
-            for kind, keys in (('capital', ('date', 'type', 'bonusPct', 'rightsPct', 'summary', 'url')),
+            for kind, keys in (('capital', ('date', 'type', 'parts', 'bonusPct', 'rightsPct', 'privatePct', 'publicPct', 'summary', 'url')),
                                ('dividends', ('date', 'decision', 'grossPerShare', 'grossPct', 'summary', 'url')),
                                ('spk', ('date', 'summary', 'url')), ('funds3', ('date', 'holder', 'pct', 'url'))):
                 got = pick(kind, 5, keys)

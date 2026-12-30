@@ -25,11 +25,20 @@
   };
   const CHIPS = ['KAP', 'Patron', 'Kurum'];
 
+  // A capital notice in words: a private placement ("tahsisli") is sold to named buyers, so it is no rights issue; one
+  // notice can hold a bonus and a rights issue. The rate stands beside its own part, only when the notice gives it.
+  const CAPITAL = { bedelsiz: ['Bedelsiz', 'bonusPct'], bedelli: ['Bedelli', 'rightsPct'], tahsisli: ['Tahsisli (belirli alıcıya satış)', 'privatePct'], 'halka arz': ['Halka arz yoluyla artırım', 'publicPct'], 'azaltım': ['Sermaye azaltımı', null] };
+  function capital(x, rates = false) {
+    const parts = (x.parts?.length ? x.parts : [x.type]).filter(p => CAPITAL[p]);
+    if (!parts.length) return 'Sermaye';
+    return parts.map(p => { const [label, key] = CAPITAL[p]; return label + (rates && key && x[key] != null ? ` %${num(x[key])}` : ''); }).join(' + ');
+  }
+
   // rows: { d, k, text, url, buy? } sorted newest first. Missing or invalid dates are left out; text is plain.
   function build(r) {
     const out = [];
     const add = (d, k, text, url, extra) => { const dd = day(d); if (dd) out.push({ d: dd, k, text: String(text ?? ''), url: url || '', ...(extra || {}) }); };
-    for (const x of r.ev_capital || []) add(x.date, 'capital', `${x.type === 'bedelsiz' ? 'Bedelsiz' : x.type === 'bedelli' ? 'Bedelli' : 'Sermaye'}${x.summary ? ': ' + x.summary : ''}`, x.url);
+    for (const x of r.ev_capital || []) add(x.date, 'capital', `${capital(x)}${x.summary ? ': ' + x.summary : ''}`, x.url);
     for (const x of r.ev_dividends || []) add(x.date, 'div', `${x.decision === 'dağıtım' ? 'Nakit kâr payı' : 'Kâr payı kararı'}${x.grossPerShare > 0 ? `, pay başına brüt ${num(x.grossPerShare)} TL` : ''}`, x.url);
     for (const x of r.ev_spk || []) add(x.date, 'spk', x.summary || 'SPK tedbir kararı', x.url);
     for (const x of r.ev_funds3 || []) add(x.date, 'funds3', `${x.holder || 'Fon'}: fiili dolaşımdaki pay ${x.pct != null ? `%${num(x.pct)}` : '%3 eşiğini geçti'}`, x.url);
@@ -57,7 +66,7 @@
   // Where a link leads: broker ideas and reports are news pages, not KAP notices.
   const sourceOf = url => { const h = (/^https?:\/\/(?:www\.)?([^/]+)/.exec(url || '') || [])[1] || ''; return /(^|\.)kap\.org\.tr$/.test(h) ? 'KAP' : /(^|\.)spk\.gov\.tr$/.test(h) ? 'SPK' : /foreks/.test(h) ? 'Foreks' : /paratic/.test(h) ? 'Paratic' : 'Kaynak'; };
 
-  const api = { build, chips, sourceOf, KINDS, CHIPS, day };
+  const api = { build, chips, capital, sourceOf, KINDS, CHIPS, day };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.Timeline = api;
 })(typeof window !== 'undefined' ? window : globalThis);

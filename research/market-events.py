@@ -44,7 +44,7 @@ OPEN = {'capital', 'dividends', 'ipoResult'}
 FULL = True
 NUM = r'[0-9][0-9.]*(?:,[0-9]+)?'
 DAY = r'\d{2}\.\d{2}\.\d{4}'
-READ = 2          # version of the notice reader; stored notices read by an older one are read again, AGAIN per run
+READ = {'capital': 3, 'dividends': 2}   # version of the reader; stored notices read by an older one are read again, AGAIN per run
 AGAIN = 40
 ISTANBUL = timezone(timedelta(hours=3))
 
@@ -67,6 +67,28 @@ def body(index):
     return text[:1500]
 
 
+class Opener:
+    """Opens notices; one that KAP does not give is None and waits for the next run, which finds it missing from the file.
+    2026-12-30: one unreadable notice ended the script and lost everything the evening run had read. After KAP's request limit
+    (429), or MOST failures, nothing more is asked in this run."""
+    MOST = 25
+
+    def __init__(self, read=None):
+        self.read, self.failed, self.full = read or body, [], False
+
+    def __call__(self, index):
+        if self.full or len(self.failed) >= self.MOST:
+            self.failed.append(index)
+            return None
+        try:
+            return self.read(index)
+        except OSError as error:
+            self.full = self.full or getattr(error, 'code', None) == 429
+            self.failed.append(index)
+            print(f'{index} okunamadı: {error}', flush=True)
+            return None
+
+
 def num2(text):
     """Numbers written either 1.234,5 or 1,234.5."""
     if ',' in text and '.' in text and text.rfind('.') > text.rfind(','):
@@ -74,13 +96,34 @@ def num2(text):
     return ins.number(text)
 
 
+SECTIONS = (('bedelsiz', r'Bedelsiz Sermaye Artırımı'), ('bedelli', r'Bedelli Sermaye Artırımı \(Rüçhan'),
+            ('tahsisli', r'Bedelli Sermaye Artırımı \(Tahsisli\)'), ('halka arz', r'Bedelli Sermaye Artırımı \(Diğer\)'), ('azaltım', r'Sermaye Azaltımı'))
+
+
 def capital(text):
-    out = {'type': 'bedelsiz' if re.search(r'bedelsiz', text, re.I) else 'bedelli' if re.search(r'bedelli', text, re.I)
-           else 'tahsisli' if re.search(r'tahsisli', text, re.I) else 'azaltım' if re.search(r'azalt', text, re.I) else None}
-    if m := re.search(r'%\s*([0-9][0-9.,]*)\s*(?:oranında\s+)?bedelsiz|bedelsiz[^.%]{0,60}%\s*([0-9][0-9.,]*)|iç\s+kaynaklardan[^%]{0,80}%\s*([0-9][0-9.,]*)\s*oranında', text, re.I):
-        out['bonusPct'] = num2((m.group(1) or m.group(2) or m.group(3)).rstrip('.,'))
-    if m := re.search(rf'%\s*({NUM})\s*(?:oranında\s+)?bedelli|bedelli[^.%]{{0,60}}%\s*({NUM})', text, re.I):
-        out['rightsPct'] = ins.number(m.group(1) or m.group(2))
+    """What a capital notice is, from the headings of KAP's form: a notice can hold several (bonus and rights issue together).
+    Until 2026-12-31 the words decided: every private placement ("Bedelli Sermaye Artırımı (Tahsisli)", 76 notices) was called a
+    rights issue, in which every shareholder pays."""
+    parts = [kind for kind, head in SECTIONS if re.search(head + r'[^)]{0,30}\)?\s*Pay Grup Bilgileri', text)]
+    if not parts:      # no form: the words
+        parts = [kind for kind, word in (('bedelsiz', r'bedelsiz'), ('tahsisli', r'tahsisli'), ('bedelli', r'bedelli'), ('azaltım', r'azalt')) if re.search(word, text, re.I)][:1]
+    out = {'type': parts[0] if parts else None}
+    if len(parts) > 1:
+        out['parts'] = parts
+    if 'bedelsiz' in parts:
+        if rate := form_rate(text, 'Toplam Bedelsiz Pay Alma Oranı (%)', slice(-2, None)):
+            out['bonusPct'] = rate
+        elif m := re.search(r'%\s*([0-9][0-9.,]*)\s*(?:oranında\s+)?bedelsiz|bedelsiz[^.%]{0,60}%\s*([0-9][0-9.,]*)|iç\s+kaynaklardan[^%]{0,80}%\s*([0-9][0-9.,]*)\s*oranında', text, re.I):
+            out['bonusPct'] = num2((m.group(1) or m.group(2) or m.group(3)).rstrip('.,'))
+    if 'bedelli' in parts:
+        if rate := form_rate(text, 'Rüçhan Hakkı Kullanım Oranı (%)', slice(1, 3)):
+            out['rightsPct'] = rate
+        elif m := re.search(rf'%\s*({NUM})\s*(?:oranında\s+)?bedelli|bedelli[^.%]{{0,60}}%\s*({NUM})', text, re.I):
+            out['rightsPct'] = ins.number(m.group(1) or m.group(2))
+    if 'tahsisli' in parts and (rate := form_rate(text, 'Rüçhan Hakkı Kullandırılmadan Tahsisli Artırılacak Sermaye (%)', slice(1, 3))):
+        out['privatePct'] = rate
+    if 'halka arz' in parts and (rate := form_rate(text, 'Rüçhan Hakkı Kullandırılmadan Borsa‘da Halka Arz Yöntemiyle Artırılacak Sermaye (%)', slice(1, 3))):
+        out['publicPct'] = rate      # HALKB's secondary offering: new shares sold to the public
     # The form's own date fields: bonus shares from this day, rights between these two days.
     if m := re.search(rf'Bedelsiz Pay Alma Hakkı Kullanım Başlangıç Tarihi\s+({DAY})', text):
         out['bonusFrom'] = iso(m[1])
@@ -91,13 +134,13 @@ def capital(text):
             out['rightsRate'] = rate
     if out.get('bonusFrom') and (rate := form_rate(text, 'Toplam Bedelsiz Pay Alma Oranı (%)', slice(-2, None))):
         out['bonusRate'] = rate
-    out['read'] = READ
+    out['read'] = READ['capital']
     return out
 
 
 def form_rate(text, header, columns):
     """% of the present capital from the TOTAL row of the form's table: present capital, ..., amount, rate. None unless the
-    rate is the amount over the capital. bonusPct / rightsPct are read from the prose and price-history.py uses them: kept apart."""
+    rate is the amount over the capital."""
     for head in re.finditer(re.escape(header), text):
         if m := re.search(rf'TOPLAM((?:\s+{NUM}){{3,7}})(?=\s|$)', text[head.end():head.end() + 700]):
             row = [ins.number(x) for x in m[1].split()]
@@ -153,7 +196,7 @@ def dividend(text):
         out['grossPerShare'] = ins.number(m.group(1) or m.group(2))
     if days := dividend_days(text):
         out['days'] = days
-    out['read'] = READ
+    out['read'] = READ['dividends']
     out['decision'] = 'dağıtmama' if re.search(r'dağıtılmamas|dağıtım\s+yapılmamas', text, re.I) else 'dağıtım'
     if out.get('grossPerShare') == 0:
         out['decision'] = 'nakit yok'
@@ -187,24 +230,29 @@ def main():
         return
     # Notices stored before the date tables were read: the newest first, a few per run (their dates may lie ahead).
     stale = [k for k, v in sorted(events.items(), key=lambda x: x[1].get('date') or '', reverse=True)
-             if v['kind'] in ('capital', 'dividends') and '-' not in k and v.get('read', 1) < READ][:args.again]
+             if v['kind'] in READ and '-' not in k and v.get('read', 1) < READ[v['kind']]][:args.again]
+    opened = Opener()
     for index in stale:
-        try:
-            text = body(index)
-        except OSError as e:
-            print(f'{index}: {e}', flush=True)
+        text = opened(index)
+        if text is None:
             continue
         event = events[index]
-        event.pop('payDate', None)   # the first date before "tarihinde başlan..." in the text; often an ex-date, or a past one
+        for old_field in ('payDate', 'parts', 'bonusPct', 'rightsPct', 'privatePct', 'publicPct'):   # what the older reader took from the words
+            event.pop(old_field, None)
+        # payDate: the first date before "tarihinde başlan..." in the text; often an ex-date, or a past one
         event.update(capital(text) if event['kind'] == 'capital' else dividend(text))
         time.sleep(1)
     if stale:
-        print(f'eski okuyucuyla kalan {len(stale)} bildirim yeniden okundu', flush=True)
+        print(f'eski okuyucuyla kalan {len(stale)} bildirimden {len(stale) - len(opened.failed)} tanesi yeniden okundu', flush=True)
     only = set(args.kinds.split(',')) if args.kinds else None
     for kind, oid in SUBJECTS.items():
         if only and kind not in only:
             continue
-        rows = search_all(oid, args.days)
+        try:
+            rows = search_all(oid, args.days)
+        except OSError as error:      # the other kinds are still read; the next run asks for the same days again
+            print(f'::warning::KAP araması yapılamadı ({kind}): {error}', flush=True)
+            continue
         todo = []
         for row in rows:
             index = str(row.get('disclosureIndex') or '')
@@ -219,8 +267,11 @@ def main():
             events[index] = event
             if kind in OPEN:
                 todo.append(index)
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            for index, text in zip(todo, pool.map(body, todo)):
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            for index, text in zip(todo, pool.map(opened, todo)):
+                if text is None:      # not stored, so that the next run opens it
+                    del events[index]
+                    continue
                 kind = events[index]['kind']
                 if kind == 'capital':
                     events[index].update(capital(text))
@@ -233,17 +284,26 @@ def main():
         print(f'{kind}: {len(rows)} bildirim, {len(todo)} açıldı', flush=True)
     # Funds crossing 3% (fund managers' insider notices).
     for start, end in ([] if only else ins.windows(args.days)):
-        for row in ins.search([ins.INSIDER], start, end):
+        try:
+            rows = ins.search([ins.INSIDER], start, end)
+        except OSError as error:
+            print(f'::warning::KAP araması yapılamadı (funds3): {error}', flush=True)
+            continue
+        for row in rows:
             title = str(row.get('kapTitle') or '')
             index = str(row.get('disclosureIndex') or '')
             if not re.search(r'PORTFÖY|EMEKLİLİK|HAYAT|SİGORTA|FON', title) or not index.isdigit() or index in events:
                 continue
-            text = trades.page_text(index)
+            text = opened(index)
+            if text is None:
+                continue
             for m in re.finditer(rf'Pay Kodu\s*:\s*([A-Z0-9]{{3,6}})[^%]{{0,160}}?Oranı\s*\(%\)\s*:\s*({NUM})', text):
                 if m[1] in known:
                     events[f'{index}-{m[1]}'] = {'kind': 'funds3', 'codes': [m[1]], 'date': ins.stamp(row.get('publishDate')),
                                                 'holder': title, 'pct': ins.number(m[2]), 'url': ins.NOTICE.format(index)}
             events.setdefault(index, {'kind': 'checked', 'codes': [], 'date': ins.stamp(row.get('publishDate'))})
+    if opened.failed:
+        print(f'::warning::KAP {len(opened.failed)} bildirimi vermedi; sonraki çalışmada yeniden okunur.', flush=True)
     cutoff = (datetime.now(ISTANBUL) - timedelta(days=400)).strftime('%Y-%m-%d')
     # IPO records are kept for 400 days; the rest of the file holds 400 days too.
     events = {k: v for k, v in events.items() if (v.get('date') or '') >= cutoff}

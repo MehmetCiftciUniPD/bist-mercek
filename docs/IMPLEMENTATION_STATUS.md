@@ -2014,3 +2014,9 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Health: no failed run; the close duty of the evening had not run (trigger at 16:29, slot 16:40, then none). Slot moved to 16:20 and a second trigger (16:55) added.
 - Item: corrected year-ends of 2021-2023 (see HANDOVER). First notices unchanged in the store (checked), today's scores unchanged.
 - To check: the close run after the release takes the duty; the points of the 15:21 round.
+
+## Round 2026-12-30 21:21 UTC (scheduled; KAP events step, kinds of capital notices)
+- Health: the close run (18:42-19:54 UTC) succeeded: closes of 12-30, checks 40/40, `later`/`seen` of kap-statements kept (158/209 periods). Hidden behind
+  continue-on-error: the KAP events step failed (one unreadable notice). Fixed; the seven missed notices were read here.
+- Item: kinds and rates of capital notices (see HANDOVER).
+- To check: the next night run's events step; Saturday's weekly price history with the fuller bonus rates.

@@ -77,3 +77,22 @@ def test_next_report(research):
     assert rd.next_report(rows, ['2026-03-04T18:10', '2026-11-05T18:00'], '2026-12-30')['last'] == '2026-03-04'
     assert rd.next_report(rows, ['2027-02-10T18:10'], '2027-02-11') is None    # filed
     assert rd.next_report(rows, [], '2027-03-12') is None
+
+
+FORM = {'bedelsiz': 'Bedelsiz Sermaye Artırımı Pay Grup Bilgileri Toplam Bedelsiz Pay Alma Tutarı (TL) Toplam Bedelsiz Pay Alma Oranı (%) TOPLAM 100 150,000 150,00000 150,000 150,00000 ',
+        'bedelli': 'Bedelli Sermaye Artırımı (Rüçhan hakkı kullandırılarak) Pay Grup Bilgileri Rüçhan Hakkı Kullanım Oranı (%) TOPLAM 100 50,000 50,00000 ',
+        'tahsisli': 'Bedelli Sermaye Artırımı (Tahsisli) Pay Grup Bilgileri Rüçhan Hakkı Kullandırılmadan Tahsisli Artırılacak Sermaye (%) TOPLAM 120.000.000 4.800.000,000 4,00000 ',
+        'halka arz': 'Bedelli Sermaye Artırımı (Diğer) Pay Grup Bilgileri Rüçhan Hakkı Kullandırılmadan Borsa‘da Halka Arz Yöntemiyle Artırılacak Sermaye (%) TOPLAM 100 25,000 25,00000 ',
+        'azaltım': 'Sermaye Azaltımı Pay Grup Bilgileri '}
+
+
+def test_the_form_says_what_kind_of_capital_notice_it_is(me):
+    kinds = {k: me.capital(t) for k, t in FORM.items()}
+    assert {k: v['type'] for k, v in kinds.items()} == {k: k for k in FORM}
+    assert kinds['tahsisli']['privatePct'] == 4 and 'rightsPct' not in kinds['tahsisli']      # OTKAR: no shareholder pays
+    # The words of the explanation change nothing: a rights issue whose text mentions an earlier bonus issue is no bonus.
+    talk = me.capital(FORM['bedelli'] + 'Ek Açıklamalar %200 oranında bedelsiz artırım daha önce tamamlanmıştır, tahsisli satış yoktur')
+    assert talk['type'] == 'bedelli' and talk['rightsPct'] == 50 and 'bonusPct' not in talk and 'parts' not in talk
+    both = me.capital(FORM['bedelsiz'] + FORM['bedelli'])
+    assert both['type'] == 'bedelsiz' and both['parts'] == ['bedelsiz', 'bedelli'] and (both['bonusPct'], both['rightsPct']) == (150, 50)
+    assert me.capital('Şirketimizin tahsisli sermaye artırımı bedelli olarak')['type'] == 'tahsisli'    # no form: the words

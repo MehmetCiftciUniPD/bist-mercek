@@ -33,6 +33,7 @@ from urllib.request import Request, urlopen
 
 import contract
 import trustees
+from netread import read_all
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -96,6 +97,14 @@ CACHE = None
 
 def page(index):
     """The notice page as plain text from its header on, or None if it cannot be read."""
+    try:
+        return page_text(index)
+    except OSError:
+        return None
+
+
+def page_text(index):
+    """As page(), but the last error is raised (an HTTPError carries KAP's answer in `code`)."""
     cached = CACHE / f'{index}.html' if CACHE else None
     if cached and cached.exists():
         raw = cached.read_text()
@@ -103,11 +112,11 @@ def page(index):
         for attempt in range(3):
             try:
                 with urlopen(Request(NOTICE.format(index), headers={'User-Agent': 'Mozilla/5.0'}), timeout=30) as r:
-                    raw = r.read().decode('utf-8', 'replace')
+                    raw = read_all(r, 60).decode('utf-8', 'replace')
                 break
             except OSError:
                 if attempt == 2:
-                    return None
+                    raise
                 time.sleep(2 * (attempt + 1))
         if cached:
             cached.write_text(raw)

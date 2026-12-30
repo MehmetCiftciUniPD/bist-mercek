@@ -26,6 +26,12 @@ assert.equal(rows.find(x => x.k === 'ins' && x.d === '2026-11-20').buy, true, 'b
 assert.equal(rows.find(x => x.k === 'ins' && x.d === '2026-11-21').buy, false, 'sell flag');
 assert.ok(rows.filter(x => x.k === 'rep').length === 2, 'two statement notices');
 
+// A private placement is no rights issue; a notice with both a bonus and a rights issue names both, each with its own rate.
+assert.equal(T.capital({ type: 'tahsisli', privatePct: 4 }, true), 'Tahsisli (belirli alıcıya satış) %4,00');
+assert.equal(T.capital({ type: 'bedelsiz', parts: ['bedelsiz', 'bedelli'], bonusPct: 100, rightsPct: 50 }, true), 'Bedelsiz %100,00 + Bedelli %50,00');
+assert.equal(T.capital({ type: 'bedelli' }, true), 'Bedelli');
+assert.equal(T.capital({ type: null }), 'Sermaye');
+
 // Kinds without a date are left out, never invented; empty input gives an empty list.
 const bare = T.build({ ev_dividends: [{ decision: 'dağıtım' }] });
 assert.equal(bare.length, 0);

@@ -86,6 +86,22 @@ def cliff(code, event_day, factor):
     return None
 
 
+def divide_cliffs(points, bonuses, find):
+    """(points, adjusted): the closes before each bonus cliff divided by its ratio, once per cliff. One bonus issue has several
+    notices (decision, approval, registration), and each finds the same cliff."""
+    adjusted = []
+    for event_day, pct, url in bonuses:
+        factor = 1 / (1 + pct / 100)
+        if factor > 0.88:
+            continue   # within the daily price limit: cannot be told apart from trading
+        day = find(event_day, factor)
+        if day is None or any(x['day'] == day for x in adjusted):
+            continue
+        points = [(d, round(c * factor, 4)) if d < day else (d, c) for d, c in points]
+        adjusted.append({'day': day, 'factor': round(factor, 6), 'url': url})
+    return points, adjusted
+
+
 def fetch(code, url=API):
     request = Request(url.format(code), headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'})
     for attempt in range(4):
@@ -156,16 +172,7 @@ def series(code, reference, reference_day, bonuses=(), moves=None):
         last_day = start
     # Bonus issues announced on KAP: only where Yahoo's daily closes still show
     # the cliff are earlier prices divided by the ratio.
-    adjusted = []
-    for event_day, pct, url in bonuses:
-        factor = 1 / (1 + pct / 100)
-        if factor > 0.88:
-            continue   # within the daily price limit: cannot be told apart from trading
-        day = cliff(code, event_day, factor)
-        if day is None:
-            continue
-        points = [(d, round(c * factor, 4)) if d < day else (d, c) for d, c in points]
-        adjusted.append({'day': day, 'factor': round(factor, 6), 'url': url})
+    points, adjusted = divide_cliffs(points, bonuses, lambda day, factor: cliff(code, day, factor))
     if moves:   # a jump the official series does not show is Yahoo's scale error, not a break
         fixed = checked_bridge(code, {'d': [d for d, _ in points], 'c': [c for _, c in points]}, moves)
         bridged, points = fixed.get('brg'), list(zip(fixed['d'], fixed['c']))
@@ -245,6 +252,8 @@ def main():
     if events_file.exists():
         for event in json.loads(events_file.read_text())['events'].values():
             if event.get('kind') == 'capital' and event.get('type') == 'bedelsiz' and event.get('bonusPct') and 1 <= event['bonusPct'] <= 5000:
+                if 'bedelli' in (event.get('parts') or ()):
+                    continue      # with a rights issue on the same day the price falls by another ratio
                 day = int(datetime.fromisoformat(event['date'][:10]).replace(tzinfo=timezone.utc).timestamp() // 86400)
                 for c in event['codes']:
                     bonuses.setdefault(c, set()).add((day, event['bonusPct'], event['url']))

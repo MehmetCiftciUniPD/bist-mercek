@@ -2,6 +2,14 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-31 (round, 21:21 UTC on 30 Dec) · Claude Code · Capital notices by the form's own headings; one unreadable notice no longer ends the step
+- The evening run lost all of `market-events.py` because KAP did not give one notice. `Opener`: such a notice is left out and asked again by the
+  next run; after 429 or 25 failures nothing more is asked; a failed search costs its own kind only. `insiders.page_text` raises KAP's own error.
+- Capital notices: `capital()` reads the headings of KAP's form, not the words. 86 private placements and HALKB's public offering (3) were shown as "Bedelli".
+  Types now: bedelsiz, bedelli, tahsisli, halka arz, azaltım; `parts` when one notice holds several. Rates come from the form's total row
+  (`bonusPct` was empty in 92 of 113). Reader version per kind (`READ`); all 280 stored notices were read again.
+- `price-history.py`: several notices of one bonus found the same cliff, which would have been divided more than once (`divide_cliffs`).
+
 ## 2026-12-30 (round, 18:21 UTC) · Claude Code · Older corrected year-ends; the close slot is 16:20 UTC
 - `REVISED_SINCE` is 2021/12: 121 more year-ends' other notices read, 22 corrections used (tables of past years, back-tests from the correction's own date;
   no score of today changed). The page names all corrected years in one sentence (`Statements.revised` returns {text, links}).

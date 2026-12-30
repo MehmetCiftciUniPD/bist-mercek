@@ -36,11 +36,8 @@ ROW = re.compile(rf'(\d{{2}}/\d{{2}}/\d{{4}}) ({NUM}) ({NUM}) ({NUM}) ({NUM}) ({
 
 
 def page_text(index):
-    """Full text of a notice after its header (uses the insiders.py cache)."""
-    text = ins.page(index)
-    if text is None:
-        raise OSError(f'KAP bildirimi okunamadı: {index}')
-    return text
+    """Full text of a notice after its header (uses the insiders.py cache); OSError when KAP does not give it."""
+    return ins.page_text(index)
 
 
 PLATFORM = 'KAMUYU AYDINLATMA PLATFORMU'
