@@ -130,7 +130,8 @@ def test_empty_pe_has_a_reason(cpi):
     assert sb.multiples(n, {'pe': 4.0, 'pb': 1.0}, 170) == {'pe': 10.0, 'pb': 1.0, 'peOwn': True}
     r['values']['netIncome'][-1] = -100
     assert sb.multiples(r, {'pe': None}, 100)['peWhy'] == 'zarar'
-    assert 'peWhy' not in sb.multiples({**r, 'k': [None] * 4}, {'pe': None}, 100)               # unknown is not a loss
+    assert sb.multiples({**r, 'k': [None] * 4, 'mode': 'unknown'}, {'pe': None}, 100)['peWhy'] == 'para'               # unknown is not a loss
+    assert sb.multiples(None, {'pe': None}, 100)['peWhy'] == 'tablo' and 'peWhy' not in sb.multiples(None, {'pe': 5.0}, 100)
 
 
 def test_free_cash_is_operating_cash_less_net_spending():
@@ -340,3 +341,25 @@ def test_a_banks_pe_is_the_parents_profit_of_its_reports():
     assert got['pe'] == 1.7 and got['peOwn'] is True      # ALBRK
     assert got['pb'] == 0.49 and got['pbOwn'] is True
     assert sb.multiples(bank, {'pe': 2.2, 'pb': 0.5}, None)['pe'] == 2.2   # no market value: the source's
+
+
+def test_year_ago_months_come_from_the_newest_report_when_the_table_lacks_them(cpi):
+    """20 companies whose newest report is a half year or a first quarter had no last twelve months (2026-12-30)."""
+    for restates in (True, False):
+        history, kap = company(cpi, restates)
+        full = sb.trailing_net_income(sb.build(history, kap, cpi)['AAA'])
+        rec, periods = history['companies']['AAA'], history['companies']['AAA']['periods']
+        gone, last = periods.index('2025/9'), periods[-1]
+        history['companies']['AAA'] = {**rec, 'periods': [p for p in periods if p != '2025/9'], 'values': {f: [x for i, x in enumerate(v) if i != gone] for f, v in rec['values'].items()}}
+        assert sb.trailing_net_income(sb.build(history, kap, cpi)['AAA']) is None                  # no notice of the period: still none
+        f = cpi.factor('2025/9', last) if restates else 1
+        now = {k: v[-1] for k, v in rec['values'].items()}
+        kap['companies']['AAA']['periods'][last] = notice(now, dict(assets=400, revenue=100 * f, netIncome=9 * f))
+        r = sb.build(history, kap, cpi)['AAA']
+        assert r['periods'][-3:] == ['2025/9', '2025/12', last] and sb.trailing_net_income(r) == pytest.approx(full, abs=.05)
+        assert r['values']['assets'][r['periods'].index('2025/9')] is None                         # the comparative balance sheet is the year-end's
+        # Published in 2026: a back-test does not know it in 2025, and keeps the balance sheet it knew.
+        assert '2025/9' not in sb.as_known({'AAA': r})['AAA']['periods'] and '2025/9' in r['periods']
+        # Nine months above the whole year (TRHOL): another scope, not used.
+        kap['companies']['AAA']['periods'][last] = notice(now, dict(assets=400, revenue=900 * f, netIncome=9 * f))
+        assert '2025/9' not in sb.build(history, kap, cpi)['AAA']['periods']

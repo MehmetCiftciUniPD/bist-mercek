@@ -1938,3 +1938,13 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
   AEFES blamed financing costs although its profit before tax had grown, so that profit is now a finding.
 - The slow İş Yatırım fix held in its first scheduled run: share counts for 593 companies with no failure, broker reports finished, 39 of 39 sources healthy.
 - To check after the next night run: refusals by reason, and that the 10 folded texts were rewritten first.
+
+## Round 2026-12-30 06:21 UTC (scheduled): last twelve months of 19 companies
+- Item: P/E empty without a reason. Cause: the period list has 2025/9 but no 2025/6 or 2025/3, so a company whose newest report is a half year or a first quarter had no year-ago months;
+  its score card fell back to the year 2025 (KONTR: net margin -4.3%, really -18.5%).
+- `kap-statements.py` now also reads the newest notice of such a company (23 read); `statement_basis.year_ago_flows` takes the year-ago income and cash lines from its comparative. Checked: at the 12 companies
+  where İş Yatırım's comparative was stored the figures are equal; with the source's own P/E (GSRAY, METEN, PEKGY, TEHOL) the result is equal.
+- The `dogrulayici` pass found two faults before the release, both fixed: `as_known` dated these columns to 2025 although they were published in 2026 (also at 13 new listings before this round), and TRHOL's
+  comparative has another scope than its year (half year above the whole year: refused).
+- An empty P/E now has a reason (`peWhy`): 286 a loss, 7 basis unknown, 2 no year-ago months (CITAS, QUICK), CRDFA and SMRVA no statements, TERA no market value.
+- To check after the next run: `quant.json` and `screens.json` are recomputed there (the daily cache here is of 12-25, so not in this release). MEGAP has no cash flow yield: its notice leaves capex empty.

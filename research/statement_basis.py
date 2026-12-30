@@ -319,6 +319,24 @@ def merge(filed, table, same_scope):
     return {**extra, **filed}
 
 
+def year_ago_flows(raw, notice, report, cpi):
+    """Income and cash lines of the same months a year earlier from the report's own comparative, in the report's money;
+    {} when the table has that column already or the heading holds another period."""
+    end = raw.get(f'{int(report[:4]) - 1}/12', {})
+    if year_before(report) in raw or not notice.get('c') or current_quarter(raw, notice, report, cpi):
+        return {}
+    # A line the comparative leaves out is zero where the table has zero both for the year and for this report.
+    zeros = {f: 0.0 for f in ('marketingExpense', 'adminExpense', 'rdExpense', 'financeRevenue')
+             if end.get(f) == 0 and raw.get(report, {}).get(f) == 0}
+    flows = {f: v for f, v in {**zeros, **notice['c']}.items() if f not in STOCKS}
+    if abs(flows.get('depreciation') or 0) > abs(end.get('depreciation') or 0):
+        flows.pop('depreciation', None)        # nine months above the whole year (SARAE 2.5 times): another line
+    whole, f = end.get('revenue'), cpi.factor(f'{int(report[:4]) - 1}/12', report)
+    if _num(whole) and _num(flows.get('revenue')) and flows['revenue'] > 1.05 * max(whole * (f or 1), 0):
+        return {}          # part of the year above the whole of it: another scope (TRHOL's half year 556 million, its year 0.05)
+    return flows if _num(flows.get('netIncome')) else {}
+
+
 def industrial(raw, notices, cpi, off_calendar, late, filed_year_end=None, lifted=None):
     """Columns as filed, their purchasing power and the mode of one Seri XI No:29 issuer.
     `late`: periods added after the first collection (statement-update.py), whose year-ago column was not replaced.
@@ -330,15 +348,9 @@ def industrial(raw, notices, cpi, off_calendar, late, filed_year_end=None, lifte
         power = {p: p if key(p) >= key('2025/12') else None for p in raw}
         cols.update({p: merge(notices[p]['v'], raw[p], True) for p in raw if notices.get(p, {}).get('v')})
         before = year_before(report)
-        # A line the comparative leaves out is zero where the table has zero both for the year and for this report.
-        zeros = {f: 0.0 for f in ('marketingExpense', 'adminExpense', 'rdExpense', 'financeRevenue')
-                 if raw['2025/12'].get(f) == 0 and raw.get(report, {}).get(f) == 0}
-        flows = {f: v for f, v in {**zeros, **notices[report]['c']}.items() if f not in STOCKS}
-        if abs(flows.get('depreciation') or 0) > abs(raw['2025/12'].get('depreciation') or 0):
-            flows.pop('depreciation', None)        # nine months above the whole year (SARAE 2.5 times): another line
-        if before not in raw and flows and not current_quarter(raw, notices[report], report, cpi):   # the report's own year-ago income, for the last twelve months
+        if flows := year_ago_flows(raw, notices[report], report, cpi):   # the report's own year-ago income, for the last twelve months
             cols[before], power[before] = scale(flows, cpi.factor(before, report)), before
-        return 'tms29', cols, power, {p: 'kap' for p in raw if notices.get(p, {}).get('v')}
+        return 'tms29', cols, power, {**{p: 'kap' for p in raw if notices.get(p, {}).get('v')}, **({before: 'comparative'} if flows else {})}
     if off_calendar:
         # Flagged from late filing dates. The label is a calendar year after all when the table's own
         # rescaling of 2025/12 is exactly the CPI change since December.
@@ -384,6 +396,12 @@ def industrial(raw, notices, cpi, off_calendar, late, filed_year_end=None, lifte
                 power[p] = None
                 if not notices.get(p) and p == '2021/12':
                     cols[p] = {k: v for k, v in cols[p].items() if k not in STOCKS}
+    # The newest report is a half year or a first quarter (or a new listing's nine months) and the table was read without the
+    # same months a year earlier: 20 companies had no last twelve months for that (2026-12-30). The notice has them.
+    last = max(cols, key=key)
+    before, f = year_before(last), 1 if mode == 'nominal' else cpi.factor(year_before(last), last)
+    if mode != 'unknown' and not last.endswith('/12') and last in notices and f and (flows := year_ago_flows(raw, notices[last], last, cpi)):
+        cols[before], power[before], source[before] = scale(flows, f), before, 'comparative'
     return mode, cols, power, source
 
 
@@ -459,6 +477,9 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         entry.update(periods=periods, values={f: [cols[p].get(f) for p in periods] for f in names}, mode=mode, k=k,
                      power=[power.get(p) for p in periods], filed=[p for p in periods if source.get(p) == 'kap'],
                      original=original)
+        later = [p for p in periods if source.get(p) == 'comparative']
+        if later:
+            entry['comparative'] = later        # published with the next year's report, not in its own time
         entry.pop('warnings', None)
         if warnings:
             entry['warnings'] = warnings
@@ -478,7 +499,8 @@ def as_known(records):
 
     A restating company's 2022/12 is replaced by the original filing, or dropped when that has not been
     read. For an issuer with several listed classes the figures are the quoted class's part, because
-    the price and share count in the tests are that class's."""
+    the price and share count in the tests are that class's.
+    A column taken from a later report's comparative was not known in its own time, and holds no balance sheet."""
     out = {}
     for code, r in records.items():
         keep, cols = [], {f: [] for f in r['values']}
@@ -491,6 +513,8 @@ def as_known(records):
                 column = {f: own.get(f) for f in cols}
             else:
                 column = {f: v[i] for f, v in r['values'].items()}
+            if p in r.get('comparative', ()):
+                continue
             keep.append(p)
             for f in cols:
                 v = column.get(f)
@@ -657,7 +681,7 @@ def multiples(record, quote, cap):
     P/E about 15% too low (THYAO 3.2 against 4.0). For restating companies the two agree within 0.5% (179 companies)."""
     pe, pb = quote.get('pe'), quote.get('pb')
     if not record:
-        return {'pe': pe, 'pb': pb}
+        return {'pe': pe, 'pb': pb, **({} if pe else {'peWhy': 'tablo'})}
     trailing = trailing_net_income(record)
     own = record.get('origin') == 'kap'
     # The source adds a new listing's year in March money to nine months in September money (VEYAS 18.5 against 16.1).
@@ -685,4 +709,8 @@ def multiples(record, quote, cap):
             out['peWhy'] = 'zarar'
         elif trailing and cap:
             out['pe'], out['peOwn'] = round(cap / trailing, 1), True
+        elif trailing is None:      # the page says why (Statements.peWhy)
+            out['peWhy'] = 'para' if record['mode'] == 'unknown' else 'donem'
+        else:
+            out['peWhy'] = 'deger'
     return out

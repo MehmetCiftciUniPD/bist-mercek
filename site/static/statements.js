@@ -92,6 +92,18 @@
       : s.tax ? 'Aradaki fark vergi gelirinden (çoğunlukla ertelenmiş vergi)' : 'Aradaki fark yatırım, iştirak, finansman ve parasal kazanç gibi kalemlerden';
     return `F/K'daki kâr ${s.outside ? 'çoğunlukla ana işten gelmiyor' : 'kısmen vergi geliri'}: ${s.from ? (label ? label(s.from) : s.from) + ' raporunda' : 'son 12 ayda'} net kâr ${money(s.net)} TL, ${why.join(', ')}. ${rest} geliyor ve tekrarlanmayabilir; F/K olduğundan düşük görünebilir.`;
   }
-  const api = { trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, note };
+  /** Why a company has no P/E (peWhy of the row, statement_basis.multiples): { text, title }, null when it has one or no reason is known. */
+  const PE_WHY = {
+    zarar: ['zarar', 'Son 12 ayda zarar var; F/K hesaplanmaz'],
+    para: ['yok', 'Raporlarının hangi tarihin parasıyla yazıldığı doğrulanamadı; son 12 ayın kârı toplanamıyor, F/K hesaplanmaz'],
+    donem: ['yok', 'Geçen yılın aynı dönemine ait gelir tablosu yok; son 12 ayın kârı bulunamıyor, F/K hesaplanmaz'],
+    deger: ['yok', 'Piyasa değeri yok; F/K hesaplanmaz'],
+    tablo: ['yok', 'Mali tablosu kaynaklarda yok; F/K hesaplanmaz'],
+  };
+  function peWhy(row) {
+    const w = row && (row.pe === null || row.pe === undefined) && Object.hasOwn(PE_WHY, row.peWhy || '') ? PE_WHY[row.peWhy] : null;
+    return w && { text: w[0], title: w[1] };
+  }
+  const api = { peWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, note };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Statements = api;
 })(typeof window !== 'undefined' ? window : globalThis);

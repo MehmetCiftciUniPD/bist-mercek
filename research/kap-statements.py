@@ -30,6 +30,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 import contract
+from statement_store import year_before
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -180,6 +181,8 @@ def wanted(registry, universe, history, differing):
             rank = {'2025/12': 1, '2022/12': 2, '2023/12': 3, '2021/12': 4}.get(period, 1 if period > '2025/12' else 5)
         elif latest.get(code) == period:
             rank = 1
+        elif period == history[code]['periods'][-1] and year_before(period) not in history[code]['periods']:
+            rank = 1        # İş Yatırım's table was read without the year-ago months: the notice's own comparative stands in for them
         else:
             continue
         if period in history[code]['periods']:

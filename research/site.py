@@ -322,6 +322,8 @@ def companies():
                 row['h']['fm'] = h['fiscalShift']
             if h.get('warnings'):
                 row['h']['w'] = h['warnings']
+        elif not row.get('pe'):
+            row['peWhy'] = 'tablo'
         card = next((scorecard['companies'][c] for c in codes if c in scorecard['companies']), None)
         if card:
             row['sc'] = card

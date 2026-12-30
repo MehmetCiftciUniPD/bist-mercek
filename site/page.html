@@ -1455,7 +1455,7 @@ function renderCompare() {
   const v = r => r.sc?.val || {};
   const metrics = [
     ['Fiyat', r => livePrice(r)?.p ?? r.px, x => N2.format(x)], ['Günlük', r => livePrice(r)?.chg, x => pctCell(x)],
-    ['Piyasa değeri', r => r.mc, money], ['F/K', r => r.pe ?? (r.peWhy === 'zarar' ? 'zarar' : null), x => x === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : N1.format(x)], ['PD/DD', r => r.pb, pbText],
+    ['Piyasa değeri', r => r.mc, money], ['F/K', r => r.pe ?? peWhyHtml(r), x => typeof x === 'string' ? x : N1.format(x)], ['PD/DD', r => r.pb, pbText],
     ['1 yıl getiri (TL)', r => has(r.perf?.tl) ? r.perf.tl * 100 : null, x => pctCell(x)], ['1 yıl getiri ($)', r => has(r.perf?.usd) ? r.perf.usd * 100 : null, x => pctCell(x)],
     ["1 yıl BIST 100'e göre", r => has(r.perf?.rel) ? r.perf.rel * 100 : null, x => pctCell(x)], ['Zirveden', r => drawdown(r), x => pctCell(x)],
     ['2026/9 hasılat', r => r.d.rev, money], ['2026/9 net kâr', r => r.d.ni, money],
@@ -2887,9 +2887,9 @@ const lastDiv = r => (r.ev_dividends || []).filter(x => x.decision === 'dağıt�
 const divYield = r => { const x = lastDiv(r), p = nowPx(r); return x && has(p) && p > 0 && comparable(r, x.date.slice(0, 10)) ? x.grossPerShare / p * 100 : null; };
 const isyUp = r => { const x = r.br?.isy; return x?.date && has(x.target) && comparable(r, x.date.slice(0, 10)) ? upside(r, x.target) : null; };
 const x100 = v => has(v) ? v * 100 : null;
-// An empty P/E says why: a loss over the last twelve months has no meaningful P/E.
-const PE_LOSS = 'Son 12 ayda zarar var; F/K hesaplanmaz';
-const peCell = r => has(r.pe) ? ratio(r.pe) : r.peWhy === 'zarar' ? `<span class="dash" title="${PE_LOSS}">zarar</span>` : DASH;
+// An empty P/E says why (a loss, or no last twelve months): Statements.peWhy.
+const peWhyHtml = r => { const w = Statements.peWhy(r); return w ? `<span class="dash" title="${w.title}">${w.text}</span>` : null; };
+const peCell = r => has(r.pe) ? ratio(r.pe) : peWhyHtml(r) ?? DASH;
 const numCell = (v, f) => has(v) ? `<span class="num">${f(v)}</span>` : DASH;
 const growthOf = (r, f, a, b) => Statements.growth(r.h, f, a, b);   // one purchasing power (statements.js)
 const COLDEF = {
@@ -3211,10 +3211,10 @@ function renderFile(r) {
   const waiting = r.co && !r.full;
   const h = waiting ? null : r.h, m = DATA.meta;
   const lp = livePrice(r);
-  const quote = quoteCell(r, lp) + [['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + '' : r.peWhy === 'zarar' ? `<span title="${PE_LOSS}">zarar</span>` : null], ['PD/DD', has(r.pb) ? pbText(r.pb) : null], ['52 hafta aralığı (kapanış)', has(r.lo52) && has(r.hi52) ? `${PX.format(r.lo52)} – ${PX.format(r.hi52)}` : has(r.hi52) ? PX.format(r.hi52) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
+  const quote = quoteCell(r, lp) + [['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + '' : peWhyHtml(r)], ['PD/DD', has(r.pb) ? pbText(r.pb) : null], ['52 hafta aralığı (kapanış)', has(r.lo52) && has(r.hi52) ? `${PX.format(r.lo52)} – ${PX.format(r.hi52)}` : has(r.hi52) ? PX.format(r.hi52) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2 aria-labelledby="fileCode">${starBtn(r.c)}<span id="fileCode">${esc(r.c)}</span></h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="iconbtn ws-fbtn" type="button" data-ws="focus" title="Odak: şirketi tüm genişlikte aç" aria-label="Odak: şirketi tüm genişlikte aç"><svg width="16" height="16" aria-hidden="true"><use href="#i-focus"/></svg></button><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
-    <div class="quote">${quote}</div><p class="note">${lp && !lp.closed ? `Fiyat ${LIVE_PX?.agentAt ? 'TradingView’den' : 'Yahoo Finance’tan'}, gecikmeli; değişim ${PX.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.peOwn ? '. F/K bu sitede hesaplandı: piyasa değeri ÷ son 12 ayın net kârı' : r.peWhy === 'zarar' ? '. Son 12 ayda zarar olduğu için F/K yok' : ''}${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${has(r.pe) && h ? (t => t && `<p class="note">${esc(t)}</p>`)(Statements.profitNote(h, money, periodLabel)) : ''}${statementNote(r)}`;
+    <div class="quote">${quote}</div><p class="note">${lp && !lp.closed ? `Fiyat ${LIVE_PX?.agentAt ? 'TradingView’den' : 'Yahoo Finance’tan'}, gecikmeli; değişim ${PX.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.peOwn ? '. F/K bu sitede hesaplandı: piyasa değeri ÷ son 12 ayın net kârı' : r.peWhy === 'zarar' ? '. Son 12 ayda zarar olduğu için F/K yok' : ''}${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${has(r.pe) && h ? (t => t && `<p class="note">${esc(t)}</p>`)(Statements.profitNote(h, money, periodLabel)) : Statements.peWhy(r)?.text === 'yok' ? `<p class="note">F/K yok: ${esc(Statements.peWhy(r).title)}.</p>` : ''}${statementNote(r)}`;
   // Grouped panels (tabs) instead of one long column of boxes.
   const riskPanel = (h?.w ? `<div class="warn"><b>Veri uyarısı</b>${h.w.map(esc).join('<br>')}</div>` : '') + riskHtml(r) + spkHtml(r);
   const kapPanel = eventsHtml(r) + insiderHtml(r) + buybackHtml(r);

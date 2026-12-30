@@ -60,7 +60,10 @@ def test_most_useful_first(ks):
                             '3': {'codes': ['A'], 'period': '2026/9', 'published': '1'}, '4': {'codes': ['N'], 'period': '2026/9', 'published': '1'},
                             '5': {'codes': ['BANK'], 'period': '2025/12', 'published': '1'}}}
     universe = [{'codes': [c]} for c in ('A', 'B', 'N', 'BANK')]
-    history = {c: {'group': 'XI_29', 'periods': ['2025/12', '2026/9']} for c in ('A', 'B', 'N')}
+    history = {c: {'group': 'XI_29', 'periods': ['2025/9', '2025/12', '2026/9']} for c in ('A', 'B', 'N')}
     history['BANK'] = {'group': 'UFRS_K', 'periods': ['2025/12']}
     got = [j[:2] for j in ks.wanted(registry, universe, history, {'B'})]
     assert got == [('B', '2026/9'), ('A', '2025/12'), ('N', '2026/9')]   # A's interim report adds nothing, banks are out of scope
+    # The table lacks the same months a year earlier: the notice's comparative is wanted.
+    history['A']['periods'] = ['2025/12', '2026/9']
+    assert ('A', '2026/9') in [j[:2] for j in ks.wanted(registry, universe, history, set())]

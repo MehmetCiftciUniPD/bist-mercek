@@ -53,3 +53,7 @@ const club = { g: 'XI_29', m: 'tms29', fm: 5, p: ['2024/12', '2025/12', '2026/3'
 assert.match(S.note(club, 'real'), /Ağustos 2026 parasına.*2025 yılı Mayıs 2026 sonunda biter, 2026\/3 dönemi Ağustos 2026 sonunda\./);
 assert.match(S.note(club, 'filed'), /2025 yılı Mayıs 2026 sonunda biter/);
 assert.ok(!/Mali yıl/.test(S.note(h, 'real')));
+// An empty P/E has a reason; a P/E or an unknown reason gives none.
+assert.equal(S.peWhy({ pe: null, peWhy: 'zarar' }).text, 'zarar');
+assert.match(S.peWhy({ pe: null, peWhy: 'para' }).title, /parasıyla/); assert.match(S.peWhy({ peWhy: 'donem' }).title, /aynı dönem/);
+assert.equal(S.peWhy({ pe: 5, peWhy: 'zarar' }), null); assert.equal(S.peWhy({ pe: null }), null); assert.equal(S.peWhy({ pe: null, peWhy: 'toString' }), null);
