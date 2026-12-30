@@ -2010,7 +2010,7 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Owner's request during the round: Smart Money half an hour after the close (`kapanis.yml`, see HANDOVER).  Released 20261230-161235 with that evening's reading. İş Yatırım's table changed between 19:08 and 19:13. Tried on 2026-12-30: closes checked in 80 s, 595 shares
   read in 60 s. To check: the first scheduled run (2026-12-31), when it started, when it published, how many shares the service answered at 18:32.
 
-## Round 2026-12-30 18:21 UTC (scheduled; older corrected year-ends, close slot)
+## Round 2026-12-30 18:21 UTC (scheduled; older corrected year-ends, close slot); deployed 20261230-182903
 - Health: no failed run; the close duty of the evening had not run (trigger at 16:29, slot 16:40, then none). Slot moved to 16:20 and a second trigger (16:55) added.
 - Item: corrected year-ends of 2021-2023 (see HANDOVER). First notices unchanged in the store (checked), today's scores unchanged.
 - To check: the close run after the release takes the duty; the points of the 15:21 round.
