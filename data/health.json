@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-30T13:03+03:00",
+ "generatedAt": "2026-12-30T14:00+03:00",
  "asOf": "2026-12-30",
  "sources": [
   "data/*.json (depodaki kesitler)"
@@ -15,7 +15,7 @@
  "limitations": [
   "Tazelik ve boyut denetimidir; değerlerin doğruluğunu ölçmez."
  ],
- "checkedAt": "2026-12-30T13:03+03:00",
+ "checkedAt": "2026-12-30T14:00+03:00",
  "checks": [
   {
    "name": "prices",
@@ -264,7 +264,7 @@
    "maxAge": 3,
    "min": 450,
    "ok": true,
-   "latest": "2026-12-30T12:44+03:00",
+   "latest": "2026-12-30T13:59+03:00",
    "age": 0,
    "n": 531,
    "problem": null
@@ -312,7 +312,7 @@
    "maxAge": 3,
    "min": 15,
    "ok": true,
-   "latest": "2026-12-30T12:47+03:00",
+   "latest": "2026-12-30T13:59+03:00",
    "age": 0,
    "n": 27,
    "problem": null
@@ -348,7 +348,7 @@
    "maxAge": 3,
    "min": 400,
    "ok": true,
-   "latest": "2026-12-30T12:46+03:00",
+   "latest": "2026-12-30T13:59+03:00",
    "age": 0,
    "n": 627,
    "problem": null
@@ -360,7 +360,7 @@
    "maxAge": 3,
    "min": 5000,
    "ok": true,
-   "latest": "2026-12-30T12:57+03:00",
+   "latest": "2026-12-30T13:59+03:00",
    "age": 0,
    "n": 10529,
    "problem": null
@@ -384,7 +384,7 @@
    "maxAge": 9,
    "min": 4,
    "ok": true,
-   "latest": "2026-12-30T12:57+03:00",
+   "latest": "2026-12-30T13:04+03:00",
    "age": 0,
    "n": 4,
    "problem": null
@@ -396,7 +396,7 @@
    "maxAge": 3,
    "min": 300,
    "ok": true,
-   "latest": "2026-12-30T12:47+03:00",
+   "latest": "2026-12-30T13:59+03:00",
    "age": 0,
    "n": 566,
    "problem": null
@@ -432,7 +432,7 @@
    "maxAge": 4,
    "min": 10000,
    "ok": true,
-   "latest": "2026-12-30T12:57+03:00",
+   "latest": "2026-12-30T14:00+03:00",
    "age": 0,
    "n": 15614,
    "problem": null
@@ -444,7 +444,7 @@
    "maxAge": 3,
    "min": 500,
    "ok": true,
-   "latest": "2026-12-30T12:44+03:00",
+   "latest": "2026-12-30T13:59+03:00",
    "age": 0,
    "n": 593,
    "problem": null
