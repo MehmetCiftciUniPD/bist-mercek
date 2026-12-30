@@ -1960,9 +1960,9 @@ Contract: not yet (see `research/contract.py`)
     - `monthReturn`: number
     - `ytdReturn`: number
 
-## `market-events.json` (3,599 KB)
+## `market-events.json` (3,632 KB)
 
-Contract: valid · `market-events@1` · validation `passed` · as of 2026-12-30
+Contract: valid · `market-events@2` · validation `passed` · as of 2026-12-30
 
 - `schemaVersion`: number
 - `market`: string
@@ -1976,7 +1976,7 @@ Contract: valid · `market-events@1` · validation `passed` · as of 2026-12-30
 - `limitations`: array<string>
 - `source`: string
 - `events`: object
-  - `<key>` × 16780 (e.g. `1527164`): object
+  - `<key>` × 16877 (e.g. `1527164`): object
     - `kind`: string
     - `codes`: array<string>
     - `date`: string
@@ -2233,6 +2233,30 @@ Contract: valid · `quant@14` · validation `passed` · as of 2026-12-29
     - `byYear`: object
     - `rule`: string
   - `entry`: string
+
+## `report-dates.json` (93 KB)
+
+Contract: valid · `report-dates@1` · validation `passed` · as of 2026-12-30
+
+- `schemaVersion`: number
+- `market`: string
+- `generatedAt`: string
+- `asOf`: string
+- `sources`: array<string>
+- `coverage`: object
+  - `records`: number
+- `validationStatus`: string
+- `methodologyVersion`: string
+- `limitations`: array<string>
+- `source`: string
+- `missing`: array<string>
+- `companies`: object
+  - `<key>` × 610 (e.g. `A1CAP`): array<object>
+    - item (2 items):
+      - `term`: string
+      - `year`: number
+      - `from`: string
+      - `until`: string
 
 ## `research-2026-09.json` (416 KB)
 

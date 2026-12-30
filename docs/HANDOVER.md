@@ -1040,3 +1040,9 @@ Not merged to `main` and not published to Sites.
   goes into the address. A filter id in a link that no longer exists is reported with a toast.
 - The service worker keys page visits without the query, so each filter combination is not a new cached copy.
 - `overflow-anchor: none` on the spacer row is needed: the browser otherwise holds on to it and the list runs to its end.
+
+## 2026-12-30: days ahead come only from what KAP states
+- Report deadlines are KAP's filing windows (`report-dates.json`), dividend and rights days are the notice form's own date fields. Never derive a coming date from last year's; last year's day is
+  shown as last year's. With three dates in a dividend row the ex-date is firm only when the general assembly has decided.
+- The newest notice of a dividend stands. "New since your last visit" compares notice identities, not times: a notice is collected hours after it is published.
+- `calendar.js` is the same file in both repositories.

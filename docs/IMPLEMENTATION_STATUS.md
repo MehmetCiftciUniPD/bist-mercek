@@ -1989,3 +1989,13 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Still unknown: BKRGY (one report so far).
 - dogrulayici: figures confirmed by its own arithmetic from the notices. Four weak spots for later reports closed: no year-end from an older notice alone, an unread date is asked for again, a period's
   start is never taken for its end, and the screens do not pair BALSU's two year-ends 18 months apart.
+
+## 2026-12-30 (owner's order: data checks, phone, small text, calendar, what changed)
+- Data checks instead of the 0-100 confidence score (`data_checks.py`; the old one stood at 100 for 543 of 593): eight here, seven on the ABD site, failing ones named. Audit recount: no difference
+  in 607 + 503 + 844 companies; two sentences it found false were corrected (the price-cut one named the wrong calculations).
+- Text under 12 px raised on both sites; ABD list on a phone starts at 440 px (609 before).
+- Calendar on both sites (`calendar.js`, same file). BIST: `report_dates.py` reads KAP's own list of expected reports (611 of 612 companies; one request a run), `market-events.py` reads the
+  dividend form's date table per instalment and the days rights are used (`market-events@2`; notices of the older reader are read again, 40 a run, newest first), `event_calendar.py` puts them
+  together. The old `payDate` (first date before "başlan..." in the text) was often the ex-date and is gone. ABD: earnings and ex-dividend days from Yahoo.
+- "Son bakışınızdan beri" on the watch list (`changes.js`, `mercek.seen` in the browser): notices the page did not have at the last visit, new breaks, price moves of 3% or more; no price change across a split.
+- To check after the next run: `report-dates.json` written by CI, `market-events.json` with `read: 2`, no notice read twice; KAP's list drops a company once it has filed.

@@ -23,7 +23,8 @@ site/dist/   ──  research/publish-site.sh  ──▶  gh-pages  ──▶  m
 | `history.json` (statements, fixed periods) | `history.py` (manual) | `scorecard.py`, `quant.py`, `screens.py`, private app |
 | `statement-registry.json` | `statement-registry.py` (KAP, daily) | `point_in_time.py` → `quant.py`, `screens.py`; `site.py` (stock file), `health.py` |
 | `/tmp/mercek-daily.json.gz` | `daily-prices.py` (Yahoo OHLCV) | `quant.py`, `screens.py`, `signal-lab.py` |
-| `market-events.json` | `market-events.py` (KAP, 400 days) | `site.py`, `price-history.py` (bonus issues) |
+| `market-events.json` | `market-events.py` (KAP, 400 days) | `site.py`, `event_calendar.py` (days ahead), `price-history.py` (bonus issues) |
+| `report-dates.json` | `report_dates.py` (KAP, expected reports) | `event_calendar.py` → `site/dist/calendar.json` |
 | `signal-lab.json` | `signal-lab.py` (vendored QuantDinger indicators) | site view `#/indikator-lab` |
 
 ## Private app (not part of the public site)

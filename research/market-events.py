@@ -3,8 +3,8 @@
 Per listed code, over the last DAYS days:
 - cb: dates of share-level circuit breakers ("Pay Bazında Devre Kesici");
 - spk: SPK measure decisions published on KAP ("Sermaye Piyasası Kurulu Tedbir Kararı");
-- capital: capital increases/decreases (type and bonus ratio read from the text);
-- dividends: dividend decisions (gross TL per share read from the text);
+- capital: capital increases/decreases (type and bonus ratio read from the text) with the days the rights are used;
+- dividends: dividend decisions (gross TL per share read from the text) with the form's date table (`days`);
 - reports: financial report notices (date and period);
 - ipo: first trading day and offer price, when the issuer listed in the window;
 - funds3: fund managers' notices that their funds crossed 3% of a company.
@@ -14,6 +14,7 @@ import argparse
 import importlib.util
 import json
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -42,6 +43,9 @@ SUBJECTS = {
 OPEN = {'capital', 'dividends', 'ipoResult'}
 FULL = True
 NUM = r'[0-9][0-9.]*(?:,[0-9]+)?'
+DAY = r'\d{2}\.\d{2}\.\d{4}'
+READ = 2          # version of the notice reader; stored notices read by an older one are read again, AGAIN per run
+AGAIN = 40
 ISTANBUL = timezone(timedelta(hours=3))
 
 
@@ -77,6 +81,58 @@ def capital(text):
         out['bonusPct'] = num2((m.group(1) or m.group(2) or m.group(3)).rstrip('.,'))
     if m := re.search(rf'%\s*({NUM})\s*(?:oranında\s+)?bedelli|bedelli[^.%]{{0,60}}%\s*({NUM})', text, re.I):
         out['rightsPct'] = ins.number(m.group(1) or m.group(2))
+    # The form's own date fields: bonus shares from this day, rights between these two days.
+    if m := re.search(rf'Bedelsiz Pay Alma Hakkı Kullanım Başlangıç Tarihi\s+({DAY})', text):
+        out['bonusFrom'] = iso(m[1])
+    a, b = (re.search(rf'Rüçhan Hakkı Kullanımı {k} Tarihi\s+({DAY})', text) for k in ('Başlangıç', 'Bitiş'))
+    if a and b and iso(a[1]) <= iso(b[1]):
+        out['rightsFrom'], out['rightsTo'] = iso(a[1]), iso(b[1])
+        if rate := form_rate(text, 'Rüçhan Hakkı Kullanım Oranı (%)', slice(1, 3)):
+            out['rightsRate'] = rate
+    if out.get('bonusFrom') and (rate := form_rate(text, 'Toplam Bedelsiz Pay Alma Oranı (%)', slice(-2, None))):
+        out['bonusRate'] = rate
+    out['read'] = READ
+    return out
+
+
+def form_rate(text, header, columns):
+    """% of the present capital from the TOTAL row of the form's table: present capital, ..., amount, rate. None unless the
+    rate is the amount over the capital. bonusPct / rightsPct are read from the prose and price-history.py uses them: kept apart."""
+    for head in re.finditer(re.escape(header), text):
+        if m := re.search(rf'TOPLAM((?:\s+{NUM}){{3,7}})(?=\s|$)', text[head.end():head.end() + 700]):
+            row = [ins.number(x) for x in m[1].split()]
+            amount, rate = row[columns]
+            if row[0] and rate and abs(amount / row[0] * 100 - rate) <= 0.01 * rate:
+                return rate
+    return None
+
+
+def iso(text):
+    return '-'.join(reversed(text.split('.')))
+
+
+def dividend_days(text):
+    """The form's payment table: [{part, ex, pay, record, gross, firm}] per instalment.
+
+    Columns: proposed ex-date, confirmed ex-date, payment, record date; an empty cell leaves no trace in the page's
+    text. Four dates hold a confirmed one; with three the ex-date is firm when the general assembly has decided. A row
+    whose dates are not in order (ex <= record <= payment) is not read."""
+    at = text.find('Kayıt Tarihi (4)')
+    if at < 0:
+        return []
+    table = text[at + 16:text.find('(1)', at) if text.find('(1)', at) > 0 else at + 900]
+    decided = bool(re.search(r'Görüşüldü mü\?\s*Görüşüldü', text))
+    start = text.find('Net(%)')
+    amounts = {}
+    for off, part, gross in re.findall(rf'(İşlem\s+Görmüyor,\s*)?TR[A-Z0-9]{{10}}\s+(Peşin|\d+\.\s*Taksit)\s+({NUM})', text[start:at] if start >= 0 else ''):
+        if not off:
+            amounts[' '.join(part.split())] = ins.number(gross)   # the traded group's
+    out = []
+    for part, days in re.findall(rf'(Peşin|\d+\.\s*Taksit)((?:\s+{DAY}){{3,4}})', table):
+        days, part = [iso(d) for d in days.split()], ' '.join(part.split())
+        ex, pay, record = days[-3:]
+        if ex <= record <= pay:
+            out.append({'part': part, 'ex': ex, 'pay': pay, 'record': record, 'gross': amounts.get(part), 'firm': len(days) == 4 or decided})
     return out
 
 
@@ -95,9 +151,9 @@ def dividend(text):
             out['grossPerShare'], out['grossPct'] = max(rows)
     if m := re.search(rf'(?:pay\s+başına|1\s*TL\s*nominal[^.]{{0,40}}için)[^.]{{0,40}}?brüt\s*({NUM})\s*TL|brüt\s*({NUM})\s*TL[^.]{{0,40}}pay\s+başına', text, re.I):
         out['grossPerShare'] = ins.number(m.group(1) or m.group(2))
-    if m := re.search(r'(\d{2}\.\d{2}\.\d{4})\s*tarihinde\s*(?:başlan|ödenme|dağıtıl)', text, re.I):
-        d = m.group(1).split('.')
-        out['payDate'] = f'{d[2]}-{d[1]}-{d[0]}'
+    if days := dividend_days(text):
+        out['days'] = days
+    out['read'] = READ
     out['decision'] = 'dağıtmama' if re.search(r'dağıtılmamas|dağıtım\s+yapılmamas', text, re.I) else 'dağıtım'
     if out.get('grossPerShare') == 0:
         out['decision'] = 'nakit yok'
@@ -109,6 +165,7 @@ def main():
     parser.add_argument('--days', type=int, default=120)
     parser.add_argument('--cache', type=Path)
     parser.add_argument('--reparse', action='store_true', help='Re-read capital and dividend notices already stored')
+    parser.add_argument('--again', type=int, default=AGAIN, help='Stored notices of an older reader to read again in this run')
     parser.add_argument('--kinds', help='Only these subjects, comma separated (e.g. ipo,ipoResult for a long backfill)')
     args = parser.parse_args()
     if args.cache:
@@ -126,8 +183,23 @@ def main():
             if event['kind'] in ('capital', 'dividends') and '-' not in index:
                 text = body(index)
                 event.update(capital(text) if event['kind'] == 'capital' else dividend(text))
-        OUT.write_text(json.dumps({**contract.store_envelope('BIST', events.values(), 'date', sources=['KAP bildirim sorgusu'], methodology='market-events@1', limitations=['Son 400 günün olayları; metinden okunan oranlar bildirim metninde yoksa boştur.']), 'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
+        OUT.write_text(json.dumps({**contract.store_envelope('BIST', events.values(), 'date', sources=['KAP bildirim sorgusu'], methodology='market-events@2', limitations=['Son 400 günün olayları; metinden okunan oranlar bildirim metninde yoksa boştur.']), 'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
         return
+    # Notices stored before the date tables were read: the newest first, a few per run (their dates may lie ahead).
+    stale = [k for k, v in sorted(events.items(), key=lambda x: x[1].get('date') or '', reverse=True)
+             if v['kind'] in ('capital', 'dividends') and '-' not in k and v.get('read', 1) < READ][:args.again]
+    for index in stale:
+        try:
+            text = body(index)
+        except OSError as e:
+            print(f'{index}: {e}', flush=True)
+            continue
+        event = events[index]
+        event.pop('payDate', None)   # the first date before "tarihinde başlan..." in the text; often an ex-date, or a past one
+        event.update(capital(text) if event['kind'] == 'capital' else dividend(text))
+        time.sleep(1)
+    if stale:
+        print(f'eski okuyucuyla kalan {len(stale)} bildirim yeniden okundu', flush=True)
     only = set(args.kinds.split(',')) if args.kinds else None
     for kind, oid in SUBJECTS.items():
         if only and kind not in only:
@@ -175,7 +247,7 @@ def main():
     cutoff = (datetime.now(ISTANBUL) - timedelta(days=400)).strftime('%Y-%m-%d')
     # IPO records are kept for 400 days; the rest of the file holds 400 days too.
     events = {k: v for k, v in events.items() if (v.get('date') or '') >= cutoff}
-    OUT.write_text(json.dumps({**contract.store_envelope('BIST', events.values(), 'date', sources=['KAP bildirim sorgusu'], methodology='market-events@1', limitations=['Son 400 günün olayları; metinden okunan oranlar bildirim metninde yoksa boştur.']), 'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
+    OUT.write_text(json.dumps({**contract.store_envelope('BIST', events.values(), 'date', sources=['KAP bildirim sorgusu'], methodology='market-events@2', limitations=['Son 400 günün olayları; metinden okunan oranlar bildirim metninde yoksa boştur.']), 'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
     counts = {}
     for v in events.values():
         counts[v['kind']] = counts.get(v['kind'], 0) + 1

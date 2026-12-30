@@ -12,6 +12,7 @@ from pathlib import Path
 import buybacks as buyback_notices
 import contract
 import data_checks
+import event_calendar
 import insider_rows
 import trustees
 import point_in_time
@@ -533,6 +534,15 @@ def buyback_total(notices, shares):
     return {}
 
 
+def calendar_doc(codes, today):
+    """Days ahead named by KAP (event_calendar.py): the calendar view's own file, loaded when it opens."""
+    read = lambda name: json.loads((DATA / name).read_text(encoding='utf-8')) if (DATA / name).exists() else {}
+    windows, events = read('report-dates.json'), read('market-events.json')
+    return {'built': today, 'reportsAt': windows.get('generatedAt'), 'eventsAt': events.get('generatedAt'),
+            **event_calendar.build(list((events.get('events') or {}).values()), windows.get('companies') or {},
+                                   read('statement-registry.json').get('companies') or {}, codes, today)}
+
+
 def split_windowed(row, detail, today):
     """Move old buyback / insider records and the notice texts from `row` to `detail`."""
     since = (today - timedelta(days=WINDOW_DAYS)).isoformat()
@@ -602,6 +612,7 @@ def main():
     reports = data['meta'].pop('reports', None) or []
     (OUT / 'reports.json').write_text(json.dumps(reports, **compact), encoding='utf-8')
     data['meta']['reportsN'] = len(reports)
+    (OUT / 'calendar.json').write_text(json.dumps(calendar_doc({r['c'] for r in data['companies']}, today.isoformat()), **compact), encoding='utf-8')
     data['meta']['version'] = data['meta'].get('collectedAt')
     cpi = cpi_meta(json.loads((DATA / 'tr-macro.json').read_text(encoding='utf-8')).get('cpi') if (DATA / 'tr-macro.json').exists() else None)
     if cpi:

@@ -257,6 +257,9 @@ jobs:
       - name: Şirket olaylarını ve borsa tedbirlerini topla
         continue-on-error: true
         run: python research/market-events.py --days 7
+      - name: Beklenen bilanço günlerini al (KAP)
+        continue-on-error: true
+        run: python research/report_dates.py
       - name: SPK bültenlerini oku
         if: needs.plan.outputs.saturday == 'true' || needs.plan.outputs.night == 'true'
         continue-on-error: true
@@ -307,7 +310,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Add each file that exists: one missing path (notify-state.json before Telegram is set up)
           # makes a single `git add` fail and nothing gets committed.
-          for f in data/crypto.json data/crypto-new.json data/crypto-founders.json data/madp.json data/madp-panel.json data/madp-ledger data/ai-analyses.json data/ai-analyses.meta.json data/market-latest.json data/scorecard.json data/price-history.json data/price-history-gaps.json data/price-history-gaps.meta.json data/smc-summary.json data/benchmarks.json data/buybacks.json data/fund-transfers.json data/trustees.json data/fund-holdings.json data/insider-trades.json data/daily-summary.json data/market-events.json data/spk-actions.json data/broker-reports.json data/broker-reports.meta.json data/broker-calls.json data/broker-calls.meta.json data/foreks-reports.json data/foreign-ratios.json data/broker-scorecard.json data/health.json data/takas.json data/foreign-flows.json data/quant.json data/liquidity.json data/screens.json data/signal-lab.json data/event-study.json data/event-study-events.csv data/event-study-codebook.json data/panel.json data/panel-observations.csv data/macro-lp.json data/tr-macro.json data/price-anomalies.json data/statement-registry.json data/kap-statements.json data/history.json data/statement-updates.json data/validation-report.json data/data-confidence.json data/share-history.json data/splits.json data/price-scale.json data/notify-state.json data/run-plan.json; do
+          for f in data/crypto.json data/crypto-new.json data/crypto-founders.json data/madp.json data/madp-panel.json data/madp-ledger data/ai-analyses.json data/ai-analyses.meta.json data/market-latest.json data/scorecard.json data/price-history.json data/price-history-gaps.json data/price-history-gaps.meta.json data/smc-summary.json data/benchmarks.json data/buybacks.json data/fund-transfers.json data/trustees.json data/fund-holdings.json data/insider-trades.json data/daily-summary.json data/market-events.json data/report-dates.json data/spk-actions.json data/broker-reports.json data/broker-reports.meta.json data/broker-calls.json data/broker-calls.meta.json data/foreks-reports.json data/foreign-ratios.json data/broker-scorecard.json data/health.json data/takas.json data/foreign-flows.json data/quant.json data/liquidity.json data/screens.json data/signal-lab.json data/event-study.json data/event-study-events.csv data/event-study-codebook.json data/panel.json data/panel-observations.csv data/macro-lp.json data/tr-macro.json data/price-anomalies.json data/statement-registry.json data/kap-statements.json data/history.json data/statement-updates.json data/validation-report.json data/data-confidence.json data/share-history.json data/splits.json data/price-scale.json data/notify-state.json data/run-plan.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then
@@ -364,6 +367,8 @@ jobs:
           node tests/frontend/kripto-compare.test.cjs
           node tests/frontend/filters.test.cjs
           node tests/frontend/smcfilters.test.cjs
+          node tests/frontend/calendar.test.cjs
+          node tests/frontend/changes.test.cjs
           # Frontend smoke test on the site about to be published.
           python research/site.py
           mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y >/dev/null && npm i -q playwright@1.63.0 axe-core@4.11.4 && npx playwright install --with-deps chromium >/dev/null)

@@ -158,7 +158,7 @@ function smcFixture() {
       await p.click('#ftags .ftag');
       if (await p.locator('#ftags .ftag').count() !== 0) fail('removing the tag kept the filter');
     }
-    for (const hash of ['#/akis', '#/sektorler', '#/haftalik', '#/faktorler', '#/literatur', '#/indikator-lab', '#/portfoy-lab', '#/karsilastir', '#/strateji', '#/olay-calismasi']) {
+    for (const hash of ['#/akis', '#/takvim', '#/sektorler', '#/haftalik', '#/faktorler', '#/literatur', '#/indikator-lab', '#/portfoy-lab', '#/karsilastir', '#/strateji', '#/olay-calismasi']) {
       await p.goto(BASE + '/' + hash);
       await p.waitForTimeout(1200);
       const w = await p.evaluate(() => document.documentElement.scrollWidth);
@@ -448,9 +448,9 @@ function smcFixture() {
   // Accessibility (axe-core): every view on desktop (light) and the main ones on a phone (dark).
   // Serious and critical violations fail; moderate and minor ones are printed. Skipped when axe-core is absent.
   if (axeSrc) {
-    const views = ['', '#/akis', '#/sektorler', '#/haftalik', '#/faktorler', '#/literatur', '#/indikator-lab', '#/portfoy-lab', '#/karsilastir', '#/strateji', '#/olay-calismasi', '#THYAO'];
+    const views = ['', '#/akis', '#/takvim', '#/sektorler', '#/haftalik', '#/faktorler', '#/literatur', '#/indikator-lab', '#/portfoy-lab', '#/karsilastir', '#/strateji', '#/olay-calismasi', '#THYAO'];
     const wide = { width: 1440, height: 900 };
-    await Promise.all([...[0, 1, 2].map(k => ['desktop', wide, 'light', views.filter((_, i) => i % 3 === k)]), ['phone', { width: 390, height: 844 }, 'dark', ['', '#/akis', '#/portfoy-lab', '#THYAO']]].map(async ([name, vp, scheme, list]) => {
+    await Promise.all([...[0, 1, 2].map(k => ['desktop', wide, 'light', views.filter((_, i) => i % 3 === k)]), ['phone', { width: 390, height: 844 }, 'dark', ['', '#/akis', '#/takvim', '#/portfoy-lab', '#THYAO']]].map(async ([name, vp, scheme, list]) => {
       const page = await b.newPage({ viewport: vp, colorScheme: scheme });
       for (const v of list) {
         await page.goto(BASE + '/' + v);
