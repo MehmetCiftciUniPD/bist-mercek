@@ -2018,5 +2018,5 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 ## Round 2026-12-30 21:21 UTC (scheduled; KAP events step, kinds of capital notices)
 - Health: the close run (18:42-19:54 UTC) succeeded: closes of 12-30, checks 40/40, `later`/`seen` of kap-statements kept (158/209 periods). Hidden behind
   continue-on-error: the KAP events step failed (one unreadable notice). Fixed; the seven missed notices were read here.
-- Item: kinds and rates of capital notices (see HANDOVER).
+- Item: kinds and rates of capital notices (see HANDOVER). Released 20261230-213912; undo `bash research/rollback.sh 20261230-213912`.
 - To check: the next night run's events step; Saturday's weekly price history with the fuller bonus rates.
