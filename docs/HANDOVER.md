@@ -2,6 +2,16 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-30 (round, 15:21 UTC) · Claude Code · Year-ends a company filed again
+- TUKAS filed 2025 twice (a loss of 564 million, four days later a profit of 512); the site kept to the first notice everywhere. Also IDGYO
+  (P/E 4.8 where the corrected twelve months are a loss), ULUSE, HUBVC and, for 2024, DUNYH, YESIL, CASA, MMCAS, MRGYO, RYSAS.
+- `kap-statements.py` keeps the first notice as it was and stores the others of the year-ends from 2024 on beside it (`later`; `seen`: read).
+  `statement_basis.build` uses the last correction of the same scope for today's figures (`revised`), `as_known` the first filing, and
+  `corrections` / `latest_rows` let quant.py and screens.py take the correction from the day after its own publication.
+- A company that files the standalone report alone in its newest period (ALGYO, ICUGS) is compared with its standalone year.
+- Another month under the same label is another period, not a correction (BALSU). Test for a wrong choice: the next year's report shows the
+  year before in its comparative column.
+
 ## 2026-12-29 (round, 18:21 UTC): a slow or cut İş Yatırım answer no longer costs a step its result
 - The close run lost two steps: `share-history.py` was stopped after 30 minutes with nothing written, `broker-reports.py` ended on
   `IncompleteRead` (also on 12-28). İş Yatırım sends slowly (its share list: 629 KB in 22 to 33 s from here). `urlopen(timeout=)` limits

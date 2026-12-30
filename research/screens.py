@@ -309,7 +309,7 @@ def statements(hist):
         for i, period in enumerate(h['periods']):
             avail = AVAILABILITY(code, period)   # first KAP publication + 1 day; estimate before Sep 2021
             rows.append((avail, period, {k: (v[i] if i < len(v) else None) for k, v in h['values'].items()}))
-        out[code] = sorted(rows)
+        out[code] = sorted(rows + statement_basis.corrections(h), key=lambda r: r[:2])
     return out
 
 
@@ -361,7 +361,7 @@ def without_operating_tests(ratios):
 
 def fundamentals(rows, when, mcap):
     """Ratios from the statements known at `when` (annual pairs for change tests)."""
-    known = [r for r in rows if r[0] <= when]
+    known = statement_basis.latest_rows(rows, when)
     annual = [r[2] for r in known if r[1].endswith('/12')]
     if not annual:
         return {}

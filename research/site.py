@@ -298,6 +298,9 @@ def companies():
                 full['ci'] = fiscal_inflation(h, load('tr-macro.json').get('cpi'))
             if h.get('yearMoved'):
                 full['ym'] = h['yearMoved']     # the year before the company moved its year-end: the next report's comparative
+            if h.get('revised'):
+                # Year-ends taken from a later notice than the first: [period, notice, day, the standalone report of a company that now files that alone].
+                full['rv'] = [[p, n['notice'], n['published'][:10], n['since'] != n['published']] for p, n in h['revised'].items()]
             if h.get('yearLifted'):
                 full['yl'] = h['yearLifted']    # 2025/12 income of a new listing, brought to its balance sheet's money
             source = statement_basis.profit_source(h)

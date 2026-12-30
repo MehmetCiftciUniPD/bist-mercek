@@ -64,3 +64,8 @@ assert.match(S.note({ ...listed, p: ['2021/12', '2022/12', '2025/12', '2026/9'],
 assert.equal(S.peWhy({ pe: null, peWhy: 'zarar' }).text, 'zarar');
 assert.match(S.peWhy({ pe: null, peWhy: 'para' }).title, /parasıyla/); assert.match(S.peWhy({ peWhy: 'donem' }).title, /aynı dönem/);
 assert.equal(S.peWhy({ pe: 5, peWhy: 'zarar' }), null); assert.equal(S.peWhy({ pe: null }), null); assert.equal(S.peWhy({ pe: null, peWhy: 'toString' }), null);
+
+// A year-end from a corrected notice, or from the standalone report of a company that files that alone now, is named with its notice.
+const rv = S.revised({ rv: [['2025/12', '1564696', '2026-03-02', false], ['2024/12', '7', '2025-03-08', true]] }, p => p.slice(0, 4));
+assert.ok(rv.length === 2 && /2025: ilk tablo yerine şirketin 02\.03\.2026 tarihli düzeltilmiş/.test(rv[0].text) && rv[0].url.endsWith('/1564696'));
+assert.ok(/konsolide olmayan/.test(rv[1].text) && S.revised({}).length === 0 && S.revised(null).length === 0);

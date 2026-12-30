@@ -205,6 +205,36 @@ def choose(candidates):
     return min(candidates, key=lambda r: (r['basis'] != 'Konsolide', r['published'], r['notice'])) if candidates else None
 
 
+REVISED_SINCE = '2024/12'      # year-ends whose other notices are read too: the newest and the one it is compared with
+
+
+def unread(jobs, companies):
+    """[(code, period, [notice index, …])]: notices of a stored year-end that have not been read. TUKAS filed 2025 twice: a loss
+    of 564 million, four days later a profit of 512; the last twelve months still rested on the first (2026-12-30)."""
+    out = []
+    for code, period, notices in jobs:
+        stored = companies.get(code, {}).get('periods', {}).get(period)
+        if stored and period.endswith('/12') and period >= REVISED_SINCE:
+            left = [i for i in notices if i != stored['notice'] and i not in stored.get('seen', [])]
+            if left:
+                out.append((code, period, left))
+    return sorted(out, key=lambda j: j[1], reverse=True)
+
+
+def differs(a, b):
+    """Do two packed columns show another figure in a line both have, or a line only the second has?"""
+    return any(y is not None and (x is None or abs(x - y) > max(0.002, 1e-6 * abs(x))) for x, y in zip(a, b))
+
+
+def add_later(stored, notices, records):
+    """Keep the other notices of a stored period beside it: `seen` names those read, `later` holds those with other figures.
+    The stored first notice does not change."""
+    stored['seen'] = sorted({*stored.get('seen', []), *notices}, key=int)
+    other = [r for r in map(pack, records) if r['basis'] != stored['basis'] or differs(stored['v'], r['v'])]
+    if other:
+        stored['later'] = sorted([*stored.get('later', []), *other], key=lambda r: (r['published'], int(r['notice'])))
+
+
 def fill(field, limit, workers):
     """Add one line to stored notices from the same notice. Only where the effective statements lack it (statement_basis.py):
     İş Yatırım's table has it for the rest. Nothing stored changes; a notice whose total assets differ now is left alone."""
@@ -274,9 +304,10 @@ def main():
     import statement_basis
     # A shifted financial year hides the month its labels stand for: two of its reports do not decide.
     undecided = {c for c, r in statement_basis.load(DATA).items() if r['mode'] == 'unknown' and not registry['companies'].get(c, {}).get('offCalendar')}
-    jobs = [j for j in wanted(registry, load('kap-universe.json')['companies'], history, differing, undecided)
-            if j[1] not in companies.get(j[0], {}).get('periods', {}) and f'{j[0]}:{j[1]}' not in failed
-            and (not args.codes or j[0] in args.codes.split(',')) and (not args.periods or j[1] in args.periods.split(','))]
+    every = wanted(registry, load('kap-universe.json')['companies'], history, differing, undecided)
+    jobs = [j for j in every if j[1] not in companies.get(j[0], {}).get('periods', {}) and f'{j[0]}:{j[1]}' not in failed]
+    jobs = [j for j in jobs + unread(every, companies)
+            if (not args.codes or j[0] in args.codes.split(',')) and (not args.periods or j[1] in args.periods.split(','))]
     batch, count = [], 0
     for job in jobs:
         if count >= args.limit:
@@ -298,13 +329,22 @@ def main():
                 end = period_end(raw.decode('utf-8', 'ignore'))
                 found.append({**record, **({'end': end} if end else {}), 'notice': index, 'published': registry['notices'][index]['published'],
                               'retrieved': now, 'hash': hashlib.sha256(raw).hexdigest()[:16]})
-        return code, period, choose(found), missing
+        return code, period, found, missing
 
-    added = 0
+    added = later = 0
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for code, period, record, missing in pool.map(read, batch):
+        for (_, _, asked), (code, period, found, missing) in zip(batch, pool.map(read, batch)):
+            stored = companies.get(code, {}).get('periods', {}).get(period)
+            if stored:
+                if not missing:
+                    add_later(stored, asked[:4], found)
+                    later += 1
+                continue
+            record = choose(found)
             if record and not missing:
-                companies.setdefault(code, {'periods': {}})['periods'][period] = pack(record)
+                stored = companies.setdefault(code, {'periods': {}})['periods'][period] = pack(record)
+                if period.endswith('/12') and len(asked) > 1:
+                    add_later(stored, [i for i in asked[:4] if i != record['notice']], [r for r in found if r is not record])
                 added += 1
             elif not missing:   # read, but no table we can use: do not ask again
                 failed[f'{code}:{period}'] = {'at': now, 'why': 'okunabilir TL tablosu yok ya da bilanço tutmuyor'}
@@ -318,11 +358,11 @@ def main():
                              coverage={'companies': len(companies), 'periods': total, 'unreadable': len(failed), 'waiting': len(jobs) - len(batch)},
                              validation='passed' if companies else 'failed', methodology='kap-statements@1',
                              limitations=['Yalnızca sanayi ve ticaret şablonu (Seri XI No:29); banka ve sigortalar kapsam dışı.',
-                                          'Aynı dönem için birden çok bildirim varsa konsolide ve ilk yayımlanan kullanılır.'])
+                                          'Aynı dönem için birden çok bildirim varsa konsolide ve ilk yayımlanan saklanır; 2024 sonrasındaki yıl sonlarının öteki bildirimleri yanında durur (later) ve bugünkü hesaplar düzeltilmiş olanı kullanır.'])
     OUT.write_text(json.dumps({**meta, 'updatedAt': now, 'unit': 'Milyon TL', 'notice': NOTICE, 'fields': FIELDS,
                                'companies': dict(sorted(companies.items())), 'unreadable': dict(sorted(failed.items()))},
                               ensure_ascii=False, separators=(',', ':')) + '\n')
-    print(f'{added} dönem okundu · {len(batch) - added} okunamadı · toplam {total} dönem, {len(companies)} şirket · bekleyen {len(jobs) - len(batch)}')
+    print(f'{added} dönem okundu · {later} dönemin öteki bildirimleri okundu · {len(batch) - added - later} okunamadı · toplam {total} dönem, {len(companies)} şirket · bekleyen {len(jobs) - len(batch)}')
 
 
 if __name__ == '__main__':

@@ -498,3 +498,52 @@ def test_screens_do_not_pair_years_eighteen_months_apart(research):
     record = {'periods': ['2024/12', '2025/12'], 'values': values}
     ratios = lambda **more: screens.fundamentals(quant.statements({'BALSU': {**record, **more}})['BALSU'], date(2027, 6, 1), 100.0)
     assert ratios()['sgi'] == 2.0 and 'sgi' not in ratios(yearMoved='2024/12')
+
+
+def filed(v, number, published, basis='Konsolide'):
+    return {**notice(v, {}, basis), 'notice': number, 'published': published}
+
+
+def test_a_corrected_year_is_used_today_and_the_first_filing_in_the_past(cpi):
+    """TUKAS filed 2025 twice: a loss first, a profit four days later."""
+    history, kap = company(cpi, True)
+    year = kap['companies']['AAA']['periods']['2025/12']
+    year.update(notice='1', published='2026-02-26T18:14')
+    year['later'] = [filed(dict(assets=310, equity=160, currentAssets=120, revenue=150, netIncome=30), '2', '2026-03-02T23:39'),
+                     filed(dict(assets=250, equity=110, currentAssets=90, revenue=90, netIncome=5), '3', '2026-03-05T10:00', 'Konsolide olmayan')]
+    r = sb.build(history, kap, cpi)['AAA']
+    i = r['periods'].index('2025/12')
+    assert r['values']['netIncome'][i] == 30 and r['values']['assets'][i] == 310      # the last correction of the same scope
+    known = sb.as_known({'AAA': r})['AAA']
+    assert known['values']['netIncome'][known['periods'].index('2025/12')] == 12     # what was public first
+    rows = sorted([(date(2025, 3, 1), '2024/12', {'netIncome': 10}), (date(2026, 2, 27), '2025/12', {'netIncome': 12}),
+                   (date(2026, 5, 9), '2026/3', {'netIncome': 1})] + sb.corrections(known), key=lambda x: x[:2])
+    at = lambda *d: [(p, v['netIncome']) for _, p, v in sb.latest_rows(rows, date(*d))]
+    assert at(2026, 3, 2) == [('2024/12', 10), ('2025/12', 12)]                       # published that evening: not yet
+    assert at(2026, 3, 3) == [('2024/12', 10), ('2025/12', 30)]
+    assert at(2026, 6, 1) == [('2024/12', 10), ('2025/12', 30), ('2026/3', 1)]        # the newest report stays last
+
+
+def test_a_trust_that_files_the_standalone_report_alone_is_compared_with_its_standalone_year(cpi):
+    history, kap = company(cpi, True)
+    year = kap['companies']['AAA']['periods']['2025/12']
+    year.update(notice='1', published='2026-03-06T02:32')
+    year['later'] = [filed(dict(assets=250, equity=110, currentAssets=90, revenue=90, netIncome=5), '2', '2026-03-06T02:31', 'Konsolide olmayan')]
+    registry = lambda reports: {'companies': {'AAA': {'periods': {'2026/9': ['2026-10-27T19:26', '9', reports]}}}}
+    summary = {'AAA:2026/9': {'basis': 'Konsolide Olmayan'}}
+    revenue = lambda reports: sb.build(history, kap, cpi, registry(reports), (), summary)['AAA']['values']['revenue'][2]
+    assert revenue(1) == 90 and revenue(2) == 150                                     # still files both: the consolidated one
+    r = sb.build(history, kap, cpi, registry(1), (), summary)['AAA']
+    assert sb.corrections(r)[0][0] == date(2026, 10, 28)                              # from the newest report's day on
+
+
+def test_a_second_notice_with_the_same_figures_changes_nothing(cpi):
+    history, kap = company(cpi, True)
+    year = kap['companies']['AAA']['periods']['2025/12']
+    year.update(notice='1', published='2026-02-26T18:14')
+    before = sb.build(history, kap, cpi)['AAA']
+    year['later'] = [filed(dict(assets=300, equity=150, currentAssets=120, revenue=150, netIncome=12), '2', '2026-03-02T23:39')]
+    assert sb.build(history, kap, cpi)['AAA'] == before and 'revised' not in before
+    year['end'] = '2025-12'
+    year['later'] = [{**filed(dict(assets=310, equity=160, currentAssets=120, revenue=150, netIncome=30), '2', '2026-08-29T18:10'), 'end': '2026-06'}]
+    assert 'revised' not in sb.build(history, kap, cpi)['AAA']                         # another period under the same label

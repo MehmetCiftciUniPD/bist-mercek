@@ -2000,3 +2000,9 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - "Son bakışınızdan beri" on the watch list (`changes.js`, `mercek.seen` in the browser): notices the page did not have at the last visit, new breaks, price moves of 3% or more; no price change across a split.
 - To check after the next run: `report-dates.json` written by CI, `market-events.json` with `read: 2`, no notice read twice; KAP's list drops a company once it has filed.
 - Released 20261230-150559. The newest dividend notice of 474 companies from February to July was read once: two have instalments ahead (GOKNR, SRVGY), stored in `market-events.json`.
+
+## Round 2026-12-30 15:21 UTC (scheduled; year-ends filed again)
+- Health: no failed run, 39 of 39 data checks pass.
+- TEHOL's half-year revenue (77.5 against 1,684 million in nine months) is right: it consolidates since the third quarter of 2025 (KAP 1476210, 1513601).
+- Found on the way and fixed: corrected 2024 and 2025 year-ends were ignored (17 companies; TUKAS, IDGYO, ULUSE, HUBVC matter). See HANDOVER. Independent audit: release OK; both minor findings fixed.
+- To check after the next run: `kap-statements.json` keeps `later` / `seen` (keep_stores), no notice read twice.

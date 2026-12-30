@@ -110,6 +110,8 @@ def contradicts(row, entry):
     v, text = history(row).get('v') or {}, entry.get('text') or ''
     if 'financeRevenue' in v and entry.get('basis') != BASIS and not entry.get('tags'):   # the commercial part was given as the revenue (before 2026-12-28)
         return True
+    if history(row).get('rv') and entry.get('basis') != BASIS:   # written from a year-end the company has corrected since
+        return True
     sd, ld, cash, aside = ((v.get(k) or [None])[-1] for k in ('shortDebt', 'longDebt', 'cash', 'shortInvestments'))
     if entry.get('basis') != BASIS and all(num(x) for x in (sd, ld, cash, aside)) and aside and fmt(abs(sd + ld - cash)) in text:
         return True

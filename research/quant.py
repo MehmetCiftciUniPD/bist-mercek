@@ -185,13 +185,13 @@ def statements(hist):
             if period == h.get('yearMoved'):
                 values['lastOldYear'] = True     # the next year-end is 18 months later (BALSU): no pair of years
             rows.append((avail, period, values))
-        out[code] = sorted(rows)
+        out[code] = sorted(rows + statement_basis.corrections(h), key=lambda r: r[:2])
     return out
 
 
 def fundamentals_at(rows, when):
     """Latest equity of the parent's shareholders and latest annual net income / operating cash flow known at `when`."""
-    known = [r for r in rows if r[0] <= when]
+    known = statement_basis.latest_rows(rows, when)
     if not known:
         return None
     latest = known[-1][2]

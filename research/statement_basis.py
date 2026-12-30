@@ -21,6 +21,7 @@ which the table carries in 2023 money next to nominal income, is left out.
 """
 import json
 import math
+from datetime import date, timedelta
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
@@ -92,25 +93,50 @@ def notice_columns(entry, fields):
     """{period: {'v', 'c', ...}} of kap-statements.json with the lists turned back into dicts."""
     out = {}
     for p, n in (entry or {}).get('periods', {}).items():
-        out[p] = {**n, **{k: {f: x for f, x in zip(fields, n[k]) if x is not None} for k in ('v', 'c')}}
-        at = fields.index('rdExpense') if 'rdExpense' in fields else None
-        fin = fields.index('financeRevenue') if 'financeRevenue' in fields else None
-        for k in ('v', 'c'):
-            # Read for this line (longer lists) and not found beside a gross profit: the company reports no R&D.
-            if at is not None and len(n[k]) > at and n[k][at] is None and 'grossProfit' in out[p][k]:
-                out[p][k]['rdExpense'] = 0.0
-            if fin is not None and len(n[k]) > fin and n[k][fin] is None and 'netIncome' in out[p][k]:
-                out[p][k]['financeRevenue'] = 0.0   # read for it: no finance arm
-        for column in (out[p]['v'], out[p]['c']):
-            # The parent's profit line left at zero (MRSHL, KARSN 2025) or holding the minority's part (ARSAN 10.9 instead of
-            # -387.7): the balance sheet's profit of the period decides when it and the group's total bear that out.
-            shown, own, whole = (column.get(f) for f in ('netIncome', 'periodEarnings', 'groupNetIncome'))
-            if None not in (shown, own, whole):
-                slack = max(0.5, 1e-3 * abs(own))
-                if abs(shown - own) > slack and (abs(whole - own) <= slack or abs(shown + own - whole) <= slack):
-                    column['netIncome'] = own
-            if column.get('depreciation'):
-                column['depreciation'] = abs(column['depreciation'])   # an add-back; VBTYZ 2025 prints -341.6, the table has +341.6
+        out[p] = one_notice(n, fields)
+        if n.get('later'):
+            out[p]['later'] = [one_notice(x, fields) for x in n['later']]
+    return out
+
+
+def one_notice(n, fields):
+    out = {**n, **{k: {f: x for f, x in zip(fields, n[k]) if x is not None} for k in ('v', 'c')}}
+    at = fields.index('rdExpense') if 'rdExpense' in fields else None
+    fin = fields.index('financeRevenue') if 'financeRevenue' in fields else None
+    for k in ('v', 'c'):
+        # Read for this line (longer lists) and not found beside a gross profit: the company reports no R&D.
+        if at is not None and len(n[k]) > at and n[k][at] is None and 'grossProfit' in out[k]:
+            out[k]['rdExpense'] = 0.0
+        if fin is not None and len(n[k]) > fin and n[k][fin] is None and 'netIncome' in out[k]:
+            out[k]['financeRevenue'] = 0.0   # read for it: no finance arm
+    for column in (out['v'], out['c']):
+        # The parent's profit line left at zero (MRSHL, KARSN 2025) or holding the minority's part (ARSAN 10.9 instead of
+        # -387.7): the balance sheet's profit of the period decides when it and the group's total bear that out.
+        shown, own, whole = (column.get(f) for f in ('netIncome', 'periodEarnings', 'groupNetIncome'))
+        if None not in (shown, own, whole):
+            slack = max(0.5, 1e-3 * abs(own))
+            if abs(shown - own) > slack and (abs(whole - own) <= slack or abs(shown + own - whole) <= slack):
+                column['netIncome'] = own
+        if column.get('depreciation'):
+            column['depreciation'] = abs(column['depreciation'])   # an add-back; VBTYZ 2025 prints -341.6, the table has +341.6
+    return out
+
+
+def current_filings(raw, notices, scope=None):
+    """{period: notice} where today's figures rest on another notice than the first: the last correction of the same scope
+    (TUKAS 2025: a loss of 564 million, four days later a profit of 512), or, with `scope`, the report of that scope: a trust that filed
+    two reports a year and now files the standalone one alone (ALGYO) is compared with its standalone year."""
+    out = {}
+    for p, n in notices.items():
+        # Another month under the same label is another period (BALSU's year to June 2025), not a correction.
+        later = [x for x in n.get('later') or [] if x.get('v') and not (x.get('end') and n.get('end') and x['end'] != n['end'])]
+        for x in later:
+            correct_units(raw, {p: x})
+        every = [n, *later]
+        want = scope if scope and any((x.get('basis') or '').casefold() == scope for x in every) else (n.get('basis') or '').casefold()
+        best = max((x for x in every if (x.get('basis') or '').casefold() == want), key=lambda x: (x.get('published') or '', int(x.get('notice') or 0)), default=n)
+        if best is not n and any(abs(best['v'].get(f, 0) - n['v'].get(f, 0)) > max(0.002, 1e-6 * abs(n['v'][f])) for f in n['v']):   # a line only the later reading has is no correction
+            out[p] = best
     return out
 
 
@@ -464,7 +490,7 @@ def industrial(raw, notices, cpi, off_calendar, late, filed_year_end=None, lifte
         # Which factor sits in the table's column? Only the two year-ends it rescales itself.
         rescaled = p in ('2024/12', '2025/12')
         if filed:
-            seen = common_factor(table, filed)
+            seen = common_factor(table, filed) or common_factor(table, notices[p].get('first') or {})   # the table may hold the uncorrected year
             cols[p], power[p], source[p] = merge(filed, scale(table, seen) if seen else table, bool(seen)), p, 'kap'
             continue
         if rescaled and mode != 'unknown':
@@ -528,6 +554,12 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         raw, late = raw_columns(record), set(record.get('provenance') or {})
         notices = notice_columns(kap.get('companies', {}).get(code), fields)
         wrong_unit = correct_units(raw, notices)
+        reports = ((registry or {}).get('companies', {}).get(code) or {}).get('periods', {}).get(record['periods'][-1]) or [None, None, 0]
+        newest = (summary or {}).get(f"{code}:{record['periods'][-1]}") or {}
+        revised = current_filings(raw, notices, (newest.get('basis') or '').casefold() if reports[2] == 1 else None) if record['group'] == 'XI_29' else {}
+        first = {p: notices[p] for p in revised}
+        correct_income(raw, first)      # TURGG's first 2025 notice carries the nine-month income statement
+        notices = {**notices, **{p: {**n, 'first': first[p]['v']} for p, n in revised.items()}}
         wrong_income = correct_income(raw, notices) if record['group'] == 'XI_29' else []
         warnings = list(record.get('warnings') or [])
         entry, money, own_filing = {**record}, cpi, {}
@@ -590,6 +622,11 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         if record['group'] == 'XI_29':
             cols = {p: {**c, 'coreOperating': core_operating(c)} for p, c in cols.items()}
             original = {p: first_filing(notices[p]['v'], raw.get(p, {})) for p in ('2022/12',) if p in notices and mode == 'tms29'}
+            for p, n in first.items():
+                if p in cols:                      # the lines a notice leaves out come from the same table as before the correction
+                    table = raw.get(p, {})
+                    seen = common_factor(table, n['v'])
+                    original[p] = first_filing(merge(n['v'], scale(table, seen) if seen else table, bool(seen)), table)
             original.update({p: first_filing(v, raw.get(p, {})) for p, v in own_filing.items() if v})
             both = total_revenue({**cols, **{('first', p): c for p, c in original.items()}})
             cols, original = {p: both[p] for p in cols}, {p: both['first', p] for p in original}
@@ -606,6 +643,12 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         later = [p for p in periods if source.get(p) == 'comparative']
         if later:
             entry['comparative'] = later        # published with the next year's report, not in its own time
+        changed = {p: {'notice': n['notice'], 'published': n['published'], 'values': {f: v for f, v in cols[p].items() if v is not None},
+                       # Another scope counts once the newest report is out in that scope alone.
+                       'since': n['published'] if n.get('basis') == first[p].get('basis') else max(n['published'], reports[0] or '')}
+                   for p, n in revised.items() if p in cols and p not in own_filing}
+        if changed:
+            entry['revised'] = changed
         entry.pop('warnings', None)
         if warnings:
             entry['warnings'] = warnings
@@ -647,8 +690,27 @@ def as_known(records):
             for f in cols:
                 v = column.get(f)
                 cols[f].append(v * part if v is not None and part != 1 else v)
+        if part != 1 and r.get('revised'):
+            r = {**r, 'revised': {p: {**n, 'values': {f: v * part for f, v in n['values'].items()}} for p, n in r['revised'].items()}}
         out[code] = {**r, 'periods': keep, 'values': cols, **{x: [None if x == 'k' and r['periods'][i] == r.get('yearMoved') else r[x][i] for i in at] for x in ('k', 'power') if x in r}}
     return out
+
+
+def corrections(record):
+    """[(first day of use, period, values)] of the corrected year-ends: as_known() keeps the first filing, and from the day after its
+    own publication the correction takes that row's place (latest_rows)."""
+    fields = record['values']
+    return [(date.fromisoformat(n['since'][:10]) + timedelta(days=1), p, {f: n['values'].get(f) for f in fields})
+            for p, n in (record.get('revised') or {}).items() if p in record['periods']]
+
+
+def latest_rows(rows, when):
+    """The (day, period, values) rows known at `when`, one per period: a correction stands where the first filing stood."""
+    known = {}
+    for row in rows:
+        if row[0] <= when:
+            known[row[1]] = row
+    return list(known.values())
 
 
 def restated_pair(record, period):

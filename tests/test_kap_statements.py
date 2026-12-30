@@ -87,3 +87,18 @@ def test_year_ends_are_added_to_stored_notices_without_changing_them(ks, monkeyp
     assert ks.add_ends(companies, {'companies': {'AAA': {'offCalendar': True}, 'BBB': {'offCalendar': False}}}, 10, 1) == (1, 1)
     assert companies['AAA']['periods']['2025/12'] == {**before, 'end': '2026-03'}
     assert 'end' not in companies['AAA']['periods']['2026/6'] and 'end' not in companies['BBB']['periods']['2025/12']   # another balance sheet; calendar year
+
+
+def test_other_notices_of_a_year_end_are_kept_beside_the_first(ks):
+    column = lambda x: [x] + [None] * (len(ks.FIELDS) - 1)
+    first = {'basis': 'Konsolide', 'unit': 'TL', 'v': column(100.0), 'c': column(80.0), 'notice': '5', 'published': '2026-02-26T18:14'}
+    companies = {'AAA': {'periods': {'2025/12': dict(first), '2023/12': dict(first), '2026/6': dict(first)}}}
+    jobs = [('AAA', p, ['5', '9', '7']) for p in ('2023/12', '2025/12', '2026/6')]
+    assert ks.unread(jobs, companies) == [('AAA', '2025/12', ['9', '7'])]
+    stored = companies['AAA']['periods']['2025/12']
+    record = lambda n, x, basis='Konsolide': {'basis': basis, 'unit': 'TL', 'v': {'assets': x}, 'c': {}, 'notice': n, 'published': f'2026-03-0{n}T10:00'}
+    ks.add_later(stored, ['9', '7'], [record('9', 120.0), record('7', 100.0)])
+    assert stored['seen'] == ['7', '9'] and [x['notice'] for x in stored['later']] == ['9']      # 7 repeats the figures
+    assert {k: stored[k] for k in first} == first and ks.unread(jobs, companies) == []           # the first stays, none is read twice
+    ks.add_later(stored, ['8'], [record('8', 100.0, 'Konsolide olmayan')])
+    assert [x['notice'] for x in stored['later']] == ['8', '9']                                   # another scope is kept too

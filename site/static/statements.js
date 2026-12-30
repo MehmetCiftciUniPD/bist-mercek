@@ -112,6 +112,14 @@
     const w = row && (row.pe === null || row.pe === undefined) && Object.hasOwn(PE_WHY, row.peWhy || '') ? PE_WHY[row.peWhy] : null;
     return w && { text: w[0], title: w[1] };
   }
-  const api = { peWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, note };
+  /** h.rv: year-ends not taken from the first notice: [period, notice, day, the standalone report of a company that now files that alone]. */
+  function revised(h, label = x => x) {
+    return ((h && h.rv) || []).map(([p, notice, day, alone]) => ({
+      url: `https://www.kap.org.tr/tr/Bildirim/${encodeURIComponent(notice)}`, link: 'KAP bildirimi',
+      text: alone ? `${label(p)}: şirket artık yalnız konsolide olmayan tablo verdiği için o yılın da konsolide olmayan tablosu kullanıldı.`
+        : `${label(p)}: ilk tablo yerine şirketin ${day.split('-').reverse().join('.')} tarihli düzeltilmiş tablosu kullanıldı.`,
+    }));
+  }
+  const api = { revised, peWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, note };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Statements = api;
 })(typeof window !== 'undefined' ? window : globalThis);
