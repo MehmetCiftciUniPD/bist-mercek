@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-30T12:58+03:00",
+ "generatedAt": "2026-12-30T22:34+03:00",
  "asOf": "2026-12-30",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1324
+  "records": 1327
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@2",
@@ -268,7 +268,8 @@
   "1717538": "2026-12-28T09:02",
   "1717539": "2026-12-28T09:02",
   "1718604": "2026-12-29T14:30",
-  "1718609": "2026-12-29T14:34"
+  "1718609": "2026-12-29T14:34",
+  "1719524": "2026-12-30T17:21"
  },
  "items": {
   "1659274": {
@@ -35912,6 +35913,83 @@
    "text": "29/12/2026 tarihinde BLUME METAL KİMYA A.Ş. payları ile ilgili olarak 33.08 TL fiyat aralığından 18.940.785 TL değeri olan 572.499 LOT hisse senedi alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte şirket sermayesindeki paylarım/oy haklarım 29/12/2026 tarihi itibari ile 19.772.499 lot ile %11,32 sınırına ulaşmıştır.",
    "offExchange": false,
    "price": 33.08
+  },
+  "1719349": {
+   "codes": [
+    "MOGAN"
+   ],
+   "published": "2026-12-30T15:37",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719349",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 137978.0,
+     "sell": 0.0,
+     "start": 7354634.0,
+     "end": 7492612.0,
+     "startPct": 0.3,
+     "endPct": 0.31
+    }
+   ],
+   "who": "GÜRİŞ HOLDING AŞ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "GÜRİŞ HOLDİNG A.Ş. olarak ; MOGAN Enerji Yatırım Holding A.Ş.’nin paylarından 30.12.2026 tarihinde ortalama 7,25- TL fiyatından toplam 137.978- TL nominal değerli (137.978 adet) hisse alış işlemi gerçekleştirmiştir. İşleme konu toplam tutar 1.000.030,-TL. (Birmilyonotuz Türk Lirası) olup bu işlemle birlikte MOGAN Enerji Yatırım Holding A.Ş. sermayesindeki payı 30.12.2026 tarihi itibarıyla % 0,3071 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false
+  },
+  "1719646": {
+   "codes": [
+    "RYSAS"
+   ],
+   "published": "2026-12-30T18:19",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719646",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 400000.0,
+     "sell": 0.0,
+     "start": 1240486654.41,
+     "end": 1240886654.41,
+     "startPct": 62.0243,
+     "endPct": 62.0443
+    }
+   ],
+   "text": "30.12.2026 tarihinde Reysaş GYO A.Ş. payları ile ilgili olarak 43,38 TL – 46,82 TL fiyat aralığından 400.000 TL toplam nominal tutarlı alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte Reysaş GYO A.Ş. sermayesindeki paylarımız 30.12.2026 tarihi itibarıyla %62,0443 sınırına ulaşmıştır. Kamuoyunun ve yatırımcılarımızın bilgilerine sunarız. On 30.12.2026, our Company executed a purchase transaction of Reysaş Gayrimenkul Yatırım Ortaklığı A.Ş. shares with a total nominal value of TRY 400,000 within the price range of TRY 43,38 – TRY 46,82 Following this transaction, our sharehol",
+   "priceRange": [
+    43.38,
+    46.82
+   ],
+   "targets": [
+    "RYGYO"
+   ]
+  },
+  "1719738": {
+   "codes": [
+    "QUICK"
+   ],
+   "published": "2026-12-30T19:07",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719738",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 2619293.0,
+     "sell": 0.0,
+     "start": 1245528341.75,
+     "end": 1248147634.75,
+     "startPct": 66.94,
+     "endPct": 67.07
+    }
+   ],
+   "text": "30.12.2026 tarihinde bağlı ortaklığımız MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 2,84 TL - 2,95 TL fiyat aralığından 2.619.293 TL nominal tutarlı pay alış işlemi Şirketimiz tarafından gerçekleştirilmiştir. MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.'ndeki pay oranımız, bu işlemlerle birlikte %66,94'den %67,07'e ulaşmıştır.",
+   "priceRange": [
+    2.84,
+    2.95
+   ],
+   "targets": [
+    "MHRGY"
+   ]
   }
  }
 }

@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-30T07:34+03:00",
- "asOf": "2026-12-29",
+ "generatedAt": "2026-12-30T22:51+03:00",
+ "asOf": "2026-12-30",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,95 +16,102 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "breadth": {
-   "up": 521,
-   "down": 84,
-   "flat": 24,
-   "median": 2.15
+   "up": 547,
+   "down": 60,
+   "flat": 22,
+   "median": 2.23
   },
   "gainers": [
    {
-    "c": "ONCSM",
+    "c": "YYAPI",
     "r": 10.0
    },
    {
-    "c": "LYDHO",
+    "c": "SMRTG",
     "r": 10.0
    },
    {
-    "c": "GLRYH",
+    "c": "KTLEV",
     "r": 10.0
    },
    {
-    "c": "AHSGY",
-    "r": 9.99
+    "c": "ISVEA",
+    "r": 10.0
    },
    {
-    "c": "SARAE",
-    "r": 9.98
+    "c": "INTEK",
+    "r": 10.0
    }
   ],
   "losers": [
    {
-    "c": "USAK",
-    "r": -9.38
-   },
-   {
-    "c": "USHOL",
-    "r": -7.26
-   },
-   {
-    "c": "BRMEN",
-    "r": -6.15
-   },
-   {
-    "c": "TEHOL",
-    "r": -5.58
-   },
-   {
     "c": "KERVN",
-    "r": -5.53
+    "r": -7.12
+   },
+   {
+    "c": "BRSAN",
+    "r": -7.05
+   },
+   {
+    "c": "TABGD",
+    "r": -5.81
+   },
+   {
+    "c": "EDATA",
+    "r": -5.66
+   },
+   {
+    "c": "ZRGYO",
+    "r": -5.04
    }
   ],
   "buybacks": {
-   "notices": 169,
-   "companies": 60
+   "notices": 152,
+   "companies": 58
   },
   "fundPurchases": [],
   "insiderBuyers": [
-   "BUCIM",
-   "AHSGY",
-   "BALSU",
    "HEKTS",
+   "AHSGY",
+   "BUCIM",
+   "SKBNK",
    "MHRGY",
    "AKSA",
-   "SKBNK",
+   "BALSU",
    "INVES"
   ],
   "insiderSellers": [
    "MAGEN",
    "LIDER",
-   "EREGL"
+   "EREGL",
+   "VERUS"
   ],
   "choch": {
    "up": [
     "ALTNY",
     "ARFYE",
     "ASELS",
+    "BETAE",
     "BIMAS",
     "DGNMO",
     "DOHOL",
     "ISCTR",
+    "ISMEN",
+    "ISSEN",
+    "KAREL",
     "LXGYO",
+    "METEN",
+    "ONCSM",
     "QUICK",
     "SELEC",
+    "TOASO",
     "TRILC",
     "TUPRS",
     "ULUFA"
    ],
    "down": [
-    "AKSA",
     "TAVHL"
    ]
   }
