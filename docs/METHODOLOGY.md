@@ -389,3 +389,8 @@ Written by a free language model from about ten findings computed here: the newe
 the newest period's money where the company restates (TMS 29), otherwise nominal and said so. No percentage is given through zero or
 between periods of unknown purchasing power. Every figure of the reply must be one of the findings (same unit, rounding allowed); a reply
 with another figure, or with a percentage in the wrong direction, is not used. The comments themselves are not verified.
+
+A text is also refused for a statement the findings do not support (`ai_facts.unfounded`): real figures called nominal or their growth put down to inflation, a financing
+cost named as a cause, FAVÖK, "x kat arttı" for "x katına çıktı", a change of a share given for today only, letters outside the Turkish alphabet. The checks read wording, not
+meaning: other wrong interpretations can remain. `ai-analyses.py --check` (offline, also at the start of every run) applies the checks to the stored texts and writes `faults`;
+the page folds such a text with the fault named and it is rewritten early.

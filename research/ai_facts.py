@@ -90,6 +90,7 @@ def facts(h):
     operating = 'coreOperating' if get('coreOperating') is not None else 'operating'
     for field, name, minus in (('revenue', 'Hasılat', None), ('netInterest', 'Net faiz geliri', 'Net faiz gideri'), ('netFees', 'Net ücret ve komisyon geliri', None),
                                *(((operating, 'Ana işin faaliyet kârı', 'Ana işin faaliyet zararı'),) if h['g'] == 'XI_29' else ()),
+                               *((('pretax', 'Vergi öncesi kâr', 'Vergi öncesi zarar'),) if h['g'] == 'XI_29' else ()),
                                ('netIncome', 'Net kâr', 'Net zarar')):
         if field == 'revenue' and get(field) == 0:
             out.append('Bu dönemde hasılat yok.')
@@ -116,15 +117,17 @@ def facts(h):
             side = lambda d: 'net borç' if d > 0 else 'net nakit'
             text = f'{side(debt).capitalize()} {amount(debt)}' + (' (borçtan fazla nakit ve finansal yatırım var)' if debt <= 0 else '')
             before = net_debt(ends[-1]) if ends else None
-            out.append(text + (f'; {period(ends[-1])} sonunda {side(before)} {amount(before)}.' if before is not None else '.')
+            moved = change(abs(debt), abs(before)) if before is not None and debt * before > 0 else None    # given ready: a model that wants it works it out itself
+            out.append(text + (f'; {period(ends[-1])} sonunda {side(before)} {amount(before)}{f" ({moved})" if moved else ""}.' if before is not None else '.')
                        + ('' if num(get('shortInvestments')) else ' Kısa vadeli finansal yatırımlar bilinmiyor.'))
         cash_in, cash_before = get('fcf'), get('fcf', year_ago)
         if cash_in is not None:
+            moved = change(cash_in, cash_before) if cash_before is not None and min(cash_in, cash_before) > 0 else None
             say = lambda v: amount(v) if abs(v) < 0.05 else f'{"artı" if v >= 0 else "eksi"} {amount(v)}'
-            out.append(f'Serbest nakit akışı {say(cash_in)}' + (f'; geçen yılın aynı döneminde {say(cash_before)}.' if cash_before is not None else '.'))
+            out.append(f'Serbest nakit akışı {say(cash_in)}' + (f'; geçen yılın aynı döneminde {say(cash_before)}{f" ({moved})" if moved else ""}.' if cash_before is not None else '.'))
         now, due = get('currentAssets'), get('currentLiabilities')
         if now is not None and due and due > 0:
-            out.append(f'Dönen varlıklar, bir yıl içinde ödenecek yükümlülüklerin {tr(now / due, 2 if now < 10 * due else 0)} katı.')
+            out.append(f'Dönen varlıklar, bir yıl içinde ödenecek yükümlülüklerin {tr(now / due, 2 if now < 10 * due else 0)} katı' + ('; tamamını karşılamıyor.' if now / due < 0.995 else '.'))
     else:
         for field, name in (('loans', 'Krediler'), ('deposits', 'Mevduat')):
             now, before = get(field), get(field, ends[-1]) if ends else None
@@ -190,3 +193,27 @@ def reversed_moves(answer, given):
             if up != (said[value] == {'arttı'}):
                 wrong.append(f'%{value}{rest[:move.end()]}')
     return wrong
+
+
+def unfounded(answer, given):
+    """Statements the findings do not support, as sentences for the reader. Found in the texts of 2026-12-30: real figures called
+    nominal (SAHOL), a financing cost named as the cause while the profit before tax had grown (AEFES), "12,9 kat artırdı" for
+    "12,9 katına çıktı" (KCHOL), a level given without its past said to have risen (BIMAS)."""
+    out, lines = [], [s for s in re.split(r'(?<=[.!?;])\s+|\n+', answer) if s]
+    real, nominal = 'enflasyondan arındırılmıştır' in given, 'Tutarlar nominaldir' in given
+    if real and any(re.search(r'nominal|enflasyon', s, re.I) and not re.search(r'arındır|reel|düzelt', s, re.I) for s in lines):
+        out.append('Rakamlar enflasyondan arındırılmış olduğu hâlde metin büyümeyi enflasyona bağlıyor ya da nominal diyor.')
+    if nominal and any(re.search(r'\breel|arındırıl(?!ma)', s, re.I) and not re.search(r'değil', s, re.I) for s in lines):
+        out.append('Rakamlar nominal olduğu hâlde metin reel diyor.')
+    if any(re.search(r'finansman (?:gider|maliyet)|faiz gider', s, re.I) and not re.search(r'[ae]bil', s, re.I) for s in lines) and not re.search(r'finansman gider|faiz gider', given, re.I):
+        out.append('Metin finansman giderini neden gösteriyor; hesaplanan bulgularda bu bilgi yok.')
+    if re.search(r'EBITDA|FAVÖK', answer) and not re.search(r'EBITDA|FAVÖK', given):
+        out.append('Metin FAVÖK oranından söz ediyor; hesaplanan bulgularda bu oran yok.')
+    if re.search(r'\d kat (?:art|büyü|yüksel|fazla)', answer, re.I):
+        out.append('Metin "katına çıktı" yerine "kat arttı" diyor; bu, artışı bir kat fazla gösterir.')
+    share = re.search(r'Varlıkların (%\d+) kadarı özkaynakla', given)
+    if share and re.search(share[1] + r"['’]\w+ (?:kadar )?(?:çık|yüksel|düş|geril|in[ed]|art|azal)", answer, re.I):
+        out.append('Metin özkaynak payının değiştiğini söylüyor; bulgularda yalnızca bugünkü pay var.')
+    if odd := sorted(set(re.findall(r'[^\W\d_a-zA-ZçğıöşüâîûÇĞİÖŞÜÂÎÛ]', answer))):
+        out.append(f'Türkçede olmayan harf: {" ".join(odd)}.')
+    return out

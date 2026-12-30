@@ -1011,7 +1011,7 @@ let DATA = null, ANALYSES = {}, LIVE_PX = null, rows = [], selected = null, aiAb
 const AI_TEXT = {};
 const AI_META = {};
 const aiText = code => AI_TEXT[code] || (AI_TEXT[code] = fetch(`ai/${encodeURIComponent(code)}.json`)
-  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => { AI_META[code] = { periods: a.periods, basis: a.basis, on: (a.generatedAt || '').slice(0, 10) }; return a.text || null; })
+  .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(a => { AI_META[code] = { periods: a.periods, basis: a.basis, faults: a.faults, on: (a.generatedAt || '').slice(0, 10) }; return a.text || null; })
   .catch(() => { delete AI_TEXT[code]; return null; }));
 const LIVE = typeof window.claude?.use === 'function';
 const state = { q: '', sector: '', screens: new Set(), sort: 'mc', dir: -1, tab: 'ozet', view: 'list' };
@@ -3303,8 +3303,8 @@ function renderFile(r) {
         // A text that no longer agrees with the page is not the first thing to read: its reasons are, the text opens on request.
         const why = document.createElement('ul'), fold = document.createElement('details'), sum = document.createElement('summary'), body = document.createElement('div');
         for (const x of s.reasons) { const li = document.createElement('li'); li.textContent = x; why.append(li); }
-        sum.textContent = 'Eski metni göster'; renderMd(body, t); fold.className = 'ai-old'; fold.append(sum, body);
-        out.replaceChildren(note(`Bu metin eski (${s.on}) ve sayfadaki güncel rakamlarla uyuşmayabilir. Sırası gelince yeniden yazılacak.`, 'ai-warn'), why, fold);
+        sum.textContent = 'Metni yine de göster'; renderMd(body, t); fold.className = 'ai-old'; fold.append(sum, body);
+        out.replaceChildren(note(s.note, 'ai-warn'), why, fold);
         return;
       }
       renderMd(out, t);

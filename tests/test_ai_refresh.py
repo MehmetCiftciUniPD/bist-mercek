@@ -77,3 +77,14 @@ def test_texts_that_contradict_the_page_come_before_other_old_ones(research):
             'FELL': entry('Fiyat 25,0 TL'), 'NEW': entry('Fiyat 10,1 TL', basis=ai.BASIS)}
     assert [r['c'] for r in ai.refresh_order(rows, done)] == ['DEBT', 'FELL', 'BIG']
     assert [ai.price_in(t) for t in ('116,0', '39.24', '1.234,5', '1.234')] == [116.0, 39.24, 1234.5, 1234.0]
+
+
+def test_a_stored_text_that_fails_todays_checks_is_marked_and_rewritten_early(research):
+    ai = research('ai-analyses')
+    h = {'g': 'XI_29', 'm': 'tms29', 'p': ['2025/9', '2025/12', '2026/9'], 'k': [1, 1, 1], 'v': {'revenue': [50.0, 100.0, 90.0], 'netIncome': [1.0, 1.0, 1.0]}}
+    rows = [{'c': c, 'h': h, 'mc': 1} for c in ('BAD', 'GOOD', 'FIGURE', 'OLD')] + [{'c': 'NOH'}]
+    now = {'periods': h['p'], 'basis': ai.BASIS}
+    done = {'BAD': {**now, 'text': 'Tutarlar nominaldir.'}, 'GOOD': {**now, 'text': 'Hasılat %80,0 arttı.', 'faults': ['x']}, 'FIGURE': {**now, 'text': 'Hasılat %70,0 arttı.'},
+            'OLD': {**now, 'periods': ['2026/6'], 'text': 'Tutarlar nominaldir.'}, 'NOH': {**now, 'text': 'Tutarlar nominaldir.'}}
+    assert ai.check(rows, done) == 2 and [c for c in done if done[c].get('faults')] == ['BAD', 'FIGURE']
+    assert [r['c'] for r in ai.refresh_order(rows, done)] == ['OLD', 'BAD', 'FIGURE']

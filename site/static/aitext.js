@@ -33,7 +33,10 @@
     if (meta.basis !== BASIS && num(aside) && aside !== 0 && /net borç|net nakit/i.test(text)) reasons.push('Net borç, kısa vadeli finansal yatırımlar düşülmeden hesaplandı; sayfadaki oranlar düşülmüş hâlini kullanır.');
     const then = price(text);
     if (then && num(row?.px) && Math.abs(row.px / then - 1) > MOVED) reasons.push(`Yazıldığında fiyat ${tl(then)} TL idi, son kapanış ${tl(row.px)} TL.`);
-    return { on: day(meta.on), old: reasons.length > 0, reasons };
+    const old = reasons.length > 0, faults = (meta.faults || []).filter(x => typeof x === 'string');   // found by ai-analyses.py --check
+    return { on: day(meta.on), old: old || faults.length > 0, reasons: [...reasons, ...faults],
+      note: old ? `Bu metin eski (${day(meta.on)}) ve sayfadaki güncel rakamlarla uyuşmayabilir. Sırası gelince yeniden yazılacak.`
+        : faults.length ? `Bu metin (${day(meta.on)}) denetimden geçmedi. Yeniden yazılacak.` : null };
   }
 
   const api = { clean, price, status, BASIS };

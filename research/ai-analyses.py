@@ -34,11 +34,12 @@ HEADINGS = ('Özet', 'Güçlü ve zayıf yanlar', 'Neye bakmalı')
 MAX_FIGURES = 14   # ten are asked for; a text above this is a list of figures again and is refused
 RULES = [
     'Bir şirketin son bilançosunu yatırım bilgisi az olan bir okura anlatıyorsun. Sade ve akıcı Türkçe yaz.',
-    'Aşağıdaki bulgular önceden hesaplandı. YALNIZCA bunları kullan: yeni rakam hesaplama, dışarıdan rakam, haber ya da neden ekleme.',
+    'Aşağıdaki bulgular önceden hesaplandı. YALNIZCA bunları kullan: yeni rakam hesaplama, dışarıdan rakam ya da haber ekleme.',
+    'Bir değişimin nedeni bulgularda yazmıyorsa neden gösterme (ör. "finansman gideri arttı" deme). Yalnızca bugünkü değeri verilen bir oran için arttı ya da azaldı deme. "3,0 katına çıktı" bulgusunu "3 kat arttı" diye yazma.',
     'Bütün bulguları sayma. En önemli olanları seç ve birbirine bağla: ne değişti, bu şirket için iyi mi kötü mü, hangi bulgu ötekiyle çelişiyor.',
     f'Biçim: tam olarak üç bölüm, başlıkları sırayla "## {HEADINGS[0]}", "## {HEADINGS[1]}", "## {HEADINGS[2]}". Her başlığın altında 2-3 cümlelik tek bir paragraf. Madde işareti ve tablo kullanma.',
     'Bütün metin 90-150 kelime olsun ve en çok 10 rakam içersin. Rakamı bulguda yazdığı biçimde yaz (ör. "2,58 trilyon TL", "%21,7 azaldı").',
-    'Tutarlar nominal ise büyümenin bir bölümünün enflasyon olduğunu bir kez söyle. Bulgularda olmayan bir bilgiyi "eksik" diye sayma.',
+    'Bulgularda "Tutarlar nominaldir" yazıyorsa büyümenin bir bölümünün enflasyon olduğunu bir kez söyle. "Enflasyondan arındırılmıştır" yazıyorsa büyümeyi enflasyona bağlama ve nominal deme. Bulgularda olmayan bir bilgiyi "eksik" diye sayma.',
     'Al, sat, tut önerisi, hedef fiyat ve gelecek tahmini yazma.',
 ]
 
@@ -80,7 +81,7 @@ def problems(answer, finish, text):
         out.append(f'bulgularda olmayan rakam: {invented[:6]}')
     if turned := ai_facts.reversed_moves(answer, findings):
         out.append(f'yönü ters: {turned[:3]}')
-    return out
+    return out + ai_facts.unfounded(answer, findings)
 
 
 def thinking(model):
@@ -127,6 +128,26 @@ def price_in(text):
         return None
 
 
+def check(companies, done):
+    """Marks (`faults`) the stored texts of today's basis that the current checks refuse, unmarks the others; -> how many are marked.
+    The page folds a marked text and refresh_order puts it early. A text of an older period or basis is folded for that already."""
+    marked = 0
+    for r in companies:
+        entry = done.get(r['c'])
+        if not entry:
+            continue
+        entry.pop('faults', None)
+        if r.get('h') and entry.get('basis') == BASIS and (entry.get('periods') or [None])[-1] == history(r)['p'][-1]:
+            findings = '\n'.join(ai_facts.facts(history(r)))
+            faults = ai_facts.unfounded(entry['text'], findings)
+            if ai_facts.strange(entry['text'], findings) or ai_facts.reversed_moves(entry['text'], findings):
+                faults.append('Metindeki bir rakam bugünkü hesapla uyuşmuyor.')
+            if faults:
+                entry['faults'] = faults
+                marked += 1
+    return marked
+
+
 def refresh_order(companies, done):
     """Companies to (re)write: those without a text, those whose text rests on an older latest period (a new statement came
     out), those that contradict the page (contradicts), then the rest of an older basis; each group by market value."""
@@ -139,7 +160,7 @@ def refresh_order(companies, done):
             groups[0].append(r)
         elif old and old[-1] != history(r)['p'][-1]:
             groups[1].append(r)
-        elif contradicts(r, entry):
+        elif entry.get('faults') or contradicts(r, entry):
             groups[2].append(r)
         elif entry.get('basis') != BASIS:
             groups[3].append(r)
@@ -165,15 +186,21 @@ def main():
     parser.add_argument('--minutes', type=float, default=25,
                         help='25 dakikadan sonra yeni şirkete başlanmaz (ABD 2026-12-17: yavaş ücretsiz modeller adımı '
                              '1 sa 45 dk tuttu, iş süresi doldu ve çalışma veri kaydı ile yayından önce iptal edildi)')
+    parser.add_argument('--check', action='store_true', help='Yazma; saklanan metinleri bugünkü denetimle yeniden sına (ağ ve anahtar gerekmez)')
     args = parser.parse_args()
     key = os.environ.get('OPENROUTER_API_KEY', '').strip()
-    if not key:
+    if not key and not args.check:
         sys.exit('OPENROUTER_API_KEY tanımlı değil.')
     spec = importlib.util.spec_from_file_location('site', ROOT / 'research' / 'site.py')
     site = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(site)
     data = site.companies()
     done = json.loads(OUT.read_text()) if OUT.exists() else {}
+    if done:
+        print(f"{check(data['companies'], done)} saklanan metin bugünkü denetimden geçmiyor", flush=True)
+        save(done)
+    if args.check:
+        return
     todo = refresh_order(data['companies'], done)
     made, start, gone = 0, time.monotonic(), set()   # gone: models the provider no longer serves in this run
     for row in todo:

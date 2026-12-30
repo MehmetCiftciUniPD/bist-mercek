@@ -16,7 +16,10 @@ assert.equal(price('Fiyat: 1.234,5 TL'), 1234.5); assert.equal(price('fiyat 1.23
 assert.equal(price('Piyasa değeri 5.000,0 milyon TL'), null); assert.equal(price('fiyatlama. 12,0 TL'), null);
 const row = { px: 41, h: { g: 'XI_29', p: ['2025/12', '2026/9'], v: { shortInvestments: [0, 500] } } };
 const fresh = { text: 'fiyat 41,5 TL, net borç 5,0', on: '2026-12-29', basis: BASIS, periods: ['2026/9'] };
-assert.deepEqual(status(fresh, row), { on: '29.12.2026', old: false, reasons: [] });
+assert.deepEqual(status(fresh, row), { on: '29.12.2026', old: false, reasons: [], note: null });
+const faulty = status({ ...fresh, faults: ['Metin reel rakama nominal diyor.'] }, row);
+assert.ok(faulty.old && /denetimden geçmedi/.test(faulty.note) && faulty.reasons.length === 1);
+assert.match(status({ ...fresh, periods: ['2026/6'], faults: ['x'] }, row).note, /^Bu metin eski/);
 assert.match(status({ ...fresh, text: 'fiyat 116,0 TL' }, row).reasons[0], /fiyat 116 TL idi, son kapanış 41 TL/);
 assert.match(status({ ...fresh, periods: ['2026/6'] }, row).reasons[0], /^2026\/6 dönemine kadarki/);
 assert.match(status({ ...fresh, basis: undefined }, row).reasons.join(), /enflasyon düzeltmesinden önceki.*Net borç/);

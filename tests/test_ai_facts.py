@@ -43,3 +43,24 @@ def test_figures_are_compared_with_their_unit(research):
     assert a.strange(ok, given) == []
     assert a.strange('121,3 milyon TL, %3,3 ve 51,3 milyar TL', given) == ['121,3 milyon', '%3,3', '51,3 milyar']
     assert a.reversed_moves('hasılat %51,3 azaldı', given) == ['%51,3 azal']
+
+
+def test_moves_of_debt_and_cash_flow_are_given_ready(research):
+    """2026-12-30: 7 of 8 refused texts held a change of the net debt or the cash flow that the model had worked out itself."""
+    f = '\n'.join(research('ai_facts').facts(history(cash=[1.0, 5.0, 5.0], fcf=[3.0, 4.0, 9.0], pretax=[10.0, 9.0, 14.0], currentAssets=[1.0, 1.0, 54.0])))
+    assert 'Net borç 30,0 milyon TL; 2025 yılı sonunda net borç 37,5 milyon TL (%20,0 azaldı).' in f
+    assert 'Serbest nakit akışı artı 9,0 milyon TL; geçen yılın aynı döneminde artı 6,0 milyon TL (%50,0 arttı).' in f
+    assert 'Vergi öncesi kâr 14,0 milyon TL; geçen yılın aynı dönemine göre %30,0 azaldı.' in f
+    assert 'yükümlülüklerin 0,90 katı; tamamını karşılamıyor.' in f
+
+
+def test_statements_without_a_finding_are_named(research):
+    u, real, nominal = research('ai_facts').unfounded, 'Artışlar enflasyondan arındırılmıştır (reel). Varlıkların %48 kadarı özkaynakla karşılanıyor.', 'Tutarlar nominaldir; artışların bir bölümü yalnızca enflasyondur.'
+    for text, given in (('Tutarlar nominal olduğundan büyümenin bir kısmı enflasyonla ilgili olabilir.', real), ('Finansman giderlerinin artması net kârı düşürdü.', real),
+                        ('Net borç/EBITDA oranı geriledi.', real), ('Kâr 12,9 kat artmıştı.', real), ("Özkaynak oranı %48'e çıkarken borç azaldı.", real),
+                        ('Yıl sonu tabłosunda görülecek.', real), ('Hasılat reel olarak büyüdü.', nominal)):
+        assert len(u(text, given)) == 1, text
+    for text, given in (('Hasılat reel olarak %2,8 büyüdü; enflasyondan arındırılmış rakamlar bunu gösteriyor.', real), ('Borcun artması finansman maliyetini yükseltebilir.', real),
+                        ("Kâr 3,0 katına çıktı. Varlıkların %48'i özkaynakla karşılanıyor.", real), ('Tutarlar nominaldir ve artışın bir bölümü enflasyondur.', nominal),
+                        ('Rakamlar enflasyondan arındırılmamış, reel değil.', nominal)):
+        assert u(text, given) == [], text
