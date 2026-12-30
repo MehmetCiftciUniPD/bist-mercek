@@ -19,7 +19,7 @@ const r = {
   perf: { tl: 0.2182, rel: -0.05 },
   rep: { first: [['2026-11-04T08:00', 2026, 3]] },
   ev_dividends: [{ date: '2026-11-03T18:15', decision: 'dağıtım', grossPerShare: 0.26, summary: 'Öneri' }, { date: '2026-11-04T18:15', decision: 'dağıtım', grossPerShare: 0.26, summary: 'Öneri (Düzeltme)' }, { date: '2026-11-05T18:15', decision: 'nakit yok' }],
-  cb: { n30: 1 }, br: { isy: { rec: 'AL', target: 584.5, date: '2026-12-17' } }, dc: { s: 88, r: ['KAP özetiyle karşılaştırılamadı'] },
+  cb: { n30: 1 }, br: { isy: { rec: 'AL', target: 584.5, date: '2026-12-17' } }, dc: { ok: 7, n: 8, r: ['KAP özetiyle karşılaştırılamadı'] },
 };
 const L = S.lines(r, med, 75.3), by = Object.fromEntries(L.map(l => [l.k, l]));
 assert.equal(L.map(l => l.k).join(), 'quality,value,momentum,risk,agenda,trust');
@@ -32,7 +32,8 @@ assert.equal(by.momentum.items[2].c, 'down');
 assert.equal(txt(by.risk), 'Oynaklık=%38 | Beta=0,87 | 3 yılda en büyük düşüş=−%30,4 | Altman Z″=1,58 | Net borç/özkaynak=0,82');
 assert.equal(txt(by.agenda), 'Son mali tablo=04.11.2026 | Kâr payı bildirimi=brüt 0,26 TL/pay, 03.11.2026 | Devre kesici=son 30 günde 1 kez | İş Yatırım=AL, hedef 584,50 TL (+%75,3)');
 assert.equal(by.agenda.items[0].s, '2026 9 aylık');
-assert.equal(txt(by.trust), 'Puan=88/100 | Not=KAP özetiyle karşılaştırılamadı');
+assert.equal(txt(by.trust), 'Geçen kontrol=7/8 | Geçmeyen=KAP özetiyle karşılaştırılamadı');
+assert.equal(S.lines({ ...r, dc: { ok: 5, n: 8, r: ['a', 'b', 'c'] } }, med).find(l => l.k === 'trust').items[1].v, 'a; b ve 1 not daha');
 
 // Missing inputs: left out, never zero; a loss-maker has no P/E; a partial F-score says how many items.
 const bare = S.lines({ c: 'Y', s: 'Ulaştırma', pe: -3, pb: null, sc: { f: { n: 6, score: 3 } } }, med);
@@ -45,7 +46,7 @@ assert.ok(!JSON.stringify(bare).includes('%0'), 'no zero stands in for a missing
 assert.ok(S.lines({ c: 'BNK', sc: { t: 'bank', bank: { roe: 0.25 } } }, med).some(l => JSON.stringify(l).includes('Özkaynak kârlılığı')), 'bank ROE');
 
 // Markup: escaped, "veri yok" for an empty line, a link only to a tab that exists.
-const h = S.html(S.lines({ ...r, dc: { s: 50, r: ['<b>x</b>'] } }, med), ['score', 'deger']);
+const h = S.html(S.lines({ ...r, dc: { ok: 4, n: 8, r: ['<b>x</b>'] } }, med), ['score', 'deger']);
 assert.ok(h.includes('&lt;b&gt;x&lt;/b&gt;') && !h.includes('<b>x</b>'));
 assert.equal((h.match(/data-snap-tab=/g) || []).length, 2);
 assert.ok(S.html(bare, []).includes('veri yok'));

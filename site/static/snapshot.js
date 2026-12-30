@@ -85,10 +85,10 @@
       fin(r.cb?.n30) && r.cb.n30 > 0 && it('Devre kesici', `son 30 günde ${r.cb.n30} kez`),
       isy && isy.rec && it('İş Yatırım', `${isy.rec}${fin(isy.target) ? `, hedef ${num(isy.target, 2)} TL` : ''}${fin(isyUp) ? ` (${signed(isyUp)})` : ''}`, '', isy.date ? `Görüş tarihi ${day(isy.date) || isy.date}; aracı kurum görüşüdür, Mercek’in değil.` : 'Aracı kurum görüşüdür, Mercek’in değil.'),
     ];
-    const dc = r.dc && fin(r.dc.s) ? r.dc : null;
+    const dc = r.dc && fin(r.dc.ok) ? r.dc : null;   // research/data_checks.py
     const trust = [
-      dc && it('Puan', `${Math.round(dc.s)}/100`, '', 'Verinin kaynaklar arası tutarlılığı; yatırım puanı değildir.'),
-      dc && Array.isArray(dc.r) && dc.r.length && it('Not', dc.r.slice(0, 2).join('; ')),
+      dc && it('Geçen kontrol', `${dc.ok}/${dc.n}`, dc.bad ? 'down' : '', 'Verinin kendisiyle ilgilidir; yatırım puanı değildir.'),
+      dc && Array.isArray(dc.r) && dc.r.length && it('Geçmeyen', dc.r.slice(0, 2).join('; ') + (dc.r.length > 2 ? ` ve ${dc.r.length - 2} not daha` : '')),
     ];
     return [
       { k: 'quality', label: 'Kalite', tab: 'score', items: quality },
@@ -96,7 +96,7 @@
       { k: 'momentum', label: 'Momentum', tab: 'quant', items: momentum },
       { k: 'risk', label: 'Risk', tab: 'risk', items: risk },
       { k: 'agenda', label: 'Gündem', tab: 'kap', items: agenda },
-      { k: 'trust', label: 'Veri güveni', tab: null, items: trust },
+      { k: 'trust', label: 'Veri kontrolü', tab: null, items: trust },
     ].map(l => ({ ...l, items: l.items.filter(Boolean) }));
   }
 

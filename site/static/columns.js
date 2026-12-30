@@ -49,7 +49,7 @@
     beta1: ['Beta', "BIST 100'e göre, 1 yıl"],
     mdd3: ['En büyük düşüş', 'Son 3 yıl'],
     adv: ['İşlem hacmi', 'Günlük ortalama, 20 gün'],
-    dc: ['Veri güveni', 'Kaynakların uyumu, dönem tazeliği, kalem eksiksizliği ve bilanço tutarlılığı; 0–100'],
+    dc: ['Veri kontrolü', 'Mali tablo ve fiyat verisinin 8 kontrolünden kaçı geçti; yatırım puanı değildir'],
     bbr: ['Geri alım / sermaye', 'Son 31 gündeki geri alım'],
     ins: ['Patron net', 'Son 30 gün, adet'],
     fhc: ['Fon payı', 'Tasfiye fonlarındaki pay, sermayeye oranı (%)'],

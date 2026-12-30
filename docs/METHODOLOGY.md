@@ -58,6 +58,9 @@ signal; nothing is estimated silently; results that use estimates say how many.
 - **Validation.** `validate-sources.py` compares KAP and İş Yatırım line by line and gives each
   company a data-confidence score of 0–100: completeness 25, freshness 25, agreement between
   sources 30, accounting checks 20. A score is capped at 60 when KAP contradicts the stored figure.
+  The page no longer shows that score (543 of 593 stood at 100): since 2026-12-30 it says how many of eight checks pass
+  and names the others (`data_checks.py`): the four above, plus known inflation basis, short-term investments read,
+  prices whole, and a trade on each of the last 60 sessions. A check that could not be made does not pass.
 - **Scorecard basis.** `scorecard.py` uses the newest annual or trailing basis per company and
   never a basis more than 12 months older than the newest period. Since 2026-12-27 income and cash flow beside a nine-month balance sheet are the
   last twelve months (`scorecard.twelve_months`: year-end + this interim - last year's, in today's money), as in the P/E; nine months times 12/9

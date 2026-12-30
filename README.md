@@ -20,7 +20,7 @@ Borsa İstanbul'daki 607 şirketi, halka açık verilerle tek ekranda inceleyen 
 ## Veriye nasıl yaklaşıyoruz?
 
 - **Eksik değer boş kalır.** Tahmin edilmez, sıfır yazılmaz; eksik girdiden oran ya da skor çıkmaz.
-- **KAP önceliklidir.** Mali tablolar KAP bildirimleriyle karşılaştırılır; her şirketin bir veri güveni puanı vardır.
+- **KAP önceliklidir.** Mali tablolar KAP bildirimleriyle karşılaştırılır; her şirkette 8 veri kontrolünden kaçının geçtiği ve geçmeyenler yazılır.
 - **Enflasyon hesaba katılır.** Yıllar karşılaştırılmadan önce TÜFE ile aynı paraya getirilir (TMS 29).
 - **Geçmiş testleri geleceği görmez.** Bir bilanço, KAP'ta yayımlandığı günün ertesinden itibaren kullanılır;
   işlem maliyeti, tavan ve taban günleri sayılır. Çok sayıda denemenin yarattığı şans payı düzeltilir.

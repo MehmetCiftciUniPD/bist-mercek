@@ -11,6 +11,7 @@ from pathlib import Path
 
 import buybacks as buyback_notices
 import contract
+import data_checks
 import insider_rows
 import trustees
 import point_in_time
@@ -146,6 +147,7 @@ def companies():
     smc_dir = DATA / 'smc'
     weekly = load('price-history.json')['companies'] if (DATA / 'price-history.json').exists() else {}
     breaks = price_breaks(weekly)
+    flagged = load('price-anomalies.json').get('companies', {}) if (DATA / 'price-anomalies.json').exists() else {}
     # Why a priced issuer has no weekly series (a failed check, not missing data): shown in its price box.
     gaps = load('price-history-gaps.json') if (DATA / 'price-history-gaps.json').exists() else {}
     splits = load('splits.json').get('companies', {}) if (DATA / 'splits.json').exists() else {}
@@ -349,7 +351,8 @@ def companies():
                          'url': registry['notice'].format(per[statement['kapLatest']][1]) if statement['kapLatest'] else None}
         trust = next((confidence[c] for c in codes if c in confidence), None)
         if trust:
-            row['dc'] = {'s': trust['score'], 'r': trust['reasons'][:3]}
+            row['dc'] = data_checks.checks(trust, (h or {}).get('mode'), row.get('sc'), (flagged.get(code) or {}).get('since'),
+                                           code in gaps, (liquidity.get(code) or {}).get('zero60'))
         series = weekly.get(code)
         if not series and isinstance(gaps.get(code), str):
             row['pxg'] = gaps[code]
