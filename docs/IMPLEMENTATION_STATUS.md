@@ -1948,3 +1948,10 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
   comparative has another scope than its year (half year above the whole year: refused).
 - An empty P/E now has a reason (`peWhy`): 286 a loss, 7 basis unknown, 2 no year-ago months (CITAS, QUICK), CRDFA and SMRVA no statements, TERA no market value.
 - To check after the next run: `quant.json` and `screens.json` are recomputed there (the daily cache here is of 12-25, so not in this release). MEGAP has no cash flow yield: its notice leaves capex empty.
+
+## 2026-12-30 (owner: check the factor scores and the screens)
+- Release 20261230-063103 against the version before it, on the same fresh daily prices: no score of 566 shares, no member and no test result of the 27 screens differs.
+- Against the live site 114 reversal scores differed. Cause: at 06:56 Yahoo had no close of 12-29 for CITAS, ISSEN, LINK, MAALT, ONCSM, ONRYT and RYGYO (six of them near the 10% limit), so their
+  scores stood on 12-28 under the date 12-29 (LINK reversal 79, really 42). Now `daily-prices.add_official` closes such a series with the official close of İş Yatırım; `liquidity.json` lists the codes (`officialClose`).
+- Yahoo's DUNYH stands at 109.1 against an official 11.20; the 3% check missed it because the day's bar was not there. A series without the day and more than 25% off is now refused.
+- Only the close is known for a filled day: open, high and low repeat it, the volume counts as unknown.

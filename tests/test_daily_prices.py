@@ -71,3 +71,19 @@ def test_wrong_split_records_are_replaced(research):
     # A bonus with a rights issue on the same day (KCAER 2.52 against 2.91) and a split without a count stay as recorded.
     assert dp.checked_splits('KCAER', [[20055, 2.517841]], [[19000, 100.0], [20054, 291.2]]) == [[20055, 2.517841]]
     assert dp.checked_splits('YYY', [[20055, 3.0]], []) == [[20055, 3.0]]
+
+
+def test_a_missing_last_session_gets_the_official_close():
+    """2026-12-29: Yahoo gave no close for seven shares by the night run; their scores stood on the day before."""
+    def s(*days, c=10.0, **more):
+        return {'d': list(days), **{k: [c] * len(days) for k in 'cohl'}, 'v': [100] * len(days), 'splits': [], 'divs': [], **more}
+    series = {**{c: s(1, 2, 3) for c in 'ABCDEF'}, 'LATE': s(1, 2), 'SAME': s(1, 2), 'OLD': s(0, 1), 'SPLIT': s(1, 2, splits=[[3, 2.0]]), 'NOPRICE': s(1, 2)}
+    quotes = {c: {'price': 11.0} for c in series} | {'SAME': {'price': 10.0}, 'NOPRICE': {'price': None}}
+    assert dp.add_official(series, quotes, 3) == ['LATE', 'SAME']
+    late = series['LATE']
+    assert late['d'] == [1, 2, 3] and late['c'][-1] == late['h'][-1] == 11.0 and len({len(late[k]) for k in 'dcohlv'}) == 1
+    assert dp.summary(late)['zero60'] == 0 and dp.summary(late)['adv20'] == dp.summary(s(1, 2))['adv20']      # the volume is not known, not nought
+    assert dp.summary(series['SAME'])['zero60'] == 1                                                          # no move: a session without a trade
+    assert series['OLD']['d'] == [0, 1] and series['SPLIT']['d'] == [1, 2]
+    # The day is missing for the market: nothing is made up from one source.
+    assert dp.add_official({'A': s(1, 2), 'B': s(1, 2), 'C': s(1, 2, 3)}, quotes, 3) == []

@@ -122,10 +122,36 @@ def fetch(code, reference=None, ref_day=None):
     return code, None
 
 
+def add_official(series, quotes, ref_day):
+    """Series that end one session early get İş Yatırım's official close of `ref_day`; -> the codes.
+
+    Yahoo had no close of 2026-12-29 for seven shares ten hours after the session, six of them at the 10% limit: their
+    scores and screens rested on the day before under the newer date. Only the close is known: open, high and low
+    repeat it, and the volume is unknown (`noVolume`) when the price moved. Not for a series that ended earlier (a
+    suspended or renamed share) or one with a split on that day."""
+    before = [s['d'][-2] for s in series.values() if len(s['d']) > 1 and s['d'][-1] == ref_day]
+    if len(before) < len(series) / 2:
+        return []              # Yahoo lacks the session for the market: one source's closes do not make a day of it
+    previous, added = statistics.mode(before), []
+    for code, s in series.items():
+        price = (quotes.get(code) or {}).get('price')
+        if s['d'][-1] != previous or not price or any(d >= ref_day for d, _ in s.get('splits') or []):
+            continue
+        s['noVolume'] = price != s['c'][-1]
+        s['d'].append(ref_day)
+        s['v'].append(0)
+        for k in 'cohl':
+            s[k].append(price)
+        added.append(code)
+    return added
+
+
 def summary(s):
     """Liquidity of the last sessions. A volume of 0 on a day the price moved is an unknown volume, not a day without a trade
     (SASA: 131 sessions of 2026): it counts neither in the averages nor as a session without a trade."""
     lost = [v == 0 and hi > lo for v, hi, lo in zip(s['v'], s.get('h') or s['c'], s.get('l') or s['c'])]
+    if s.get('noVolume'):
+        lost[-1] = True
     traded = [None if x else c * v / 1e6 for c, v, x in zip(s['c'], s['v'], lost)]
     last20, last60 = [t for t in traded[-20:] if t is not None], [t for t in traded[-60:] if t is not None]
     rets = [abs(b / a - 1) for a, b in zip(s['c'][-61:], s['c'][-60:]) if a]
@@ -161,6 +187,13 @@ def main():
     steps = json.loads(SHARE_COUNTS.read_text()).get('steps', {}) if SHARE_COUNTS.exists() else {}
     for code, s in series.items():
         s['splits'] = checked_splits(code, s.get('splits') or [], steps.get(code, []))
+    # Without a bar of that day the check above did not see them (DUNYH: Yahoo stood at 109.1, the official close was 11.20).
+    for code in [c for c, s in series.items() if s['d'][-1] < ref_day and quotes[c].get('price') and abs(quotes[c]['price'] / s['c'][-1] - 1) > 0.25]:
+        rejected.append(code)
+        del series[code]
+    official = add_official(series, quotes, ref_day)
+    if official:
+        print(f"::warning::Yahoo {market['date']} kapanışını vermedi, İş Yatırım'ın resmî kapanışı kullanıldı: {', '.join(official)}")
     with gzip.open(CACHE, 'wt') as f:
         json.dump(series, f, separators=(',', ':'))
     newest = max((max(s['d']) for s in series.values() if s['d']), default=None)
@@ -176,12 +209,12 @@ def main():
                                  ensure_ascii=False, separators=(',', ':')) + chr(10))
     out = {code: summary(s) for code, s in series.items()}
     OUT.write_text(json.dumps({**contract.envelope('BIST', as_of=as_of, sources=['Yahoo Finance günlük fiyat ve hacim'],
-                                                   coverage={'shares': len(out), 'rejected': len(rejected)},
+                                                   coverage={'shares': len(out), 'rejected': len(rejected), 'officialClose': len(official)},
                                                    validation='partial' if len(rejected) > 0.05 * max(len(codes), 1) else 'passed',
                                                    methodology='liquidity@1',
                                                    limitations=['Son kapanışı İş Yatırım\'dan %3\'ten fazla ayrılan seriler atılır.']),
                                'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'), 'source': 'Yahoo Finance günlük',
-                               'unit': 'milyon TL', 'rejected': rejected, 'companies': dict(sorted(out.items()))},
+                               'unit': 'milyon TL', 'rejected': rejected, 'officialClose': official, 'companies': dict(sorted(out.items()))},
                               ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f'{len(series)} günlük seri · {len(rejected)} tutarsız seri atıldı · önbellek {CACHE}')
 

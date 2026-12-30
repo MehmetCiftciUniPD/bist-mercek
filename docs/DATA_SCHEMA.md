@@ -1775,14 +1775,16 @@ Contract: valid · `liquidity@1` · validation `passed` · as of 2026-12-29
 - `coverage`: object
   - `shares`: number
   - `rejected`: number
+  - `officialClose`: number
 - `validationStatus`: string
 - `methodologyVersion`: string
 - `limitations`: array<string>
 - `source`: string
 - `unit`: string
-- `rejected`: array<empty>
+- `rejected`: array<string>
+- `officialClose`: array<empty>
 - `companies`: object
-  - `<key>` × 628 (e.g. `A1CAP`): object
+  - `<key>` × 627 (e.g. `A1CAP`): object
     - `adv20`: number
     - `adv60`: number
     - `amihud`: number
@@ -2092,7 +2094,7 @@ Contract: valid · `price-checks@3` · validation `passed` · as of 2026-12-29
 - `limit`: number
 - `rule`: string
 - `companies`: object
-  - `<key>` × 423 (e.g. `ACSEL`): object
+  - `<key>` × 422 (e.g. `ACSEL`): object
     - `since`: null
     - `moves`: array<object>
 
