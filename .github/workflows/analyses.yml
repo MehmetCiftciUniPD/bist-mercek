@@ -317,7 +317,12 @@ jobs:
             # that lands while catch-up.sh works must not cost the run's whole collection.
             stored=""
             for try in 1 2 3; do
+              mine=$(git rev-parse HEAD)
               git pull -q --rebase -X theirs origin main || git rebase --abort || true
+              # Stores that only grow are put together record by record: the line above takes the run's file whole.
+              at=$(git rev-parse HEAD)
+              python research/keep_stores.py "$mine" || echo "::warning::keep_stores failed"
+              if [ "$at" != "$(git rev-parse HEAD)" ]; then export MERCEK_REDO=1; fi
               # A release during the run changed the calculation: the files above came from the old code, so redo them.
               bash research/catch-up.sh "$start" || echo "::warning::catch-up failed"
               if git push origin HEAD:main; then stored=1; break; fi

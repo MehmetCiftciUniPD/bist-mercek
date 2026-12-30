@@ -4,6 +4,7 @@
 # download is redone with the released code, so old results neither replace the released ones on main nor meet a newer
 # page. Nothing changed: nothing is done.
 #   bash research/catch-up.sh <commit>    # after the data commit is replayed on main: <commit> is the run's old code
+#   MERCEK_REDO=1                          # redo although no script changed (keep_stores.py brought back released statements)
 #   bash research/catch-up.sh --publish   # before publishing: takes a release made while the tests ran, and pushes
 # The redone files are committed. A script that fails keeps the committed file; without this run's daily cache the ones
 # that need it are left out (quant.py would write a poorer file instead of failing).
@@ -26,8 +27,8 @@ if [ "${1:-}" = "--publish" ]; then
 else
   before="$(git rev-parse --verify "${1:?commit or --publish}^{commit}")"
 fi
-if git diff --quiet "$before" HEAD -- 'research/*.py'; then echo "catch-up: no calculation changed"; exit 0; fi
-echo "catch-up: calculations changed since ${before:0:8}"
+if [ -z "${MERCEK_REDO:-}" ] && git diff --quiet "$before" HEAD -- 'research/*.py'; then echo "catch-up: no calculation changed"; exit 0; fi
+echo "catch-up: calculations or stored statements changed since ${before:0:8}"
 redo() {   # script, then the files it writes
   local script="$1" f files=()
   shift

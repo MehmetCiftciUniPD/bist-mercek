@@ -1967,3 +1967,6 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - dogrulayici: figures confirmed by its own arithmetic; two faults that would have shown with the 2026/12 reports fixed before the release (two interim reports now decide before the table's columns, KARCL and MASFN;
   EKDMR's 2025 keeps its factor), `as_known` keeps `k` and `power` beside its periods.
 - The page said the older years of 20 new listings are hidden because they precede inflation accounting; the reason is that the month whose money they are in is not known (`statements.js`).
+- Same day, after the noon run (09:37–10:07 UTC, started before the release): it read no new KAP report but wrote `kap-statements.json` again, and `git pull --rebase -X theirs` took its file whole. The eleven reports were gone
+  and the ten companies unknown again. `research/keep_stores.py` now puts the four stores that only grow together record by record (statements from KAP, history, registry, share history), and `catch-up.sh` then redoes
+  the results (`MERCEK_REDO`). The reports are back in the store. Results and prices are still the run's.
