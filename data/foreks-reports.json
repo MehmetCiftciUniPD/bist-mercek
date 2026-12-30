@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-29T21:04+03:00",
- "asOf": "2026-12-29",
+ "generatedAt": "2026-12-30T07:34+03:00",
+ "asOf": "2026-12-30",
  "sources": [
   "Foreks analizler sayfası (aracı kurum raporları)"
  ],
  "coverage": {
-  "records": 2756,
+  "records": 2760,
   "ideas": 110
  },
  "validationStatus": "passed",
@@ -15,7 +15,7 @@
  "limitations": [
   "Raporlardaki öneriler metinden okunur; okunamayan alan boş kalır."
  ],
- "fetchedAt": "2026-12-29T21:04+03:00",
+ "fetchedAt": "2026-12-30T07:34+03:00",
  "source": "https://www.foreks.com/analizler/",
  "items": {
   "6b0cfe6695131d72027e5c56": {
@@ -22212,6 +22212,38 @@
    "url": "https://www.foreks.com/haber/detay/6b33d38d02cc4f6e734a9e2f/FRKS/tr/analiz-aciga-satis-raporu-ahlatci-yatirim-29-12-26/",
    "codes": [],
    "file": "https://mona-forinvest-news-inbound-mails.s3.us-east-1.amazonaws.com/attachments/179855820220.705323.3176185023435201238%40ahlatciyatirim.com.tr/Aciga%2520Satis%2520Raporu%2520-%252029.12.2026.pdf"
+  },
+  "6b3484da40c5af52fdc48d41": {
+   "title": "ANALİZ- Yurt İçi Piyasalarda Bugün (ÜNLÜ & Co / DAHA)",
+   "broker": "ÜNLÜ & Co / DAHA",
+   "date": "2026-12-30T07:13",
+   "url": "https://www.foreks.com/haber/detay/6b3484da40c5af52fdc48d41/FRKS/tr/analiz-yurt-ici-piyasalarda-bugun-unlu-co-daha-30-12-26/",
+   "codes": [],
+   "file": null
+  },
+  "6b3485ce8e9c854476982f1e": {
+   "title": "ANALİZ- BIST Günlük Teknik Analiz Bülten (Yapı Kredi Yatırım)",
+   "broker": "Yapı Kredi Yatırım",
+   "date": "2026-12-30T07:17",
+   "url": "https://www.foreks.com/haber/detay/6b3485ce8e9c854476982f1e/FRKS/tr/analiz-bist-gunluk-teknik-analiz-bulten-yapi-kredi-yatirim-30-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-30/4d74f95b575c47fd923b33be625f1855_6ba30ec4-95c8-41f4-99d1-84cb9594009c.pdf"
+  },
+  "6b3486018e9c854476982f1f": {
+   "title": "ANALİZ- VİOP - BİST 30 Teknik Analiz Bülten (Yapı Kredi Yatırım)",
+   "broker": "Yapı Kredi Yatırım",
+   "date": "2026-12-30T07:18",
+   "url": "https://www.foreks.com/haber/detay/6b3486018e9c854476982f1f/FRKS/tr/analiz-viop-bist-30-teknik-analiz-bulten-yapi-kredi-yatirim-30-12-26/",
+   "codes": [],
+   "file": "https://news-files.foreks.com/attachment/2026-12-30/a8d8d81f52b14609b89c659ed1c4fbb3_7b235df7-e394-4688-a2c2-0f3538fc5a16.pdf"
+  },
+  "6b34862f8e9c854476982f21": {
+   "title": "ANALİZ- Destek Direnç Seviyeleri (İnfo Yatırım)",
+   "broker": "İnfo Yatırım",
+   "date": "2026-12-30T07:18",
+   "url": "https://www.foreks.com/haber/detay/6b34862f8e9c854476982f21/FRKS/tr/analiz-destek-direnc-seviyeleri-info-yatirim-30-12-26/",
+   "codes": [],
+   "file": null
   }
  },
  "ideas": {

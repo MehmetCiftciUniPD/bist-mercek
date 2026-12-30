@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-29T07:13+03:00",
- "asOf": "2026-12-29",
+ "generatedAt": "2026-12-30T06:55+03:00",
+ "asOf": "2026-12-30",
  "sources": [
   "OpenRouter ücretsiz modeller",
   "KAP ve İş Yatırım mali tabloları (statement_basis.py)"
@@ -12,9 +12,9 @@
   "models": 2
  },
  "validationStatus": "not_validated",
- "methodologyVersion": "ai-analyses@1",
+ "methodologyVersion": "ai-analyses@2",
  "limitations": [
-  "Yapay zekâ metnidir; sayılar girdideki tablolardan alınır; 27.12.2026'dan sonra yazılan metinlerde girdide olmayan rakam çoksa metin reddedilir. Yorumlar denetlenmez.",
+  "Yapay zekâ metnidir; kap-power@3 metinleri hesaplanmış bulgulardan yazılır (ai_facts.py) ve bulgularda olmayan rakam içeren metin reddedilir. Eski metinler tablolardan yazıldı. Yorumlar denetlenmez.",
   "Her şirketin metni kendi üretim tarihindeki dönemlere dayanır (periods); yatırım tavsiyesi değildir."
  ]
 }

@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-29T21:04+03:00",
+ "generatedAt": "2026-12-30T07:34+03:00",
  "asOf": "2026-12-29",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1973
+  "records": 1977
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@2",
@@ -20213,6 +20213,54 @@
    "url": "https://www.kap.org.tr/tr/Bildirim/1718974",
    "ratio": 1.04,
    "bought": 8850000.0
+  },
+  "1718984": {
+   "codes": [
+    "SANKO"
+   ],
+   "kind": "islem",
+   "date": "2026-12-29T21:38",
+   "summary": "29.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718984",
+   "ratio": 1.69426,
+   "bought": 2541388.0,
+   "cap": 7500000.0
+  },
+  "1718985": {
+   "codes": [
+    "DOFER"
+   ],
+   "kind": "islem",
+   "date": "2026-12-29T21:39",
+   "summary": "Payların Geri Alınması İşlemi hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718985",
+   "ratio": 0.7606,
+   "bought": 424017.0,
+   "cap": 3000000.0
+  },
+  "1718986": {
+   "codes": [
+    "BKRGY"
+   ],
+   "kind": "islem",
+   "date": "2026-12-29T21:40",
+   "summary": "29.12.2026 Tarihli Pay Geri Alımları",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718986",
+   "ratio": 0.07,
+   "bought": 473434.0,
+   "cap": 14000000.0
+  },
+  "1718999": {
+   "codes": [
+    "METEN"
+   ],
+   "kind": "islem",
+   "date": "2026-12-29T22:40",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1718999",
+   "ratio": null,
+   "bought": 24633694.0,
+   "cap": 50000000.0
   }
  }
 }

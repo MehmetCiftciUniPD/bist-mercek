@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-29T21:04+03:00",
- "asOf": "2026-12-29",
+ "generatedAt": "2026-12-30T07:34+03:00",
+ "asOf": "2026-12-30",
  "sources": [
   "Aracı kurum fikirleri (Paratic, Foreks)",
   "Yahoo Finance günlük fiyat"

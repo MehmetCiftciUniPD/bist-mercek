@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-29T20:59+03:00",
- "asOf": "2026-12-29",
+ "generatedAt": "2026-12-30T07:29+03:00",
+ "asOf": "2026-12-30",
  "sources": [
   "fonoloji.com SPK tasfiye listesi (fon portföy raporları)"
  ],
@@ -15,9 +15,9 @@
   "Fonların portföy raporlarına dayanan tahmini lotlar; rapor dönemi reports alanındadır."
  ],
  "source": "https://fonoloji.com/spk-tasfiye",
- "sourceUpdated": "29 Aralık 2026 20:59",
+ "sourceUpdated": "30 Aralık 2026 07:28",
  "reports": "09/2026 – 4 Eki 2026",
- "fetchedAt": "2026-12-29T20:59+03:00",
+ "fetchedAt": "2026-12-30T07:29+03:00",
  "note": "Fonların portföy raporlarına dayanan tahmini lotlar. 'capital' şirket sermayesindeki pay (%), 'floatRatio' fonların lotunun fiili dolaşımdaki paylara oranı (%, 100'ü geçebilir).",
  "companies": {
   "DAGI": {
@@ -134,19 +134,19 @@
   },
   "YKBNK": {
    "name": "Yapı ve Kredi Bankası",
-   "lots": 3300000,
-   "funds": 4,
+   "lots": 3200000,
+   "funds": 2,
    "capital": 0.04,
    "floatRatio": 0.1,
-   "value": 113100000
+   "value": 111500000
   },
   "TCELL": {
    "name": "Turkcell İletişim Hizmetleri",
-   "lots": 940000,
-   "funds": 2,
+   "lots": 930000,
+   "funds": 1,
    "capital": 0.04,
    "floatRatio": 0.12,
-   "value": 78300000
+   "value": 77400000
   },
   "SELEC": {
    "name": "Selçuk Ecza Deposu Ticaret ve Sanayi",
@@ -175,10 +175,10 @@
   "AKBNK": {
    "name": "Akbank T.A.Ş.",
    "lots": 1400000,
-   "funds": 2,
+   "funds": 1,
    "capital": 0.03,
    "floatRatio": 0.05,
-   "value": 81100000
+   "value": 80100000
   },
   "TTKOM": {
    "name": "Türk Telekomünikasyon",
@@ -206,11 +206,11 @@
   },
   "DOHOL": {
    "name": "Doğan Şirketler Grubu Holding",
-   "lots": 735000,
-   "funds": 2,
+   "lots": 695000,
+   "funds": 1,
    "capital": 0.03,
    "floatRatio": 0.08,
-   "value": 13900000
+   "value": 13200000
   },
   "ARCLK": {
    "name": "Arçelik",
@@ -260,14 +260,6 @@
    "floatRatio": 0.04,
    "value": 20900000
   },
-  "GUBRF": {
-   "name": "Gübre Fabrikaları T.A.Ş.",
-   "lots": 51000,
-   "funds": 2,
-   "capital": 0.02,
-   "floatRatio": 0.08,
-   "value": 14100000
-  },
   "BIMAS": {
    "name": "Bim Birleşik Mağazalar",
    "lots": 85000,
@@ -278,11 +270,11 @@
   },
   "KCHOL": {
    "name": "Koç Holding",
-   "lots": 134000,
-   "funds": 3,
+   "lots": 130000,
+   "funds": 2,
    "capital": 0.01,
    "floatRatio": 0.02,
-   "value": 24800000
+   "value": 24000000
   },
   "EREGL": {
    "name": "Ereğli Demir ve Çelik Fabrikaları T.A.Ş.",
@@ -300,6 +292,14 @@
    "floatRatio": 0.04,
    "value": 15500000
   },
+  "GUBRF": {
+   "name": "Gübre Fabrikaları T.A.Ş.",
+   "lots": 49000,
+   "funds": 1,
+   "capital": 0.01,
+   "floatRatio": 0.08,
+   "value": 13600000
+  },
   "AEFES": {
    "name": "Anadolu Efes Biracılık ve Malt Sanayii",
    "lots": 800000,
@@ -310,19 +310,19 @@
   },
   "ASELS": {
    "name": "Aselsan Elektronik Sanayi ve Ticaret",
-   "lots": 105000,
-   "funds": 2,
+   "lots": 100000,
+   "funds": 1,
    "capital": 0.0,
    "floatRatio": 0.01,
-   "value": 41700000
+   "value": 39800000
   },
   "TUPRS": {
    "name": "Tüpraş-Türkiye Petrol Rafinerileri",
-   "lots": 82000,
-   "funds": 2,
+   "lots": 80000,
+   "funds": 1,
    "capital": 0.0,
    "floatRatio": 0.01,
-   "value": 29700000
+   "value": 29000000
   },
   "GARAN": {
    "name": "Türkiye Garanti Bankası",
