@@ -22,6 +22,9 @@ Two things live in this repository. Edit the right one.
   only the duties whose slot passed since they last ran, so extra triggers cover dropped ones; data is committed to
   `main`, then tests, then publish) and `tests.yml` (push/PR). Do not trigger
   `workflow_dispatch` without the owner.
+- `.github/workflows/kapanis.yml`: the short run after the close (owner's request, 2026-12-30). It is triggered before the close, waits
+  for the day's prices (`research/close_run.py`), then reads Smart Money against Yahoo's closes (checked with İş Yatırım), tests and publishes; the full close run reads it
+  again against the official table.
 - A release during a run: `research/keep_stores.py` keeps the statements released meanwhile (the stores that only grow, record by record; a new store is
   added to its list), and `research/catch-up.sh` (called before the data push and before publishing) redoes the offline
   calculations when `research/*.py` changed; a new offline calculation is added to its list.

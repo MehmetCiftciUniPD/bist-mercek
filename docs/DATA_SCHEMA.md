@@ -2657,7 +2657,7 @@ Contract: valid · `signal-lab@7` · validation `passed` · as of 2026-12-29
 
 ## `smc-summary.json` (59 KB)
 
-Contract: valid · `smc@2` · validation `passed` · as of 2026-12-29
+Contract: valid · `smc@2` · validation `passed` · as of 2026-12-30
 
 - `schemaVersion`: number
 - `market`: string
@@ -2674,15 +2674,12 @@ Contract: valid · `smc@2` · validation `passed` · as of 2026-12-29
 - `swing`: number
 - `new`: number
 - `companies`: object
-  - `<key>` × 604 (e.g. `A1CAP`): object
+  - `<key>` × 595 (e.g. `A1CAP`): object
     - `trend`: number
     - `zone`: string
     - `last`: object
-    - `sweep`: object
 - `gaps`: object
-  - `DUNYH`: string
-  - `PKART`: string
-  - `TERA`: string
+  - `<key>` × 12 (e.g. `BRKVY`): string
 
 ## `spk-actions.json` (82 KB)
 

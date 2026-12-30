@@ -35,6 +35,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+import close_run
 import contract
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -162,7 +163,7 @@ def run(code, reference, reference_day, date, get=fetch, daily=None):
 
 
 def main():
-    market = json.loads((DATA / 'market-latest.json').read_text())
+    market = close_run.market(DATA)
     closes = {c['code']: c.get('price') for c in market['companies']}
     reference_day = int(datetime.fromisoformat(market['date']).replace(tzinfo=timezone.utc).timestamp() // 86400)
     universe = json.loads((DATA / 'kap-universe.json').read_text())['companies']

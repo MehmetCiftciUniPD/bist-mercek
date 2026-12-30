@@ -38,6 +38,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+import close_run
 import contract
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -277,7 +278,15 @@ def run(code, reference, reference_day):
 
 
 def main():
-    market = json.loads((DATA / 'market-latest.json').read_text())
+    market = close_run.market(DATA)
+    # The short run after the close (close_run.py) may have read today already while İş Yatırım's table still holds the day before.
+    try:
+        done = json.loads((DATA / 'smc-summary.json').read_text()).get('date') or ''
+    except (OSError, ValueError):
+        done = ''
+    if done > market['date']:
+        print(f"Smart Money okuması {done} kapanışına ait; {market['date']} kapanışıyla yeniden okunmadı.")
+        return
     closes = {c['code']: c.get('price') for c in market['companies']}
     reference_day = int(datetime.fromisoformat(market['date']).replace(tzinfo=timezone.utc).timestamp() // 86400)
     universe = json.loads((DATA / 'kap-universe.json').read_text())['companies']
@@ -297,7 +306,8 @@ def main():
                 (OUT / f'{code}.json').unlink(missing_ok=True)
             if count % 100 == 0 or count == len(codes):
                 print(f'{count}/{len(codes)} · analiz: {len(summary)} · açık: {len(gaps)}', flush=True)
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['Yahoo Finance günlük çubuklar'], coverage={'analysed': len(summary), 'gaps': len(gaps)}, validation='partial' if len(gaps) > 0.1 * max(len(codes), 1) else 'passed', methodology='smc@2', limitations=['Son kapanışı resmî kapanıştan %3 fazla ayrılan hisse analiz edilmez (geçici olabilir).'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['Yahoo Finance günlük çubuklar'], coverage={'analysed': len(summary), 'gaps': len(gaps)}, validation='partial' if len(gaps) > 0.1 * max(len(codes), 1) else 'passed', methodology='smc@2', limitations=['Son kapanışı resmî kapanıştan %3 fazla ayrılan hisse analiz edilmez (geçici olabilir).',
+        *([f"Kapanıştan hemen sonraki okuma: {market['source']}; akşam İş Yatırım tablosuyla yeniden okunur."] if 'örnek denetimi' in (market.get('source') or '') else [])])
     (DATA / 'smc-summary.json').write_text(json.dumps({**meta,
         'date': market['date'], 'swing': SWING, 'new': NEW, 'companies': dict(sorted(summary.items())), 'gaps': dict(sorted(gaps.items()))},
         ensure_ascii=False, separators=(',', ':')) + '\n')

@@ -410,6 +410,9 @@ the page folds such a text with the fault named and it is rewritten early.
 
 ## Smart money filters (list)
 
+The first reading of a session (about 18:45 Istanbul) is made against Yahoo's closing prices, checked with İş Yatırım on a sample; the evening run repeats it
+against İş Yatırım's table.
+
 `smc.py` writes one line per share (`smc-summary.json`); `site/static/smcfilters.js` turns it into eight filters for each direction. A break or a sweep is
 new for five sessions, the last close included. A new break must still hold: the last close stands beyond the broken level. A sweep is a bar that trades beyond
 the last unbroken swing low (high) and closes back inside, as long as no later close breaks that level. "In the zone" means the last close lies inside

@@ -1,0 +1,128 @@
+name: Kapanış sonrası Smart Money
+
+# The day's close and Smart Money reading about half an hour after the Istanbul close (18:00-18:10), the owner's request of
+# 2026-12-30. The full close run (analyses.yml, 16:40 UTC) follows as before with everything else and reads both again.
+# GitHub starts scheduled runs 10-90 minutes late, so the triggers lie well before the close and the first job waits
+# (research/close_run.py: from 18:32 until the day's closes are there, 19:50 at the latest).
+on:
+  schedule:
+    - cron: '37 13 * * 1-5'
+    - cron: '7 14 * * 1-5'
+    - cron: '37 14 * * 1-5'
+    - cron: '7 15 * * 1-5'
+    - cron: '33 15 * * 1-5'
+    - cron: '3 16 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kapanis          # one waits; a later trigger stops when the day has been read
+  cancel-in-progress: false
+
+jobs:
+  kapanis:
+    name: Kapanışı bekle
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    outputs:
+      ready: ${{ steps.wait.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Bugün okundu mu
+        id: due
+        shell: bash
+        run: python research/close_run.py due | tee -a "$GITHUB_OUTPUT"
+      - name: Kapanış fiyatlarını bekle
+        id: wait
+        if: steps.due.outputs.run == 'true'
+        shell: bash
+        run: |
+          python -u research/close_run.py wait | tee /tmp/wait.log
+          grep '^ready=' /tmp/wait.log >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.wait.outputs.ready == 'true'
+        with:
+          name: kapanis
+          path: /tmp/mercek-closes.json
+          retention-days: 1
+
+  smart-money:
+    name: Smart Money oku ve yayınla
+    needs: kapanis
+    if: needs.kapanis.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: analyses     # the queue of the full runs: both push main and publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: kapanis
+          path: /tmp
+      - name: Smart Money okumasını yenile
+        env:
+          MERCEK_CLOSES: /tmp/mercek-closes.json
+        run: |
+          for try in 1 2 3; do
+            python research/smc.py
+            if python research/close_run.py check; then exit 0; fi
+            echo "Yahoo'da bugünün çubuğu birçok hissede yok ($try. okuma)"
+            [ "$try" = 3 ] || sleep 240
+          done
+          echo "::warning::Smart Money bugünkü mumlarla okunamadı; akşamki tam çalışma yeniden dener."
+          exit 1
+      - name: Gün içi çubuklar ve gecikmeli fiyatlar
+        continue-on-error: true
+        env:
+          MERCEK_CLOSES: /tmp/mercek-closes.json
+        run: |
+          timeout -k 30 10m python research/intraday.py || echo "::warning::Gün içi çubuklar yazılamadı; yayınlanmış dosyalar kalır."
+          python research/live.py
+      - name: Değişiklikleri kaydet
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/smc-summary.json
+          git diff --cached --quiet && exit 0
+          start=$(git rev-parse HEAD)
+          git commit -q -m "Update Smart Money after the close"
+          for try in 1 2 3; do
+            git pull -q --rebase -X theirs origin main || { git rebase --abort || true; }
+            bash research/catch-up.sh "$start" || echo "::warning::catch-up failed"
+            if git push -q origin HEAD:main; then exit 0; fi
+            start=$(git rev-parse HEAD)
+          done
+          exit 1
+      - name: Testler (yayın öncesi)
+        id: tests
+        shell: bash
+        run: |
+          pip install -q pytest -r research/madp-requirements.txt
+          python -m pytest -q tests
+          for t in tests/frontend/*.test.cjs; do
+            case "$t" in *madp.test.cjs) ;; *) node "$t" ;; esac      # madp: its own job in tests.yml
+          done
+          python research/site.py
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y >/dev/null && npm i -q playwright@1.63.0 axe-core@4.11.4 && npx playwright install --with-deps chromium >/dev/null)
+          (python -m http.server 8799 -d site/dist >/dev/null 2>&1 &) ; sleep 2
+          NODE_PATH=/tmp/pw/node_modules node tests/frontend/smoke.cjs
+      - name: Siteyi yayınla
+        if: steps.tests.outcome == 'success'
+        run: |
+          bash research/catch-up.sh --publish || echo "::warning::catch-up failed"
+          bash research/publish-site.sh

@@ -2,6 +2,13 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-30 (evening) · Claude Code · Smart Money half an hour after the close
+- Owner's request. New workflow `kapanis.yml` + `research/close_run.py`: triggered from 16:37 Istanbul on, waits until 18:32, reads the closes from
+  Yahoo, checks 24 shares with İş Yatırım's per-share service, runs smc.py and intraday.py against them (`MERCEK_CLOSES`), tests, publishes.
+- Why not İş Yatırım's table: at 19:08 it still held the day before. Yahoo's closing price equalled the official one in 522 of 522 shares.
+- market-latest.json is not touched; the full close run writes it and reads Smart Money again. `smc.main` never goes back to an older session.
+- It publishes through the same queue (`group: analyses`). On a half day (last trades before 18:00) it gives up; the full run covers it.
+
 ## 2026-12-30 (round, 15:21 UTC) · Claude Code · Year-ends a company filed again
 - TUKAS filed 2025 twice (a loss of 564 million, four days later a profit of 512); the site kept to the first notice everywhere. Also IDGYO
   (P/E 4.8 where the corrected twelve months are a loss), ULUSE, HUBVC and, for 2024, DUNYH, YESIL, CASA, MMCAS, MRGYO, RYSAS.

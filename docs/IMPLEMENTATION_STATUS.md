@@ -2006,3 +2006,6 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - TEHOL's half-year revenue (77.5 against 1,684 million in nine months) is right: it consolidates since the third quarter of 2025 (KAP 1476210, 1513601).
 - Found on the way and fixed: corrected 2024 and 2025 year-ends were ignored (17 companies; TUKAS, IDGYO, ULUSE, HUBVC matter). See HANDOVER. Independent audit: release OK; both minor findings fixed.
 - To check after the next run: `kap-statements.json` keeps `later` / `seen` (keep_stores), no notice read twice.
+- Released 20261230-154937.
+- Owner's request during the round: Smart Money half an hour after the close (`kapanis.yml`, see HANDOVER). Tried on 2026-12-30: closes checked in 80 s, 595 shares
+  read in 60 s. To check: the first scheduled run (2026-12-31), when it started, when it published, how many shares the service answered at 18:32.
