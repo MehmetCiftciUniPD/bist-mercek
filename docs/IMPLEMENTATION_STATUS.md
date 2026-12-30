@@ -1999,3 +1999,4 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
   together. The old `payDate` (first date before "başlan..." in the text) was often the ex-date and is gone. ABD: earnings and ex-dividend days from Yahoo.
 - "Son bakışınızdan beri" on the watch list (`changes.js`, `mercek.seen` in the browser): notices the page did not have at the last visit, new breaks, price moves of 3% or more; no price change across a split.
 - To check after the next run: `report-dates.json` written by CI, `market-events.json` with `read: 2`, no notice read twice; KAP's list drops a company once it has filed.
+- Released 20261230-150559. The newest dividend notice of 474 companies from February to July was read once: two have instalments ahead (GOKNR, SRVGY), stored in `market-events.json`.

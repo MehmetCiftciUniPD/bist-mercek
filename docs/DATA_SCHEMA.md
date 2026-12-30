@@ -1960,7 +1960,7 @@ Contract: not yet (see `research/contract.py`)
     - `monthReturn`: number
     - `ytdReturn`: number
 
-## `market-events.json` (3,632 KB)
+## `market-events.json` (3,633 KB)
 
 Contract: valid · `market-events@2` · validation `passed` · as of 2026-12-30
 
@@ -1976,7 +1976,7 @@ Contract: valid · `market-events@2` · validation `passed` · as of 2026-12-30
 - `limitations`: array<string>
 - `source`: string
 - `events`: object
-  - `<key>` × 16877 (e.g. `1527164`): object
+  - `<key>` × 16879 (e.g. `1527164`): object
     - `kind`: string
     - `codes`: array<string>
     - `date`: string
