@@ -1977,6 +1977,7 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - `smc-study.py` measured the breaks (METHODOLOGY, last section): both directions trailed the market in the week after.
 
 ## Round 2026-12-30 12:21 UTC (scheduled; companies whose financial year is not the calendar's)
+- Release 20261230-123457.
 - Health: no failed run in either repository, no other round running.
 - Item (financial correctness): BALSU, MARTI and MRGYO had mode `unknown`: no growth, no last twelve months, no P/E of their own. The month a period ends in had been inferred from a restating
   company's own CPI factor; the notice prints it above the balance sheet. `kap-statements.py` now keeps it (`end`), added to the 116 stored notices of the 23 companies flagged `offCalendar`; no stored figure changed.
