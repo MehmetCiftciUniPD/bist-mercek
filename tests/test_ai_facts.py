@@ -46,7 +46,7 @@ def test_figures_are_compared_with_their_unit(research):
 
 
 def test_moves_of_debt_and_cash_flow_are_given_ready(research):
-    """2026-12-30: 7 of 8 refused texts held a change of the net debt or the cash flow that the model had worked out itself."""
+    """2026-12-30: 6 of 7 refused texts held a change of the net debt or the cash flow that the model had worked out itself."""
     f = '\n'.join(research('ai_facts').facts(history(cash=[1.0, 5.0, 5.0], fcf=[3.0, 4.0, 9.0], pretax=[10.0, 9.0, 14.0], currentAssets=[1.0, 1.0, 54.0])))
     assert 'Net borç 30,0 milyon TL; 2025 yılı sonunda net borç 37,5 milyon TL (%20,0 azaldı).' in f
     assert 'Serbest nakit akışı artı 9,0 milyon TL; geçen yılın aynı döneminde artı 6,0 milyon TL (%50,0 arttı).' in f

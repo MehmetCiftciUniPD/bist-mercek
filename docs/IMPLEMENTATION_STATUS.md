@@ -1932,7 +1932,7 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 İş Yatırım. Fixed with `research/netread.py` (see `docs/HANDOVER.md`). Next: points 4 to 16 of the critic's report wait for the owner's choice.
 
 ## 2026-12-30 (check of the first short AI texts, 05:45 UTC)
-- Night run 52673395109: 27 texts written with `ai_facts.py` (20 Nemotron 3 Ultra, 7 Nemotron 3.5 Super), 8 replies refused, then the free daily limit. Seven of the eight held a
+- Night run 52673395109: 27 texts written with `ai_facts.py` (20 Nemotron 3 Ultra, 7 Nemotron 3.5 Super), 7 replies refused, then the free daily limit. Six of the seven held a
   change of the net debt or the cash flow that the model had worked out (mostly right); these changes are now in the findings.
 - Every figure in the 16 texts read against their findings was right; the wording was not always: 10 of 27 fail the new checks (`unfounded`, see `docs/METHODOLOGY.md`) and are folded until rewritten.
   AEFES blamed financing costs although its profit before tax had grown, so that profit is now a finding.
