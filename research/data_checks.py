@@ -38,7 +38,7 @@ def checks(trust, mode, card, cut, gap, zero60):
     if gap:
         extra.append('haftalık fiyat serisi yok')
     elif cut:
-        extra.append(f'günlük fiyat serisinde sıçrama var; risk ve faktör hesapları {day(cut)} sonrasını kullanır')
+        extra.append(f'günlük fiyat serisinde sıçrama var; tarama ve sinyal hesapları {day(cut)} sonrasını kullanır')
     if zero60 is None:
         extra.append('işlem hacmi okunamadı')
     elif zero60:
