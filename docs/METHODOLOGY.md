@@ -33,7 +33,10 @@ signal; nothing is estimated silently; results that use estimates say how many.
     2026/9 one for a new listing), never assumed. Issuers with another financial
     year: the factor in their own reports names the month their year ends (`fiscal_shift`: clubs May, KAYSE April, MERKO June, BORSK
     March), and every conversion uses those real months. Without that proof (BALSU, MARTI, MRGYO), and for issuers without a
-    readable notice, the mode is `unknown` and there is no year-on-year growth.
+    readable notice, the mode is `unknown` and there is no year-on-year growth. A new listing without a year-end notice is
+    judged by two interim reports of one year (`interim_pair`): the last year-end beside them grows by the CPI or stands still.
+    Where it does not restate, the table's own rescaling is judged too (`nominal_years`: the report's comparative for the last
+    year, retained earnings for the one before); where it restates, the years before the last one get no k.
   - `k` per period carries a figure to the newest period's money (CPI: TCMB EVDS, `tr-macro.json`). Growth
     columns, the six-year charts, trailing profit and the AI texts use value × k; for nominal
     companies k = 1 and growth includes inflation, which the page says. Restating companies' statements

@@ -1955,3 +1955,15 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
   scores stood on 12-28 under the date 12-29 (LINK reversal 79, really 42). Now `daily-prices.add_official` closes such a series with the official close of İş Yatırım; `liquidity.json` lists the codes (`officialClose`).
 - Yahoo's DUNYH stands at 109.1 against an official 11.20; the 3% check missed it because the day's bar was not there. A series without the day and more than 25% off is now refused.
 - Only the close is known for a filled day: open, high and low repeat it, the volume counts as unknown.
+
+## Round 2026-12-30 09:21 UTC (scheduled; new listings whose basis was unknown)
+- Health: no failed run in either repository, no other round running.
+- Item (financial correctness): 14 industrial companies had mode `unknown`, so no year-on-year growth, no last twelve months and in part no P/E of their own. For ten, all new listings, a second interim report
+  settles it: the same 2025/12 balance sheet beside two reports grows by exactly the CPI (1.0557 from the half year to nine months) or not at all. Restating: AAGYO BETAE GENKM LXGYO MARMR MCARD SVGYO; not restating:
+  EKDMR KARCL MASFN (`statement_basis.interim_pair`). `kap-statements.py` asks for these reports by itself from now on (`undecided`).
+- For the three, İş Yatırım's own rescaling is judged instead of assumed (`nominal_years`): EKDMR's 2025 was multiplied by 1.2432, KARCL's and MASFN's were not.
+- Check: own P/E equals the source's at AAGYO 5.9, BETAE 34.7, MCARD 13.0, MASFN 6.7. EKDMR 11.8 against 9.8: the source adds a 2025 profit in 2026/9 money to months that are not restated.
+- Still unknown: BKRGY (one report so far), BALSU, MARTI, MRGYO (another financial year).
+- dogrulayici: figures confirmed by its own arithmetic; two faults that would have shown with the 2026/12 reports fixed before the release (two interim reports now decide before the table's columns, KARCL and MASFN;
+  EKDMR's 2025 keeps its factor), `as_known` keeps `k` and `power` beside its periods.
+- The page said the older years of 20 new listings are hidden because they precede inflation accounting; the reason is that the month whose money they are in is not known (`statements.js`).

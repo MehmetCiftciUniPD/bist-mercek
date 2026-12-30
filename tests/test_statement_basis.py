@@ -363,3 +363,57 @@ def test_year_ago_months_come_from_the_newest_report_when_the_table_lacks_them(c
         # Nine months above the whole year (TRHOL): another scope, not used.
         kap['companies']['AAA']['periods'][last] = notice(now, dict(assets=400, revenue=900 * f, netIncome=9 * f))
         assert '2025/9' not in sb.build(history, kap, cpi)['AAA']['periods']
+
+
+@pytest.mark.parametrize('restates', [True, False])
+def test_two_interim_reports_decide_the_basis_of_a_new_listing(cpi, restates):
+    """AAGYO, EKDMR and eight more had no growth, no P/E of their own and no last twelve months (2026-12-30): no year-end notice.
+    The same 2025/12 balance sheet beside two interim reports moves by the CPI or stands still."""
+    names = ['assets', 'parentEquity', 'currentAssets', 'cash', 'priorYearsEarnings', 'periodEarnings', 'revenue', 'netIncome']
+    year = dict(assets=300, parentEquity=150, currentAssets=120, cash=20, priorYearsEarnings=40, periodEarnings=12)
+    half, nine, last = ((cpi.factor('2025/12', p) if restates else 1) for p in ('2026/6', '2026/9', '2026/9'))
+    def filed(up, now, months):
+        return {'v': [now.get(k) for k in names], 'c': [({k: v * up for k, v in year.items()} | months).get(k) for k in names], 'basis': 'Konsolide'}
+    reports = {'2026/6': filed(half, dict(assets=350, revenue=80, netIncome=5), dict(revenue=60, netIncome=4)),
+               '2026/9': filed(nine, dict(assets=400, revenue=160, netIncome=14), dict(revenue=100, netIncome=9))}
+    kap = {'fields': names, 'companies': {'AAA': {'periods': reports}}}
+
+    def built(table_2025, table_2024, periods=reports, cpi=cpi):
+        rows = {'2024/12': {k: v * table_2024 for k, v in dict(assets=200, priorYearsEarnings=30, periodEarnings=10, revenue=90, netIncome=10).items()},
+                '2025/12': {k: v * table_2025 for k, v in (year | dict(revenue=150, netIncome=12)).items()},
+                '2026/6': dict(assets=350, revenue=80, netIncome=5), '2026/9': dict(assets=400, revenue=160, netIncome=14)}
+        if '2026/12' in periods:
+            rows['2026/12'] = dict(assets=450, revenue=220, netIncome=20)
+        record = table(list(rows), **{k: [r.get(k) for r in rows.values()] for k in names})
+        return sb.build({'companies': {'AAA': record}}, {**kap, 'companies': {'AAA': {'periods': periods}}}, cpi)['AAA']
+
+    up, up24 = cpi.factor('2025/12', '2026/9'), cpi.factor('2024/12', '2025/12')
+    r = built(up, up24)
+    at = {p: i for i, p in enumerate(r['periods'])}
+    assert r['mode'] == ('tms29' if restates else 'nominal')
+    assert r['values']['assets'][at['2025/12']] == pytest.approx(300, abs=.01) and r['values']['revenue'][at['2025/12']] == pytest.approx(150, abs=.01)
+    assert sb.trailing(r, 'revenue') == pytest.approx(150 * nine + 160 - 100, abs=.05)
+    if restates:
+        assert r['k'][at['2024/12']] is None                     # the money of the prospectus's older year is not known
+    else:
+        # The table's own rescaling is judged, not assumed: EKDMR's years were multiplied, KARCL's were not.
+        for table_2025, table_2024 in ((up, 1), (1, up24), (1, 1)):
+            x = built(table_2025, table_2024)
+            assert x['values']['revenue'][:1] == [pytest.approx(90, abs=.01)] and x['values']['revenue'][at['2025/12']] == pytest.approx(150, abs=.01)
+        assert '2024/12' not in built(1, 1.1)['periods']         # fits neither: left out
+    assert built(up, up24, {'2026/9': reports['2026/9']})['mode'] == 'unknown'      # one report does not decide
+    # The year-end report of 2026 arrives: the basis stands, and the year before keeps its column (KARCL, EKDMR).
+    later = sb.Cpi({'m': CPI['m'] + ['2026-12'], 'v': CPI['v'] + [101.0]})
+    whole = later.factor('2025/12', '2026/12') if restates else 1
+    annual = {**reports, '2026/12': filed(whole, dict(assets=450, revenue=220, netIncome=20), dict(revenue=150 * whole, netIncome=12 * whole))}
+    for table_2025 in (up,) if restates else (up, 1):
+        x = built(table_2025, up24, annual, later)
+        assert x['mode'] == r['mode'] and x['values']['assets'][x['periods'].index('2025/12')] == pytest.approx(300, abs=.01)
+
+
+def test_two_reports_that_disagree_decide_nothing(cpi):
+    f = cpi.factor('2026/6', '2026/9')
+    pair = lambda *x: {'2026/6': {'c': dict(assets=100, cash=100, inventories=100, receivables=100)}, '2026/9': {'c': dict(zip(('assets', 'cash', 'inventories', 'receivables'), x))}}
+    assert sb.interim_pair(pair(100 * f, 100 * f, 100 * f, 90), cpi) == 'tms29'        # one line reclassified
+    assert sb.interim_pair(pair(100 * f, 100 * f, 100 * f, 100), cpi) is None
+    assert sb.interim_pair(pair(100, 100, 90, 90), cpi) is None

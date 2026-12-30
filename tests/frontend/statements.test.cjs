@@ -53,6 +53,11 @@ const club = { g: 'XI_29', m: 'tms29', fm: 5, p: ['2024/12', '2025/12', '2026/3'
 assert.match(S.note(club, 'real'), /Ağustos 2026 parasına.*2025 yılı Mayıs 2026 sonunda biter, 2026\/3 dönemi Ağustos 2026 sonunda\./);
 assert.match(S.note(club, 'filed'), /2025 yılı Mayıs 2026 sonunda biter/);
 assert.ok(!/Mali yıl/.test(S.note(h, 'real')));
+// A new listing's older years are hidden for another reason than the years before inflation accounting (AAGYO).
+const listed = { g: 'XI_29', m: 'tms29', p: ['2022/12', '2024/12', '2025/12', '2026/9'], k: [null, null, 1.2432, 1], v: { assets: [1, 2, 3, 4] } };
+assert.match(S.note(listed, 'real'), /Halka arz öncesi/);
+assert.ok(!/önceki yıllar gösterilmez/.test(S.note(listed, 'real')) && !/2023 raporundaki/.test(S.note(listed, 'filed')));
+assert.match(S.note({ ...listed, p: ['2021/12', '2022/12', '2025/12', '2026/9'], k: [null, 1.9, 1.2432, 1] }, 'real'), /önceki yıllar gösterilmez/);
 // An empty P/E has a reason; a P/E or an unknown reason gives none.
 assert.equal(S.peWhy({ pe: null, peWhy: 'zarar' }).text, 'zarar');
 assert.match(S.peWhy({ pe: null, peWhy: 'para' }).title, /parasıyla/); assert.match(S.peWhy({ peWhy: 'donem' }).title, /aynı dönem/);

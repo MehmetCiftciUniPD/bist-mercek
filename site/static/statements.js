@@ -49,8 +49,12 @@
     if (h.m === 'nominal') return h.g === 'XI_29'
       ? 'Bu şirket enflasyon muhasebesi (TMS 29) uygulamıyor; tutarlar nominal TL, büyüme oranları enflasyonu içerir.'
       : 'Tutarlar nominal TL; büyüme oranları enflasyonu içerir.';
-    if (mode === 'real') return `Bütün dönemler TÜFE ile ${h.fm ? realMonth(h.p[h.p.length - 1], h.fm) : f(h.p[h.p.length - 1]).split(' ')[0]} parasına getirildi; doğrudan kıyaslanabilir.${h.k.some(k => k === null) ? ' Enflasyon muhasebesinden önceki yıllar gösterilmez.' : ''}`;
-    return `Tutarlar her dönemin kendi raporunda yayımlandığı gibidir${h.p.includes('2022/12') ? '; 2022 sütunu 2023 raporundaki düzeltilmiş tutardır' : ''}. Enflasyon nedeniyle dönemler arası artış gerçek büyüme değildir.`;
+    // A new listing's prospectus years: inflation-adjusted, but the month whose money they are in is not stated in our sources.
+    const prospectus = (h.k || []).some((k, i) => k === null && h.p[i] >= '2023/12');
+    const hidden = prospectus ? ' Halka arz öncesi eski yılların hangi ayın parasıyla yazıldığı bilinmediği için bu görünümde yer almazlar.'
+      : ' Enflasyon muhasebesinden önceki yıllar gösterilmez.';
+    if (mode === 'real') return `Bütün dönemler TÜFE ile ${h.fm ? realMonth(h.p[h.p.length - 1], h.fm) : f(h.p[h.p.length - 1]).split(' ')[0]} parasına getirildi; doğrudan kıyaslanabilir.${h.k.some(k => k === null) ? hidden : ''}`;
+    return `Tutarlar her dönemin kendi raporunda yayımlandığı gibidir${h.p.includes('2022/12') && !prospectus ? '; 2022 sütunu 2023 raporundaki düzeltilmiş tutardır' : ''}. Enflasyon nedeniyle dönemler arası artış gerçek büyüme değildir.${prospectus ? ' Halka arz öncesi eski yılların hangi ayın parasıyla yazıldığı bilinmiyor.' : ''}`;
   }
   /** Twelve months to the newest period in its money: the period, plus last year, less the same period a year ago. */
   function trailing(h, field) {

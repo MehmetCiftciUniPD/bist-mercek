@@ -67,3 +67,6 @@ def test_most_useful_first(ks):
     # The table lacks the same months a year earlier: the notice's comparative is wanted.
     history['A']['periods'] = ['2025/12', '2026/9']
     assert ('A', '2026/9') in [j[:2] for j in ks.wanted(registry, universe, history, set())]
+    # A company not known to restate: its interim reports of the newest year decide it.
+    undecided = [j[:2] for j in ks.wanted(registry, universe, {**history, 'N': {'group': 'XI_29', 'periods': ['2026/6', '2026/9']}}, set(), {'N'})]
+    assert all(p.startswith('2026') for c, p in undecided if c == 'N') and ('N', '2026/9') in undecided

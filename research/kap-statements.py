@@ -153,8 +153,9 @@ def fetch(index):
             time.sleep(3 * (attempt + 1))
 
 
-def wanted(registry, universe, history, differing):
-    """[(code, period, [notice index, …])] still useful, most useful first."""
+def wanted(registry, universe, history, differing, undecided=()):
+    """[(code, period, [notice index, …])] still useful, most useful first. `undecided`: companies not known to restate or not;
+    two interim reports of one year decide it (statement_basis.interim_pair)."""
     primary = {}
     for issuer in universe:
         code = next((c for c in issuer['codes'] if c in history), None)
@@ -183,6 +184,8 @@ def wanted(registry, universe, history, differing):
             rank = 1
         elif period == history[code]['periods'][-1] and year_before(period) not in history[code]['periods']:
             rank = 1        # İş Yatırım's table was read without the year-ago months: the notice's own comparative stands in for them
+        elif code in undecided and period[:4] == history[code]['periods'][-1][:4]:
+            rank = 1
         else:
             continue
         if period in history[code]['periods']:
@@ -206,7 +209,7 @@ def fill(field, limit, workers):
             column = r['original'].get(p) if p in r['original'] else {f: v[r['periods'].index(p)] for f, v in r['values'].items()} if p in r['periods'] else None
             lifted = (r.get('yearLifted') or {}).get('to') == p       # its year-ago column is this notice's comparative
             before = statement_basis.year_before(p)
-            if lifted and before in r['periods'] and (r['values'].get(field) or [None] * len(r['periods']))[r['periods'].index(before)] is None:
+            if (lifted or before in r.get('comparative', [])) and before in r['periods'] and (r['values'].get(field) or [None] * len(r['periods']))[r['periods'].index(before)] is None:
                 column = {'comparative': True}
             if column and column.get(field) is None and len(n['v']) <= at:
                 jobs.append((code, p, n))
@@ -241,7 +244,10 @@ def main():
     differing = {c for c, v in load('validation-report.json')['companies'].items() if v.get('crossSource') == 'differ'}
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     companies, failed = old.get('companies', {}), old.get('unreadable', {})
-    jobs = [j for j in wanted(registry, load('kap-universe.json')['companies'], history, differing)
+    import statement_basis
+    # A shifted financial year hides the month its labels stand for: two of its reports do not decide.
+    undecided = {c for c, r in statement_basis.load(DATA).items() if r['mode'] == 'unknown' and not registry['companies'].get(c, {}).get('offCalendar')}
+    jobs = [j for j in wanted(registry, load('kap-universe.json')['companies'], history, differing, undecided)
             if j[1] not in companies.get(j[0], {}).get('periods', {}) and f'{j[0]}:{j[1]}' not in failed
             and (not args.codes or j[0] in args.codes.split(',')) and (not args.periods or j[1] in args.periods.split(','))]
     batch, count = [], 0

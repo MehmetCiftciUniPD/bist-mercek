@@ -224,6 +224,7 @@ def core_operating(values):
 
 
 MODE_LINES = ('assets', 'equity', 'currentAssets', 'revenue', 'grossProfit', 'netIncome', 'adminExpense')
+PAIR_LINES = ('assets', 'parentEquity', 'currentAssets', 'currentLiabilities', 'cash', 'receivables', 'inventories')
 
 
 def own_comparatives(notices, cpi):
@@ -243,6 +244,49 @@ def own_comparatives(notices, cpi):
         if still >= 3 and not moved:
             return 'nominal'
     return None
+
+
+def interim_pair(notices, cpi):
+    """'tms29', 'nominal' or None from the same year-end shown beside two interim reports of one year.
+
+    A new listing has no year-end notice, but each interim report carries the last year-end again: in the report's own money
+    where the company restates (AAGYO's 2025/12 grew by exactly the CPI from the half year to nine months), unchanged where
+    it does not (EKDMR, KARCL). Three balance sheet lines must agree and none may say the opposite."""
+    interim = sorted((p for p in notices if not p.endswith('/12') and notices[p].get('c')), key=key)
+    for early, late in reversed(list(zip(interim, interim[1:]))):
+        f = cpi.factor(early, late)
+        if early[:4] != late[:4] or not f or f < 1.03:
+            continue
+        a, b = notices[early]['c'], notices[late]['c']
+        ratios = [b[k] / a[k] for k in PAIR_LINES if a.get(k) and b.get(k)]
+        moved, still = (sum(near(x, target) for x in ratios) for target in (f, 1.0))
+        if moved >= 3 and not still:
+            return 'tms29'
+        if still >= 3 and not moved:
+            return 'nominal'
+    return None
+
+
+def nominal_years(raw, notices, cpi):
+    """The last two year-ends of a new listing that does not restate, as the company filed them: {period: column or None}.
+
+    İş Yatırım multiplies them by the CPI at some of these companies all the same (EKDMR) and leaves them alone at others
+    (KARCL, MASFN). 2025/12 is judged by the comparative of the newest report, whose balance sheet is used; 2024/12 by the
+    retained earnings, which in 2025 are those of 2024 plus the profit of 2024. A column that fits neither is None."""
+    report = max((p for p in notices if p.startswith('2026') and notices[p].get('c', {}).get('assets')), key=key, default=None)
+    if not report:
+        return {}
+    shown, year, older, out = notices[report]['c'], raw.get('2025/12'), raw.get('2024/12'), {}
+    if year:
+        reports = sorted({p for p in (*notices, *raw) if p.startswith('2026')}, key=key)       # which one the table was multiplied to
+        factor = next((x for x in (1.0, *(cpi.factor('2025/12', p) for p in reports)) if x and near(year.get('assets'), shown['assets'] * x)
+                       and near(year.get('periodEarnings'), (shown.get('periodEarnings') or 0) * x)), None)
+        out['2025/12'] = {**scale(year, factor), **{k: v for k, v in shown.items() if k in STOCKS}} if factor else None
+    if older:
+        kept, carried = (older.get('priorYearsEarnings') or 0) + (older.get('periodEarnings') or 0), shown.get('priorYearsEarnings')
+        factor = next((x for x in (1.0, cpi.factor('2024/12', '2025/12')) if x and carried and near(kept, carried * x)), None)
+        out['2024/12'] = scale(older, factor) if factor else None
+    return out
 
 
 def fiscal_shift(notices, cpi):
@@ -266,7 +310,8 @@ def detect_mode(raw, notices, cpi, filed_year_end=None):
     """Does this company restate prior periods? From the comparatives in its own notices, else unknown.
     `filed_year_end`: 2025/12 total assets as first filed (KAP summary), for a company whose only readable
     notice is an interim one (new listings): the balance sheet beside it is the restated year-end or the filed one."""
-    own = own_comparatives(notices, cpi)
+    # Both rest on the company's own reports alone; the table's columns, judged below, are not always multiplied (KARCL).
+    own = own_comparatives(notices, cpi) or interim_pair(notices, cpi)
     if own:
         return own
     for period in sorted((p for p in notices if p.endswith('/12') and p > FIRST_RESTATED), key=key, reverse=True):
@@ -358,7 +403,13 @@ def industrial(raw, notices, cpi, off_calendar, late, filed_year_end=None, lifte
         off_calendar = not any(near(seen, cpi.factor('2025/12', p), 0.001) for p in ('2026/3', '2026/6', '2026/9'))
     mode = 'unknown' if off_calendar else detect_mode(raw, notices, cpi, filed_year_end)
     cols, power, source = {}, {}, {}
+    new = '2025/12' not in notices and interim_pair(notices, cpi) == mode      # a new listing, judged by its interim reports
+    years = nominal_years(raw, notices, cpi) if new and mode == 'nominal' else {}
     for p, table in raw.items():
+        if p in years:
+            if years[p]:
+                cols[p], power[p] = years[p], p
+            continue
         filed = notices.get(p, {}).get('v')
         f = None if off_calendar else cpi.factor(p, '2025/12' if p == '2024/12' else '2026/9')
         # Which factor sits in the table's column? Only the two year-ends it rescales itself.
@@ -396,6 +447,11 @@ def industrial(raw, notices, cpi, off_calendar, late, filed_year_end=None, lifte
                 power[p] = None
                 if not notices.get(p) and p == '2021/12':
                     cols[p] = {k: v for k, v in cols[p].items() if k not in STOCKS}
+        if new:                                    # the money of a prospectus's older years is not known (as in `lifted`)
+            for p in cols:
+                if key(p) < key('2025/12') and p.endswith('/12') and not notices.get(p):
+                    cols[p], power[p] = dict(raw[p]), None
+                    source.pop(p, None)
     # The newest report is a half year or a first quarter (or a new listing's nine months) and the table was read without the
     # same months a year earlier: 20 companies had no last twelve months for that (2026-12-30). The notice has them.
     last = max(cols, key=key)
@@ -503,7 +559,7 @@ def as_known(records):
     A column taken from a later report's comparative was not known in its own time, and holds no balance sheet."""
     out = {}
     for code, r in records.items():
-        keep, cols = [], {f: [] for f in r['values']}
+        keep, at, cols = [], [], {f: [] for f in r['values']}
         part = r.get('classShare') or 1
         for i, p in enumerate(r['periods']):
             if r['mode'] == 'tms29' and p == '2022/12':
@@ -516,10 +572,11 @@ def as_known(records):
             if p in r.get('comparative', ()):
                 continue
             keep.append(p)
+            at.append(i)
             for f in cols:
                 v = column.get(f)
                 cols[f].append(v * part if v is not None and part != 1 else v)
-        out[code] = {**r, 'periods': keep, 'values': cols}
+        out[code] = {**r, 'periods': keep, 'values': cols, **{x: [r[x][i] for i in at] for x in ('k', 'power') if x in r}}
     return out
 
 
