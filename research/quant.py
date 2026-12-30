@@ -181,7 +181,10 @@ def statements(hist):
         rows = []
         for i, period in enumerate(h['periods']):
             avail = AVAILABILITY(code, period)   # first KAP publication + 1 day; estimate before Sep 2021
-            rows.append((avail, period, {k: v[i] for k, v in h['values'].items() if i < len(v)}))
+            values = {k: v[i] for k, v in h['values'].items() if i < len(v)}
+            if period == h.get('yearMoved'):
+                values['lastOldYear'] = True     # the next year-end is 18 months later (BALSU): no pair of years
+            rows.append((avail, period, values))
         out[code] = sorted(rows)
     return out
 

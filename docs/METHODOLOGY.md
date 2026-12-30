@@ -31,9 +31,11 @@ signal; nothing is estimated silently; results that use estimates say how many.
     and insurers) or `unknown`. It is read from the comparatives in the company's own year-end notices: three of seven lines moved by exactly the CPI prove a
     restatement, three unmoved and none moved the opposite (`own_comparatives`); then total assets in the 2025/12 notice (or the
     2026/9 one for a new listing), never assumed. Issuers with another financial
-    year: the factor in their own reports names the month their year ends (`fiscal_shift`: clubs May, KAYSE April, MERKO June, BORSK
-    March), and every conversion uses those real months. Without that proof (BALSU, MARTI, MRGYO), and for issuers without a
-    readable notice, the mode is `unknown` and there is no year-on-year growth. A new listing without a year-end notice is
+    year: the notice prints the end date above its balance sheet (`end`, `stated_shifts`: clubs May, KAYSE April, MERKO and BALSU June,
+    BORSK, MARTI and MRGYO March), and every conversion uses those real months; where no date was read, the factor in their own reports
+    names the month (`fiscal_shift`). A company that moved its year-end (BALSU, December to June) has 18 months between two labels: the
+    newer report's comparative stands for the year before (`changed_year`, `yearMoved`), older years are not compared, and a back-test
+    keeps the filing of the time. For issuers without a readable notice the mode is `unknown` and there is no year-on-year growth. A new listing without a year-end notice is
     judged by two interim reports of one year (`interim_pair`): the last year-end beside them grows by the CPI or stands still.
     Where it does not restate, the table's own rescaling is judged too (`nominal_years`: the report's comparative for the last
     year, retained earnings for the one before); where it restates, the years before the last one get no k.

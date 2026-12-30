@@ -30,7 +30,7 @@
   /** One sentence on what the figures are. `label` formats a period. */
   function note(h, mode, label) {
     const text = moneyNote(h, mode, label);
-    return text && h.fm ? `${text} Mali yıl takvim yılı değil: ${fiscalEnd(h)}.` : text;
+    return text && h.fm ? `${text} Mali yıl takvim yılı değil: ${fiscalEnd(h)}.${yearMoved(h)}` : text;
   }
   const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
   /** h.fm: months from a period label to the real end of the period (the clubs' 2025/12 ends in May 2026). */
@@ -41,6 +41,10 @@
   function fiscalEnd(h) {
     const year = [...h.p].reverse().find(p => p.endsWith('/12')), last = h.p[h.p.length - 1];
     return `${year.slice(0, 4)} yılı ${realMonth(year, h.fm)} sonunda biter${last === year ? '' : `, ${last} dönemi ${realMonth(last, h.fm)} sonunda`}`;
+  }
+  /** h.ym: the year before a company moved its year-end, read from the next report's comparative (BALSU). */
+  function yearMoved(h) {
+    return h.ym ? ` Şirket hesap yılını değiştirdi; ${h.ym.slice(0, 4)} sütunu ${realMonth(h.ym, h.fm - 11)} – ${realMonth(h.ym, h.fm)} dönemidir (sonraki yılın raporundan).` : '';
   }
   function moneyNote(h, mode, label) {
     const f = label || (x => x);

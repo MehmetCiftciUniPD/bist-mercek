@@ -1975,3 +1975,16 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Filter panel: "Smart money · yukarı yönlü" and "· aşağı yönlü", eight filters each (new break, CHoCH, BOS, sweep, order block, fair value gap, structure, zone); `smcUp` and `smcDisc` keep their keys for saved screens.
   New column "Son kırılım" and column view "Smart money"; the Smart money tab names a sweep. `smc@2` adds age, `held`, `ob`, `fvg`, `sweep`; the list's break age needs no page clock (sessions, counted by smc.py).
 - `smc-study.py` measured the breaks (METHODOLOGY, last section): both directions trailed the market in the week after.
+
+## Round 2026-12-30 12:21 UTC (scheduled; companies whose financial year is not the calendar's)
+- Health: no failed run in either repository, no other round running.
+- Item (financial correctness): BALSU, MARTI and MRGYO had mode `unknown`: no growth, no last twelve months, no P/E of their own. The month a period ends in had been inferred from a restating
+  company's own CPI factor; the notice prints it above the balance sheet. `kap-statements.py` now keeps it (`end`), added to the 116 stored notices of the 23 companies flagged `offCalendar`; no stored figure changed.
+- The dates confirm the seven inferred year-ends (BJKAS FENER GSRAY TSPOR May, KAYSE April, MERKO June, BORSK March). MARTI and MRGYO end in March and do not restate (comparatives equal the earlier filing
+  in five reports in a row). BALSU restates (every line of June 2026 x 1.0557 in its September report) and moved its year-end from December to June: its 2024 column is now July 2024 to June 2025 from
+  the next report, the calendar year stays for back-tests (`changed_year`, `yearMoved`).
+- Check: BALSU's own P/E 18.8 and MRGYO's 0.8 equal the source's; MARTI made a loss of 819 million in twelve months. No factor score and no screen member changed; elsewhere only Greenblatt ranks moved.
+- The page called the year of 13 companies that merely filed late "not the calendar's" (KARTN, ULUSE, ATEKS, ...): corrected (`calendarYear`).
+- Still unknown: BKRGY (one report so far).
+- dogrulayici: figures confirmed by its own arithmetic from the notices. Four weak spots for later reports closed: no year-end from an older notice alone, an unread date is asked for again, a period's
+  start is never taken for its end, and the screens do not pair BALSU's two year-ends 18 months apart.

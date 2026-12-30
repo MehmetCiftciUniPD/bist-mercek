@@ -70,3 +70,20 @@ def test_most_useful_first(ks):
     # A company not known to restate: its interim reports of the newest year decide it.
     undecided = [j[:2] for j in ks.wanted(registry, universe, {**history, 'N': {'group': 'XI_29', 'periods': ['2026/6', '2026/9']}}, set(), {'N'})]
     assert all(p.startswith('2026') for c, p in undecided if c == 'N') and ('N', '2026/9') in undecided
+
+
+def test_the_real_end_of_the_period_is_read(ks):
+    """MARTI's 2025/12 ends in March 2026: the notice says so above its balance sheet."""
+    heading = '<th>Cari Dönem</th><th>31.03.2026</th><th>Önceki Dönem</th><th>31.03.2025</th>'.replace('<', '\\u003c').replace('>', '\\u003e')
+    assert ks.period_end(heading + page()) == '2026-03'
+    assert ks.period_end(page()) is None and ks.period_end('Cari Dönem 01.04.2025 - 31.03.2026') is None   # a period, not a balance sheet date
+
+
+def test_year_ends_are_added_to_stored_notices_without_changing_them(ks, monkeypatch):
+    stored = lambda assets: {'v': [assets, *[None] * (len(ks.FIELDS) - 1)], 'c': [], 'notice': '1'}
+    companies = {'AAA': {'periods': {'2025/12': stored(153415.21), '2026/6': stored(1.0)}}, 'BBB': {'periods': {'2025/12': stored(153415.21)}}}
+    monkeypatch.setattr(ks, 'fetch', lambda index: ('Cari Dönem 31.03.2026 ' + page()).encode())
+    before = {**companies['AAA']['periods']['2025/12']}
+    assert ks.add_ends(companies, {'companies': {'AAA': {'offCalendar': True}, 'BBB': {'offCalendar': False}}}, 10, 1) == (1, 1)
+    assert companies['AAA']['periods']['2025/12'] == {**before, 'end': '2026-03'}
+    assert 'end' not in companies['AAA']['periods']['2026/6'] and 'end' not in companies['BBB']['periods']['2025/12']   # another balance sheet; calendar year

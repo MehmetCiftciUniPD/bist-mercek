@@ -62,13 +62,20 @@ class Cpi:
 
 
 class Shifted(Cpi):
-    """The CPI for a company whose financial year ends `months` after its period labels say."""
-    def __init__(self, cpi, months):
-        self.v, self.months = cpi.v, months
+    """The CPI for a company whose financial year ends `months` after its period labels say.
+
+    `stated`: {period: months} where the notices give the date themselves (`stated_shifts`); a period without a notice has
+    the shift of the first notice after it, because a company may change its year (BALSU: December until 2024, then June)."""
+    def __init__(self, cpi, months, stated=None):
+        self.v, self.months, self.stated = cpi.v, months, stated or {}
+
+    def shift(self, period):
+        after = [p for p in self.stated if key(p) >= key(period)]
+        return self.stated[min(after, key=key)] if after else self.months
 
     def real_month(self, period):
         y, m = key(period)
-        n = y * 12 + m - 1 + self.months
+        n = y * 12 + m - 1 + self.shift(period)
         return f'{n // 12}-{n % 12 + 1:02d}'
 
     def factor(self, a, b):
@@ -243,6 +250,18 @@ def own_comparatives(notices, cpi):
             return 'tms29'
         if still >= 3 and not moved:
             return 'nominal'
+    # The same question asked of the year-end beside an interim report (BALSU's June 2026 in its September report: x 1.0557).
+    for period in sorted((p for p in notices if not p.endswith('/12') and p > FIRST_RESTATED), key=key, reverse=True):
+        before = f'{int(period[:4]) - 1}/12'
+        f, shown, filed = cpi.factor(before, period), notices[period].get('c', {}), notices.get(before, {}).get('v', {})
+        if not f or f < 1.03:
+            continue
+        ratios = [shown[k] / filed[k] for k in PAIR_LINES if shown.get(k) and filed.get(k)]
+        moved, still = (sum(near(x, target) for x in ratios) for target in (f, 1.0))
+        if moved >= 3 and not still:
+            return 'tms29'
+        if still >= 3 and not moved:
+            return 'nominal'
     return None
 
 
@@ -304,6 +323,36 @@ def fiscal_shift(notices, cpi):
         if found:
             fits, reports = found if fits is None else fits & found, reports + 1
     return next(iter(fits)) if reports >= 2 and len(fits) == 1 else None
+
+
+def stated_shifts(notices):
+    """{period: months between its label and the end date the notice prints above the balance sheet} (kap-statements.py).
+    {} without the newest notice's date: an older one does not say how the year ends now (BALSU's 2024/12 is a calendar year)."""
+    out = {}
+    if not notices or not notices[max(notices, key=key)].get('end'):
+        return out
+    for p, n in notices.items():
+        if n.get('end'):
+            (y, m), (a, b) = key(p), map(int, n['end'].split('-'))
+            out[p] = (a - y) * 12 + b - m
+    return out
+
+
+def changed_year(raw, notices, cpi, money):
+    """A company that moved its financial year: the last calendar year stands beside a year that ends elsewhere.
+
+    BALSU's 2024/12 ends in December 2024 and its 2025/12 in June 2026: 18 months, no year-on-year. The newer report's own
+    comparative (July 2024 to June 2025) is the year before. Returns (label, that year in its own money) or None. Only for
+    a company whose own reports say whether it restates."""
+    for year in sorted((p for p in notices if p.endswith('/12') and p in money.stated), key=key, reverse=True):
+        before, shown = year_before(year), notices[year].get('c', {})
+        if before not in raw or money.shift(before) == money.shift(year):
+            continue
+        mode = own_comparatives(notices, money)
+        f = 1 if mode == 'nominal' else Shifted(cpi, money.shift(year)).factor(before, year)
+        if mode and f and shown.get('assets') and _num(shown.get('netIncome')):
+            return before, scale(shown, f)
+    return None
 
 
 def detect_mode(raw, notices, cpi, filed_year_end=None):
@@ -481,7 +530,7 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         wrong_unit = correct_units(raw, notices)
         wrong_income = correct_income(raw, notices) if record['group'] == 'XI_29' else []
         warnings = list(record.get('warnings') or [])
-        entry, money = {**record}, cpi
+        entry, money, own_filing = {**record}, cpi, {}
         if wrong_income:
             entry['incomeFixed'] = wrong_income
         if wrong_unit:
@@ -505,15 +554,35 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
                 mode, cols, power, source = 'unknown', raw, {p: p for p in raw}, {}
         elif record['group'] == 'XI_29':
             lifted = None if code in off else lift_year(raw, notices, cpi)
-            months = fiscal_shift(notices, cpi) if code in off and notices.get('2025/12') and notices.get('2024/12') else None
-            if months:                             # its own months from here on, in place of the labels'
-                money, entry['fiscalShift'] = Shifted(cpi, months), months
+            stated = stated_shifts(notices) if code in off else {}
+            months = stated[max(stated, key=key)] if stated else \
+                fiscal_shift(notices, cpi) if code in off and notices.get('2025/12') and notices.get('2024/12') else None
+            if months or any(stated.values()):     # its own months from here on, in place of the labels'
+                money = Shifted(cpi, months, stated)
+                if months:
+                    entry['fiscalShift'] = months
+                if moved := changed_year(raw, notices, cpi, money):
+                    entry['yearMoved'], column = moved
+                    own_filing = {entry['yearMoved']: notices.get(entry['yearMoved'], {}).get('v')}
+                    notices = {**notices, entry['yearMoved']: {'v': column, 'c': {}}}
+                    # Everything before that year stays with the old year-end.
+                    money.stated = {**stated, entry['yearMoved']: months, f"{entry['yearMoved'][:4]}/11": stated.get(entry['yearMoved'], 0)}
+            if stated and not months:
+                entry['calendarYear'] = True       # flagged for late filings; its reports end with the calendar's months (KARTN, ULUSE)
             if lifted:
                 entry['yearLifted'] = dict(zip(('from', 'to', 'factor'), lifted))
                 if current_quarter(raw, notices[lifted[1]], lifted[1], cpi):
                     entry['yearLifted']['swapped'] = True   # the page says why there are no last twelve months
-            mode, cols, power, source = industrial(raw, notices, money, code in off and not months, late,
+            mode, cols, power, source = industrial(raw, notices, money, code in off and months is None, late,
                                                    ((summary or {}).get(f'{code}:2026/9') or {}).get('previous', {}).get('assets'), lifted)
+            if isinstance(money, Shifted) and stated:
+                for p in cols:                     # years before the change stand beside no other: as the table has them, not compared
+                    if money.shift(p) != months:
+                        cols[p], power[p] = cols[p] if source.get(p) == 'kap' else dict(raw[p]), None
+                        if source.get(p) != 'kap':
+                            source.pop(p, None)
+                if 'yearMoved' in entry:
+                    source[entry['yearMoved']] = 'comparative'
         else:
             mode, cols, power, source = 'nominal', raw, {p: p for p in raw}, {}
         if any('fcf' in c for c in cols.values()):
@@ -521,6 +590,7 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         if record['group'] == 'XI_29':
             cols = {p: {**c, 'coreOperating': core_operating(c)} for p, c in cols.items()}
             original = {p: first_filing(notices[p]['v'], raw.get(p, {})) for p in ('2022/12',) if p in notices and mode == 'tms29'}
+            original.update({p: first_filing(v, raw.get(p, {})) for p, v in own_filing.items() if v})
             both = total_revenue({**cols, **{('first', p): c for p, c in original.items()}})
             cols, original = {p: both[p] for p in cols}, {p: both['first', p] for p in original}
         else:
@@ -556,27 +626,28 @@ def as_known(records):
     A restating company's 2022/12 is replaced by the original filing, or dropped when that has not been
     read. For an issuer with several listed classes the figures are the quoted class's part, because
     the price and share count in the tests are that class's.
-    A column taken from a later report's comparative was not known in its own time, and holds no balance sheet."""
+    A column taken from a later report's comparative was not known in its own time, and holds no balance sheet; where the
+    company moved its year, the period's own filing takes its place, compared with no other year."""
     out = {}
     for code, r in records.items():
         keep, at, cols = [], [], {f: [] for f in r['values']}
         part = r.get('classShare') or 1
         for i, p in enumerate(r['periods']):
-            if r['mode'] == 'tms29' and p == '2022/12':
+            if r['mode'] == 'tms29' and p == '2022/12' or p in r['original']:
                 own = r['original'].get(p)
                 if not own:
                     continue
                 column = {f: own.get(f) for f in cols}
             else:
                 column = {f: v[i] for f, v in r['values'].items()}
-            if p in r.get('comparative', ()):
+            if p in r.get('comparative', ()) and p not in r['original']:
                 continue
             keep.append(p)
             at.append(i)
             for f in cols:
                 v = column.get(f)
                 cols[f].append(v * part if v is not None and part != 1 else v)
-        out[code] = {**r, 'periods': keep, 'values': cols, **{x: [r[x][i] for i in at] for x in ('k', 'power') if x in r}}
+        out[code] = {**r, 'periods': keep, 'values': cols, **{x: [None if x == 'k' and r['periods'][i] == r.get('yearMoved') else r[x][i] for i in at] for x in ('k', 'power') if x in r}}
     return out
 
 

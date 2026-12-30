@@ -52,7 +52,9 @@ assert.match(S.profitNote(half, String, p => p + ' dönemi'), /2026\/6 dönemi r
 const club = { g: 'XI_29', m: 'tms29', fm: 5, p: ['2024/12', '2025/12', '2026/3'], k: [1.39, 1.05, 1], v: { revenue: [100, 150, 40] } };
 assert.match(S.note(club, 'real'), /Ağustos 2026 parasına.*2025 yılı Mayıs 2026 sonunda biter, 2026\/3 dönemi Ağustos 2026 sonunda\./);
 assert.match(S.note(club, 'filed'), /2025 yılı Mayıs 2026 sonunda biter/);
-assert.ok(!/Mali yıl/.test(S.note(h, 'real')));
+assert.ok(!/Mali yıl/.test(S.note(h, 'real')) && !/değiştirdi/.test(S.note(club, 'filed')));
+assert.match(S.note({ ...club, fm: 6, ym: '2024/12' }, 'filed'), /hesap yılını değiştirdi; 2024 sütunu Temmuz 2024 – Haziran 2025 dönemidir/);
+assert.match(S.note({ ...club, m: 'nominal', fm: 3, k: [1, 1, 1] }, 'filed'), /enflasyon muhasebesi \(TMS 29\) uygulamıyor.*2025 yılı Mart 2026 sonunda biter/);   // MARTI
 // A new listing's older years are hidden for another reason than the years before inflation accounting (AAGYO).
 const listed = { g: 'XI_29', m: 'tms29', p: ['2022/12', '2024/12', '2025/12', '2026/9'], k: [null, null, 1.2432, 1], v: { assets: [1, 2, 3, 4] } };
 assert.match(S.note(listed, 'real'), /Halka arz öncesi/);

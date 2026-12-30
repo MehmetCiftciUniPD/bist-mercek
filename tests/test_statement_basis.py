@@ -1,5 +1,7 @@
 import json
 """Figures as filed, one purchasing power, KAP first. The numbers are real (KAP notices, December 2026)."""
+from datetime import date
+
 import pytest
 
 import statement_basis as sb
@@ -417,3 +419,82 @@ def test_two_reports_that_disagree_decide_nothing(cpi):
     assert sb.interim_pair(pair(100 * f, 100 * f, 100 * f, 90), cpi) == 'tms29'        # one line reclassified
     assert sb.interim_pair(pair(100 * f, 100 * f, 100 * f, 100), cpi) is None
     assert sb.interim_pair(pair(100, 100, 90, 90), cpi) is None
+
+
+@pytest.fixture()
+def curve():
+    months = [f'{y}-{m:02d}' for y in range(2021, 2027) for m in range(1, 13)]
+    return sb.Cpi({'m': months, 'v': [30 * 1.05 ** i * 0.9998 ** (i * i) for i in range(len(months))]})
+
+
+def filed_years(cpi, columns, ends, table_periods, off=True):
+    """build() of a company from {period: (own column, comparative)}; İş Yatırım's table holds the own columns."""
+    names = ['assets', 'parentEquity', 'equity', 'currentAssets', 'cash', 'revenue', 'grossProfit', 'netIncome', 'adminExpense']
+    reports = {p: {'v': [v.get(f) for f in names], 'c': [c.get(f) for f in names], 'basis': 'Konsolide', **({'end': ends[p]} if p in ends else {})}
+               for p, (v, c) in columns.items()}
+    record = table(table_periods, **{f: [columns[p][0].get(f) if p in columns else 7.0 for p in table_periods] for f in names})
+    return sb.build({'companies': {'AAA': record}}, {'fields': names, 'companies': {'AAA': {'periods': reports}}}, cpi,
+                    {'companies': {'AAA': {'offCalendar': off}}})['AAA']
+
+
+FULL = dict(assets=100.0, parentEquity=45.0, equity=50.0, currentAssets=40.0, cash=5.0, revenue=80.0, grossProfit=20.0, netIncome=9.0, adminExpense=-5.0)
+
+
+def test_a_company_with_another_year_that_does_not_restate(curve):
+    """MARTI, MRGYO: the year ends in March, the comparatives are last year's figures to the lira."""
+    half, ago = {**FULL, 'revenue': 50.0, 'netIncome': 4.0}, {'revenue': 40.0, 'netIncome': 3.0}
+    columns = {'2024/12': (FULL, {}), '2025/12': (FULL, FULL), '2026/6': (half, {**FULL, **ago})}
+    ends = {'2024/12': '2025-03', '2025/12': '2026-03', '2026/6': '2026-09'}
+    r = filed_years(curve, columns, ends, list(columns))
+    assert r['mode'] == 'nominal' and r['fiscalShift'] == 3 and set(r['k']) == {1.0} and 'yearMoved' not in r
+    assert sb.trailing(r, 'netIncome') == 9 + 4 - 3
+    assert filed_years(curve, columns, {}, list(columns))['mode'] == 'unknown'                  # no date read, no factor: not known
+
+
+def test_a_company_that_moved_its_year_end(curve):
+    """BALSU: 2024/12 ends in December 2024, 2025/12 in June 2026. The year before is the newer report's comparative."""
+    june = sb.Shifted(curve, 6)
+    up = lambda c, f: {k: v * f for k, v in c.items()}
+    before = {**FULL, 'assets': 150.0, 'revenue': 95.0}                                          # July 2024 to June 2025, in June 2025 money
+    year = {**FULL, 'assets': 300.0, 'revenue': 200.0, 'netIncome': 21.0}
+    g = june.factor('2025/12', '2026/3')
+    first = ({**year, 'revenue': 30.0, 'netIncome': 2.0}, {**up(year, g), 'revenue': 25.0, 'netIncome': 1.0})
+    columns = {'2024/12': (FULL, {}), '2025/12': (year, up(before, june.factor('2024/12', '2025/12'))), '2026/3': first}
+    ends = {'2024/12': '2024-12', '2025/12': '2026-06', '2026/3': '2026-09'}
+    r = filed_years(curve, columns, ends, ['2023/12', '2024/12', '2025/9', '2025/12', '2026/3'])
+    at = {p: i for i, p in enumerate(r['periods'])}
+    assert r['mode'] == 'tms29' and r['fiscalShift'] == 6 and r['yearMoved'] == '2024/12' and '2024/12' not in r['filed']
+    assert r['values']['revenue'][at['2024/12']] == pytest.approx(95, abs=.01) and r['k'][at['2024/12']] == pytest.approx(june.factor('2024/12', '2026/3'), abs=1e-5)
+    assert r['k'][at['2023/12']] is None and r['values']['revenue'][at['2023/12']] == 7.0         # a calendar year: beside no other
+    assert r['k'][at['2025/9']] == pytest.approx(june.factor('2025/9', '2026/3'), abs=1e-5)       # no notice: the shift of the next one
+    assert sb.trailing(r, 'revenue') == pytest.approx(200 * g + 30 - 25, abs=.02)
+    known = sb.as_known({'AAA': r})['AAA']                                                        # in 2025 only the calendar year was public
+    i = known['periods'].index('2024/12')
+    assert known['values']['revenue'][i] == 80.0 and known['k'][i] is None and '2025/3' not in known['periods']
+    part = filed_years(curve, columns, {'2024/12': '2024-12'}, ['2024/12', '2025/12', '2026/3'])      # the newest date not read yet
+    assert part['mode'] == 'unknown' and 'calendarYear' not in part
+    # Nothing shows whether it restates: no year is put together.
+    odd = {**columns, '2026/3': (first[0], up(first[1], 1.3))}
+    r = filed_years(curve, odd, ends, ['2024/12', '2025/12', '2026/3'])
+    assert r['mode'] == 'unknown' and 'yearMoved' not in r and r['values']['revenue'][0] == 80.0
+
+
+def test_stated_year_ends_confirm_the_factor_and_a_calendar_year(curve):
+    club = sb.Shifted(curve, 5)
+    columns = {p: (FULL, {k: v * club.factor(sb.year_before(p), p) for k, v in FULL.items()}) for p in ('2024/12', '2025/12')} | {'2023/12': (FULL, {})}
+    columns = dict(sorted(columns.items()))
+    ends = {'2023/12': '2024-05', '2024/12': '2025-05', '2025/12': '2026-05'}
+    assert filed_years(curve, columns, ends, list(columns)) == filed_years(curve, columns, {}, list(columns))
+    late = {p: (FULL, {k: v * curve.factor(sb.year_before(p), p) for k, v in FULL.items()} if p > '2023/12' else {}) for p in columns}
+    r = filed_years(curve, late, {p: p.replace('/', '-') for p in columns}, list(columns))        # filed late, a calendar year after all
+    assert r['mode'] == 'tms29' and 'fiscalShift' not in r and r['calendarYear'] is True
+
+
+def test_screens_do_not_pair_years_eighteen_months_apart(research):
+    quant, screens = research('quant'), research('screens')
+    values = {'assets': [100.0, 150.0], 'netIncome': [5.0, 9.0], 'ocf': [4.0, 8.0], 'revenue': [80.0, 160.0], 'grossProfit': [20.0, 50.0], 'equity': [50.0, 70.0],
+              'currentAssets': [40.0, 60.0], 'ppe': [30.0, 40.0], 'receivables': [10.0, 20.0], 'depreciation': [3.0, 4.0], 'currentLiabilities': [30.0, 50.0],
+              'noncurrentLiabilities': [20.0, 30.0], 'marketingExpense': [-2.0, -4.0], 'adminExpense': [-5.0, -9.0]}
+    record = {'periods': ['2024/12', '2025/12'], 'values': values}
+    ratios = lambda **more: screens.fundamentals(quant.statements({'BALSU': {**record, **more}})['BALSU'], date(2027, 6, 1), 100.0)
+    assert ratios()['sgi'] == 2.0 and 'sgi' not in ratios(yearMoved='2024/12')

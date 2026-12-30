@@ -293,6 +293,8 @@ def companies():
             if h.get('fiscalShift'):
                 full['fm'] = h['fiscalShift']   # months from a period label to the real end of the period
                 full['ci'] = fiscal_inflation(h, load('tr-macro.json').get('cpi'))
+            if h.get('yearMoved'):
+                full['ym'] = h['yearMoved']     # the year before the company moved its year-end: the next report's comparative
             if h.get('yearLifted'):
                 full['yl'] = h['yearLifted']    # 2025/12 income of a new listing, brought to its balance sheet's money
             source = statement_basis.profit_source(h)
@@ -342,7 +344,7 @@ def companies():
             # Statement period of the data shown vs the latest on KAP, with first publication times.
             per = statement['periods']
             row['fs'] = {'p': statement['normalized'], 'kap': statement['kapLatest'], 'st': statement['status'],
-                         'off': statement.get('offCalendar') or None,
+                         'off': statement.get('offCalendar') and not (h or {}).get('calendarYear') or None,
                          'pub': (per.get(statement['normalized']) or [None])[0], 'kapPub': (per.get(statement['kapLatest']) or [None])[0],
                          'url': registry['notice'].format(per[statement['kapLatest']][1]) if statement['kapLatest'] else None}
         trust = next((confidence[c] for c in codes if c in confidence), None)

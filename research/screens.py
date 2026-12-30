@@ -366,7 +366,7 @@ def fundamentals(rows, when, mcap):
     if not annual:
         return {}
     a = annual[-1]
-    b = annual[-2] if len(annual) > 1 else None
+    b = annual[-2] if len(annual) > 1 and not annual[-2].get('lastOldYear') else None
     latest = known[-1][2]
     out = {}
     ta, ni, cfo = g(a, 'assets'), g(a, 'netIncome'), g(a, 'ocf')

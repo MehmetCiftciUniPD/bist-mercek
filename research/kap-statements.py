@@ -76,6 +76,7 @@ ROW = re.compile(r'<tr class="[a-z]+_role_(\d+)-row-\d+[^"]*"[^>]*>(.*?)(?=<tr c
 NAME = re.compile(r'taxonomy-field-name">\s*([^<|\s]+)')
 CELL = re.compile(r'<td class="taxonomy-context-value[^"]*"[^>]*>(.*?)</td>', re.S)
 TAG = re.compile(r'<[^>]+>')
+END = re.compile(r'Cari Dönem\s+(\d\d)\.(\d\d)\.(\d{4})\b(?!\s*-)')      # heading of the balance sheet's first column
 
 
 def number(text):
@@ -130,6 +131,12 @@ def parse(raw):
         return None   # the balance sheet must close
     return {'basis': 'Konsolide olmayan' if basis and 'lmayan' in basis.group(1) else 'Konsolide' if basis else None,
             'unit': unit, 'v': out[0], 'c': out[1]}
+
+
+def period_end(raw):
+    """'2026-03' from the balance sheet's own heading ("Cari Dönem 31.03.2026"), None when it states no date."""
+    found = END.search(re.sub(r'\s+', ' ', html.unescape(TAG.sub(' ', raw.replace('\\u003c', '<').replace('\\u003e', '>').replace('\\"', '"')))))
+    return f'{found.group(3)}-{found.group(2)}' if found else None
 
 
 def pack(record):
@@ -229,6 +236,26 @@ def fill(field, limit, workers):
     print(f'{field}: {added} bildirime eklendi · bekleyen {len(jobs) - len(batch)}')
 
 
+def add_ends(companies, registry, limit, workers):
+    """Add the month a period really ends in to the stored notices of companies whose financial year is not the calendar's.
+
+    The label does not say it: MARTI's 2025/12 ends in March 2026. Nothing stored changes; a notice whose total assets
+    differ now is left alone. New notices carry it from their first reading."""
+    off = {c for c, r in registry['companies'].items() if r.get('offCalendar')}
+    jobs = [(c, p, n) for c in sorted(off & set(companies)) for p, n in companies[c]['periods'].items() if not n.get('end')]
+    added = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for (code, period, n), raw in zip(jobs[:limit], pool.map(lambda j: fetch(j[2]['notice']), jobs[:limit])):
+            text = raw.decode('utf-8', 'ignore') if raw else ''
+            record, end = parse(text) if text else None, period_end(text)
+            if not end or not record or record['v'].get('assets') != n['v'][FIELDS.index('assets')]:
+                print('dönem sonu okunamadı ya da bilanço farklı:', code, period)
+                continue
+            n['end'] = end
+            added += 1
+    return added, len(jobs) - added
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--limit', type=int, default=60, help='Most notices to read in one run')
@@ -268,7 +295,8 @@ def main():
                 continue
             record = parse(raw.decode('utf-8', 'ignore'))
             if record:
-                found.append({**record, 'notice': index, 'published': registry['notices'][index]['published'],
+                end = period_end(raw.decode('utf-8', 'ignore'))
+                found.append({**record, **({'end': end} if end else {}), 'notice': index, 'published': registry['notices'][index]['published'],
                               'retrieved': now, 'hash': hashlib.sha256(raw).hexdigest()[:16]})
         return code, period, choose(found), missing
 
@@ -280,6 +308,9 @@ def main():
                 added += 1
             elif not missing:   # read, but no table we can use: do not ask again
                 failed[f'{code}:{period}'] = {'at': now, 'why': 'okunabilir TL tablosu yok ya da bilanço tutmuyor'}
+    ends, waiting = add_ends(companies, registry, max(0, args.limit - count), args.workers)
+    if ends or waiting:
+        print(f'dönem sonu: {ends} bildirime eklendi · bekleyen {waiting}')
     for c in companies.values():
         c['periods'] = dict(sorted(c['periods'].items(), key=lambda x: tuple(map(int, x[0].split('/')))))
     total = sum(len(c['periods']) for c in companies.values())
