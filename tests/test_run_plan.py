@@ -19,12 +19,12 @@ def write(data, name, doc):
 
 
 def test_last_slot_respects_weekdays():
-    # Tuesday 2026-12-08 13:28 UTC: Monday's 16:40, today's 02:23, last Saturday's 05:07
+    # Tuesday 2026-12-08 13:28 UTC: Monday's 16:20, today's 02:23, last Saturday's 05:07
     now = at('2026-12-08T13:28:00')
-    assert rp.last_slot(now, *rp.SLOTS['close']) == at('2026-12-07T16:40:00')
+    assert rp.last_slot(now, *rp.SLOTS['close']) == at('2026-12-07T16:20:00')
     assert rp.last_slot(now, *rp.SLOTS['night']) == at('2026-12-08T02:23:00')
     assert rp.last_slot(now, *rp.SLOTS['saturday']) == at('2026-12-05T05:07:00')
-    assert rp.last_slot(at('2026-12-07T08:00:00'), *rp.SLOTS['close']) == at('2026-12-04T16:40:00')   # Monday morning
+    assert rp.last_slot(at('2026-12-07T08:00:00'), *rp.SLOTS['close']) == at('2026-12-04T16:20:00')   # Monday morning
 
 
 def test_a_missed_duty_is_taken_by_the_next_run(tmp_path):
@@ -34,7 +34,7 @@ def test_a_missed_duty_is_taken_by_the_next_run(tmp_path):
     write(tmp_path, 'price-history.json', {'generatedAt': '2026-12-05T17:15+03:00'})
     write(tmp_path, 'health.json', {'generatedAt': '2026-12-08T16:49+03:00'})
     assert rp.plan('schedule', at('2026-12-08T15:00:00'), tmp_path) == ['night']
-    assert rp.plan('schedule', at('2026-12-08T19:00:00'), tmp_path) == ['close', 'night']   # after today's 16:40
+    assert rp.plan('schedule', at('2026-12-08T19:00:00'), tmp_path) == ['close', 'night']   # after today's 16:20
     assert rp.plan('workflow_dispatch', at('2026-12-08T15:00:00'), tmp_path) == sorted(rp.SLOTS)
 
 
@@ -92,7 +92,7 @@ def test_unmark_puts_the_close_back_after_a_failed_price_step(tmp_path):
 def test_unmark_stops_after_the_retry_window(tmp_path):
     rp.mark(['close'], at('2026-12-11T18:24:00'), tmp_path)
     rp.mark(['close'], at('2026-12-14T17:43:00'), tmp_path)
-    assert rp.unmark(['close'], at('2026-12-15T05:00:00'), tmp_path) == []           # 12 h 20 min after 16:40
+    assert rp.unmark(['close'], at('2026-12-15T05:00:00'), tmp_path) == []           # 12 h 40 min after 16:20
     assert json.loads((tmp_path / 'run-plan.json').read_text())['lastRun']['close'] == '2026-12-14T17:43:00+00:00'
     assert rp.unmark(['close'], at('2026-12-14T17:53:00'), tmp_path / 'missing') == []   # no file: nothing to do
 
@@ -110,3 +110,10 @@ def test_unmark_after_a_rerun_does_nothing(tmp_path):
     rp.mark(['close'], at('2026-12-14T17:43:00'), tmp_path)
     rp.mark(['close'], at('2026-12-14T18:30:00'), tmp_path)
     assert rp.unmark(['close'], at('2026-12-14T18:40:00'), tmp_path) == []
+
+
+def test_a_trigger_soon_after_the_table_changes_takes_the_close(tmp_path):
+    # 2026-12-30: a trigger ran at 16:29 UTC, the slot was 16:40, and no other came for hours.
+    rp.mark(['close', 'noon', 'night', 'saturday'], at('2026-12-30T09:37:00'), tmp_path)
+    assert rp.plan('schedule', at('2026-12-30T16:29:00'), tmp_path) == ['close']
+    assert rp.plan('schedule', at('2026-12-30T16:10:00'), tmp_path) == []

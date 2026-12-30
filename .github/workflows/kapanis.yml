@@ -1,7 +1,7 @@
 name: Kapanış sonrası Smart Money
 
 # The day's close and Smart Money reading about half an hour after the Istanbul close (18:00-18:10), the owner's request of
-# 2026-12-30. The full close run (analyses.yml, 16:40 UTC) follows as before with everything else and reads both again.
+# 2026-12-30. The full close run (analyses.yml, 16:20 UTC) follows as before with everything else and reads both again.
 # GitHub starts scheduled runs 10-90 minutes late, so the triggers lie well before the close and the first job waits
 # (research/close_run.py: from 18:32 until the day's closes are there, 19:50 at the latest).
 on:

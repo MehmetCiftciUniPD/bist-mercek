@@ -6,7 +6,8 @@ So the workflow has extra triggers, and no trigger means a fixed job any more: e
 script what is due and does only that. A duty is due when its slot has passed since it last ran:
 
   night     02:23 UTC every day        AI analyses, SPK bulletins, daily summary
-  close     16:40 UTC Monday-Friday    Smart Money after the close, daily summary
+  close     16:20 UTC Monday-Friday    official closes, Smart Money, daily summary (16:40 until 2026-12-30: that evening the
+                                       only trigger for hours came at 16:29 and found nothing due; the table is new by 19:13 Istanbul)
   saturday  05:07 UTC Saturday         five-year price history, full indicator lab, SPK bulletins
   noon      08:37 UTC Monday-Friday    brokers' morning reports (the common steps only)
 
@@ -34,7 +35,7 @@ FILE = 'run-plan.json'
 # duty: (hour, minute, weekdays with Monday = 0), UTC, as the cron lines of analyses.yml
 SLOTS = {
     'night': (2, 23, range(7)),
-    'close': (16, 40, range(5)),
+    'close': (16, 20, range(5)),
     'saturday': (5, 7, (5,)),
     'noon': (8, 37, range(5)),
 }

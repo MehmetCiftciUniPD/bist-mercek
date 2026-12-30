@@ -99,10 +99,11 @@ year's interim - last year's, each in today's money) by market value plus the ou
 interim of last year the newest full year is used, or the interim stretched to a year (`stretched`); the page names the period. Where disposals exceed purchases there is no yield (`assetSales`): only the net is published.
 A KAP notice whose stated currency unit contradicts its figures is corrected against İş Yatırım's total assets (`correct_units`, five notices).
 
-**Year-ends filed again.** When a company files a year-end a second time (from 2024 on), today's ratios use the last correction of the same scope
+**Year-ends filed again.** When a company files a year-end a second time (all stored year-ends, 2021 on), today's ratios use the last correction of the same scope
 (consolidated or standalone); the page names the notice. Back-tests use the first filing until the day after the correction was published. A company
 whose newest report exists in the standalone scope alone is compared with its standalone year. Checked on 2026-12-30 for 2024: the next report's comparative column
-shows the later notice's figures, not the first's (CASA, DUNYH, MMCAS, MRSHL, TUKAS, YESIL); MRGYO and RYSAS restated them once more. Earlier year-ends are as first filed.
+shows the later notice's figures, not the first's (CASA, DUNYH, MMCAS, MRSHL, TUKAS, YESIL); MRGYO and RYSAS restated them once more. For 2021-2023
+(22 corrections) the next report never supports the first notice alone, and supports nearly every line of the later one for ADGYO, TEHOL, TRCAS, DARDL and YESIL.
 
 ## 2. Point in time
 

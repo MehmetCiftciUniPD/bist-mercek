@@ -205,7 +205,7 @@ def choose(candidates):
     return min(candidates, key=lambda r: (r['basis'] != 'Konsolide', r['published'], r['notice'])) if candidates else None
 
 
-REVISED_SINCE = '2024/12'      # year-ends whose other notices are read too: the newest and the one it is compared with
+REVISED_SINCE = '2021/12'      # year-ends whose other notices are read too: all the site shows with KAP figures
 
 
 def unread(jobs, companies):
@@ -358,7 +358,7 @@ def main():
                              coverage={'companies': len(companies), 'periods': total, 'unreadable': len(failed), 'waiting': len(jobs) - len(batch)},
                              validation='passed' if companies else 'failed', methodology='kap-statements@1',
                              limitations=['Yalnızca sanayi ve ticaret şablonu (Seri XI No:29); banka ve sigortalar kapsam dışı.',
-                                          'Aynı dönem için birden çok bildirim varsa konsolide ve ilk yayımlanan saklanır; 2024 sonrasındaki yıl sonlarının öteki bildirimleri yanında durur (later) ve bugünkü hesaplar düzeltilmiş olanı kullanır.'])
+                                          'Aynı dönem için birden çok bildirim varsa konsolide ve ilk yayımlanan saklanır; yıl sonlarının öteki bildirimleri yanında durur (later) ve bugünkü hesaplar düzeltilmiş olanı kullanır.'])
     OUT.write_text(json.dumps({**meta, 'updatedAt': now, 'unit': 'Milyon TL', 'notice': NOTICE, 'fields': FIELDS,
                                'companies': dict(sorted(companies.items())), 'unreadable': dict(sorted(failed.items()))},
                               ensure_ascii=False, separators=(',', ':')) + '\n')

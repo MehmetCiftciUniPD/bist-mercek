@@ -5,8 +5,9 @@ name: Günlük analiz ve site yayını
 on:
   schedule:
     - cron: '23 2 * * *'
-    # Weekdays after the Istanbul close (19:40): prices, scorecard and site only.
-    - cron: '40 16 * * 1-5'
+    # Weekdays after the Istanbul close (19:20; İş Yatırım's table is new by then), and once more in case GitHub drops it.
+    - cron: '20 16 * * 1-5'
+    - cron: '55 16 * * 1-5'
     # Saturdays: five-year weekly price history.
     - cron: '7 5 * * 6'
     # Weekdays around noon Istanbul: brokers' morning reports (runs start 45-60 min late).
@@ -107,7 +108,7 @@ jobs:
         run: python research/prices.py && python research/scorecard.py
       - name: Kapanış fiyatı alınamadı, görevi sonraki tetiklemeye bırak
         # The close duty was marked when the run started; without this the day's close is lost until the next
-        # weekday (2026-12-14). run_plan.py unmark only acts within 12 h of the 16:40 UTC slot.
+        # weekday (2026-12-14). run_plan.py unmark only acts within 12 h of the 16:20 UTC slot.
         if: steps.prices.outcome == 'failure' && needs.plan.outputs.close == 'true'
         continue-on-error: true
         shell: bash
@@ -208,7 +209,7 @@ jobs:
           exit $rc
       - name: Markov yön araştırması (BIST ve ABD)
         # Every BIST stock (daily cache) and the S&P 500 + Nasdaq universe (Yahoo): about 40 minutes in CI, so only on the
-        # duties that follow a completed session. Night (02:23 UTC) sees both markets' last close; close (16:40) BIST's.
+        # duties that follow a completed session. Night (02:23 UTC) sees both markets' last close; close (16:20) BIST's.
         if: needs.plan.outputs.night == 'true' || needs.plan.outputs.close == 'true' || hashFiles('data/madp.json') == ''
         continue-on-error: true
         timeout-minutes: 60

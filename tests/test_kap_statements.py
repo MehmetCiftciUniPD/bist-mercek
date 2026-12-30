@@ -92,8 +92,8 @@ def test_year_ends_are_added_to_stored_notices_without_changing_them(ks, monkeyp
 def test_other_notices_of_a_year_end_are_kept_beside_the_first(ks):
     column = lambda x: [x] + [None] * (len(ks.FIELDS) - 1)
     first = {'basis': 'Konsolide', 'unit': 'TL', 'v': column(100.0), 'c': column(80.0), 'notice': '5', 'published': '2026-02-26T18:14'}
-    companies = {'AAA': {'periods': {'2025/12': dict(first), '2023/12': dict(first), '2026/6': dict(first)}}}
-    jobs = [('AAA', p, ['5', '9', '7']) for p in ('2023/12', '2025/12', '2026/6')]
+    companies = {'AAA': {'periods': {'2025/12': dict(first), '2020/12': dict(first), '2026/6': dict(first)}}}
+    jobs = [('AAA', p, ['5', '9', '7']) for p in ('2020/12', '2025/12', '2026/6')]
     assert ks.unread(jobs, companies) == [('AAA', '2025/12', ['9', '7'])]
     stored = companies['AAA']['periods']['2025/12']
     record = lambda n, x, basis='Konsolide': {'basis': basis, 'unit': 'TL', 'v': {'assets': x}, 'c': {}, 'notice': n, 'published': f'2026-03-0{n}T10:00'}

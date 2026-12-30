@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-30 (round, 18:21 UTC) · Claude Code · Older corrected year-ends; the close slot is 16:20 UTC
+- `REVISED_SINCE` is 2021/12: 121 more year-ends' other notices read, 22 corrections used (tables of past years, back-tests from the correction's own date;
+  no score of today changed). The page names all corrected years in one sentence (`Statements.revised` returns {text, links}).
+- `run_plan` close slot 16:40 → 16:20 UTC: the only trigger that evening came at 16:29 and found nothing due. İş Yatırım's table is new by 19:13 Istanbul.
+
 ## 2026-12-30 (evening) · Claude Code · Smart Money half an hour after the close
 - Owner's request. New workflow `kapanis.yml` + `research/close_run.py`: triggered from 16:37 Istanbul on, waits until 18:32, reads the closes from
   Yahoo, checks 24 shares with İş Yatırım's per-share service, runs smc.py and intraday.py against them (`MERCEK_CLOSES`), tests, publishes.

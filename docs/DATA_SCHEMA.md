@@ -1687,7 +1687,7 @@ Contract: valid · `insider-trades@2` · validation `passed` · as of 2026-12-30
     - `offExchange`: bool
     - `priceRange`: array<number>
 
-## `kap-statements.json` (1,682 KB)
+## `kap-statements.json` (1,742 KB)
 
 Contract: valid · `kap-statements@1` · validation `passed` · as of 2026-12-30
 

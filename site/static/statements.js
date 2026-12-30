@@ -114,11 +114,13 @@
   }
   /** h.rv: year-ends not taken from the first notice: [period, notice, day, the standalone report of a company that now files that alone]. */
   function revised(h, label = x => x) {
-    return ((h && h.rv) || []).map(([p, notice, day, alone]) => ({
-      url: `https://www.kap.org.tr/tr/Bildirim/${encodeURIComponent(notice)}`, link: 'KAP bildirimi',
-      text: alone ? `${label(p)}: şirket artık yalnız konsolide olmayan tablo verdiği için o yılın da konsolide olmayan tablosu kullanıldı.`
-        : `${label(p)}: ilk tablo yerine şirketin ${day.split('-').reverse().join('.')} tarihli düzeltilmiş tablosu kullanıldı.`,
-    }));
+    const day = d => d.split('-').reverse().join('.');
+    const links = rows => rows.map(([p, notice, on]) => ({ url: `https://www.kap.org.tr/tr/Bildirim/${encodeURIComponent(notice)}`, link: `${label(p)} (KAP, ${day(on)})` }));
+    const rv = (h && h.rv) || [], fixed = rv.filter(x => !x[3]), alone = rv.filter(x => x[3]);
+    return [
+      ...(fixed.length ? [{ text: 'İlk tablo yerine şirketin sonradan düzelttiği tablo kullanıldı:', links: links(fixed) }] : []),
+      ...(alone.length ? [{ text: 'Şirket artık yalnız konsolide olmayan tablo verdiği için şu yılların da konsolide olmayan tablosu kullanıldı:', links: links(alone) }] : []),
+    ];
   }
   const api = { revised, peWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, note };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Statements = api;

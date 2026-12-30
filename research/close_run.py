@@ -1,6 +1,6 @@
 """The short run after the Istanbul close (.github/workflows/kapanis.yml): is it due, and is the day's close there yet?
 
-The full close run (analyses.yml, 16:40 UTC) reads statements for half an hour first and publishes last, so the day's
+The full close run (analyses.yml, 16:20 UTC) reads statements for half an hour first and publishes last, so the day's
 Smart Money reading reached the site near 21:00 Istanbul (2026-12-29: 21:07), while the reading itself takes two
 minutes. The owner asked for half an hour after the close (2026-12-30). GitHub starts scheduled runs 10-90 minutes late,
 so this run is triggered well before the close and waits here.
