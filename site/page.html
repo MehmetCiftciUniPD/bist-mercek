@@ -169,7 +169,7 @@ table { border-collapse: collapse; width: 100%; }
 .register tbody tr { cursor: pointer; }
 .register tbody tr:hover { background: var(--sunk); }
 .register tbody tr[aria-selected=true] { background: var(--sunk); box-shadow: inset 2px 0 0 var(--accent); }
-.trend { font-size: 12.5px; white-space: nowrap; }
+.trend { font-size: 12.5px; white-space: nowrap; } .trend.back { opacity: .6; }
 .co b { font: 600 14px var(--display); letter-spacing: .02em; }
 .co span { display: block; color: var(--muted); font-size: 12px; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; }
 .co span.flag { display: inline-block; max-width: none; font-size: 11px; padding: 0 5px; margin: 0 0 0 5px; line-height: 16px; vertical-align: 1px; }
@@ -927,6 +927,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="aitext.js"></script>
 <script src="indicators.js"></script>
 <script src="prochart.js"></script>
+<script src="smcfilters.js"></script>
 <script src="filters.js"></script>
 <script src="workspace.js"></script>
 <script src="marketstrip.js"></script>
@@ -2842,7 +2843,7 @@ const FILTER_GROUPS = [
   ['Kurum ve yabancı akışı', ['tk', 'fr']],
   ['Temel sağlamlık', ['streak', 'pscore', 'netcash', 'equity', 'fhigh', 'zsafe', 'loss']],
   ['Faktör ve likidite', ['qsn', 'qc', 'liq', 'qlb', 'beat']],
-  ['Teknik yapı', ['smcUp', 'smcDisc']],
+  ...SmcFilters.GROUPS,
   ['Risk ve uyarılar', ['risk', 'psother', 'spk', 'cb', 'warn']],
 ];
 const SCREENS = [
@@ -2873,8 +2874,7 @@ const SCREENS = [
   ['equity', 'Özkaynak oranı %50+', r => has(r.d.eqRatio) && r.d.eqRatio >= 50],
   ['loss', '2026/9 zararda', r => has(r.d.ni) && r.d.ni < 0],
   ['risk', 'Yüksek risk', isHigh],
-  ['smcUp', 'Yükseliş yapısı', r => r.smc?.trend === 1],
-  ['smcDisc', 'İndirim bölgesinde', r => r.smc?.zone === 'discount'],
+  ...SmcFilters.SCREENS,   // smart money, up and down (smcfilters.js)
   ['fhigh', 'F-Skor 7+', r => r.sc?.f?.n === 9 && r.sc.f.score >= 7],
   ['zsafe', 'Altman güvenli', r => r.sc?.z?.zone === 'safe'],
   ['warn', 'Veri uyarısı var', r => !!r.h?.w],
@@ -2905,6 +2905,7 @@ const COLDEF = {
   lo52: [r => r.lo52 ?? null, r => numCell(r.lo52, x => N2.format(x))],
   rv20: [r => r.rv20 ?? null, r => has(r.rv20) ? `<span class="num">${N1.format(r.rv20)}×</span>` : DASH],
   smcT: [r => r.smc ? r.smc.trend : null, r => trendPill(r.smc)],
+  smcB: [r => SmcFilters.cell(r.smc)?.sort ?? null, r => { const x = SmcFilters.cell(r.smc); return x ? `<span class="trend ${x.up ? 'up' : 'down'}${x.back ? ' back' : ''}" title="${esc(x.title)}">${esc(x.text)}</span>${x.age ? `<small class="dash nowrap"> ${esc(x.age)}</small>` : ''}` : DASH; }],
   smcZ: [r => r.smc?.zone || null, r => r.smc?.zone ? ({ premium: 'Premium', discount: 'İndirim', eq: 'Denge' })[r.smc.zone] || DASH : DASH],
   mc: [r => r.mc, r => cell(r.mc)],
   pe: [r => r.pe, r => peCell(r)], pb: [r => r.pb, r => has(r.pb) ? `<span class="num">${pbText(r.pb)}</span>` : DASH],
@@ -3629,6 +3630,7 @@ function smcHtml(r, x, width) {
   const read = [];
   read.push(`<b>Piyasa yapısı:</b> ${x.trend === 1 ? 'Yükseliş. Son kırılım yukarı yönde; önceki tepe kapanışla aşıldı.' : x.trend === -1 ? 'Düşüş. Son kırılım aşağı yönde; önceki dibin altına kapanışla inildi.' : 'Belirsiz; bir yılda net bir kırılım yok.'}`);
   if (ev) read.push(`<b>Son olay:</b> ${evName(ev)}, ${D(ev.d)}. ${fmt(ev.level)} TL seviyesi kapanışla geçildi.${ev.k === 'CHoCH' ? ' Karakter değişimi, önceki eğilimin bozulabileceğine dair ilk işarettir; tek başına dönüş teyidi sayılmaz.' : ''}`);
+  if (x.sweep) read.push(`<b>Likidite süpürmesi:</b> ${D(x.sweep.d)} günü fiyat ${fmt(x.sweep.level)} TL’deki önceki ${x.sweep.dir === 1 ? 'dibin altına sarkıp üstünde' : 'tepeyi aşıp altında'} kapattı; o günden beri bu seviye kapanışla kırılmadı.`);
   if (rg) read.push(`<b>Fiyat bölgesi:</b> ${zoneName[rg.zone]}. Son salınım aralığı ${fmt(rg.lo)}–${fmt(rg.hi)} TL, orta nokta ${fmt(rg.eq)} TL; fiyat aralığın %${N0.format(rg.pos * 100)} seviyesinde.`);
   const zl = (arr, name) => arr.map(q => `${name} ${fmt(q.bot)}–${fmt(q.top)} TL (${D(q.d)}${q.tested ? ', test edildi' : ''})`).join('; ');
   if (z.inside?.length) read.push(`<b>Fiyat şu an bir bölgenin içinde:</b> ${z.inside.map(q => `${fmt(q.bot)}–${fmt(q.top)} TL`).join('; ')}.`);
@@ -4398,8 +4400,8 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
   // Literature screens join the left column as filters (membership from data).
   if (data.meta.lit?.length) {
     for (const x of data.meta.lit) { const set = new Set(x.m); SCREENS.push(['lit_' + x.id, x.name, r => set.has(r.c)]); }
-    // One group per kind of rule, after the technical structure group.
-    const at = FILTER_GROUPS.findIndex(g => g[0] === 'Teknik yapı') + 1;
+    // One group per kind of rule, after the smart money groups.
+    const at = FILTER_GROUPS.findIndex(g => g[0] === SmcFilters.TITLES.down) + 1;
     FILTER_GROUPS.splice(at, 0, ...[['Teknik', 'teknik'], ['Temel', 'temel'], ['Olay', 'olay']]
       .map(([g, t]) => ['Literatür · ' + t, data.meta.lit.filter(x => x.group === g).map(x => 'lit_' + x.id)]).filter(g => g[1].length));
   }

@@ -18,6 +18,8 @@ the widely used open implementation by LuxAlgo ("Smart Money Concepts"):
   through the far edge. Gaps smaller than 0.3 x ATR(14) are ignored.
 - Liquidity: two swing highs (lows) within 0.1 x ATR(14) of each other form
   equal highs (lows); they stay open until price trades beyond them.
+- Liquidity sweep: a bar trades beyond the last unbroken swing low (high) and closes back inside; it counts until a
+  later close breaks that level.
 - Premium / discount: position of the last close inside the range between
   the latest swing high and swing low; above 52.5% is premium, below 47.5%
   discount, otherwise equilibrium.
@@ -45,6 +47,7 @@ OUT = DATA / 'smc'
 API = 'https://query1.finance.yahoo.com/v8/finance/chart/{}.IS?period1=0&period2={}&interval=1d'
 YEAR = 366   # the analysis reads the bars of the last year only, as it did with range=1y
 SWING, ATR_N = 10, 14
+NEW = 5       # sessions, today included, a break or a sweep counts as new in the list's filters
 
 
 def fetch(code):
@@ -135,7 +138,7 @@ def analyse(rows):
 
     events, obs, highs, lows = [], [], [], []
     top = bottom = None          # last unbroken swing high / low: [price, index, broken]
-    trend = 0
+    trend, sweeps = 0, []
     for t in range(n):
         i = t - SWING
         if i >= SWING:
@@ -152,12 +155,16 @@ def analyse(rows):
             events.append({'k': kind, 'dir': 1, 'level': top[0], 'from': day[top[1]], 'd': day[t]})
             j = min(range(top[1], t), key=lambda k: l[k])
             obs.append({'dir': 1, 'top': h[j], 'bot': l[j], 'd': day[j], 'i': j, 'b': t})
+        elif top and not top[2] and h[t] > top[0]:
+            sweeps.append((-1, t, top))
         if bottom and not bottom[2] and c[t] < bottom[0]:
             kind = 'CHoCH' if trend == 1 else 'BOS'
             trend, bottom[2] = -1, True
             events.append({'k': kind, 'dir': -1, 'level': bottom[0], 'from': day[bottom[1]], 'd': day[t]})
             j = max(range(bottom[1], t), key=lambda k: h[k])
             obs.append({'dir': -1, 'top': h[j], 'bot': l[j], 'd': day[j], 'i': j, 'b': t})
+        elif bottom and not bottom[2] and l[t] < bottom[0]:
+            sweeps.append((1, t, bottom))
 
     def active_ob(ob):
         # Tested: the price came back after the break. The way out of the zone counted as a test until 2026-12-29, which made
@@ -219,7 +226,27 @@ def analyse(rows):
     }
     # Zones that contain the last close are reported as "inside".
     zones['inside'] = [z for z in live_obs + fvgs if z['bot'] <= last <= z['top']][:2]
-    return {'trend': trend, 'events': events[-6:], 'range': rng, 'zones': zones, 'last': last, 'atr': round(atr[-1], 4)}
+    # The level holds while no later close is beyond it, also after a newer swing point has taken its place.
+    held = [(way, t, pivot) for way, t, pivot in sweeps if all((x - pivot[0]) * way >= 0 for x in c[t:])]
+    swept = [{'dir': way, 'level': pivot[0], 'd': day[t], 'n': n - 1 - t} for way, t, pivot in held[-1:]]
+    # For the list's filters: how many sessions ago the last break was, whether the close still stands beyond its level, and
+    # the kinds of zone the close is in (1 demand / bullish gap, -1 supply / bearish gap).
+    ev = events[-1] if events else None
+    marks = {'n': n - 1 - day.index(ev['d']), 'held': (last - ev['level']) * ev['dir'] >= 0} if ev else {}
+    inside = lambda items: sorted({z['dir'] for z in items if z['bot'] <= last <= z['top']}, reverse=True)
+    return {'trend': trend, 'events': events[-6:], 'range': rng, 'zones': zones, 'last': last, 'atr': round(atr[-1], 4),
+            'sweep': swept[0] if swept else None, 'marks': {**marks, 'ob': inside(live_obs), 'fvg': inside(fvgs)}}
+
+
+def brief(result):
+    """One line for the list (smc-summary.json): structure, zone, last break with its age, and what the filters ask for."""
+    ev, marks, sweep = (result['events'] or [None])[-1], result['marks'], result['sweep']
+    line = {'trend': result['trend'], 'zone': (result['range'] or {}).get('zone'),
+            'last': {'k': ev['k'], 'dir': ev['dir'], 'd': ev['d'], 'n': marks['n'], 'held': marks['held']} if ev else None}
+    line.update({k: marks[k] for k in ('ob', 'fvg') if marks[k]})
+    if sweep and sweep['n'] < NEW:
+        line['sweep'] = {'dir': sweep['dir'], 'n': sweep['n']}
+    return line
 
 
 def rnd(value):
@@ -264,17 +291,15 @@ def main():
             code, result, reason = future.result()
             if result:
                 (OUT / f'{code}.json').write_text(json.dumps(result, separators=(',', ':')))
-                ev = result['events'][-1] if result['events'] else None
-                summary[code] = {'trend': result['trend'], 'zone': (result['range'] or {}).get('zone'),
-                                 'last': {'k': ev['k'], 'dir': ev['dir'], 'd': ev['d']} if ev else None}
+                summary[code] = brief(result)
             else:
                 gaps[code] = reason
                 (OUT / f'{code}.json').unlink(missing_ok=True)
             if count % 100 == 0 or count == len(codes):
                 print(f'{count}/{len(codes)} · analiz: {len(summary)} · açık: {len(gaps)}', flush=True)
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['Yahoo Finance günlük çubuklar'], coverage={'analysed': len(summary), 'gaps': len(gaps)}, validation='partial' if len(gaps) > 0.1 * max(len(codes), 1) else 'passed', methodology='smc@1', limitations=['Son kapanışı resmî kapanıştan %3 fazla ayrılan hisse analiz edilmez (geçici olabilir).'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['Yahoo Finance günlük çubuklar'], coverage={'analysed': len(summary), 'gaps': len(gaps)}, validation='partial' if len(gaps) > 0.1 * max(len(codes), 1) else 'passed', methodology='smc@2', limitations=['Son kapanışı resmî kapanıştan %3 fazla ayrılan hisse analiz edilmez (geçici olabilir).'])
     (DATA / 'smc-summary.json').write_text(json.dumps({**meta,
-        'date': market['date'], 'swing': SWING, 'companies': dict(sorted(summary.items())), 'gaps': dict(sorted(gaps.items()))},
+        'date': market['date'], 'swing': SWING, 'new': NEW, 'companies': dict(sorted(summary.items())), 'gaps': dict(sorted(gaps.items()))},
         ensure_ascii=False, separators=(',', ':')) + '\n')
 
 

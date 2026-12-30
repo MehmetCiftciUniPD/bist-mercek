@@ -9,7 +9,8 @@ const GROUP_HELP = {
   'Kurum ve yabancı akışı': 'Kurumların ve yabancıların para akışı: büyük oyuncuların yönünü görmek için.',
   'Temel sağlamlık': 'Kârlılık ve bilanço: sağlam şirketleri zayıflardan ayırmak için.',
   'Faktör ve likidite': 'Sayısal skorlar ve işlem hacmi: aday listesini daraltmak ve alınıp satılabilirliği kontrol etmek için.',
-  'Teknik yapı': 'Fiyatın son yapısı: zamanlamaya bakmak için.',
+  'Smart money · yukarı yönlü': 'Alıcı yönlü yapı işaretleri, son kapanışa göre. Tek başına alım sinyali değildir: BIST’te yeni kırılımlar izleyen haftada ortalamanın gerisinde kaldı.',
+  'Smart money · aşağı yönlü': 'Satıcı yönlü yapı işaretleri, son kapanışa göre: elinizdeki hissede zayıflamayı erken görmek için.',
   'Literatür · teknik': 'Akademik makalelerdeki fiyat kuralları; BIST sonuçları Literatür sayfasında.',
   'Literatür · temel': 'Akademik makalelerdeki bilanço kuralları; BIST sonuçları Literatür sayfasında.',
   'Literatür · olay': 'Akademik makalelerdeki olay kuralları; BIST sonuçları Literatür sayfasında.',
@@ -44,8 +45,6 @@ const HELP = {
   liq: 'Günlük işlem hacmi 50 milyon TL’nin üstünde: kolay alınıp satılanlar.',
   qlb: 'Endeksle birlikte hareketi zayıf olanlar (beta < 0,7). Oynaklığı düşük demek değildir.',
   beat: 'Son bir yılda BIST 100’den iyi getiri sağlayanlar.',
-  smcUp: 'Son yapı kırılımı yukarı olanlar: önceki tepe kapanışla aşıldı.',
-  smcDisc: 'Son fiyat aralığının alt yarısında (indirim bölgesinde) işlem görenler.',
   risk: 'Kayyım, yakın izleme pazarı, SPK yaptırımı ya da tedbir gibi yüksek risk işareti olanlar.',
   spk: 'Son bir yılda SPK’dan suç duyurusu ya da işlem yasağı alanlar.',
   cb: 'Son 30 günde 5 kez ya da daha sık devre kesiciye takılanlar: aşırı oynak hisseler.',
@@ -78,6 +77,8 @@ const HELP = {
   lit_buyback: 'Son ayda geri alım yapan ve PD/DD’si piyasanın ucuz %40’ında olanlar.',
   lit_insider: 'İçeriden kişilerin net alım yaptığı şirketler.',
 };
+
+if (typeof SmcFilters !== 'undefined') Object.assign(HELP, SmcFilters.HELP);   // smcfilters.js, loaded before this file
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Turkish-insensitive search: lower case, dotted and dotless i alike, accents dropped.

@@ -397,3 +397,14 @@ A text is also refused for a statement the findings do not support (`ai_facts.un
 cost named as a cause, FAVÖK, "x kat arttı" for "x katına çıktı", a change of a share given for today only, letters outside the Turkish alphabet. The checks read wording, not
 meaning: other wrong interpretations can remain. `ai-analyses.py --check` (offline, also at the start of every run) applies the checks to the stored texts and writes `faults`;
 the page folds such a text with the fault named and it is rewritten early.
+
+## Smart money filters (list)
+
+`smc.py` writes one line per share (`smc-summary.json`); `site/static/smcfilters.js` turns it into eight filters for each direction. A break or a sweep is
+new for five sessions, the last close included. A new break must still hold: the last close stands beyond the broken level. A sweep is a bar that trades beyond
+the last unbroken swing low (high) and closes back inside, as long as no later close breaks that level. "In the zone" means the last close lies inside
+an order block that has not been broken, or a fair value gap that has not been filled. Everything is as of the last close, not the delayed price.
+
+Measured on 2026-12-30 (`smc-study.py`, daily prices since 2021-12, liquid shares, bought at the next close, excess over the mean of all liquid shares, before
+costs, today's listed companies only): 5,253 breaks up were followed by −0.6% in five sessions (−1.0% before 2025, −0.3% since) and 6,418 breaks down by −0.5%
+(−0.4%, −0.5%); a random choice by 0.0%. A new break up is therefore not a buying signal by itself, and the panel says so.

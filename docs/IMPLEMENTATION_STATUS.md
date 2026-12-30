@@ -1970,3 +1970,8 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Same day, after the noon run (09:37–10:07 UTC, started before the release): it read no new KAP report but wrote `kap-statements.json` again, and `git pull --rebase -X theirs` took its file whole. The eleven reports were gone
   and the ten companies unknown again. `research/keep_stores.py` now puts the four stores that only grow together record by record (statements from KAP, history, registry, share history), and `catch-up.sh` then redoes
   the results (`MERCEK_REDO`). The reports are back in the store. Results and prices are still the run's.
+
+## 2026-12-30 (owner: filters by smart money concept, new breaks in both directions)
+- Filter panel: "Smart money · yukarı yönlü" and "· aşağı yönlü", eight filters each (new break, CHoCH, BOS, sweep, order block, fair value gap, structure, zone); `smcUp` and `smcDisc` keep their keys for saved screens.
+  New column "Son kırılım" and column view "Smart money"; the Smart money tab names a sweep. `smc@2` adds age, `held`, `ob`, `fvg`, `sweep`; the list's break age needs no page clock (sessions, counted by smc.py).
+- `smc-study.py` measured the breaks (METHODOLOGY, last section): both directions trailed the market in the week after.
