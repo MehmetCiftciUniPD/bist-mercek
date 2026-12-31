@@ -153,7 +153,7 @@ shows the later notice's figures, not the first's (CASA, DUNYH, MMCAS, MRSHL, TU
   row). A Yahoo close that is not the exchange's
   although the scale did not change (`price-scale.json` `z`, `wrong_closes`) is replaced by the exchange's first: on twelve days of 2022-2025 Yahoo
   has an earlier price of the session as the close of up to 409 shares (2023-01-05: BIST 100 -7.4% on both sources, Yahoo's shares
-  -3.7%). 1,811 closes of 521 shares; daily returns more than 3 points off the exchange's fell from 1,231 to 25 of 666,000, weekly ones more than
+  -3.7%). 1,805 closes of 520 shares; daily returns more than 3 points off the exchange's fell from 1,231 to 30 of 666,000 (five of them the exchange table's own errors), weekly ones more than
   1 point off from 405 to 26 of 91,000. Dividends are taken after the repair; where Yahoo's dividend is not the exchange's share of the close (TUPRS
   2023-09-29 and ULUFA, not divided with a later split) the exchange's share is used. Checked on 2026-12-31 over 624 shares and five
   years: total-return series more than 3% off the exchange's fell from 87 to 10. Before that date every flagged

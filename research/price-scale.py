@@ -71,7 +71,7 @@ def measure(official, series):
         return None
     if not official.get('a'):
         return {'to': days[-1], 'm': m}
-    wrong = price_checks.wrong_closes({'d': series['d'], 'c': closes}, official, m)
+    wrong = price_checks.wrong_closes({**series, 'c': closes}, official, m)
     closes = [r[1] for r in price_checks.right_rows(list(zip(series['d'], closes)), wrong, close=1, high=None, low=None)]
     steps = price_checks.hidden_steps(dividends.adjust({**series, 'c': closes})[0], official, [d for d, _ in m[1:]])
     whole = price_checks.mended({'': {**series, 'c': closes}}, {'': [{'d': d, 'r': r, 'adj': a, 'kind': 'source_error'} for d, r, a, _ in steps]})['']

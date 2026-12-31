@@ -158,7 +158,9 @@ def wrong_closes(series, official, m):
     earlier price of the session as the close of hundreds of shares: on 2023-01-05 BIST 100 fell 7.4% on Yahoo and at the exchange,
     Yahoo's shares 3.7%; others stood still for weeks (KSTUR, RUZYE, SKYLP). Counted above 1% (and İş Yatırım's two decimals), when
     Yahoo is back on the official close afterwards and the official closes of those days moved within the limit. The last value is there on
-    the last session of a week only, for the weekly series."""
+    the last session of a week only, for the weekly series. Two errors of İş Yatırım's own table are left out: a day with no traded value there
+    (it repeats the close before: MNDTR 2022-11-02), and the next session's base price instead of the close, which is the close less
+    the dividend paid off that day (TOASO 2026-03-19: 290.25 for 310.25)."""
     c, traded = dict(zip(series['d'], series['c'])), dict(zip(official['d'], official['c']))
     real = official.get('a') or official['c']
     moved = {official['d'][k]: real[k] / real[k - 1] - 1 for k in range(1, len(real)) if real[k] and real[k - 1]}
@@ -168,7 +170,9 @@ def wrong_closes(series, official, m):
     at = [max(0, bisect_right(starts, d) - 1) for d in days]
     off = [traded[d] / (c[d] * m[k][1]) for d, k in zip(days, at)]
     bad = [abs(x - 1) > 0.01 + 0.006 / traded[d] for d, x in zip(days, off)]
-    prev = dict(zip(series['d'][1:], series['d']))
+    prev, after = dict(zip(series['d'][1:], series['d'])), dict(zip(series['d'], series['d'][1:]))
+    idle = {d for d, v in zip(official['d'], official['v']) if not v} if official.get('v') else set()
+    paid = lambda d: sum(a for x, a in series.get('divs') or [] if d < x <= after.get(d, d))
     week = lambda d: (d + 3) // 7
     out, i = [], 0
     while i < len(days):
@@ -181,6 +185,8 @@ def wrong_closes(series, official, m):
         if j < len(days) and at[max(0, i - 1)] == at[j] and all(abs(moved.get(d, 0)) <= LIMIT for d in days[i:j + 1]):
             for k in range(i, j):
                 d = days[k]
+                if d in idle or paid(d) and abs(off[k] - 1 + paid(d) / c[d]) <= 0.003:
+                    continue
                 p, w = prev.get(d), next((x for x in reversed(days[:k]) if week(x) < week(d)), None)
                 last = k + 1 == len(days) or week(days[k + 1]) > week(d)
                 out.append([d, round(off[k], 6), round(c[d] / c[p] - 1, 5) if p and c[p] else None, *([round(c[d] / c[w] - 1, 5)] if last and w else [])])

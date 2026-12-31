@@ -342,6 +342,10 @@ def test_a_close_yahoo_took_too_early_is_the_exchanges(research, tmp_path, monke
     assert p.wrong_closes({'d': days, 'c': yahoo}, official, [[days[0], 1.0], [19364, 1.05]]) == []
     far = [*real[:5], 60.0, *real[6:]]
     assert p.wrong_closes({'d': days, 'c': yahoo}, {'d': days, 'c': far, 'a': far}, [[days[0], 1.0]]) == []
+    # the exchange's table has no trade that day, or gives the next session's base price (the close less the dividend)
+    assert p.wrong_closes({'d': days, 'c': yahoo}, {**official, 'v': [1, 1, 1, 1, 1, 0, 1, 1]}, [[days[0], 1.0]]) == []
+    assert p.wrong_closes({'d': days, 'c': yahoo, 'divs': [[19364, 5.0]]}, official, [[days[0], 1.0]]) == []
+    assert p.wrong_closes({'d': days, 'c': yahoo, 'divs': [[19364, 1.0]]}, {**official, 'v': [1] * 8}, [[days[0], 1.0]]) == z
     assert p.wrong_closes({'d': days[:6], 'c': yahoo[:6]}, {'d': days[:6], 'c': real[:6], 'a': real[:6]}, [[days[0], 1.0]]) == []
 
 

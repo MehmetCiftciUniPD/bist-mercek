@@ -6,6 +6,7 @@ Newest entry first. Each agent adds an entry when it finishes a piece of work.
 - `price-scale.json` `z` (`price_checks.wrong_closes`): [day, official / Yahoo close, Yahoo's return, weekly return on a week's last session]. The factor is applied only while Yahoo still shows that return, so a close
   Yahoo repairs is not changed twice. Applied first of all: `righted()` in `repaired()` and `price_checks.main()`, `right_rows()` in `smc.py`, `right_weeks()` in `price-history.py`.
 - Every share is measured now (625, before 457 with a changed scale); three (CITAS, LRSHO, LYDHO) have no official series. New listings are read by the daily run (up to 15).
+- İş Yatırım's own errors are left out: days without a traded value (MNDTR, TEHOL, GRTHO) and the close less the next session's dividend (TOASO 2026-03-19, AKSGY 2026-04-17; found by dogrulayici).
 - Not replaced: a day whose official move is beyond the limit, a day with a change of scale on one side, the newest day (nothing after it to confirm with), KGYO and DUNYH.
 - Effect: 94 -> 25 stale moves in price-anomalies.json; INTEK whole again. No factor or screen changed its class; composite t 1.87 (1.84).
 
