@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-30T22:50+03:00",
+ "fetchedAt": "2026-12-31T12:44+03:00",
  "sources": {
   "isy": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "model": "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -1000,7 +1000,8 @@
    "m3": {
     "rec": "AL",
     "target": 26.62
-   }
+   },
+   "note": null
   },
   "LILAK": {
    "rec": "AL",
@@ -1213,7 +1214,7 @@
    "median": 27.0,
    "low": 20.1,
    "high": 33.0,
-   "price": 14.65
+   "price": 14.84
   },
   "AGESA": {
    "strongBuy": 1,
@@ -1237,7 +1238,7 @@
    "median": 48.04,
    "low": 44.0,
    "high": 53.0,
-   "price": 23.7
+   "price": 23.9
   },
   "AKBNK": {
    "strongBuy": 1,
@@ -1249,7 +1250,7 @@
    "median": 87.9,
    "low": 71.5,
    "high": 103.6,
-   "price": 60.25
+   "price": 59.95
   },
   "AKCNS": {
    "strongBuy": 0,
@@ -1261,7 +1262,7 @@
    "median": 272.78,
    "low": 216.0,
    "high": 305.0,
-   "price": 145.1
+   "price": 146.2
   },
   "AKFYE": {
    "strongBuy": 0,
@@ -1273,7 +1274,7 @@
    "median": 4.535,
    "low": 4.535,
    "high": 4.535,
-   "price": 2.68
+   "price": 2.72
   },
   "AKSA": {
    "strongBuy": 0,
@@ -1285,7 +1286,7 @@
    "median": 15.5,
    "low": 12.66,
    "high": 17.5,
-   "price": 9.99
+   "price": 10.18
   },
   "AKSEN": {
    "strongBuy": 0,
@@ -1297,7 +1298,7 @@
    "median": 115.26,
    "low": 109.0,
    "high": 136.60538,
-   "price": 64.0
+   "price": 64.55
   },
   "AKSGY": {
    "strongBuy": 0,
@@ -1309,7 +1310,7 @@
    "median": 13.665,
    "low": 13.3,
    "high": 14.03,
-   "price": 8.19
+   "price": 8.16
   },
   "ALARK": {
    "strongBuy": 0,
@@ -1321,7 +1322,7 @@
    "median": 181.845,
    "low": 170.0,
    "high": 192.97,
-   "price": 105.4
+   "price": 107.5
   },
   "ALBRK": {
    "strongBuy": 0,
@@ -1333,7 +1334,7 @@
    "median": 11.84,
    "low": 11.74,
    "high": 11.94,
-   "price": 6.96
+   "price": 7.01
   },
   "ANHYT": {
    "strongBuy": 0,
@@ -1345,7 +1346,7 @@
    "median": 161.55,
    "low": 142.17,
    "high": 197.48,
-   "price": 83.65
+   "price": 84.35
   },
   "ANSGR": {
    "strongBuy": 1,
@@ -1357,7 +1358,7 @@
    "median": 40.0,
    "low": 32.5,
    "high": 49.88,
-   "price": 22.98
+   "price": 23.02
   },
   "ARCLK": {
    "strongBuy": 0,
@@ -1369,7 +1370,7 @@
    "median": 114.5,
    "low": 82.0,
    "high": 208.0,
-   "price": 57.5
+   "price": 57.65
   },
   "ASELS": {
    "strongBuy": 0,
@@ -1381,7 +1382,7 @@
    "median": 455.6,
    "low": 341.0,
    "high": 625.0,
-   "price": 394.75
+   "price": 397.75
   },
   "ASTOR": {
    "strongBuy": 0,
@@ -1393,7 +1394,7 @@
    "median": 367.28,
    "low": 272.0,
    "high": 431.0,
-   "price": 142.6
+   "price": 139.5
   },
   "ATAKP": {
    "strongBuy": 0,
@@ -1405,7 +1406,7 @@
    "median": 69.05,
    "low": 69.05,
    "high": 69.05,
-   "price": 32.12
+   "price": 32.3
   },
   "AVPGY": {
    "strongBuy": 0,
@@ -1417,7 +1418,7 @@
    "median": 103.8,
    "low": 97.5,
    "high": 110.1,
-   "price": 47.72
+   "price": 47.12
   },
   "AYDEM": {
    "strongBuy": 0,
@@ -1429,7 +1430,7 @@
    "median": 40.3,
    "low": 40.3,
    "high": 40.3,
-   "price": 17.56
+   "price": 17.81
   },
   "AYGAZ": {
    "strongBuy": 0,
@@ -1441,7 +1442,7 @@
    "median": 370.0,
    "low": 315.79962,
    "high": 402.0,
-   "price": 260.5
+   "price": 269.0
   },
   "BALSU": {
    "strongBuy": 0,
@@ -1453,7 +1454,7 @@
    "median": 27.14,
    "low": 27.14,
    "high": 27.14,
-   "price": 7.9
+   "price": 7.86
   },
   "BIMAS": {
    "strongBuy": 3,
@@ -1465,7 +1466,7 @@
    "median": 538.0,
    "low": 463.0,
    "high": 694.0,
-   "price": 408.75
+   "price": 412.0
   },
   "BIZIM": {
    "strongBuy": 0,
@@ -1477,7 +1478,7 @@
    "median": 37.0,
    "low": 36.0,
    "high": 38.0,
-   "price": 12.15
+   "price": 12.55
   },
   "BRISA": {
    "strongBuy": 0,
@@ -1489,7 +1490,7 @@
    "median": 105.0,
    "low": 101.0,
    "high": 109.9,
-   "price": 66.5
+   "price": 68.6
   },
   "BRSAN": {
    "strongBuy": 0,
@@ -1501,7 +1502,7 @@
    "median": 952.0,
    "low": 952.0,
    "high": 952.0,
-   "price": 666.0
+   "price": 644.5
   },
   "CCOLA": {
    "strongBuy": 2,
@@ -1513,7 +1514,7 @@
    "median": 120.0,
    "low": 93.0,
    "high": 137.0,
-   "price": 78.45
+   "price": 78.55
   },
   "CIMSA": {
    "strongBuy": 0,
@@ -1525,7 +1526,7 @@
    "median": 67.66,
    "low": 66.2,
    "high": 80.28,
-   "price": 39.34
+   "price": 39.16
   },
   "CWENE": {
    "strongBuy": 0,
@@ -1537,7 +1538,7 @@
    "median": 60.0,
    "low": 60.0,
    "high": 60.0,
-   "price": 15.75
+   "price": 15.78
   },
   "DOAS": {
    "strongBuy": 0,
@@ -1549,7 +1550,7 @@
    "median": 220.1,
    "low": 152.0,
    "high": 255.0,
-   "price": 100.3
+   "price": 100.7
   },
   "DOHOL": {
    "strongBuy": 1,
@@ -1561,7 +1562,7 @@
    "median": 33.17,
    "low": 30.2,
    "high": 34.5,
-   "price": 19.24
+   "price": 19.05
   },
   "EKGYO": {
    "strongBuy": 0,
@@ -1573,7 +1574,7 @@
    "median": 32.84,
    "low": 32.8,
    "high": 33.15,
-   "price": 15.9
+   "price": 15.85
   },
   "ENJSA": {
    "strongBuy": 0,
@@ -1585,7 +1586,7 @@
    "median": 143.76884,
    "low": 120.0,
    "high": 204.9,
-   "price": 112.5
+   "price": 112.4
   },
   "ENKAI": {
    "strongBuy": 0,
@@ -1593,11 +1594,11 @@
    "hold": 5,
    "sell": 0,
    "strongSell": 0,
-   "mean": 116.77813,
-   "median": 108.463455,
-   "low": 99.8298,
-   "high": 145.84148,
-   "price": 81.3
+   "mean": 117.08352,
+   "median": 108.7471,
+   "low": 100.09087,
+   "high": 146.22287,
+   "price": 80.7
   },
   "ENTRA": {
    "strongBuy": 0,
@@ -1609,7 +1610,7 @@
    "median": 7.96,
    "low": 7.96,
    "high": 7.96,
-   "price": 4.56
+   "price": 4.63
   },
   "EREGL": {
    "strongBuy": 1,
@@ -1621,7 +1622,7 @@
    "median": 42.24,
    "low": 24.0,
    "high": 53.52,
-   "price": 32.02
+   "price": 32.14
   },
   "FROTO": {
    "strongBuy": 2,
@@ -1633,7 +1634,7 @@
    "median": 120.0,
    "low": 83.61944,
    "high": 152.5,
-   "price": 61.85
+   "price": 62.15
   },
   "GARAN": {
    "strongBuy": 3,
@@ -1645,7 +1646,7 @@
    "median": 184.5,
    "low": 155.0,
    "high": 211.3,
-   "price": 142.2
+   "price": 140.8
   },
   "GOKNR": {
    "strongBuy": 0,
@@ -1657,7 +1658,7 @@
    "median": 36.11,
    "low": 36.11,
    "high": 36.11,
-   "price": 12.01
+   "price": 12.16
   },
   "GRSEL": {
    "strongBuy": 0,
@@ -1681,7 +1682,7 @@
    "median": 36.2,
    "low": 31.69,
    "high": 39.0,
-   "price": 16.9
+   "price": 16.96
   },
   "HALKB": {
    "strongBuy": 0,
@@ -1693,7 +1694,7 @@
    "median": 45.7,
    "low": 22.7,
    "high": 54.3184,
-   "price": 40.76
+   "price": 41.58
   },
   "HEKTS": {
    "strongBuy": 0,
@@ -1705,7 +1706,7 @@
    "median": 4.3,
    "low": 4.3,
    "high": 4.3,
-   "price": 1.52
+   "price": 1.57
   },
   "HTTBT": {
    "strongBuy": 0,
@@ -1713,11 +1714,11 @@
    "hold": 1,
    "sell": 0,
    "strongSell": 0,
-   "mean": 64.194466,
-   "median": 62.91902,
-   "low": 60.385715,
-   "high": 69.27814,
-   "price": 24.36
+   "mean": 64.35924,
+   "median": 63.08052,
+   "low": 60.54071,
+   "high": 69.455956,
+   "price": 25.1
   },
   "ISCTR": {
    "strongBuy": 0,
@@ -1729,7 +1730,7 @@
    "median": 16.5,
    "low": 13.7,
    "high": 22.89059,
-   "price": 13.77
+   "price": 13.8
   },
   "ISGYO": {
    "strongBuy": 0,
@@ -1741,7 +1742,7 @@
    "median": 27.2,
    "low": 27.2,
    "high": 27.2,
-   "price": 17.72
+   "price": 18.01
   },
   "ISMEN": {
    "strongBuy": 0,
@@ -1753,7 +1754,7 @@
    "median": 62.85,
    "low": 54.3,
    "high": 71.4,
-   "price": 29.7
+   "price": 29.66
   },
   "KCAER": {
    "strongBuy": 0,
@@ -1765,7 +1766,7 @@
    "median": 18.14,
    "low": 17.28,
    "high": 19.0,
-   "price": 10.3
+   "price": 10.34
   },
   "KCHOL": {
    "strongBuy": 0,
@@ -1777,7 +1778,7 @@
    "median": 325.0,
    "low": 291.2,
    "high": 358.479,
-   "price": 184.2
+   "price": 185.7
   },
   "KOTON": {
    "strongBuy": 0,
@@ -1789,7 +1790,7 @@
    "median": 26.62,
    "low": 26.62,
    "high": 26.62,
-   "price": 7.69
+   "price": 7.79
   },
   "KRDMD": {
    "strongBuy": 0,
@@ -1797,11 +1798,11 @@
    "hold": 4,
    "sell": 0,
    "strongSell": 0,
-   "mean": 50.752045,
-   "median": 50.433056,
-   "low": 45.702534,
-   "high": 56.352673,
-   "price": 32.74
+   "mean": 50.88271,
+   "median": 50.562897,
+   "low": 45.820198,
+   "high": 56.497757,
+   "price": 32.9
   },
   "LILAK": {
    "strongBuy": 0,
@@ -1813,7 +1814,7 @@
    "median": 53.02,
    "low": 53.02,
    "high": 53.02,
-   "price": 18.44
+   "price": 18.54
   },
   "LOGO": {
    "strongBuy": 0,
@@ -1825,7 +1826,7 @@
    "median": 220.705,
    "low": 210.0,
    "high": 234.0,
-   "price": 119.8
+   "price": 123.3
   },
   "MAVI": {
    "strongBuy": 1,
@@ -1837,7 +1838,7 @@
    "median": 62.365,
    "low": 50.3,
    "high": 67.09,
-   "price": 26.04
+   "price": 26.02
   },
   "MGROS": {
    "strongBuy": 3,
@@ -1849,7 +1850,7 @@
    "median": 928.22,
    "low": 552.0,
    "high": 1046.0,
-   "price": 415.25
+   "price": 423.0
   },
   "MOGAN": {
    "strongBuy": 0,
@@ -1861,7 +1862,7 @@
    "median": 16.6,
    "low": 16.6,
    "high": 16.6,
-   "price": 7.4
+   "price": 7.44
   },
   "MPARK": {
    "strongBuy": 1,
@@ -1873,7 +1874,7 @@
    "median": 640.0,
    "low": 500.0,
    "high": 723.0,
-   "price": 459.75
+   "price": 461.25
   },
   "OTKAR": {
    "strongBuy": 0,
@@ -1885,7 +1886,7 @@
    "median": 450.0,
    "low": 380.0,
    "high": 573.0,
-   "price": 289.25
+   "price": 300.5
   },
   "OYAKC": {
    "strongBuy": 0,
@@ -1897,7 +1898,7 @@
    "median": 32.9,
    "low": 28.15,
    "high": 38.92,
-   "price": 16.89
+   "price": 16.96
   },
   "PETKM": {
    "strongBuy": 0,
@@ -1909,7 +1910,7 @@
    "median": 18.91,
    "low": 16.0,
    "high": 22.0,
-   "price": 15.27
+   "price": 15.5
   },
   "PGSUS": {
    "strongBuy": 1,
@@ -1921,7 +1922,7 @@
    "median": 240.0,
    "low": 181.58443,
    "high": 290.0,
-   "price": 168.2
+   "price": 168.1
   },
   "RGYAS": {
    "strongBuy": 0,
@@ -1933,7 +1934,7 @@
    "median": 287.89,
    "low": 265.0,
    "high": 338.0,
-   "price": 155.1
+   "price": 157.3
   },
   "RYGYO": {
    "strongBuy": 0,
@@ -1945,7 +1946,7 @@
    "median": null,
    "low": null,
    "high": null,
-   "price": 44.42
+   "price": 45.94
   },
   "SAHOL": {
    "strongBuy": 0,
@@ -1957,7 +1958,7 @@
    "median": 165.78,
    "low": 139.5,
    "high": 181.0,
-   "price": 76.75
+   "price": 76.8
   },
   "SELEC": {
    "strongBuy": 0,
@@ -1969,7 +1970,7 @@
    "median": 150.9,
    "low": 131.58,
    "high": 190.0,
-   "price": 119.3
+   "price": 113.6
   },
   "SISE": {
    "strongBuy": 1,
@@ -1981,7 +1982,7 @@
    "median": 56.95,
    "low": 42.08797,
    "high": 59.41,
-   "price": 32.12
+   "price": 32.16
   },
   "SOKM": {
    "strongBuy": 0,
@@ -1993,7 +1994,7 @@
    "median": 85.0,
    "low": 74.0,
    "high": 110.0,
-   "price": 36.96
+   "price": 37.44
   },
   "TABGD": {
    "strongBuy": 1,
@@ -2005,7 +2006,7 @@
    "median": 361.5,
    "low": 340.0,
    "high": 416.41,
-   "price": 173.6
+   "price": 177.8
   },
   "TAVHL": {
    "strongBuy": 2,
@@ -2013,11 +2014,11 @@
    "hold": 0,
    "sell": 0,
    "strongSell": 0,
-   "mean": 425.58667,
-   "median": 423.84952,
-   "low": 367.46436,
-   "high": 499.01144,
-   "price": 281.5
+   "mean": 426.13547,
+   "median": 424.39612,
+   "low": 367.93823,
+   "high": 499.65497,
+   "price": 286.75
   },
   "TCELL": {
    "strongBuy": 1,
@@ -2029,7 +2030,7 @@
    "median": 157.7,
    "low": 95.0,
    "high": 167.7,
-   "price": 83.2
+   "price": 83.55
   },
   "THYAO": {
    "strongBuy": 3,
@@ -2041,7 +2042,7 @@
    "median": 462.0,
    "low": 360.0,
    "high": 585.0,
-   "price": 343.0
+   "price": 342.25
   },
   "TKFEN": {
    "strongBuy": 0,
@@ -2053,7 +2054,7 @@
    "median": 185.7,
    "low": 101.4,
    "high": 270.0,
-   "price": 173.3
+   "price": 174.3
   },
   "TKNSA": {
    "strongBuy": 0,
@@ -2065,7 +2066,7 @@
    "median": 55.59,
    "low": 36.78,
    "high": 74.4,
-   "price": 11.02
+   "price": 11.31
   },
   "TOASO": {
    "strongBuy": 3,
@@ -2077,7 +2078,7 @@
    "median": 435.0,
    "low": 370.0,
    "high": 494.0,
-   "price": 302.5
+   "price": 300.75
   },
   "TRALT": {
    "strongBuy": 0,
@@ -2089,7 +2090,7 @@
    "median": 60.0,
    "low": 53.0,
    "high": 71.4,
-   "price": 33.22
+   "price": 34.6
   },
   "TRENJ": {
    "strongBuy": 0,
@@ -2101,7 +2102,7 @@
    "median": 218.7,
    "low": 218.7,
    "high": 218.7,
-   "price": 71.0
+   "price": 72.1
   },
   "TRGYO": {
    "strongBuy": 1,
@@ -2113,7 +2114,7 @@
    "median": 125.5,
    "low": 113.3,
    "high": 156.97,
-   "price": 84.0
+   "price": 84.3
   },
   "TRMET": {
    "strongBuy": 0,
@@ -2125,7 +2126,7 @@
    "median": 282.2,
    "low": 282.2,
    "high": 282.2,
-   "price": 103.9
+   "price": 106.2
   },
   "TSKB": {
    "strongBuy": 0,
@@ -2137,7 +2138,7 @@
    "median": 19.1529,
    "low": 12.93,
    "high": 20.0,
-   "price": 8.96
+   "price": 8.95
   },
   "TTKOM": {
    "strongBuy": 2,
@@ -2149,7 +2150,7 @@
    "median": 82.0,
    "low": 45.0,
    "high": 97.9,
-   "price": 42.12
+   "price": 42.42
   },
   "TTRAK": {
    "strongBuy": 0,
@@ -2161,7 +2162,7 @@
    "median": 575.0,
    "low": 460.0,
    "high": 750.0,
-   "price": 344.5
+   "price": 351.0
   },
   "TUPRS": {
    "strongBuy": 1,
@@ -2173,7 +2174,7 @@
    "median": 391.0,
    "low": 278.0,
    "high": 494.0,
-   "price": 357.75
+   "price": 371.75
   },
   "TURSG": {
    "strongBuy": 1,
@@ -2185,7 +2186,7 @@
    "median": 7.925,
    "low": 3.9,
    "high": 11.215,
-   "price": 2.73
+   "price": 2.75
   },
   "ULKER": {
    "strongBuy": 0,
@@ -2197,7 +2198,7 @@
    "median": 156.45,
    "low": 114.6,
    "high": 215.0,
-   "price": 64.35
+   "price": 64.4
   },
   "VAKBN": {
    "strongBuy": 0,
@@ -2209,7 +2210,7 @@
    "median": 41.7,
    "low": 31.6,
    "high": 47.27979,
-   "price": 27.52
+   "price": 27.5
   },
   "VESBE": {
    "strongBuy": 0,
@@ -2221,7 +2222,7 @@
    "median": 8.0,
    "low": 8.0,
    "high": 8.0,
-   "price": 3.16
+   "price": 3.22
   },
   "VESTL": {
    "strongBuy": 0,
@@ -2233,7 +2234,7 @@
    "median": 31.5,
    "low": 31.5,
    "high": 31.5,
-   "price": 11.74
+   "price": 11.97
   },
   "YATAS": {
    "strongBuy": 0,
@@ -2245,7 +2246,7 @@
    "median": 50.445,
    "low": 48.39,
    "high": 52.5,
-   "price": 18.8
+   "price": 18.87
   },
   "YKBNK": {
    "strongBuy": 1,
@@ -2257,7 +2258,7 @@
    "median": 47.08645,
    "low": 36.0,
    "high": 55.6,
-   "price": 34.56
+   "price": 34.46
   }
  },
  "changes": [

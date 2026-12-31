@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-30T22:51+03:00",
+ "generatedAt": "2026-12-31T12:47+03:00",
  "asOf": "2026-12-30",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,15 +68,15 @@
    }
   ],
   "buybacks": {
-   "notices": 152,
-   "companies": 58
+   "notices": 156,
+   "companies": 59
   },
   "fundPurchases": [],
   "insiderBuyers": [
    "HEKTS",
+   "SKBNK",
    "AHSGY",
    "BUCIM",
-   "SKBNK",
    "MHRGY",
    "AKSA",
    "BALSU",

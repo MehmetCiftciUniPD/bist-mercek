@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-30T22:51+03:00",
- "asOf": "2026-12-30",
+ "generatedAt": "2026-12-31T12:47+03:00",
+ "asOf": "2026-12-31",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 1999
+  "records": 2003
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@2",
@@ -20525,6 +20525,54 @@
    "ratio": 4.18,
    "bought": 34737846.0,
    "cap": 40000000.0
+  },
+  "1719805": {
+   "codes": [
+    "MERKO"
+   ],
+   "kind": "islem",
+   "date": "2026-12-30T23:40",
+   "summary": "Pay Alım Bildirimi Hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719805",
+   "ratio": 1.05,
+   "bought": 8900000.0
+  },
+  "1719808": {
+   "codes": [
+    "KCAER"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T07:45",
+   "summary": "Pay Geri Alım Bildirimi",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719808",
+   "ratio": null,
+   "bought": 2600000.0,
+   "cap": 75000000.0
+  },
+  "1719810": {
+   "codes": [
+    "DGATE"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T08:33",
+   "summary": "Geri Alım Kararı Kapsamında Pay Alımı",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719810",
+   "ratio": 1.15,
+   "bought": 212342.0,
+   "cap": 2000000.0
+  },
+  "1719876": {
+   "codes": [
+    "ARDYZ"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T10:25",
+   "summary": "Pay Geri Alım Programının Sonlanması Hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719876",
+   "ratio": 0.115,
+   "bought": 369504.0,
+   "cap": 5000000.0,
+   "done": true
   }
  }
 }
