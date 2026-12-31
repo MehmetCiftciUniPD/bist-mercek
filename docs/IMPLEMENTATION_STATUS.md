@@ -2034,3 +2034,4 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - One-year return measured from day to day up to the newest official close, in the list, the summary and the company's return table (HANDOVER). ABD: Smart Money read the session
   of 2026-12-30, which it had missed because Yahoo's newest bar had no prices.
 - Next: `rescaled` for the daily series of quant.py, screens.py and the studies; weekly breaks of real capital events (BUCIM 2026-12-10) bridged with `adj`; first run of `kapanis.yml` this evening.
+- Released 20261231-033224, live checked (SKBNK 1 year -41.8%). ABD: 20261231-033051.
