@@ -781,7 +781,7 @@ def main():
     live = DATA / 'live.json'
     (OUT / 'live.json').write_text(live.read_text(encoding='utf-8') if live.exists() else '{}', encoding='utf-8')
     import flip_radar
-    flip_radar.build(OUT)
+    flip_radar.build(OUT, cache=None)
     print(f"{len(data['companies'])} şirket · {len(prices)} fiyat serisi · {n_lab} portföy lab serisi · {len(list((OUT / 'smc').glob('*.json')))} SMC · site/dist yazıldı")
 
 

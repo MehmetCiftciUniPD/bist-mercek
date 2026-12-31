@@ -3,7 +3,7 @@
 'use strict';
 const frames = {15:'15 dk',60:'1 sa',240:'4 sa',D:'Gün',W:'Hafta'};
 const esc = x => String(x ?? '—').replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
-const fmt = v => Number.isFinite(v) ? v.toLocaleString('tr-TR',{maximumFractionDigits:2}) : '—';
+const fmt = v => Number.isFinite(v) ? v.toLocaleString('tr-TR',{maximumFractionDigits:2}).replace('-','−') : '—';
 const short = s => s ? s.replace(/^(....)-(..)-(..)/,'$3.$2.$1') : '—';
 
 const link = (url, text) => /^https:\/\/(www\.)?kap\.org\.tr\//.test(url || '') ?
@@ -34,12 +34,20 @@ function matches(item,k,filter,q) {
 }
 function rates(h) {
   if (!h?.periods) return '—';
-  const pct = a => a.n ? '%'+fmt(100*a.w/a.n)+' · '+a.n : '—';
+  const pct = a => a.n ? '%'+Math.round(100*a.w/a.n)+' · '+a.n : '—';
   const [a,b,c] = h.periods;
   if (!a.n) return '—';
   return '<details><summary>'+pct(a)+'</summary><div>Son veri '+short(h.asof)+'<br>2025 öncesi '+pct(b)+
     '<br>2025 itibarıyla '+pct(c)+'<br>Ort. net % (düşük / baz / yüksek)<br>'+a.means.map(fmt).join(' / ')+
-    '<br>NW t '+fmt(a.t)+' · BH q '+fmt(a.q)+'</div></details>';
+    '<br>Piyasaya göre ortalama '+fmt(a.over)+' puan<br>NW t '+fmt(a.t)+' · BH q '+fmt(a.q)+'</div></details>';
+}
+// What the rule gave beside the market on the same days, in one sentence; a measured difference needs |t| >= 2.
+function verdict(study) {
+  const [a,,late] = study || [];
+  if (!a?.n || !Number.isFinite(a.t)) return '';
+  const pct = v => (v<0?'−':'')+'%'+fmt(Math.abs(v)), sure = Math.abs(a.t) >= 2;
+  return 'Al-sat sinyali değildir. '+a.from.slice(0,4)+'’den beri günlük '+a.n.toLocaleString('tr-TR')+' işlemde ortalama net getiri '+pct(a.net)+', aynı günlerde bütün hisselerin ortalaması '+pct(a.market)+
+    (sure ? '; fark ölçülebilir ('+(a.net>a.market?'kural önde':'kural geride')+')' : '; belirgin bir fark ölçülmedi')+(late?.n ? '. 2025’ten beri kural '+pct(late.net)+', hisselerin ortalaması '+pct(late.market) : '')+'.';
 }
 function arrow(s,old) {
   if (!s && old) return '<td><span class="fr-stale" title="Eski veri · '+esc(short(old.day))+'">'+(old.dir===1?'△':'▽')+'</span></td>';
@@ -52,6 +60,7 @@ function render(el, rows, doc, prefix='') {
   const framesList = Object.keys(frames);
   const filters = {newup:'Yeni yeşil',newdown:'Yeni kırmızı',any:'İki yön',up:'Yeşil trend',down:'Kırmızı trend',all:'Tüm hisseler'};
   el.innerHTML = '<h2>Flip Radar</h2><p class="fr-sub">EMA 52 · İki mum önceki ortalamaya göre yön değişimi</p>'+
+    (verdict(doc.study) ? '<p class="fr-sub">'+esc(verdict(doc.study))+'</p>' : '')+
     '<div class="fr-controls"><select aria-label="Periyot">'+framesList.map(k=>'<option value="'+k+'" '+(k==='D'?'selected':'')+'>'+frames[k]+'</option>').join('')+'</select>'+
     '<input type="search" aria-label="Hisse veya sektör" placeholder="Hisse / sektör"><button class="fr-csv">CSV indir</button></div>'+
     '<div class="fr-filters"></div><div class="fr-note" role="status"></div>' +
@@ -59,8 +68,8 @@ function render(el, rows, doc, prefix='') {
     '<div class="fr-scroll" tabindex="0" aria-label="Sinyal tablosu"><table><thead></thead><tbody></tbody></table></div>'+
     '<details class="fr-help"><summary>Yön, veriler ve geçmiş başarı nasıl okunur?</summary>'+
     '<p>▲ Yeşil, ▼ kırmızı. Zeminli ok o mumdaki dönüşü gösterir. EMA 52 iki mum önceki değerine eşit veya üzerindeyse yön yeşildir. İlk 54 mum ısınmadır. Filtre, seçilen sütunun en son mumunu esas alır. İçi boş ok önceki veriyi gösterir ve filtreye girmez. Çizgi, veri eksik demektir.</p>'+
-    '<p>Günlük kapanış ve çarpanlar '+short(doc.day)+' tarihli. Haftalık sütun tamamlanan haftayı gösterir. Gün içi saatler mum başlangıcıdır (TSİ). Yahoo verisi gecikmelidir ve site yenilendikçe değişir. 15 dk · 10.00, saatlik · 09.30 başlangıçlıdır. KAP tarihi son finansal bildirimi açar. Net kâr milyon TL cinsindendir.</p>'+
-    '<p>Günlük başarı, kapanan işlemlerde kârlı işlem oranı ve işlem sayısıdır. Ayrıntı için orana bas. Temettü düzeltilmiş seride yeşil dönüşten sonraki seans kapanışında alım, kırmızı sonrası satış modellenir. Tavanda veya işlemsiz günde alış iptal edilir. Tabanda veya işlemsiz günde satış bekler. Tek yönlü maliyet %0,10 / %0,20 / %0,40. Başarı baz maliyetle ölçülür. Açık işlemler sayılmaz. İki dönemi aşan işlemler yalnız toplamda yer alır. En az 30 işlemde ortalama net getiri için Newey–West t ve çoklu test düzeltmeli q gösterilir. Bugünkü şirket listesi geçmişte kapananları dışlar. Sonuçlar geleceği garanti etmez.</p></details>';
+    '<p>Günlük kapanış ve çarpanlar '+short(doc.day)+' tarihli. Haftalık sütun tamamlanan haftayı gösterir. Gün içi saatler mum başlangıcıdır (TSİ). Gün içi sütunlar son tamamlanan seansa kadardır; süren seansın gecikmeli verisinde boşluklar olduğu için kullanılmaz. 15 dk · 10.00, saatlik · 09.30 başlangıçlıdır. KAP tarihi son finansal bildirimi açar. Net kâr milyon TL cinsindendir.</p>'+
+    '<p>Günlük başarı, kapanan işlemlerde kârlı işlem oranı ve işlem sayısıdır. Ayrıntı için orana bas. Temettü düzeltilmiş seride yeşil dönüşten sonraki seans kapanışında alım, kırmızı sonrası satış modellenir. Tavanda veya işlemsiz günde alış iptal edilir. Tabanda veya işlemsiz günde satış bekler. Tek yönlü maliyet %0,10 / %0,20 / %0,40. Başarı baz maliyetle ölçülür. Açık işlemler sayılmaz. İki dönemi aşan işlemler yalnız toplamda yer alır. “Piyasaya göre”, işlemin net getirisinden aynı günlerde bütün hisselerin ortalama getirisini çıkarır. En az 30 işlemde bu fark için Newey–West t ve çoklu test düzeltmeli q gösterilir. Bugünkü şirket listesi geçmişte kapananları dışlar. Sonuçlar geleceği garanti etmez.</p></details>';
   const $ = q=>el.querySelector(q);
   let k='D', filter='newup', list=[];
   function draw() {
@@ -105,6 +114,6 @@ async function mount(el,rows,day) {
     el.querySelector('button').onclick=()=>mount(el,rows,day);
   }
 }
-const api={prepare,matches,render,mount};
+const api={prepare,matches,verdict,render,mount};
 globalThis.FlipRadar=api;
 })();

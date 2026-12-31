@@ -32,6 +32,7 @@ Every research script, what it reads from outside the repository, which data fil
 | `event-study.py` | Event study: share price behaviour around financial statement announcements and insider buys. | — | `event-study-codebook.json`, `event-study.json`, `insider-trades.json`, `kap-universe.json`, `statement-registry.json` | analyses: İndikatör laboratuvarı (QuantDinger kütüphanesi) |
 | `event_calendar.py` | Dated events that lie ahead, for the site's calendar (calendar.json): report deadlines, dividend and rights days. | — | — | manual / imported |
 | `execution.py` | Execution assumptions shared by the backtests (screens, indicator lab, factors). | — | — | manual / imported |
+| `flip_radar.py` | One compact, dated EMA52 screen. Rebuild after the publish script restores chart archives. | — | `data.json`, `flip.json` | manual / imported |
 | `foreign-flows.py` | Weekly foreign investor flows into Turkish shares and bonds (market-wide). | — | `foreign-flows.json`, `foreks-reports.json` | manual / imported |
 | `foreign-ratios.py` | Foreign ownership ratios per share, from İş Yatırım's daily table on Foreks. | — | `foreign-ratios.json`, `foreks-reports.json`, `kap-universe.json` | manual / imported |
 | `foreks-reports.py` | Brokerage reports relayed by Foreks, and the trade ideas inside them. | news-content.foreks.com, www.foreks.com | `foreks-reports.json`, `kap-universe.json` | manual / imported |

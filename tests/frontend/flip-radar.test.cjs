@@ -1,6 +1,11 @@
 const assert=require('node:assert/strict');
 require('../../site/static/flip-radar.js');
-const {prepare,matches}=globalThis.FlipRadar;
+const {prepare,matches,verdict}=globalThis.FlipRadar;
+// The sentence beside the scan: no difference is claimed below |t| 2, nothing is said without a study.
+const three=t=>[{n:15586,from:'2022-03',net:6.31,market:5.58,t},{n:1,from:'2022-03',net:1,market:1,t:null},{n:7366,from:'2025-01',net:-0.7,market:0.78,t:-0.27}];
+assert(verdict(three(1.58)).includes('belirgin bir fark ölçülmedi')&&verdict(three(1.58)).includes('−%0,7'));
+assert(verdict(three(2.4)).includes('kural önde'));
+assert.equal(verdict(null),'');assert.equal(verdict(three(null)),'');
 const rows=[{c:'ISCTR',n:'İş Bankası',pe:3},{c:'TTKOM',n:'Türk Telekom'},{c:'X'}];
 const doc={day:'2026-12-30',items:{ISCTR:{D:{day:'2026-12-30',dir:1,ago:0}},TTKOM:{D:{day:'2026-12-29',dir:1,ago:0}}}};
 const {entries:[a,b,c]}=prepare(rows,doc);

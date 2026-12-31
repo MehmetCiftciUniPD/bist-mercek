@@ -94,7 +94,8 @@ if [ -z "$live" ]; then
 fi
 # Compute only after merging the dated daily and intraday archives.
 git -C "$root" show "$live:flip.json" > "$work/.prior-flip.json" 2>/dev/null || true
-"$PY" "$root/research/flip_radar.py" "$work" "$work/.prior-flip.json"
+# A fault in this one screen must not hold back the prices and statements: the page then says that its scan is not up to date.
+"$PY" "$root/research/flip_radar.py" "$work" "$work/.prior-flip.json" || echo "::warning::Flip Radar hesaplanamadı; ekran geçmişsiz yayımlanıyor."
 rm -f "$work/.prior-flip.json"
 "$PY" "$root/research/publish_guard.py" "$work" "git:$root:$live" || { rm -rf "$work"; exit 1; }
 cd "$work"

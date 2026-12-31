@@ -2,6 +2,13 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-31 (owner's request) · Claude Code · Flip Radar reviewed
+- The arrows are right: 601 daily directions computed again from the published bars, no difference; dividends change none of them.
+- `flip_radar.py` stopped on real prices (numpy numbers in `json.dumps`) and the publish script would have stopped with it. Fixed; a fault in this screen now only warns (`publish-site.sh`), and `site.py` writes the file without the trade history.
+- The running session is no longer appended to the intraday columns: the delayed quotes miss 5-minute bars even in large shares, so 75 of 607 counted as current. They end at the last official session (603 of 607).
+- The trades are tested against the average of all shares over the same days, not against zero (inflation alone passes that). Since 2022, 15,586 trades: 6.31 % net against 5.58 %, monthly t 1.58; since 2025, 0.70 % against 0.78 %.
+  The page says so in one sentence (`verdict`), and the per-share t and q use the same difference. The newest calculation wins over the carried one on the same day.
+
 ## 2026-12-31 · Codex · Flip Radar
 - #/flip-radar is a separate screen with a single direction rule, EMA(52) at least as high as two bars ago. First 54 bars warm up. Search, multiples and KAP filings do not change the signal.
 - research/flip_radar.py builds flip.json after the publication merges. No new network calls. Uses smc/ daily closes (last 1700), completed weeks, intraday/ with the chart's anchor times, and only complete delayed groups from live.json. Stale states are hollow and stay out of current counts.
