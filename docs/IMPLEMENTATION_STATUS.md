@@ -2045,3 +2045,6 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 ## Round 2026-12-31 09:21 UTC (scheduled; wrong Yahoo closes)
 - Owner asked why Smart Money shows no new share: the reading was right (6 new upward breaks on 2026-12-30), the list is sorted by market value, so new small shares stand low. Offered: newest breaks first when a Smart Money filter is on (waiting for the answer).
 - Done: 1,805 wrong daily closes replaced by the exchange's (HANDOVER).
+- Released 20261231-095331 (undo: `bash research/rollback.sh 20261231-095331`); audited, two errors of İş Yatırım's own table found and left out.
+- Noon run (08:36-09:51 UTC) made up for the dropped night run: 40/40 checks, KAP events step passed, the ten folded AI texts were written again, `marks` stored.
+- Next: first scheduled run of `kapanis.yml` this evening; Smart Money charts take the corrected closes with it; Saturday's weekly price history (right_weeks, new bridges).
