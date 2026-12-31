@@ -29,6 +29,6 @@ def test_hand_publish_without_rebuild_keeps_everything(tmp_path):
 
 def test_transient_reasons_from_summary(tmp_path):
     s = tmp_path / 's.json'
-    s.write_text(json.dumps({'gaps': {'X': 'Son günlük kapanış İş Yatırım ile tutmuyor', 'Y': 'Yeterli günlük veri yok'}}))
-    assert m.transient_gaps(s) == {'X'}
-    assert m.transient_gaps(tmp_path / 'missing.json') == set()
+    s.write_text(json.dumps({'companies': {'READ': {}}, 'gaps': {'X': 'Son günlük kapanış İş Yatırım ile tutmuyor', 'Y': 'Yeterli günlük veri yok'}}))
+    assert m.not_rejected(s) == {'X', 'READ'}      # READ: in the summary, but not among an older local build's files (KLRHO)
+    assert m.not_rejected(tmp_path / 'missing.json') == set()
