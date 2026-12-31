@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-31T21:20+03:00",
- "asOf": "2026-12-30",
+ "generatedAt": "2026-12-31T22:23+03:00",
+ "asOf": "2026-12-31",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
   "OpenRouter ücretsiz model (yorum)"
@@ -16,67 +16,67 @@
   "Yorum ücretsiz bir dil modeliyle yazılır; rakamlar facts alanındaki veriden gelir."
  ],
  "facts": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "breadth": {
-   "up": 547,
-   "down": 60,
+   "up": 537,
+   "down": 70,
    "flat": 22,
-   "median": 2.23
+   "median": 1.9
   },
   "gainers": [
    {
-    "c": "YYAPI",
+    "c": "VRGYO",
     "r": 10.0
    },
    {
-    "c": "SMRTG",
+    "c": "MMCAS",
     "r": 10.0
    },
    {
-    "c": "KTLEV",
+    "c": "BANVT",
     "r": 10.0
    },
    {
-    "c": "ISVEA",
-    "r": 10.0
+    "c": "ONCSM",
+    "r": 9.99
    },
    {
-    "c": "INTEK",
-    "r": 10.0
+    "c": "KUYAS",
+    "r": 9.99
    }
   ],
   "losers": [
    {
-    "c": "KERVN",
-    "r": -7.12
+    "c": "KONTR",
+    "r": -9.94
    },
    {
-    "c": "BRSAN",
-    "r": -7.05
+    "c": "SELEC",
+    "r": -7.04
    },
    {
-    "c": "TABGD",
-    "r": -5.81
+    "c": "MANAS",
+    "r": -6.75
    },
    {
-    "c": "EDATA",
-    "r": -5.66
+    "c": "SKYLP",
+    "r": -5.59
    },
    {
-    "c": "ZRGYO",
-    "r": -5.04
+    "c": "EGEPO",
+    "r": -5.43
    }
   ],
   "buybacks": {
-   "notices": 176,
-   "companies": 62
+   "notices": 144,
+   "companies": 56
   },
   "fundPurchases": [],
   "insiderBuyers": [
    "HEKTS",
    "SKBNK",
-   "AHSGY",
    "BUCIM",
+   "AHSGY",
    "MHRGY",
    "AKSA",
    "BALSU",
@@ -91,8 +91,6 @@
   "choch": {
    "up": [
     "ALTNY",
-    "ARFYE",
-    "ASELS",
     "BALSU",
     "BETAE",
     "BIMAS",
@@ -113,14 +111,12 @@
     "NUHCM",
     "ONCSM",
     "PENTA",
-    "QUICK",
     "RYSAS",
     "SELEC",
     "TATGD",
     "TOASO",
     "TRILC",
-    "TUPRS",
-    "ULUFA"
+    "TUPRS"
    ],
    "down": [
     "TAVHL"
