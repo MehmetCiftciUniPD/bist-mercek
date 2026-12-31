@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-31T12:47+03:00",
+ "generatedAt": "2026-12-31T21:20+03:00",
  "asOf": "2026-12-30",
  "sources": [
   "data/*.json (sitenin veri kesitleri)",
@@ -68,8 +68,8 @@
    }
   ],
   "buybacks": {
-   "notices": 156,
-   "companies": 59
+   "notices": 176,
+   "companies": 62
   },
   "fundPurchases": [],
   "insiderBuyers": [
@@ -93,19 +93,30 @@
     "ALTNY",
     "ARFYE",
     "ASELS",
+    "BALSU",
     "BETAE",
     "BIMAS",
+    "BLUME",
     "DGNMO",
     "DOHOL",
+    "GSDHO",
     "ISCTR",
     "ISMEN",
     "ISSEN",
     "KAREL",
+    "KCAER",
+    "KLSYN",
     "LXGYO",
+    "MEDTR",
     "METEN",
+    "NTGAZ",
+    "NUHCM",
     "ONCSM",
+    "PENTA",
     "QUICK",
+    "RYSAS",
     "SELEC",
+    "TATGD",
     "TOASO",
     "TRILC",
     "TUPRS",

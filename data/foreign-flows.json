@@ -1,14 +1,14 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-31T12:46+03:00",
- "asOf": "2026-12-18",
+ "generatedAt": "2026-12-31T21:19+03:00",
+ "asOf": "2026-12-25",
  "sources": [
   "TCMB haftalık menkul kıymet istatistikleri",
   "Şeker Yatırım ve Bizim Menkul raporları (Foreks)"
  ],
  "coverage": {
-  "weeks": 5
+  "weeks": 6
  },
  "validationStatus": "passed",
  "methodologyVersion": "foreign-flows@1",
@@ -171,6 +171,29 @@
     "foreignShareFloat": 39.0
    },
    "conflicts": null
+  },
+  "2026-12-25": {
+   "sources": {
+    "Şeker Yatırım": {
+     "url": "https://www.foreks.com/haber/detay/6b3643ab40c5af52fdc498eb/FRKS/tr/analiz-yabanci-menkul-kiymet-stoku-verileri-ve-bist-yabanci-payi-seker-yatirim-31-12-26/",
+     "stockShares": 30768.0,
+     "stockBonds": 13088.0,
+     "shares": 247.0,
+     "bonds": 46.0,
+     "sharesExact": 246.8,
+     "sharesYtd": 1534.5,
+     "foreignShare": 38.77
+    }
+   },
+   "values": {
+    "stockShares": 30768.0,
+    "stockBonds": 13088.0,
+    "shares": 246.8,
+    "bonds": 46.0,
+    "sharesYtd": 1534.5,
+    "foreignShare": 38.77
+   },
+   "conflicts": null
   }
  },
  "read": [
@@ -182,6 +205,7 @@
   "6b1aaabf6e0b5121d85795b1",
   "6b23cce65623134edb2ddfcc",
   "6b2d07f49974f26428cf9aa3",
-  "6b2d154202cc4f6e734a83a4"
+  "6b2d154202cc4f6e734a83a4",
+  "6b3643ab40c5af52fdc498eb"
  ]
 }
