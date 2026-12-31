@@ -27,6 +27,7 @@ OUT = ROOT / 'data' / 'tr-macro.json'
 HOSTS = ['https://evds3.tcmb.gov.tr/igmevdsms-dis/', 'https://evds2.tcmb.gov.tr/service/evds/', 'https://evds3.tcmb.gov.tr/service/evds/']
 CPI_NEW, CPI_OLD, FUNDING = 'TP.TUKFIY2025.GENEL', 'TP.GENENDEKS.T1', 'TP.APIFON4'
 EPOCH = date(1970, 1, 1)
+FIRST = date(2020, 1, 1)   # the first month kept: 2020/12 is the oldest statement. A start of 'this year - 6' would have dropped 2020 on 1 January 2027
 
 
 def fetch(code, start, end, key, opener=urllib.request.urlopen):
@@ -92,7 +93,7 @@ def main():
         print('EVDS_API_KEY tanımlı değil; TÜFE ve TCMB fonlama maliyeti alınmadı (tr-macro.json değişmedi).')
         return
     today = datetime.now(timezone(timedelta(hours=3))).date()
-    start = date(today.year - 6, 1, 1)
+    start = FIRST
     cpi, chained = chain(fetch(CPI_NEW, date(2025, 1, 1), today, key), fetch(CPI_OLD, start, today, key))
     funding = [(day_number(d), v) for d, v in fetch(FUNDING, start, today, key) if d]
     if not cpi and not funding:

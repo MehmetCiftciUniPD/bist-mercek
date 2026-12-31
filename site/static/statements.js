@@ -122,6 +122,24 @@
       ...(alone.length ? [{ text: 'Şirket artık yalnız konsolide olmayan tablo verdiği için şu yılların da konsolide olmayan tablosu kullanıldı:', links: links(alone) }] : []),
     ];
   }
-  const api = { revised, peWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, note };
+  const COUNT = { 3: 'üç', 6: 'altı', 9: 'dokuz' };
+  /** What the score card (scorecard.py) was computed from, in two parts: { from: '... tablolarıyla ...', flows: '' or a sentence }.
+   *  Every period comes from the card itself; `today` (YYYY-MM-DD) tells an old year-end from a new one. */
+  function scoreBasis(sc, h, today) {
+    if (!sc || !sc.year) return { from: '', flows: '' };
+    const before = p => `${p.slice(0, 4) - 1}${p.slice(4)}`, [year, m] = sc.year.split('/'), n = COUNT[+m] || +m;
+    if (m === '12') {
+      const last = h?.p?.[h.p.length - 1], age = today ? today.slice(0, 4) * 12 + +today.slice(5, 7) - (year * 12 + 12) : 0;
+      const why = last && last !== sc.year ? ` (karşılaştırılabilir ${before(last)} tablosu yok)` : age >= 9 ? ' (şirketin daha yeni tablosu kaynaklarda yok)' : '';
+      return { from: `${year} yıl sonu tablolarıyla${sc.f && sc.prev ? `, ${sc.prev.slice(0, 4)} yıl sonuna karşı` : ''}${why}`, flows: '' };
+    }
+    const from = `${year} ${h?.fm ? 'hesap yılının' : 'yılının'} ilk ${n} ayının (${sc.year}) tablolarıyla${sc.f && sc.prev && !sc.fYear ? `, bir önceki yılın aynı dönemine (${sc.prev}) karşı` : ''}`;
+    if (sc.stretched) return { from, flows: `Geçen yılın karşılaştırılabilir ara dönemi olmadığı için ${n} aylık kâr ve nakit akışı 12/${+m} ile yıllığa çevrildi; mevsimsellik bu çevirmeyi yanıltabilir.` };
+    const f = !sc.f ? '' : sc.fYear ? `; Piotroski ${sc.fYear.slice(0, 4)} yılını ${sc.prev.slice(0, 4)} ile karşılaştırır, çünkü ${before(sc.year)} bilançosu kaynaklarda yok` : `; Piotroski ${n} ayı ${n} ayla karşılaştırır`;
+    return { from, flows: `Bilanço ya da piyasa değeriyle oranlanan kâr ve nakit akışı son 12 aya aittir${f}.` };
+  }
+  /** The small line under a return: whose profit it is. */
+  const scoreProfit = sc => (sc.stretched ? `${(COUNT[sc.months] || String(sc.months)).replace(/^./, c => c.toLocaleUpperCase('tr'))} aylık kâr yıllığa çevrildi` : sc.months < 12 ? 'Son 12 ayın kârı' : '');
+  const api = { scoreBasis, scoreProfit, revised, peWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, note };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Statements = api;
 })(typeof window !== 'undefined' ? window : globalThis);

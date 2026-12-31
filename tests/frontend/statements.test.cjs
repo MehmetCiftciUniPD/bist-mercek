@@ -60,6 +60,20 @@ const listed = { g: 'XI_29', m: 'tms29', p: ['2022/12', '2024/12', '2025/12', '2
 assert.match(S.note(listed, 'real'), /Halka arz öncesi/);
 assert.ok(!/önceki yıllar gösterilmez/.test(S.note(listed, 'real')) && !/2023 raporundaki/.test(S.note(listed, 'filed')));
 assert.match(S.note({ ...listed, p: ['2021/12', '2022/12', '2025/12', '2026/9'], k: [null, 1.9, 1.2432, 1] }, 'real'), /önceki yıllar gösterilmez/);
+// The score card names its own periods: three and six months (BALSU, KONTR, MRGYO read "ilk dokuz ay" or "2025 yıl sonu" until 2027-01-01), and a new year.
+const basis = (sc, p, today = '2026-12-31', more = {}) => S.scoreBasis(sc, { p, ...more }, today);
+assert.equal(basis({ year: '2026/9', prev: '2025/9', months: 9, f: {} }, ['2026/9']).from, '2026 yılının ilk dokuz ayının (2026/9) tablolarıyla, bir önceki yılın aynı dönemine (2025/9) karşı');
+assert.match(basis({ year: '2026/9', prev: '2025/9', months: 9, f: {} }, ['2026/9']).flows, /Piotroski dokuz ayı dokuz ayla karşılaştırır\.$/);
+const kontr = basis({ year: '2026/6', prev: '2024/12', fYear: '2025/12', months: 6, f: {} }, ['2026/6']);
+assert.equal(kontr.from, '2026 yılının ilk altı ayının (2026/6) tablolarıyla'); assert.match(kontr.flows, /Piotroski 2025 yılını 2024 ile karşılaştırır, çünkü 2025\/6 bilançosu kaynaklarda yok\.$/);
+assert.equal(basis({ year: '2026/3', months: 3 }, ['2026/3'], '2026-12-31', { fm: 5 }).from, '2026 hesap yılının ilk üç ayının (2026/3) tablolarıyla');
+assert.equal(basis({ year: '2026/6', months: 6 }, ['2026/6']).flows, 'Bilanço ya da piyasa değeriyle oranlanan kâr ve nakit akışı son 12 aya aittir.');
+assert.deepEqual(basis({ year: '2026/12', prev: '2025/12', months: 12, f: {} }, ['2026/9', '2026/12'], '2027-02-20'), { from: '2026 yıl sonu tablolarıyla, 2025 yıl sonuna karşı', flows: '' });
+assert.equal(basis({ year: '2025/12', months: 12 }, ['2025/12', '2026/9']).from, '2025 yıl sonu tablolarıyla (karşılaştırılabilir 2025/9 tablosu yok)');
+assert.match(basis({ year: '2025/12', months: 12 }, ['2025/12']).from, /daha yeni tablosu kaynaklarda yok/);
+assert.match(basis({ year: '2026/6', months: 6, stretched: true }, ['2026/6']).flows, /altı aylık kâr ve nakit akışı 12\/6 ile/);
+assert.deepEqual(S.scoreBasis(null), { from: '', flows: '' });
+assert.equal(S.scoreProfit({ months: 6 }), 'Son 12 ayın kârı'); assert.equal(S.scoreProfit({ months: 12 }), ''); assert.equal(S.scoreProfit({ months: 6, stretched: true }), 'Altı aylık kâr yıllığa çevrildi');
 // An empty P/E has a reason; a P/E or an unknown reason gives none.
 assert.equal(S.peWhy({ pe: null, peWhy: 'zarar' }).text, 'zarar');
 assert.match(S.peWhy({ pe: null, peWhy: 'para' }).title, /parasıyla/); assert.match(S.peWhy({ peWhy: 'donem' }).title, /aynı dönem/);

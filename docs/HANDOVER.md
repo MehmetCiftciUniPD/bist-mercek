@@ -2,6 +2,13 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-01 (round, 21:21 UTC of 31 December) · Claude Code · The new year, rehearsed
+- Both sites opened with the clock on 1, 4 and 5 January 2027: no error, the holiday is named. `evds.py` would have started the CPI in 2021 from today on ("this year - 6") and dropped 2020; it starts at a fixed 2020-01 now
+  (no figure on the site used those months: 593 companies compared, no difference).
+- Rehearsal of the 2026 annual reports in a scratch copy: 100 companies given a made-up 2026/12 column and a December CPI. Score card, valuation, screens and pages follow by themselves (97 cards moved to 2026/12 against 2025/12).
+  One text did not: the note under the score card had its periods written in. It also misnamed 20 companies today (three- and six-month reports: BALSU, FENER, KONTR, MRGYO, TERA). `Statements.scoreBasis` takes them from the card.
+- Still written in, true but ageing once the annual reports come (banks from late January): the list's columns and filter "2026/9 hasılat / net kâr / zararda" and the "2026/9 resmî özet" box (`page.html`, `columns.js`, `kap-summary.py`).
+
 ## 2026-12-31 (round, 18:21 UTC) · Claude Code · Closes when İş Yatırım cuts its page; a hasty smoke check
 - The evening run got no closes: the table page was cut off three times between 16:56 and 17:01 UTC. The duty went back as intended, Smart Money kept the day's reading of 18:37. `prices.fetch` now tries twice more, after 4 and 8 minutes.
 - The tests run of 15:28 UTC failed on "Escape did not return to the list in place": workspace.js puts the list back in place on the frame after a mode change, and the check scrolled before that frame. It waits for it now; the page was right.

@@ -74,3 +74,19 @@ def test_lab_reads_tr_macro_only_when_present(research, tmp_path, monkeypatch):
     assert abs(pol[0] - 0.1) < 1e-9 and pol[59] is None and len(pol) == len(weeks) - 1   # missing weeks stay None
     (root / 'data' / 'tr-macro.json').unlink()
     assert lab.tr_macro(weeks) == {}
+
+
+def test_a_new_year_does_not_shorten_the_series(research, monkeypatch, tmp_path):
+    """2027-01-01: 'this year - 6' would have started the series in 2021 and dropped the year of the oldest statements."""
+    evds = research('evds')
+    asked = []
+
+    class Clock(evds.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2027, 1, 2, 5, 0, tzinfo=tz)
+    monkeypatch.setattr(evds, 'datetime', Clock)
+    monkeypatch.setattr(evds, 'fetch', lambda code, start, end, key: asked.append((code, start.isoformat())) or [])
+    monkeypatch.setenv('EVDS_API_KEY', 'x')
+    evds.main()
+    assert dict(asked)[evds.CPI_OLD] == '2020-01-01'

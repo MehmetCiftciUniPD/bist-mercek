@@ -2067,3 +2067,8 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Both sites' smc-study.py count every sweep, as the filters list them: the BIST panel's wording stands (METHODOLOGY). ABD: no event differs from the market (q >= 0.13), page sentence extended to sweeps.
 - Released BIST 20261231-182557, ABD 20261231-183237; undo with `bash research/rollback.sh <stamp>` in that repository.
 - Next: Saturday's weekly price history (right_weeks, new bridges); the night run's crypto step; ABD's Smart Money of 2026-12-31 after its close.
+
+## Round 2026-12-31 21:21 UTC (scheduled; the new year)
+- Health: the evening run published at 19:28 UTC, everything as of 2026-12-31, 40/40 checks; Flip Radar 2026-12-31.
+- Done: CPI series keeps its first year; the score card's note names its own periods (20 companies misnamed); rehearsal of 2026/12 statements (HANDOVER).
+- Next: before late January, the list's fixed 2026/9 columns and loss filter should follow each company's newest report; Saturday's weekly price history (right_weeks, new bridges); ABD's 2026-12-31 close after tonight's run.
