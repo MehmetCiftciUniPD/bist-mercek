@@ -2841,7 +2841,7 @@ document.addEventListener('click', e => {
   if (sv && typeof Screens !== 'undefined') {
     const sectors = new Set(rows.map(r => r.s).filter(Boolean));
     const x = Screens.restore(SAVED[+sv.dataset.saved], { screen: k => SCREENS.some(s => s[0] === k), sector: v => sectors.has(v), preset: k => Columns.PRESETS.some(p => p[0] === k),
-      sort: (k, cols) => !!COLDEF[k]?.[0] && Columns.columns(cols ? Columns.readView(cols) : COLVIEW).includes(k) });
+      sort: (k, cols) => !!COLDEF[k]?.[0] && (Columns.columns(cols ? Columns.readView(cols) : COLVIEW).includes(k) || (k === 'smcB' && !!SmcFilters.event(SAVED[+sv.dataset.saved].screens || []))) });
     state.screens = new Set(x.screens);
     if (x.sector !== undefined) { state.sector = x.sector; $('sector').value = x.sector; }
     if (x.cols) { COLVIEW = Columns.readView(x.cols); saveCols(); renderColPick(); }
@@ -2969,7 +2969,7 @@ const COLDEF = {
   lo52: [r => r.lo52 ?? null, r => numCell(r.lo52, x => N2.format(x))],
   rv20: [r => r.rv20 ?? null, r => has(r.rv20) ? `<span class="num">${N1.format(r.rv20)}×</span>` : DASH],
   smcT: [r => r.smc ? r.smc.trend : null, r => trendPill(r.smc)],
-  smcB: [r => SmcFilters.cell(r.smc)?.sort ?? null, r => { const x = SmcFilters.cell(r.smc); return x ? `<span class="trend ${x.up ? 'up' : 'down'}${x.back ? ' faded' : ''}" title="${esc(x.title)}">${esc(x.text)}</span>${x.age ? `<small class="dash nowrap"> ${esc(x.age)}</small>` : ''}` : DASH; }],
+  smcB: [r => smcShown(r)?.sort ?? null, r => { const x = smcShown(r); return x ? `<span class="trend ${x.up ? 'up' : 'down'}${x.back ? ' faded' : ''}" title="${esc(x.title)}">${esc(x.text)}</span>${x.age ? `<small class="dash nowrap"> ${esc(x.age)}</small>` : ''}` : DASH; }],
   smcZ: [r => r.smc?.zone || null, r => r.smc?.zone ? ({ premium: 'Pahalı yarı', discount: 'Ucuz yarı', eq: 'Orta' })[r.smc.zone] || DASH : DASH],
   mc: [r => r.mc, r => cell(r.mc)],
   pe: [r => r.pe, r => peCell(r)], pb: [r => r.pb, r => has(r.pb) ? `<span class="num">${pbText(r.pb)}</span>` : DASH],
@@ -3007,6 +3007,10 @@ const COLDEF = {
 // The overview keeps the classes it had before views existed; other views give way in column order (Columns.prio).
 const GENEL_CLS = { s: 'cq4 hide-s hide-m', mc: 'cq1 hide-s hide-m', bbr: 'cq7 hide-s hide-m', fhc: 'cq6 hide-s hide-m', dd: 'hide-s', usd: 'cq3 hide-s hide-m',
   smcT: 'hide-s', pe: 'cq2 hide-s hide-m', pb: 'cq2 hide-s hide-m', f: 'cq5 hide-s hide-m', rev: 'cq8 hide-s hide-m', ni: 'cq8 hide-s hide-m', spark: 'cq9 hide-s hide-m', last: 'cq9 hide-s hide-m' };
+// With a smart money filter on, the list shows its event (last break or sweep) in every view and starts with the newest.
+const smcEvent = () => SmcFilters.event([...state.screens]);
+const smcShown = r => smcEvent() === 'sweep' ? SmcFilters.sweepCell(r.smc) : SmcFilters.cell(r.smc);
+function usualSort() { return smcEvent() ? { key: 'smcB', dir: -1 } : { key: Columns.defaultSort(COLVIEW), dir: Columns.sortDir(Columns.defaultSort(COLVIEW)) }; }
 let COLVIEW = Columns.readView(store.get(Columns.KEY, null));
 function saveCols() { store.set(Columns.KEY, COLVIEW); }
 function renderColPick() {
@@ -3023,7 +3027,7 @@ function setColView(v, presetChanged) {
   COLVIEW = v; saveCols();
   // A new preset sorts by its lead column; an edited view keeps the sort while that column is listed.
   const listed = Columns.columns(COLVIEW);
-  if (presetChanged || !listed.includes(state.sort) || !COLDEF[state.sort]?.[0]) {
+  if (!(state.sort === 'smcB' && smcEvent()) && (presetChanged || !listed.includes(state.sort) || !COLDEF[state.sort]?.[0])) {
     state.sort = Columns.defaultSort(COLVIEW);
     // Never sort by a column that is not listed: the first sortable one after the company instead.
     if (!listed.includes(state.sort) || !COLDEF[state.sort]?.[0]) state.sort = listed.find(k => k !== 'c' && k !== 'px' && COLDEF[k]?.[0]) || 'c';
@@ -3032,8 +3036,13 @@ function setColView(v, presetChanged) {
   renderColPick(); renderRegister();
 }
 function activeCols() {
-  const keys = Columns.columns(COLVIEW).filter(k => COLDEF[k]);
-  return keys.map((k, i) => ({ k, label: Columns.META[k][0], title: Columns.META[k][1], get: COLDEF[k][0], cell: COLDEF[k][1],
+  let keys = Columns.columns(COLVIEW).filter(k => COLDEF[k]);
+  const ev = smcEvent();
+  if (ev && !keys.includes('smcB')) {
+    if (COLVIEW.preset === 'genel') keys = keys.filter(k => k !== 'smcT');   // the event gives the direction; no room for both
+    keys.splice(keys.indexOf('px') + 1, 0, 'smcB');
+  }
+  return keys.map((k, i) => ({ k, label: k === 'smcB' && ev === 'sweep' ? 'Süpürme' : Columns.META[k][0], title: Columns.META[k][1], get: COLDEF[k][0], cell: COLDEF[k][1],
     cls: [COLVIEW.preset === 'genel' ? GENEL_CLS[k] || '' : Columns.prio(i), COLDEF[k][2] || ''].join(' ').trim() }));
 }
 
@@ -3082,7 +3091,7 @@ function visible() {
     const x = get(a), y = get(b);
     const ex = x === null || x === undefined || x === '', ey = y === null || y === undefined || y === '';
     if (ex || ey) return ex === ey ? 0 : ex ? 1 : -1;   // empty values always last
-    return (typeof x === 'string' ? x.localeCompare(y, 'tr') : x - y) * state.dir;
+    return (typeof x === 'string' ? x.localeCompare(y, 'tr') : x - y) * state.dir || (state.sort === 'smcB' ? (b.mc || 0) - (a.mc || 0) : 0);
   });
   return list;
 }
@@ -3117,6 +3126,7 @@ function pskObserve(fresh) {
 // Rows are built as the reader reaches them (lazylist.js): the first screen at once, a spacer keeps the full height.
 let REG_LIST = [], REG_LAZY = null;
 function renderRegister() {
+  if (state.sort === 'smcB' && !activeCols().some(c => c.k === 'smcB')) { const u = usualSort(); state.sort = u.key; state.dir = u.dir; }   // its filter is off again
   const list = REG_LIST = visible();
   REG_LAZY?.stop(); REG_LAZY = null;
   $('count').textContent = `${N0.format(list.length)} şirket`;
@@ -3155,7 +3165,7 @@ function syncUrl() {
   clearTimeout(urlTimer);
   urlTimer = setTimeout(() => {   // typing: one address, not one per letter
     if (state.view !== 'list') return;
-    const usual = state.sort === Columns.defaultSort(COLVIEW) && state.dir === Columns.sortDir(state.sort);
+    const u = usualSort(), usual = state.sort === u.key && state.dir === u.dir;
     const q = UrlState.query({ filtre: [...state.screens].filter(k => k !== 'all'), sektor: state.sector, gorunum: COLVIEW.preset === 'genel' ? '' : COLVIEW.preset,
       sutun: COLVIEW.preset === 'ozel' ? COLVIEW.custom : [], sira: usual ? '' : UrlState.sortText(state.sort, state.dir), ara: state.q.trim() }, location.search);
     if (q !== location.search) history.replaceState(null, '', location.pathname + q + location.hash);
@@ -3170,8 +3180,8 @@ function readUrl() {
   if (Columns.PRESETS.some(p => p[0] === view)) {   // the reader's own stored view is not overwritten by a link
     const custom = UrlState.list(s, 'sutun');
     COLVIEW = Columns.readView({ preset: view, custom: view === 'ozel' && custom.length ? custom : COLVIEW.custom }); renderColPick();
-    state.sort = Columns.defaultSort(COLVIEW); state.dir = Columns.sortDir(state.sort);
   }
+  if (smcEvent() || Columns.PRESETS.some(p => p[0] === view)) { const u = usualSort(); state.sort = u.key; state.dir = u.dir; }
   const sort = UrlState.readSort(UrlState.read(s, 'sira')); if (sort && COLDEF[sort.key]?.[0]) { state.sort = sort.key; state.dir = sort.dir; }
   const q = UrlState.read(s, 'ara'); if (q) { state.q = q; $('q').value = q; }
   urlReady = true;
@@ -4314,6 +4324,7 @@ renderColPick();
 function toggleScreen(k, on) {
   if (on) state.screens.add(k); else state.screens.delete(k);
   if (on && ['bb', 'bbdd'].includes(k)) { state.sort = 'bbr'; state.dir = -1; }
+  if (on && SmcFilters.event([k])) { state.sort = 'smcB'; state.dir = -1; }
   if (on && ['cand', 'fund'].includes(k)) { state.sort = 'fhc'; state.dir = -1; }
 }
 function screensChanged() {
@@ -4346,7 +4357,7 @@ window.addEventListener('popstate', () => {
 $('facts').addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (!b) return;
   const go = b.dataset.go;
-  if (go.startsWith('f:')) { showView('list'); state.screens = new Set([go.slice(2)]); syncChips(); renderRegister(); $('register').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (go.startsWith('f:')) { showView('list'); state.screens = new Set(); toggleScreen(go.slice(2), true); syncChips(); renderRegister(); $('register').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else if (go === 'health') { const h = $('health'); if (h) { h.open = true; h.scrollIntoView({ behavior: 'smooth' }); } }
   else showView(go);
 });

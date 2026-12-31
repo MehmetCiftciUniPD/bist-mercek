@@ -36,4 +36,12 @@ same([gone.text, gone.age, gone.back], ['▽ BOS', 'geri döndü', true]);
 assert.ok(gone.title.includes('3 seans önce') && gone.title.includes('gerisine döndü'));
 assert.ok(S.cell(brk(1, 'BOS', 0)).sort > c.sort);
 assert.equal(S.cell({ trend: 0, last: null }), null); assert.equal(S.cell(undefined), null);
+
+// The event the chosen filters are about, and the sweep's own column: the newest sorts first.
+same([S.event([]), S.event(['nope', '']), S.event(['smcNewUp']), S.event(['smcDisc']), S.event(['smcSweepUp']), S.event(['smcSweepDn', 'smcPrem']), S.event(['smcSweepUp', 'smcNewUp'])],
+  [null, null, 'break', 'break', 'sweep', 'sweep', 'break']);
+const sw = n => S.sweepCell({ sweep: { dir: 1, n } });
+same([sw(0).text, sw(0).age, sw(2).age, sw(5)], ['▲ Süpürme', 'son seans', '2 seans önce', null]);
+assert.ok(sw(0).sort > sw(1).sort && S.sweepCell({ sweep: { dir: -1, n: 1 } }).title.startsWith('Tepe'));
+assert.equal(S.sweepCell(undefined), null);
 console.log('smcfilters tests passed');

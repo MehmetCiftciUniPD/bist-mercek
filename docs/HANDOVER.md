@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-31 (owner's request) · Claude Code · Smart Money filters list the newest first
+- The owner asked for the newest Smart Money breaks on top (2026-12-31). A filter of that group sorts by its event, newest first, and puts the event's column ("Son kırılım", or "Süpürme" for the two sweep
+  filters) after the price in every view (`SmcFilters.event`, `usualSort()` in page.html). Clearing the filter brings the view's own order back; another order chosen by the reader stays and goes into the link. Same day: larger company first.
+  In the overview the "Fiyat yapısı" column gives way to it. ABD: the same on both lists. The smoke tests check the order for all sixteen filters.
+
 ## 2026-12-31 (round, 09:21 UTC) · Claude Code · Yahoo closes that are not the exchange's are replaced
 - `price-scale.json` `z` (`price_checks.wrong_closes`): [day, official / Yahoo close, Yahoo's return, weekly return on a week's last session]. The factor is applied only while Yahoo still shows that return, so a close
   Yahoo repairs is not changed twice. Applied first of all: `righted()` in `repaired()` and `price_checks.main()`, `right_rows()` in `smc.py`, `right_weeks()` in `price-history.py`.

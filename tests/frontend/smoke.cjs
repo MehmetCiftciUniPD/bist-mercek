@@ -147,7 +147,15 @@ function smcFixture() {
         const n = (await p.locator('#count').innerText()).split(' ')[0];
         const badge = (await p.locator(`#chips label:has(input[data-k="${k}"]) .n`).innerText()).replace(/\./g, '');
         if (n.replace(/\./g, '') !== badge) fail(`filter ${k}: count ${badge} but list ${n}`);
+        // A smart money filter shows its event in the list, the newest first (smcfilters.js); without it the column goes again.
+        if (k.startsWith('smc')) {
+          const [title, ages] = await p.evaluate(() => { const h = [...document.querySelectorAll('#register th')], i = h.findIndex(t => t.dataset.k === 'smcB');
+            return [h[i]?.getAttribute('aria-sort'), [...document.querySelectorAll('#register tbody tr[data-c]')].map(t => t.cells[i]?.innerText.match(/son seans|(\d+) seans önce/)).filter(Boolean).map(m => Number(m[1] || 0))]; });
+          if (+badge && title !== 'descending') fail(`filter ${k}: not sorted by its event`);
+          if (ages.some((x, i) => i && x < ages[i - 1])) fail(`filter ${k}: newest not first (${ages.slice(0, 12)})`);
+        }
         await p.locator(`#chips input[data-k="${k}"]`).uncheck();
+        if (k === 'smcNewUp' && await p.locator('#register th[data-k="smcB"]').count()) fail('smart money: event column stays without its filter');
       }
       console.log(`filters checked: ${keys.length}`);
       await p.locator('#chips input[data-k="bb"]').check();

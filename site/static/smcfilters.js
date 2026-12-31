@@ -39,6 +39,14 @@ const GROUPS = Object.keys(SIDES).map(k => [TITLES[k], SIDES[k].map(x => x[0])])
 const SCREENS = ALL.map(([k, name, , rule]) => [k, name, r => rule(r.smc)]);
 const HELP = Object.fromEntries(ALL.map(([k, , help]) => [k, help]));
 
+// Which event the chosen filters are about: 'sweep' when a sweep is chosen without a break, 'break' for every other smart money
+// filter, null without one. The list then shows that event's column with the newest on top.
+const SWEEPS = ['smcSweepUp', 'smcSweepDn'], BREAKS = ['smcNewUp', 'smcTurnUp', 'smcBosUp', 'smcNewDn', 'smcTurnDn', 'smcBosDn'];
+function event(keys) {
+  const on = keys.filter(k => Object.hasOwn(HELP, k));
+  return !on.length ? null : on.some(k => SWEEPS.includes(k)) && !on.some(k => BREAKS.includes(k)) ? 'sweep' : 'break';
+}
+
 // The list's column: "▲ CHoCH 2 seans önce", or "△ CHoCH geri döndü" when the close is back behind the level. `sort`: the newest first (the day of the break).
 const age = n => !Number.isFinite(n) ? '' : n === 0 ? 'son seans' : `${n} seans önce`;
 function cell(s) {
@@ -49,7 +57,16 @@ function cell(s) {
     title: `${b.k === 'CHoCH' ? 'Yön değişimi' : 'Eğilimin devamı'}, ${up ? 'yukarı' : 'aşağı'}${Number.isFinite(b.n) ? b.n === 0 ? '; son seansta' : `; ${b.n} seans önce` : ''}${back ? '; fiyat kırılan seviyenin gerisine döndü' : ''}` };
 }
 
-const api = { NEW, TITLES, GROUPS, SCREENS, HELP, cell };
+// The same for the last sweep: "▲ Süpürme 2 seans önce" (a swept low), only while it is new.
+function sweepCell(s) {
+  const w = s?.sweep;
+  if (!fresh(w)) return null;
+  const up = w.dir === 1;
+  return { up, back: false, text: `${up ? '▲' : '▼'} Süpürme`, age: age(w.n), sort: -w.n,
+    title: `${up ? 'Dip' : 'Tepe'} süpürmesi; ${w.n === 0 ? 'son seansta' : `${w.n} seans önce`}` };
+}
+
+const api = { NEW, TITLES, GROUPS, SCREENS, HELP, event, cell, sweepCell };
 if (typeof window !== 'undefined') window.SmcFilters = api;
 if (typeof module !== 'undefined') module.exports = api;
 })();
