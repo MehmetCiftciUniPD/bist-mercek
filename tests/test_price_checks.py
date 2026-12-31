@@ -296,3 +296,27 @@ def test_a_series_is_used_only_as_far_back_as_it_agrees(research, tmp_path, monk
     monkeypatch.setattr(p, 'daily_moves', lambda scale=None: {'A': [{**moves[1], 'r': c[40] / c[39] - 1, 'adj': s['c'][40] / s['c'][39] - 1}]})
     got = p.clean({'A': {**s, 'c': c}})['A']
     assert got['d'][0] == 130 and abs(got['c'][0] / c[30] - 0.75) < 1e-9 and got['c'][-1] == c[-1]
+
+
+def test_a_failed_reading_keeps_what_the_last_run_found(research):
+    p = research('price_checks')
+    before = {'A': {'since': 120, 'from': 150, 'moves': [{'d': 120, 'r': -0.4, 'kind': 'source_error', 'isy': 0.01, 'adj': 0.01}]},
+              'B': {'since': 90, 'moves': []}}
+    fresh = {'A': [{'d': 120, 'r': -0.4, 'kind': 'unexplained'}, {'d': 130, 'r': 0.3, 'kind': 'unexplained'}]}
+    a = p.keep_moves(fresh, before)['A']
+    assert a[0]['kind'] == 'source_error' and a[0]['adj'] == 0.01 and a[1] == fresh['A'][1]
+    assert p.keep_moves({'A': [{'d': 120, 'r': 0.0, 'kind': 'unexplained'}]}, before)['A'][0]['kind'] == 'unexplained'   # Yahoo repaired it
+    # read now: the new answer; not read: the last one (B agreed throughout); never compared: from its flag
+    assert p.keep_unread({'C': None, 'D': 70}, {'A': 130, 'B': 90, 'C': 50, 'D': 60, 'E': 40}, before) == {'A': 150, 'B': None, 'C': None, 'D': 70, 'E': 40}
+
+
+def test_a_dividend_is_not_taken_off_twice(research, tmp_path, monkeypatch):
+    p, dividends = research('price_checks'), research('dividends')
+    s = {'d': [10, 11, 12], 'c': [100.0, 100.0, 60.0], 'divs': [[12, 5.0]]}
+    move = {'d': 12, 'r': -0.4, 'kind': 'source_error', 'adj': 0.0}
+    assert p.mended({'A': s}, {'A': [move]})['A'] is s                # left to cut()
+    scale = tmp_path / 'scale.json'
+    scale.write_text(json.dumps({'companies': {'A': {'to': 12, 'm': [[10, 1.0]], 'y': [[12, 0.04]]}}}))
+    monkeypatch.setattr(p, 'OUT', tmp_path / 'none.json')
+    two = {**s, 'c': [100.0, 100.0, 96.0], 'divs': [[12, 5.0], [12, 3.0]]}
+    assert abs(sum(x for _, x in p.repaired({'A': two}, scale)['A']['divs']) - 4.0) < 1e-9

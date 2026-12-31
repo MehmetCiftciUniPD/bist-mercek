@@ -2088,7 +2088,7 @@ Contract: valid · `price-checks@5` · validation `passed` · as of 2026-12-30
 - `asOf`: string
 - `sources`: array<string>
 - `coverage`: object
-  - `<key>` × 10 (e.g. `shares`): number
+  - `<key>` × 11 (e.g. `shares`): number
 - `validationStatus`: string
 - `methodologyVersion`: string
 - `limitations`: array<string>

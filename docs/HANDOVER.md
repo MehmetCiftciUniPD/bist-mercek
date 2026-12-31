@@ -9,9 +9,12 @@ Newest entry first. Each agent adds an entry when it finishes a piece of work.
 - `price-scale.json` also holds `x` (scale changes that are not the exchange's own, inside the limit: AKYHO 2024-08-28, FENER 2024-12-17, CONSE, ENTRA, VKGYO, GEDIK) and `y` (dividends whose share of the close is wrong: TUPRS
   2023-09-29 twice the real one, ULUFA eight times, MERIT). All 457 shares with a changed scale were measured again; the daily run goes on with 15 a day.
 - Weekly: `bridge()` takes `adj` for real capital events too (`real_move`), still only when the official closes agree. 16 series lost their break (BUCIM, FENER, HEKTS, TSPOR, KATMR, IDGYO...); only RUZYE has one left.
+- İş Yatırım not answering: the last run's `adj` and `from` stay (`keep_moves`, `keep_unread`), and the file says `partial` when under 90% of the flagged shares were compared.
+- The composite factor's class went from Exploratory to In-sample tested (it passes before 2025, not after); its t is 1.84 (was 1.87).
 - Effect: 614,552 → 671,224 share-days; panel 15,422 → 17,248 share-months. No conclusion changed: no screen passes q 0.05.
 - The price check now reads the flagged shares' whole official series (81 requests, 2-3 minutes in the run).
 - Open: ENTRA's daily chart and 1-year return follow with the next Smart Money run. NTHOL 2024-11-14: İş Yatırım's adjusted close steps by 11% without a reason found.
+  SKYLP 2024-04: Yahoo's close was frozen at 152.0 for days, not flagged because the catch-up stayed inside the limit.
 
 ## 2026-12-31 (round, 03:21 UTC) · Claude Code · One-year return up to the newest official close
 - It ended on the last weekly bar: SKBNK -50.1% beside -41.2% since the turn of the year. Now `site.year_return`: from the daily close on or before the same day a year

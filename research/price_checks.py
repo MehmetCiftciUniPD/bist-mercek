@@ -50,6 +50,7 @@ DATA = ROOT / 'data'
 DAILY = Path('/tmp/mercek-daily.json.gz')
 OUT = DATA / 'price-anomalies.json'
 SCALE = DATA / 'price-scale.json'
+METHOD = 'price-checks@5'
 LIMIT = 0.105            # 10% limit plus rounding of the base price
 MARKET_MIN = 100         # a market day has closes for at least this many shares
 EVENT_DAYS = 20
@@ -433,6 +434,8 @@ def mended(series, moves):
             if m['kind'] not in FLAG or adj is None or abs(adj) > LIMIT or not i or not s['c'][i - 1] \
                     or abs(s['c'][i] / s['c'][i - 1] - 1 - m['r']) > 0.01:
                 continue
+            if any(d > s['d'][i - 1] and d <= m['d'] for d, _ in s.get('divs') or []):      # dividends.adjust() would take it off again
+                continue
             f = (1 + m['r']) / (1 + adj)
             factor = [x * f if k < i else x for k, x in enumerate(factor)]
             done.append([m['d'], round(f, 6)])
@@ -456,7 +459,10 @@ def repaired(series, scale=None):
         real, divs = dict(map(tuple, v['y'])), []
         for day, amount in s['divs']:
             i = next((k for k, d in enumerate(s['d']) if d >= day), 0)
-            divs.append([day, real[s['d'][i]] * s['c'][i - 1] if i and s['d'][i] in real else amount])
+            bar = s['d'][i] if i else None
+            if bar in real:             # the share of the whole day: two payments on one day count once
+                amount, real[bar] = (real[bar] or 0) * s['c'][i - 1], None
+            divs.append([day, amount])
         out[code] = {**s, 'divs': divs}
     return out
 
@@ -546,7 +552,8 @@ def trim(series, flags):
 
 def agreement(series, anomalies, scales, history, workers=WORKERS):
     """{code: first day its repaired series agrees with the exchange, or None for throughout} for every flagged share that
-    could be read (agrees_from(), on the dividend-adjusted series as İş Yatırım's adjusted closes are)."""
+    could be read (agrees_from(), on the dividend-adjusted series as İş Yatırım's adjusted closes are). A share that could not
+    be read is left out: keep_unread() decides on it."""
     import dividends
 
     def look(code):
@@ -555,13 +562,30 @@ def agreement(series, anomalies, scales, history, workers=WORKERS):
             steady = len((scales.get(code) or {}).get('m') or []) <= MAX_STEPS
             fixed = mended({code: series[code]}, {code: anomalies[code]} if steady else {})[code]
             return code, agrees_from(dividends.adjust(fixed)[0], official) if official else 0
-        except Exception as error:      # one share's failure does not lose the others; it is cut at its flag
+        except Exception as error:      # one share's failure does not lose the others
             print(f'{code}: karşılaştırılamadı ({error})', file=sys.stderr)
             return code, 0
     codes = sorted(flagged(anomalies))
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         got = dict(pool.map(look, codes))
-    return {c: flagged(anomalies)[c] if d == 0 else d for c, d in got.items()}
+    return {c: d for c, d in got.items() if d != 0}
+
+
+def keep_moves(anomalies, before):
+    """A move İş Yatırım did not answer for this time keeps what an earlier run read of it (`before`: {code: company record}
+    of the last price-anomalies.json), as long as Yahoo still shows the same move."""
+    out = {}
+    for code, moves in anomalies.items():
+        known = {m['d']: m for m in (before.get(code) or {}).get('moves', []) if m.get('isy') is not None}
+        out[code] = [{**m, **{k: known[m['d']][k] for k in ('kind', 'isy', 'adj', 'cap', 'scale') if k in known[m['d']]}}
+                     if m.get('isy') is None and m['d'] in known and abs(known[m['d']]['r'] - m['r']) <= 0.01 else m for m in moves]
+    return out
+
+
+def keep_unread(since, last, before):
+    """`since` (agreement()) with the flagged shares that could not be read this time: the day the last run found stays; a share
+    no run has compared yet starts at its last flag. `before` is {} when the last file was written by an older method."""
+    return {c: since[c] if c in since else before[c].get('from') if (before.get(c) or {}).get('since') else day for c, day in last.items()}
 
 
 def main():
@@ -571,6 +595,8 @@ def main():
     scales = json.loads(SCALE.read_text())['companies'] if SCALE.exists() else {}
     anomalies = add_hidden(classify(series, events), series, scales)
     cache, since = isyatirim.load(), {}
+    stored = json.loads(OUT.read_text()) if OUT.exists() else {}
+    before = stored.get('companies', {}) if stored.get('methodologyVersion') == METHOD else {}
 
     def history(code, start, end):      # a flagged share is read once, over its whole series: agreement() needs it
         if any(m['kind'] in FLAG for m in anomalies[code]):
@@ -578,14 +604,15 @@ def main():
         return isyatirim.history(code, start, end, cache=cache)
     try:
         anomalies, checked = cross_check(anomalies, history=history, series=series)
+        anomalies = keep_moves(anomalies, before)
         since = agreement(series, anomalies, scales, lambda code: isyatirim.history(code, EPOCH + timedelta(days=series[code]['d'][0]), None, cache=cache))
         isyatirim.save(cache)
     except Exception as error:      # no network or no cache directory: the classification stands as it is
         print(f'İş Yatırım karşılaştırması yapılamadı: {error}', file=sys.stderr)
-        checked = 0
+        checked, anomalies = 0, keep_moves(anomalies, before)
     last = flagged(anomalies)
-    if not since:                       # nothing could be compared this time: what the last run found stays
-        since = {c: d for c, d in agreed().items() if c in last}
+    compared = len(since)
+    since = keep_unread(since, last, before)
     counts = {}
     for items in anomalies.values():
         for x in items:
@@ -593,8 +620,8 @@ def main():
     newest = max(max(s['d']) for s in series.values() if s['d'])
     companies = {c: {'since': last.get(c), **({'from': since[c]} if since.get(c) else {}), 'moves': items} for c, items in sorted(anomalies.items())}
     doc = {**contract.envelope('BIST', as_of=EPOCH + timedelta(days=newest), sources=['Yahoo Finance günlük kapanış', 'KAP sermaye artırımı bildirimleri', 'İş Yatırım günlük kapanış ve sermaye (HisseTekil)'],
-                               coverage={'shares': len(series), 'moves': sum(counts.values()), 'flaggedShares': len(last), 'crossChecked': checked, **counts},
-                               validation='passed', methodology='price-checks@5',
+                               coverage={'shares': len(series), 'moves': sum(counts.values()), 'flaggedShares': len(last), 'crossChecked': checked, 'compared': compared, **counts},
+                               validation='passed' if compared >= 0.9 * len(last) else 'partial', methodology=METHOD,
                                limitations=['KAP olayları son 400 günle sınırlı; daha eski bedelsiz/bedelli artırımlar İş Yatırım sermaye (SERMAYE) değişimiyle yakalanır.',
                                             'Temettü gününde baz fiyat önceki kapanış eksi temettüdür (Yahoo temettü tutarları); sınır bu baza göre sınanır.',
                                             'İşaretli her hareket İş Yatırım günlük serisiyle karşılaştırılır: sermaye değişimi capital_event, sınır içi resmî kapanış source_error, ikisi de değilse unexplained.',
