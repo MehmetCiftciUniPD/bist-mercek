@@ -2073,3 +2073,4 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Done: CPI series keeps its first year; the score card's note names its own periods (20 companies misnamed); rehearsal of 2026/12 statements (HANDOVER).
 - Next: before late January, the list's fixed 2026/9 columns and loss filter should follow each company's newest report; Saturday's weekly price history (right_weeks, new bridges); ABD's 2026-12-31 close after tonight's run.
 - Released 20261231-212732; undo `bash research/rollback.sh 20261231-212732`.
+- Second release 20261231-213205: KLRHO's Smart Money file back, merge rule fixed; undo `bash research/rollback.sh 20261231-213205`.
