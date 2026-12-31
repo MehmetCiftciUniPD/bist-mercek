@@ -349,6 +349,8 @@ function smcFixture() {
         const rw = (await p.locator('#register').boundingBox())?.width || 0;
         if (rw < vp.width * 0.7 || await p.locator('#file').isVisible()) fail(`${name}: Tablo mode did not give the list the width (${Math.round(rw)} px)`);
         if (await p.locator('#register th[data-k="pe"]').isHidden()) fail(`${name}: Tablo mode shows no extra columns`);
+        // The mode change puts the list back in place on the next frame; a slow machine scrolled before it (CI, 2026-12-31).
+        await p.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
         await p.evaluate(() => { document.getElementById('register').scrollTop = 400; });
         const code = await p.evaluate(() => { const r = document.getElementById('register'), top = r.getBoundingClientRect().top; return [...r.querySelectorAll('tr[data-c]')].find(tr => tr.getBoundingClientRect().top > top + 60)?.dataset.c; });
         await p.click(`#register tr[data-c="${code}"]`);

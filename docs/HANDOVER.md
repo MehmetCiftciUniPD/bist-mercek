@@ -2,6 +2,10 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-31 (round, 18:21 UTC) · Claude Code · Closes when İş Yatırım cuts its page; a hasty smoke check
+- The evening run got no closes: the table page was cut off three times between 16:56 and 17:01 UTC. The duty went back as intended, Smart Money kept the day's reading of 18:37. `prices.fetch` now tries twice more, after 4 and 8 minutes.
+- The tests run of 15:28 UTC failed on "Escape did not return to the list in place": workspace.js puts the list back in place on the frame after a mode change, and the check scrolled before that frame. It waits for it now; the page was right.
+
 ## 2026-12-31 (round, 15:21 UTC) · Claude Code · The close run no longer depends on GitHub's schedule
 - GitHub started none of the four triggers of `kapanis.yml` due before 15:21 UTC (and dropped analyses.yml's of 11:47 and 13:47). The run now also starts when `analyses.yml` or `tests` ends on main (`workflow_run`): on each of the
   last 18 weekdays one ended between 11:00 and 18:30 Istanbul, mostly the noon run at about 13:00. It waits in two jobs (to 16:00, then to 18:32 and for the closes), always reads main, and stops at once when the day is read.

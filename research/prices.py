@@ -118,15 +118,17 @@ def parse(raw):
 
 
 WAITS = (30, 90)   # seconds before the 2nd and 3rd attempt
+LONGER = (240, 480)   # and before two more when the page itself could not be read: on 2026-12-31 it was cut off three times in four minutes,
+                      # and the evening's closes waited for the next run, an hour and a half later
 
 
 def fetch(url, opener=urlopen, sleep=time.sleep):
-    """The page's HTML. A timeout, connection error or cut-off body is retried after WAITS (2026-12-04: one read timeout
+    """The page's HTML. A timeout, connection error or cut-off body is retried after WAITS and LONGER (2026-12-04: one read timeout
     lost the day's prices and score card); the last error is raised when every attempt fails."""
     # Compressed since 2026-12-23: 0.28 instead of 1.70 MB. The source sends slowly and cut the plain page three times
     # in December (4, 10 and 23), each time losing the close.
     request = Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'tr-TR,tr;q=0.9', 'Accept-Encoding': 'gzip'})
-    for attempt, wait in enumerate((0,) + WAITS):
+    for attempt, wait in enumerate((0,) + WAITS + LONGER):
         if wait:
             print(f'{attempt + 1}. deneme {wait} sn sonra', file=sys.stderr)
             sleep(wait)

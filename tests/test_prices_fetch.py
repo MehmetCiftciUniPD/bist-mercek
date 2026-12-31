@@ -26,6 +26,22 @@ def test_fetch_retries_a_timeout_then_reads_the_page(research):
     assert len(calls) == 3 and waits == list(pr.WAITS)
 
 
+def test_a_page_cut_off_again_and_again_is_asked_for_a_quarter_of_an_hour(research):
+    # 2026-12-31: three cuts within four minutes left the evening without its closes until the next run.
+    from http.client import IncompleteRead
+    pr = research('prices')
+    waits, answers = [], [IncompleteRead(b'')] * 4 + [Page(b'<table>ok</table>')]
+
+    def opener(request, timeout):
+        answer = answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    assert pr.fetch('https://example.invalid/', opener, waits.append) == '<table>ok</table>'
+    assert waits == [30, 90, 240, 480]
+
+
 def test_fetch_retries_a_body_cut_off_mid_read(research):
     # 2026-12-10: IncompleteRead (an HTTPException, not an OSError) ended the close run's prices.py at once.
     from http.client import IncompleteRead
