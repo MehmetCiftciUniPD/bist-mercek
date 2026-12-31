@@ -7,6 +7,7 @@ Newest entry first. Each agent adds an entry when it finishes a piece of work.
 - `flip_radar.py` stopped on real prices (numpy numbers in `json.dumps`) and the publish script would have stopped with it. Fixed; a fault in this screen now only warns (`publish-site.sh`), and `site.py` writes the file without the trade history.
 - The running session is no longer appended to the intraday columns: the delayed quotes miss 5-minute bars even in large shares, so 75 of 607 counted as current. They end at the last official session (603 of 607).
 - The trades are tested against the average of all shares over the same days, not against zero (inflation alone passes that). Since 2022, 15,586 trades: 6.31 % net against 5.58 %, monthly t 1.58; since 2025, 0.70 % against 0.78 %.
+  Released 20261231-103054 after a design review (wording, details on a phone, search falling back to all shares).
   The page says so in one sentence (`verdict`), and the per-share t and q use the same difference. The newest calculation wins over the carried one on the same day.
 
 ## 2026-12-31 · Codex · Flip Radar
@@ -18,7 +19,7 @@ Newest entry first. Each agent adds an entry when it finishes a piece of work.
 ## 2026-12-31 (owner's request) · Claude Code · Smart Money filters list the newest first
 - The owner asked for the newest Smart Money breaks on top (2026-12-31). A filter of that group sorts by its event, newest first, and puts the event's column ("Son kırılım", or "Süpürme" for the two sweep
   filters) after the price in every view (`SmcFilters.event`, `usualSort()` in page.html). Clearing the filter brings the view's own order back; another order chosen by the reader stays and goes into the link. Same day: larger company first.
-  Released 20261231-101858 (BIST) and 20261231-101858 (ABD), from the branch `release/smart-money-newest` so that the Flip Radar commit pushed meanwhile was not published unreviewed: Flip Radar is on this branch, not live.
+  Released 20261231-101858 (BIST) and 20261231-101858 (ABD), from the branch `release/smart-money-newest` so that the Flip Radar commit pushed meanwhile was not published unreviewed: Flip Radar followed with 20261231-103054.
   The age stands under the sign, also for a break the close fell back from ("3 seans önce, geri döndü"), so the order can be read; a sweep reads "▲ Dip" / "▼ Tepe". Saved screens keep the order.
   In the overview the "Fiyat yapısı" column gives way to it. ABD: the same on both lists. The smoke tests check the order for all sixteen filters.
 
