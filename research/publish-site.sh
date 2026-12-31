@@ -92,6 +92,10 @@ if [ -z "$live" ]; then
   echo "publish: the live site could not be read; keeping it" >&2
   rm -rf "$work"; exit 1
 fi
+# Compute only after merging the dated daily and intraday archives.
+git -C "$root" show "$live:flip.json" > "$work/.prior-flip.json" 2>/dev/null || true
+"$PY" "$root/research/flip_radar.py" "$work" "$work/.prior-flip.json"
+rm -f "$work/.prior-flip.json"
 "$PY" "$root/research/publish_guard.py" "$work" "git:$root:$live" || { rm -rf "$work"; exit 1; }
 cd "$work"
 git init -q -b gh-pages

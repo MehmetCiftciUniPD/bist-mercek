@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-31 · Codex · Flip Radar
+- #/flip-radar is a separate screen with a single direction rule, EMA(52) at least as high as two bars ago. First 54 bars warm up. Search, multiples and KAP filings do not change the signal.
+- research/flip_radar.py builds flip.json after the publication merges. No new network calls. Uses smc/ daily closes (last 1700), completed weeks, intraday/ with the chart's anchor times, and only complete delayed groups from live.json. Stale states are hollow and stay out of current counts.
+- Daily closed-trade diagnostics require the five-year daily-prices.py cache. When missing, carry forward dated results from the previous publication. Next-session close, execution.py costs/limits, adjusted dividends, period split at 2025, NW(1) and BH across available tests. A dash is not a zero return.
+- Run python -m pytest -q tests/test_flip_radar.py and node tests/frontend/flip-radar.test.cjs. For a local populated scan use published smc/, intraday/ and live.json in the build inputs.
+
 ## 2026-12-31 (owner's request) · Claude Code · Smart Money filters list the newest first
 - The owner asked for the newest Smart Money breaks on top (2026-12-31). A filter of that group sorts by its event, newest first, and puts the event's column ("Son kırılım", or "Süpürme" for the two sweep
   filters) after the price in every view (`SmcFilters.event`, `usualSort()` in page.html). Clearing the filter brings the view's own order back; another order chosen by the reader stays and goes into the link. Same day: larger company first.
