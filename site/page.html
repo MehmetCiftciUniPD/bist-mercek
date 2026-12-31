@@ -170,6 +170,7 @@ table { border-collapse: collapse; width: 100%; }
 .register tbody tr:hover { background: var(--sunk); }
 .register tbody tr[aria-selected=true] { background: var(--sunk); box-shadow: inset 2px 0 0 var(--accent); }
 .trend { font-size: 12.5px; white-space: nowrap; } .trend.faded { color: var(--muted); }
+.brkage { display: block; white-space: normal; max-width: 92px; margin-left: auto; line-height: 1.35; }
 .co b { font: 600 14px var(--display); letter-spacing: .02em; }
 .co span { display: block; color: var(--muted); font-size: 12px; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; }
 .co span.flag { display: inline-block; max-width: none; font-size: 12px; padding: 0 5px; margin: 0 0 0 5px; line-height: 16px; vertical-align: 1px; }
@@ -2841,7 +2842,7 @@ document.addEventListener('click', e => {
   if (sv && typeof Screens !== 'undefined') {
     const sectors = new Set(rows.map(r => r.s).filter(Boolean));
     const x = Screens.restore(SAVED[+sv.dataset.saved], { screen: k => SCREENS.some(s => s[0] === k), sector: v => sectors.has(v), preset: k => Columns.PRESETS.some(p => p[0] === k),
-      sort: (k, cols) => !!COLDEF[k]?.[0] && (Columns.columns(cols ? Columns.readView(cols) : COLVIEW).includes(k) || (k === 'smcB' && !!SmcFilters.event(SAVED[+sv.dataset.saved].screens || []))) });
+      sort: (k, cols) => !!COLDEF[k]?.[0] && (Columns.columns(cols ? Columns.readView(cols) : COLVIEW).includes(k) || (k === 'smcB' && !!SmcFilters.event(SAVED[+sv.dataset.saved].keys || []))) });
     state.screens = new Set(x.screens);
     if (x.sector !== undefined) { state.sector = x.sector; $('sector').value = x.sector; }
     if (x.cols) { COLVIEW = Columns.readView(x.cols); saveCols(); renderColPick(); }
@@ -2969,7 +2970,7 @@ const COLDEF = {
   lo52: [r => r.lo52 ?? null, r => numCell(r.lo52, x => N2.format(x))],
   rv20: [r => r.rv20 ?? null, r => has(r.rv20) ? `<span class="num">${N1.format(r.rv20)}×</span>` : DASH],
   smcT: [r => r.smc ? r.smc.trend : null, r => trendPill(r.smc)],
-  smcB: [r => smcShown(r)?.sort ?? null, r => { const x = smcShown(r); return x ? `<span class="trend ${x.up ? 'up' : 'down'}${x.back ? ' faded' : ''}" title="${esc(x.title)}">${esc(x.text)}</span>${x.age ? `<small class="dash nowrap"> ${esc(x.age)}</small>` : ''}` : DASH; }],
+  smcB: [r => smcShown(r)?.sort ?? null, r => { const x = smcShown(r); return x ? `<span class="trend ${x.up ? 'up' : 'down'}${x.back ? ' faded' : ''}" title="${esc(x.title)}">${esc(x.text)}</span>${x.age ? `<small class="dash brkage">${esc(x.age)}</small>` : ''}` : DASH; }],
   smcZ: [r => r.smc?.zone || null, r => r.smc?.zone ? ({ premium: 'Pahalı yarı', discount: 'Ucuz yarı', eq: 'Orta' })[r.smc.zone] || DASH : DASH],
   mc: [r => r.mc, r => cell(r.mc)],
   pe: [r => r.pe, r => peCell(r)], pb: [r => r.pb, r => has(r.pb) ? `<span class="num">${pbText(r.pb)}</span>` : DASH],
@@ -3027,7 +3028,8 @@ function setColView(v, presetChanged) {
   COLVIEW = v; saveCols();
   // A new preset sorts by its lead column; an edited view keeps the sort while that column is listed.
   const listed = Columns.columns(COLVIEW);
-  if (!(state.sort === 'smcB' && smcEvent()) && (presetChanged || !listed.includes(state.sort) || !COLDEF[state.sort]?.[0])) {
+  if (smcEvent() && presetChanged) { state.sort = 'smcB'; state.dir = -1; }
+  else if (!(state.sort === 'smcB' && smcEvent()) && (presetChanged || !listed.includes(state.sort) || !COLDEF[state.sort]?.[0])) {
     state.sort = Columns.defaultSort(COLVIEW);
     // Never sort by a column that is not listed: the first sortable one after the company instead.
     if (!listed.includes(state.sort) || !COLDEF[state.sort]?.[0]) state.sort = listed.find(k => k !== 'c' && k !== 'px' && COLDEF[k]?.[0]) || 'c';

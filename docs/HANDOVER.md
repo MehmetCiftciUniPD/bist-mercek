@@ -5,6 +5,7 @@ Newest entry first. Each agent adds an entry when it finishes a piece of work.
 ## 2026-12-31 (owner's request) · Claude Code · Smart Money filters list the newest first
 - The owner asked for the newest Smart Money breaks on top (2026-12-31). A filter of that group sorts by its event, newest first, and puts the event's column ("Son kırılım", or "Süpürme" for the two sweep
   filters) after the price in every view (`SmcFilters.event`, `usualSort()` in page.html). Clearing the filter brings the view's own order back; another order chosen by the reader stays and goes into the link. Same day: larger company first.
+  The age stands under the sign, also for a break the close fell back from ("3 seans önce, geri döndü"), so the order can be read; a sweep reads "▲ Dip" / "▼ Tepe". Saved screens keep the order.
   In the overview the "Fiyat yapısı" column gives way to it. ABD: the same on both lists. The smoke tests check the order for all sixteen filters.
 
 ## 2026-12-31 (round, 09:21 UTC) · Claude Code · Yahoo closes that are not the exchange's are replaced

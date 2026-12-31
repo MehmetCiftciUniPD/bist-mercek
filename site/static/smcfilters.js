@@ -47,22 +47,22 @@ function event(keys) {
   return !on.length ? null : on.some(k => SWEEPS.includes(k)) && !on.some(k => BREAKS.includes(k)) ? 'sweep' : 'break';
 }
 
-// The list's column: "▲ CHoCH 2 seans önce", or "△ CHoCH geri döndü" when the close is back behind the level. `sort`: the newest first (the day of the break).
+// The list's column: "▲ CHoCH 2 seans önce", or "△ CHoCH 2 seans önce, geri döndü" when the close is back behind the level. `sort`: the newest first (the day of the break).
 const age = n => !Number.isFinite(n) ? '' : n === 0 ? 'son seans' : `${n} seans önce`;
 function cell(s) {
   const b = s?.last;
   if (!b) return null;
   const up = b.dir === 1, back = b.held === false;
-  return { up, back, text: `${up ? back ? '△' : '▲' : back ? '▽' : '▼'} ${b.k}`, age: back ? 'geri döndü' : age(b.n), sort: Number.isFinite(b.d) ? b.d : null,
+  return { up, back, text: `${up ? back ? '△' : '▲' : back ? '▽' : '▼'} ${b.k}`, age: [age(b.n), back && 'geri döndü'].filter(Boolean).join(', '), sort: Number.isFinite(b.d) ? b.d : null,
     title: `${b.k === 'CHoCH' ? 'Yön değişimi' : 'Eğilimin devamı'}, ${up ? 'yukarı' : 'aşağı'}${Number.isFinite(b.n) ? b.n === 0 ? '; son seansta' : `; ${b.n} seans önce` : ''}${back ? '; fiyat kırılan seviyenin gerisine döndü' : ''}` };
 }
 
-// The same for the last sweep: "▲ Süpürme 2 seans önce" (a swept low), only while it is new.
+// The same for the last sweep: "▲ Dip 2 seans önce" (a swept low), only while it is new.
 function sweepCell(s) {
   const w = s?.sweep;
   if (!fresh(w)) return null;
   const up = w.dir === 1;
-  return { up, back: false, text: `${up ? '▲' : '▼'} Süpürme`, age: age(w.n), sort: -w.n,
+  return { up, back: false, text: up ? '▲ Dip' : '▼ Tepe', age: age(w.n), sort: -w.n,
     title: `${up ? 'Dip' : 'Tepe'} süpürmesi; ${w.n === 0 ? 'son seansta' : `${w.n} seans önce`}` };
 }
 

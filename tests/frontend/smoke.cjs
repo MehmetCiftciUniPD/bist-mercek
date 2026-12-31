@@ -158,6 +158,16 @@ function smcFixture() {
         if (k === 'smcNewUp' && await p.locator('#register th[data-k="smcB"]').count()) fail('smart money: event column stays without its filter');
       }
       console.log(`filters checked: ${keys.length}`);
+      // A saved screen with a smart money filter comes back in its own order (screens.js keeps the filters in `keys`).
+      const order = () => p.evaluate(() => [document.querySelector('#register th[aria-sort]')?.dataset.k, document.querySelector('#register th[aria-sort]')?.getAttribute('aria-sort')].join(' '));
+      await p.locator('#chips input[data-k="smcNewUp"]').check();
+      await p.evaluate(() => document.querySelector('#saveScreen').click());
+      await p.locator('#chips input[data-k="smcNewUp"]').uncheck();
+      if ((await order()).startsWith('smcB')) fail('smart money: order stays without its filter');
+      await p.evaluate(() => [...document.querySelectorAll('#savedBox [data-saved]')].at(-1).click());
+      if (await order() !== 'smcB descending') fail(`saved smart money screen: order ${await order()}`);
+      await p.evaluate(() => [...document.querySelectorAll('#savedBox [data-unsave]')].at(-1).click());
+      await p.locator('#chips input[data-k="smcNewUp"]').uncheck();
       await p.locator('#chips input[data-k="bb"]').check();
       await p.click('#fpShow');
       if (!(await p.locator('#fpanel').isHidden())) fail('filter panel did not close');
