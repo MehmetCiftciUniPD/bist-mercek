@@ -2037,6 +2037,7 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Released 20261231-033224, live checked (SKBNK 1 year -41.8%). ABD: 20261231-033051.
 
 ## Round 2026-12-31 06:21 UTC (scheduled; flagged price series put right)
+- Released 20261231-070217 (undo: `bash research/rollback.sh 20261231-070217`); checked by dogrulayici.
 - Done: `rescaled` for the studies and weekly breaks of real capital events, the two next items of the last round (HANDOVER). New tests in test_price_checks.
 - GitHub dropped the night run (no trigger came between 00:40 and 07:00 UTC); the noon trigger makes up for it.
 - Next: first run of `kapanis.yml` this evening; after the next run the promised checks (AI texts, KAP step); signal-lab and MADP are measured again with the longer series by their own next run.
