@@ -2048,3 +2048,9 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Released 20261231-095331 (undo: `bash research/rollback.sh 20261231-095331`); audited, two errors of İş Yatırım's own table found and left out.
 - Noon run (08:36-09:51 UTC) made up for the dropped night run: 40/40 checks, KAP events step passed, the ten folded AI texts were written again, `marks` stored.
 - Next: first scheduled run of `kapanis.yml` this evening; Smart Money charts take the corrected closes with it; Saturday's weekly price history (right_weeks, new bridges).
+
+## Round 2026-12-31 12:21 UTC (scheduled; what followed each Smart Money sign)
+- Health: no failed run, 40/40 checks, both sites answer.
+- Done: smc-study.py on corrected prices with the site's own events (HANDOVER, METHODOLOGY table). Same day before the round, at the owner's request: newest breaks first (20261231-101858, BIST and ABD), Flip Radar reviewed and released (20261231-103054).
+- Released 20261231-122443; undo `bash research/rollback.sh 20261231-122443`.
+- Next: first scheduled run of `kapanis.yml` this evening; ABD's smc-study.py on smc.structure() with turns and sweeps; Saturday's weekly price history (right_weeks, new bridges).
