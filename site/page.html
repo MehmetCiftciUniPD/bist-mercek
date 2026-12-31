@@ -860,6 +860,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
     <div role="tablist" aria-orientation="vertical" aria-labelledby="navAnalysis">
       <button type="button" role="tab" data-view="lit" aria-selected="false" title="Literatür taramaları"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-lit"/></svg><span class="lbl">Literatür taramaları</span></button>
       <button type="button" role="tab" data-view="signals" aria-selected="false" title="İndikatör Lab"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-signals"/></svg><span class="lbl">İndikatör Lab</span></button>
+      <button type="button" role="tab" data-view="flip" aria-selected="false" title="Flip Radar"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-factors"/></svg><span class="lbl">Flip Radar</span></button>
       <button type="button" role="tab" data-view="strategy" aria-selected="false" title="Strateji kurucu"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-strategy"/></svg><span class="lbl">Strateji kurucu</span></button>
       <button type="button" role="tab" data-view="events" aria-selected="false" title="Olay çalışması"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-events"/></svg><span class="lbl">Olay çalışması</span></button>
       <button type="button" role="tab" data-view="factors" aria-selected="false" title="Faktörler"><svg class="vi" width="18" height="18" aria-hidden="true"><use href="#i-factors"/></svg><span class="lbl">Faktörler</span></button>
@@ -889,6 +890,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
   <section id="viewLab" class="view" hidden></section>
   <section id="viewFactors" class="view" hidden></section>
   <section id="viewLit" class="view" hidden></section>
+  <section id="viewFlip" class="view" hidden></section>
   <section id="viewSignals" class="view" hidden></section>
   <section id="viewStrategy" class="view" hidden></section>
   <section id="viewEvents" class="view" hidden></section>
@@ -939,6 +941,8 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="prochart.js"></script>
 <script src="smcfilters.js"></script>
 <script src="filters.js"></script>
+<link rel="stylesheet" href="flip-radar.css">
+<script src="flip-radar.js"></script>
 <script src="workspace.js"></script>
 <script src="marketstrip.js"></script>
 <script src="columns.js"></script>
@@ -2228,7 +2232,7 @@ async function renderFactors() {
   el.querySelectorAll('[data-qwatch]').forEach(b => b.addEventListener('click', () => { for (const c of READY[b.dataset.qwatch]) if (!WATCHLIST.has(c)) toggleWatch(c); b.textContent = 'İzleme listesine eklendi ✓'; }));
   el.querySelectorAll('[data-qlab]').forEach(b => b.addEventListener('click', () => { PL_BASKET = READY[b.dataset.qlab].slice(0, 15); plSave(); showView('lab'); }));
 }
-const VIEW_SLUG = { list: '', watch: 'izleme', feed: 'akis', calendar: 'takvim', sectors: 'sektorler', compare: 'karsilastir', weekly: 'haftalik', lab: 'portfoy-lab', factors: 'faktorler', lit: 'literatur', signals: 'indikator-lab', strategy: 'strateji', events: 'olay-calismasi' };
+const VIEW_SLUG = { list: '', watch: 'izleme', feed: 'akis', calendar: 'takvim', sectors: 'sektorler', compare: 'karsilastir', weekly: 'haftalik', lab: 'portfoy-lab', factors: 'faktorler', lit: 'literatur', flip: 'flip-radar', signals: 'indikator-lab', strategy: 'strateji', events: 'olay-calismasi' };
 // --- Literature screens -----------------------------------------------------------
 let LIT = null;
 const litGet = () => LIT || (LIT = fetch('screens.json').then(x => x.ok ? x.json() : null).catch(() => null));
@@ -2656,6 +2660,8 @@ function showView(v, fromLink) {
   if (v === 'lab') renderLabView();
   if (v === 'factors') renderFactors();
   if (v === 'lit') renderLit();
+  $('viewFlip').hidden = v !== 'flip';
+  if (v === 'flip') FlipRadar.mount($('viewFlip'), rows, DATA.meta.priceDate);
   if (v === 'signals') renderSignals();
   if (v === 'strategy') renderStrategy();
   if (v === 'events') renderEvents();

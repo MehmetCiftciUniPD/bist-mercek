@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+require('../../site/static/flip-radar.js');
+const {prepare,matches}=globalThis.FlipRadar;
+const rows=[{c:'ISCTR',n:'İş Bankası',pe:3},{c:'TTKOM',n:'Türk Telekom'},{c:'X'}];
+const doc={day:'2026-12-30',items:{ISCTR:{D:{day:'2026-12-30',dir:1,ago:0}},TTKOM:{D:{day:'2026-12-29',dir:1,ago:0}}}};
+const {entries:[a,b,c]}=prepare(rows,doc);
+assert(matches(a,'D','newup','isctr'));
+assert(matches(a,'D','any','iş'));
+assert(!matches(a,'D','newdown',''));
+assert(!matches(b,'D','newup',''));
+assert(!matches(c,'D','down',''));
+assert(matches(c,'D','all',''));
+a.signals.D.ago=1;
+assert(!matches(a,'D','any',''));
+assert(matches(a,'D','up',''));
