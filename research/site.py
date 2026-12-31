@@ -59,9 +59,30 @@ def wilson(k, n, z=1.96):
     return {'hitLo': round((centre - half) * 100, 1), 'hitHi': round((centre + half) * 100, 1), 'resolved': n}
 
 
+def year_return(bars, sessions, brk=None):
+    """One-year return in TL, in dollars, against BIST 100 and against gold, from the close a year before to the newest
+    official close, or None.
+    bars: the daily bars of smc/<CODE>.json; sessions: market-latest.json 'marks', the index, the dollar and gold on both days.
+    Both closes are the bars', on one scale. None unless they hold that newest session (after the short evening run they are
+    a session ahead of the table) and a close within a week before the first day, or when the year spans a break. Dividends are not in it."""
+    if len(sessions or []) != 2 or not bars.get('d'):
+        return None
+    start, end = ((date.fromisoformat(d) - date(1970, 1, 1)).days for d in (sessions[0][0], sessions[1][0]))
+    past = [(d, c) for d, c in zip(bars['d'], bars['c']) if start - 7 <= d <= start and c]
+    last = dict(zip(bars['d'], bars['c'])).get(end)
+    if not last or not past or (brk and start < brk['d']):
+        return None
+    (first, x0, u0, g0), (newest, x1, u1, g1) = sessions
+    grew = last / past[-1][1]
+    out = {'tl': round(grew - 1, 4), 'usd': round(grew / (u1 / u0) - 1, 4), 'rel': round(grew / (x1 / x0) - 1, 4), 'from': first, 'to': newest}
+    if g0 and g1:       # gold in TL
+        out['gold'] = round(grew / (g1 * u1 / (g0 * u0)) - 1, 4)
+    return out
+
+
 def performance(series, marks, brk=None):
-    """One-year return in TL, in dollars and against BIST 100, from weekly closes. None when the
-    year spans a break in the series (an unadjusted corporate action, price_checks.weekly_break)."""
+    """The same from weekly closes, ending on the last full week: for a share without daily bars of the newest session. None
+    when the year spans a break in the series (an unadjusted corporate action, price_checks.weekly_break)."""
     end, start = series['d'][-1], series['d'][-1] - 364
     if series['d'][0] > start + 7 or (brk and start < brk['d']):
         return None
@@ -338,7 +359,7 @@ def companies():
         if code in smc:
             row['smc'] = smc[code]
         # Relative volume for the list (smc/<CODE>.json); absent file or measure: the field stays out.
-        smc_path = smc_dir / f'{code}.json'
+        smc_path, bars = smc_dir / f'{code}.json', {}
         if smc_path.exists():
             try:
                 bars = json.loads(smc_path.read_text(encoding='utf-8')).get('bars') or {}
@@ -371,7 +392,7 @@ def companies():
             if span:
                 row['hi52'], row['lo52'] = span
             if marks:
-                perf = performance(series, marks, brk)
+                perf = year_return(bars, market.get('marks'), brk) or performance(series, marks, brk)
                 if perf:
                     row['perf'] = perf
         bb = sorted((x for c in codes for x in by_code.get(c, [])), key=lambda x: x['d'], reverse=True)

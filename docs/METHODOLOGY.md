@@ -151,7 +151,8 @@ shows the later notice's figures, not the first's (CASA, DUNYH, MMCAS, MRSHL, TU
   this flagged 70 shares and kept 8.3% of daily observations out; the golden-cross screen fell from
   +1.53% to +0.68% a month, and the sector-neutral composite factor's t from 2.10 to 1.87.
   The site's weekly series are checked too (`price_checks.weekly_break`): a flagged daily move that
-  shows in the weekly series as a same-sign move of at least 20% is a break. The one-year return,
+  shows in the weekly series as a same-sign move of at least 20% is a break. The one-year return
+  (from the close a year before to the newest official close, dividends not included),
   52-week high, return table, strategy builder and comparison chart never use a window across it;
   the stock file marks the week and says why.
 - **Universe (BIST).** All shares listed today. Shares delisted earlier are missing

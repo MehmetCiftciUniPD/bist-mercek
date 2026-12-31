@@ -17,6 +17,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 import contract
+import isyatirim
 from netread import read_all
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -180,6 +181,45 @@ def keep_returns(companies, previous, day):
     return kept
 
 
+GOLD = 'https://query1.finance.yahoo.com/v8/finance/chart/GC=F?range=2y&interval=1d'
+
+
+def gold_closes():
+    """{day: close} of gold (ounce, dollars; Yahoo's GC=F, as in benchmarks.json); {} when it cannot be read."""
+    try:
+        with urlopen(Request(GOLD, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30) as response:
+            r = json.load(response)['chart']['result'][0]
+        shift = r['meta'].get('gmtoffset') or 0
+        return {datetime.fromtimestamp(t + shift, timezone.utc).date().isoformat(): c
+                for t, c in zip(r['timestamp'], r['indicators']['quote'][0]['close']) if c}
+    except Exception as error:      # only the comparison with gold is left out
+        print(f'altın okunamadı ({error})', file=sys.stderr)
+        return {}
+
+
+def session_marks(day, history=None, gold=gold_closes):
+    """[[day, BIST 100, USD/TRY, gold], [day, ...]]: the session a year before `day` (the last one on or before it) and `day`
+    itself. Index and dollar are columns of İş Yatırım's daily series of any share; [] when none of the shares asked has
+    `day` yet. Gold is that day's close or the last one of the four days before (it does not trade on every session), else
+    null. site.py measures the one-year returns with them."""
+    history = history or (lambda code, a, b: isyatirim.history(code, a, b, cache={}))
+    end = datetime.fromisoformat(day).date()
+    year_ago = (end - timedelta(days=365)).isoformat()
+    for code in ('THYAO', 'GARAN', 'AKBNK'):
+        try:
+            s = history(code, end - timedelta(days=380), end)
+        except Exception as error:      # the prices stand without them
+            print(f'{code}: endeks ve dolar okunamadı ({error})', file=sys.stderr)
+            continue
+        rows = [[(isyatirim.EPOCH + timedelta(days=d)).isoformat(), xu, usd] for d, xu, usd in zip(s['d'], s['xu'], s['usd']) if xu and usd] if s else []
+        before = [r for r in rows if r[0] <= year_ago]
+        if before and rows[-1][0] == day:
+            closes = gold()
+            near = lambda d: next((closes[x] for k in range(5) if (x := (datetime.fromisoformat(d) - timedelta(days=k)).date().isoformat()) in closes), None)
+            return [[*r, near(r[0])] for r in (before[-1], rows[-1])]
+    return []
+
+
 def main():
     companies = read_table()
     baseline = {c['code'] for c in json.loads(BASELINE.read_text())['companies']}
@@ -208,8 +248,11 @@ def main():
                                                                    'withReturns': with_returns, 'returnsKept': kept},
                              validation='partial' if partial else 'passed', methodology='prices@1',
                              limitations=['Fiyat ve çarpanlar İş Yatırım tablosundandır; bağımsız denetim health.py ve validate-sources.py\'dedir.'])
+    marks = session_marks(day)
+    if not marks:
+        print(f'::warning::{day} için endeks ve dolar kapanışı yok; bir yıllık getiriler son haftanın kapanışıyla kalır.')
     OUT.write_text(json.dumps({**meta, 'date': day, 'fetchedAt': now.isoformat(timespec='minutes'), 'source': SOURCE,
-                               'companies': companies}, ensure_ascii=False, indent=1) + '\n')
+                               'marks': marks, 'companies': companies}, ensure_ascii=False, indent=1) + '\n')
     print(f'{len(companies)} satır · {len(priced)} fiyat · son kapanış {day} · çekim {now:%d.%m.%Y %H:%M}')
 
 

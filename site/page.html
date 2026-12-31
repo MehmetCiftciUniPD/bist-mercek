@@ -954,6 +954,7 @@ body.v-list.has-strip .idx { visibility: hidden; }
 <script src="changes.js"></script>
 <script src="roe.js"></script>
 <script src="timeline.js"></script>
+<script src="returns.js"></script>
 <script src="live-agent.js"></script>
 <script>
 (() => {
@@ -3746,21 +3747,14 @@ function provNote(prov) {
     `${esc(per)}: ${x.source ? `<a href="${esc(x.source)}" target="_blank" rel="noreferrer">İş Yatırım tablosu ↗</a>` : 'kaynak'}${x.retrieved ? `, ${esc(when(x.retrieved))} alındı` : ''}${x.kapPublished ? `; KAP'ta ilk yayın ${esc(when(x.kapPublished))}` : ''}`);
   return items.length ? ` Sonradan eklenen dönemler: ${items.join(' · ')}. Diğer dönemler şirket kartından, ilk toplama sırasında alındı.` : '';
 }
-function perfTable(p, b) {
+function perfTable(p, b, perf) {
   if (!b) return '';
-  const end = p.d[p.d.length - 1], last = p.c[p.c.length - 1];
-  const at = (s, day) => lookup(s, day);
-  const gold = day => { const g = at(b.GOLD, day), u = at(b.USDTRY, day); return g && u ? g * u : null; };
-  const rowsP = [['3 ay', 91], ['1 yıl', 364], ['3 yıl', 1092], ['5 yıl', 1820]].map(([label, days]) => {
-    const day = end - days;
-    if (p.d[0] > day + 7) return `<tr><td>${label}</td><td colspan="4" class="l"><span class="dash">fiyat geçmişi yetmiyor</span></td></tr>`;
-    if (p.brk && day + 3 < p.brk.d) return `<tr><td>${label}</td><td colspan="4" class="l"><span class="dash">serideki sıçramayı aşıyor, hesaplanmaz</span></td></tr>`;
-    const p0 = lookup(p, day), u0 = at(b.USDTRY, day), u1 = at(b.USDTRY, end), x0 = at(b.XU100, day), x1 = at(b.XU100, end), g0 = gold(day), g1 = gold(end);
-    const f = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPct(v * 100, 0)}</span>` : DASH;
-    const tl = p0 ? last / p0 - 1 : null;
-    return `<tr><td>${label}</td><td>${f(tl)}</td><td>${f(p0 && u0 && u1 ? (last / u1) / (p0 / u0) - 1 : null)}</td><td>${f(p0 && x0 && x1 ? (last / p0) / (x1 / x0) - 1 : null)}</td><td>${f(p0 && g0 && g1 ? (last / p0) / (g1 / g0) - 1 : null)}</td></tr>`;
-  }).join('');
-  return `<h3>Getiri karşılaştırması</h3><div class="scroll"><table class="ledger"><thead><tr><th>Dönem</th><th>TL</th><th>Dolar bazında</th><th>BIST 100'e göre</th><th>Altına göre</th></tr></thead><tbody>${rowsP}</tbody></table></div>${p.brk ? `<p class="note">${esc(brkText(p.brk))}</p>` : ''}${p.brg?.length ? `<p class="note">${esc(brgText(p.brg))}</p>` : ''}<p class="note">Haftalık kapanışlarla, son resmî kapanışa kadar; temettü dahil değil. "BIST 100'e göre" ve "Altına göre", hissenin o varlıktan ne kadar fazla ya da az kazandırdığını gösterir. Yüksek enflasyonda TL getirisi yanıltıcı olabilir; dolar ve altın karşılaştırması daha anlamlıdır. Kaynak: Yahoo Finance.</p>`;
+  const f = v => has(v) ? `<span class="num ${v >= 0 ? 'up' : 'down'}">${sPct(v * 100, 0)}</span>` : DASH;
+  const list = Returns.rows(p, b, perf, lookup), year = list.find(x => x.to), end = new Date(p.d[p.d.length - 1] * 864e5).toLocaleDateString('tr-TR');
+  const until = year ? `1 yıl son resmî kapanışa (${new Date(year.to).toLocaleDateString('tr-TR')}), ötekiler son haftanın kapanışına (${end}) kadar` : `Son haftanın kapanışına (${end}) kadar`;
+  const rowsP = list.map(x => x.why ? `<tr><td>${x.label}</td><td colspan="4" class="l"><span class="dash">${x.why}</span></td></tr>`
+    : `<tr><td>${x.label}</td><td>${f(x.tl)}</td><td>${f(x.usd)}</td><td>${f(x.rel)}</td><td>${f(x.gold)}</td></tr>`).join('');
+  return `<h3>Getiri karşılaştırması</h3><div class="scroll"><table class="ledger"><thead><tr><th>Dönem</th><th>TL</th><th>Dolar bazında</th><th>BIST 100'e göre</th><th>Altına göre</th></tr></thead><tbody>${rowsP}</tbody></table></div>${p.brk ? `<p class="note">${esc(brkText(p.brk))}</p>` : ''}${p.brg?.length ? `<p class="note">${esc(brgText(p.brg))}</p>` : ''}<p class="note">${until}; temettü dahil değil. "BIST 100'e göre" ve "Altına göre", hissenin o varlıktan ne kadar fazla ya da az kazandırdığını gösterir. Yüksek enflasyonda TL getirisi yanıltıcı olabilir; dolar ve altın karşılaştırması daha anlamlıdır. Kaynak: Yahoo Finance, İş Yatırım.</p>`;
 }
 function loadPrice(r) {
   const get = priceCache[r.c] || (priceCache[r.c] = fetch(`prices/${r.c}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
@@ -3782,7 +3776,7 @@ function loadPrice(r) {
       const mode = b ? priceMode : 'tl';
       drawPrice(inMode(p, b, priceMode), mode, !!b, { spans, alarms: mode === 'tl' ? alarms : [] });
     }
-    if (weekly && $('perfBox')) $('perfBox').innerHTML = perfTable(p, b);
+    if (weekly && $('perfBox')) $('perfBox').innerHTML = perfTable(p, b, r.perf);
     if (daily || weekly) proMount(r, s, p);
     $('priceBox').querySelectorAll('.seg button').forEach(btn => btn.onclick = () => {
       if (btn.dataset.span) priceSpan = btn.dataset.span; else priceMode = btn.dataset.m;

@@ -2004,6 +2004,7 @@ Contract: valid · `prices@1` · validation `passed` · as of 2026-12-30
 - `date`: string
 - `fetchedAt`: string
 - `source`: string
+- `marks`: array<array>
 - `companies`: array<object>
   - item (629 items):
     - `code`: string

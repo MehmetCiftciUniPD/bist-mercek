@@ -2029,3 +2029,8 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
   TRHOL's weekly series agrees with the official one but is cut at the new flag (2025-09-05): a week checked as right should not cut.
   First: `site.performance` ends the one-year return on the last weekly bar, the year-to-date uses the newest close (SKBNK on 12-30: -50.1% against -41.2%
   for nearly the same span). End it on the newest official close, with USD/TRY and BIST 100 of that day.
+
+## Round 2026-12-31 03:21 UTC (scheduled; one-year return)
+- One-year return measured from day to day up to the newest official close, in the list, the summary and the company's return table (HANDOVER). ABD: Smart Money read the session
+  of 2026-12-30, which it had missed because Yahoo's newest bar had no prices.
+- Next: `rescaled` for the daily series of quant.py, screens.py and the studies; weekly breaks of real capital events (BUCIM 2026-12-10) bridged with `adj`; first run of `kapanis.yml` this evening.

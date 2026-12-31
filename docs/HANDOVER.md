@@ -2,6 +2,14 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-31 (round, 03:21 UTC) · Claude Code · One-year return up to the newest official close
+- It ended on the last weekly bar: SKBNK -50.1% beside -41.2% since the turn of the year. Now `site.year_return`: from the daily close on or before the same day a year
+  ago (smc/<CODE>.json) to the newest official close. `market-latest.json` `marks` holds BIST 100, USD/TRY (İş Yatırım) and gold (Yahoo) of both days (`prices.session_marks`).
+  Without daily bars of the newest session, without marks, or for a share off the Smart Money list, `performance` measures the weekly closes as before; `perf.from`/`to` tell which.
+- Company page: `Returns.rows` (`site/static/returns.js`) takes the 1-year row from there, so list, summary and table say the same; 3 months, 3 and 5 years stay on
+  the last full week, and the note names both dates.
+- Checked for 40 shares against İş Yatırım's closes: 36 equal, the other 4 had a split and agree with its adjusted closes. Median distance to the year-to-date return 3.3 -> 0.9 points.
+
 ## 2026-12-31 (round, 00:21 UTC) · Claude Code · Rights issues Yahoo applied to a few days only
 - Yahoo divides the closes from some days before a rights or bonus issue and leaves the older ones: a false drop of 13-25% on a day the exchange
   moved a few per cent. `price_checks.py` passed drops under 25% as two limit days (`stale`). Now each stale move is measured against İş Yatırım
