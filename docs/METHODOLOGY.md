@@ -439,12 +439,12 @@ the next close, excess over the mean of all liquid shares, before costs, today's
 
 | Event | n | 5 sessions | 20 sessions | 5 sessions before / from 2025 | q (5) | q (20) |
 |---|---|---|---|---|---|---|
-| BOS up | 2,717 | −0.53% | −0.52% | −1.14% / +0.03% | 0.003 | 0.31 |
+| BOS up | 2,718 | −0.54% | −0.52% | −1.14% / +0.02% | 0.003 | 0.26 |
 | CHoCH up | 2,539 | −0.73% | −0.60% | −0.88% / −0.59% | <0.001 | 0.07 |
-| Sweep of a low | 3,007 | −0.13% | −0.05% | −0.43% / +0.07% | 0.47 | 0.72 |
-| BOS down | 3,168 | −0.17% | −0.10% | −0.17% / −0.18% | 0.03 | 0.47 |
-| CHoCH down | 3,219 | −0.76% | −1.48% | −0.52% / −0.95% | <0.001 | <0.001 |
-| Sweep of a high | 3,097 | +0.11% | +0.19% | −0.18% / +0.35% | 0.94 | 0.50 |
+| Sweep of a low | 4,438 | −0.11% | +0.06% | −0.36% / +0.05% | 0.26 | 0.84 |
+| BOS down | 3,169 | −0.17% | −0.10% | −0.17% / −0.18% | 0.03 | 0.43 |
+| CHoCH down | 3,220 | −0.76% | −1.48% | −0.51% / −0.95% | <0.001 | <0.001 |
+| Sweep of a high | 5,383 | +0.20% | +0.42% | +0.05% / +0.33% | 0.57 | 0.07 |
 
-Random share-days: −0.05% and −0.19%. A new break up is therefore not a buying signal by itself, a sweep says nothing about the next weeks, and a turn down (CHoCH) was followed by further
+Every sweep counts, also a later one of the same level, as in the filter. Random share-days: −0.04% and +0.11%. A new break up is therefore not a buying signal by itself, a sweep says nothing about the next weeks, and a turn down (CHoCH) was followed by further
 weakness (−2.29% over 20 sessions since 2025). The panel says so. The order-block, gap and half-of-the-range filters are states, not events, and are not measured.

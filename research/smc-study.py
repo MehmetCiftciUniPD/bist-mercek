@@ -1,7 +1,7 @@
 """How shares did after the smart money events the list's filters show (run by hand; prints a table, writes nothing).
 
 The events come from smc.structure(), the code the site itself reads: a break of the last swing high or low (BOS), one against the trend
-before it (CHoCH), and a sweep (a bar beyond the level that closes back inside; the first of a level). Bought at the close of the next
+before it (CHoCH), and a sweep (a bar beyond the level that closes back inside, each time: the filter lists it again). Bought at the close of the next
 session, not at a limit-up close; excess over the mean of all liquid shares for the same sessions (median turnover of 60 sessions above
 10 million TL). Total return, before costs, today's listed companies only: shares that left the exchange are missing. Prices are put
 right as in every study (price_checks.clean). `rastgele` is a placebo of random share-days. q: Benjamini-Hochberg over the events and
@@ -38,11 +38,8 @@ def found(series):
         events, _, _, _, sweeps, _ = smc.structure(s['d'], s['h'], s['l'], s['c'])
         for e in events:
             out[NAMES[e['k'], e['dir']]].setdefault(code, []).append(e['d'])
-        seen = set()
-        for way, t, pivot in sweeps:
-            if (way, pivot[1]) not in seen:
-                seen.add((way, pivot[1]))
-                out[NAMES['S', way]].setdefault(code, []).append(s['d'][t])
+        for way, t, _ in sweeps:
+            out[NAMES['S', way]].setdefault(code, []).append(s['d'][t])
     return out
 
 

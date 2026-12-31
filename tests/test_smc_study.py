@@ -38,11 +38,11 @@ def test_no_event_needs_a_later_bar():
         assert part == [e for e in whole if e['d'] < s['d'][t - 1] + 1]
 
 
-def test_a_level_is_swept_once():
+def test_every_sweep_counts():
     s = series([float(x) for x in [*range(20, 9, -1), *range(11, 24)]] + [15.0] * 6)
     for t in (25, 27):
         s['l'][t] = 9.0           # twice below the low of 9.9, closing back above it
-    assert study.found({'A': s})['dip süpürmesi']['A'] == [125]
+    assert study.found({'A': s})['dip süpürmesi']['A'] == [125, 127]
 
 
 def test_marked_ignores_shares_and_days_without_prices():
