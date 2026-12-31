@@ -2060,3 +2060,10 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Done: the run starts when `analyses.yml` or `tests` ends on main and waits in two jobs (HANDOVER). Released 20261231-152432; undo `bash research/rollback.sh 20261231-152432`.
 - First close run (started 15:29 UTC by the tests on main): closes confirmed at 18:32 Istanbul (624 shares, 24 of 24 sampled equal to İş Yatırım), 597 shares read, published 18:42. Everything else, Flip Radar included, follows with the full run.
 - Next: ABD's smc-study.py on the site's own events with turns and sweeps; Saturday's weekly price history (right_weeks, new bridges).
+
+## Round 2026-12-31 18:21 UTC (scheduled; the evening's closes, a hasty check, ABD's events)
+- Health: the evening run (16:43 UTC) got no closes, İş Yatırım cut the page three times; the duty went back and the next run read them at 18:32 UTC. `prices.fetch` tries twice more (4 and 8 minutes later).
+- The smoke check "Escape did not return to the list in place" scrolled before the frame that puts the list back; it waits now.
+- Both sites' smc-study.py count every sweep, as the filters list them: the BIST panel's wording stands (METHODOLOGY). ABD: no event differs from the market (q >= 0.13), page sentence extended to sweeps.
+- Released BIST 20261231-182557, ABD 20261231-183237; undo with `bash research/rollback.sh <stamp>` in that repository.
+- Next: Saturday's weekly price history (right_weeks, new bridges); the night run's crypto step; ABD's Smart Money of 2026-12-31 after its close.
