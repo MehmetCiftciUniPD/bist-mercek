@@ -134,13 +134,9 @@ def bars(code, reference, reference_day, moves=(), wrong=()):
     return rows, None
 
 
-def analyse(rows):
-    n = len(rows)
-    day = [r[0] for r in rows]
-    o, h, l, c = ([r[k] for r in rows] for k in (1, 2, 3, 4))
-    tr = [h[0] - l[0]] + [max(h[i] - l[i], abs(h[i] - c[i - 1]), abs(l[i] - c[i - 1])) for i in range(1, n)]
-    atr = [sum(tr[max(0, i - ATR_N + 1):i + 1]) / min(i + 1, ATR_N) for i in range(n)]
-
+def structure(day, h, l, c):
+    """Breaks, order blocks, swing points and sweeps, session by session: nothing at t reads a later bar (smc-study.py measures these)."""
+    n = len(c)
     events, obs, highs, lows = [], [], [], []
     top = bottom = None          # last unbroken swing high / low: [price, index, broken]
     trend, sweeps = 0, []
@@ -170,6 +166,17 @@ def analyse(rows):
             obs.append({'dir': -1, 'top': h[j], 'bot': l[j], 'd': day[j], 'i': j, 'b': t})
         elif bottom and not bottom[2] and l[t] < bottom[0]:
             sweeps.append((1, t, bottom))
+    return events, obs, highs, lows, sweeps, trend
+
+
+def analyse(rows):
+    n = len(rows)
+    day = [r[0] for r in rows]
+    o, h, l, c = ([r[k] for r in rows] for k in (1, 2, 3, 4))
+    tr = [h[0] - l[0]] + [max(h[i] - l[i], abs(h[i] - c[i - 1]), abs(l[i] - c[i - 1])) for i in range(1, n)]
+    atr = [sum(tr[max(0, i - ATR_N + 1):i + 1]) / min(i + 1, ATR_N) for i in range(n)]
+
+    events, obs, highs, lows, sweeps, trend = structure(day, h, l, c)
 
     def active_ob(ob):
         # Tested: the price came back after the break. The way out of the zone counted as a test until 2026-12-29, which made

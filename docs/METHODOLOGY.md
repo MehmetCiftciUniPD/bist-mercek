@@ -434,6 +434,17 @@ new for five sessions, the last close included. A new break must still hold: the
 the last unbroken swing low (high) and closes back inside, as long as no later close breaks that level. "In the zone" means the last close lies inside
 an order block that has not been broken, or a fair value gap that has not been filled. Everything is as of the last close, not the delayed price.
 
-Measured on 2026-12-30 (`smc-study.py`, daily prices since 2021-12, liquid shares, bought at the next close, excess over the mean of all liquid shares, before
-costs, today's listed companies only): 5,253 breaks up were followed by −0.6% in five sessions (−1.0% before 2025, −0.3% since) and 6,418 breaks down by −0.5%
-(−0.4%, −0.5%); a random choice by 0.0%. A new break up is therefore not a buying signal by itself, and the panel says so.
+Measured on 2026-12-31 (`smc-study.py`, which reads the events from `smc.structure()`, the site's own code; corrected daily prices since 2021-12, liquid shares, bought at
+the next close, excess over the mean of all liquid shares, before costs, today's listed companies only; q: Benjamini-Hochberg over the 18 tests):
+
+| Event | n | 5 sessions | 20 sessions | 5 sessions before / from 2025 | q (5) | q (20) |
+|---|---|---|---|---|---|---|
+| BOS up | 2,717 | −0.53% | −0.52% | −1.14% / +0.03% | 0.003 | 0.31 |
+| CHoCH up | 2,539 | −0.73% | −0.60% | −0.88% / −0.59% | <0.001 | 0.07 |
+| Sweep of a low | 3,007 | −0.13% | −0.05% | −0.43% / +0.07% | 0.47 | 0.72 |
+| BOS down | 3,168 | −0.17% | −0.10% | −0.17% / −0.18% | 0.03 | 0.47 |
+| CHoCH down | 3,219 | −0.76% | −1.48% | −0.52% / −0.95% | <0.001 | <0.001 |
+| Sweep of a high | 3,097 | +0.11% | +0.19% | −0.18% / +0.35% | 0.94 | 0.50 |
+
+Random share-days: −0.05% and −0.19%. A new break up is therefore not a buying signal by itself, a sweep says nothing about the next weeks, and a turn down (CHoCH) was followed by further
+weakness (−2.29% over 20 sessions since 2025). The panel says so. The order-block, gap and half-of-the-range filters are states, not events, and are not measured.

@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-31 (round, 12:21 UTC) · Claude Code · What followed each Smart Money sign
+- `smc-study.py` read Yahoo's raw closes and its own copy of the break rule. It now reads the corrected prices (`price_checks`) and the site's own events: `smc.structure()`, split out of
+  `smc.analyse()` without changing a reading (1,208 old and new readings equal) and checked for not reading later bars. New: BOS, CHoCH and sweeps apart, with q values (METHODOLOGY, table).
+- Findings: the old result stands (breaks up trail the market the week after); no difference after sweeps; a turn down was followed by more weakness (−1.5% in 20 sessions, −2.3% since 2025).
+  The two group texts of the filter panel say so. ABD's `smc-study.py` still has its own copy of the break rule and measures breaks only.
+
 ## 2026-12-31 (owner's request) · Claude Code · Flip Radar reviewed
 - The arrows are right: 601 daily directions computed again from the published bars, no difference; dividends change none of them.
 - `flip_radar.py` stopped on real prices (numpy numbers in `json.dumps`) and the publish script would have stopped with it. Fixed; a fault in this screen now only warns (`publish-site.sh`), and `site.py` writes the file without the trade history.
