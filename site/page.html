@@ -3820,7 +3820,7 @@ function proMount(r, s, p) {
       bench: bench || null, benchKey: 'XU100',
       intraday: () => fetch(`intraday/${r.c}.json`).then(x => x.ok ? x.json() : null),
       onChange: st => store.set('mercek.pc', st),
-      note: 'Mumlar Yahoo’nun günlük verisi; bölünmelere göre düzeltilmiş, temettü düzeltmesi yok. Son kapanış İş Yatırım’la %3 içinde tutmalı; fiyat sınırını aşan tek günlük sıçramadan (düzeltilmemiş bölünme ya da 2005 YTL geçişi olabilir) önceki mumlar çıkarılır, onarılmaz. Haftalık ve aylık mumlar günlüklerden kurulur. ' + PRO_TV,
+      note: 'Mumlar Yahoo’nun günlük verisi; bölünmelere göre düzeltilmiş, temettü düzeltmesi yok. Son kapanış İş Yatırım’la %3 içinde tutmalı; fiyat sınırını aşan tek günlük sıçramadan (düzeltilmemiş bölünme ya da 2005 YTL geçişi olabilir) önceki mumlar İş Yatırım’ın düzeltilmiş kapanışıyla aynı ölçeğe getirilir; resmî karşılığı yoksa çıkarılır. Haftalık ve aylık mumlar günlüklerden kurulur. ' + PRO_TV,
       lineNote: 'Bu hissenin günlük dosyası yok; haftalık kapanış çizgisi, bölünmelere göre düzeltilmiş, temettü düzeltmesi yok (Yahoo, son fiyat İş Yatırım’la karşılaştırılır). ' + PRO_TV }); } finally { box.classList.remove('hold'); }
     if (c) box.insertAdjacentHTML('afterbegin', '<h3>Teknik grafik</h3>');
     box.classList.remove('hold');

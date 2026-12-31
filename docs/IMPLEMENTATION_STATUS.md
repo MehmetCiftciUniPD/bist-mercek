@@ -2020,3 +2020,10 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
   continue-on-error: the KAP events step failed (one unreadable notice). Fixed; the seven missed notices were read here.
 - Item: kinds and rates of capital notices (see HANDOVER). Released 20261230-213912; undo `bash research/rollback.sh 20261230-213912`.
 - To check: the next night run's events step; Saturday's weekly price history with the fuller bonus rates.
+
+## Round 2026-12-31 00:21 UTC (scheduled; prices around rights issues)
+- Health: no failed run; no duty was due. Next actions are blocked on the owner or on a source, so the round followed the last one's subject (capital increases).
+- Item: false drops from half-applied rights issues (see HANDOVER). Momentum: SKBNK 21 -> 36, IHLAS 12 -> 22, CANTE 23 -> 33; score card unchanged.
+- Next: `rescaled` for the daily series of quant.py, screens.py and the studies (they lose a flagged share's older days); weekly breaks of real capital events
+  (BUCIM 2026-12-10) could be bridged with `adj` the same way.
+  TRHOL's weekly series agrees with the official one but is cut at the new flag (2025-09-05): a week checked as right should not cut.

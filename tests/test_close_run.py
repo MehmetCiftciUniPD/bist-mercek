@@ -109,6 +109,25 @@ def test_the_full_run_does_not_go_back_to_an_older_table(tmp_path, monkeypatch, 
     assert '2026-12-30 kapanışına ait' in capsys.readouterr().out
 
 
+def test_a_second_run_of_the_same_session_keeps_a_reading_yahoo_withdrew(tmp_path, monkeypatch):
+    for name, doc in {'market-latest.json': {'date': '2026-12-30', 'companies': [{'code': c, 'price': 1.0} for c in 'ABC']},
+                      'kap-universe.json': {'companies': [{'codes': [c]} for c in 'ABC']},
+                      'smc-summary.json': {'date': '2026-12-30', 'companies': {'A': {'trend': 1}, 'B': {'trend': 1}, 'C': {'trend': 1}}}}.items():
+        (tmp_path / name).write_text(json.dumps(doc))
+    (tmp_path / 'smc').mkdir()
+    for c in 'AB':
+        (tmp_path / 'smc' / f'{c}.json').write_text('{}')
+    monkeypatch.setattr(smc, 'DATA', tmp_path)
+    monkeypatch.setattr(smc, 'OUT', tmp_path / 'smc')
+    monkeypatch.setattr(smc.price_checks, 'daily_moves', dict)
+    monkeypatch.delenv('MERCEK_CLOSES', raising=False)
+    monkeypatch.setattr(smc, 'run', lambda code, *a: (code, None, 'Son günlük kapanış İş Yatırım ile tutmuyor' if code == 'B' else smc.STALE))
+    smc.main()
+    out = json.loads((tmp_path / 'smc-summary.json').read_text())
+    assert out['companies'] == {'A': {'trend': 1}} and sorted(out['gaps']) == ['B', 'C']     # wrong close; no file to show
+    assert (tmp_path / 'smc' / 'A.json').exists() and not (tmp_path / 'smc' / 'B.json').exists()
+
+
 def test_the_workflow_starts_before_the_close_and_shares_the_queue():
     text = (ROOT / '.github' / 'workflows' / 'kapanis.yml').read_text()
     crons = re.findall(r"cron: '(\d+) (\d+) \* \* (\S+)'", text)

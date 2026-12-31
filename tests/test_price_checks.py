@@ -175,3 +175,38 @@ def test_traded_scale_of_a_weekly_series():
     assert pc.traded_scale({**s, 'c': [6.25] * 4}, lambda d: 1.0, 30) is None
     # A bridged week: the closes before it were already multiplied by 0.5, so the traded price is twice as far.
     assert pc.traded_scale({**s, 'brg': [[21, 0.5]]}, lambda d: 1.0, 30) == [[7, 2.0], [21, 1.0]]
+
+
+def test_daily_bars_are_put_on_one_scale_with_the_official_adjusted_move():
+    rows = [(1, 10.0, 10.0, 10.0, 10.0, 5), (2, 10.0, 11.0, 9.0, 10.0, 6), (3, 7.5, 8.0, 7.0, 7.5, 7), (4, 7.5, 7.5, 7.5, 7.5, 8)]
+    move = {'d': 3, 'r': -0.25, 'kind': 'source_error', 'isy': 0.0, 'adj': 0.0}
+    out, done = pc.rescaled(rows, [move])
+    assert [r[4] for r in out] == [7.5] * 4 and out[1] == (2, 7.5, 8.25, 6.75, 7.5, 6) and done == [[3, 0.75]]
+    assert pc.rescaled(rows, [{**move, 'r': -0.4}]) == (rows, [])          # Yahoo has repaired it since: nothing to do
+    assert pc.rescaled(rows, [{**move, 'kind': 'stale'}])[1] == [] and pc.rescaled(rows, [{**move, 'adj': None}])[1] == []
+    assert pc.rescaled(rows, [{**move, 'adj': -0.25}])[1] == []            # the exchange shows the same move: real
+
+
+def test_a_stale_move_that_changes_yahoos_scale_is_a_source_error():
+    """SKBNK 2026-10-19: Yahoo divided the closes from three days before the rights issue on; the exchange moved -3.1%."""
+    days = list(range(1, 13))
+    traded = [10.0] * 9 + [7.8] * 3                                              # day 10: the real ex-date
+    yahoo = {'SCL': {'d': days, 'c': [10.0] * 6 + [7.8] * 6},                    # from day 7 on already divided
+             'LAG': {'d': days, 'c': [10.0] * 6 + [10.0] + [11.9] * 5}}          # one late close, then two days in one
+    official = {'SCL': {'d': days, 'c': traded, 'a': [7.8] * 12, 'cap': [100] * 9 + [140] * 3},
+                'LAG': {'d': days, 'c': [10.0] * 6 + [10.9] + [11.9] * 5, 'a': [10.0] * 12, 'cap': [100] * 12}}
+    moves = {'SCL': [{'d': 7, 'r': -0.22, 'kind': 'stale'}], 'LAG': [{'d': 8, 'r': 0.19, 'kind': 'stale'}]}
+    out, checked = pc.cross_check(moves, history=lambda c, a, b: official[c], series=yahoo)
+    assert out['SCL'][0]['kind'] == 'source_error' and out['SCL'][0]['isy'] == 0 and out['SCL'][0]['scale'] == 0.78 and checked == 1
+    assert out['LAG'][0]['kind'] == 'stale' and 'isy' not in out['LAG'][0]
+    assert pc.cross_check(moves, history=lambda c, a, b: official[c])[0]['SCL'][0]['kind'] == 'stale'   # no series: as before
+    assert pc.scale_change(yahoo['SCL'], {'d': [], 'c': []}, 7) is None
+
+
+def test_a_series_wrong_throughout_is_not_rescaled(tmp_path):
+    """KGYO: Yahoo's closes change their scale against the traded price 106 times in five years."""
+    import json
+    (tmp_path / 'a.json').write_text(json.dumps({'companies': {c: {'moves': [{'d': 3}]} for c in ('KGYO', 'SKBNK', 'NEW')}}))
+    (tmp_path / 's.json').write_text(json.dumps({'companies': {'KGYO': {'m': [[i, 1.0] for i in range(106)]}, 'SKBNK': {'m': [[1, 1.0], [2, 1.3]]}}}))
+    assert sorted(pc.daily_moves(tmp_path / 'a.json', tmp_path / 's.json')) == ['NEW', 'SKBNK']
+    assert len(pc.daily_moves(tmp_path / 'a.json', tmp_path / 'none.json')) == 3

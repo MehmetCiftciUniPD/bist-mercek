@@ -120,9 +120,14 @@ def fetch(code, url=API):
             time.sleep(2 * (attempt + 1))
 
 
+# A weekly move from this size on is tried as a bridge. Below weekly_breaks' 20%, because every bridge must agree with the
+# official adjusted closes anyway (CANTE 2026-01-30: -15% here, +1% on the exchange).
+CONFIRM = 0.08
+
+
 def checked_bridge(code, weekly, moves):
     """price_checks.bridge() with only the bridges that agree with İş Yatırım's adjusted closes; the rest stay breaks."""
-    fixed = price_checks.bridge(weekly, moves)
+    fixed = price_checks.bridge(weekly, moves, confirm=CONFIRM)
     d, bad = fixed['d'], set()
     for week, _ in fixed.get('brg') or []:
         i = d.index(week)
@@ -135,8 +140,12 @@ def checked_bridge(code, weekly, moves):
             bad.add(i)
     if not bad:
         return fixed
+    inside = lambda m: any(d[i - 1] < m['d'] <= d[i] for i in bad)
+    fewer = [m for m in moves if not (m.get('scale') and inside(m))]
+    if len(fewer) < len(moves):    # a smaller scale error in the same week can be undone days later (AKYHO 2024-08-22)
+        return checked_bridge(code, weekly, fewer)
     print(f'{code}: resmî fiyatla tutmayan köprü yok sayıldı ({len(bad)})')
-    return price_checks.bridge(weekly, [m for m in moves if not any(d[i - 1] < m['d'] <= d[i] for i in bad)])
+    return price_checks.bridge(weekly, [m for m in moves if not inside(m)], confirm=CONFIRM)
 
 
 def series(code, reference, reference_day, bonuses=(), moves=None):

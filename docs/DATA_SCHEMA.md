@@ -1272,7 +1272,7 @@ Contract: valid · `daily-summary@1` · validation `passed` · as of 2026-12-30
 
 ## `data-confidence.json` (69 KB)
 
-Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-30
+Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-31
 
 - `schemaVersion`: number
 - `market`: string
@@ -2077,9 +2077,9 @@ Contract: valid · `panel@1` · validation `passed` · as of 2026-11-01
 - `export`: object
   - `csv`: string
 
-## `price-anomalies.json` (38 KB)
+## `price-anomalies.json` (40 KB)
 
-Contract: valid · `price-checks@3` · validation `passed` · as of 2026-12-30
+Contract: valid · `price-checks@4` · validation `passed` · as of 2026-12-30
 
 - `schemaVersion`: number
 - `market`: string
@@ -2106,7 +2106,7 @@ Contract: valid in sidecar `price-history-gaps.meta.json` · `price-history@1` �
 - `PKART`: string
 - `TERA`: string
 
-## `price-history.json` (1,567 KB)
+## `price-history.json` (1,569 KB)
 
 Contract: valid · `price-history@1` · validation `passed` · as of 2026-12-25
 
@@ -2134,7 +2134,7 @@ Contract: valid · `price-history@1` · validation `passed` · as of 2026-12-25
 
 ## `price-scale.json` (28 KB)
 
-Contract: valid · `price-scale@1` · validation `partial` · as of 2026-12-30
+Contract: valid · `price-scale@1` · validation `passed` · as of 2026-12-30
 
 - `schemaVersion`: number
 - `market`: string
@@ -2655,7 +2655,7 @@ Contract: valid · `signal-lab@7` · validation `passed` · as of 2026-12-30
     - `status`: string
     - `class`: string
 
-## `smc-summary.json` (58 KB)
+## `smc-summary.json` (59 KB)
 
 Contract: valid · `smc@2` · validation `passed` · as of 2026-12-30
 
@@ -2674,12 +2674,17 @@ Contract: valid · `smc@2` · validation `passed` · as of 2026-12-30
 - `swing`: number
 - `new`: number
 - `companies`: object
-  - `<key>` × 594 (e.g. `A1CAP`): object
+  - `<key>` × 601 (e.g. `A1CAP`): object
     - `trend`: number
     - `zone`: string
     - `last`: object
 - `gaps`: object
-  - `<key>` × 13 (e.g. `BAGFS`): string
+  - `DUNYH`: string
+  - `KLRHO`: string
+  - `MEGAP`: string
+  - `PAPIL`: string
+  - `TERA`: string
+  - `TRHOL`: string
 
 ## `spk-actions.json` (82 KB)
 
@@ -2871,7 +2876,7 @@ Contract: valid · `trustees@1` · validation `passed` · as of 2026-12-30
 
 ## `validation-report.json` (487 KB)
 
-Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-30
+Contract: valid · `validate-sources@1` · validation `partial` · as of 2026-12-31
 
 - `schemaVersion`: number
 - `market`: string

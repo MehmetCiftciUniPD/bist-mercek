@@ -27,7 +27,8 @@ the widely used open implementation by LuxAlgo ("Smart Money Concepts"):
 Safeguards: the last daily close must match the official close in
 market-latest.json within 3%, and a daily move beyond +25% / -25% (outside
 BIST's price limits) is treated as an unadjusted split: bars before it are
-dropped. Nothing is rescaled or estimated.
+dropped. Only a move that price_checks.py flagged and İş Yatırım's adjusted closes contradict
+(a rights issue Yahoo applied to a few days only) is put right with that official return; nothing is estimated.
 """
 import json
 import time
@@ -40,6 +41,7 @@ from urllib.request import Request, urlopen
 
 import close_run
 import contract
+import price_checks
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -88,7 +90,7 @@ def settled_close(meta, day, high, low, reference):
     return price
 
 
-def bars(code, reference, reference_day):
+def bars(code, reference, reference_day, moves=()):
     payload = fetch(code)
     result = (((payload or {}).get('chart') or {}).get('result') or [None])[0]
     if not result or (result.get('meta') or {}).get('currency') != 'TRY':
@@ -114,6 +116,7 @@ def bars(code, reference, reference_day):
         # price moved (SASA: 131 sessions of 2026): shares were traded, the number is not known.
         known = isinstance(v, (int, float)) and v >= 0 and not (v == 0 and h > l)
         rows.append((day, o, h, l, c, int(v) if known else None))
+    rows, _ = price_checks.rescaled(rows, moves)   # Yahoo's half-applied rights issues (SKBNK 2026-10-19: -24.6%, really -3.1%)
     for i in range(len(rows) - 1, 0, -1):
         move = rows[i][4] / rows[i - 1][4]
         if move > 1.25 or move < 0.75:
@@ -264,8 +267,8 @@ def tidy(obj):
     return obj
 
 
-def run(code, reference, reference_day):
-    rows, reason = bars(code, reference, reference_day)
+def run(code, reference, reference_day, moves=()):
+    rows, reason = bars(code, reference, reference_day, moves)
     if not rows:
         return code, None, reason
     result = analyse([r for r in rows if r[0] > reference_day - YEAR])
@@ -281,9 +284,12 @@ def main():
     market = close_run.market(DATA)
     # The short run after the close (close_run.py) may have read today already while İş Yatırım's table still holds the day before.
     try:
-        done = json.loads((DATA / 'smc-summary.json').read_text()).get('date') or ''
+        before = json.loads((DATA / 'smc-summary.json').read_text())
     except (OSError, ValueError):
-        done = ''
+        before = {}
+    done = before.get('date') or ''
+    # Yahoo can withdraw the session's bar hours later (ONCSM, PRKME 2026-12-30): a reading of the same session stays.
+    same = before.get('companies') or {} if done == market['date'] else {}
     if done > market['date']:
         print(f"Smart Money okuması {done} kapanışına ait; {market['date']} kapanışıyla yeniden okunmadı.")
         return
@@ -293,14 +299,17 @@ def main():
     quotes = {c['code']: c for c in market['companies']}
     codes = [max(i['codes'], key=lambda c: quotes.get(c, {}).get('marketCap') or -1) for i in universe]
     OUT.mkdir(exist_ok=True)
+    moves = price_checks.daily_moves()
     summary, gaps = {}, {}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = [pool.submit(run, code, closes.get(code), reference_day) for code in codes]
+        futures = [pool.submit(run, code, closes.get(code), reference_day, moves.get(code, ())) for code in codes]
         for count, future in enumerate(as_completed(futures), start=1):
             code, result, reason = future.result()
             if result:
                 (OUT / f'{code}.json').write_text(json.dumps(result, separators=(',', ':')))
                 summary[code] = brief(result)
+            elif code in same and reason == STALE and (OUT / f'{code}.json').exists():
+                summary[code] = same[code]
             else:
                 gaps[code] = reason
                 (OUT / f'{code}.json').unlink(missing_ok=True)

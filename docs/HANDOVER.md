@@ -2,6 +2,20 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-31 (round, 00:21 UTC) · Claude Code · Rights issues Yahoo applied to a few days only
+- Yahoo divides the closes from some days before a rights or bonus issue and leaves the older ones: a false drop of 13-25% on a day the exchange
+  moved a few per cent. `price_checks.py` passed drops under 25% as two limit days (`stale`). Now each stale move is measured against İş Yatırım
+  (`scale_change`, `price-checks@4`): 12 of 107 are `source_error` (SKBNK twice, IHLAS, GSRAY, CANTE, HDFGS, PEKGY, AKYHO, FORMT, INTEK, QNBFK, TRHOL).
+  Checked moves also hold `adj`, the official adjusted return, and `scale`.
+- Weekly series: `checked_bridge` tries weeks from 8% (`CONFIRM`), and a week again without its smaller scale error; every bridge must still agree with the
+  official closes. SKBNK's week of 2026-10-23 is -18% (was -36%), IHLAS 2026-06-05 -4.5% (was -27%).
+- Smart Money and daily chart: `price_checks.rescaled` puts the bars before a flagged move on the scale after it with `adj`, only while the bars still show
+  that move and never for a share whose scale changes all the time (`daily_moves`: KGYO, DUNYH). Checked for 78 shares over five years against the official
+  adjusted closes: no day of the last year is off by more than 5%; older differences are the dividends İş Yatırım's series takes out. Charts cut at such a
+  day have their history back (KRTEK 112 bars -> 1,702). ABD's smc.py needs no change (same reading rules; other price source checks).
+- `smc.py`: a second run of the same session keeps a reading whose bar Yahoo withdrew since (ONCSM, PRKME).
+- Open: the daily series of quant/screens/studies are still cut at a flagged day (`trim`); `rescaled` could give them their history back.
+
 ## 2026-12-31 (round, 21:21 UTC on 30 Dec) · Claude Code · Capital notices by the form's own headings; one unreadable notice no longer ends the step
 - The evening run lost all of `market-events.py` because KAP did not give one notice. `Opener`: such a notice is left out and asked again by the
   next run; after 429 or 25 failures nothing more is asked; a failed search costs its own kind only. `insiders.page_text` raises KAP's own error.

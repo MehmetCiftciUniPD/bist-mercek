@@ -18,6 +18,10 @@ HisseTekil: raw close and SERMAYE on the day and the day before):
   source_error   the raw close moved within the limit: the jump is a Yahoo bad print and the
                  share's real series is fine (TRHOL 2025-01-10: Yahoo +10124%, İş Yatırım +2.24%)
   unexplained    İş Yatırım shows the move too and the share count did not change
+A stale move is asked too: when the traded close over Yahoo's close differs before and after it (scale_change), Yahoo
+divided the closes from that day on by a coming rights or bonus issue and left the older ones (SKBNK 2026-10-19: -24.6%
+against -3.1% on the exchange; the issue was on 22 October). It is then a source_error. Until 2026-12-31 13 of 107
+such moves passed as two limit days.
 `split_day`, `capital_event`, `unexplained` and `source_error` are flagged. Backtests that read the daily cache call trim(): a flagged
 share's series starts at its last flagged day, so no return window spans a flagged move and no
 price is invented. Writes data/price-anomalies.json (with the data contract).
@@ -33,6 +37,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from statistics import median
 
 import contract
 import isyatirim
@@ -46,6 +51,8 @@ MARKET_MIN = 100         # a market day has closes for at least this many shares
 EVENT_DAYS = 20
 BREAK = 0.25           # beyond two limit days (1.1 x 1.1 - 1 = 21%)
 FLAG = ('split_day', 'capital_event', 'unexplained', 'source_error')
+SCALE_STEP = 0.025       # a change of traded / Yahoo close below this is rounding
+MAX_STEPS = 12
 CAP_STEP = 0.01          # a share-count change above 1% is a capital event
 WORKERS = 8              # İş Yatırım requests in flight (one per flagged share; ~6 s each)
 EPOCH = date(1970, 1, 1)
@@ -122,7 +129,16 @@ def classify(series, events):
     return out
 
 
-def cross_check(anomalies, history=None, limit=LIMIT, workers=WORKERS):
+def scale_change(yahoo, official, day, near=3):
+    """Traded close / Yahoo's close before `day` over the same from `day` on, each the median of up to `near` common days
+    (one late or wrong close changes nothing); None without common days on both sides."""
+    traded = {d: c for d, c in zip(official['d'], official['c']) if c and c > 0}
+    ratio = [(d, traded[d] / c) for d, c in zip(yahoo['d'], yahoo['c']) if c and c > 0 and d in traded]
+    before, after = [x for d, x in ratio if d < day][-near:], [x for d, x in ratio if d >= day][:near]
+    return median(before) / median(after) if before and after else None
+
+
+def cross_check(anomalies, history=None, limit=LIMIT, workers=WORKERS, series=None):
     """Second opinion from İş Yatırım's official daily series (isyatirim.py) for every flagged move.
 
     For each flagged move the raw close and the share count (SERMAYE) of İş Yatırım are read on the
@@ -130,7 +146,8 @@ def cross_check(anomalies, history=None, limit=LIMIT, workers=WORKERS):
     (with 'cap', the count ratio); a raw close move within the limit makes it a source_error (a Yahoo
     bad print); otherwise the kind stays as classified. 'isy' records İş Yatırım's own return.
     `history(code, start, end)` returns an isyatirim series or None; by default the cached fetcher is
-    used. A move that cannot be looked up (no data, network error) keeps its kind. Returns
+    used. With Yahoo's daily `series`, stale moves are asked too and become a source_error when Yahoo's scale changed
+    there (scale_change). A move that cannot be looked up (no data, network error) keeps its kind. Returns
     (anomalies, checked), checked being the number of moves looked at."""
     if history is None:
         cache = isyatirim.load()
@@ -141,9 +158,9 @@ def cross_check(anomalies, history=None, limit=LIMIT, workers=WORKERS):
     out = {code: [dict(m) for m in items] for code, items in anomalies.items()}
     windows = {}
     for code, moves in out.items():
-        days = [m['d'] for m in moves if m['kind'] in FLAG]
+        days = [m['d'] for m in moves if m['kind'] in FLAG or (m['kind'] == 'stale' and code in (series or {}))]
         if days:
-            windows[code] = (EPOCH + timedelta(days=min(days) - 10), EPOCH + timedelta(days=max(days) + 1))
+            windows[code] = (EPOCH + timedelta(days=min(days) - 10), EPOCH + timedelta(days=max(days) + 7))
 
     def look(code):
         try:
@@ -153,17 +170,27 @@ def cross_check(anomalies, history=None, limit=LIMIT, workers=WORKERS):
             return None
 
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        series = dict(zip(windows, pool.map(look, windows)))
+        official = dict(zip(windows, pool.map(look, windows)))
     checked = 0
     for code, moves in out.items():
         for m in moves:
+            if m['kind'] == 'stale' and official.get(code) and code in (series or {}):
+                seen, scale = isyatirim.move(official[code], m['d']), scale_change(series[code], official[code], m['d'])
+                if seen and scale and abs(scale - 1) > SCALE_STEP and abs(seen['r']) <= limit:
+                    m['kind'], m['isy'], m['scale'] = 'source_error', seen['r'], round(scale, 4)
+                    if seen['a'] is not None:
+                        m['adj'] = seen['a']
+                    checked += 1
+                continue
             if m['kind'] not in FLAG:
                 continue
-            seen = isyatirim.move(series.get(code), m['d'])
+            seen = isyatirim.move(official.get(code), m['d'])
             if seen is None:
                 continue
             checked += 1
             m['isy'] = seen['r']
+            if seen['a'] is not None:
+                m['adj'] = seen['a']      # with rights and bonus issues taken out
             if seen['cap'] is not None and abs(seen['cap'] - 1) > CAP_STEP:
                 m['kind'], m['cap'] = 'capital_event', seen['cap']
             elif abs(seen['r']) <= limit:
@@ -217,6 +244,24 @@ def weekly_breaks(series, moves, confirm=0.2):
     return out
 
 
+def rescaled(rows, moves):
+    """Daily bars [(day, open, high, low, close, ...)] with the prices before each flagged move put on the scale after it:
+    x (1 + Yahoo's move) / (1 + the official adjusted move, 'adj'). Only where the bars still show that move (Yahoo may
+    have repaired it since) and the correction is above rounding. Returns (rows, [[day, factor], ...])."""
+    done = []
+    at = {r[0]: i for i, r in enumerate(rows)}
+    for m in moves:
+        i = at.get(m['d'])
+        if m['kind'] not in FLAG or m.get('adj') is None or not i or abs(rows[i][4] / rows[i - 1][4] - 1 - m['r']) > 0.01:
+            continue
+        f = (1 + m['r']) / (1 + m['adj'])
+        if abs(f - 1) <= SCALE_STEP:
+            continue
+        rows = [(r[0], *(round(x * f, 4) for x in r[1:5]), *r[5:]) if k < i else r for k, r in enumerate(rows)]
+        done.append([m['d'], round(f, 6)])
+    return rows, done
+
+
 def bridge(series, moves, confirm=0.2):
     """The weekly series with every week that breaks only through Yahoo bad prints (source_error) bridged.
 
@@ -260,6 +305,13 @@ def bridge_agrees(series, week, official, before=3, after=4, tolerance=0.03):
 def load_moves(path=OUT):
     """{code: flagged and other moves} of price-anomalies.json ({} without the file)."""
     return {c: v.get('moves', []) for c, v in json.loads(path.read_text()).get('companies', {}).items()} if path.exists() else {}
+
+
+def daily_moves(path=OUT, scale=DATA / 'price-scale.json'):
+    """load_moves() for rescaled(), without the shares whose Yahoo series changed its scale more than MAX_STEPS times
+    against the traded price: such a series is wrong throughout (KGYO, DUNYH), not half-adjusted once."""
+    steps = json.loads(scale.read_text())['companies'] if scale.exists() else {}
+    return {c: m for c, m in load_moves(path).items() if len((steps.get(c) or {}).get('m') or []) <= MAX_STEPS}
 
 
 def weekly_break(series, moves, confirm=0.2):
@@ -337,7 +389,7 @@ def main():
     events = json.loads((DATA / 'market-events.json').read_text()).get('events', {}) if (DATA / 'market-events.json').exists() else {}
     anomalies = classify(series, events)
     try:
-        anomalies, checked = cross_check(anomalies)
+        anomalies, checked = cross_check(anomalies, series=series)
     except Exception as error:      # no network or no cache directory: the classification stands as it is
         print(f'İş Yatırım karşılaştırması yapılamadı: {error}', file=sys.stderr)
         checked = 0
@@ -350,7 +402,7 @@ def main():
     companies = {c: {'since': last.get(c), 'moves': items} for c, items in sorted(anomalies.items())}
     doc = {**contract.envelope('BIST', as_of=EPOCH + timedelta(days=newest), sources=['Yahoo Finance günlük kapanış', 'KAP sermaye artırımı bildirimleri', 'İş Yatırım günlük kapanış ve sermaye (HisseTekil)'],
                                coverage={'shares': len(series), 'moves': sum(counts.values()), 'flaggedShares': len(last), 'crossChecked': checked, **counts},
-                               validation='passed', methodology='price-checks@3',
+                               validation='passed', methodology='price-checks@4',
                                limitations=['KAP olayları son 400 günle sınırlı; daha eski bedelsiz/bedelli artırımlar İş Yatırım sermaye (SERMAYE) değişimiyle yakalanır.',
                                             'Temettü gününde baz fiyat önceki kapanış eksi temettüdür (Yahoo temettü tutarları); sınır bu baza göre sınanır.',
                                             'İşaretli her hareket İş Yatırım günlük serisiyle karşılaştırılır: sermaye değişimi capital_event, sınır içi resmî kapanış source_error, ikisi de değilse unexplained.',
