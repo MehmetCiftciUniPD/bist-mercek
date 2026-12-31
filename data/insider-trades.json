@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-30T22:34+03:00",
- "asOf": "2026-12-30",
+ "generatedAt": "2026-12-31T12:42+03:00",
+ "asOf": "2026-12-31",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1327
+  "records": 1339
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@2",
@@ -35990,6 +35990,333 @@
    "targets": [
     "MHRGY"
    ]
+  },
+  "1719817": {
+   "codes": [
+    "NTHOL"
+   ],
+   "published": "2026-12-31T09:07",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719817",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 540617.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 38.72,
+     "endPct": 38.83
+    }
+   ],
+   "who": "BESİM TİBUK",
+   "role": "",
+   "text": "30/12/2026 - 30/12/2026 tarihinde NET HOLDİNG A.Ş. payları ile ilgili olarak 26,78 - 28,80 TL fiyat aralığından 540.617 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte NET HOLDİNG A.Ş. sermayesindeki paylarım/oy haklarım 30/12/2026 tarihi itibariyle %38,83 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    26.78,
+    28.8
+   ]
+  },
+  "1719818": {
+   "codes": [
+    "EREGL"
+   ],
+   "published": "2026-12-31T09:07",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719818",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 0.0,
+     "sell": 30.0,
+     "start": null,
+     "end": null,
+     "startPct": 31.9,
+     "endPct": 32.28
+    },
+    {
+     "date": "2026-12-30",
+     "buy": 0.0,
+     "sell": 1000000.0,
+     "start": 8000000.0,
+     "end": 7000000.0,
+     "startPct": 0.11,
+     "endPct": 0.1
+    }
+   ],
+   "who": "GÜZEL ENERJİ AKARYAKIT ANONİM ŞİRKETİ",
+   "role": "Mali İşler Direktörü",
+   "text": "30/12/2026 - 30/12/2026 tarihinde EREĞLİ DEMİR VE ÇELİK FABRİKALARI T.A.Ş. payları ile ilgili olarak 31,90 - 32,28 TL fiyat aralığından 0 TL toplam nominal tutarlı alış işlemi ve/veya 1.000.000 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte EREĞLİ DEMİR VE ÇELİK FABRİKALARI T.A.Ş. sermayesindeki paylarım/oy haklarım 30/12/2026 tarihi itibariyle %0,10 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    31.9,
+    32.28
+   ]
+  },
+  "1719819": {
+   "codes": [
+    "TKFEN"
+   ],
+   "published": "2026-12-31T09:07",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719819",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 60000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 43.32,
+     "endPct": 43.34
+    }
+   ],
+   "who": "ORDU YARDIMLAŞMA KURUMU OYAK GENEL MÜDÜRLÜĞÜ",
+   "role": "Kurum Muhasebe Müdürü",
+   "text": "30/12/2026 – 30/12/2026 Tarihinde Tekfen Holding A.Ş. payları ile ilgili olarak 172,30 – 172,50 TL fiyat aralığında toplam 60.000 adet pay karşılığı 10.348.766,80 TL tutarında alış işlemi gerçekleştirilmiştir. Bu işlemle birlikte, Tekfen Holding A.Ş. sermayesindeki doğrudan payımız 30/12/2026 tarihi itibarıyla %0,5430’ye ulaşmıştır. Sermayesinin çoğunluğu Kurumumuza ait olan ON Investment B.V.’nin Tekfen Holding A.Ş. sermayesinde sahip olduğu %42,81 oranındaki paylar da dikkate alındığında, Kurumumuzun doğrudan ve dolaylı pay sahipliği oranı %43,34’ye, toplam pay adedi ise 160.354.269,24’e ula",
+   "offExchange": false,
+   "priceRange": [
+    172.3,
+    172.5
+   ]
+  },
+  "1719820": {
+   "codes": [
+    "SKBNK"
+   ],
+   "published": "2026-12-31T09:07",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719820",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 4562737.0,
+     "sell": 0.0,
+     "start": 240576701.6,
+     "end": 245139438.6,
+     "startPct": 6.87,
+     "endPct": 7.0
+    }
+   ],
+   "who": "ŞEKERBANK TÜRK ANONİM.ŞİRKET PERS.SOS.SİG.SAN.VAKF",
+   "role": "SANDIK MÜDÜRÜ",
+   "text": "30/12/2026 - 30/12/2026 tarihinde ŞEKERBANK T.A.Ş. payları ile ilgili olarak 3,59 - 3,59 TL fiyat aralığından 4.562.737 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ŞEKERBANK T.A.Ş. sermayesindeki paylarım/oy haklarım 30/12/2026 tarihi itibariyle %7,00 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "price": 3.59
+  },
+  "1719821": {
+   "codes": [
+    "KRPLS"
+   ],
+   "published": "2026-12-31T09:08",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719821",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 161800.0,
+     "sell": 0.0,
+     "start": 10239820.0,
+     "end": 10401620.0,
+     "startPct": 5.86,
+     "endPct": 5.96
+    }
+   ],
+   "who": "KOROZO DIŞ TİCARET ANONİM ŞİRKETİ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "30/12/2026 - 30/12/2026 tarihinde KOROPLAST TEMİZLİK AMBALAJ ÜRÜNLERİ SANAYİ VE DIŞ TİCARET A.Ş. payları ile ilgili olarak 11,39 - 11,61 TL fiyat aralığından 161.800 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca /ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte KOROPLAST TEMİZLİK AMBALAJ ÜRÜNLERİ SANAYİ VE DIŞ TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 30/12/2026 tarihi itibariyle %5,96 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    11.39,
+    11.61
+   ]
+  },
+  "1719822": {
+   "codes": [
+    "HKTM"
+   ],
+   "published": "2026-12-31T09:08",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719822",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 113641.0,
+     "sell": 0.0,
+     "start": 4502694.0,
+     "end": 4616335.0,
+     "startPct": 4.29,
+     "endPct": 4.4
+    }
+   ],
+   "who": "DİYADDİN KASIMOĞLU",
+   "role": "Yönetim Kurulu Başkanı",
+   "text": "30/12/2026 - 30/12/2026 tarihinde HİDROPAR HAREKET KONTROL TEKNOLOJİLERİ MERKEZİ SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 11,79 - 12 TL fiyat aralığından 113.641 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte HİDROPAR HAREKET KONTROL TEKNOLOJİLERİ MERKEZİ SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 30/12/2026 tarihi itibariyle %4,40 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    11.79,
+    12.0
+   ]
+  },
+  "1719823": {
+   "codes": [
+    "LXGYO"
+   ],
+   "published": "2026-12-31T09:08",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719823",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 211113.0,
+     "sell": 0.0,
+     "start": 40044489.0,
+     "end": 40255602.0,
+     "startPct": 12.13,
+     "endPct": 12.2
+    }
+   ],
+   "who": "ALİ KHALIL",
+   "role": "Yönetim Kurulu Üyesi",
+   "text": "30/12/2026 - 30/12/2026 tarihinde LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 6,000 - 6,500 TL fiyat aralığından 211.113 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. sermayesindeki paylarım/oy haklarım 30/12/2026 tarihi itibariyle %12,20 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    6.0,
+    6.5
+   ]
+  },
+  "1719824": {
+   "codes": [
+    "SKBNK"
+   ],
+   "published": "2026-12-31T09:08",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719824",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 2670163.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 30.94,
+     "endPct": 31.02
+    }
+   ],
+   "who": "ŞEKERBANK TAŞ PERS MUN SOS GÜV YARD SAN VAKFI",
+   "role": "Birim Müdürü",
+   "text": "30/12/2026 - 30/12/2026 tarihinde ŞEKERBANK T.A.Ş. payları ile ilgili olarak 3,36 - 3,56 TL fiyat aralığından 2.670.163,00 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte ŞEKERBANK T.A.Ş. sermayesindeki paylarım/oy haklarım 30/12/2026 tarihi itibariyle %31,02 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    3.36,
+    3.56
+   ]
+  },
+  "1719826": {
+   "codes": [
+    "BIOEN"
+   ],
+   "published": "2026-12-31T09:08",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719826",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 330000.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 51.68,
+     "endPct": 51.75
+    }
+   ],
+   "who": "DOĞANLAR YATIRIM HOLDİNG A.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "30/12/2026 - 30/12/2026 tarihinde BİOTREND ÇEVRE VE ENERJİ YATIRIMLARI A.Ş. payları ile ilgili olarak 12,89- 13,23 TL fiyat aralığından 330.000 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BİOTREND ÇEVRE VE ENERJİ YATIRIMLARI A.Ş. sermayesindeki paylarım/oy haklarım 30/12/2026 tarihi itibariyle %51,75 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    12.89,
+    13.23
+   ]
+  },
+  "1719831": {
+   "codes": [
+    "BALSU"
+   ],
+   "published": "2026-12-31T09:20",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719831",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 1108804.0,
+     "sell": 0.0,
+     "start": 562298574.0,
+     "end": 563407378.0,
+     "startPct": 50.57,
+     "endPct": 50.67
+    }
+   ],
+   "who": "BG HOLDİNG A.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "30.12.2026 tarihinde BALSU GIDA SANAYİ VE TİCARET A.Ş. payları ile ilgili olarak 7,78–7,90 TL fiyat aralığından 1.108.804,00 TL toplam nominal tutarlı borsadan alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte BALSU GIDA SANAYİ VE TİCARET A.Ş. sermayesindeki paylarım/oy haklarım 30.12.2026 tarihi itibarıyla %50,6661 / %71,3079 sınırına ulaşmıştır.",
+   "offExchange": false,
+   "priceRange": [
+    7.78,
+    7.9
+   ]
+  },
+  "1719953": {
+   "codes": [
+    "AKSA"
+   ],
+   "published": "2026-12-31T11:58",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719953",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-31",
+     "buy": 1018362.0,
+     "sell": 0.0,
+     "start": null,
+     "end": null,
+     "startPct": 26.17,
+     "endPct": 26.2
+    }
+   ],
+   "who": "EMNİYET TİCARET VE SANAYİ A.Ş.",
+   "role": "YÖNETİM KURULU BAŞKANI",
+   "text": "31/12/2026 - 31/12/2026 tarihinde AKSA AKRİLİK KİMYA SANAYİİ A.Ş. payları ile ilgili olarak 10,08 - 10,20 TL fiyat aralığından 1.018.362 TL toplam nominal tutarlı alış işlemi ve/veya 0 TL toplam nominal tutarlı satış işlemi tarafımca/ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte AKSA AKRİLİK KİMYA SANAYİİ A.Ş. sermayesindeki paylarım/oy haklarım 31/12/2026 tarihi itibariyle %26,203024 sınırına ulaşmıştır/aşmıştır/altına düşmüştür. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false,
+   "priceRange": [
+    10.08,
+    10.2
+   ]
+  },
+  "1719954": {
+   "codes": [
+    "BLUME"
+   ],
+   "published": "2026-12-31T12:01",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1719954",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "buy": 180000.0,
+     "sell": 0.0,
+     "start": 19772499.0,
+     "end": 19952499.0,
+     "startPct": 11.32,
+     "endPct": 11.42
+    }
+   ],
+   "who": "VURAL BULUT",
+   "role": "YÖNETİM KURULU BAŞKAN VEKİLİ",
+   "text": "30/12/2026 tarihinde BLUME METAL KİMYA A.Ş. payları ile ilgili olarak 31.59 TL fiyat aralığından 5.686.450 TL değeri olan 180.000 LOT hisse senedi alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte şirket sermayesindeki paylarım/oy haklarım 30/12/2026 tarihi itibari ile 19.952.499 lot ile %11,42 sınırına ulaşmıştır.",
+   "offExchange": false,
+   "price": 31.59
   }
  }
 }
