@@ -144,6 +144,6 @@ def write(out_dir, prices, bench):
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import price_checks
-    lab = build(price_checks.trim(prices, price_checks.load_flags()), bench)   # no week across a flagged jump
+    lab = build(price_checks.clean(prices), bench)   # flagged jumps put right or cut off (price_checks.clean)
     (out_dir / 'lab.json').write_text(json.dumps(lab, separators=(',', ':')))
     return len(lab['tl'])

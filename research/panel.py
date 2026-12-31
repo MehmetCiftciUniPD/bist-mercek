@@ -64,6 +64,7 @@ def month_ends(days):
 def features(s):
     """Per month end of one share: (day, features dict or None, next-month return or None, traded value 60)."""
     c, v, d = np.array(s['c'], float), np.array(s['v'], float), s['d']
+    raw = np.array(s.get('craw', s['c']), float)   # traded value on Yahoo's own closes (price_checks.mended)
     me = month_ends(d)
     rows = []
     for k, i in enumerate(me):
@@ -78,7 +79,7 @@ def features(s):
             'rev': c[i] / c[me[k - 1]] - 1 if k >= 1 else None,
         }
         nxt = c[me[k + 1]] / c[i] - 1 if k + 1 < len(me) else None
-        tv = float(np.mean(c[i - 59:i + 1] * v[i - 59:i + 1]))
+        tv = float(np.mean(raw[i - 59:i + 1] * v[i - 59:i + 1]))
         rows.append((d[i], x, nxt, tv))
     return rows
 
@@ -171,7 +172,7 @@ def fit(panel, firm_fe=True):
 
 def main():
     with gzip.open(DAILY, 'rt') as f:
-        series = price_checks.trim(json.load(f), price_checks.load_flags())
+        series = price_checks.clean(json.load(f))
     panel = build_panel(series)
     first, last = panel[0]['month'], panel[-1]['month']
     early = [o for o in panel if o['month'] < SPLIT.strftime('%Y-%m')]

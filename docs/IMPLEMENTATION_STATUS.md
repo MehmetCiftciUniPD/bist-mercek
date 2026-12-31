@@ -2035,3 +2035,8 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
   of 2026-12-30, which it had missed because Yahoo's newest bar had no prices.
 - Next: `rescaled` for the daily series of quant.py, screens.py and the studies; weekly breaks of real capital events (BUCIM 2026-12-10) bridged with `adj`; first run of `kapanis.yml` this evening.
 - Released 20261231-033224, live checked (SKBNK 1 year -41.8%). ABD: 20261231-033051.
+
+## Round 2026-12-31 06:21 UTC (scheduled; flagged price series put right)
+- Done: `rescaled` for the studies and weekly breaks of real capital events, the two next items of the last round (HANDOVER). New tests in test_price_checks.
+- GitHub dropped the night run (no trigger came between 00:40 and 07:00 UTC); the noon trigger makes up for it.
+- Next: first run of `kapanis.yml` this evening; after the next run the promised checks (AI texts, KAP step); signal-lab and MADP are measured again with the longer series by their own next run.

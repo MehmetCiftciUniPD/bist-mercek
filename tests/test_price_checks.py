@@ -1,4 +1,6 @@
 """Price checks: moves beyond the daily limit are classified; flagged series start after the jump."""
+import json
+
 import price_checks as pc
 
 
@@ -210,3 +212,87 @@ def test_a_series_wrong_throughout_is_not_rescaled(tmp_path):
     (tmp_path / 's.json').write_text(json.dumps({'companies': {'KGYO': {'m': [[i, 1.0] for i in range(106)]}, 'SKBNK': {'m': [[1, 1.0], [2, 1.3]]}}}))
     assert sorted(pc.daily_moves(tmp_path / 'a.json', tmp_path / 's.json')) == ['NEW', 'SKBNK']
     assert len(pc.daily_moves(tmp_path / 'a.json', tmp_path / 'none.json')) == 3
+
+
+def test_mended_keeps_the_history_before_a_half_applied_rights_issue(research):
+    """SKBNK 2026-10-19: Yahoo -24.6%, the exchange -3.1%. The older bars are put on the later scale instead of being cut."""
+    p, dividends = research('price_checks'), research('dividends')
+    s = {'d': [10, 11, 12, 13], 'c': [4.0, 4.0, 3.0, 3.3], 'o': [4.0, 4.0, 3.1, 3.0], 'h': [4.4, 4.2, 3.2, 3.3], 'l': [3.9, 3.9, 2.9, 3.0],
+         'v': [5, 5, 5, 5], 'divs': [[11, 0.1], [13, 0.05]]}
+    move = {'d': 12, 'r': -0.25, 'kind': 'source_error', 'adj': -0.04}
+    got = p.mended({'A': s, 'B': s}, {'A': [move]})
+    f = 0.75 / 0.96
+    a = got['A']
+    assert [round(x, 6) for x in a['c']] == [round(4 * f, 6), round(4 * f, 6), 3.0, 3.3] and abs(a['c'][2] / a['c'][1] - 0.96) < 1e-9
+    assert round(a['h'][0], 6) == round(4.4 * f, 6) and a['craw'] == s['c'] and a['v'] == s['v'] and a['brg'] == [[12, round(f, 6)]]
+    assert got['B'] is s and s['c'][0] == 4.0                                       # the input is not changed
+    assert p.trim(got, {'A': [12], 'B': [12]})['A']['d'] == [10, 11, 12, 13] and p.trim(got, {'B': [12]})['B']['d'] == [12, 13]
+    # the dividend amounts stand on Yahoo's last scale: their share is taken of the repaired close, and shown over the traded one
+    whole, _, _ = dividends.adjust(a)
+    assert abs(whole['divYield'][11] - 0.1 / (4 * f)) < 1e-9 and whole['craw'] == s['c'] and abs(whole['divs'][0][1] - 0.1 / f) < 1e-9
+
+
+def test_a_dividend_yahoo_did_not_divide_takes_the_exchanges_share(research, tmp_path, monkeypatch):
+    """TUPRS 2023-09-29: 15.05 TL on Yahoo, twice what the exchange took off its adjusted closes."""
+    p, dividends = research('price_checks'), research('dividends')
+    c = [100.0] * 5 + [96.0] * 5
+    official = {'d': list(range(100, 110)), 'c': c, 'a': [96.0] * 10, 'cap': [1.0] * 10}      # 4% dividend on day 105
+    s = {'d': official['d'], 'c': c, 'divs': [[105, 8.0]]}
+    assert p.official_yields(s, official) == [[105, 0.04]]
+    assert p.official_yields({**s, 'divs': [[105, 4.1]]}, official) == []                    # rounding
+    assert p.official_yields(s, {**official, 'cap': [1.0] * 5 + [2.0] * 5}) == []            # a bonus issue the same day
+    assert p.official_yields({**s, 'divs': [[103, 8.0]]}, official) == []                    # the exchange has it on another day
+    scale = tmp_path / 'scale.json'
+    scale.write_text(json.dumps({'companies': {'A': {'to': 109, 'm': [[100, 1.0]], 'y': [[105, 0.04]]}}}))
+    monkeypatch.setattr(p, 'OUT', tmp_path / 'none.json')
+    got = dividends.adjust(p.repaired({'A': s}, scale)['A'])[0]
+    assert abs(got['c'][0] - 96.0) < 1e-9 and s['divs'] == [[105, 8.0]]
+
+
+def test_mended_leaves_what_the_exchange_does_not_explain(research):
+    p = research('price_checks')
+    s = {'d': [10, 11, 12], 'c': [4.0, 2.0, 2.0]}
+    keep = lambda **k: p.mended({'A': s}, {'A': [{'d': 11, 'r': -0.5, 'kind': 'capital_event', 'adj': 0.02, **k}]})['A'] is s
+    assert not keep() and keep(adj=None) and keep(adj=-0.48) and keep(kind='stale') and keep(r=-0.3) and keep(d=10)
+
+
+def _official(a, c=None, cap=None):
+    n = len(a)
+    return {'d': list(range(100, 100 + n)), 'a': a, 'c': c or a, 'cap': cap or [1.0] * n}
+
+
+def test_hidden_steps_finds_a_half_applied_issue_inside_the_limit(research):
+    """AKYHO 2024-08-28: Yahoo -8%, the exchange +10% once the rights issue is taken out; no move beyond the limit to see."""
+    p = research('price_checks')
+    official = _official([10.0] * 6 + [11.0] * 6, c=[17.0] * 6 + [11.0] * 6)
+    s = {'d': official['d'], 'c': [12.0] * 6 + [11.0] * 6}
+    assert p.hidden_steps(s, official, [106]) == [[106, -0.0833, 0.1, -0.3529]]
+    assert p.hidden_steps({**s, 'c': [10.0] * 6 + [11.0] * 6}, official, [106]) == []             # divided right
+    assert p.hidden_steps({**s, 'c': [10.0] * 5 + [12.0] + [11.0] * 6}, official, [106]) == []     # one odd close, no lasting step
+    scales = {'A': {'x': [[106, -0.0833, 0.1, -0.3529]]}, 'B': {'x': [[106, -0.0833, 0.1, 0.01]]}}
+    got = p.add_hidden({'B': [{'d': 106, 'r': -0.0833, 'kind': 'stale'}]}, {'A': s, 'B': s}, scales)
+    assert [m['kind'] for m in got['A']] == ['capital_event'] and [m['kind'] for m in got['B']] == ['source_error']
+    assert p.add_hidden({}, {'A': {**s, 'c': [10.0] * 6 + [11.0] * 6}}, scales) == {}              # Yahoo repaired it since
+
+
+def test_a_series_is_used_only_as_far_back_as_it_agrees(research, tmp_path, monkeypatch):
+    p = research('price_checks')
+    official = _official([10.0 + k / 10 for k in range(60)])
+    s = {'d': official['d'], 'c': list(official['a'])}
+    assert p.agrees_from(s, official) is None
+    late = list(s['c']); late[20] *= 1.09
+    assert p.agrees_from({**s, 'c': late}, official) is None                                        # one late close
+    frozen = [10.0] * 30 + s['c'][30:]
+    assert p.agrees_from({**s, 'c': frozen}, official) == 130                                      # Yahoo froze, then caught up
+    # the catch-up jump is not taken for an error of scale: the share starts there, its newer moves are still repaired
+    out = tmp_path / 'a.json'
+    moves = [{'d': 130, 'r': 0.3, 'kind': 'unexplained', 'adj': 0.01}, {'d': 140, 'r': -0.25, 'kind': 'source_error', 'adj': 0.0}]
+    out.write_text(json.dumps({'companies': {'A': {'since': 140, 'from': 130, 'moves': moves}}}))
+    assert [m['d'] for m in p.daily_moves(out, tmp_path / 'none.json')['A']] == [140] and p.agreed(out) == {'A': 130}
+    c = frozen[:40] + [x * 0.75 for x in s['c'][40:]]
+    monkeypatch.setattr(p, 'load_flags', lambda: {'A': [130, 140]})
+    monkeypatch.setattr(p, 'SCALE', tmp_path / 'none.json')
+    monkeypatch.setattr(p, 'agreed', lambda: {'A': 130})
+    monkeypatch.setattr(p, 'daily_moves', lambda scale=None: {'A': [{**moves[1], 'r': c[40] / c[39] - 1, 'adj': s['c'][40] / s['c'][39] - 1}]})
+    got = p.clean({'A': {**s, 'c': c}})['A']
+    assert got['d'][0] == 130 and abs(got['c'][0] / c[30] - 0.75) < 1e-9 and got['c'][-1] == c[-1]

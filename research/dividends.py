@@ -48,8 +48,11 @@ def adjust(series):
         yields[int(d[i])] = yields.get(int(d[i]), 0.0) + y
         applied += 1
     out = dict(series)
-    out['craw'] = list(series['c'])
+    out['craw'] = list(series.get('craw', series['c']))   # a mended series (price_checks.mended) brings its own
     out['divYield'] = yields                      # {ex-date bar: amount / previous close}, applied events only (a dict: never sliced)
+    if 'craw' in series and series.get('divs'):   # a yield is the amount over the traded close: put it on that scale
+        at = lambda day: max(0, min(int(np.searchsorted(d, day)), len(d)) - 1)
+        out['divs'] = [[day, amount * series['craw'][at(day)] / c[at(day)]] if c[at(day)] else [day, amount] for day, amount in series['divs']]
     for key in ('c', 'o', 'h', 'l'):
         if key in series:
             out[key] = list(np.asarray(series[key], float) * factor)

@@ -22,9 +22,12 @@ A stale move is asked too: when the traded close over Yahoo's close differs befo
 divided the closes from that day on by a coming rights or bonus issue and left the older ones (SKBNK 2026-10-19: -24.6%
 against -3.1% on the exchange; the issue was on 22 October). It is then a source_error. Until 2026-12-31 13 of 107
 such moves passed as two limit days.
-`split_day`, `capital_event`, `unexplained` and `source_error` are flagged. Backtests that read the daily cache call trim(): a flagged
-share's series starts at its last flagged day, so no return window spans a flagged move and no
-price is invented. Writes data/price-anomalies.json (with the data contract).
+Changes of Yahoo's scale that stayed inside the limit come from price-scale.py ('x', add_hidden()).
+`split_day`, `capital_event`, `unexplained` and `source_error` are flagged. Studies that read the daily cache call clean() (or
+repaired(), dividends.adjust_all() and cut()): the closes before a flagged day are put on the later scale with the exchange's
+adjusted return, and a share starts at the last flagged day that could not be put right, never before the day from which the
+repaired series agrees with İş Yatırım's adjusted closes ('from'). Until 2026-12-31 every flagged share was cut at its last
+flag (55,000 share-days of 74 shares). Writes data/price-anomalies.json (with the data contract).
 The site's weekly series (price-history.json) is checked against the same flags with
 weekly_break(): numbers shown on the site (one-year return, 52-week high, return tables, the
 strategy builder, the comparison chart) never use a window that spans a confirmed break.
@@ -46,6 +49,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 DAILY = Path('/tmp/mercek-daily.json.gz')
 OUT = DATA / 'price-anomalies.json'
+SCALE = DATA / 'price-scale.json'
 LIMIT = 0.105            # 10% limit plus rounding of the base price
 MARKET_MIN = 100         # a market day has closes for at least this many shares
 EVENT_DAYS = 20
@@ -53,6 +57,8 @@ BREAK = 0.25           # beyond two limit days (1.1 x 1.1 - 1 = 21%)
 FLAG = ('split_day', 'capital_event', 'unexplained', 'source_error')
 SCALE_STEP = 0.025       # a change of traded / Yahoo close below this is rounding
 MAX_STEPS = 12
+AGREE = 0.05             # a repaired series further than this from the official adjusted closes is not used
+STALE_DAYS = 3
 CAP_STEP = 0.01          # a share-count change above 1% is a capital event
 WORKERS = 8              # İş Yatırım requests in flight (one per flagged share; ~6 s each)
 EPOCH = date(1970, 1, 1)
@@ -136,6 +142,85 @@ def scale_change(yahoo, official, day, near=3):
     ratio = [(d, traded[d] / c) for d, c in zip(yahoo['d'], yahoo['c']) if c and c > 0 and d in traded]
     before, after = [x for d, x in ratio if d < day][-near:], [x for d, x in ratio if d >= day][:near]
     return median(before) / median(after) if before and after else None
+
+
+def official_ratio(series, official):
+    """[(day, official adjusted close / the series' close)] on common days."""
+    adjusted = {d: a for d, a in zip(official['d'], official['a']) if a and a > 0}
+    return [(d, adjusted[d] / c) for d, c in zip(series['d'], series['c']) if c and c > 0 and d in adjusted]
+
+
+def hidden_steps(series, official, days):
+    """[[day, the series' return, the official adjusted return, the traded return], ...] for the `days` on which Yahoo's scale
+    changed (price-scale.py) by more or less than the exchange's own adjustment: half-applied rights issues whose false
+    move stayed inside the daily limit (AKYHO 2024-08-28: Yahoo -8.3%, the exchange +9.9%). `series` is dividend-adjusted.
+    The step must last (median of 5 days on each side) and be the day's own move, not a stale close of the day before."""
+    ratio, at, out = official_ratio(series, official), {d: i for i, d in enumerate(series['d'])}, []
+    for day in days:
+        i, seen = at.get(day), isyatirim.move(official, day)
+        before, after = [x for d, x in ratio if d < day][-5:], [x for d, x in ratio if d >= day][:5]
+        if not i or not seen or seen['a'] is None or min(len(before), len(after)) < 3:
+            continue
+        r = float(series['c'][i] / series['c'][i - 1] - 1)
+        if r == 0:      # Yahoo's close stood still (KGYO, KSTUR): no price that day, not another scale
+            continue
+        step, own = median(before) / median(after), (1 + r) / (1 + seen['a'])
+        if abs(step - 1) > AGREE and abs(own / step - 1) <= SCALE_STEP:
+            out.append([day, round(r, 4), round(seen['a'], 4), round(seen['r'], 4)])
+    return out
+
+
+def official_yields(series, official):
+    """[[ex-dividend bar, dividend / the close before], ...] by the exchange's own adjustment, where Yahoo's share of the close
+    differs from it by a tenth and 0.3 points or more. `series` is already on one scale; days on which the share count changed
+    too are left out, and so are dividends İş Yatırım has on another day."""
+    at, days, out = {d: i for i, d in enumerate(official['d'])}, series['d'], []
+    paid = {}
+    for day, amount in series.get('divs') or []:
+        i = next((k for k, d in enumerate(days) if d >= day), 0)
+        if i and series['c'][i - 1]:
+            paid[i] = paid.get(i, 0.0) + amount / series['c'][i - 1]
+    for i, y in sorted(paid.items()):
+        k = at.get(days[i])
+        if not k or not all(official[key][x] for key in 'ca' for x in (k - 1, k)):
+            continue
+        a, b = official['cap'][k - 1], official['cap'][k]
+        real = 1 - (official['a'][k - 1] / official['c'][k - 1]) / (official['a'][k] / official['c'][k])
+        if a and b and abs(b / a - 1) <= CAP_STEP and 0.0005 < real < 0.3 and abs(real - y) > max(0.003, 0.1 * y):
+            out.append([days[i], round(real, 5)])
+    return out
+
+
+def add_hidden(anomalies, series, scales):
+    """The hidden steps stored in price-scale.json ('x') as flagged moves, where Yahoo's series still shows them. A move of
+    the same day that was taken for two limit days becomes one of them."""
+    for code, v in scales.items():
+        s = series.get(code)
+        for day, r, adj, traded in v.get('x') or []:
+            i = s['d'].index(day) if s and day in s['d'] else 0
+            if not i or not s['c'][i - 1] or abs(s['c'][i] / s['c'][i - 1] - 1 - r) > 0.01:
+                continue
+            moves = anomalies.setdefault(code, [])
+            if any(m['d'] == day and m['kind'] in FLAG for m in moves):
+                continue
+            kind = 'source_error' if abs(traded) <= LIMIT else 'capital_event'
+            moves[:] = sorted([m for m in moves if m['d'] != day] + [{'d': day, 'r': r, 'kind': kind, 'isy': traded, 'adj': adj, 'hidden': True}], key=lambda m: m['d'])
+    return anomalies
+
+
+def agrees_from(series, official):
+    """First day from which the series runs with İş Yatırım's adjusted closes, or None when it does throughout. Days off by
+    more than AGREE count only from the fourth in a row on: a late Yahoo close is off for a day or two."""
+    ratio = official_ratio(series, official)
+    if len(ratio) < 20:
+        return None
+    level = median(x for _, x in ratio[-20:])
+    off = 0
+    for k in range(len(ratio) - 1, -1, -1):
+        off = off + 1 if abs(ratio[k][1] / level - 1) > AGREE else 0
+        if off > STALE_DAYS:
+            return ratio[k + off][0] if k + off < len(ratio) else series['d'][-1]
+    return None
 
 
 def cross_check(anomalies, history=None, limit=LIMIT, workers=WORKERS, series=None):
@@ -239,7 +324,8 @@ def weekly_breaks(series, moves, confirm=0.2):
         if not i or not c[i - 1] or not c[i] or any(b[0] == d[i] for b in series.get('brg') or []):
             continue   # bridged weeks are no break
         r = c[i] / c[i - 1] - 1
-        if abs(r) >= confirm and (r > 0) == (m['r'] > 0) and all(b['d'] != d[i] for b in out):
+        small = m.get('hidden') and confirm < 0.2      # a bridge must agree with the official closes anyway
+        if (small or abs(r) >= confirm and (r > 0) == (m['r'] > 0)) and all(b['d'] != d[i] for b in out):
             out.append({'d': d[i], 'r': round(r, 4), 'k': m['kind']})
     return out
 
@@ -262,14 +348,22 @@ def rescaled(rows, moves):
     return rows, done
 
 
-def bridge(series, moves, confirm=0.2):
-    """The weekly series with every week that breaks only through Yahoo bad prints (source_error) bridged.
+def real_move(m):
+    """What a flagged day really was, or None: the exchange's adjusted return ('adj', rights and bonus issues taken out) when
+    it is within the daily limit; without it the traded return of a Yahoo bad print, whose share count did not change."""
+    if m.get('adj') is not None:
+        return m['adj'] if abs(m['adj']) <= LIMIT else None
+    return m.get('isy') if m['kind'] == 'source_error' else None
 
-    On such a day İş Yatırım's official close moved within the limit, so the whole jump beyond that move is
-    an error of scale in Yahoo's earlier (split-adjusted) closes; most are a rights or bonus issue that Yahoo
-    applied some days before the real ex-date. Every close before that week is multiplied by
-    (1 + Yahoo's move) / (1 + İş Yatırım's move); no price is made up. A week that holds any other flagged
-    move, or a move without an official return, stays a break. Bridged weeks are recorded in 'brg'
+
+def bridge(series, moves, confirm=0.2):
+    """The weekly series with every week bridged that breaks only through days the exchange explains (real_move()).
+
+    On such a day İş Yatırım's adjusted close moved within the limit, so the whole jump beyond that move is
+    an error of scale in Yahoo's earlier (split-adjusted) closes: a rights or bonus issue that Yahoo applied some
+    days before the real ex-date, in part, or not at all (BUCIM 2026-12-10). Every close before that week is multiplied by
+    (1 + Yahoo's move) / (1 + the real move); no price is made up. A week that holds a flagged move without
+    one stays a break. Bridged weeks are recorded in 'brg'
     [[week, factor]] and never bridged twice. price-history.py keeps a bridge only when bridge_agrees()."""
     d = series.get('d') or []
     done = [list(x) for x in series.get('brg') or []]
@@ -277,11 +371,11 @@ def bridge(series, moves, confirm=0.2):
     for b in weekly_breaks(series, moves, confirm):
         i = d.index(b['d'])
         week = [m for m in moves if m['kind'] in FLAG and d[i - 1] < m['d'] <= d[i]]
-        if any(x[0] == b['d'] for x in done) or not week or any(m['kind'] != 'source_error' or m.get('isy') is None for m in week):
+        if any(x[0] == b['d'] for x in done) or not week or any(real_move(m) is None for m in week):
             continue
         f = 1.0
         for m in week:
-            f *= (1 + m['r']) / (1 + m['isy'])
+            f *= (1 + m['r']) / (1 + real_move(m))
         c = [round(v * f, 4) if k < i and v is not None else v for k, v in enumerate(c)]
         done.append([b['d'], round(f, 6)])
     return {**series, 'c': c, 'brg': sorted(done)} if len(done) > len(series.get('brg') or []) else series
@@ -307,11 +401,78 @@ def load_moves(path=OUT):
     return {c: v.get('moves', []) for c, v in json.loads(path.read_text()).get('companies', {}).items()} if path.exists() else {}
 
 
-def daily_moves(path=OUT, scale=DATA / 'price-scale.json'):
+def daily_moves(path=None, scale=None):
     """load_moves() for rescaled(), without the shares whose Yahoo series changed its scale more than MAX_STEPS times
-    against the traded price: such a series is wrong throughout (KGYO, DUNYH), not half-adjusted once."""
+    against the traded price: such a series is wrong throughout (KGYO, DUNYH), not half-adjusted once. Nor the moves up to
+    the day the repaired series starts to agree with the exchange ('from'): RUZYE's jump of 2025-05-13 ended six weeks of a
+    frozen Yahoo close and is no error of scale."""
+    path, scale = path or OUT, scale or SCALE
     steps = json.loads(scale.read_text())['companies'] if scale.exists() else {}
-    return {c: m for c, m in load_moves(path).items() if len((steps.get(c) or {}).get('m') or []) <= MAX_STEPS}
+    since = agreed(path)
+    return {c: [x for x in m if x['d'] > since.get(c, 0)] for c, m in load_moves(path).items() if len((steps.get(c) or {}).get('m') or []) <= MAX_STEPS}
+
+
+def agreed(path=OUT):
+    """{code: first day the repaired daily series agrees with the official adjusted closes}, only for shares it does not agree
+    for throughout."""
+    return {c: v['from'] for c, v in json.loads(path.read_text()).get('companies', {}).items() if v.get('from')} if path.exists() else {}
+
+
+def mended(series, moves):
+    """The daily series with every flagged move the exchange explains put right, so trim() need not cut the years before it:
+    c, o, h and l before the day x (1 + the series' move) / (1 + the official adjusted return, 'adj'). `craw`, the close
+    behind traded value and market cap, stays as Yahoo gives it (price-scale.json is measured on it). The days go to 'brg'
+    [[day, factor]]. Left as they are, and so cut: a move whose official return is itself beyond the daily limit, one the
+    series does not show (Yahoo repaired it, or a dividend fell on that day), and shares left out of `moves` (daily_moves())."""
+    out = {}
+    for code, s in series.items():
+        out[code], done, factor = s, [], [1.0] * len(s['d'])
+        at = {d: i for i, d in enumerate(s['d'])}
+        for m in moves.get(code, []):
+            i, adj = at.get(m['d']), m.get('adj')
+            if m['kind'] not in FLAG or adj is None or abs(adj) > LIMIT or not i or not s['c'][i - 1] \
+                    or abs(s['c'][i] / s['c'][i - 1] - 1 - m['r']) > 0.01:
+                continue
+            f = (1 + m['r']) / (1 + adj)
+            factor = [x * f if k < i else x for k, x in enumerate(factor)]
+            done.append([m['d'], round(f, 6)])
+        if done:
+            out[code] = {**s, 'craw': s.get('craw', s['c']), 'brg': done,
+                         **{k: [x * f for x, f in zip(s[k], factor)] for k in 'cohl' if k in s}}
+    return out
+
+
+def repaired(series, scale=None):
+    """Yahoo's daily series put right before anything is computed from them, dividends included: the flagged moves the exchange
+    explains (mended()), and the dividends whose share of the close is not the exchange's own (price-scale.json 'y': TUPRS
+    2023-09-29 and ULUFA, amounts Yahoo did not divide with a later split). Yahoo's amounts stand on its last scale, so the
+    closes have to be put right first: CCOLA's dividends before 2024 were a tenth of their real share of the close."""
+    scale = scale or SCALE
+    out = mended(series, daily_moves(scale=scale))
+    for code, v in (json.loads(scale.read_text())['companies'] if scale.exists() else {}).items():
+        s = out.get(code)
+        if not s or not v.get('y') or not s.get('divs'):
+            continue
+        real, divs = dict(map(tuple, v['y'])), []
+        for day, amount in s['divs']:
+            i = next((k for k, d in enumerate(s['d']) if d >= day), 0)
+            divs.append([day, real[s['d'][i]] * s['c'][i - 1] if i and s['d'][i] in real else amount])
+        out[code] = {**s, 'divs': divs}
+    return out
+
+
+def cut(series):
+    """Each flagged share from its last move that could not be put right, and from the first day its repaired series agrees
+    with the exchange's adjusted closes."""
+    flags = load_flags()
+    for code, day in agreed().items():
+        flags[code] = sorted({*flags.get(code, []), day})
+    return trim(series, flags)
+
+
+def clean(series):
+    """Daily series as every study reads them. With dividends: cut(dividends.adjust_all(repaired(series))[0])."""
+    return cut(repaired(series))
 
 
 def weekly_break(series, moves, confirm=0.2):
@@ -383,31 +544,62 @@ def trim(series, flags):
     return out
 
 
+def agreement(series, anomalies, scales, history, workers=WORKERS):
+    """{code: first day its repaired series agrees with the exchange, or None for throughout} for every flagged share that
+    could be read (agrees_from(), on the dividend-adjusted series as İş Yatırım's adjusted closes are)."""
+    import dividends
+
+    def look(code):
+        try:
+            official = history(code)
+            steady = len((scales.get(code) or {}).get('m') or []) <= MAX_STEPS
+            fixed = mended({code: series[code]}, {code: anomalies[code]} if steady else {})[code]
+            return code, agrees_from(dividends.adjust(fixed)[0], official) if official else 0
+        except Exception as error:      # one share's failure does not lose the others; it is cut at its flag
+            print(f'{code}: karşılaştırılamadı ({error})', file=sys.stderr)
+            return code, 0
+    codes = sorted(flagged(anomalies))
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        got = dict(pool.map(look, codes))
+    return {c: flagged(anomalies)[c] if d == 0 else d for c, d in got.items()}
+
+
 def main():
     with gzip.open(DAILY, 'rt') as f:
         series = json.load(f)
     events = json.loads((DATA / 'market-events.json').read_text()).get('events', {}) if (DATA / 'market-events.json').exists() else {}
-    anomalies = classify(series, events)
+    scales = json.loads(SCALE.read_text())['companies'] if SCALE.exists() else {}
+    anomalies = add_hidden(classify(series, events), series, scales)
+    cache, since = isyatirim.load(), {}
+
+    def history(code, start, end):      # a flagged share is read once, over its whole series: agreement() needs it
+        if any(m['kind'] in FLAG for m in anomalies[code]):
+            start, end = EPOCH + timedelta(days=series[code]['d'][0]), None
+        return isyatirim.history(code, start, end, cache=cache)
     try:
-        anomalies, checked = cross_check(anomalies, series=series)
+        anomalies, checked = cross_check(anomalies, history=history, series=series)
+        since = agreement(series, anomalies, scales, lambda code: isyatirim.history(code, EPOCH + timedelta(days=series[code]['d'][0]), None, cache=cache))
+        isyatirim.save(cache)
     except Exception as error:      # no network or no cache directory: the classification stands as it is
         print(f'İş Yatırım karşılaştırması yapılamadı: {error}', file=sys.stderr)
         checked = 0
     last = flagged(anomalies)
+    if not since:                       # nothing could be compared this time: what the last run found stays
+        since = {c: d for c, d in agreed().items() if c in last}
     counts = {}
     for items in anomalies.values():
         for x in items:
             counts[x['kind']] = counts.get(x['kind'], 0) + 1
     newest = max(max(s['d']) for s in series.values() if s['d'])
-    companies = {c: {'since': last.get(c), 'moves': items} for c, items in sorted(anomalies.items())}
+    companies = {c: {'since': last.get(c), **({'from': since[c]} if since.get(c) else {}), 'moves': items} for c, items in sorted(anomalies.items())}
     doc = {**contract.envelope('BIST', as_of=EPOCH + timedelta(days=newest), sources=['Yahoo Finance günlük kapanış', 'KAP sermaye artırımı bildirimleri', 'İş Yatırım günlük kapanış ve sermaye (HisseTekil)'],
                                coverage={'shares': len(series), 'moves': sum(counts.values()), 'flaggedShares': len(last), 'crossChecked': checked, **counts},
-                               validation='passed', methodology='price-checks@4',
+                               validation='passed', methodology='price-checks@5',
                                limitations=['KAP olayları son 400 günle sınırlı; daha eski bedelsiz/bedelli artırımlar İş Yatırım sermaye (SERMAYE) değişimiyle yakalanır.',
                                             'Temettü gününde baz fiyat önceki kapanış eksi temettüdür (Yahoo temettü tutarları); sınır bu baza göre sınanır.',
                                             'İşaretli her hareket İş Yatırım günlük serisiyle karşılaştırılır: sermaye değişimi capital_event, sınır içi resmî kapanış source_error, ikisi de değilse unexplained.',
-                                            'Fiyat sınırı dışındaki hareket bir veri hatası ya da düzeltilmemiş bir sermaye işlemidir; seri o günden başlatılır.']),
-           'limit': LIMIT, 'rule': 'flagged share series start at the last flagged day (trim)', 'companies': companies}
+                                            'Fiyat sınırı dışındaki hareket bir veri hatası ya da düzeltilmemiş bir sermaye işlemidir; resmî düzeltilmiş getiri sınır içindeyse önceki fiyatlar onunla düzeltilir, değilse seri o günden başlatılır. Düzeltilen seri yalnızca resmî düzeltilmiş kapanışlarla tuttuğu günden (from) itibaren kullanılır.']),
+           'limit': LIMIT, 'rule': 'flagged moves are put right with the official adjusted return (mended); a series starts at the last flagged day that could not be (trim) and not before the day it agrees with the exchange (from)', 'companies': companies}
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')) + '\n')
     lost = sum(sum(1 for d in series[c]['d'] if d < day) for c, day in last.items())
     total = sum(len(s['d']) for s in series.values())

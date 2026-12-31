@@ -145,13 +145,19 @@ shows the later notice's figures, not the first's (CASA, DUNYH, MMCAS, MRSHL, TU
   removal belongs to another security under a reused symbol and is not used.
 - **Price series checks** (`price_checks.py`). A daily move beyond the ±10% limit is a
   multi-day move after a trading gap (kept), a likely stale close below ±25% (kept, recorded), or
-  a recorded split day, capital event or unexplained jump of ±25% or more (flagged). Flagged shares'
-  series start at their last flagged day in every backtest (screens, factors, indicator lab, event
-  study, portfolio lab), so no return window spans an unadjusted corporate action. On 2026-11-30
-  this flagged 70 shares and kept 8.3% of daily observations out; the golden-cross screen fell from
-  +1.53% to +0.68% a month, and the sector-neutral composite factor's t from 2.10 to 1.87.
+  a recorded split day, capital event or unexplained jump of ±25% or more (flagged). A change of
+  Yahoo's scale that stays inside the limit is found from the traded close (`price-scale.json` `x`) and flagged too.
+  Every flagged move is looked up in İş Yatırım's adjusted closes. When the real move was within the limit, the closes
+  before it are multiplied by (1 + Yahoo's move) / (1 + the real move); otherwise the share starts at that day. A
+  repaired series is used only from the day it agrees with the exchange's adjusted closes (within 5%, four days in a
+  row). Dividends are taken after the repair; where Yahoo's dividend is not the exchange's share of the close (TUPRS
+  2023-09-29 and ULUFA, not divided with a later split) the exchange's share is used. Checked on 2026-12-31 over 624 shares and five
+  years: total-return series more than 3% off the exchange's fell from 87 to 10. Before that date every flagged
+  share was cut at its last flag, which kept 8-9% of the daily observations out of the screens, factors, indicator
+  lab, event study and portfolio lab.
   The site's weekly series are checked too (`price_checks.weekly_break`): a flagged daily move that
-  shows in the weekly series as a same-sign move of at least 20% is a break. The one-year return
+  shows in the weekly series as a same-sign move of at least 20% is a break, unless it can be put right the same
+  way and then agrees with the exchange (16 more series on 2026-12-31). The one-year return
   (from the close a year before to the newest official close, dividends not included),
   52-week high, return table, strategy builder and comparison chart never use a window across it;
   the stock file marks the week and says why.

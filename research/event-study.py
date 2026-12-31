@@ -332,7 +332,7 @@ def export(stmts, days):
                                 sources=['KAP Finansal Rapor bildirimleri', 'Yahoo Finance günlük kapanış'],
                                 coverage={'rows': len(stmts)}, validation='passed', methodology='event-study@2',
                                 limitations=['Yalnızca bugün işlem gören şirketler (hayatta kalanlar yanlılığı).',
-                                             'Fiyat sınırını açıklanamayan biçimde aşan hisselerin serisi sıçramadan sonra başlar (price_checks.py).',
+                                             'Yahoo ölçek hataları resmî düzeltilmiş getiriyle düzeltilir; düzeltilemeyen sıçramada hissenin serisi o günden sonra başlar (price_checks.py).',
                                              'Getiriler brüt; işlem maliyeti, vergi ve temettü yok.']),
             'file': EXPORT_CSV.name, 'encoding': 'UTF-8, virgülle ayrılmış, ondalık nokta', 'variables': VARIABLES,
             'missing': 'Boş hücre: pencerede eksik işlem günü, örneklem dışı ya da piyasa modeli için yetersiz tahmin verisi. Sıfır değildir.',
@@ -346,7 +346,7 @@ def export(stmts, days):
 def main():
     registry = json.loads((DATA / 'statement-registry.json').read_text())
     insiders = json.loads((DATA / 'insider-trades.json').read_text())
-    series = price_checks.trim(load_prices(), price_checks.load_flags())   # no window across a flagged jump
+    series = price_checks.clean(load_prices())   # flagged jumps put right or cut off (price_checks.clean)
     days, codes, ret = returns_matrix(series)
     ar, mkt = abnormal(ret)
     stmts, buys, skipped, rows = build_events(registry, insiders, days, codes, ar, ret, mkt)

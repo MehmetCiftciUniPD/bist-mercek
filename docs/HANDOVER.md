@@ -2,6 +2,17 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-31 (round, 06:21 UTC) · Claude Code · Flagged price series are put right instead of being cut
+- `price_checks.clean(series)` replaces `trim(series, load_flags())` in every study; with dividends the order is `repaired()` → `dividends.adjust_all()` → `cut()`. `mended()` uses the official
+  adjusted return `adj`; a move beyond the limit on the exchange too, and shares whose scale changes all the time (KGYO, DUNYH), are still cut. 'from' in price-anomalies.json: first day the repaired
+  series agrees with İş Yatırım (RUZYE, KSTUR, INTEK: Yahoo frozen for weeks). `craw` stays Yahoo's close: traded value and `price-scale.json` are measured on it.
+- `price-scale.json` also holds `x` (scale changes that are not the exchange's own, inside the limit: AKYHO 2024-08-28, FENER 2024-12-17, CONSE, ENTRA, VKGYO, GEDIK) and `y` (dividends whose share of the close is wrong: TUPRS
+  2023-09-29 twice the real one, ULUFA eight times, MERIT). All 457 shares with a changed scale were measured again; the daily run goes on with 15 a day.
+- Weekly: `bridge()` takes `adj` for real capital events too (`real_move`), still only when the official closes agree. 16 series lost their break (BUCIM, FENER, HEKTS, TSPOR, KATMR, IDGYO...); only RUZYE has one left.
+- Effect: 614,552 → 671,224 share-days; panel 15,422 → 17,248 share-months. No conclusion changed: no screen passes q 0.05.
+- The price check now reads the flagged shares' whole official series (81 requests, 2-3 minutes in the run).
+- Open: ENTRA's daily chart and 1-year return follow with the next Smart Money run. NTHOL 2024-11-14: İş Yatırım's adjusted close steps by 11% without a reason found.
+
 ## 2026-12-31 (round, 03:21 UTC) · Claude Code · One-year return up to the newest official close
 - It ended on the last weekly bar: SKBNK -50.1% beside -41.2% since the turn of the year. Now `site.year_return`: from the daily close on or before the same day a year
   ago (smc/<CODE>.json) to the newest official close. `market-latest.json` `marks` holds BIST 100, USD/TRY (İş Yatırım) and gold (Yahoo) of both days (`prices.session_marks`).

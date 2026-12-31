@@ -96,6 +96,6 @@ def collect(bist,us,workers=3):
         return code,None,None
     with ThreadPoolExecutor(max_workers=workers) as pool:
         rows = list(pool.map(get,bist+us))
-    series = price_checks.trim({k:v for k,v,_ in rows if v},price_checks.load_flags())
+    series = price_checks.clean({k: v for k, v, _ in rows if v})
     quotes = {k:q for k,v,q in rows if v and q}
     return series,quotes,now.isoformat(timespec='seconds')

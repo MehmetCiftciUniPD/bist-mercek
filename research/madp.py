@@ -59,8 +59,7 @@ def read_csv(path, cutoff=None):
 def cached(cache):
     with gzip.open(cache, 'rt') as f:
         series = json.load(f)
-    flags = price_checks.load_flags()
-    return price_checks.trim(price_checks.on_market_days(series), flags)
+    return price_checks.clean(price_checks.on_market_days(series))
 
 
 def frame(bar, cutoff=None):

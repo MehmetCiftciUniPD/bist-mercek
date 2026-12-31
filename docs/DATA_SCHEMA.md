@@ -2078,9 +2078,9 @@ Contract: valid · `panel@1` · validation `passed` · as of 2026-11-01
 - `export`: object
   - `csv`: string
 
-## `price-anomalies.json` (40 KB)
+## `price-anomalies.json` (41 KB)
 
-Contract: valid · `price-checks@4` · validation `passed` · as of 2026-12-30
+Contract: valid · `price-checks@5` · validation `passed` · as of 2026-12-30
 
 - `schemaVersion`: number
 - `market`: string
@@ -2107,7 +2107,7 @@ Contract: valid in sidecar `price-history-gaps.meta.json` · `price-history@1` �
 - `PKART`: string
 - `TERA`: string
 
-## `price-history.json` (1,569 KB)
+## `price-history.json` (1,571 KB)
 
 Contract: valid · `price-history@1` · validation `passed` · as of 2026-12-25
 
@@ -2133,9 +2133,9 @@ Contract: valid · `price-history@1` · validation `passed` · as of 2026-12-25
     - `d`: array<number>
     - `c`: array<number>
 
-## `price-scale.json` (28 KB)
+## `price-scale.json` (31 KB)
 
-Contract: valid · `price-scale@1` · validation `passed` · as of 2026-12-30
+Contract: valid · `price-scale@2` · validation `passed` · as of 2026-12-30
 
 - `schemaVersion`: number
 - `market`: string
@@ -2195,10 +2195,10 @@ Contract: valid · `quant@14` · validation `passed` · as of 2026-12-30
     - `skipped`: number
     - `source`: string
 - `risk`: object
-  - `<key>` × 580 (e.g. `A1CAP`): object
+  - `<key>` × 581 (e.g. `A1CAP`): object
     - `<key>` × 7 (e.g. `vol1`): number
 - `scores`: object
-  - `<key>` × 566 (e.g. `A1CAP`): object
+  - `<key>` × 567 (e.g. `A1CAP`): object
     - `<key>` × 8 (e.g. `momentum`): number
 - `backtest`: object
   - `cost`: number
@@ -2457,7 +2457,7 @@ Contract: valid · `scorecard@14` · validation `passed` · as of 2026-12-30
     - `val`: object
     - `fin`: object
 
-## `screens.json` (91 KB)
+## `screens.json` (92 KB)
 
 Contract: valid · `screens@16` · validation `passed` · as of 2026-12-30
 

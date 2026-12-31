@@ -409,8 +409,8 @@ def main():
     if not DAILY.exists():
         raise SystemExit('Önce research/daily-prices.py çalıştırılmalı.')
     with gzip.open(DAILY, 'rt') as f:
-        daily, div_info = dividends.adjust_all(price_checks.on_market_days(json.load(f)))   # total-return prices (dividends.py)
-        daily = {c: s for c, s in price_checks.trim(daily, price_checks.load_flags()).items()   # no window across a flagged jump
+        daily, div_info = dividends.adjust_all(price_checks.repaired(price_checks.on_market_days(json.load(f))))   # total-return prices (dividends.py)
+        daily = {c: s for c, s in price_checks.cut(daily).items()   # a flagged jump that could not be put right: from there on
                  if 'h' in s and len(s['d']) > WARMUP + 30}
     _init()
     sources = SOURCES

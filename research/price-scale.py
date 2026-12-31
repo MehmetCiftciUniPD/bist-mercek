@@ -7,7 +7,9 @@ some of them (`splits.json`), sometimes with a wrong ratio. A market value at a 
 
 The multiplier is İş Yatırım HG_KAPANIS / Yahoo close on the same day (daily-prices.py cache, before dividends). It is
 stored as change points: {code: {'to': last day measured, 'm': [[first day, multiplier], ...]}}. A split recorded after
-`to` is applied on top by point_in_time.Shares. Nothing is estimated: a share that could not be read keeps its stored
+`to` is applied on top by point_in_time.Shares. 'x' holds the changes of the multiplier that are not the exchange's own
+adjustment (price_checks.hidden_steps; [day, Yahoo's return, the official adjusted return, the traded return]); 'y'
+the dividends whose share of the close differs from the exchange's (price_checks.official_yields; [ex-day, share]). Nothing is estimated: a share that could not be read keeps its stored
 values, or has none and falls back to the recorded splits.
 
 A share is read again when its share count or its recorded splits changed after `to`; each run also re-reads the
@@ -22,7 +24,9 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from statistics import median
 import contract
+import dividends
 import isyatirim
+import price_checks
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -62,7 +66,14 @@ def measure(official, series):
     days = [d for d in series['d'] if d in raw]
     at = dict(zip(series['d'], closes))
     m = segments(days, [raw[d] for d in days], [at[d] for d in days])
-    return {'to': days[-1], 'm': m} if m else None
+    if not m:
+        return None
+    if not official.get('a'):
+        return {'to': days[-1], 'm': m}
+    steps = price_checks.hidden_steps(dividends.adjust({**series, 'c': closes})[0], official, [d for d, _ in m[1:]])
+    whole = price_checks.mended({'': {**series, 'c': closes}}, {'': [{'d': d, 'r': r, 'adj': a, 'kind': 'source_error'} for d, r, a, _ in steps]})['']
+    yields = price_checks.official_yields(whole, official)
+    return {'to': days[-1], 'm': m, **({'x': steps} if steps else {}), **({'y': yields} if yields else {})}
 
 
 def due(codes, stored, steps, splits, start, roll=ROLL):
@@ -113,7 +124,7 @@ def write(stored, due_count, read, today):
     meta = contract.envelope('BIST', as_of=EPOCH + timedelta(days=max(v['to'] for v in stored.values())) if stored else today,
                              sources=['İş Yatırım günlük kapanış (HisseTekil, HG_KAPANIS)', 'Yahoo Finance günlük kapanış'],
                              coverage={'shares': len(stored), 'due': due_count, 'read': read},
-                             validation='passed' if read == due_count else 'partial', methodology='price-scale@1',
+                             validation='passed' if read == due_count else 'partial', methodology='price-scale@2',
                              limitations=['Pay sayısı ve bölünme kaydı beş yılda hiç değişmeyen hisseler ölçülmez (çarpan 1 kabul edilir).',
                                           'Oranın %2,5 altındaki değişimi yuvarlama sayılır.'])
     OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),

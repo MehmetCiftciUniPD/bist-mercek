@@ -648,8 +648,8 @@ def main():
     if not DAILY.exists():
         raise SystemExit('Önce research/daily-prices.py çalıştırılmalı (günlük önbellek yok).')
     with gzip.open(DAILY, 'rt') as f:
-        daily, DIVIDENDS = dividends.adjust_all(price_checks.on_market_days(json.load(f)))   # total-return prices (dividends.py)
-    daily = price_checks.trim(daily, price_checks.load_flags())   # no window across a flagged jump
+        daily, DIVIDENDS = dividends.adjust_all(price_checks.repaired(price_checks.on_market_days(json.load(f))))   # total-return prices (dividends.py)
+    daily = price_checks.cut(daily)   # a flagged jump that could not be put right: from there on
     market = {c['code']: c for c in load('market-latest.json')['companies']}
     shares = {c: m['marketCap'] / m['price'] for c, m in market.items() if m.get('price') and m.get('marketCap')}
     global SHARES
