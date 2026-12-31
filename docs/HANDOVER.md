@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-31 (round, 15:21 UTC) · Claude Code · The close run no longer depends on GitHub's schedule
+- GitHub started none of the four triggers of `kapanis.yml` due before 15:21 UTC (and dropped analyses.yml's of 11:47 and 13:47). The run now also starts when `analyses.yml` or `tests` ends on main (`workflow_run`): on each of the
+  last 18 weekdays one ended between 11:00 and 18:30 Istanbul, mostly the noon run at about 13:00. It waits in two jobs (to 16:00, then to 18:32 and for the closes), always reads main, and stops at once when the day is read.
+- A release after 11:00 starts it too (the tests on main); that is no manual dispatch and spends no AI quota.
+
 ## 2026-12-31 (round, 12:21 UTC) · Claude Code · What followed each Smart Money sign
 - `smc-study.py` read Yahoo's raw closes and its own copy of the break rule. It now reads the corrected prices (`price_checks`) and the site's own events: `smc.structure()`, split out of
   `smc.analyse()` without changing a reading (1,208 old and new readings equal) and checked for not reading later bars. New: BOS, CHoCH and sweeps apart, with q values (METHODOLOGY, table).

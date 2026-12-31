@@ -33,8 +33,28 @@ def service(price=101.0, answers=lambda code: True, day=TODAY):
 def test_due_only_on_a_weekday_evening_not_read_yet():
     assert cr.due(at(17, 0), {'date': '2026-12-29'}) and cr.due(at(19, 0), None)
     assert not cr.due(at(18, 40), {'date': '2026-12-30'})      # read already: the next trigger stops
-    assert not cr.due(at(12, 0), {'date': '2026-12-29'}) and not cr.due(at(20, 0), {'date': '2026-12-29'})
+    assert cr.due(at(12, 51), {'date': '2026-12-29'})          # the noon run has just ended: this one waits for the close
+    assert not cr.due(at(10, 59), {'date': '2026-12-29'}) and not cr.due(at(20, 0), {'date': '2026-12-29'})
     assert not cr.due(at(18, 40, day=27), {'date': '2026-12-25'})   # Sunday
+
+
+def test_two_jobs_share_the_wait_and_neither_reaches_six_hours():
+    slept = []
+    cr.sleep_to(cr.HALFWAY, lambda: at(12, 51), slept.append)
+    cr.sleep_to(cr.HALFWAY, lambda: at(18, 0), slept.append)       # a late start does not wait
+    assert slept == [(3 * 60 + 9) * 60]
+    hours = lambda a, b: (datetime.combine(TODAY, b) - datetime.combine(TODAY, a)).total_seconds() / 3600
+    assert hours(cr.OPEN_FROM, cr.HALFWAY) <= 5 and hours(cr.HALFWAY, cr.GIVE_UP) <= 4
+    text = (ROOT / '.github/workflows/kapanis.yml').read_text()
+    assert [int(m) for m in re.findall(r'timeout-minutes: (\d+)', text)][:2] == [330, 270]
+
+
+def test_the_run_starts_when_another_one_on_main_ends():
+    text = (ROOT / '.github/workflows/kapanis.yml').read_text()
+    listened = re.search(r"workflows: \[(.+)\]", text).group(1)
+    names = [re.search(r'^name: (.+)$', (ROOT / '.github/workflows' / f).read_text(), re.M).group(1) for f in ('analyses.yml', 'tests.yml')]
+    assert listened == ', '.join(f"'{n}'" for n in names) and 'branches: [main]' in text      # a renamed workflow would never start it
+    assert text.count('ref: main') == text.count('actions/checkout@')                      # never the code of the run that started it
 
 
 def test_closes_need_todays_last_trades():

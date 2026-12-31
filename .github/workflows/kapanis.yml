@@ -2,8 +2,9 @@ name: Kapanış sonrası Smart Money
 
 # The day's close and Smart Money reading about half an hour after the Istanbul close (18:00-18:10), the owner's request of
 # 2026-12-30. The full close run (analyses.yml, 16:20 UTC) follows as before with everything else and reads both again.
-# GitHub starts scheduled runs 10-90 minutes late, so the triggers lie well before the close and the first job waits
-# (research/close_run.py: from 18:32 until the day's closes are there, 19:50 at the latest).
+# GitHub drops most of the afternoon's schedules (2026-12-31: every one before the close), so the end of any other run on main
+# starts this one as well: from 11:00 Istanbul it waits (research/close_run.py) until 18:32 and then for the day's closes, 19:50 at the latest.
+# Two jobs wait in turn because one may last six hours. It always reads main, never the code or files of the run that started it.
 on:
   schedule:
     - cron: '37 13 * * 1-5'
@@ -12,6 +13,10 @@ on:
     - cron: '7 15 * * 1-5'
     - cron: '33 15 * * 1-5'
     - cron: '3 16 * * 1-5'
+  workflow_run:
+    workflows: ['Günlük analiz ve site yayını', 'tests']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,10 +27,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  erken:
+    name: Öğleden sonrayı bekle
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Bugün okundu mu
+        id: due
+        shell: bash
+        run: python3 research/close_run.py due | tee -a "$GITHUB_OUTPUT"
+      - if: steps.due.outputs.run == 'true'
+        run: python3 research/close_run.py early
+
   kapanis:
     name: Kapanışı bekle
+    needs: erken
+    if: needs.erken.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 270
     outputs:
       ready: ${{ steps.wait.outputs.ready }}
     steps:

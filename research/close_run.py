@@ -2,10 +2,12 @@
 
 The full close run (analyses.yml, 16:20 UTC) reads statements for half an hour first and publishes last, so the day's
 Smart Money reading reached the site near 21:00 Istanbul (2026-12-29: 21:07), while the reading itself takes two
-minutes. The owner asked for half an hour after the close (2026-12-30). GitHub starts scheduled runs 10-90 minutes late,
-so this run is triggered well before the close and waits here.
+minutes. The owner asked for half an hour after the close (2026-12-30). GitHub drops most of the afternoon's schedules (2026-12-31: four of
+four), but on each of the last 18 weekdays some run ended between 11:00 and 18:30 Istanbul: this run starts when another one ends,
+and waits here. A job may last six hours, so the wait is split in two.
 
   python research/close_run.py due    # run=true|false for GITHUB_OUTPUT: a weekday evening whose session is not read yet
+  python research/close_run.py early  # sleeps to 16:00 (the first job)
   python research/close_run.py wait   # sleeps to 18:32, then asks until the closes are there or GIVE_UP; writes them to
                                       # $MERCEK_CLOSES (smc.py and intraday.py read it) and prints ready=true|false
   python research/close_run.py check  # exit 1 when Yahoo had no bar of today for more than 10% of the shares (smc_due.py)
@@ -29,7 +31,7 @@ import smc_due
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
 ISTANBUL = timezone(timedelta(hours=3))
-OPEN_FROM, FROM, UNCHECKED, GIVE_UP = clock(16, 30), clock(18, 32), clock(18, 45), clock(19, 50)   # Istanbul
+OPEN_FROM, HALFWAY, FROM, UNCHECKED, GIVE_UP = clock(11, 0), clock(16, 0), clock(18, 32), clock(18, 45), clock(19, 50)   # Istanbul
 CLOSED = clock(18, 0)   # the last trades are stamped 18:00-18:10 (closing auction, then trades at the closing price)
 EVERY = 150        # seconds between two questions
 SHARES = 0.8       # of the shares must carry a price of today, and of those SETTLED one stamped after CLOSED
@@ -49,7 +51,7 @@ def market(data=DATA):
 
 
 def due(now, summary):
-    """True on a weekday between OPEN_FROM and GIVE_UP when the Smart Money reading is not of today yet."""
+    """True on a weekday from OPEN_FROM to GIVE_UP when the Smart Money reading is not of today yet."""
     return now.weekday() < 5 and OPEN_FROM <= now.time() < GIVE_UP and (summary or {}).get('date') != now.date().isoformat()
 
 
@@ -112,11 +114,15 @@ def write(closes, today, previous, path=None):
         'companies': [{'code': c, 'price': closes.get(c), 'marketCap': size[c]} for c in sorted(size)]}, ensure_ascii=False) + '\n')
 
 
+def sleep_to(hour, clock_now=lambda: datetime.now(ISTANBUL), sleep=time.sleep):
+    left = (datetime.combine(clock_now().date(), hour, ISTANBUL) - clock_now()).total_seconds()
+    if left > 0:
+        sleep(left)
+
+
 def wait(previous, clock_now=lambda: datetime.now(ISTANBUL), sleep=time.sleep, look=ready):
     """The day's closes as soon as they are there, or None at GIVE_UP."""
-    early = (datetime.combine(clock_now().date(), FROM, ISTANBUL) - clock_now()).total_seconds()
-    if early > 0:
-        sleep(early)
+    sleep_to(FROM, clock_now, sleep)
     while clock_now().time() < GIVE_UP:
         closes = look(clock_now(), previous)
         if closes:
@@ -135,6 +141,8 @@ def load(name):
 def main(argv):
     if argv == ['due']:
         print(f"run={'true' if due(datetime.now(ISTANBUL), load('smc-summary.json')) else 'false'}")
+    elif argv == ['early']:
+        sleep_to(HALFWAY)
     elif argv == ['wait']:
         previous = load('market-latest.json')
         closes = wait(previous)
