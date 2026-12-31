@@ -641,18 +641,42 @@
 "kapPublished": "2026-12-30T22:44",
 "result": "skipped",
 "reason": "İş Yatırım tablosunda dönem yok ya da bilanço tutmuyor"
+},
+{
+"code": "KONTR",
+"period": "2026/9",
+"at": "2026-12-31T19:43+03:00",
+"kapPublished": "2026-12-30T20:37",
+"result": "skipped",
+"reason": "İş Yatırım tablosunda dönem yok ya da bilanço tutmuyor"
+},
+{
+"code": "KUYAS",
+"period": "2026/9",
+"at": "2026-12-31T19:43+03:00",
+"kapPublished": "2026-12-29T22:46",
+"result": "skipped",
+"reason": "İş Yatırım tablosunda dönem yok ya da bilanço tutmuyor"
+},
+{
+"code": "PAPIL",
+"period": "2026/9",
+"at": "2026-12-31T19:43+03:00",
+"kapPublished": "2026-12-30T22:44",
+"result": "skipped",
+"reason": "İş Yatırım tablosunda dönem yok ya da bilanço tutmuyor"
 }
 ],
 "schemaVersion": 1,
 "market": "BIST",
-"generatedAt": "2026-12-31T11:37+03:00",
+"generatedAt": "2026-12-31T19:44+03:00",
 "asOf": "2026-12-31",
 "sources": [
 "KAP Finansal Rapor kaydı",
 "İş Yatırım mali tablolar"
 ],
 "coverage": {
-"entries": 72
+"entries": 75
 },
 "validationStatus": "passed",
 "methodologyVersion": "statement-update@1",

@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-31T12:47+03:00",
+ "generatedAt": "2026-12-31T21:20+03:00",
  "asOf": "2026-12-31",
  "sources": [
   "KAP pay geri alım bildirimleri"
  ],
  "coverage": {
-  "records": 2003
+  "records": 2023
  },
  "validationStatus": "passed",
  "methodologyVersion": "buybacks@2",
@@ -20573,6 +20573,249 @@
    "bought": 369504.0,
    "cap": 5000000.0,
    "done": true
+  },
+  "1720360": {
+   "codes": [
+    "OYLUM"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:01",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720360",
+   "ratio": 8.0,
+   "bought": 6800000.0,
+   "cap": 8500000.0
+  },
+  "1720364": {
+   "codes": [
+    "BLUME"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:10",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720364",
+   "ratio": 2.29,
+   "bought": null,
+   "cap": 1000000.0
+  },
+  "1720390": {
+   "codes": [
+    "KRVGD"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:15",
+   "summary": "31.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720390",
+   "ratio": 2.68,
+   "bought": 7669372.0,
+   "cap": 15000000.0
+  },
+  "1720397": {
+   "codes": [
+    "BAHKM"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:17",
+   "summary": "31 Aralık 2026 Tarihinde Geri Alınan Paylar Hk.",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720397",
+   "ratio": null,
+   "bought": 414630.0,
+   "cap": 1000000.0
+  },
+  "1720414": {
+   "codes": [
+    "OSMEN"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:21",
+   "summary": "31.12.2026 Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720414",
+   "ratio": 0.8135,
+   "bought": 3265825.0,
+   "cap": 15000000.0
+  },
+  "1720416": {
+   "codes": [
+    "OZGYO"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:22",
+   "summary": "31.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720416",
+   "ratio": 1.65,
+   "bought": 16500004.0,
+   "cap": 50000000.0
+  },
+  "1720421": {
+   "codes": [
+    "CITAS"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:23",
+   "summary": "31.12.2026 Tarihli Geri Alım İşlemi Hakkında",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720421",
+   "ratio": 11.9166,
+   "bought": 25461562.0,
+   "cap": 26000000.0
+  },
+  "1720430": {
+   "codes": [
+    "AHGAZ"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:30",
+   "summary": "31.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720430",
+   "ratio": 3.7535,
+   "bought": 20058626.0,
+   "cap": 50000000.0
+  },
+  "1720432": {
+   "codes": [
+    "ENERY"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:30",
+   "summary": "31.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720432",
+   "ratio": 4.9261,
+   "bought": 74818588.0,
+   "cap": 180000000.0
+  },
+  "1720451": {
+   "codes": [
+    "GLYHO"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:40",
+   "summary": "31.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720451",
+   "ratio": 2.5295,
+   "bought": 49325411.0,
+   "cap": 195000000.0
+  },
+  "1720463": {
+   "codes": [
+    "VERTU"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:46",
+   "summary": "Şirket Payları Geri Alım İşlemlerinin Tamamlanması",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720463",
+   "ratio": 1.39,
+   "bought": 447761.0,
+   "cap": 3000000.0
+  },
+  "1720466": {
+   "codes": [
+    "VERUS"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:46",
+   "summary": "Şirket Payları Geri Alım İşlemlerinin Tamamlanması",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720466",
+   "ratio": 4.7758,
+   "bought": null,
+   "cap": 1000000.0
+  },
+  "1720467": {
+   "codes": [
+    "MAVI"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:47",
+   "summary": "31.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720467",
+   "ratio": 3.62,
+   "bought": 14224159.0,
+   "cap": 39725600.0
+  },
+  "1720471": {
+   "codes": [
+    "PCILT"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T18:55",
+   "summary": "31.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720471",
+   "ratio": null,
+   "bought": 4830566.0,
+   "cap": 6150000.0
+  },
+  "1720480": {
+   "codes": [
+    "ISATR",
+    "ISBTR",
+    "ISCTR",
+    "ISKUR"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T19:09",
+   "summary": "Pay Geri Alım Bildirimi",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720480",
+   "ratio": 5.0436,
+   "bought": 844688450.0,
+   "cap": 1000000000.0
+  },
+  "1720482": {
+   "codes": [
+    "BETAE"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T19:10",
+   "summary": "31.12.2026 Tarihli Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720482",
+   "ratio": 0.32099,
+   "bought": 1300000.0,
+   "cap": 2000000.0
+  },
+  "1720489": {
+   "codes": [
+    "QUICK"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T19:12",
+   "summary": "Pay Geri Alım Bildirimi",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720489",
+   "ratio": null,
+   "bought": 5247140.0,
+   "cap": 6000000.0
+  },
+  "1720506": {
+   "codes": [
+    "ZERGY"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T19:40",
+   "summary": "Pay Geri Alım İşlemi",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720506",
+   "ratio": 0.6503,
+   "bought": 6740695.0,
+   "cap": 28481914.0
+  },
+  "1720511": {
+   "codes": [
+    "TUKAS"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T20:11",
+   "summary": "Payların Geri Alınmasına İlişkin Bildirim",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720511",
+   "ratio": null,
+   "bought": 350500000.0,
+   "cap": 500000000.0
+  },
+  "1720522": {
+   "codes": [
+    "KLYPV"
+   ],
+   "kind": "islem",
+   "date": "2026-12-31T21:14",
+   "summary": "Pay Geri Alım İşlemleri",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720522",
+   "ratio": 1.407,
+   "bought": 2719719.0,
+   "cap": 5000000.0
   }
  }
 }

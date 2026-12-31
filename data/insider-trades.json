@@ -1,13 +1,13 @@
 {
  "schemaVersion": 1,
  "market": "BIST",
- "generatedAt": "2026-12-31T12:42+03:00",
+ "generatedAt": "2026-12-31T21:11+03:00",
  "asOf": "2026-12-31",
  "sources": [
   "KAP pay alım-satım bildirimleri"
  ],
  "coverage": {
-  "records": 1339
+  "records": 1343
  },
  "validationStatus": "passed",
  "methodologyVersion": "insider-trades@2",
@@ -269,7 +269,8 @@
   "1717539": "2026-12-28T09:02",
   "1718604": "2026-12-29T14:30",
   "1718609": "2026-12-29T14:34",
-  "1719524": "2026-12-30T17:21"
+  "1719524": "2026-12-30T17:21",
+  "1720339": "2026-12-31T17:46"
  },
  "items": {
   "1659274": {
@@ -36317,6 +36318,107 @@
    "text": "30/12/2026 tarihinde BLUME METAL KİMYA A.Ş. payları ile ilgili olarak 31.59 TL fiyat aralığından 5.686.450 TL değeri olan 180.000 LOT hisse senedi alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte şirket sermayesindeki paylarım/oy haklarım 30/12/2026 tarihi itibari ile 19.952.499 lot ile %11,42 sınırına ulaşmıştır.",
    "offExchange": false,
    "price": 31.59
+  },
+  "1720020": {
+   "codes": [
+    "MOGAN"
+   ],
+   "published": "2026-12-31T13:34",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720020",
+   "filer": "insider",
+   "rows": [
+    {
+     "date": "2026-12-31",
+     "buy": 133560.0,
+     "sell": 0.0,
+     "start": 7492612.0,
+     "end": 7626172.0,
+     "startPct": 0.31,
+     "endPct": 0.31
+    }
+   ],
+   "who": "GÜRİŞ HOLDING AŞ",
+   "role": "YÖNETİM KURULU ÜYESİ",
+   "text": "GÜRİŞ HOLDİNG A.Ş. olarak ; MOGAN Enerji Yatırım Holding A.Ş.’nin paylarından 31.12.2026 tarihinde ortalama 7,49- TL fiyatından toplam 133.560- TL nominal değerli (133.560 adet) hisse alış işlemi gerçekleştirmiştir. İşleme konu toplam tutar 1.000.112,-TL. (Birmilyonyüzoniki Türk Lirası) olup bu işlemle birlikte MOGAN Enerji Yatırım Holding A.Ş. sermayesindeki payı 31.12.2026 tarihi itibarıyla %0,3125 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda yer almaktadır.",
+   "offExchange": false
+  },
+  "1720393": {
+   "codes": [
+    "RYSAS"
+   ],
+   "published": "2026-12-31T18:16",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720393",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-31",
+     "buy": 500000.0,
+     "sell": 0.0,
+     "start": 1240886654.41,
+     "end": 1241386654.41,
+     "startPct": 62.0443,
+     "endPct": 62.0693
+    }
+   ],
+   "text": "31.12.2026 tarihinde Reysaş GYO A.Ş. payları ile ilgili olarak 44,86 TL – 48,00 TL fiyat aralığından 500.000 TL toplam nominal tutarlı alış işlemi ortaklığımızca gerçekleştirilmiştir. Bu işlemle birlikte Reysaş GYO A.Ş. sermayesindeki paylarımız 31.12.2026 tarihi itibarıyla %62,0693 sınırına ulaşmıştır. Kamuoyunun ve yatırımcılarımızın bilgilerine sunarız. On 31.12.2026, our Company executed a purchase transaction of Reysaş Gayrimenkul Yatırım Ortaklığı A.Ş. shares with a total nominal value of TRY 500,000 within the price range of TRY 44,86 – TRY 48,00 Following this transaction, our sharehol",
+   "priceRange": [
+    44.86,
+    48.0
+   ],
+   "targets": [
+    "RYGYO"
+   ]
+  },
+  "1720442": {
+   "codes": [
+    "KRSTL"
+   ],
+   "published": "2026-12-31T18:35",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720442",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-31",
+     "buy": 962175.0,
+     "sell": 0.0,
+     "start": 17072316.0,
+     "end": 18034491.0,
+     "startPct": 8.89,
+     "endPct": 9.39
+    }
+   ],
+   "text": "Kristal Kola ve Meşrubat San.Tic.A.Ş. ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş. olarak kendi nam ve hesabıma gerçekleştirmiş olduğum Kristal Kola ve Meşrubat San.Tic.A.Ş. pay alım işlemlerim ile ilgili olarak; 31/12/2026 tarihinde Kristal Kola ve Meşrubat San.Tic. A.Ş. payları ile ilgili olarak 5,15-5,24 TL fiyat aralığından 962.175 adet alış işlemi tarafımca gerçekleştirilmiştir. Bu işlemle birlikte Kristal Kola ve Meşrubat San.Tic. A.Ş. sermayesindeki paylarım/oy haklarım 31/12/2026 tarihi itibariyle %9,39 sınırına ulaşmıştır. İşlemin detaylarına ilişkin bilgiler aşağıdaki tabloda veril",
+   "priceRange": [
+    5.15,
+    5.24
+   ]
+  },
+  "1720492": {
+   "codes": [
+    "QUICK"
+   ],
+   "published": "2026-12-31T19:12",
+   "url": "https://www.kap.org.tr/tr/Bildirim/1720492",
+   "filer": "company",
+   "rows": [
+    {
+     "date": "2026-12-31",
+     "buy": 2815496.0,
+     "sell": 0.0,
+     "start": 1248147634.75,
+     "end": 1250963130.75,
+     "startPct": 67.07,
+     "endPct": 67.23
+    }
+   ],
+   "text": "31.12.2026 tarihinde bağlı ortaklığımız MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. payları ile ilgili olarak 2,91 TL - 3,00 TL fiyat aralığından 2.815.496 TL nominal tutarlı pay alış işlemi Şirketimiz tarafından gerçekleştirilmiştir. MHR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.'ndeki pay oranımız, bu işlemlerle birlikte %67,07'den %67,23'e ulaşmıştır.",
+   "priceRange": [
+    2.91,
+    3.0
+   ],
+   "targets": [
+    "MHRGY"
+   ]
   }
  }
 }
