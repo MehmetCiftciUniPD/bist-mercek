@@ -148,7 +148,7 @@ def checked_bridge(code, weekly, moves):
     return price_checks.bridge(weekly, [m for m in moves if not inside(m)], confirm=CONFIRM)
 
 
-def series(code, reference, reference_day, bonuses=(), moves=None):
+def series(code, reference, reference_day, bonuses=(), moves=None, wrong=()):
     """Return ({'d': day numbers, 'c': closes}, None) or (None, reason)."""
     try:
         payload = fetch(code)
@@ -179,6 +179,7 @@ def series(code, reference, reference_day, bonuses=(), moves=None):
             points.pop()
         points.append((day, round(close, 2 if close >= 10 else 4)))
         last_day = start
+    points = price_checks.right_weeks(points, wrong)      # Fridays whose Yahoo close is not the exchange's (2022-12-16)
     # Bonus issues announced on KAP: only where Yahoo's daily closes still show
     # the cliff are earlier prices divided by the ratio.
     points, adjusted = divide_cliffs(points, bonuses, lambda day, factor: cliff(code, day, factor))
@@ -271,9 +272,9 @@ def main():
     codes = [max(i['codes'], key=lambda c: quotes.get(c, {}).get('marketCap') or -1) for i in universe]
     if args.limit:
         codes = codes[:args.limit]
-    kept, gaps, moves = {}, {}, price_checks.load_moves()
+    kept, gaps, moves, wrong = {}, {}, price_checks.load_moves(), price_checks.load_wrong()
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(series, code, prices.get(code), reference_day, sorted(bonuses.get(code, ())), moves.get(code)): code for code in codes}
+        futures = {pool.submit(series, code, prices.get(code), reference_day, sorted(bonuses.get(code, ())), moves.get(code), wrong.get(code, ())): code for code in codes}
         for count, future in enumerate(as_completed(futures), start=1):
             code = futures[future]
             data, reason = future.result()

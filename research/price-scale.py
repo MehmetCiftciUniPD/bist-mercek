@@ -9,10 +9,11 @@ The multiplier is İş Yatırım HG_KAPANIS / Yahoo close on the same day (daily
 stored as change points: {code: {'to': last day measured, 'm': [[first day, multiplier], ...]}}. A split recorded after
 `to` is applied on top by point_in_time.Shares. 'x' holds the changes of the multiplier that are not the exchange's own
 adjustment (price_checks.hidden_steps; [day, Yahoo's return, the official adjusted return, the traded return]); 'y'
-the dividends whose share of the close differs from the exchange's (price_checks.official_yields; [ex-day, share]). Nothing is estimated: a share that could not be read keeps its stored
+the dividends whose share of the close differs from the exchange's (price_checks.official_yields; [ex-day, share]); 'z'
+the days with a wrong Yahoo close (price_checks.wrong_closes; [day, official / Yahoo close, Yahoo's return, its weekly return]). Nothing is estimated: a share that could not be read keeps its stored
 values, or has none and falls back to the recorded splits.
 
-A share is read again when its share count or its recorded splits changed after `to`; each run also re-reads the
+Every share is read once (the wrong closes of 2022-2025 are in shares without any issue too), then again when its share count or its recorded splits changed after `to`; each run also re-reads the
 ROLL shares measured longest ago, because Yahoo can restate old closes. Output: data/price-scale.json.
 """
 import argparse
@@ -70,20 +71,23 @@ def measure(official, series):
         return None
     if not official.get('a'):
         return {'to': days[-1], 'm': m}
+    wrong = price_checks.wrong_closes({'d': series['d'], 'c': closes}, official, m)
+    closes = [r[1] for r in price_checks.right_rows(list(zip(series['d'], closes)), wrong, close=1, high=None, low=None)]
     steps = price_checks.hidden_steps(dividends.adjust({**series, 'c': closes})[0], official, [d for d, _ in m[1:]])
     whole = price_checks.mended({'': {**series, 'c': closes}}, {'': [{'d': d, 'r': r, 'adj': a, 'kind': 'source_error'} for d, r, a, _ in steps]})['']
     yields = price_checks.official_yields(whole, official)
-    return {'to': days[-1], 'm': m, **({'x': steps} if steps else {}), **({'y': yields} if yields else {})}
+    return {'to': days[-1], 'm': m, **({'z': wrong} if wrong else {}), **({'x': steps} if steps else {}), **({'y': yields} if yields else {})}
 
 
 def due(codes, stored, steps, splits, start, roll=ROLL):
     """Shares to read: never measured although the count or a split changed since `start`, changed after the last
-    measurement, then the `roll` measured longest ago."""
+    measurement, then the `roll` measured longest ago and up to `roll` never measured."""
     def changed(code, day):
         return any(d > day for d, _ in steps.get(code, [])[1:]) or any(d > day for d, _ in splits.get(code, []))
     first = [c for c in codes if changed(c, stored[c]['to'] if c in stored else start)]
     rest = sorted((c for c in codes if c in stored and c not in set(first)), key=lambda c: stored[c]['to'])
-    return first + rest[:roll]
+    new = [c for c in codes if c not in stored and c not in set(first)]
+    return first + rest[:roll] + new[:roll]
 
 
 def main():
@@ -116,7 +120,7 @@ def main():
             if got:
                 stored[code], read = got, read + 1
     missing = [c for c in todo if c not in stored]
-    write(stored, len(todo), read, today)
+    write(stored, len(todo) - len(missing), read, today)      # a share the source does not know is no failure of the run
     print(f'{read}/{len(todo)} hisse okundu · {len(stored)} hissede çarpan · {len(missing)} ölçülemedi')
 
 
@@ -124,8 +128,8 @@ def write(stored, due_count, read, today):
     meta = contract.envelope('BIST', as_of=EPOCH + timedelta(days=max(v['to'] for v in stored.values())) if stored else today,
                              sources=['İş Yatırım günlük kapanış (HisseTekil, HG_KAPANIS)', 'Yahoo Finance günlük kapanış'],
                              coverage={'shares': len(stored), 'due': due_count, 'read': read},
-                             validation='passed' if read == due_count else 'partial', methodology='price-scale@2',
-                             limitations=['Pay sayısı ve bölünme kaydı beş yılda hiç değişmeyen hisseler ölçülmez (çarpan 1 kabul edilir).',
+                             validation='passed' if read == due_count else 'partial', methodology='price-scale@3',
+                             limitations=['İş Yatırım\'da günlük serisi olmayan hisseler ölçülmez (çarpan 1 kabul edilir).',
                                           'Oranın %2,5 altındaki değişimi yuvarlama sayılır.'])
     OUT.write_text(json.dumps({**meta, 'generatedAt': datetime.now(ISTANBUL).isoformat(timespec='minutes'),
                                'note': 'işlem gören kapanış = Yahoo kapanışı x çarpan; [ilk gün (1970-01-01 sonrası), çarpan]',

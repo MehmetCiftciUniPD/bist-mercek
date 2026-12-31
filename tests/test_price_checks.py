@@ -320,3 +320,34 @@ def test_a_dividend_is_not_taken_off_twice(research, tmp_path, monkeypatch):
     monkeypatch.setattr(p, 'OUT', tmp_path / 'none.json')
     two = {**s, 'c': [100.0, 100.0, 96.0], 'divs': [[12, 5.0], [12, 3.0]]}
     assert abs(sum(x for _, x in p.repaired({'A': two}, scale)['A']['divs']) - 4.0) < 1e-9
+
+
+def test_a_close_yahoo_took_too_early_is_the_exchanges(research, tmp_path, monkeypatch):
+    """As on 2023-01-05: Yahoo has an earlier price of the session as the close; the next day it is right again."""
+    p = research('price_checks')
+    days = [19356, 19357, 19360, 19361, 19362, 19363, 19364, 19367]                      # Fri 2022-12-30 ... Tue 2023-01-10; the wrong one is a Friday
+    yahoo = [100.0, 102.0, 104.0, 104.0, 103.0, 100.0, 100.0, 101.0]
+    real = [100.0, 102.0, 104.0, 104.0, 103.0, 95.0, 100.0, 101.0]
+    official = {'d': days, 'c': real, 'a': real}
+    z = p.wrong_closes({'d': days, 'c': yahoo}, official, [[days[0], 1.0]])
+    assert [x[:2] for x in z] == [[19363, 0.95]] and abs(z[0][2] - (100 / 103 - 1)) < 1e-4
+    scale = tmp_path / 'scale.json'
+    scale.write_text(json.dumps({'companies': {'A': {'to': days[-1], 'm': [[days[0], 1.0]], 'z': z}}}))
+    s = {'d': days, 'c': yahoo, 'h': [c + 1 for c in yahoo], 'l': [c - 1 for c in yahoo], 'v': [5] * 8}
+    got = p.righted({'A': s, 'B': s}, scale)
+    assert got['A']['c'] == real and got['A']['l'][5] == 95.0 and got['A']['h'][5] == 101.0 and got['A']['v'] == s['v']
+    assert got['B'] is s and yahoo[5] == 100.0
+    assert p.righted({'A': {'d': days, 'c': real}}, scale)['A']['c'] == real             # Yahoo has put it right since
+    # another scale before and after (a split), a move beyond the limit, or no later day to confirm with: nothing is replaced
+    assert p.wrong_closes({'d': days, 'c': yahoo}, official, [[days[0], 1.0], [19364, 1.05]]) == []
+    far = [*real[:5], 60.0, *real[6:]]
+    assert p.wrong_closes({'d': days, 'c': yahoo}, {'d': days, 'c': far, 'a': far}, [[days[0], 1.0]]) == []
+    assert p.wrong_closes({'d': days[:6], 'c': yahoo[:6]}, {'d': days[:6], 'c': real[:6], 'a': real[:6]}, [[days[0], 1.0]]) == []
+
+
+def test_a_wrong_friday_is_put_right_in_the_weekly_series(research):
+    p = research('price_checks')
+    fridays = [19342, 19349, 19356]
+    wrong = [[19342 - 1, 0.9, 0.01], [19349, 1.02, 0.0, 0.05]]      # a Thursday has no weekly value
+    assert p.right_weeks([(19342, 20.0), (19349, 21.0), (19356, 22.0)], wrong) == [(19342, 20.0), (19349, 21.42), (19356, 22.0)]
+    assert p.right_weeks([(d, 20.0) for d in fridays], wrong) == [(d, 20.0) for d in fridays]

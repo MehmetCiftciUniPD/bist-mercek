@@ -2,6 +2,13 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2026-12-31 (round, 09:21 UTC) · Claude Code · Yahoo closes that are not the exchange's are replaced
+- `price-scale.json` `z` (`price_checks.wrong_closes`): [day, official / Yahoo close, Yahoo's return, weekly return on a week's last session]. The factor is applied only while Yahoo still shows that return, so a close
+  Yahoo repairs is not changed twice. Applied first of all: `righted()` in `repaired()` and `price_checks.main()`, `right_rows()` in `smc.py`, `right_weeks()` in `price-history.py`.
+- Every share is measured now (625, before 457 with a changed scale); three (CITAS, GATEG, LYDHO...) have no official series. New listings are read by the daily run (up to 15).
+- Not replaced: a day whose official move is beyond the limit, a day with a change of scale on one side, the newest day (nothing after it to confirm with), KGYO and DUNYH.
+- Effect: 94 -> 25 stale moves in price-anomalies.json; INTEK whole again. No factor or screen changed its class; composite t 1.87 (1.84).
+
 ## 2026-12-31 (round, 06:21 UTC) · Claude Code · Flagged price series are put right instead of being cut
 - `price_checks.clean(series)` replaces `trim(series, load_flags())` in every study; with dividends the order is `repaired()` → `dividends.adjust_all()` → `cut()`. `mended()` uses the official
   adjusted return `adj`; a move beyond the limit on the exchange too, and shares whose scale changes all the time (KGYO, DUNYH), are still cut. 'from' in price-anomalies.json: first day the repaired

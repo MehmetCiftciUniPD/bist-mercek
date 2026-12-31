@@ -22,7 +22,7 @@ def test_due_reads_changed_shares_first(research):
     ps = research('price-scale')
     stored = {'A': {'to': 200, 'm': []}, 'B': {'to': 210, 'm': []}, 'C': {'to': 190, 'm': []}}
     steps = {'A': [[1, 5.0], [205, 9.0]], 'B': [[1, 5.0], [205, 9.0]], 'D': [[1, 5.0]], 'E': [[1, 5.0], [150, 6.0]]}
-    assert ps.due(list('ABCDE'), stored, steps, {}, 100, roll=1) == ['A', 'E', 'C']
+    assert ps.due(list('ABCDE'), stored, steps, {}, 100, roll=1) == ['A', 'E', 'C', 'D']      # D was never measured: last
 
 
 def test_shares_use_the_measured_scale(tmp_path):

@@ -90,7 +90,7 @@ def settled_close(meta, day, high, low, reference):
     return price
 
 
-def bars(code, reference, reference_day, moves=()):
+def bars(code, reference, reference_day, moves=(), wrong=()):
     payload = fetch(code)
     result = (((payload or {}).get('chart') or {}).get('result') or [None])[0]
     if not result or (result.get('meta') or {}).get('currency') != 'TRY':
@@ -116,6 +116,7 @@ def bars(code, reference, reference_day, moves=()):
         # price moved (SASA: 131 sessions of 2026): shares were traded, the number is not known.
         known = isinstance(v, (int, float)) and v >= 0 and not (v == 0 and h > l)
         rows.append((day, o, h, l, c, int(v) if known else None))
+    rows = [(r[0], *(round(x, 4) for x in r[1:5]), *r[5:]) for r in price_checks.right_rows(rows, wrong)] if wrong else rows   # closes that are not the exchange's (2023-01-05)
     rows, _ = price_checks.rescaled(rows, moves)   # Yahoo's half-applied rights issues (SKBNK 2026-10-19: -24.6%, really -3.1%)
     for i in range(len(rows) - 1, 0, -1):
         move = rows[i][4] / rows[i - 1][4]
@@ -267,8 +268,8 @@ def tidy(obj):
     return obj
 
 
-def run(code, reference, reference_day, moves=()):
-    rows, reason = bars(code, reference, reference_day, moves)
+def run(code, reference, reference_day, moves=(), wrong=()):
+    rows, reason = bars(code, reference, reference_day, moves, wrong)
     if not rows:
         return code, None, reason
     result = analyse([r for r in rows if r[0] > reference_day - YEAR])
@@ -299,10 +300,10 @@ def main():
     quotes = {c['code']: c for c in market['companies']}
     codes = [max(i['codes'], key=lambda c: quotes.get(c, {}).get('marketCap') or -1) for i in universe]
     OUT.mkdir(exist_ok=True)
-    moves = price_checks.daily_moves()
+    moves, wrong = price_checks.daily_moves(), price_checks.load_wrong()
     summary, gaps = {}, {}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = [pool.submit(run, code, closes.get(code), reference_day, moves.get(code, ())) for code in codes]
+        futures = [pool.submit(run, code, closes.get(code), reference_day, moves.get(code, ()), wrong.get(code, ())) for code in codes]
         for count, future in enumerate(as_completed(futures), start=1):
             code, result, reason = future.result()
             if result:

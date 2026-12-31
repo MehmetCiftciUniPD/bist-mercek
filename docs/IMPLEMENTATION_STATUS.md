@@ -2041,3 +2041,7 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Done: `rescaled` for the studies and weekly breaks of real capital events, the two next items of the last round (HANDOVER). New tests in test_price_checks.
 - GitHub dropped the night run (no trigger came between 00:40 and 07:00 UTC); the noon trigger makes up for it.
 - Next: first run of `kapanis.yml` this evening; after the next run the promised checks (AI texts, KAP step); signal-lab and MADP are measured again with the longer series by their own next run.
+
+## Round 2026-12-31 09:21 UTC (scheduled; wrong Yahoo closes)
+- Owner asked why Smart Money shows no new share: the reading was right (6 new upward breaks on 2026-12-30), the list is sorted by market value, so new small shares stand low. Offered: newest breaks first when a Smart Money filter is on (waiting for the answer).
+- Done: 1,811 wrong daily closes replaced by the exchange's (HANDOVER).

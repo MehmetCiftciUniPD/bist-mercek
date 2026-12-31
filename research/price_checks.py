@@ -37,6 +37,7 @@ Run after daily-prices.py: python research/price_checks.py
 import gzip
 import json
 import sys
+from bisect import bisect_right
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -50,7 +51,7 @@ DATA = ROOT / 'data'
 DAILY = Path('/tmp/mercek-daily.json.gz')
 OUT = DATA / 'price-anomalies.json'
 SCALE = DATA / 'price-scale.json'
-METHOD = 'price-checks@5'
+METHOD = 'price-checks@6'
 LIMIT = 0.105            # 10% limit plus rounding of the base price
 MARKET_MIN = 100         # a market day has closes for at least this many shares
 EVENT_DAYS = 20
@@ -149,6 +150,92 @@ def official_ratio(series, official):
     """[(day, official adjusted close / the series' close)] on common days."""
     adjusted = {d: a for d, a in zip(official['d'], official['a']) if a and a > 0}
     return [(d, adjusted[d] / c) for d, c in zip(series['d'], series['c']) if c and c > 0 and d in adjusted]
+
+
+def wrong_closes(series, official, m):
+    """[[day, official / Yahoo close, Yahoo's return into the day(, its return over the week)], ...]: the days on which Yahoo's
+    close is not the exchange's although its scale (`m`, price-scale.py) did not change. On eleven days of 2022-2025 Yahoo has an
+    earlier price of the session as the close of hundreds of shares: on 2023-01-05 BIST 100 fell 7.4% on Yahoo and at the exchange,
+    Yahoo's shares 3.7%; others stood still for weeks (KSTUR, RUZYE, SKYLP). Counted above 1% (and İş Yatırım's two decimals), when
+    Yahoo is back on the official close afterwards and the official closes of those days moved within the limit. The last value is there on
+    the last session of a week only, for the weekly series."""
+    c, traded = dict(zip(series['d'], series['c'])), dict(zip(official['d'], official['c']))
+    real = official.get('a') or official['c']
+    moved = {official['d'][k]: real[k] / real[k - 1] - 1 for k in range(1, len(real)) if real[k] and real[k - 1]}
+    days, starts = [d for d in series['d'] if traded.get(d) and c[d]], [x[0] for x in m]
+    if not days or len(m) > MAX_STEPS:
+        return []
+    at = [max(0, bisect_right(starts, d) - 1) for d in days]
+    off = [traded[d] / (c[d] * m[k][1]) for d, k in zip(days, at)]
+    bad = [abs(x - 1) > 0.01 + 0.006 / traded[d] for d, x in zip(days, off)]
+    prev = dict(zip(series['d'][1:], series['d']))
+    week = lambda d: (d + 3) // 7
+    out, i = [], 0
+    while i < len(days):
+        if not bad[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(days) and bad[j]:
+            j += 1
+        if j < len(days) and at[max(0, i - 1)] == at[j] and all(abs(moved.get(d, 0)) <= LIMIT for d in days[i:j + 1]):
+            for k in range(i, j):
+                d = days[k]
+                p, w = prev.get(d), next((x for x in reversed(days[:k]) if week(x) < week(d)), None)
+                last = k + 1 == len(days) or week(days[k + 1]) > week(d)
+                out.append([d, round(off[k], 6), round(c[d] / c[p] - 1, 5) if p and c[p] else None, *([round(c[d] / c[w] - 1, 5)] if last and w else [])])
+        i = j
+    return out
+
+
+def righted(series, scale=None):
+    """Daily series with the closes Yahoo has wrong (price-scale.json 'z', wrong_closes()) replaced by the exchange's, before
+    anything else is done with them; the day's high and low are widened to hold the close. A day on which Yahoo no longer
+    shows the wrong move is left alone."""
+    scale = scale or SCALE
+    out = dict(series)
+    for code, v in (json.loads(scale.read_text())['companies'] if scale.exists() else {}).items():
+        s = series.get(code)
+        if s and v.get('z') and s['d']:
+            keys = [k for k in 'cohl' if k in s]
+            rows = right_rows([(d, *(s[k][i] for k in keys)) for i, d in enumerate(s['d'])], v['z'], close=1 + keys.index('c'),
+                              high=1 + keys.index('h') if 'h' in keys else None, low=1 + keys.index('l') if 'l' in keys else None)
+            out[code] = {**s, **{k: [r[1 + n] for r in rows] for n, k in enumerate(keys)}}
+    return out
+
+
+def right_rows(rows, wrong, close=4, high=2, low=3):
+    """righted() for one share's bars [(day, open, high, low, close, ...)]."""
+    at, out = {r[0]: i for i, r in enumerate(rows)}, list(rows)
+    for day, factor, r, *_ in wrong:
+        i = at.get(day)
+        if not i or r is None or not rows[i][close] or not rows[i - 1][close] or abs(rows[i][close] / rows[i - 1][close] - 1 - r) > 0.005:
+            continue
+        row = list(rows[i])
+        row[close] = row[close] * factor
+        if high is not None and row[high] is not None:
+            row[high] = max(row[high], row[close])
+        if low is not None and row[low] is not None:
+            row[low] = min(row[low], row[close])
+        out[i] = tuple(row)
+    return out
+
+
+def right_weeks(points, wrong):
+    """righted() for Yahoo's weekly closes [(day, close), ...]: the weeks whose last session has a wrong close."""
+    fix = {(w[0] + 3) // 7: (w[1], w[3]) for w in wrong if len(w) > 3}
+    out = list(points)
+    for i in range(1, len(points)):
+        factor, r = fix.get((points[i][0] + 3) // 7, (None, None))
+        if factor and abs(points[i][1] / points[i - 1][1] - 1 - r) <= 0.005:
+            out[i] = (points[i][0], round(points[i][1] * factor, 2 if points[i][1] >= 10 else 4))
+    return out
+
+
+def load_wrong(scale=None):
+    """{code: wrong closes} of price-scale.json."""
+    scale = scale or SCALE
+    return {c: v['z'] for c, v in json.loads(scale.read_text())['companies'].items() if v.get('z')} if scale.exists() else {}
 
 
 def hidden_steps(series, official, days):
@@ -446,12 +533,12 @@ def mended(series, moves):
 
 
 def repaired(series, scale=None):
-    """Yahoo's daily series put right before anything is computed from them, dividends included: the flagged moves the exchange
-    explains (mended()), and the dividends whose share of the close is not the exchange's own (price-scale.json 'y': TUPRS
+    """Yahoo's daily series put right before anything is computed from them, dividends included: closes that are not the
+    exchange's (righted()), the flagged moves the exchange explains (mended()), and the dividends whose share of the close is not the exchange's own (price-scale.json 'y': TUPRS
     2023-09-29 and ULUFA, amounts Yahoo did not divide with a later split). Yahoo's amounts stand on its last scale, so the
     closes have to be put right first: CCOLA's dividends before 2024 were a tenth of their real share of the close."""
     scale = scale or SCALE
-    out = mended(series, daily_moves(scale=scale))
+    out = mended(righted(series, scale), daily_moves(scale=scale))
     for code, v in (json.loads(scale.read_text())['companies'] if scale.exists() else {}).items():
         s = out.get(code)
         if not s or not v.get('y') or not s.get('divs'):
@@ -590,7 +677,7 @@ def keep_unread(since, last, before):
 
 def main():
     with gzip.open(DAILY, 'rt') as f:
-        series = json.load(f)
+        series = righted(json.load(f))
     events = json.loads((DATA / 'market-events.json').read_text()).get('events', {}) if (DATA / 'market-events.json').exists() else {}
     scales = json.loads(SCALE.read_text())['companies'] if SCALE.exists() else {}
     anomalies = add_hidden(classify(series, events), series, scales)
@@ -623,6 +710,7 @@ def main():
                                coverage={'shares': len(series), 'moves': sum(counts.values()), 'flaggedShares': len(last), 'crossChecked': checked, 'compared': compared, **counts},
                                validation='passed' if compared >= 0.9 * len(last) else 'partial', methodology=METHOD,
                                limitations=['KAP olayları son 400 günle sınırlı; daha eski bedelsiz/bedelli artırımlar İş Yatırım sermaye (SERMAYE) değişimiyle yakalanır.',
+                                            'Yahoo\'nun bazı günlerde seans içi fiyatı kapanış diye verdiği hisselerde o günün resmî kapanışı kullanılır (price-scale.json z).',
                                             'Temettü gününde baz fiyat önceki kapanış eksi temettüdür (Yahoo temettü tutarları); sınır bu baza göre sınanır.',
                                             'İşaretli her hareket İş Yatırım günlük serisiyle karşılaştırılır: sermaye değişimi capital_event, sınır içi resmî kapanış source_error, ikisi de değilse unexplained.',
                                             'Fiyat sınırı dışındaki hareket bir veri hatası ya da düzeltilmemiş bir sermaye işlemidir; resmî düzeltilmiş getiri sınır içindeyse önceki fiyatlar onunla düzeltilir, değilse seri o günden başlatılır. Düzeltilen seri yalnızca resmî düzeltilmiş kapanışlarla tuttuğu günden (from) itibaren kullanılır.']),
