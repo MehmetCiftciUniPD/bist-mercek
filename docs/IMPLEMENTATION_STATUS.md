@@ -2058,4 +2058,5 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 ## Round 2026-12-31 15:21 UTC (scheduled; the close run's trigger)
 - Health: both sites answer, no failed run. GitHub had started none of the four triggers of `kapanis.yml` due before the close.
 - Done: the run starts when `analyses.yml` or `tests` ends on main and waits in two jobs (HANDOVER). Released 20261231-152432; undo `bash research/rollback.sh 20261231-152432`.
+- First close run (started 15:29 UTC by the tests on main): closes confirmed at 18:32 Istanbul (624 shares, 24 of 24 sampled equal to İş Yatırım), 597 shares read, published 18:42. Everything else, Flip Radar included, follows with the full run.
 - Next: ABD's smc-study.py on the site's own events with turns and sweeps; Saturday's weekly price history (right_weeks, new bridges).
