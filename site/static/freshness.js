@@ -67,7 +67,8 @@
 
   // What one day's intraday bars are measured from. today: the session is of this very day (`now`), not merely the newest one.
   // base: the last official close while that is of an earlier day. Once the session's own close is the official one, the change
-  // would read 0.00% every evening and weekend: then the official close before it, from that day's official change (`change`, %).
+  // would read 0.00% every evening and weekend: then the official close before it, from that day's official change (`change`, %;
+  // on the day a dividend is paid that is the close less the dividend: BORSK 2026-12-25, 4.52 after a close of 4.78).
   // For a share whose last bars are older, the last bar of the session before (`prev`: [time, price] or null); it is not the
   // closing auction's price (31 December: more than 0.1 points off at 343 of 625 shares). from: 'close' | 'before' | 'bar'.
   function sessionBase(day, priceDate, px, change, prev, now) {

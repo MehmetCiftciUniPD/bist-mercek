@@ -1501,7 +1501,7 @@ Contract: valid · `foreign-ratios@1` · validation `passed` · as of 2026-12-31
   - `at`: string
   - `sourceLatest`: string
 
-## `foreks-reports.json` (1,317 KB)
+## `foreks-reports.json` (1,307 KB)
 
 Contract: valid · `foreks-reports@1` · validation `passed` · as of 2026-12-31
 
@@ -1519,7 +1519,7 @@ Contract: valid · `foreks-reports@1` · validation `passed` · as of 2026-12-31
 - `fetchedAt`: string
 - `source`: string
 - `items`: object
-  - `<key>` × 2637 (e.g. `6b0ff546481226210e9bdfc1`): object
+  - `<key>` × 2614 (e.g. `6b10ef6cc54a0501103e7d7e`): object
     - `title`: string
     - `broker`: string
     - `date`: string
@@ -1932,7 +1932,7 @@ Contract: not yet (see `research/contract.py`)
     - `models`: array<string>
     - `horizons`: array<object>
 - `skipped`: object
-  - `<key>` × 322 (e.g. `LILAK.US`): string
+  - `<key>` × 321 (e.g. `LILAK.US`): string
 - `companies`: object
   - `<key>` × 1650 (e.g. `A`): object
     - `m`: string
@@ -2139,7 +2139,7 @@ Contract: valid · `price-history@1` · validation `passed` · as of 2026-12-25
 
 ## `price-scale.json` (89 KB)
 
-Contract: valid · `price-scale@3` · validation `passed` · as of 2026-12-31
+Contract: valid · `price-scale@3` · validation `partial` · as of 2026-12-31
 
 - `schemaVersion`: number
 - `market`: string
@@ -2411,7 +2411,7 @@ Contract: valid in sidecar `risk-flags.meta.json` · `risk-flags@1` · validatio
 
 ## `run-plan.json` (1 KB)
 
-Contract: valid · `run-plan@1` · validation `not_validated` · as of 2027-01-01T09:56+00:00
+Contract: valid · `run-plan@1` · validation `not_validated` · as of 2027-01-01T16:54+00:00
 
 - `schemaVersion`: number
 - `market`: string
@@ -2679,12 +2679,13 @@ Contract: valid · `smc@2` · validation `passed` · as of 2026-12-31
 - `swing`: number
 - `new`: number
 - `companies`: object
-  - `<key>` × 597 (e.g. `A1CAP`): object
+  - `<key>` × 605 (e.g. `A1CAP`): object
     - `trend`: number
     - `zone`: string
     - `last`: object
 - `gaps`: object
-  - `<key>` × 10 (e.g. `BANVT`): string
+  - `DUNYH`: string
+  - `TERA`: string
 
 ## `spk-actions.json` (82 KB)
 
@@ -2779,12 +2780,12 @@ Contract: valid · `statement-registry@1` · validation `passed` · as of 2026-1
     - `period`: string
     - `rule`: string
 
-## `statement-updates.json` (23 KB)
+## `statement-updates.json` (24 KB)
 
 Contract: valid · `statement-update@1` · validation `passed` · as of 2027-01-01
 
 - `entries`: array<object>
-  - item (84 items):
+  - item (87 items):
     - `code`: string
     - `period`: string
     - `at`: string

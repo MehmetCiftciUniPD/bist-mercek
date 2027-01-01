@@ -183,6 +183,48 @@ def keep_returns(companies, previous, day):
     return kept
 
 
+def official_return(series, field, day):
+    """One of the table's returns (%) from the share's own official closes, adjusted for splits and dividends as the table's are.
+    Measured from the last close on or before 7 and 30 calendar days earlier, the session before, and the end of last year
+    (19 sessions of December 2026: the median share agrees to the second decimal). None without a close on `day`."""
+    end = (datetime.fromisoformat(day).date() - isyatirim.EPOCH).days
+    if not series or series['d'][-1] != end:
+        return None
+    first = (datetime(int(day[:4]) - 1, 12, 31).date() - isyatirim.EPOCH).days
+    limit = {'return': end - 1, 'weekReturn': end - 7, 'monthReturn': end - 30, 'ytdReturn': first}[field]
+    before = [a for d, a in zip(series['d'], series['a']) if d <= limit and a]
+    return round((series['a'][-1] / before[-1] - 1) * 100, 2) if before and series['a'][-1] else None
+
+
+def unit_returns(companies, day, previous=None, history=None):
+    """The table prints 1.0 for the daily and weekly return of every share whose earlier close was exactly 1.00 TL
+    (PEKGY 2026-12-18: +1.0, really -10%; 17 such figures in 19 sessions). Each return that is exactly 1.0 is measured on the
+    official daily closes; one that cannot be read keeps the last run's figure for the same close, else it is left empty.
+    Gives [(code, field, new value)] of the figures changed."""
+    history = history or (lambda code, a, b: isyatirim.history(code, a, b, cache={}))
+    end = datetime.fromisoformat(day).date()
+    old = {c['code']: c for c in previous.get('companies', [])} if previous and previous.get('date') == day else {}
+    changed = []
+    for c in companies:
+        fields = [k for k in RETURNS if c.get(k) == 1.0]
+        if not fields or not c.get('price'):
+            continue
+        try:
+            series = history(c['code'], datetime(end.year - 1, 12, 15).date(), end)
+        except Exception as error:
+            print(f"{c['code']}: resmî seri okunamadı ({error})", file=sys.stderr)
+            series = None
+        was = old.get(c['code'], {})
+        for k in fields:
+            value = official_return(series, k, day)
+            if value is None and was.get('price') == c['price']:
+                value = was.get(k)
+            if value != 1.0:
+                c[k] = value
+                changed.append((c['code'], k, value))
+    return changed
+
+
 GOLD = 'https://query1.finance.yahoo.com/v8/finance/chart/GC=F?range=2y&interval=1d'
 
 
@@ -239,6 +281,8 @@ def main():
     if day != last_close(now):
         print(f'Fiyatlar önceki çekimle aynı: yeni seans yok (tatil ya da kaynak henüz güncellenmedi), tarih {day} kalıyor.')
     kept = keep_returns(companies, previous, day) if returns_missing(companies) else 0
+    for code, field, value in unit_returns(companies, day, previous):
+        print(f'{code}: {field} tabloda 1,0; resmî kapanışlardan {value}')
     partial = returns_missing(companies)
     with_returns = sum(1 for c in priced if c.get('weekReturn') is not None)
     if kept:

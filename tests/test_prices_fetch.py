@@ -151,3 +151,41 @@ def test_health_reports_missing_returns(research):
     h = research('health')
     assert h.returns_gap(shares()) is None
     assert '0/20 hissede' in h.returns_gap(shares(week=None))
+
+
+def daily(pr, closes, adjusted=None):
+    """A series of official closes {day: raw close}."""
+    days = [(datetime.fromisoformat(d).date() - pr.isyatirim.EPOCH).days for d in closes]
+    return {'d': days, 'c': list(closes.values()), 'a': adjusted or list(closes.values())}
+
+
+def test_a_return_of_exactly_one_is_measured_on_the_official_closes(research):
+    # PEKGY 2026-12-18: the table said +1.0% after a close of 1.00; the share had fallen from 1.00 to 0.90.
+    pr, day, asked = research('prices'), '2026-12-18', []
+    closes = daily(pr, {'2025-12-31': 2.0, '2026-11-18': 1.2, '2026-12-11': 1.0, '2026-12-17': 1.0, '2026-12-18': 0.9})
+    row = lambda code, **k: {'code': code, 'price': 0.9, 'return': -3.0, 'weekReturn': 4.0, 'monthReturn': -25.0, 'ytdReturn': -55.0, **k}
+    rows = [row('PEKGY', **{'return': 1.0, 'weekReturn': 1.0}), row('OTHER')]
+    read = lambda code, a, b: asked.append(code) or closes
+    assert pr.unit_returns(rows, day, history=read) == [('PEKGY', 'return', -10.0), ('PEKGY', 'weekReturn', -10.0)]
+    assert asked == ['PEKGY'] and rows[0]['monthReturn'] == -25.0 and rows[1] == row('OTHER')
+    assert pr.official_return(closes, 'monthReturn', day) == -25.0 and pr.official_return(closes, 'ytdReturn', day) == -55.0
+    # A dividend is counted: the adjusted closes are used.
+    assert pr.official_return(daily(pr, {'2026-12-17': 1.0, '2026-12-18': 0.95}, [0.9, 0.95]), 'return', day) == 5.56
+
+
+def test_a_return_that_cannot_be_measured_is_left_empty(research):
+    pr, day = research('prices'), '2026-12-18'
+    def down(*_):
+        raise OSError('no answer')
+    row = lambda value: {'code': 'PEKGY', 'price': 0.9, 'return': value}
+    rows = [row(1.0)]
+    assert pr.unit_returns(rows, day, history=down) == [('PEKGY', 'return', None)] and rows[0]['return'] is None
+    rows = [row(1.0)]                                                                     # the day's close is not in the series yet
+    assert pr.unit_returns(rows, day, history=lambda *_: daily(pr, {'2026-12-17': 1.0})) and rows[0]['return'] is None
+    before = {'date': day, 'companies': [row(-10.0)]}                                     # the run before had measured this close
+    rows = [row(1.0)]
+    assert pr.unit_returns(rows, day, before, down) and rows[0]['return'] == -10.0
+    rows = [row(1.0)]
+    assert pr.unit_returns(rows, day, {**before, 'date': '2026-12-17'}, down) and rows[0]['return'] is None
+    rows = [row(1.0)]                                                                     # a real +1%
+    assert pr.unit_returns(rows, day, history=lambda *_: daily(pr, {'2026-12-17': 2.0, '2026-12-18': 2.02})) == [] and rows[0]['return'] == 1.0

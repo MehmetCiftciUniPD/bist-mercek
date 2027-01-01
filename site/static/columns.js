@@ -9,9 +9,10 @@
     s: ['Sektör', 'KAP sektörü'],
     px: ['Fiyat', 'Gecikmeli fiyat ya da son kapanış'],
     chg: ['Günlük', 'Son kapanışa göre değişim'],
-    wk: ['1 hafta', 'Son 5 işlem günü, %'],
-    mo: ['1 ay', 'Son 21 işlem günü, %'],
-    ytd: ['Yılbaşı', 'Yılbaşından beri, %'],
+    // The official table's windows: 7 and 30 calendar days back, dividends counted (measured on 19 sessions of December 2026).
+    wk: ['1 hafta', 'Son 7 gün, temettü dahil, %'],
+    mo: ['1 ay', 'Son 30 gün, temettü dahil, %'],
+    ytd: ['Yılbaşı', 'Yılbaşından beri, temettü dahil, %'],
     tl1: ['1 yıl (TL)', '1 yıllık fiyat değişimi, TL'],
     usd: ['1 yıl ($)', '1 yıllık fiyat değişimi, dolar bazında'],
     rel: ['1 yıl XU100', "1 yıllık değişim, BIST 100'e göre"],

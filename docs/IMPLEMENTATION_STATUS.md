@@ -2111,3 +2111,8 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Next: Saturday's weekly price history; December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.
 - Released 20270101-152615 (BIST) and 20270101-153159 (ABD, same label fix); undo with `bash research/rollback.sh <stamp>` in that repository.
 - Released again 20270101-153558: the column picker, drawn before the data, kept the old label.
+
+## Round 2027-01-01 18:21 UTC (scheduled)
+- Health: no failed run in either repository; the holiday's close run ended in time.
+- Done: returns of exactly 1.0 measured on official closes, return columns name their windows and dividends; Saturday's price history and the December CPI rehearsed (HANDOVER).
+- Next: see Saturday's run confirm the rehearsal; December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.

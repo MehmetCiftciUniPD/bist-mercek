@@ -2,6 +2,15 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-01 (round, 18:21 UTC) · Claude Code · A daily return of "1.0" after a close of 1.00 TL
+- İş Yatırım's table prints exactly 1.0 as the daily and weekly return of a share whose earlier close was 1.00 TL (PEKGY 2026-12-18: +1.0, really -10%; AGROT, KZBGY, DERHL, OSTIM: 17 wrong figures in
+  19 sessions). It went into the list, the day's losers and the breadth. `prices.unit_returns` measures every return that is exactly 1.0 on the share's official closes (`official_return`);
+  one that cannot be read keeps the last run's figure for the same close, else stays empty.
+- The table's windows, measured on 19 sessions: last close on or before 7 and 30 calendar days earlier, dividends counted. The columns said 5 and 21 sessions and nothing of dividends; corrected.
+  On the day a dividend is paid the intraday chart's "previous close" is the close less the dividend: said there.
+- Saturday's weekly price history rehearsed in a copy: 605 series, only KONTR, KCAER and DMSAS change before their bonus issues, each now equal to the official weekly move (KCAER 2024-11-29 +4.3%, was -9.8%).
+  The December CPI rehearsed with a made-up figure: score cards do not move, the valuation tab goes to 12.2026.
+
 ## 2027-01-01 (round, 15:21 UTC) · Claude Code · "Since the start of the year" on 1 January
 - Until the first close of a new year the year-to-date figures are last year's, under a label that names the new one. `Freshness.pastYear` (freshness.js) tells it; `nameYtd` in page.html then
   writes "2026 yılı" / "2026 getirisi" in the list, the company file, the sector table and the map. The figures do not change; the usual label returns with the first close.
