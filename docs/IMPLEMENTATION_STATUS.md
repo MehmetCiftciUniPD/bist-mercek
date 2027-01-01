@@ -2116,3 +2116,4 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Health: no failed run in either repository; the holiday's close run ended in time.
 - Done: returns of exactly 1.0 measured on official closes, return columns name their windows and dividends; Saturday's price history and the December CPI rehearsed (HANDOVER).
 - Next: see Saturday's run confirm the rehearsal; December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.
+- Released 20270101-183658; undo `bash research/rollback.sh 20270101-183658`.
