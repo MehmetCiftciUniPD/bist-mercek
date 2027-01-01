@@ -3854,7 +3854,6 @@ const volFmt = v => v >= 1e6 ? N1.format(v / 1e6) + ' mn' : v >= 1e3 ? N0.format
 function sessionBars(r) {
   const x = LIVE_PX?.prices?.[r.c];
   if (!x?.s || x.s.length < 2 || !has(r.px)) return null;
-  const today = IST_DAY.format(new Date(x.t * 1000));
   const info = LIVE_PX?.bars?.[r.c];
   // live.json (live@2): `count` is how many bars of the flat list belong to the session day — they are the last
   // ones; the bars before them are the earlier sessions.
@@ -3862,17 +3861,14 @@ function sessionBars(r) {
   const k = x.s.length - info.count;
   const bars = info.count >= 2 ? x.s.slice(k) : x.s;
   const prev = k > 0 ? x.s[k - 1] : null;                         // last bar of the session before
-  const base = info.day < today ? (prev ? prev[1] : null) : r.px;
-  return { day: info.day, bars, prev, base };
+  return { day: info.day, bars, prev, ...Freshness.sessionBase(info.day, DATA.meta.priceDate, r.px, r.rt, prev, Date.now()) };
 }
 // One session's 5-minute bars from live.json (Yahoo's intraday series, about 15 minutes delayed like the quote).
-// The dashed line is the reference the change is measured from: the last official close for today (r.px), the
-// previous session's last bar for an earlier day.
+// The dashed line is the reference the change is measured from: the last official close (r.px) while that is of an earlier
+// day, else the close before this session (Freshness.sessionBase).
 function drawIntraday(sess, r, spans, alarms) {
   const box = $('priceBox'); if (!box) return;
-  const { bars, base, prev } = sess;
-  const today = IST_DAY.format(new Date(LIVE_PX.prices[r.c].t * 1000));
-  const isToday = sess.day === today;
+  const { bars, base, prev, today: isToday } = sess;
   const W = Math.max(300, Math.min(640, $('priceBox').clientWidth || 640)), H = 200, L = 52, R = 10, T = 10, B = 22;
   const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3, 5);
   const m0 = Math.min(9 * 60 + 45, ...bars.map(b => toMin(b[0]))), m1 = Math.max(18 * 60 + 10, ...bars.map(b => toMin(b[0])));
@@ -3886,12 +3882,12 @@ function drawIntraday(sess, r, spans, alarms) {
   let ticks = '';
   for (const v of [hi, (hi + lo) / 2, lo]) ticks += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"></line><text x="${L - 6}" y="${y(v) + 3.5}" text-anchor="end">${N2.format(v)}</text>`;
   for (const m of [10 * 60, 12 * 60, 14 * 60, 16 * 60, 18 * 60]) ticks += `<text x="${x(m)}" y="${H - 6}" text-anchor="middle">${String(m / 60).padStart(2, '0')}:00</text>`;
-  if (base) ticks += `<line x1="${L}" x2="${W - R}" y1="${y(base)}" y2="${y(base)}" stroke="var(--muted)" stroke-dasharray="4 4"></line><text x="${W - R - 4}" y="${y(base) - 4}" text-anchor="end" style="fill:var(--muted)">${isToday ? 'kapanış' : 'önceki'} ${N2.format(base)}</text>`;
+  if (base) ticks += `<line x1="${L}" x2="${W - R}" y1="${y(base)}" y2="${y(base)}" stroke="var(--muted)" stroke-dasharray="4 4"></line><text x="${W - R - 4}" y="${y(base) - 4}" text-anchor="end" style="fill:var(--muted)">${sess.from === 'close' ? 'kapanış' : 'önceki'} ${N2.format(base)}</text>`;
   for (const a of al) ticks += `<line x1="${L}" x2="${W - R}" y1="${y(a.p)}" y2="${y(a.p)}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="5 4"></line><text x="${W - R - 4}" y="${y(a.p) - 4}" text-anchor="end" style="fill:var(--accent)">Alarm ${N2.format(a.p)}</text>`;
   const seg = (spans ? `<div class="seg" role="group" aria-label="Grafik aralığı">${spans.map(([k, t]) => `<button type="button" data-span="${k}" aria-pressed="${k === 'g'}">${t}</button>`).join('')}</div> ` : '');
   const last = cs[n - 1], first = base ? (cs[0] / base - 1) * 100 : null, chg = base ? (last / base - 1) * 100 : null;
   const dayLabel = isToday ? 'Bugün' : sess.day.split('-').reverse().join('.');
-  box.innerHTML = `<h3>Fiyat, seans içi · ${dayLabel}</h3>${seg}<div class="price ${dirCls(has(chg) ? chg : last - cs[0])}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Seans içi 5 dakikalık fiyat grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(m1)},${H - B}L${x(m0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${isToday ? 'Bugünün seansı' : esc(dayLabel) + ' seansı'}, 5 dakikalık barlar (${n} bar, ${esc(bars[0][0])}–${esc(bars[n - 1][0])}); Yahoo'nun intraday verisi, yaklaşık 15 dakika gecikmeli. Kesikli çizgi ${isToday ? 'son kapanış' : 'önceki seansın son fiyatı'} ${base ? N2.format(base) + ' TL' : '—'}; son bar ${N2.format(last)} TL${has(chg) ? ` (<span class="num ${chg >= 0 ? 'up' : 'down'}">${sPct(chg, 2)}</span>${has(first) ? `, açılışta ${sPct(first, 2)}` : ''})` : ''}.${al.length ? ` Kesikli mavi ${al.length > 1 ? 'çizgiler' : 'çizgi'} bu tarayıcıda kurduğunuz fiyat ${al.length > 1 ? 'alarmlarıdır' : 'alarmıdır'}.` : ''}${away ? ` ${away} alarm grafiğin aralığından uzak olduğu için çizilmedi.` : ''} Sayfayı yenileyin: fiyat dosyası günde birkaç kez güncellenir.</p>`;
+  box.innerHTML = `<h3>Fiyat, seans içi · ${dayLabel}</h3>${seg}<div class="price ${dirCls(has(chg) ? chg : last - cs[0])}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Seans içi 5 dakikalık fiyat grafiği">${ticks}<path class="area" d="M${pts[0]}L${pts.join('L')}L${x(m1)},${H - B}L${x(m0)},${H - B}Z"></path><path class="line" d="M${pts.join('L')}"></path><line class="cross" y1="${T}" y2="${H - B}" hidden></line><circle class="dot" r="4.5" hidden></circle></svg></div><p class="note">${isToday ? 'Bugünün seansı' : esc(dayLabel) + ' seansı'}, 5 dakikalık barlar (${n} bar, ${esc(bars[0][0])}–${esc(bars[n - 1][0])}); Yahoo'nun intraday verisi, yaklaşık 15 dakika gecikmeli. Kesikli çizgi ${{ close: 'son kapanış', before: 'önceki kapanış', bar: 'önceki seansın son fiyatı' }[sess.from]} ${base ? N2.format(base) + ' TL' : '—'}; son bar ${N2.format(last)} TL${has(chg) ? ` (<span class="num ${chg >= 0 ? 'up' : 'down'}">${sPct(chg, 2)}</span>${has(first) ? `, açılışta ${sPct(first, 2)}` : ''})` : ''}.${al.length ? ` Kesikli mavi ${al.length > 1 ? 'çizgiler' : 'çizgi'} bu tarayıcıda kurduğunuz fiyat ${al.length > 1 ? 'alarmlarıdır' : 'alarmıdır'}.` : ''}${away ? ` ${away} alarm grafiğin aralığından uzak olduğu için çizilmedi.` : ''} Sayfayı yenileyin: fiyat dosyası günde birkaç kez güncellenir.</p>`;
   const wrap = box.querySelector('.price'), svg = wrap.querySelector('svg'), cross = svg.querySelector('.cross'), dot = svg.querySelector('.dot');
   let tipEl = null;
   const hide = () => { cross.setAttribute('hidden', ''); dot.setAttribute('hidden', ''); tipEl?.remove(); tipEl = null; };

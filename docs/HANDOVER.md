@@ -2,6 +2,13 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-01 (round, 12:21 UTC) · Claude Code · The turn of the year
+- `spk-bulletins.py` read only "2026-…" bulletins from the 2026 page: nothing of 2027 would have come in. It now reads each year's page from the newest stored bulletin's year on
+  (SPK makes a year's page with its first bulletin; until then the address answers 200 with a "not found" page).
+- The intraday price chart took the newest session for "today" and measured it from its own close: every evening, weekend and holiday it said "Bugün" and +0.00%.
+  `Freshness.sessionBase` (freshness.js): the date decides the word, and a finished session is measured from the official close before it (624 of 624 shares equal the official change).
+- `close_run.py` no longer waits for a close on the national holidays. Checked and fine: holiday lists of both sites, the other readers' dates, CPI start, both pages with the clock on 1 and 4 January.
+
 ## 2027-01-01 (round, 09:21 UTC) · Claude Code · The year-end rehearsed
 - A made-up 2026/12 report for 581 companies (half on KAP only, half also in the table, December CPI added) was run through `statement_basis.build`, the score card, the validation and the site build.
   Figures of every older period, modes, growth and twelve-month profits came out as they should. Found and fixed:

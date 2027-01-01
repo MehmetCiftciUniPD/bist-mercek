@@ -36,6 +36,7 @@ def test_due_only_on_a_weekday_evening_not_read_yet():
     assert cr.due(at(12, 51), {'date': '2026-12-29'})          # the noon run has just ended: this one waits for the close
     assert not cr.due(at(10, 59), {'date': '2026-12-29'}) and not cr.due(at(20, 0), {'date': '2026-12-29'})
     assert not cr.due(at(18, 40, day=27), {'date': '2026-12-25'})   # Sunday
+    assert not cr.due(at(17, 0).replace(year=2027, month=1, day=1), {'date': '2026-12-31'})      # Friday, New Year's Day
 
 
 def test_two_jobs_share_the_wait_and_neither_reaches_six_hours():

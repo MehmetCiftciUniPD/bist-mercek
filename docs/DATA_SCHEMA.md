@@ -1501,7 +1501,7 @@ Contract: valid · `foreign-ratios@1` · validation `passed` · as of 2026-12-31
   - `at`: string
   - `sourceLatest`: string
 
-## `foreks-reports.json` (1,352 KB)
+## `foreks-reports.json` (1,317 KB)
 
 Contract: valid · `foreks-reports@1` · validation `passed` · as of 2026-12-31
 
@@ -1519,7 +1519,7 @@ Contract: valid · `foreks-reports@1` · validation `passed` · as of 2026-12-31
 - `fetchedAt`: string
 - `source`: string
 - `items`: object
-  - `<key>` × 2718 (e.g. `6b0fa9df95131d72027e7459`): object
+  - `<key>` × 2637 (e.g. `6b0ff546481226210e9bdfc1`): object
     - `title`: string
     - `broker`: string
     - `date`: string
@@ -1691,7 +1691,7 @@ Contract: valid · `insider-trades@2` · validation `passed` · as of 2026-12-31
     - `offExchange`: bool
     - `priceRange`: array<number>
 
-## `kap-statements.json` (1,744 KB)
+## `kap-statements.json` (1,745 KB)
 
 Contract: valid · `kap-statements@1` · validation `passed` · as of 2027-01-01
 
@@ -1713,7 +1713,7 @@ Contract: valid · `kap-statements@1` · validation `passed` · as of 2027-01-01
 - `notice`: string
 - `fields`: array<string>
 - `companies`: object
-  - `<key>` × 576 (e.g. `A1CAP`): object
+  - `<key>` × 577 (e.g. `A1CAP`): object
     - `periods`: object
 - `unreadable`: object
 
@@ -1785,10 +1785,10 @@ Contract: valid · `liquidity@1` · validation `passed` · as of 2026-12-31
 - `limitations`: array<string>
 - `source`: string
 - `unit`: string
-- `rejected`: array<empty>
-- `officialClose`: array<string>
+- `rejected`: array<string>
+- `officialClose`: array<empty>
 - `companies`: object
-  - `<key>` × 628 (e.g. `A1CAP`): object
+  - `<key>` × 627 (e.g. `A1CAP`): object
     - `adv20`: number
     - `adv60`: number
     - `amihud`: number
@@ -2099,7 +2099,7 @@ Contract: valid · `price-checks@6` · validation `passed` · as of 2026-12-31
 - `limit`: number
 - `rule`: string
 - `companies`: object
-  - `<key>` × 406 (e.g. `ACSEL`): object
+  - `<key>` × 405 (e.g. `ACSEL`): object
     - `since`: null
     - `moves`: array<object>
 
@@ -2411,7 +2411,7 @@ Contract: valid in sidecar `risk-flags.meta.json` · `risk-flags@1` · validatio
 
 ## `run-plan.json` (1 KB)
 
-Contract: valid · `run-plan@1` · validation `not_validated` · as of 2027-01-01T04:03+00:00
+Contract: valid · `run-plan@1` · validation `not_validated` · as of 2027-01-01T09:56+00:00
 
 - `schemaVersion`: number
 - `market`: string
@@ -2784,7 +2784,7 @@ Contract: valid · `statement-registry@1` · validation `passed` · as of 2026-1
 Contract: valid · `statement-update@1` · validation `passed` · as of 2027-01-01
 
 - `entries`: array<object>
-  - item (81 items):
+  - item (84 items):
     - `code`: string
     - `period`: string
     - `at`: string

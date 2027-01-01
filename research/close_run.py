@@ -32,6 +32,7 @@ import smc_due
 DATA = Path(__file__).resolve().parents[1] / 'data'
 ISTANBUL = timezone(timedelta(hours=3))
 OPEN_FROM, HALFWAY, FROM, UNCHECKED, GIVE_UP = clock(11, 0), clock(16, 0), clock(18, 32), clock(18, 45), clock(19, 50)   # Istanbul
+HOLIDAYS = {(1, 1), (4, 23), (5, 1), (5, 19), (7, 15), (8, 30), (10, 29)}   # no session by law (as freshness.js); the bayrams are found at the source
 CLOSED = clock(18, 0)   # the last trades are stamped 18:00-18:10 (closing auction, then trades at the closing price)
 EVERY = 150        # seconds between two questions
 SHARES = 0.8       # of the shares must carry a price of today, and of those SETTLED one stamped after CLOSED
@@ -51,8 +52,8 @@ def market(data=DATA):
 
 
 def due(now, summary):
-    """True on a weekday from OPEN_FROM to GIVE_UP when the Smart Money reading is not of today yet."""
-    return now.weekday() < 5 and OPEN_FROM <= now.time() < GIVE_UP and (summary or {}).get('date') != now.date().isoformat()
+    """True on a weekday that is no national holiday, from OPEN_FROM to GIVE_UP when the Smart Money reading is not of today yet."""
+    return now.weekday() < 5 and (now.month, now.day) not in HOLIDAYS and OPEN_FROM <= now.time() < GIVE_UP and (summary or {}).get('date') != now.date().isoformat()
 
 
 def quotes(codes, read=live.fetch, sleep=time.sleep):

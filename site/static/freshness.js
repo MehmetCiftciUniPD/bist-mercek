@@ -65,7 +65,25 @@
     return days.length ? days[days.length - 1] : null;
   }
 
-  const api = { missedClose, lastWeekdayClose, halfDay, istDay };
+  // What one day's intraday bars are measured from. today: the session is of this very day (`now`), not merely the newest one.
+  // base: the last official close while that is of an earlier day. Once the session's own close is the official one, the change
+  // would read 0.00% every evening and weekend: then the official close before it, from that day's official change (`change`, %).
+  // For a share whose last bars are older, the last bar of the session before (`prev`: [time, price] or null); it is not the
+  // closing auction's price (31 December: more than 0.1 points off at 343 of 625 shares). from: 'close' | 'before' | 'bar'.
+  function sessionBase(day, priceDate, px, change, prev, now) {
+    const fin = Number.isFinite, today = day === istDay(now);
+    if (priceDate && day > priceDate) return { today, from: 'close', base: fin(px) ? px : null };
+    if (day === priceDate && fin(px) && fin(change) && change > -100) return { today, from: 'before', base: onTick(px / (1 + change / 100)) };
+    return { today, from: 'bar', base: prev && fin(prev[1]) ? prev[1] : null };
+  }
+  // Borsa İstanbul's price steps; they undo the two decimals of the published change.
+  const TICKS = [[20, 0.01], [50, 0.02], [100, 0.05], [250, 0.1], [500, 0.25], [1000, 0.5], [2500, 1], [Infinity, 2.5]];
+  function onTick(price) {
+    const step = TICKS.find(([below]) => price < below)[1];
+    return Math.round(Math.round(price / step) * step * 100) / 100;
+  }
+
+  const api = { sessionBase, missedClose, lastWeekdayClose, halfDay, istDay };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Freshness = api;
 })(typeof window !== 'undefined' ? window : globalThis);

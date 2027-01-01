@@ -2098,3 +2098,8 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Done: a rehearsal of the 2026/12 reports for 581 companies; scope rule, 2026/9 summary box and the AI check fixed (HANDOVER).
 - Next: Saturday's weekly price history; December CPI around 4–5 January; watch the first 2026/12 bank report.
 - Released 20270101-092854; undo `bash research/rollback.sh 20270101-092854`.
+
+## Round 2027-01-01 12:21 UTC (scheduled)
+- Health: the noon run published, 40/40.
+- Done: turn of the year (SPK bulletins of 2027, intraday chart's day and change, no waiting on holidays; HANDOVER).
+- Next: Saturday's weekly price history; the first 2027 SPK bulletin (about 7 January); December CPI around 4–5 January; the first 2026/12 bank report.

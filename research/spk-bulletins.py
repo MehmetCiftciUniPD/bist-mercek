@@ -1,6 +1,6 @@
 """SPK weekly bulletins: criminal complaints, trading bans and fines per share.
 
-Reads the 2026 bulletin PDFs listed on spk.gov.tr, takes the section
+Reads the bulletin PDFs listed on spk.gov.tr (one page per year; from the year of the newest stored bulletin on), takes the section
 "SUÇ DUYURUSU, İDARİ PARA CEZASI İLE DİĞER YAPTIRIM VE TEDBİRLER", and for each
 paragraph that names a listed share code in parentheses records the action
 type (suç duyurusu / işlem yasağı / idari para cezası), the number of persons
@@ -14,6 +14,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from datetime import datetime
@@ -23,7 +24,8 @@ import contract
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 OUT = DATA / 'spk-actions.json'
-INDEX = 'https://spk.gov.tr/spk-bultenleri/2026-yili-spk-bultenleri'
+INDEX = 'https://spk.gov.tr/spk-bultenleri/{}-yili-spk-bultenleri'
+FIRST_YEAR = 2026
 CACHE = Path('/tmp/mercek-spk')
 TYPES = [(r'suç\s+duyuru', 'suç duyurusu'), (r'işlem\s+yasağ', 'işlem yasağı'), (r'idari\s+para\s+ceza', 'idari para cezası')]
 
@@ -39,16 +41,37 @@ def get(url):
             time.sleep(3)
 
 
-def bulletins():
+def order(name):
+    """(year, number) of '2026-94'."""
+    year, number = name.split('-')
+    return int(year), int(number)
+
+
+def bulletins(done=(), today=None, read=get):
+    """{name: PDF address} of the years still open. SPK makes a year's page with its first bulletin; before that the address shows
+    the site's "not found" page (answered as 200), which lists nothing."""
+    first = max((order(n)[0] for n in done), default=FIRST_YEAR)
     links = {}
-    for page in range(1, 6):
-        html = get(INDEX + (f'?s={page}' if page > 1 else '')).decode('utf-8', 'replace')
-        found = re.findall(r'href="(https://spk\.gov\.tr/data/[0-9a-f]+/(2026-\d+)\.pdf)"', html)
-        if not found:
-            break
-        for url, name in found:
-            links[name] = url
+    for year in range(first, (today or datetime.now()).year + 1):
+        for page in range(1, 12):
+            try:
+                html = read(INDEX.format(year) + (f'?s={page}' if page > 1 else '')).decode('utf-8', 'replace')
+            except HTTPError as e:
+                if e.code == 404 and year > first:
+                    break
+                raise
+            found = [(url, name) for url, name in re.findall(r'href="(https://spk\.gov\.tr/data/[0-9a-f]+/(20\d\d-\d+)\.pdf)"', html)
+                     if order(name)[0] == year and name not in links]
+            if not found:
+                break
+            links.update((name, url) for url, name in found)
     return links
+
+
+def issued(name, text):
+    """The bulletin's own date: the first one of its year on the first page."""
+    found = re.search(rf'(\d{{2}})[./](\d{{2}})[./]({order(name)[0]})', text[:3000])
+    return f'{found[3]}-{found[2]}-{found[1]}' if found else None
 
 
 def section(text):
@@ -67,7 +90,7 @@ def main():
     known = {c for i in json.loads((DATA / 'kap-universe.json').read_text())['companies'] for c in i['codes']}
     old = json.loads(OUT.read_text()) if OUT.exists() else {'bulletins': {}, 'actions': []}
     done, actions = old['bulletins'], old['actions']
-    for name, url in sorted(bulletins().items(), key=lambda kv: int(kv[0].split('-')[1])):
+    for name, url in sorted(bulletins(done).items(), key=lambda kv: order(kv[0])):
         if name in done:
             continue
         pdf = CACHE / f'{name}.pdf'
@@ -75,8 +98,7 @@ def main():
             pdf.write_bytes(get(url))
         text = subprocess.run(['pdftotext', '-layout', str(pdf), '-'], capture_output=True, text=True).stdout
         text = re.sub(r'MERKEZ Eskişehir Yolu[^\n]*\n[^\n]*İSTANBUL TEMSİLCİLİĞİ[^\n]*\n?', '', text)
-        date = re.search(r'(\d{2})[./](\d{2})[./](2026)', text[:3000])
-        day = f'{date[3]}-{date[2]}-{date[1]}' if date else None
+        day = issued(name, text)
         part = section(text)
         # Paragraphs start with an indented sentence naming the share; tables follow.
         current = 'diğer'
@@ -99,7 +121,7 @@ def main():
                                 'ban': ban.group(0) if ban else None, 'text': flat[:400], 'url': url})
         done[name] = day
     meta = contract.envelope('BIST', as_of=datetime.now().date(), sources=['SPK haftalık bültenleri'], coverage={'bulletins': len(done), 'actions': len(actions)}, validation='passed', methodology='spk-actions@1', limitations=['Bülten metninden okunur; şirket kodu eşleşmeyen kayıtlar dışarıda kalır.'])
-    OUT.write_text(json.dumps({**meta, 'source': INDEX, 'bulletins': done, 'actions': actions}, ensure_ascii=False, indent=1) + '\n')
+    OUT.write_text(json.dumps({**meta, 'source': INDEX.format(max((order(n)[0] for n in done), default=FIRST_YEAR)), 'bulletins': done, 'actions': actions}, ensure_ascii=False, indent=1) + '\n')
     print(f'{len(done)} bülten · {len(actions)} kayıt · {len({a["code"] for a in actions})} hisse')
 
 

@@ -51,3 +51,16 @@ eq(F.lastWeekdayClose(at('2027-05-19T20:00:00+03:00')), '2027-05-14');   // Frid
 eq(F.lastWeekdayClose(at('2027-05-19T20:00:00+03:00')), '2027-05-14');
 // 2026 Ramazan 20-22 Mar: 20 Mar 2026 is a Friday, so Thursday's close is the latest.
 eq(F.lastWeekdayClose(at('2026-03-22T20:00:00+03:00')), '2026-03-19');
+
+// One day's bars: the newest session is not always today's, and its own close is not what its change is measured from.
+{
+  const at = s => Date.parse(s), prev = ['18:05', 342.75];      // THYAO 2026-12-31: closed at 344 after 343, last bar of the 30th 342.75
+  const base = (day, priceDate, now, p = prev, change = 0.29) => F.sessionBase(day, priceDate, 344, change, p, at(now));
+  assert.deepEqual(base('2026-12-31', '2026-12-30', '2026-12-31T14:00:00+03:00'), { today: true, from: 'close', base: 344 });   // in the session
+  assert.deepEqual(base('2026-12-31', '2026-12-31', '2026-12-31T21:00:00+03:00'), { today: true, from: 'before', base: 343 });  // the evening
+  assert.deepEqual(base('2026-12-31', '2026-12-31', '2027-01-01T15:00:00+03:00'), { today: false, from: 'before', base: 343 }); // the holiday after it
+  assert.deepEqual(base('2026-12-29', '2026-12-31', '2027-01-01T15:00:00+03:00'), { today: false, from: 'bar', base: 342.75 }); // not traded since
+  assert.equal(base('2026-12-31', '2026-12-31', '2027-01-01T15:00:00+03:00', null, null).base, null);
+  assert.equal(base('2027-01-04', '2026-12-31', '2027-01-04T11:00:00+03:00').base, 344);
+  assert.equal(F.sessionBase('2026-12-31', '2026-12-31', 417, 2.02, null, at('2027-01-01T15:00:00+03:00')).base, 408.75);
+}
