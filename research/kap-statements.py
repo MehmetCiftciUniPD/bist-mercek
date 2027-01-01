@@ -68,12 +68,25 @@ CASH = {
 LATER = {'rdExpense': 'ifrs-full_ResearchAndDevelopmentExpense', 'financeRevenue': 'kap-fr_RevenueFromFinanceSectorOperations'}   # income lines read since 2026-12-27; last in FIELDS, older lists are shorter
 SINCE_2027 = {'shortInvestments': 'kap-fr_CurrentFinancialInvestments'}   # balance sheet line read since 2027-01-01 (equal to the table's in 14 of 14 notices)
 STATEMENTS = {'2': {**BALANCE, **SINCE_2027}, '3': {**INCOME, **LATER}, '5': CASH}   # first digit of the taxonomy role
-FIELDS = [*BALANCE, *INCOME, *CASH, *LATER, *SINCE_2027]
-STOCKS = {*BALANCE, *SINCE_2027}
+# Banks, participation banks and insurers file other tables (2027-01-01: each line equals İş Yatırım's for all 17 listed ones). A bank's
+# balance sheet has lira, currency and total for this year and the last, so the totals are the third and the sixth cell.
+LENDER = {'assets': 'ifrs-full_Assets', 'equity': 'ifrs-full_Equity', 'outside': 'ifrs-full_NoncontrollingInterests',
+          'total': 'ifrs-full_EquityAndLiabilities', 'periodEarnings': 'kap-fr_CurrentPeriodNetProfitOrLossClassifiedInEquity'}
+PROFIT = {'pretax': 'ifrs-full_ProfitLossBeforeTax', 'groupNetIncome': 'ifrs-full_ProfitLoss', 'netIncome': 'ifrs-full_ProfitLossAttributableToOwnersOfParent'}
+BANK = {**PROFIT, 'operating': 'ifrs-full_ProfitLossFromOperatingActivities', 'netFees': 'kap-fr_FeeAndCommissionIncomeOrExpenses'}
+LENDERS = {
+    'banks': ({**LENDER, 'loans': 'kap-fr_Loans', 'deposits': 'kap-fr_Deposits'}, {**BANK, 'netInterest': 'kap-fr_InterestIncomeOrExpense'}, (2, 5)),
+    'par-banks': ({**LENDER, 'loans': 'kap-fr_Loans', 'deposits': 'kap-fr_ParticipationFunds'}, {**BANK, 'netInterest': 'kap-fr_ProfitShareIncomeOrExpense'}, (2, 5)),
+    'insurance': ({**LENDER, **{f: BALANCE[f] for f in ('currentAssets', 'noncurrentAssets', 'currentLiabilities', 'noncurrentLiabilities')}},
+                  {**PROFIT, 'operating': 'kap-fr_TechnicalPartBalance'}, (0, 1)),
+}
+FIELDS = [*BALANCE, *INCOME, *CASH, *LATER, *SINCE_2027, 'loans', 'deposits', 'netInterest', 'netFees']
+STOCKS = {*BALANCE, *SINCE_2027, 'loans', 'deposits'}
 UNITS = {'TL': 1e-6, '1000TL': 1e-3, '1000000TL': 1.0}
 
 # general_role_: the common template; holding_role_: groups with a finance arm (KCHOL, SAHOL, SISE, TCELL).
-ROW = re.compile(r'<tr class="[a-z]+_role_(\d+)-row-\d+[^"]*"[^>]*>(.*?)(?=<tr class="[a-z]+_role_|$)', re.S)
+ROW = re.compile(r'<tr class="[a-z-]+_role_(\d+)-row-\d+[^"]*"[^>]*>(.*?)(?=<tr class="[a-z-]+_role_|$)', re.S)
+TEMPLATE = re.compile(r'<tr class="(par-banks|banks|insurance)_role_')
 NAME = re.compile(r'taxonomy-field-name">\s*([^<|\s]+)')
 CELL = re.compile(r'<td class="taxonomy-context-value[^"]*"[^>]*>(.*?)</td>', re.S)
 TAG = re.compile(r'<[^>]+>')
@@ -83,6 +96,35 @@ END = re.compile(r'Cari Dönem\s+(\d\d)\.(\d\d)\.(\d{4})\b(?!\s*-)')      # head
 def number(text):
     text = html.unescape(TAG.sub('', text)).strip().replace('.', '').replace(',', '.')
     return float(text) if re.fullmatch(r'-?\d+(?:\.\d+)?', text) else None
+
+
+def lender(text, template, unit):
+    """[this period's column, the comparative] of a bank's or an insurer's notice, or None when the balance sheet does not close."""
+    balance, income, totals = LENDERS[template]
+    seen = {}
+    for role, body in ROW.findall(text):
+        name = NAME.search(body)
+        cells = [number(c) for c in CELL.findall(body)] if name and role[0] in '23' else []
+        if any(c is not None for c in cells):
+            seen.setdefault((role[0], name.group(1)), cells)
+    out = []
+    for slot in (0, 1):
+        column = {}
+        for digit, fields, at in (('2', balance, totals[slot]), ('3', income, slot)):
+            for field, name in fields.items():
+                cells = seen.get((digit, name), [])
+                if at < len(cells) and cells[at] is not None:
+                    column[field] = round(cells[at] * unit, 3)
+        total, outside = column.pop('total', None), column.pop('outside', 0)
+        if not column.get('assets') or total is None or abs(total - column['assets']) > max(1, column['assets'] * 1e-6):
+            column = {}
+        elif 'equity' in column:
+            column['parentEquity'] = round(column['equity'] - outside, 3)     # İş Yatırım's total holds the outside owners too
+        for field in ('loans', 'deposits'):
+            if column.get(field) == 0:
+                del column[field]
+        out.append(column)
+    return out if out[0] and 'netIncome' in out[0] and 'equity' in out[0] else None
 
 
 def parse(raw):
@@ -95,6 +137,10 @@ def parse(raw):
     basis = re.search(r'Finansal Tablo Niteliği\s+(Konsolide(?:\s+[Oo]lmayan)?)', plain)
     if unit not in UNITS:
         return None
+    kind = 'Konsolide olmayan' if basis and 'lmayan' in basis.group(1) else 'Konsolide' if basis else None
+    if template := TEMPLATE.search(text):
+        out = lender(text, template.group(1), UNITS[unit])
+        return {'basis': kind, 'unit': unit, 'v': out[0], 'c': out[1]} if out else None
     seen = {}
     for role, body in ROW.findall(text):
         name = NAME.search(body)
@@ -130,8 +176,7 @@ def parse(raw):
     parts = [now.get(k) for k in ('currentLiabilities', 'noncurrentLiabilities', 'equity')]
     if any(p is None for p in parts) or abs(sum(parts) - now['assets']) > max(1, now['assets'] * 1e-3):
         return None   # the balance sheet must close
-    return {'basis': 'Konsolide olmayan' if basis and 'lmayan' in basis.group(1) else 'Konsolide' if basis else None,
-            'unit': unit, 'v': out[0], 'c': out[1]}
+    return {'basis': kind, 'unit': unit, 'v': out[0], 'c': out[1]}
 
 
 def period_end(raw):
@@ -172,7 +217,7 @@ def wanted(registry, universe, history, differing, undecided=()):
     by = {}
     for index, n in registry['notices'].items():
         for code in {primary.get(c) for c in n['codes']} - {None}:
-            if n.get('period') and history[code]['group'] == 'XI_29':
+            if n.get('period') and (history[code]['group'] == 'XI_29' or for_lender(n['period'], history[code])):
                 by.setdefault((code, n['period']), []).append((n['published'], index))
     ranked = []
     # A new listing has no 2025/12 notice: its latest interim report shows whether it restates.
@@ -202,6 +247,20 @@ def wanted(registry, universe, history, differing, undecided=()):
         if period in history[code]['periods']:
             ranked.append((rank, code, period, [i for _, i in sorted(notices)]))
     return [r[1:] for r in sorted(ranked)]
+
+
+def for_lender(period, company):
+    """A bank's or insurer's notice is read only where the table cannot do: a period it does not have yet, or the newest interim
+    report read without the same months a year earlier. They do not restate for inflation; the rest of the table is as filed."""
+    return ahead(period, company) or period == company['periods'][-1] and not period.endswith('/12') and year_before(period) not in company['periods']
+
+
+def same_scope(found, company, differing):
+    """The notices in the scope of the stored table: a consolidated nine months is not added to a separate year."""
+    if company['group'] == 'XI_29':
+        return found
+    scope = 'Konsolide' if company['group'] == 'UFRS_K' or differing else 'Konsolide olmayan'
+    return [r for r in found if r['basis'] == scope]
 
 
 def ahead(period, company):
@@ -357,7 +416,12 @@ def main():
                     add_later(stored, asked[:4], found)
                     later += 1
                 continue
-            record = choose(found)
+            fitting = same_scope(found, history[code], code in differing)
+            if found and not fitting and not missing:
+                print(f'{code} {period}: tablonun kapsamındaki rapor henüz yok')
+                continue
+            # A lender's corrected notice comes the same evening (ANSGR: last year's column held another period), and no back-test reads it.
+            record = choose(fitting) if history[code]['group'] == 'XI_29' else max(fitting, key=lambda r: (r['published'], r['notice']), default=None)
             if record and too_early(record, companies.get(code), period, history[code]):
                 print(f'{code} {period}: yalnızca konsolide olmayan rapor var, konsolidesi bekleniyor')
                 continue
@@ -377,7 +441,7 @@ def main():
     meta = contract.envelope('BIST', as_of=now[:10], sources=['KAP finansal rapor bildirimleri'],
                              coverage={'companies': len(companies), 'periods': total, 'unreadable': len(failed), 'waiting': len(jobs) - len(batch)},
                              validation='passed' if companies else 'failed', methodology='kap-statements@1',
-                             limitations=['Yalnızca sanayi ve ticaret şablonu (Seri XI No:29); banka ve sigortalar kapsam dışı.',
+                             limitations=['Bütün dönemler sanayi ve ticaret şablonundan (Seri XI No:29); banka ve sigortalarda yalnızca tabloda henüz olmayan ya da geçen yılı eksik olan dönem okunur.',
                                           'Aynı dönem için birden çok bildirim varsa konsolide ve ilk yayımlanan saklanır; yıl sonlarının öteki bildirimleri yanında durur (later) ve bugünkü hesaplar düzeltilmiş olanı kullanır.'])
     OUT.write_text(json.dumps({**meta, 'updatedAt': now, 'unit': 'Milyon TL', 'notice': NOTICE, 'fields': FIELDS,
                                'companies': dict(sorted(companies.items())), 'unreadable': dict(sorted(failed.items()))},

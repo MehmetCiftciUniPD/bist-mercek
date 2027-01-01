@@ -547,8 +547,7 @@ def first_filing(filed, table):
 
 
 def ahead_of_table(raw, notices):
-    """Periods a notice has and İş Yatırım's table not yet (it follows two to seven days later), newest reports of industrial
-    companies. A notice that contradicts itself waits for the table: the parent's profit beside another one in the balance
+    """Periods a notice has and İş Yatırım's table not yet (it follows two to seven days later), newest reports. A notice that contradicts itself waits for the table: the parent's profit beside another one in the balance
     sheet (TURGG's year with a nine-month income statement), or assets of another size than the last report's (a wrong unit)."""
     last = max(raw, key=key)
     before, out = raw[last].get('assets'), []
@@ -570,12 +569,14 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
     for code, record in history['companies'].items():
         raw, late = raw_columns(record), set(record.get('provenance') or {})
         notices = notice_columns(kap.get('companies', {}).get(code), fields)
-        early = ahead_of_table(raw, notices) if record['group'] == 'XI_29' and raw else []
+        early = ahead_of_table(raw, notices) if raw else []
+        industry = record['group'] == 'XI_29'
         for p in early:
             # A line the notice leaves empty is zero where the report before it has zero (capital increase 833 of 833, debt 223 of
             # 226, inventories 152 of 152 stored periods); otherwise it stays unknown until the table comes.
             before = raw[max(raw, key=key)]
-            raw[p] = {**{f: 0.0 for f, v in before.items() if v == 0 and f != 'depreciation'}, **notices[p]['v']}
+            raw[p] = {**{f: 0.0 for f, v in before.items() if v == 0 and f != 'depreciation'},
+                      **{f: v for f, v in notices[p]['v'].items() if industry or f in record['values']}}
             late.add(p)
         wrong_unit = correct_units(raw, notices)
         reports = ((registry or {}).get('companies', {}).get(code) or {}).get('periods', {}).get(record['periods'][-1]) or [None, None, 0]
@@ -645,6 +646,11 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
                     source[entry['yearMoved']] = 'comparative'
         else:
             mode, cols, power, source = 'nominal', raw, {p: p for p in raw}, {}
+            last = max(raw, key=key)
+            before, c = year_before(last), notices.get(last, {}).get('c') or {}
+            if not last.endswith('/12') and before not in raw and _num(c.get('netIncome')):     # the report's own year-ago income, for the last twelve months
+                cols[before] = {f: v for f, v in c.items() if f not in STOCKS and f in record['values']}
+                power[before], source[before] = before, 'comparative'
         if any('fcf' in c for c in cols.values()):
             cols = {p: {**c, 'fcf': free_cash(c)} for p, c in cols.items()}
         if record['group'] == 'XI_29':

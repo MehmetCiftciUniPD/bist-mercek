@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-01 (round, 06:21 UTC) · Claude Code · Banks and insurers from KAP too
+- They report first (late January) and had no reader. `kap-statements.py` has three more templates (`LENDERS`); only a period the table lacks is read, so nothing changes today.
+  Test: 2026/9 taken out of the table for the 16 lenders with a history and read back from their notices: the same lines, twelve-month profit, P/E and P/B (ISCTR files in thousands, so its last digit is rounded).
+- ANSGR's first notice had another period under last year's heading (4.2 instead of 9.0 billion), corrected two hours later: for lenders the last notice counts. In May 2027 the 2026/3 months come from the 2027/3 notice's comparative.
+- The night run of 04:03 UTC was the first with the new reader: fine, 40/40, and the factor ranks of KONTR, KUYAS and PAPIL follow their new reports.
+
 ## 2027-01-01 (round, 03:21 UTC) · Claude Code · A new report is used from KAP at once
 - KONTR, KUYAS and PAPIL filed their nine months on 29 and 30 December; the site still showed June, because a period came in only with İş Yatırım's table (two to seven days later: BTCIM, ALVES, MAVI, KAYSE).
   KONTR's equity is -3.3 billion and its twelve-month loss 12.1 billion, not 3.0. In February and March this would have been hundreds of companies at a time.

@@ -29,7 +29,10 @@ signal; nothing is estimated silently; results that use estimates say how many.
     seven days later). It waits when the notice contradicts itself (another parent's profit in the balance sheet, assets 20 times the last
     report's or a twentieth) or when only the separate report of a consolidating company is out. A line left empty in the notice
     counts as zero only where the report before it has zero (capital increase 833 of 833 stored periods). P/E and P/B then come from
-    these figures, because the source's rest on the report before. Banks and insurers still wait for the table.
+    these figures, because the source's rest on the report before.
+    Banks, participation banks and insurers file other templates: read since 2027-01-01 only for such a period (or for the year-ago months an
+    interim report needs), in the scope of the stored table and from the last notice, because a correction comes the same evening
+    (ANSGR 2026/9). Against the table: all 17 listed lenders' lines, twelve-month profit, P/E and P/B of 2026/9 are equal.
   - `kap-statements.py` reads the full statements from KAP's notices (append-only, `kap-statements.json`); a
     filed figure from there always wins. Without one, the table's known factor is divided out.
   - `mode` per company: `tms29` (restates), `nominal` (does not: 34 industrial issuers such as THYAO and EREGL, and all banks

@@ -576,3 +576,16 @@ def test_a_notice_ahead_of_the_table_is_used_at_once():
     unit = {**nine, 'v': [None if x is None else x / 1000 for x in nine['v']]}
     for bad in (other, unit):
         assert build({'2025/12': year, '2026/9': bad})['periods'][-1] == '2026/6'
+
+
+def test_a_banks_notice_ahead_of_the_table():
+    fields = ['assets', 'equity', 'parentEquity', 'netIncome', 'periodEarnings', 'loans', 'financeRevenue']
+    bank = {'group': 'UFRS_K', 'basis': 'Konsolide', 'source': 's', 'periods': ['2025/12', '2026/12'],
+            'values': {'assets': [1000., 1500.], 'equity': [100., 140.], 'parentEquity': [90., 130.], 'netIncome': [30., 40.], 'loans': [500., 800.]}}
+    notice = {'basis': 'Konsolide', 'notice': '7', 'published': '2027-04-28T18:00', 'v': [1600., 150., 139., 12., 12., 850., None], 'c': [1500., 140., 130., 9., 40., 800., None]}
+    r = sb.build({'companies': {'BNK': bank}}, {'fields': fields, 'companies': {'BNK': {'periods': {'2027/3': notice}}}}, sb.Cpi(CPI))['BNK']
+    assert r['periods'] == ['2025/12', '2026/3', '2026/12', '2027/3'] and r['early'] == ['2027/3'] and r['comparative'] == ['2026/3'] and set(r['k']) == {1.0}
+    assert sb.trailing(r, 'netIncome') == 40 + 12 - 9
+    assert r['values']['assets'][1] is None and 'financeRevenue' not in r['values']      # the year-ago column holds no balance sheet
+    assert sb.as_known({'BNK': r})['BNK']['periods'] == ['2025/12', '2026/12', '2027/3']
+    assert sb.multiples(r, {'pe': 9.0, 'pb': 0.1}, 430.) == {'pe': 10.0, 'pb': 3.09, 'pbOwn': True, 'peOwn': True}

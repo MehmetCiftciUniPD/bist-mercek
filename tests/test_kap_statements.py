@@ -116,3 +116,51 @@ def test_a_period_the_table_does_not_have_is_read_first(research):
     assert k.too_early(alone, stored, '2026/12', history['AAA']) and not k.too_early({'basis': 'Konsolide'}, stored, '2026/12', history['AAA'])
     assert not k.too_early(alone, {'periods': {'2025/12': alone}}, '2026/12', history['AAA'])
     assert not k.too_early(alone, stored, '2026/9', history['AAA'])
+
+
+def lender_page(template, unit, balance, income, basis='Konsolide'):
+    cells = lambda xs: ''.join(f'<td class="taxonomy-context-value">{x}</td>' for x in xs)
+    line = lambda role, name, xs: f'<tr class="{template}_role_{role}-row-1"><td><span class="taxonomy-field-name"> {name}|</span></td>{cells(xs)}</tr>'
+    body = ''.join(line('210011', n, xs) for n, xs in balance) + ''.join(line('310017', n, xs) for n, xs in income)
+    head = f'<div>Sunum Para Birimi</div><div>{unit}</div><div>Finansal Tablo Niteliği</div><div>{basis}</div>'
+    return (head + '<table>' + body + '</table>').replace('<', '\\u003c').replace('>', '\\u003e').replace('"', '\\"')
+
+
+def test_a_banks_notice(ks):
+    """GARAN 2026/9 shape: lira, currency, total for this year and the last; the outside owners come off the equity."""
+    total = lambda a, b: ('1', '2', a, '3', '4', b)
+    balance = [('ifrs-full_Assets', total('4.197.902', '3.558.950')), ('kap-fr_Loans', total('2.334.451', '1.920.958')), ('kap-fr_Deposits', total('2.641.432', '2.173.421')),
+               ('ifrs-full_Equity', total('330.260', '310.170')), ('ifrs-full_NoncontrollingInterests', total('260', '170')),
+               ('kap-fr_CurrentPeriodNetProfitOrLossClassifiedInEquity', total('45.950', '57.255')), ('ifrs-full_EquityAndLiabilities', total('4.197.902', '3.558.950'))]
+    income = [('kap-fr_InterestIncomeOrExpense', ('130.373', '80.000', '1', '2')), ('kap-fr_FeeAndCommissionIncomeOrExpenses', ('106.531', '9', '1', '2')),
+              ('ifrs-full_ProfitLossFromOperatingActivities', ('62.474', '48.494', '1', '2')), ('ifrs-full_ProfitLossBeforeTax', ('62.830', '48.566', '1', '2')),
+              ('ifrs-full_ProfitLoss', ('45.933', '38.908', '1', '2')), ('ifrs-full_ProfitLossAttributableToOwnersOfParent', ('45.950', '38.923', '1', '2'))]
+    r = ks.parse(lender_page('banks', '1.000.000 TL', balance, income))
+    assert r['basis'] == 'Konsolide' and r['v']['assets'] == 4197902 and r['v']['deposits'] == 2641432 and r['v']['loans'] == 2334451
+    assert r['v']['equity'] == 330260 and r['v']['parentEquity'] == 330000 and r['v']['netInterest'] == 130373 and r['v']['netIncome'] == 45950
+    assert r['c']['netIncome'] == 38923 and r['c']['assets'] == 3558950
+    assert 'total' not in r['v'] and 'outside' not in r['v'] and set(r['v']) <= set(ks.FIELDS)
+    broken = [(n, total('4.000.000', '1') if n.endswith('EquityAndLiabilities') else xs) for n, xs in balance]
+    assert ks.parse(lender_page('banks', '1.000.000 TL', broken, income)) is None
+    # A participation bank names its deposits and its net interest otherwise.
+    swap = {'kap-fr_Deposits': 'kap-fr_ParticipationFunds', 'kap-fr_InterestIncomeOrExpense': 'kap-fr_ProfitShareIncomeOrExpense'}
+    other = ks.parse(lender_page('par-banks', '1.000 TL', *[[(swap.get(n, n), xs) for n, xs in part] for part in (balance, income)]))
+    assert other['v']['deposits'] == 2641.432 and other['v']['netInterest'] == 130.373
+
+
+def test_an_insurers_notice(ks):
+    balance = [('ifrs-full_Assets', ('46.729.683.000', '9')), ('ifrs-full_EquityAndLiabilities', ('46.729.683.000', '9')), ('ifrs-full_Equity', ('11.094.461.000', '5')),
+               ('ifrs-full_CurrentAssets', ('44.847.908.000', '5')), ('kap-fr_CurrentPeriodNetProfitOrLossClassifiedInEquity', ('2.643.711.000', '5'))]
+    income = [('kap-fr_TechnicalPartBalance', ('2.934.281.000', '5')), ('ifrs-full_ProfitLoss', ('2.643.711.000', '5')),
+              ('ifrs-full_ProfitLossAttributableToOwnersOfParent', ('2.643.711.000', '5'))]
+    r = ks.parse(lender_page('insurance', 'TL', balance, income, 'Konsolide Olmayan'))
+    assert r['basis'] == 'Konsolide olmayan' and r['v']['operating'] == 2934.281 and r['v']['parentEquity'] == 11094.461 and r['v']['currentAssets'] == 44847.908
+
+
+def test_lenders_are_read_only_ahead_of_the_table_and_in_its_scope(ks):
+    bank = {'group': 'UFRS_K', 'periods': ['2025/9', '2025/12', '2026/9']}
+    assert ks.for_lender('2026/12', bank) and not ks.for_lender('2026/9', bank) and not ks.for_lender('2025/12', bank)
+    assert ks.for_lender('2027/3', {**bank, 'periods': ['2025/12', '2026/12', '2027/3']})       # the same months a year earlier are missing
+    alone, whole = {'basis': 'Konsolide olmayan'}, {'basis': 'Konsolide'}
+    assert ks.same_scope([alone, whole], bank, False) == [whole] and ks.same_scope([alone], bank, False) == []
+    assert ks.same_scope([alone, whole], {'group': 'UFRS'}, False) == [alone] and ks.same_scope([alone, whole], {'group': 'UFRS'}, True) == [whole]
