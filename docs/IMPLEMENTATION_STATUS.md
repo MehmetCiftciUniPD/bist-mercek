@@ -2079,3 +2079,4 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Health: BIST 40/40, as of 2026-12-31; ABD read the 2026-12-31 close at 23:49 UTC (Smart Money too).
 - Done: list columns, loss filter, growth and year charts follow each company's newest report (HANDOVER).
 - Next: Saturday's weekly price history (right_weeks, new bridges); `kap-summary.py` and the "resmî özet" box for 2026/12; `history.py` / `statement-update.py` with a first 2026/12 report; December CPI around 4–5 January.
+- Released 20270101-002522; undo `bash research/rollback.sh 20270101-002522`.
