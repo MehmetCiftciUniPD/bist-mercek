@@ -2,6 +2,14 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-01 (round, 00:21 UTC) · Claude Code · The list follows each company's own newest report
+- The columns "2026/9 hasılat / net kâr" and the filter "2026/9 zararda" compared nine months for most, were empty for the 20 companies with a three- or six-month report, and would have stayed on September after the annual reports.
+  They are the last twelve months now (`y12` in `data.json`, from `statement_basis.trailing`, the profit behind the P/E: no company disagrees). 289 companies in loss instead of 270, the same 289 whose P/E is empty for a loss.
+  Profit is known for 589 companies (572 before). Banks and insurers have no revenue line, so that column stays empty for them.
+- Yearly growth, five-year growth, "5 yıl üst üste kârlı", the profit bars and the six-year charts end at the company's own newest full year (`Statements.yearEnds`). Today that is 2025, and all 607 companies give the same figures as before.
+  During the annual season two companies can show different years: the cell's title names them, and "Son dönem" is beside them. A test refuses a year in any column heading.
+- Left: the "2026/9 resmî özet" box is the KAP summary file of that period (`kap-summary.py`), so its name is right until the file is replaced.
+
 ## 2027-01-01 (round, 21:21 UTC of 31 December) · Claude Code · The new year, rehearsed
 - Both sites opened with the clock on 1, 4 and 5 January 2027: no error, the holiday is named. `evds.py` would have started the CPI in 2021 from today on ("this year - 6") and dropped 2020; it starts at a fixed 2020-01 now
   (no figure on the site used those months: 593 companies compared, no difference).

@@ -2074,3 +2074,8 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Next: before late January, the list's fixed 2026/9 columns and loss filter should follow each company's newest report; Saturday's weekly price history (right_weeks, new bridges); ABD's 2026-12-31 close after tonight's run.
 - Released 20261231-212732; undo `bash research/rollback.sh 20261231-212732`.
 - Second release 20261231-213205: KLRHO's Smart Money file back, merge rule fixed; undo `bash research/rollback.sh 20261231-213205`.
+
+## Round 2027-01-01 00:21 UTC (scheduled)
+- Health: BIST 40/40, as of 2026-12-31; ABD read the 2026-12-31 close at 23:49 UTC (Smart Money too).
+- Done: list columns, loss filter, growth and year charts follow each company's newest report (HANDOVER).
+- Next: Saturday's weekly price history (right_weeks, new bridges); `kap-summary.py` and the "resmî özet" box for 2026/12; `history.py` / `statement-update.py` with a first 2026/12 report; December CPI around 4–5 January.

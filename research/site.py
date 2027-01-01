@@ -343,10 +343,12 @@ def companies():
             row['_detail'] = {'h': full}
             # The list needs only these fields and periods (page.html derive/spark/compare);
             # the stock file loads the full history from co/<CODE>.json.
-            keep = [i for i, per in enumerate(h['periods']) if per.endswith('/12') or per == '2026/9' or i == len(h['periods']) - 1]
+            keep = [i for i, per in enumerate(h['periods']) if per.endswith('/12') or i == len(h['periods']) - 1]
             row['h'] = {'g': h['group'], 'p': [h['periods'][i] for i in keep], 'k': [h['k'][i] for i in keep], 'm': h['mode'],
                         'v': {f: [h['values'][f][i] if i < len(h['values'][f]) else None for i in keep]
                               for f in LIST_FIELDS if f in h['values']}}
+            # Revenue and the parent's profit of the last twelve months, as the P/E counts them: one length for every company, whatever its newest report.
+            row['y12'] = [round(x, 1) if x is not None else None for x in (statement_basis.trailing(h, f) for f in ('revenue', 'netIncome'))]
             if h.get('fiscalShift'):
                 row['h']['fm'] = h['fiscalShift']
             if h.get('warnings'):

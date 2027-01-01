@@ -1021,7 +1021,6 @@ const NF = {}, nfc = d => NF[d] || (NF[d] = nf(d, d));   // one formatter per pr
 // Daily change beside a price: ▲ / ▼ only when it moved; zero is neutral.
 const chgTag = v => has(v) ? `<small class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v > 0 ? '<span aria-hidden="true">▲ </span><span class="sr">+</span>' : v < 0 ? '<span aria-hidden="true">▼ </span><span class="sr">−</span>' : ''}%${PX.format(Math.abs(v))}</small>` : '';
 const sPct = (v, d = 1) => `${signOf(v, d)}%${nfc(d).format(Math.abs(v))}`;   // U+2212 minus (docs/DESIGN_SYSTEM.md)
-const YEARS = ['2020/12', '2021/12', '2022/12', '2023/12', '2024/12', '2025/12'];
 const periodLabel = p => p.endsWith('/12') ? p.slice(0, 4) : `${p} · ${p.split('/')[1]}A`;
 
 let DATA = null, ANALYSES = {}, LIVE_PX = null, rows = [], selected = null, aiAbort = null;
@@ -1489,7 +1488,7 @@ function renderCompare() {
     ['Piyasa değeri', r => r.mc, money], ['F/K', r => r.pe ?? peWhyHtml(r), x => typeof x === 'string' ? x : N1.format(x)], ['PD/DD', r => r.pb, pbText],
     ['1 yıl getiri (TL)', r => has(r.perf?.tl) ? r.perf.tl * 100 : null, x => pctCell(x)], ['1 yıl getiri ($)', r => has(r.perf?.usd) ? r.perf.usd * 100 : null, x => pctCell(x)],
     ["1 yıl BIST 100'e göre", r => has(r.perf?.rel) ? r.perf.rel * 100 : null, x => pctCell(x)], ['Zirveden', r => drawdown(r), x => pctCell(x)],
-    ['2026/9 hasılat', r => r.d.rev, money], ['2026/9 net kâr', r => r.d.ni, money],
+    ['Hasılat (son 12 ay)', r => r.d.rev, money], ['Net kâr (son 12 ay)', r => r.d.ni, money],
     ['Piotroski F', r => r.sc?.f?.n === 9 ? r.sc.f.score : null, x => x + '/9'], ["Altman Z''", r => r.sc?.z?.z, x => N2.format(x)],
     ['Net borç / FAVÖK', r => r.sc?.lev?.ratio, x => N2.format(x) + '×'], ['Özkaynak kârlılığı', r => { const x = Roe.of(r.sc); return has(x.value) ? x : null; }, x => `<span title="${Roe.title(x)}">${x.approx ? '≈ ' : ''}${pct100(x.value)}${x.approx ? ' <small class="dash">enflasyondan arındırılmış</small>' : ''}</span>`],
     ['Özkaynak / varlık', r => r.sc?.equityAssets, x => pct100(x)], ['Net borç / özkaynak', r => r.sc?.netDebtEquity, x => N2.format(x) + '×'],
@@ -2943,7 +2942,7 @@ const SCREENS = [
   ['psother', 'Kârı ana işi dışından', r => r.ps === 'other'],
   ['netcash', 'Net nakitte', r => r.d.netCash === true],
   ['equity', 'Özkaynak oranı %50+', r => has(r.d.eqRatio) && r.d.eqRatio >= 50],
-  ['loss', '2026/9 zararda', r => has(r.d.ni) && r.d.ni < 0],
+  ['loss', 'Son 12 ayda zararda', r => has(r.d.ni) && r.d.ni < 0],
   ['risk', 'Yüksek risk', isHigh],
   ...SmcFilters.SCREENS,   // smart money, up and down (smcfilters.js)
   ['fhigh', 'F-Skor 7+', r => r.sc?.f?.n === 9 && r.sc.f.score >= 7],
@@ -2962,6 +2961,10 @@ const x100 = v => has(v) ? v * 100 : null;
 const peWhyHtml = r => { const w = Statements.peWhy(r); return w ? `<span class="dash" title="${w.title}">${w.text}</span>` : null; };
 const peCell = r => has(r.pe) ? ratio(r.pe) : peWhyHtml(r) ?? DASH;
 const numCell = (v, f) => has(v) ? `<span class="num">${f(v)}</span>` : DASH;
+// Yearly growth is over the company's own newest full year (Statements.yearEnds); the cell's title names the years.
+const yearGrowth = (r, f) => growthOf(r, f, ...Statements.yearEnds(r.h, 2));
+const fiveYears = r => { const y = Statements.yearEnds(r.h, 6); return Columns.cagr(at(r, 'revenue', y[0]), at(r, 'revenue', y[5]), 5); };
+const yearCell = (r, v, n = 1) => { const y = Statements.yearEnds(r.h, n + 1); return has(v) ? `<span title="${y[0].slice(0, 4)} – ${y[n].slice(0, 4)}">${pctCell(v)}</span>` : pctCell(v); };
 const growthOf = (r, f, a, b) => Statements.growth(r.h, f, a, b);   // one purchasing power (statements.js)
 const COLDEF = {
   c: [r => r.c, r => `${starBtn(r.c)}<b>${esc(r.c)}</b>${rowFlags(r)}<span>${esc(r.sn || r.n)}</span>`, 'co'],
@@ -2988,9 +2991,9 @@ const COLDEF = {
   f: [r => r.sc?.f?.n === 9 ? r.sc.f.score : null, r => r.sc?.f?.n === 9 ? `<span class="num">${r.sc.f.score}/9</span>` : DASH],
   z: [r => r.sc?.z?.z ?? null, r => numCell(r.sc?.z?.z, x => N2.format(x))],
   rev: [r => r.d.rev, r => cell(r.d.rev)], ni: [r => r.d.ni, r => cell(r.d.ni)],
-  revG: [r => growthOf(r, 'revenue', '2024/12', '2025/12'), r => pctCell(growthOf(r, 'revenue', '2024/12', '2025/12'))],
-  niG: [r => growthOf(r, 'netIncome', '2024/12', '2025/12'), r => pctCell(growthOf(r, 'netIncome', '2024/12', '2025/12'))],
-  revC: [r => Columns.cagr(at(r, 'revenue', '2020/12'), at(r, 'revenue', '2025/12'), 5), r => pctCell(Columns.cagr(at(r, 'revenue', '2020/12'), at(r, 'revenue', '2025/12'), 5))],
+  revG: [r => yearGrowth(r, 'revenue'), r => yearCell(r, yearGrowth(r, 'revenue'))],
+  niG: [r => yearGrowth(r, 'netIncome'), r => yearCell(r, yearGrowth(r, 'netIncome'))],
+  revC: [fiveYears, r => yearCell(r, fiveYears(r), 5)],
   spark: [null, r => spark(r)],
   pspk: [null, r => `<span class="psk" data-psk="${esc(r.c)}">${PSK[r.c] ?? ''}</span>`],
   last: [r => r.d.last || '', r => r.d.last ? esc(r.d.last) : DASH, 'num'],
@@ -3060,9 +3063,9 @@ function at(r, field, period) {
   return has(v) ? v : null;
 }
 function derive(r) {
-  const d = { rev: at(r, 'revenue', '2026/9'), ni: at(r, 'netIncome', '2026/9'), last: r.h ? r.h.p[r.h.p.length - 1] : null };
-  const lastFive = YEARS.slice(1).map(y => at(r, 'netIncome', y));
-  d.streak = lastFive.every(v => has(v) && v > 0);
+  const d = { rev: r.y12?.[0] ?? null, ni: r.y12?.[1] ?? null, last: r.h ? r.h.p[r.h.p.length - 1] : null };
+  const lastFive = Statements.yearEnds(r.h, 5).map(y => at(r, 'netIncome', y));
+  d.streak = lastFive.length === 5 && lastFive.every(v => has(v) && v > 0);
   if (r.h && r.h.g === 'XI_29') {
     const [money, inv, sd, ld] = ['cash', 'shortInvestments', 'shortDebt', 'longDebt'].map(f => at(r, f, d.last)), cash = window.Valuation.liquid(money, inv);
     if (has(cash) && has(sd) && has(ld)) d.netCash = cash - sd - ld > 0;
@@ -3073,7 +3076,7 @@ function derive(r) {
 }
 
 function spark(r) {
-  const vals = YEARS.map(y => at(r, 'netIncome', y));
+  const years = Statements.yearEnds(r.h, 6), vals = years.map(y => at(r, 'netIncome', y));
   const present = vals.filter(has);
   if (!present.length) return DASH;
   const W = 78, H = 24, bw = 10, gap = 3;
@@ -3084,7 +3087,7 @@ function spark(r) {
     const h = Math.max(1.5, Math.abs(v) / span * H);
     return `<rect x="${i * (bw + gap)}" y="${v >= 0 ? y0 - h : y0}" width="${bw}" height="${h}" rx="1.5" fill="var(${v >= 0 ? '--pos' : '--neg'})"></rect>`;
   }).join('');
-  const label = vals.map((v, i) => `${YEARS[i].slice(0, 4)}: ${has(v) ? money(v) + ' TL' : 'veri yok'}`).join(', ');
+  const label = vals.map((v, i) => `${years[i].slice(0, 4)}: ${has(v) ? money(v) + ' TL' : 'veri yok'}`).join(', ');
   return `<svg class="spark" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Net kâr ${esc(label)}"><title>${esc(label)}</title>${bars}</svg>`;
 }
 
@@ -3319,7 +3322,7 @@ function renderFile(r) {
   if (h) {
     const fin = h.g !== 'XI_29';
     const money2 = Statements.switchable(h), shownP = Statements.periods(h, moneyMode);   // no period without a single figure
-    const yearsHere = YEARS.filter(y => shownP.includes(y));
+    const yearsHere = Statements.yearEnds(h, 6).filter(y => shownP.includes(y));
     const labs = yearsHere.map(y => y.slice(0, 4));
     const series = f => { const c = Statements.column(h, f, moneyMode); return yearsHere.map(y => c[h.p.indexOf(y)] ?? null); };
     const moneySeg = money2 ? `<div class="seg" role="group" aria-label="Tutarlar hangi parayla"><button type="button" data-money="real" aria-pressed="${moneyMode === 'real'}">${esc(periodLabel(h.p[h.p.length - 1]).split(' ')[0])} parasıyla</button><button type="button" data-money="filed" aria-pressed="${moneyMode === 'filed'}">Yayımlandığı gibi</button></div>` : '';

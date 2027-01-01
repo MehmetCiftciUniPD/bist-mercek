@@ -37,7 +37,7 @@ const HELP = {
   psother: 'Kârının çoğu yatırım, parasal kazanç ya da vergi gelirinden gelenler: F/K olduğundan düşük görünebilir.',
   netcash: 'Nakdi ve kısa vadeli yatırımları borcundan fazla olanlar: borç riski düşük şirketler.',
   equity: 'Varlıklarının en az yarısı özkaynakla finanse edilenler.',
-  loss: 'Son dönemde zarar açıklayanlar.',
+  loss: 'Son 12 ayın toplamında zarar edenler.',
   fhigh: 'Piotroski F-skoru 7 ve üstü: finansal durumu iyileşen şirketler.',
   zsafe: 'Altman Z skoruna göre iflas riski düşük bölgede olanlar.',
   qsn: 'Sektörüne göre birleşik faktör skoru 80 ve üstü, işlem hacmi yeterli olanlar.',

@@ -122,6 +122,11 @@
       ...(alone.length ? [{ text: 'Şirket artık yalnız konsolide olmayan tablo verdiği için şu yılların da konsolide olmayan tablosu kullanıldı:', links: links(alone) }] : []),
     ];
   }
+  /** The `n` year-ends up to the company's own newest one, oldest first; a year without a table is in the list, its figures are then missing. */
+  function yearEnds(h, n) {
+    const last = [...(h?.p || [])].reverse().find(p => p.endsWith('/12'));
+    return last ? Array.from({ length: n }, (_, i) => `${last.slice(0, 4) - n + 1 + i}/12`) : [];
+  }
   const COUNT = { 3: 'üç', 6: 'altı', 9: 'dokuz' };
   /** What the score card (scorecard.py) was computed from, in two parts: { from: '... tablolarıyla ...', flows: '' or a sentence }.
    *  Every period comes from the card itself; `today` (YYYY-MM-DD) tells an old year-end from a new one. */
@@ -140,6 +145,6 @@
   }
   /** The small line under a return: whose profit it is. */
   const scoreProfit = sc => (sc.stretched ? `${(COUNT[sc.months] || String(sc.months)).replace(/^./, c => c.toLocaleUpperCase('tr'))} aylık kâr yıllığa çevrildi` : sc.months < 12 ? 'Son 12 ayın kârı' : '');
-  const api = { scoreBasis, scoreProfit, revised, peWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, note };
+  const api = { yearEnds, scoreBasis, scoreProfit, revised, peWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, note };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Statements = api;
 })(typeof window !== 'undefined' ? window : globalThis);

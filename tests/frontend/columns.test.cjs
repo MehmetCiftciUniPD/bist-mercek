@@ -72,3 +72,5 @@ assert.equal(C.defaultSort({ preset: 'teknik' }), 'wk');
 // Column names now also come from links (?sutun=): a name every object has is not a column.
 same(C.readView({ preset: 'ozel', custom: ['constructor', '__proto__', 'pe'] }).custom, ['pe']);
 console.log('columns tests passed');
+// No heading or explanation names a fixed year or report: "2026/9 hasılat" would have aged with the next annual reports.
+for (const [k, [label, title]] of Object.entries(C.META)) assert.ok(!/20\d\d/.test(label + title), `${k}: ${label} ${title}`);

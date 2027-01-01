@@ -60,6 +60,10 @@ const listed = { g: 'XI_29', m: 'tms29', p: ['2022/12', '2024/12', '2025/12', '2
 assert.match(S.note(listed, 'real'), /Halka arz öncesi/);
 assert.ok(!/önceki yıllar gösterilmez/.test(S.note(listed, 'real')) && !/2023 raporundaki/.test(S.note(listed, 'filed')));
 assert.match(S.note({ ...listed, p: ['2021/12', '2022/12', '2025/12', '2026/9'], k: [null, 1.9, 1.2432, 1] }, 'real'), /önceki yıllar gösterilmez/);
+// The years a company is measured over end at its own newest full year; a year without a table stays in the list, unfilled.
+assert.deepEqual(S.yearEnds({ p: ['2020/12', '2024/12', '2025/12', '2026/9'] }, 3), ['2023/12', '2024/12', '2025/12']);
+assert.deepEqual(S.yearEnds({ p: ['2025/12', '2026/9', '2026/12'] }, 2), ['2025/12', '2026/12']);
+assert.deepEqual(S.yearEnds({ p: ['2026/6'] }, 5), []); assert.deepEqual(S.yearEnds(null, 2), []);
 // The score card names its own periods: three and six months (BALSU, KONTR, MRGYO read "ilk dokuz ay" or "2025 yıl sonu" until 2027-01-01), and a new year.
 const basis = (sc, p, today = '2026-12-31', more = {}) => S.scoreBasis(sc, { p, ...more }, today);
 assert.equal(basis({ year: '2026/9', prev: '2025/9', months: 9, f: {} }, ['2026/9']).from, '2026 yılının ilk dokuz ayının (2026/9) tablolarıyla, bir önceki yılın aynı dönemine (2025/9) karşı');
