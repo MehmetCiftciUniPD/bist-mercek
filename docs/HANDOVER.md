@@ -2,6 +2,14 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-02 (round, 21:21 UTC on 1 January) · Claude Code · EV/EBITDA is computed here (scorecard@15)
+- İş Yatırım's EV/EBITDA equals (market value + net debt) / our EBITDA at 292 of 303 companies, so its formula is known: no outside owners. At the others it was wrong: 0.0 for SAMAT, a multiple for
+  companies with a negative EBITDA (PRZMA 1.7, PSDTC 4.2), nothing above about 40; and we could not use it for companies without inflation accounting (THYAO, EREGL).
+- `statement_basis.ev_ebitda`: industrial template only, outside owners at book value included, `usable_ev` floor, `evWhy` when empty (the page names it). 304 -> 380 companies have one; sector medians rise
+  where the values above 40 were missing (Demir-Çelik 5.3 to 10.0). Holdings and brokers no longer show the table's.
+- `depreciation_known`: a report with less than half the depreciation of an earlier one of the same year left the line out; EBITDA and net debt / EBITDA are then empty (eight companies).
+- Checked and right: the table's market value for all 592 companies (MTRKS and SARKY: the bonus issue is in the balance sheet, not yet in the price).
+
 ## 2027-01-01 (round, 18:21 UTC) · Claude Code · A daily return of "1.0" after a close of 1.00 TL
 - İş Yatırım's table prints exactly 1.0 as the daily and weekly return of a share whose earlier close was 1.00 TL (PEKGY 2026-12-18: +1.0, really -10%; AGROT, KZBGY, DERHL, OSTIM: 17 wrong figures in
   19 sessions). It went into the list, the day's losers and the breadth. `prices.unit_returns` measures every return that is exactly 1.0 on the share's official closes (`official_return`);

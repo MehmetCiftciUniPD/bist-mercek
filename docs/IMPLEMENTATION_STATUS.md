@@ -2117,3 +2117,8 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Done: returns of exactly 1.0 measured on official closes, return columns name their windows and dividends; Saturday's price history and the December CPI rehearsed (HANDOVER).
 - Next: see Saturday's run confirm the rehearsal; December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.
 - Released 20270101-183658; undo `bash research/rollback.sh 20270101-183658`.
+
+## Round 2027-01-01 21:21 UTC (scheduled; 2 January in Istanbul)
+- Health: no failed run in either repository.
+- Done: EV/EBITDA computed from our own statements (scorecard@15; HANDOVER, METHODOLOGY).
+- Next: see Saturday's run confirm the price-history rehearsal; December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.

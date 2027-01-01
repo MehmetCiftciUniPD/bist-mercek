@@ -4017,16 +4017,16 @@ const tile = (label, value, extra, note) => `<div class="tile"><span>${label}</s
 
 function valuationTable(sc) {
   const v = sc.val || {};
-  const row = (label, key) => {
+  const row = (label, key, none = DASH) => {
     const mine = v[key], med = v[key + 'Median'], peers = v[key + 'Peers'] || 0;
     let verdict = DASH;
     if (has(mine) && mine > 0 && has(med)) verdict = mine < med * 0.9 ? pill('good', '▼ medyanın altında') : mine > med * 1.1 ? pill('mid', '▲ medyanın üstünde') : pill('', '≈ medyana yakın');
-    return `<tr><td>${label}</td><td>${has(mine) ? show(mine, key === 'pb' ? pbText : N1.format) : DASH}</td><td>${has(med) ? show(med, key === 'pb' ? pbText : N1.format) : `<span class="dash">yeterli emsal yok</span>`}</td><td>${peers}</td><td class="l">${verdict}</td></tr>`;
+    return `<tr><td>${label}</td><td>${has(mine) ? show(mine, key === 'pb' ? pbText : N1.format) : none}</td><td>${has(med) ? show(med, key === 'pb' ? pbText : N1.format) : `<span class="dash">yeterli emsal yok</span>`}</td><td>${peers}</td><td class="l">${verdict}</td></tr>`;
   };
   let extra = '';
   if (has(v.graham)) extra += `<tr><td>F/K × PD/DD (Graham)</td><td>${show(v.graham, N1.format)}</td><td><span class="num">22,5</span></td><td></td><td class="l">${v.graham <= 22.5 ? pill('good', '✓ eşiğin altında') : pill('mid', '✗ eşiğin üstünde')}</td></tr>`;
   if (has(v.fcfYield)) extra += `<tr><td>Serbest nakit akışı verimi</td><td>${show(v.fcfYield, pct100)}</td><td></td><td></td><td class="l"></td></tr>`;
-  return `<div class="scroll"><table class="ledger"><thead><tr><th>Çarpan</th><th>Şirket</th><th>Sektör medyanı</th><th>Emsal</th><th class="l">Durum</th></tr></thead><tbody>${row('F/K', 'pe')}${row('PD/DD', 'pb')}${row('FD/FAVÖK', 'evEbitda')}${extra}</tbody></table></div>`;
+  return `<div class="scroll"><table class="ledger"><thead><tr><th>Çarpan</th><th>Şirket</th><th>Sektör medyanı</th><th>Emsal</th><th class="l">Durum</th></tr></thead><tbody>${row('F/K', 'pe')}${row('PD/DD', 'pb')}${sc.t === 'industrial' ? row('FD/FAVÖK', 'evEbitda', (w => w ? `<span class="dash" title="${w.title}">${w.text}</span>` : DASH)(Statements.evWhy(v))) : ''}${extra}</tbody></table></div>`;
 }
 function dupontBlock(d, sc) {
   if (!d) return '';
@@ -4063,7 +4063,7 @@ function scoreHtml(r) {
     }
     if (z) html += `<h3>Altman Z'': ${N2.format(z.z)}</h3><div class="snap"><div><span>İşletme sermayesi / varlık</span><b>${x2(z.x[0])}</b><br><small>× 6,56</small></div><div><span>Birikmiş kârlar / varlık</span><b>${x2(z.x[1])}</b><br><small>× 3,26</small></div><div><span>Esas faaliyet kârı / varlık</span><b>${x2(z.x[2])}</b><br><small>× 6,72</small></div><div><span>Özkaynak / toplam borç</span><b>${x2(z.x[3])}</b><br><small>× 1,05</small></div></div><p class="note">İmalat dışı ve gelişen piyasa şirketleri için defter değerli sürüm. Birikmiş kârlar, geçmiş yıl kârları, dönem kârı ve kârdan ayrılan yedeklerin toplamıdır. Katsayılar Türkiye verisiyle yeniden tahmin edilmemiştir; bölgeler mutlak bir iflas öngörüsü değildir.</p>`;
     html += dupontBlock(sc.dupont, sc);
-    html += `<h3>Değerleme</h3>${valuationTable(sc)}`;
+    html += `<h3>Değerleme</h3>${valuationTable(sc)}<p class="note">FD/FAVÖK bu sitede hesaplanır: (piyasa değeri + dış ortakların defter değeri + net borç) ÷ ${sc.months === 12 ? periodLabel(sc.year) + ' yılının' : sc.stretched ? 'yıllığa çevrilmiş' : 'son 12 ayın'} FAVÖK'ü.</p>`;
     if (has(m.yield) || has(m.roc)) html += `<div class="snap" style="margin-top:12px"><div><span>Kazanç verimi (FVÖK / firma değeri)</span><b>${has(m.yield) ? pct100(m.yield) : '—'}</b><br><small>sıra ${m.yieldRank ?? '—'} / ${m.of ?? '—'}</small></div><div><span>Sermaye getirisi (FVÖK / yatırılan sermaye)</span><b>${has(m.roc) ? pct100(m.roc) : '—'}</b><br><small>sıra ${m.rocRank ?? '—'} / ${m.of ?? '—'}</small></div><div><span>Brüt kârlılık (brüt kâr / varlık)</span><b>${has(sc.grossProfitability) ? pct100(sc.grossProfitability) : '—'}</b></div></div>`;
     if (m.thin) html += '<p class="note">Şirketin işletme sermayesi ve sabit varlıkları, toplam varlıklarının yüzde birinden az. Kâr, menkul kıymet, imtiyaz hakkı ya da yazılım gibi başka varlıklardan geldiği için sermaye getirisi anlamlı değildir; oran ve Greenblatt sırası verilmez.</p>';
     if (m.netCash) html += '<p class="note">Şirketin nakdi ve kısa vadeli yatırımları, borcu düşülünce piyasa değerinin dörtte üçünden fazla. Firma değeri çok küçük ya da eksi kaldığı için kazanç verimi anlamlı değildir; oran ve Greenblatt sırası verilmez.</p>';

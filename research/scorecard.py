@@ -245,10 +245,7 @@ def main():
         card['equityAssets'] = r(ratio(now.equity, now.assets))
         cap, _ = statement_basis.issuer_cap(codes_of.get(code, [code]), quotes, record)
         multiples = statement_basis.multiples(record, quote, cap)
-        # The source's EV/EBITDA rests on its own table: not used where that table is not the KAP statement or
-        # where it inflated the earnings of a company that does not use inflation accounting.
-        unusable = record.get('origin') == 'kap' and not record.get('classShare') or record['group'] == 'XI_29' and record['mode'] == 'nominal' or record.get('yearLifted')
-        value = {**multiples, 'evEbitda': None if unusable else quote.get('multiple')}
+        value = {**multiples, 'evEbitda': None}   # industrial template only, below
         if num(value['pe']) and num(value['pb']) and value['pe'] > 0 and value['pb'] > 0:
             value['graham'] = r(value['pe'] * value['pb'], 2)
         card['val'] = value
@@ -282,13 +279,14 @@ def main():
                 card['assetSales'] = r(now.capex, 1)   # sold more than it bought: what it bought is unknown, no yield
             else:
                 value['fcfYield'] = r(ratio(add(now.ocf, now.capex), add(cap, statement_basis.outside_owners(now.values))))
-            ebitda = add(now.coreOperating, now.depreciation)
+            ebitda = add(now.coreOperating, now.depreciation) if statement_basis.depreciation_known(record) else None
             cash = statement_basis.liquid(now.values)
             net_debt = add(now.shortDebt, now.longDebt, -cash if num(cash) else None)
             card['lev'] = {'netDebt': r(net_debt, 1), 'ebitda': r(ebitda, 1),
                            'ratio': r(net_debt / ebitda, 2) if num(net_debt) and num(ebitda) and ebitda > 0 else None}
             if num(now.shortInvestments) and now.shortInvestments > 0:
                 card['lev']['investments'] = r(now.shortInvestments, 1)   # counted with the cash (statement_basis.liquid)
+            value.update(statement_basis.ev_ebitda(cap, statement_basis.outside_owners(now.values), net_debt, ebitda))
             # Greenblatt: EBIT / enterprise value and EBIT / (net working capital + net fixed assets).
             cash = statement_basis.liquid(latest.values)
             latest_debt = add(latest.shortDebt, latest.longDebt, -cash if num(cash) else None)
@@ -334,7 +332,7 @@ def main():
                 card['val'][key + 'Median'] = r(median, 2)
                 card['val'][key + 'Peers'] = len(values)
 
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@14', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@15', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
     out = {**meta, 'bases': [list(b) for b in BASES], 'priceDate': market['date'],
            'report': 'reports/Temel analiz skor kartı yöntemleri.md', 'companies': dict(sorted(cards.items()))}
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

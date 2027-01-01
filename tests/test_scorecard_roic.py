@@ -107,3 +107,24 @@ def test_short_term_investments_count_with_the_cash(scorecard, research):
     assert scorecard.return_on_capital(period(scorecard, shortInvestments=100.0))[0] == 0.1875
     firm = {'currentAssets': 1500.0, 'cash': 200.0, 'currentLiabilities': 900.0, 'shortDebt': 100.0, 'ppe': 1000.0, 'assets': 5000.0}
     assert sb.tangible_capital(firm) - sb.tangible_capital({**firm, 'shortInvestments': 300.0}) == 300.0
+
+
+def test_ev_ebitda_is_computed_here_and_says_why_it_is_empty(research):
+    b = research('statement_basis')
+    assert b.ev_ebitda(900.0, 100.0, 500.0, 300.0) == {'evEbitda': 5.0}                         # outside owners count
+    assert b.ev_ebitda(900.0, 0, 500.0, -20.0) == {'evEbitda': None, 'evWhy': 'zarar'}           # PRZMA: the table had 1.7
+    assert b.ev_ebitda(900.0, 0, -800.0, 50.0) == {'evEbitda': None, 'evWhy': 'nakit'}           # a tenth of the value is left
+    for missing in ((None, 0, 1.0, 1.0), (1.0, None, 1.0, 1.0), (1.0, 0, None, 1.0), (1.0, 0, 1.0, None)):
+        assert b.ev_ebitda(*missing) == {'evEbitda': None, 'evWhy': 'eksik'}
+
+
+def test_depreciation_left_out_of_a_report_is_unknown(research):
+    b = research('statement_basis')
+    periods = ['2025/9', '2025/12', '2026/6', '2026/9']
+    record = lambda *v, k=(1, 1, 1, 1): {'periods': periods, 'values': {'depreciation': list(v)}, 'k': list(k)}
+    assert b.depreciation_known(record(6.0, 8.0, 5.0, 7.5))
+    assert not b.depreciation_known(record(6.0, 8.0, 8.6, 0.0))      # SAMAT: nine months 0.0 after a half year of 8.6
+    assert not b.depreciation_known(record(15.7, 0.0, 15.5, 22.4))   # BRKO: the year-end
+    assert b.depreciation_known(record(0.0, 0.0, 0.0, 0.0))          # CASA: nothing to depreciate
+    assert b.depreciation_known(record(6.0, 8.0, 5.0, 4.6))          # a reclassification, not a missing line
+    assert not b.depreciation_known({'periods': periods, 'values': {}, 'k': [1, 1, 1, 1]})

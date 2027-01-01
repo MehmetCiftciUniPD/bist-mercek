@@ -80,6 +80,7 @@ assert.deepEqual(S.scoreBasis(null), { from: '', flows: '' });
 assert.equal(S.scoreProfit({ months: 6 }), 'Son 12 ayın kârı'); assert.equal(S.scoreProfit({ months: 12 }), ''); assert.equal(S.scoreProfit({ months: 6, stretched: true }), 'Altı aylık kâr yıllığa çevrildi');
 // An empty P/E has a reason; a P/E or an unknown reason gives none.
 assert.equal(S.peWhy({ pe: null, peWhy: 'zarar' }).text, 'zarar');
+assert.equal(S.evWhy({ evEbitda: null, evWhy: 'nakit' }).text, 'net nakit'); assert.equal(S.evWhy({ evEbitda: 5, evWhy: 'nakit' }), null); assert.equal(S.evWhy({ evWhy: 'toString' }), null); assert.equal(S.evWhy(undefined), null);
 assert.match(S.peWhy({ pe: null, peWhy: 'para' }).title, /parasıyla/); assert.match(S.peWhy({ peWhy: 'donem' }).title, /aynı dönem/);
 assert.equal(S.peWhy({ pe: 5, peWhy: 'zarar' }), null); assert.equal(S.peWhy({ pe: null }), null); assert.equal(S.peWhy({ pe: null, peWhy: 'toString' }), null);
 

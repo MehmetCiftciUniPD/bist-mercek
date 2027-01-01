@@ -62,7 +62,6 @@ signal; nothing is estimated silently; results that use estimates say how many.
   profit of a company that does not restate (THYAO 3.2 instead of 4.0) or where it leaves a small trailing
   profit blank: then market value / trailing profit from the statements here, marked "hesap". For restating
   companies the two agree within 0.5% (179 companies). An empty P/E with a trailing loss says "zarar".
-  EV/EBITDA is not shown where the source's table is unusable.
 - **Validation.** `validate-sources.py` compares KAP and İş Yatırım line by line and gives each
   company a data-confidence score of 0–100: completeness 25, freshness 25, agreement between
   sources 30, accounting checks 20. A score is capped at 60 when KAP contradicts the stored figure.
@@ -88,7 +87,11 @@ Return on equity (score card, statements tab, valuation form, factor model) is t
 (`statement_basis.owners_equity`), as P/B already was. For banks and insurers the parent's equity is total equity less
 İş Yatırım's minority line (`history.py`; equal to Yahoo's figure in 23 of 23 periods of six banks). A table without that line has no ratio
 where more than 10% of the profit goes to outside owners. Enterprise value (Greenblatt, screens) and the DCF count the outside owners of
-subsidiaries at book value (`outside_owners`): EBIT, cash flow and debt are the whole group's. EV/EBITDA is İş Yatırım's own.
+subsidiaries at book value (`outside_owners`): EBIT, cash flow and debt are the whole group's. EV/EBITDA (industrial template only;
+`statement_basis.ev_ebitda`, scorecard@15, 2027-01-02) is (market value of every class + outside owners at book value + net debt) / EBITDA of the last twelve months, under the same
+`usable_ev` floor. Until then it was İş Yatırım's: the same sum without the outside owners at 292 of 303 companies, wrong at others (0.0 for SAMAT, a multiple for companies
+with a negative EBITDA) and empty above about 40, which pulled the sector medians down. Where a report shows less than half the depreciation of an earlier report of the same
+year (`depreciation_known`; eight companies) EBITDA is unknown and neither ratio is given.
 Operating profit in every ratio (EBITDA, ROIC, Altman, Greenblatt, the screens) is gross profit less marketing, administration and R&D
 (`statement_basis.core_operating`) since 2026-12-27; the official line "esas faaliyet kârı" also counts exchange differences and the interest in
 trade credit ("other operating income and expense"). Retailers that pay suppliers late look better on it (EBEBK 3.7 against 1.1 billion). The source's EV/EBITDA rests on the former: median distance 2% against 16%. The statements

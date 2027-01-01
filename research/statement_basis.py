@@ -896,6 +896,38 @@ def profit_turn(record):
     return 'loss' if now < 0 else 'profit'
 
 
+def depreciation_known(record):
+    """False when a report behind the last twelve months shows less than half the depreciation of an earlier report of the same
+    year: a cumulative add-back cannot fall, the line was left out (SAMAT 0.0 after a half year of 8.6, BRKO's year-end 0.0 after
+    nine months of 15.7). Operating profit before depreciation is then not known."""
+    values, last = record['values'].get('depreciation'), record['periods'][-1]
+    if not values:
+        return False
+    at = {p: v * k for p, v, k in zip(record['periods'], values, record['k']) if v is not None and k}
+    month = lambda p: int(p.split('/')[1])
+    for p in {last, year_before(last), f'{int(last[:4]) - 1}/12'} & set(at):
+        before = [v for q, v in at.items() if q[:4] == p[:4] and month(q) < month(p) and v > 0]
+        if before and at[p] < 0.5 * max(before):
+            return False
+    return True
+
+
+def ev_ebitda(cap, outside, net_debt, ebitda):
+    """{'evEbitda', 'evWhy'?}: (market value + outside owners at book value + net debt) / twelve months' EBITDA.
+
+    Until scorecard@15 İş Yatırım's figure stood here. At 292 of 303 companies it is the same sum without the outside owners;
+    the others were wrong: 0.0 for SAMAT, a multiple for companies with a negative EBITDA (PRZMA, PSDTC), nothing above about
+    40 (the sector medians came out too low) and nothing usable for companies without inflation accounting (THYAO, EREGL).
+    evWhy: 'zarar' EBITDA is zero or below, 'nakit' mostly net cash (usable_ev), 'eksik' an input is missing."""
+    owners = cap + outside if _num(cap) and _num(outside) else None
+    if not _num(owners) or not _num(net_debt) or not _num(ebitda):
+        return {'evEbitda': None, 'evWhy': 'eksik'}
+    if ebitda <= 0:
+        return {'evEbitda': None, 'evWhy': 'zarar'}
+    ev = usable_ev(owners + net_debt, owners)
+    return {'evEbitda': round(ev / ebitda, 1)} if ev is not None else {'evEbitda': None, 'evWhy': 'nakit'}
+
+
 def trailing_net_income(record):
     return trailing(record, 'netIncome')
 
