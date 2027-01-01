@@ -2103,3 +2103,4 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Health: the noon run published, 40/40.
 - Done: turn of the year (SPK bulletins of 2027, intraday chart's day and change, no waiting on holidays; HANDOVER).
 - Next: Saturday's weekly price history; the first 2027 SPK bulletin (about 7 January); December CPI around 4–5 January; the first 2026/12 bank report.
+- Released 20270101-123226; undo `bash research/rollback.sh 20270101-123226`.
