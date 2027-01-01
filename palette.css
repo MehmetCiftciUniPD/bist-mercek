@@ -1,0 +1,24 @@
+/* Command palette of kripto.html and egitim.html (palette.box.js), in the variables of madp.css; same look as index.html. */
+.top .palbtn{margin-left:auto;border-color:var(--line);color:var(--muted);padding:5px 10px;font:12px/1.6 'IBM Plex Mono',monospace;white-space:nowrap}
+.top .palbtn:hover{color:var(--ink)}.top .palbtn+button{margin-left:0}
+dialog.pal{background:var(--pane);color:var(--ink);border:1px solid var(--line);padding:0;margin:12vh auto auto;width:min(640px,calc(100vw - 32px));max-height:72vh;overflow:hidden}
+dialog.pal[open]{display:flex;flex-direction:column}
+dialog.pal::backdrop{background:rgba(0,0,0,.6)}:root.light dialog.pal::backdrop{background:rgba(0,0,0,.35)}
+.pal-in{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line)}
+#palQ{flex:1;min-width:0;height:52px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--ink);font:16px 'IBM Plex Sans',system-ui,sans-serif;padding:0;outline:none}
+#palQ:focus-visible{border-bottom-color:var(--accent)}#palQ::placeholder{color:var(--muted);opacity:1}
+.pal-x{display:none;border:0;background:none;color:var(--accent);min-height:44px;padding:0 4px;font-weight:500}
+#palList{list-style:none;margin:0;padding:4px 0;overflow-y:auto;overscroll-behavior:contain}
+#palList li[role=option]{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:baseline;gap:10px;padding:8px 16px;cursor:pointer;border-left:3px solid transparent;font-size:15px}
+#palList li[role=option]:not(:has(small)){grid-template-columns:auto minmax(0,1fr) auto}
+#palList li[aria-selected=true]{background:color-mix(in srgb,var(--accent) 12%,var(--pane));border-left-color:var(--accent)}
+#palList b{font:600 13px 'IBM Plex Mono',monospace;min-width:52px}#palList li.nc span{grid-column:1/3}
+#palList li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#palList small,#palList em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}
+#palList small{overflow:hidden;text-overflow:ellipsis;max-width:240px}
+#palList .pal-none{padding:16px;color:var(--muted);font-size:14px}
+.pal-stat{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pal-foot{margin:0;padding:8px 16px;border-top:1px solid var(--line);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}
+kbd{display:inline-block;min-width:22px;text-align:center;font:12px/1.5 'IBM Plex Mono',monospace;background:var(--base);border:1px solid var(--line);padding:0 6px;color:var(--ink)}
+@media(max-width:899px),(pointer:coarse){.pal-x{display:block}}
+@media(max-width:640px){dialog.pal{margin:8px auto auto;max-height:calc(100dvh - 16px)}#palList li[role=option]{grid-template-columns:auto minmax(0,1fr) auto}#palList small{grid-column:1/-1;grid-row:2;max-width:none}.pal-foot{display:none}}
