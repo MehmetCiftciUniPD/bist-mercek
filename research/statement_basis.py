@@ -103,12 +103,15 @@ def one_notice(n, fields):
     out = {**n, **{k: {f: x for f, x in zip(fields, n[k]) if x is not None} for k in ('v', 'c')}}
     at = fields.index('rdExpense') if 'rdExpense' in fields else None
     fin = fields.index('financeRevenue') if 'financeRevenue' in fields else None
+    inv = fields.index('shortInvestments') if 'shortInvestments' in fields else None
     for k in ('v', 'c'):
         # Read for this line (longer lists) and not found beside a gross profit: the company reports no R&D.
         if at is not None and len(n[k]) > at and n[k][at] is None and 'grossProfit' in out[k]:
             out[k]['rdExpense'] = 0.0
         if fin is not None and len(n[k]) > fin and n[k][fin] is None and 'netIncome' in out[k]:
             out[k]['financeRevenue'] = 0.0   # read for it: no finance arm
+        if inv is not None and len(n[k]) > inv and n[k][inv] is None and 'cash' in out[k]:
+            out[k]['shortInvestments'] = 0.0
     for column in (out['v'], out['c']):
         # The parent's profit line left at zero (MRSHL, KARSN 2025) or holding the minority's part (ARSAN 10.9 instead of
         # -387.7): the balance sheet's profit of the period decides when it and the group's total bear that out.
@@ -543,6 +546,20 @@ def first_filing(filed, table):
     return {**values, 'fcf': free_cash(values), 'coreOperating': core_operating(values)}
 
 
+def ahead_of_table(raw, notices):
+    """Periods a notice has and İş Yatırım's table not yet (it follows two to seven days later), newest reports of industrial
+    companies. A notice that contradicts itself waits for the table: the parent's profit beside another one in the balance
+    sheet (TURGG's year with a nine-month income statement), or assets of another size than the last report's (a wrong unit)."""
+    last = max(raw, key=key)
+    before, out = raw[last].get('assets'), []
+    for p in sorted((p for p in notices if key(p) > key(last)), key=key):
+        v = notices[p]['v']
+        shown, own, assets = v.get('netIncome'), v.get('periodEarnings'), v.get('assets')
+        if all(map(_num, (shown, own, assets, before))) and abs(shown - own) <= max(0.5, 2e-3 * abs(own)) and before > 0 and 0.05 < assets / before < 20:
+            out.append(p)
+    return out
+
+
 def build(history, kap, cpi, registry=None, differing=(), summary=None):
     """{code: record}; a record has the keys of a history.json company plus mode, k, power and `filed`
     (periods read from KAP). `differing`: codes whose table contradicts KAP (validation-report.json); for
@@ -553,6 +570,13 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
     for code, record in history['companies'].items():
         raw, late = raw_columns(record), set(record.get('provenance') or {})
         notices = notice_columns(kap.get('companies', {}).get(code), fields)
+        early = ahead_of_table(raw, notices) if record['group'] == 'XI_29' and raw else []
+        for p in early:
+            # A line the notice leaves empty is zero where the report before it has zero (capital increase 833 of 833, debt 223 of
+            # 226, inventories 152 of 152 stored periods); otherwise it stays unknown until the table comes.
+            before = raw[max(raw, key=key)]
+            raw[p] = {**{f: 0.0 for f, v in before.items() if v == 0 and f != 'depreciation'}, **notices[p]['v']}
+            late.add(p)
         wrong_unit = correct_units(raw, notices)
         reports = ((registry or {}).get('companies', {}).get(code) or {}).get('periods', {}).get(record['periods'][-1]) or [None, None, 0]
         newest = (summary or {}).get(f"{code}:{record['periods'][-1]}") or {}
@@ -563,6 +587,10 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         wrong_income = correct_income(raw, notices) if record['group'] == 'XI_29' else []
         warnings = list(record.get('warnings') or [])
         entry, money, own_filing = {**record}, cpi, {}
+        if early:
+            entry['early'] = early      # read from the KAP notice alone so far
+            entry['provenance'] = {**(record.get('provenance') or {}), **{p: {'source': f"https://www.kap.org.tr/tr/Bildirim/{notices[p]['notice']}",
+                                   'retrieved': notices[p].get('retrieved'), 'kapPublished': notices[p]['published']} for p in early}}
         if wrong_income:
             entry['incomeFixed'] = wrong_income
         if wrong_unit:
@@ -873,7 +901,7 @@ def multiples(record, quote, cap):
     if not record:
         return {'pe': pe, 'pb': pb, **({} if pe else {'peWhy': 'tablo'})}
     trailing = trailing_net_income(record)
-    own = record.get('origin') == 'kap'
+    own = record.get('origin') == 'kap' or bool(record.get('early'))      # early: the source's ratios rest on the report before
     # The source adds a new listing's year in March money to nine months in September money (VEYAS 18.5 against 16.1).
     inflated = record['group'] == 'XI_29' and record['mode'] == 'nominal' or bool(record.get('yearLifted'))
     # Banks and insurers: the source's trailing profit is not the parent's of the consolidated reports (ALBRK 2.2 against 1.7,

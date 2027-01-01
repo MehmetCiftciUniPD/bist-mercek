@@ -102,3 +102,17 @@ def test_other_notices_of_a_year_end_are_kept_beside_the_first(ks):
     assert {k: stored[k] for k in first} == first and ks.unread(jobs, companies) == []           # the first stays, none is read twice
     ks.add_later(stored, ['8'], [record('8', 100.0, 'Konsolide olmayan')])
     assert [x['notice'] for x in stored['later']] == ['8', '9']                                   # another scope is kept too
+
+
+def test_a_period_the_table_does_not_have_is_read_first(research):
+    k = research('kap-statements')
+    history = {'AAA': {'group': 'XI_29', 'periods': ['2025/12', '2026/9']}}
+    registry = {'notices': {'1': {'codes': ['AAA'], 'period': '2025/12', 'published': '2026-03-01T18:00'},
+                            '2': {'codes': ['AAA'], 'period': '2026/12', 'published': '2027-02-20T18:00'}}}
+    assert k.wanted(registry, [{'codes': ['AAA']}], history, set())[0] == ('AAA', '2026/12', ['2'])
+    # The separate report of a company that files a consolidated one waits for it; a company with separate reports only does not.
+    stored = {'periods': {'2025/12': {'basis': 'Konsolide'}}}
+    alone = {'basis': 'Konsolide olmayan'}
+    assert k.too_early(alone, stored, '2026/12', history['AAA']) and not k.too_early({'basis': 'Konsolide'}, stored, '2026/12', history['AAA'])
+    assert not k.too_early(alone, {'periods': {'2025/12': alone}}, '2026/12', history['AAA'])
+    assert not k.too_early(alone, stored, '2026/9', history['AAA'])

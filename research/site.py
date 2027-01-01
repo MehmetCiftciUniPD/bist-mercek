@@ -372,6 +372,8 @@ def companies():
         if statement:
             # Statement period of the data shown vs the latest on KAP, with first publication times.
             per = statement['periods']
+            if statement['kapLatest'] in ((h or {}).get('early') or []):      # shown from the KAP notice, ahead of İş Yatırım's table
+                statement = {**statement, 'normalized': statement['kapLatest'], 'status': 'current'}
             row['fs'] = {'p': statement['normalized'], 'kap': statement['kapLatest'], 'st': statement['status'],
                          'off': statement.get('offCalendar') and not (h or {}).get('calendarYear') or None,
                          'pub': (per.get(statement['normalized']) or [None])[0], 'kapPub': (per.get(statement['kapLatest']) or [None])[0],

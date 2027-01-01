@@ -547,3 +547,32 @@ def test_a_second_notice_with_the_same_figures_changes_nothing(cpi):
     year['end'] = '2025-12'
     year['later'] = [{**filed(dict(assets=310, equity=160, currentAssets=120, revenue=150, netIncome=30), '2', '2026-08-29T18:10'), 'end': '2026-06'}]
     assert 'revised' not in sb.build(history, kap, cpi)['AAA']                         # another period under the same label
+
+
+def test_a_notice_ahead_of_the_table_is_used_at_once():
+    """KONTR filed its nine months on 2026-12-30: a loss of 11.8 billion and negative equity. The table takes two to seven days."""
+    b, cpi = sb, sb.Cpi(CPI)
+    u = cpi.factor('2025/12', '2026/9')
+    fields = ['assets', 'equity', 'currentAssets', 'netIncome', 'periodEarnings', 'revenue', 'rdExpense', 'financeRevenue', 'cash', 'shortInvestments', 'parentEquity']
+    company = {'group': 'XI_29', 'basis': 'Konsolide', 'source': 's', 'periods': ['2025/9', '2025/12', '2026/6'],
+               'values': {'assets': [700., 1000 * u, 1100.], 'equity': [300., 400 * u, 350.], 'currentAssets': [200., 300 * u, 250.],
+                          'netIncome': [5., 8 * u, -90.], 'revenue': [50., 80 * u, 30.], 'capitalIncrease': [0., 0., 0.], 'longDebt': [3., 4., 5.]}}
+    notice = lambda v, c, day: {'basis': 'Konsolide', 'notice': '1', 'published': day, 'v': v, 'c': c}
+    year = notice([1000., 400., 300., 8., 8., 80., 0., 0., 9., 0., 400.], [900., 380., 280., 7., 7., 70., 0., 0., 9., 0., 380.], '2026-03-10T18:00')
+    nine = notice([900., -60., 210., -500., -500., 45., None, None, 2., None, -60.], [1000 * u, 400 * u, 300 * u, 6.5, 6.5, 65., None, None, 9 * u, 1., 400 * u], '2026-12-30T20:37')
+    build = lambda p: b.build({'companies': {'AAA': json.loads(json.dumps(company))}}, {'fields': fields, 'companies': {'AAA': {'periods': p}}}, cpi)['AAA']
+    r = build({'2025/12': year, '2026/9': nine})
+    assert r['periods'][-1] == '2026/9' and r['early'] == ['2026/9'] and r['k'][-1] == 1.0
+    last = {f: v[-1] for f, v in r['values'].items()}
+    assert last['equity'] == -60 and last['netIncome'] == -500 and last['shortInvestments'] == 0
+    assert last['capitalIncrease'] == 0 and last['longDebt'] is None      # zero in the report before; five in it: unknown
+    assert r['provenance']['2026/9']['source'].endswith('/Bildirim/1') and 'provenance' not in company
+    assert b.trailing(r, 'netIncome') == pytest.approx(r['values']['netIncome'][1] * r['k'][1] - 500 - 5 * r['k'][0])
+    # The source's ratios rest on the report before: none of them is taken, and negative equity has no P/B.
+    m = b.multiples(r, {'pe': 7.0, 'pb': 0.4}, 1700.)
+    assert m == {'pe': None, 'pb': None, 'peWhy': 'zarar'}
+    # A notice that contradicts itself waits for the table: another profit in the balance sheet, or a wrong unit.
+    other = {**nine, 'v': [900., -60., 210., -500., -20., *nine['v'][5:]]}
+    unit = {**nine, 'v': [None if x is None else x / 1000 for x in nine['v']]}
+    for bad in (other, unit):
+        assert build({'2025/12': year, '2026/9': bad})['periods'][-1] == '2026/6'

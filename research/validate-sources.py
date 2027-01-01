@@ -169,7 +169,14 @@ def main():
             values = column(used, max(used['periods'], key=lambda p: tuple(map(int, p.split('/')))))
             acc, cross = accounting(values), compare_sources(k, column(used, PERIOD) or {})
             company = used
-        conf[code] = confidence(company, reg.get(code), cross, acc)
+        entry_of = reg.get(code)
+        early = effective[code].get('early') or []
+        if entry_of and entry_of['kapLatest'] in early:
+            # The site shows the KAP notice of a period the table does not have yet: that is the newest report, and it is scored.
+            company, entry_of = effective[code], {**entry_of, 'status': 'current'}
+            acc = accounting(column(company, entry_of['kapLatest']))
+            cross = compare_sources(k, column(company, PERIOD)) if k and PERIOD in early else cross
+        conf[code] = confidence(company, entry_of, cross, acc)
     now = datetime.now(ISTANBUL).isoformat(timespec='minutes')
     compared = sum(v for k, v in counts.items() if not k.startswith('accounting_'))
     meta = {**contract.envelope('BIST', as_of=now[:10], sources=['KAP özet finansal tablolar', 'İş Yatırım mali tablolar'],

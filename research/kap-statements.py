@@ -30,7 +30,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 import contract
-from statement_store import year_before
+from statement_store import sort_key, year_before
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -66,9 +66,10 @@ CASH = {
     'fcf': ('ifrs-full_CashFlowsFromUsedInOperatingActivities', 'ifrs-full_CashFlowsFromUsedInInvestingActivities'),
 }
 LATER = {'rdExpense': 'ifrs-full_ResearchAndDevelopmentExpense', 'financeRevenue': 'kap-fr_RevenueFromFinanceSectorOperations'}   # income lines read since 2026-12-27; last in FIELDS, older lists are shorter
-STATEMENTS = {'2': BALANCE, '3': {**INCOME, **LATER}, '5': CASH}   # first digit of the taxonomy role
-FIELDS = [*BALANCE, *INCOME, *CASH, *LATER]
-STOCKS = set(BALANCE)
+SINCE_2027 = {'shortInvestments': 'kap-fr_CurrentFinancialInvestments'}   # balance sheet line read since 2027-01-01 (equal to the table's in 14 of 14 notices)
+STATEMENTS = {'2': {**BALANCE, **SINCE_2027}, '3': {**INCOME, **LATER}, '5': CASH}   # first digit of the taxonomy role
+FIELDS = [*BALANCE, *INCOME, *CASH, *LATER, *SINCE_2027]
+STOCKS = {*BALANCE, *SINCE_2027}
 UNITS = {'TL': 1e-6, '1000TL': 1e-3, '1000000TL': 1.0}
 
 # general_role_: the common template; holding_role_: groups with a finance arm (KCHOL, SAHOL, SISE, TCELL).
@@ -182,6 +183,9 @@ def wanted(registry, universe, history, differing, undecided=()):
             latest[code] = max(latest.get(code, period), period, key=lambda p: tuple(map(int, p.split('/'))))
     for (code, period), notices in by.items():
         annual = period.endswith('/12')
+        if ahead(period, history[code]):
+            ranked.append((-1, code, period, [i for _, i in sorted(notices)]))
+            continue
         if code in differing:
             rank = 0
         elif annual:
@@ -198,6 +202,19 @@ def wanted(registry, universe, history, differing, undecided=()):
         if period in history[code]['periods']:
             ranked.append((rank, code, period, [i for _, i in sorted(notices)]))
     return [r[1:] for r in sorted(ranked)]
+
+
+def ahead(period, company):
+    """Is this period newer than every one İş Yatırım's table has? It takes the table two to seven days to get a report (KONTR's
+    nine months of 2026: a loss of 11.8 billion the site did not know of); the notice is read at once."""
+    at = lambda p: tuple(map(int, p.split('/')))
+    return at(period) > max(map(at, company['periods']))
+
+
+def too_early(record, stored, period, company):
+    """The separate report of a company that also files a consolidated one, read before that is out: not kept."""
+    had = (stored or {}).get('periods', {})
+    return ahead(period, company) and record['basis'] != 'Konsolide' and bool(had) and had[max(had, key=sort_key)]['basis'] == 'Konsolide'
 
 
 def choose(candidates):
@@ -341,6 +358,9 @@ def main():
                     later += 1
                 continue
             record = choose(found)
+            if record and too_early(record, companies.get(code), period, history[code]):
+                print(f'{code} {period}: yalnızca konsolide olmayan rapor var, konsolidesi bekleniyor')
+                continue
             if record and not missing:
                 stored = companies.setdefault(code, {'periods': {}})['periods'][period] = pack(record)
                 if period.endswith('/12') and len(asked) > 1:

@@ -88,3 +88,13 @@ def test_new_freshness_checks(research):
     assert get('splits', {'generatedAt': 'x', 'coverage': {'shares': 627}}) == ('x', 627)
     assert get('panel', {}) == (None, 0) and get('benchmarks', {}) == (None, 0)          # missing: "tarih yok"
     assert check['benchmarks'][4] == 9                                                 # weekly (Saturday duty)
+
+
+def test_a_report_read_from_kap_counts_as_current(research, tmp_path, monkeypatch):
+    health = research('health')
+    monkeypatch.setattr(health, 'DATA', tmp_path)
+    import statement_basis      # the one health.py imports
+    monkeypatch.setattr(statement_basis, 'load', lambda data: {'B': {'early': ['2026/12']}, 'C': {'periods': ['2026/9']}})
+    registry = {'companies': {'A': {'status': 'current', 'kapLatest': '2026/12'}, 'B': {'status': 'pending', 'kapLatest': '2026/12'},
+                              'C': {'status': 'pending', 'kapLatest': '2026/12'}}}
+    assert health.statements_current(registry) == 2

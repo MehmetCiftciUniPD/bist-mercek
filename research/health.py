@@ -30,13 +30,23 @@ def newest(values):
     return max(values) if values else None
 
 
+def statements_current(registry):
+    """Companies shown with their newest report on KAP: in İş Yatırım's table, or read from the notice while the table follows
+    (statement_basis.ahead_of_table). Hundreds of annual reports come within days in February and March."""
+    import statement_basis
+    shown = statement_basis.load(DATA)
+    return sum(1 for c, v in registry.get('companies', {}).items()
+               if v.get('status') == 'current' or v.get('status') == 'pending' and v.get('kapLatest') in (shown.get(c, {}).get('early') or []))
+
+
 def ai_current(analyses):
-    """Number of AI analyses whose newest period is the company's newest period in history.json."""
+    """Number of AI analyses whose newest period is the company's newest period in history.json, or a newer one."""
     path = DATA / 'history.json'
     if not path.exists():
         return 0
     latest = {c: (v.get('periods') or [None])[-1] for c, v in json.loads(path.read_text()).get('companies', {}).items()}
-    return sum(1 for c, v in analyses.items() if isinstance(v, dict) and (v.get('periods') or [None])[-1] == latest.get(c) is not None)
+    at = lambda p: tuple(map(int, p.split('/')))      # a text may already rest on a report the table does not have yet (statement_basis.ahead_of_table)
+    return sum(1 for c, v in analyses.items() if isinstance(v, dict) and v.get('periods') and latest.get(c) and at(v['periods'][-1]) >= at(latest[c]))
 
 
 # name, label, file, (newest timestamp, record count), max age in days, min records
@@ -64,7 +74,7 @@ CHECKS = [
     ('flows', 'Haftalık yabancı akımları (TCMB, Şeker/Bizim)', 'foreign-flows.json', lambda d: (max(d['weeks'], default=None), len(d['weeks'])), 14, 1),
     ('liquidity', 'Günlük işlem hacmi (Yahoo)', 'liquidity.json', lambda d: (d.get('generatedAt'), len(d.get('companies', {}))), 3, 400),
     ('statements', 'Mali tablo dönemleri (KAP kayıtlarıyla güncel şirketler)', 'statement-registry.json',
-     lambda d: (d.get('generatedAt'), d.get('counts', {}).get('current', 0)), 3, 500),
+     lambda d: (d.get('generatedAt'), statements_current(d)), 3, 500),
     ('validation', 'KAP ile İş Yatırım uyumu (2026/9 özet tablolar)', 'validation-report.json',
      lambda d: (d.get('generatedAt'), d.get('counts', {}).get('agree', 0)), 3, 450),
     # Full statements from KAP's notices: the 2025/12 ones tell which companies use inflation accounting.

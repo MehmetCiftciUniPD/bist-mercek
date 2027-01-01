@@ -2,6 +2,13 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-01 (round, 03:21 UTC) · Claude Code · A new report is used from KAP at once
+- KONTR, KUYAS and PAPIL filed their nine months on 29 and 30 December; the site still showed June, because a period came in only with İş Yatırım's table (two to seven days later: BTCIM, ALVES, MAVI, KAYSE).
+  KONTR's equity is -3.3 billion and its twelve-month loss 12.1 billion, not 3.0. In February and March this would have been hundreds of companies at a time.
+- `kap-statements.py` reads such a period first (`ahead`), `statement_basis.build` uses it (`early`), with two refusals (METHODOLOGY). `history.json` is not touched: the table's column comes as before and then fills the lines KAP's form does not have.
+- New line read from the notices: `shortInvestments` (equal to the table's in 14 of 14). The health count of current companies, the data checks and the "Mali tablolar" note follow.
+- Checked: every other company's record is the same as before; 14 stored notices read again.
+
 ## 2027-01-01 (round, 00:21 UTC) · Claude Code · The list follows each company's own newest report
 - The columns "2026/9 hasılat / net kâr" and the filter "2026/9 zararda" compared nine months for most, were empty for the 20 companies with a three- or six-month report, and would have stayed on September after the annual reports.
   They are the last twelve months now (`y12` in `data.json`, from `statement_basis.trailing`, the profit behind the P/E: no company disagrees). 289 companies in loss instead of 270, the same 289 whose P/E is empty for a loss.

@@ -25,6 +25,11 @@ signal; nothing is estimated silently; results that use estimates say how many.
     companies) next to a balance sheet as filed. 2023/12 and 2022/12 are the comparatives of the following
     year's report. Checked on 498 companies' own KAP notices: total assets and equity match in all of them,
     29 lines each, after dividing by the factor.
+  - **A period KAP has and the table does not** (2027-01-01) is used from the notice at once (`ahead_of_table`; the table follows two to
+    seven days later). It waits when the notice contradicts itself (another parent's profit in the balance sheet, assets 20 times the last
+    report's or a twentieth) or when only the separate report of a consolidating company is out. A line left empty in the notice
+    counts as zero only where the report before it has zero (capital increase 833 of 833 stored periods). P/E and P/B then come from
+    these figures, because the source's rest on the report before. Banks and insurers still wait for the table.
   - `kap-statements.py` reads the full statements from KAP's notices (append-only, `kap-statements.json`); a
     filed figure from there always wins. Without one, the table's known factor is divided out.
   - `mode` per company: `tms29` (restates), `nominal` (does not: 34 industrial issuers such as THYAO and EREGL, and all banks
