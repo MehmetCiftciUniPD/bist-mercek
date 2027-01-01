@@ -2097,3 +2097,4 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Health: no failed run in either repository since the last round.
 - Done: a rehearsal of the 2026/12 reports for 581 companies; scope rule, 2026/9 summary box and the AI check fixed (HANDOVER).
 - Next: Saturday's weekly price history; December CPI around 4–5 January; watch the first 2026/12 bank report.
+- Released 20270101-092854; undo `bash research/rollback.sh 20270101-092854`.
