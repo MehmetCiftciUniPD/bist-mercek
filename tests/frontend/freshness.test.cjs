@@ -64,3 +64,9 @@ eq(F.lastWeekdayClose(at('2026-03-22T20:00:00+03:00')), '2026-03-19');
   assert.equal(base('2027-01-04', '2026-12-31', '2027-01-04T11:00:00+03:00').base, 344);
   assert.equal(F.sessionBase('2026-12-31', '2026-12-31', 417, 2.02, null, at('2027-01-01T15:00:00+03:00')).base, 408.75);
 }
+
+// Until the new year's first close the year-to-date figures are last year's.
+assert.equal(F.pastYear('2026-12-31', Date.parse('2027-01-04T12:00:00+03:00')), '2026');
+assert.equal(F.pastYear('2026-12-31', Date.parse('2026-12-31T23:30:00+03:00')), null);
+assert.equal(F.pastYear('2027-01-04', Date.parse('2027-01-04T21:00:00+03:00')), null);
+assert.equal(F.pastYear(null, Date.now()), null);

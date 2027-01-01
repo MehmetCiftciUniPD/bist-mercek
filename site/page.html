@@ -1292,7 +1292,7 @@ function renderWatch() {
     // Runs of the same kind (daily buyback notices) become one row: count, date span, the latest detail and link.
     const ev = [];
     for (const e of by[r.c] || []) { const g = ev.at(-1); g && g.k === e.k ? (g.n++, g.from = e.t) : ev.push({ ...e, n: 1, from: e.t }); }
-    const perf = [['Hafta', r.wk], ['Ay', r.mo], ['Yılbaşı', r.ytd]].map(([k, v]) => `<div><dt>${k}</dt><dd>${pctCell(v)}</dd></div>`).join('');
+    const perf = [['Hafta', r.wk], ['Ay', r.mo], [YTD[0], r.ytd]].map(([k, v]) => `<div><dt>${k}</dt><dd>${pctCell(v)}</dd></div>`).join('');
     return `<article class="wcard" aria-labelledby="wc-${esc(r.c)}">
       <div class="wc-head">${starBtn(r.c)}<h3 id="wc-${esc(r.c)}"><button type="button" class="wc-code" data-open="${esc(r.c)}">${esc(r.c)}</button></h3><span class="wc-name">${esc(r.n || '')}</span></div>
       <div class="wc-px">${q ? `<b class="num">${N2.format(q.p)} TL</b>${has(q.chg) ? pctCell(q.chg) : ''}<small>${q.closed ? closeDay : `gecikmeli · ${esc(q.time)}`}</small>` : `<span class="dash">Fiyat yok</span>`}</div>
@@ -1421,6 +1421,16 @@ function renderSectors() {
 // change follows the list's rule (delayed price or the close; no live.json: the last close); week, month and
 // year to date are İş Yatırım's closes. A missing change is hatched, never drawn as zero.
 let tmPeriod = 'chg', tmWidth = 0, tmRO = null;
+let YTD = ['Yılbaşı', 'Yılbaşından beri'];
+// In the first days of a year the figures are still the last year's: name it (Freshness.pastYear).
+function nameYtd() {
+  const y = Freshness.pastYear(DATA.meta.priceDate, Date.now());
+  if (!y) return;
+  YTD = [y + ' yılı', y + ' getirisi'];
+  Columns.META.ytd = [YTD[0], `${y} yılının getirisi, %`];
+  for (const list of [Heatmap.PERIODS, HEAT_COLS]) list.find(x => x[0] === 'ytd')[1] = YTD[0];
+  TM_WHAT.ytd = YTD[1];
+}
 const TM_WHAT = { chg: 'günlük değişim', wk: '1 haftalık değişim', mo: '1 aylık değişim', ytd: 'yılbaşından beri değişim' };
 function tmapShell() {
   if (typeof Heatmap === 'undefined') return '';
@@ -3297,7 +3307,7 @@ function renderFile(r) {
   const waiting = r.co && !r.full;
   const h = waiting ? null : r.h, m = DATA.meta;
   const lp = livePrice(r);
-  const quote = quoteCell(r, lp) + [['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + '' : peWhyHtml(r)], ['PD/DD', has(r.pb) ? pbText(r.pb) : null], ['52 hafta aralığı (kapanış)', has(r.lo52) && has(r.hi52) ? `${PX.format(r.lo52)} – ${PX.format(r.hi52)}` : has(r.hi52) ? PX.format(r.hi52) : null], ['Yılbaşından beri', has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
+  const quote = quoteCell(r, lp) + [['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + '' : peWhyHtml(r)], ['PD/DD', has(r.pb) ? pbText(r.pb) : null], ['52 hafta aralığı (kapanış)', has(r.lo52) && has(r.hi52) ? `${PX.format(r.lo52)} – ${PX.format(r.hi52)}` : has(r.hi52) ? PX.format(r.hi52) : null], [YTD[1], has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2 aria-labelledby="fileCode">${starBtn(r.c)}<span id="fileCode">${esc(r.c)}</span></h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="iconbtn ws-fbtn" type="button" data-ws="focus" title="Odak: şirketi tüm genişlikte aç" aria-label="Odak: şirketi tüm genişlikte aç"><svg width="16" height="16" aria-hidden="true"><use href="#i-focus"/></svg></button><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
     <div class="quote">${quote}</div><p class="note">${lp && !lp.closed ? `Fiyat ${LIVE_PX?.agentAt ? 'TradingView’den' : 'Yahoo Finance’tan'}, gecikmeli; değişim ${PX.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.peOwn ? '. F/K bu sitede hesaplandı: piyasa değeri ÷ son 12 ayın net kârı' : r.peWhy === 'zarar' ? '. Son 12 ayda zarar olduğu için F/K yok' : ''}${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${has(r.pe) && h ? (t => t && `<p class="note">${esc(t)}</p>`)(Statements.profitNote(h, money, periodLabel)) : Statements.peWhy(r)?.text === 'yok' ? `<p class="note">F/K yok: ${esc(Statements.peWhy(r).title)}.</p>` : ''}${statementNote(r)}`;
@@ -4466,6 +4476,7 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
     if (selected && ANALYSES[selected.c]) { const t = state.tab; renderFile(selected); state.tab = t; showTab(); }
   });
   DATA = data;
+  nameYtd();
   rows = data.companies;
   for (const r of rows) { r.d = derive(r); r.key = fold(`${r.c} ${r.alt?.join(' ') || ''} ${r.n} ${r.sn || ''}`); }
   renderPulse();

@@ -83,7 +83,11 @@
     return Math.round(Math.round(price / step) * step * 100) / 100;
   }
 
-  const api = { sessionBase, missedClose, lastWeekdayClose, halfDay, istDay };
+  // The year the year-to-date figures are of when a new one has begun and its first close is not in yet ('2026' until the evening
+  // of 4 January 2027), else null: "since the start of the year" would name the wrong year.
+  const pastYear = (priceDate, now) => priceDate && Number.isFinite(now) && priceDate.slice(0, 4) < istDay(now).slice(0, 4) ? priceDate.slice(0, 4) : null;
+
+  const api = { pastYear, sessionBase, missedClose, lastWeekdayClose, halfDay, istDay };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Freshness = api;
 })(typeof window !== 'undefined' ? window : globalThis);

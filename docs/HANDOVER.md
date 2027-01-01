@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-01 (round, 15:21 UTC) · Claude Code · "Since the start of the year" on 1 January
+- Until the first close of a new year the year-to-date figures are last year's, under a label that names the new one. `Freshness.pastYear` (freshness.js) tells it; `nameYtd` in page.html then
+  writes "2026 yılı" / "2026 getirisi" in the list, the company file, the sector table and the map. The figures do not change; the usual label returns with the first close.
+- Checked, nothing wrong: 1.74 million daily candles (no high/low contradiction, no weekend bar, last close equals the official one where the day is the same, 9 missing sessions since 2024, all in 2024),
+  the page on a simulated 4 January in the session and after it, XU100 against Yahoo's daily closes.
+
 ## 2027-01-01 (round, 12:21 UTC) · Claude Code · The turn of the year
 - `spk-bulletins.py` read only "2026-…" bulletins from the 2026 page: nothing of 2027 would have come in. It now reads each year's page from the newest stored bulletin's year on
   (SPK makes a year's page with its first bulletin; until then the address answers 200 with a "not found" page).
