@@ -2110,3 +2110,4 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Done: last year's return is named so until the first close of 2027; daily candles and a simulated first session checked (HANDOVER).
 - Next: Saturday's weekly price history; December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.
 - Released 20270101-152615 (BIST) and 20270101-153159 (ABD, same label fix); undo with `bash research/rollback.sh <stamp>` in that repository.
+- Released again 20270101-153558: the column picker, drawn before the data, kept the old label.
