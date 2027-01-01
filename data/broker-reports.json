@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2027-01-01T13:18+03:00",
+ "fetchedAt": "2027-01-01T21:00+03:00",
  "sources": {
   "isy": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "model": "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -1355,14 +1355,14 @@
   },
   "ARCLK": {
    "strongBuy": 0,
-   "buy": 4,
+   "buy": 3,
    "hold": 9,
    "sell": 0,
    "strongSell": 0,
-   "mean": 121.96167,
-   "median": 114.5,
+   "mean": 114.14,
+   "median": 111.0,
    "low": 82.0,
-   "high": 208.0,
+   "high": 152.0,
    "price": 58.7
   },
   "ASELS": {
