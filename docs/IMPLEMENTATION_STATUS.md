@@ -2085,3 +2085,4 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Health: no failed run; BIST 40/40 and ABD both as of 2026-12-31.
 - Done: a period published on KAP is used before İş Yatırım's table has it (KONTR, KUYAS, PAPIL 2026/9).
 - Next: banks and insurers still wait for the table (their notices are not parsed); `kap-summary.py` for 2026/12; Saturday's weekly price history; December CPI around 4–5 January.
+- Released 20270101-033236; undo `bash research/rollback.sh 20270101-033236`. Auditor (`dogrulayici`): no blocking finding; the other 590 records unchanged.
