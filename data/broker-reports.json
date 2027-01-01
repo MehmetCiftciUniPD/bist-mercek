@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-31T22:23+03:00",
+ "fetchedAt": "2027-01-01T08:10+03:00",
  "sources": {
   "isy": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "model": "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -81,8 +81,7 @@
    "m3": {
     "rec": "TUT",
     "target": 129.82
-   },
-   "note": null
+   }
   },
   "ASELS": {
    "rec": "AL",
@@ -354,8 +353,7 @@
    "m3": {
     "rec": "AL",
     "target": 227.56
-   },
-   "note": null
+   }
   },
   "MGROS": {
    "rec": "AL",
@@ -471,8 +469,7 @@
    "m3": {
     "rec": "AL",
     "target": 163.64
-   },
-   "note": null
+   }
   },
   "THYAO": {
    "rec": "AL",
@@ -549,8 +546,7 @@
    "m3": {
     "rec": "AL",
     "target": 88.75
-   },
-   "note": null
+   }
   },
   "TTRAK": {
    "rec": "AL",
@@ -647,8 +643,7 @@
    "m3": {
     "rec": "AL",
     "target": 48.39
-   },
-   "note": null
+   }
   },
   "MAVI": {
    "rec": "AL",
@@ -705,8 +700,7 @@
    "m3": {
     "rec": "AL",
     "target": 700.24
-   },
-   "note": null
+   }
   },
   "SOKM": {
    "rec": "AL",
@@ -1000,8 +994,7 @@
    "m3": {
     "rec": "AL",
     "target": 26.62
-   },
-   "note": null
+   }
   },
   "LILAK": {
    "rec": "AL",
@@ -1594,10 +1587,10 @@
    "hold": 5,
    "sell": 0,
    "strongSell": 0,
-   "mean": 117.051125,
-   "median": 108.71702,
-   "low": 100.06318,
-   "high": 146.18242,
+   "mean": 117.0896,
+   "median": 108.752754,
+   "low": 100.09607,
+   "high": 146.23047,
    "price": 82.45
   },
   "ENTRA": {
@@ -1714,10 +1707,10 @@
    "hold": 1,
    "sell": 0,
    "strongSell": 0,
-   "mean": 64.342545,
-   "median": 63.06416,
-   "low": 60.52501,
-   "high": 69.43794,
+   "mean": 64.36369,
+   "median": 63.08489,
+   "low": 60.544903,
+   "high": 69.46077,
    "price": 25.5
   },
   "ISCTR": {
@@ -1798,10 +1791,10 @@
    "hold": 4,
    "sell": 0,
    "strongSell": 0,
-   "mean": 50.86951,
-   "median": 50.549786,
-   "low": 45.808315,
-   "high": 56.483105,
+   "mean": 50.88623,
+   "median": 50.5664,
+   "low": 45.82337,
+   "high": 56.501667,
    "price": 33.26
   },
   "LILAK": {
@@ -2014,10 +2007,10 @@
    "hold": 0,
    "sell": 0,
    "strongSell": 0,
-   "mean": 423.84146,
-   "median": 422.11145,
-   "low": 365.95752,
-   "high": 496.96515,
+   "mean": 423.5589,
+   "median": 421.83005,
+   "low": 365.71356,
+   "high": 496.63385,
    "price": 288.5
   },
   "TCELL": {
