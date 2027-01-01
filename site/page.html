@@ -1430,6 +1430,7 @@ function nameYtd() {
   Columns.META.ytd = [YTD[0], `${y} yılının getirisi, %`];
   for (const list of [Heatmap.PERIODS, HEAT_COLS]) list.find(x => x[0] === 'ytd')[1] = YTD[0];
   TM_WHAT.ytd = YTD[1];
+  renderColPick();   // drawn before the data came
 }
 const TM_WHAT = { chg: 'günlük değişim', wk: '1 haftalık değişim', mo: '1 aylık değişim', ytd: 'yılbaşından beri değişim' };
 function tmapShell() {
