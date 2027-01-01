@@ -39,14 +39,24 @@ def statements_current(registry):
                if v.get('status') == 'current' or v.get('status') == 'pending' and v.get('kapLatest') in (shown.get(c, {}).get('early') or []))
 
 
-def ai_current(analyses):
-    """Number of AI analyses whose newest period is the company's newest period in history.json, or a newer one."""
+AI_DAYS = 14        # some 48 texts are written a night, and hundreds of companies report within days: 600 take about two weeks
+
+
+def ai_current(analyses, today=None):
+    """Number of AI analyses whose newest period is the company's newest period in history.json, or a newer one. A text on the report
+    before counts while the new one is at most AI_DAYS old on KAP: the page folds it and says so (aitext.js)."""
+    today = today or datetime.now(ISTANBUL).date()
+    registry = DATA / 'statement-registry.json'
+    filed = json.loads(registry.read_text()).get('companies', {}) if registry.exists() else {}
+    def waiting(code, period):
+        first = (filed.get(code, {}).get('periods', {}).get(period) or [None])[0]
+        return bool(first) and (today - datetime.fromisoformat(first).date()).days <= AI_DAYS
     path = DATA / 'history.json'
     if not path.exists():
         return 0
     latest = {c: (v.get('periods') or [None])[-1] for c, v in json.loads(path.read_text()).get('companies', {}).items()}
     at = lambda p: tuple(map(int, p.split('/')))      # a text may already rest on a report the table does not have yet (statement_basis.ahead_of_table)
-    return sum(1 for c, v in analyses.items() if isinstance(v, dict) and v.get('periods') and latest.get(c) and at(v['periods'][-1]) >= at(latest[c]))
+    return sum(1 for c, v in analyses.items() if isinstance(v, dict) and v.get('periods') and latest.get(c) and (at(v['periods'][-1]) >= at(latest[c]) or waiting(c, latest[c])))
 
 
 # name, label, file, (newest timestamp, record count), max age in days, min records
@@ -93,7 +103,7 @@ CHECKS = [
     ('eventstudy', 'Olay çalışması (mali tablo açıklamaları)', 'event-study.json', lambda d: (d.get('generatedAt'), d.get('sample', {}).get('statements', 0)), 3, 5000),
     # Analyses are rewritten only when a company reports a new period, so the count that rests on each
     # company's latest period is the measure, not the age of the newest one.
-    ('ai', 'Yapay zekâ şirket analizleri (en son döneme dayanan)', 'ai-analyses.json',
+    ('ai', 'Yapay zekâ şirket analizleri (en son döneme dayanan ya da yeni bilançosu 14 günü doldurmamış)', 'ai-analyses.json',
      lambda d: (newest(v.get('generatedAt') for v in d.values() if isinstance(v, dict)), ai_current(d)), 45, 540),
     # Four shocks: USD/TRY plus Brent, VIX and the US 10-year from FRED. One means FRED was not read (2026-12).
     ('macrolp', 'Makro şokların haftalık etkisi (yerel projeksiyon)', 'macro-lp.json', lambda d: (d.get('generatedAt'), d.get('coverage', {}).get('shocks', 0)), 9, 4),

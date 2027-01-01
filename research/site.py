@@ -154,6 +154,7 @@ def price_breaks(weekly):
     return out
 
 
+SUMMARY_PERIOD = '2026/9'      # kap-summary.py and broker-summary.py were read for this period only
 LIST_FIELDS = ('revenue', 'netIncome', 'assets', 'equity', 'cash', 'shortInvestments', 'shortDebt', 'longDebt')
 
 
@@ -292,13 +293,15 @@ def companies():
         if len(codes) > 1:
             row['alt'] = [c for c in codes if c != code]
         for label, src in sources:
-            rec = next((src[f'{c}:2026/9'] for c in codes if f'{c}:2026/9' in src), None)
+            rec = next((src[f'{c}:{SUMMARY_PERIOD}'] for c in codes if f'{c}:{SUMMARY_PERIOD}' in src), None)
             if rec:
                 row['snap'] = {'prov': label, 'basis': rec.get('basis'), 'src': rec.get('source'),
                                'v': {k: rec[k] for k in SNAP if isinstance(rec.get(k), (int, float))},
                                'prev': {k: v for k, v in (rec.get('previous') or {}).items() if k in SNAP and isinstance(v, (int, float))}}
                 break
         h = next((hist['companies'][c] for c in codes if c in hist['companies']), None)
+        if h and statement_basis.key(h['periods'][-1]) > statement_basis.key(SUMMARY_PERIOD):
+            row.pop('snap', None)      # a newer report stands in the table above it; the summary is of one fixed period
         if h:
             arm = any((v or 0) > 0 for v in h['values'].get('financeRevenue') or [])
             if not arm:

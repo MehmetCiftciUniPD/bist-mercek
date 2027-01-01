@@ -3355,8 +3355,8 @@ function renderFile(r) {
     const names = { ...Object.fromEntries(FIELDS), commercialRevenue: 'Ticari hasılat (finans sektörü hariç)' };
     const items = Object.entries(r.snap.v).map(([k, v]) => `<div><span>${names[k] || k}</span><b class="${v < 0 ? 'neg' : ''}">${money(v)}</b>${has(r.snap.prev[k]) ? `<br><small>2025 sonu: ${money(r.snap.prev[k])}</small>` : ''}</div>`).join('');
     html += `<h3>2026/9 resmî özet</h3><div class="snap">${items}</div><p class="note">${esc(r.snap.prov)}${r.snap.basis ? ' · ' + esc(r.snap.basis) : ''} · TL. ${r.snap.src ? `<a href="${esc(r.snap.src)}" target="_blank" rel="noreferrer">Kaynağı aç ↗</a>` : ''}</p>`;
-  } else {
-    html += `<h3>2026/9 resmî özet</h3><p class="note">${waiting ? (r.detailFailed ? 'Yüklenemedi.' : 'Yükleniyor…') : 'Bu şirketin 2026 dokuz aylık tablosu KAP özetinde henüz yok.'}</p>`;
+  } else if (!waiting && !Statements.reaches(h, '2026/9')) {
+    html += '<h3>2026/9 resmî özet</h3><p class="note">Bu şirketin 2026 dokuz aylık tablosu KAP özetinde henüz yok.</p>';
   }
   ozet += '<div id="alarmBox"></div>' + provHtml(r, h, lp);   // the alert form after the analysis, before the sources
   const panel = (k, body) => TABS.some(t => t[0] === k) ? `<div id="tab-${k}\" role="tabpanel" aria-labelledby="tabBtn-${k}" tabindex="0">${body}</div>` : '';
@@ -4499,7 +4499,7 @@ fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.js
     const bad = H.checks.filter(c => !c.ok);
     $('liveStamp').insertAdjacentHTML('beforebegin', `<details class="foot" id="health"><summary>Veri durumu: ${bad.length ? `<b style="color:var(--bad)">${bad.length} kaynak gecikmede</b>` : `${H.checks.length} kaynağın hepsi güncel`} · kontrol ${esc(new Date(H.checkedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))}</summary><ul class="plain">${H.checks.map(c => `<li>${c.ok ? '✓' : '⚠'} ${esc(c.label)}${c.latest ? ` · son veri ${esc(new Date(c.latest.slice(0, 10)).toLocaleDateString('tr-TR'))}` : ''}${has(c.n) ? ` · ${N0.format(c.n)} kayıt` : ''}${c.problem ? ` · <b style="color:var(--bad)">${esc(c.problem)}</b>` : ''}${c.note ? ` · <span class="dash">${esc(c.note)}</span>` : ''}</li>`).join('')}</ul></details>`);
   }
-  $('foot').textContent = `Kaynaklar: ihraççı listesi KAP (${trDay(m.universeDate)}); 2026/9 özetleri KAP; geçmiş tablolar İş Yatırım (ilk toplama ${new Date(m.collectedAt).toLocaleDateString('tr-TR')}); kapanış fiyatları İş Yatırım (${m.priceDate ? new Date(m.priceDate).toLocaleDateString('tr-TR') : '—'}). KAP ile İş Yatırım ayrıştığında şirket "uyarı" ile işaretlenir. Eksik veri boş bırakılır, tahmin edilmez. Bu sayfa bilgi amaçlıdır; yatırım tavsiyesi değildir.`;
+  $('foot').textContent = `Kaynaklar: ihraççı listesi KAP (${trDay(m.universeDate)}); mali tablolar KAP bildirimleri ve İş Yatırım (ilk toplama ${new Date(m.collectedAt).toLocaleDateString('tr-TR')}); kapanış fiyatları İş Yatırım (${m.priceDate ? new Date(m.priceDate).toLocaleDateString('tr-TR') : '—'}). KAP ile İş Yatırım ayrıştığında şirket "uyarı" ile işaretlenir. Eksik veri boş bırakılır, tahmin edilmez. Bu sayfa bilgi amaçlıdır; yatırım tavsiyesi değildir.`;
   renderRegister();
   $('cmpCount').textContent = CMP.length ? `(${CMP.length})` : '';
   loadLive();

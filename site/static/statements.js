@@ -25,6 +25,11 @@
   const switchable = h => !!h && h.m === 'tms29' && (h.k || []).some(k => fin(k) && k !== 1);
   /** One column of values for the table or a chart. mode: 'real' or 'filed'. */
   const column = (h, field, mode) => h.p.map(p => mode === 'real' && switchable(h) ? real(h, field, p) : filed(h, field, p));
+  /** Does the table hold this period or a newer one? */
+  const reaches = (h, period) => {
+    const n = p => { const [y, m] = p.split('/').map(Number); return y * 12 + m; };
+    return !!h?.p?.some(p => n(p) >= n(period));
+  };
   /** Periods with at least one figure in this mode (2021 and earlier have none in one purchasing power). */
   const periods = (h, mode) => h.p.filter((_, i) => Object.keys(h.v).some(f => column(h, f, mode)[i] !== null));
   /** One sentence on what the figures are. `label` formats a period. */
@@ -145,6 +150,6 @@
   }
   /** The small line under a return: whose profit it is. */
   const scoreProfit = sc => (sc.stretched ? `${(COUNT[sc.months] || String(sc.months)).replace(/^./, c => c.toLocaleUpperCase('tr'))} aylık kâr yıllığa çevrildi` : sc.months < 12 ? 'Son 12 ayın kârı' : '');
-  const api = { yearEnds, scoreBasis, scoreProfit, revised, peWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, note };
+  const api = { yearEnds, scoreBasis, scoreProfit, revised, peWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, reaches, note };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Statements = api;
 })(typeof window !== 'undefined' ? window : globalThis);

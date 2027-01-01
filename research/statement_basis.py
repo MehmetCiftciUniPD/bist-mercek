@@ -143,6 +143,24 @@ def current_filings(raw, notices, scope=None):
     return out
 
 
+def lone_scope(code, newest, filings, notices, summary):
+    """(scope, first day known) of a company that now files one report a period, else (None, None).
+
+    Read from the newest back to the last period with two reports. The scope is the newest one known there, from the notice itself or from
+    the KAP summary (2026/9 only: reading it for the newest period alone would have brought ALGYO's and ICUGS's consolidated years back
+    with their 2026/12 reports); the day is that of the earliest report known to have it."""
+    scope = since = None
+    for p in sorted((p for p in filings if key(p) <= key(newest)), key=key, reverse=True):
+        if filings[p][2] != 1:
+            break
+        basis = ((notices.get(p) or {}).get('basis') or (summary or {}).get(f'{code}:{p}', {}).get('basis') or '').casefold()
+        if basis and scope and basis != scope:
+            break
+        if basis:
+            scope, since = basis, filings[p][0]
+    return scope, since
+
+
 def correct_units(raw, notices):
     """Periods whose notice states a currency unit its figures are not in, put right in place.
 
@@ -579,9 +597,9 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
                       **{f: v for f, v in notices[p]['v'].items() if industry or f in record['values']}}
             late.add(p)
         wrong_unit = correct_units(raw, notices)
-        reports = ((registry or {}).get('companies', {}).get(code) or {}).get('periods', {}).get(record['periods'][-1]) or [None, None, 0]
-        newest = (summary or {}).get(f"{code}:{record['periods'][-1]}") or {}
-        revised = current_filings(raw, notices, (newest.get('basis') or '').casefold() if reports[2] == 1 else None) if record['group'] == 'XI_29' else {}
+        filings = ((registry or {}).get('companies', {}).get(code) or {}).get('periods', {})
+        scope, alone = lone_scope(code, record['periods'][-1], filings, notices, summary) if record['periods'] else (None, None)
+        revised = current_filings(raw, notices, scope) if industry else {}
         first = {p: notices[p] for p in revised}
         correct_income(raw, first)      # TURGG's first 2025 notice carries the nine-month income statement
         notices = {**notices, **{p: {**n, 'first': first[p]['v']} for p, n in revised.items()}}
@@ -678,8 +696,8 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
         if later:
             entry['comparative'] = later        # published with the next year's report, not in its own time
         changed = {p: {'notice': n['notice'], 'published': n['published'], 'values': {f: v for f, v in cols[p].items() if v is not None},
-                       # Another scope counts once the newest report is out in that scope alone.
-                       'since': n['published'] if n.get('basis') == first[p].get('basis') else max(n['published'], reports[0] or '')}
+                       # Another scope counts once the company files in that scope alone.
+                       'since': n['published'] if n.get('basis') == first[p].get('basis') else max(n['published'], alone or '')}
                    for p, n in revised.items() if p in cols and p not in own_filing}
         if changed:
             entry['revised'] = changed

@@ -98,3 +98,16 @@ def test_a_report_read_from_kap_counts_as_current(research, tmp_path, monkeypatc
     registry = {'companies': {'A': {'status': 'current', 'kapLatest': '2026/12'}, 'B': {'status': 'pending', 'kapLatest': '2026/12'},
                               'C': {'status': 'pending', 'kapLatest': '2026/12'}}}
     assert health.statements_current(registry) == 2
+
+
+def test_ai_texts_have_two_weeks_after_a_new_report(research, tmp_path, monkeypatch):
+    """Hundreds of annual reports come within days and some 48 texts are written a night: a queue, not a fault."""
+    import json
+    from datetime import date
+    h = research('health')
+    monkeypatch.setattr(h, 'DATA', tmp_path)
+    (tmp_path / 'history.json').write_text(json.dumps({'companies': {c: {'periods': ['2026/9', '2026/12']} for c in 'ABC'}}))
+    (tmp_path / 'statement-registry.json').write_text(json.dumps({'companies': {c: {'periods': {'2026/12': ['2027-03-10T18:00', '1', 1]}} for c in 'AB'}}))
+    texts = {'A': {'periods': ['2026/9', '2026/12']}, 'B': {'periods': ['2026/9']}, 'C': {'periods': ['2026/9']}}
+    assert h.ai_current(texts, date(2027, 3, 24)) == 2       # C: no filing date, not excused
+    assert h.ai_current(texts, date(2027, 3, 25)) == 1

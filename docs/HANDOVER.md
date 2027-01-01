@@ -2,6 +2,15 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-01 (round, 09:21 UTC) · Claude Code · The year-end rehearsed
+- A made-up 2026/12 report for 581 companies (half on KAP only, half also in the table, December CPI added) was run through `statement_basis.build`, the score card, the validation and the site build.
+  Figures of every older period, modes, growth and twelve-month profits came out as they should. Found and fixed:
+  - ALGYO and ICUGS (one standalone report a period since 2026) fell back to their consolidated years, because the scope came from the KAP summary of the newest period and that summary stops at 2026/9.
+    `lone_scope()` reads it from the newest one-report period whose scope is known. ICUGS's standalone years count in back-tests from 2026-03-02 (its first known standalone-only report), before from 2026-10-30.
+  - The "2026/9 resmî özet" box goes by itself when a newer period is in the table; `kap-summary.py` and `broker-summary.py` stay one-period scripts (the notices are read in full now) and need no 2026/12 version.
+  - Health: an AI text on the report before counts for 14 days after the new one (some 48 texts a night, hundreds of reports within days).
+- `quant.py` and `screens.py` were rehearsed too, with the reports dated inside the prices (the day of use comes from the registry's `notices`): same coverage, scores and lists rest on 2026/12. Not rehearsed: the AI texts. `history.py` PERIODS stays fixed; it is only run by hand for a new listing.
+
 ## 2027-01-01 (round, 06:21 UTC) · Claude Code · Banks and insurers from KAP too
 - They report first (late January) and had no reader. `kap-statements.py` has three more templates (`LENDERS`); only a period the table lacks is read, so nothing changes today.
   Test: 2026/9 taken out of the table for the 16 lenders with a history and read back from their notices: the same lines, twelve-month profit, P/E and P/B (ISCTR files in thousands, so its last digit is rounded).

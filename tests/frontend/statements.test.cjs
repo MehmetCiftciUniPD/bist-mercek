@@ -87,3 +87,7 @@ assert.equal(S.peWhy({ pe: 5, peWhy: 'zarar' }), null); assert.equal(S.peWhy({ p
 const rv = S.revised({ rv: [['2025/12', '1564696', '2026-03-02', false], ['2024/12', '7', '2025-03-08', true], ['2023/12', '8', '2024-08-23', false]] }, p => p.slice(0, 4));
 assert.ok(rv.length === 2 && /düzelttiği/.test(rv[0].text) && rv[0].links.length === 2 && rv[0].links[0].link === '2025 (KAP, 02.03.2026)' && rv[0].links[0].url.endsWith('/1564696'));
 assert.ok(/konsolide olmayan/.test(rv[1].text) && rv[1].links.length === 1 && S.revised({}).length === 0 && S.revised(null).length === 0);
+
+// The fixed 2026/9 summary: months are numbers ('2026/12' sorts before '2026/9' as text).
+assert.ok(S.reaches({ p: ['2026/6', '2026/12'] }, '2026/9') && S.reaches({ p: ['2026/9'] }, '2026/9'));
+assert.ok(!S.reaches({ p: ['2025/12', '2026/6'] }, '2026/9') && !S.reaches(null, '2026/9'));

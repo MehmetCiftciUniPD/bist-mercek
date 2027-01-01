@@ -589,3 +589,16 @@ def test_a_banks_notice_ahead_of_the_table():
     assert r['values']['assets'][1] is None and 'financeRevenue' not in r['values']      # the year-ago column holds no balance sheet
     assert sb.as_known({'BNK': r})['BNK']['periods'] == ['2025/12', '2026/12', '2027/3']
     assert sb.multiples(r, {'pe': 9.0, 'pb': 0.1}, 430.) == {'pe': 10.0, 'pb': 3.09, 'pbOwn': True, 'peOwn': True}
+
+
+def test_the_scope_of_a_company_that_files_alone_survives_its_next_report():
+    """The KAP summary stops at 2026/9: read for the newest period alone, ALGYO's consolidated years came back with the 2026/12 report."""
+    filings = {'2025/12': ['2026-03-06', '1', 2], '2026/6': ['2026-08-08', '2', 1], '2026/9': ['2026-10-27', '3', 1], '2026/12': ['2027-03-05', '4', 1]}
+    summary = {'AAA:2026/9': {'basis': 'Konsolide Olmayan'}}
+    alone = {'2026/12': {'basis': 'Konsolide olmayan'}}
+    want = ('konsolide olmayan', '2026-10-27')
+    assert sb.lone_scope('AAA', '2026/9', filings, {}, summary) == want                 # 2026/6: one report, its scope not read
+    assert sb.lone_scope('AAA', '2026/12', filings, alone, summary) == want
+    assert sb.lone_scope('AAA', '2026/12', filings, {}, summary) == want                # the new notice not read yet
+    assert sb.lone_scope('AAA', '2026/12', filings, {'2026/12': {'basis': 'Konsolide'}}, summary) == ('konsolide', '2027-03-05')
+    assert sb.lone_scope('AAA', '2026/12', {**filings, '2026/12': ['2027-03-05', '4', 2]}, alone, summary) == (None, None)
