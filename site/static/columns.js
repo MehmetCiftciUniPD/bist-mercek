@@ -51,7 +51,7 @@
     mdd3: ['En büyük düşüş', 'Son 3 yıl'],
     adv: ['İşlem hacmi', 'Günlük ortalama, 20 gün'],
     dc: ['Veri kontrolü', 'Mali tablo ve fiyat verisinin 8 kontrolünden kaçı geçti; yatırım puanı değildir'],
-    bbr: ['Geri alım / sermaye', 'Son 31 gündeki geri alım'],
+    bbr: ['Geri alım / sermaye', 'Geri alınan payların sermayeye oranı, KAP bildirimlerindeki son toplam (bir ayın alımı değil); şirket oran yazmadıysa programdaki alımlardan hesaplanır. Son 30 günde geri alım bildirimi olmayanlarda boş'],
     ins: ['Patron net', 'Son 30 gün, adet'],
     fhc: ['Fon payı', 'Tasfiye fonlarındaki pay, sermayeye oranı (%)'],
     frn: ['Yabancı payı', 'Takasta yabancı oranı'],

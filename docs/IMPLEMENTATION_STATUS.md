@@ -2146,3 +2146,8 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Health: no failed run. ABD's Saturday run is done and right; BIST's started at 09:22 UTC and was still running when this round ended (not yet compared).
 - Done: yearly growth on the company's own corrected base (HANDOVER, METHODOLOGY); released as `20270102-092935`, checked live.
 - Next: BIST's Saturday run against the rehearsal (605 series; KONTR, KCAER, DMSAS corrected; PKART in); December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.
+
+## Round 2027-01-02 12:21 UTC (scheduled)
+- Health: no failed run, 40 of 40 sources healthy. BIST's Saturday run matched the rehearsal (HANDOVER).
+- Done: the buyback column says what its figure is; equal Greenblatt places (scorecard@18).
+- Next: December CPI around 4–5 January; first close of 2027 (4 January evening: year-to-date labels); the first 2027 SPK bulletin; the first 2026/12 bank report.

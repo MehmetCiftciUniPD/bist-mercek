@@ -18,7 +18,7 @@ Contract: valid in sidecar `ai-analyses.meta.json` · `ai-analyses@2` · validat
 
 ## `benchmarks.json` (37 KB)
 
-Contract: valid · `benchmarks@1` · validation `passed` · as of 2026-12-25
+Contract: valid · `benchmarks@1` · validation `passed` · as of 2026-12-31
 
 - `schemaVersion`: number
 - `market`: string
@@ -1798,7 +1798,7 @@ Contract: valid · `liquidity@1` · validation `passed` · as of 2026-12-31
 
 ## `macro-lp.json` (4 KB)
 
-Contract: valid · `macro-lp@1` · validation `passed` · as of 2026-12-18
+Contract: valid · `macro-lp@1` · validation `passed` · as of 2026-12-25
 
 - `schemaVersion`: number
 - `market`: string
@@ -2105,15 +2105,14 @@ Contract: valid · `price-checks@6` · validation `passed` · as of 2026-12-31
 
 ## `price-history-gaps.json` (0 KB)
 
-Contract: valid in sidecar `price-history-gaps.meta.json` · `price-history@1` · validation `passed` · as of 2026-12-25
+Contract: valid in sidecar `price-history-gaps.meta.json` · `price-history@1` · validation `passed` · as of 2026-12-31
 
 - `DUNYH`: string
-- `PKART`: string
 - `TERA`: string
 
-## `price-history.json` (1,571 KB)
+## `price-history.json` (1,582 KB)
 
-Contract: valid · `price-history@1` · validation `passed` · as of 2026-12-25
+Contract: valid · `price-history@1` · validation `passed` · as of 2026-12-31
 
 - `schemaVersion`: number
 - `market`: string
@@ -2133,7 +2132,7 @@ Contract: valid · `price-history@1` · validation `passed` · as of 2026-12-25
 - `reference`: string
 - `note`: string
 - `companies`: object
-  - `<key>` × 604 (e.g. `A1CAP`): object
+  - `<key>` × 605 (e.g. `A1CAP`): object
     - `d`: array<number>
     - `c`: array<number>
 
@@ -2411,7 +2410,7 @@ Contract: valid in sidecar `risk-flags.meta.json` · `risk-flags@1` · validatio
 
 ## `run-plan.json` (1 KB)
 
-Contract: valid · `run-plan@1` · validation `not_validated` · as of 2027-01-02T03:42+00:00
+Contract: valid · `run-plan@1` · validation `not_validated` · as of 2027-01-02T09:23+00:00
 
 - `schemaVersion`: number
 - `market`: string
@@ -2436,7 +2435,7 @@ Contract: valid · `run-plan@1` · validation `not_validated` · as of 2027-01-0
 
 ## `scorecard.json` (556 KB)
 
-Contract: valid · `scorecard@17` · validation `passed` · as of 2026-12-31
+Contract: valid · `scorecard@18` · validation `passed` · as of 2026-12-31
 
 - `schemaVersion`: number
 - `market`: string
@@ -2559,7 +2558,7 @@ Contract: valid · `share-history@2` · validation `passed` · as of 2027-01-02
 - `steps`: object
   - `<key>` × 626 (e.g. `A1CAP`): array<array>
 
-## `signal-lab.json` (190 KB)
+## `signal-lab.json` (194 KB)
 
 Contract: valid · `signal-lab@7` · validation `passed` · as of 2026-12-31
 
@@ -2628,7 +2627,7 @@ Contract: valid · `signal-lab@7` · validation `passed` · as of 2026-12-31
   - `bars`: number
   - `rule`: string
 - `indicators`: array<object>
-  - item (121 items):
+  - item (122 items):
     - `id`: string
     - `name`: string
     - `desc`: string
@@ -2780,12 +2779,12 @@ Contract: valid · `statement-registry@1` · validation `passed` · as of 2026-1
     - `period`: string
     - `rule`: string
 
-## `statement-updates.json` (24 KB)
+## `statement-updates.json` (25 KB)
 
 Contract: valid · `statement-update@1` · validation `passed` · as of 2027-01-02
 
 - `entries`: array<object>
-  - item (90 items):
+  - item (93 items):
     - `code`: string
     - `period`: string
     - `at`: string

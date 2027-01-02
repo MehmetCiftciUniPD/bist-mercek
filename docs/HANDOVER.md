@@ -2,6 +2,14 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-02 (round, 12:21 UTC) · Claude Code · Buyback share's description, equal Greenblatt places
+- The list's "Geri alım / sermaye" column was described as the last 31 days' purchases; the figure is the share of capital the company holds or has bought in all, from its newest
+  notice (GSDHO 15.6%, DAGI 14.7%). Described as that now. 118 companies' stated share was set against the form's own share count: where it is lower (MAGEN, ORGE) the company has sold shares.
+- Greenblatt places (`scorecard.places`, scorecard@18): equal figures share the better place. 194 of 438 companies had a sum equal to another's and were ordered by file position (up to four
+  places apart); nobody crosses the page's first-20% line.
+- BIST's Saturday run matched the rehearsal: 605 weekly series, KONTR, KCAER and DMSAS corrected, PKART in, BJKAS two and a half years longer, TRHOL's false 100-fold week gone. The four shares whose
+  risk measures differ from Yahoo's (SEKUR, BJKAS, SEKFK, TRHOL) differ because Yahoo leaves their capital increases unadjusted. KONTR, KUYAS, PAPIL 2026/9 still not in İş Yatırım's table.
+
 ## 2027-01-02 (round, 09:21 UTC) · Claude Code · Last year's growth on the company's own corrected base
 - Yearly growth was compared with each company's own report (768 figures): 720 within 1%. Most of the rest are companies that changed last year's figure in the newest report (another
   classification, a merged or sold business): GUBRF's revenue showed -17% for +31%, CLEBI -5% for +44%, KUVVA +279% for -28%. `statement_basis.rebased` stores that figure (`h.b`),

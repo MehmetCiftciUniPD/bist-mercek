@@ -36,3 +36,9 @@ def test_twelve_months_beside_an_interim_balance_sheet():
     now, stretched = sc.twelve_months(record, '2026/9', 9)
     assert stretched and now.netIncome == 40 and now.revenue == 520 and now.assets == 1200
     assert sc.twelve_months(record, '2025/12', 12)[0].netIncome == -80
+
+
+def test_equal_figures_share_a_place():
+    import scorecard as sc
+    assert sc.places([5, 2, 2, 9, 1]) == [4, 2, 2, 5, 1]
+    assert sc.places([]) == []

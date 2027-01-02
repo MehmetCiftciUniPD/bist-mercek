@@ -176,6 +176,14 @@ def altman(now):
             'x': [r(x1), r(x2), r(x3), r(x4)]}
 
 
+def places(values):
+    """Place of each value, smallest first; equal values share the better place (1, 2, 2, 4)."""
+    first = {}
+    for place, v in enumerate(sorted(values), start=1):
+        first.setdefault(v, place)
+    return [first[v] for v in values]
+
+
 def return_on_capital(now, scale=lambda v: v):
     """(roic, rate_source) for one period: EBIT x (1 - tax) / (equity + interest-bearing debt - cash and
     short-term investments).
@@ -311,13 +319,14 @@ def main():
             card['fcfYield'] = value.get('fcfYield')
         cards[code] = card
 
-    # Greenblatt rank: each measure ranked best-first, ranks summed, lowest total is best.
+    # Greenblatt rank: each measure ranked best-first, ranks summed, lowest total is best. Equal figures share a place:
+    # until scorecard@18 194 of 438 companies had a sum equal to another's and were ordered by their place in the file.
     pool = [c for c in cards.values() if c['t'] == 'industrial' and c.get('magic') and num(c['magic']['yield']) and num(c['magic']['roc'])]
     for key in ('yield', 'roc'):
-        for rank, card in enumerate(sorted(pool, key=lambda c: -c['magic'][key]), start=1):
-            card['magic'][key + 'Rank'] = rank
-    for rank, card in enumerate(sorted(pool, key=lambda c: c['magic']['yieldRank'] + c['magic']['rocRank']), start=1):
-        card['magic'].update(rank=rank, of=len(pool))
+        for card, place in zip(pool, places([-c['magic'][key] for c in pool])):
+            card['magic'][key + 'Rank'] = place
+    for card, place in zip(pool, places([c['magic']['yieldRank'] + c['magic']['rocRank'] for c in pool])):
+        card['magic'].update(rank=place, of=len(pool))
 
     # Sector medians of positive multiples, same template only.
     groups = {}
@@ -332,7 +341,7 @@ def main():
                 card['val'][key + 'Median'] = r(median, 2)
                 card['val'][key + 'Peers'] = len(values)
 
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@17', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@18', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
     out = {**meta, 'bases': [list(b) for b in BASES], 'priceDate': market['date'],
            'report': 'reports/Temel analiz skor kartı yöntemleri.md', 'companies': dict(sorted(cards.items()))}
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
