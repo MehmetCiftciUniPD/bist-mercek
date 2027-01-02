@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2027-01-01T21:00+03:00",
+ "fetchedAt": "2027-01-02T07:34+03:00",
  "sources": {
   "isy": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/takip-listesi.aspx",
   "model": "https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/is-yatirimin-onerileri.aspx",
@@ -14,7 +14,7 @@
    "close": 14.94,
    "w1": {
     "rec": "AL",
-    "target": 32.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -34,7 +34,7 @@
    "close": 145.3,
    "w1": {
     "rec": "AL",
-    "target": 302.03
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -53,7 +53,7 @@
    "close": 68.75,
    "w1": {
     "rec": "AL",
-    "target": 117.5
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -72,7 +72,7 @@
    "close": 58.7,
    "w1": {
     "rec": "TUT",
-    "target": 98.16
+    "target": null
    },
    "m1": {
     "rec": "TUT",
@@ -91,7 +91,7 @@
    "close": 406.75,
    "w1": {
     "rec": "AL",
-    "target": 534.57
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -110,7 +110,7 @@
    "close": 268.75,
    "w1": {
     "rec": "AL",
-    "target": 445.35
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -129,7 +129,7 @@
    "close": 417.0,
    "w1": {
     "rec": "AL",
-    "target": 592.09
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -186,7 +186,7 @@
    "close": 648.0,
    "w1": {
     "rec": "AL",
-    "target": 952.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -206,7 +206,7 @@
    "close": 79.0,
    "w1": {
     "rec": "AL",
-    "target": 130.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -226,7 +226,7 @@
    "close": 38.8,
    "w1": {
     "rec": "AL",
-    "target": 69.33
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -246,7 +246,7 @@
    "close": 102.3,
    "w1": {
     "rec": "TUT",
-    "target": 148.7
+    "target": null
    },
    "m1": {
     "rec": "TUT",
@@ -266,7 +266,7 @@
    "close": 82.45,
    "w1": {
     "rec": "AL",
-    "target": 120.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -285,7 +285,7 @@
    "close": 32.5,
    "w1": {
     "rec": "AL",
-    "target": 45.0
+    "target": null
    },
    "m1": {
     "rec": "TUT",
@@ -305,7 +305,7 @@
    "close": 63.25,
    "w1": {
     "rec": "TUT",
-    "target": 112.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -325,7 +325,7 @@
    "close": 33.26,
    "w1": {
     "rec": "AL",
-    "target": 48.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -344,7 +344,7 @@
    "close": 122.1,
    "w1": {
     "rec": "AL",
-    "target": 200.26
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -363,7 +363,7 @@
    "close": 426.0,
    "w1": {
     "rec": "AL",
-    "target": 957.17
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -382,7 +382,7 @@
    "close": 15.65,
    "w1": {
     "rec": "SAT",
-    "target": 18.0
+    "target": null
    },
    "m1": {
     "rec": "SAT",
@@ -401,7 +401,7 @@
    "close": 170.4,
    "w1": {
     "rec": "AL",
-    "target": 232.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -440,7 +440,7 @@
    "close": 288.5,
    "w1": {
     "rec": "AL",
-    "target": 470.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -460,7 +460,7 @@
    "close": 83.95,
    "w1": {
     "rec": "AL",
-    "target": 124.05
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -479,7 +479,7 @@
    "close": 344.0,
    "w1": {
     "rec": "AL",
-    "target": 584.5
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -537,7 +537,7 @@
    "close": 42.7,
    "w1": {
     "rec": "AL",
-    "target": 71.06
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -556,7 +556,7 @@
    "close": 348.25,
    "w1": {
     "rec": "AL",
-    "target": 500.0
+    "target": null
    },
    "m1": {
     "rec": "TUT",
@@ -576,7 +576,7 @@
    "close": 65.4,
    "w1": {
     "rec": "AL",
-    "target": 151.01
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -634,7 +634,7 @@
    "close": 18.98,
    "w1": {
     "rec": "AL",
-    "target": 37.78
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -653,7 +653,7 @@
    "close": 26.16,
    "w1": {
     "rec": "AL",
-    "target": 57.14
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -672,7 +672,7 @@
    "close": 114.5,
    "w1": {
     "rec": "AL",
-    "target": 173.54
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -691,7 +691,7 @@
    "close": 460.0,
    "w1": {
     "rec": "AL",
-    "target": 735.42
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -710,7 +710,7 @@
    "close": 37.34,
    "w1": {
     "rec": "AL",
-    "target": 95.86
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -729,7 +729,7 @@
    "close": 17.0,
    "w1": {
     "rec": "AL",
-    "target": 34.76
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -748,7 +748,7 @@
    "close": 17.05,
    "w1": {
     "rec": "AL",
-    "target": 31.61
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -768,7 +768,7 @@
    "close": 18.04,
    "w1": {
     "rec": "AL",
-    "target": 30.14
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -788,7 +788,7 @@
    "close": 25.5,
    "w1": {
     "rec": "AL",
-    "target": 51.7
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -808,7 +808,7 @@
    "close": 281.75,
    "w1": {
     "rec": "AL",
-    "target": 399.33
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -828,7 +828,7 @@
    "close": 10.77,
    "w1": {
     "rec": "AL",
-    "target": 18.83
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -847,7 +847,7 @@
    "close": 151.0,
    "w1": {
     "rec": "AL",
-    "target": 297.24
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -866,7 +866,7 @@
    "close": 2.76,
    "w1": {
     "rec": "AL",
-    "target": 3.57
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -905,7 +905,7 @@
    "close": 32.38,
    "w1": {
     "rec": "TUT",
-    "target": 40.23
+    "target": null
    },
    "m1": {
     "rec": "TUT",
@@ -925,7 +925,7 @@
    "close": 177.0,
    "w1": {
     "rec": "AL",
-    "target": 337.58
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -945,7 +945,7 @@
    "close": 7.51,
    "w1": {
     "rec": "AL",
-    "target": 10.96
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -965,7 +965,7 @@
    "close": 4.59,
    "w1": {
     "rec": "AL",
-    "target": 6.7
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -985,7 +985,7 @@
    "close": 7.79,
    "w1": {
     "rec": "AL",
-    "target": 18.37
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -1004,7 +1004,7 @@
    "close": 18.5,
    "w1": {
     "rec": "AL",
-    "target": 42.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -1024,7 +1024,7 @@
    "close": 306.75,
    "w1": {
     "rec": "AL",
-    "target": 450.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -1044,7 +1044,7 @@
    "close": 374.5,
    "w1": {
     "rec": "AL",
-    "target": 477.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
@@ -1082,7 +1082,7 @@
    "close": 34.98,
    "w1": {
     "rec": "AL",
-    "target": 56.0
+    "target": null
    },
    "m1": {
     "rec": "AL",
