@@ -2134,3 +2134,4 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Health: no failed run in either repository.
 - Done: free cash flow yield over firm value (scorecard@17; HANDOVER, METHODOLOGY).
 - Next: Saturday's weekly runs (05:07 / 06:41 UTC) against the rehearsal; December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.
+- Released 20270102-032641; undo `bash research/rollback.sh 20270102-032641`. Checked by dogrulayici (453 companies recomputed, no difference).
