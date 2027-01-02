@@ -2,6 +2,14 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-02 (round, 06:21 UTC) · Claude Code · Daily bars reach the build; 52-week range from daily closes
+- Fault: `data/smc` is not committed, and `publish-site.sh` brought the published files in only after `site.py` had run. Every run without a new Smart Money reading (the night duty, a
+  hand release) therefore published one-year returns from the weekly series, a week old (off by 5.4 points on average, more than 5 points at 211 of 567 shares; SAFKR -56% for -48%)
+  and no relative volume. The files now come in before the build, and the script warns when most returns are weekly.
+- 52-week high and low: daily closes (`site.daily_range`) instead of weekly ones, which missed the turns inside a week at 44 of 45 shares checked. Checked against Yahoo's daily closes:
+  44 of 45 equal; SEKFK differs because Yahoo leaves its capital increase unadjusted (the exchange's own year-to-date return agrees with ours).
+- Anything `site.py` computes from a file that is not committed needs that file before the build.
+
 ## 2027-01-02 (round, 03:21 UTC) · Claude Code · Free cash flow yield over firm value (scorecard@17)
 - Operating cash here is before interest and lease principal (26 of 34 notices sampled put interest under financing, 8 print no line), but the yield divided it by the owners' value
   alone. Net debt is now in the denominator (`statement_basis.cash_yield`): TKNSA 186% to 45%, KONTR 176% to 30%, THYAO 17% to 7%; three companies that are mostly net cash have none (`fcfWhy`).

@@ -11,9 +11,6 @@ if [ "${GITHUB_ACTIONS:-}" = "true" ] && git -C "$root" fetch -q --depth 50 orig
     git -C "$root" merge -q --ff-only FETCH_HEAD && echo "publish: fast-forwarded to the latest main before building"
   fi
 fi
-"$PY" "$root/research/site.py"
-work="$(mktemp -d)"
-cp -a "$root/site/dist/." "$work/"
 # The live site, fetched once and pinned to its commit: the SMC merge, live.json and the guard below all
 # compare against the same tree. A failed fetch is retried and reported instead of being skipped silently
 # (2026-12-08 13:28 UTC: the SMC carry-over saw nothing and only the guard kept the live site).
@@ -23,19 +20,31 @@ for try in 1 2 3; do
   echo "publish: gh-pages could not be fetched (try $try of 3)" >&2
   [ "$try" = 3 ] || sleep $((10 * try))
 done
-# Smart Money files (data/smc) are rebuilt once a day by CI and not committed.
-# Between rebuilds, and when a hand publish runs from a checkout with an older
-# copy, keep the published file wherever its last bar is newer.
+# Smart Money files (data/smc) are rebuilt once a day by CI and not committed. Between rebuilds, and when a hand
+# publish runs from a checkout with an older copy, the published file is taken wherever its last bar is newer. Before
+# the build: the one-year return, the 52-week range and the relative volume are read from these daily bars (until
+# 2027-01-02 they came after it, and every run without a new reading published a return a week old and no volume).
 if [ -n "$live" ]; then
   pub="$(mktemp -d)"
   if git -C "$root" archive "$live" smc > "$pub/smc.tar" && tar -x -C "$pub" -f "$pub/smc.tar"; then
-    mkdir -p "$work/smc"
-    "$PY" "$root/research/smc_merge.py" "$work/smc" "$pub/smc" "$root/data/smc-summary.json"
+    mkdir -p "$root/data/smc"
+    "$PY" "$root/research/smc_merge.py" "$root/data/smc" "$pub/smc" "$root/data/smc-summary.json"
   else
     echo "publish: smc/ could not be read from the live site; the guard decides" >&2
   fi
   rm -rf "$pub"
 fi
+"$PY" "$root/research/site.py"
+work="$(mktemp -d)"
+cp -a "$root/site/dist/." "$work/"
+"$PY" - "$work/data.json" <<'PY'
+import json, sys
+perf = [r['perf'] for r in json.load(open(sys.argv[1], encoding='utf-8'))['companies'] if r.get('perf')]
+daily = sum('from' in p for p in perf)
+print(f'publish: one-year return from daily closes for {daily} of {len(perf)} shares')
+if daily < len(perf) / 2:
+    print('::warning::Bir yıllık getirilerin çoğu haftalık seriden; günlük çubuklar derlemeye girmemiş ya da eski.')
+PY
 # Intraday chart files (data/intraday) are rebuilt with the Smart Money reading and not committed: carry the
 # published ones over where the build has none or an older one.
 if [ -n "$live" ]; then

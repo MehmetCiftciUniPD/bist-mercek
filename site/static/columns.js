@@ -17,7 +17,7 @@
     usd: ['1 yıl ($)', '1 yıllık fiyat değişimi, dolar bazında'],
     rel: ['1 yıl XU100', "1 yıllık değişim, BIST 100'e göre"],
     dd: ['Zirveden', '52 haftalık zirveye uzaklık'],
-    lo52: ['52 hafta dip', 'Son 52 haftanın en düşük kapanışı (haftalık kapanışlar ve son gün)'],
+    lo52: ['52 hafta dip', 'Son 52 haftanın en düşük kapanışı (günlük kapanışlar; günlük serisi olmayan hissede haftalık)'],
     rv20: ['Göreli hacim', 'Son seansın hacmi ÷ önceki 20 seansın ortalaması; 1 = olağan'],
     pspk: ['52 hafta', 'Haftalık kapanış çizgisi, son 52 hafta (fiyat serisindeki kırılmadan sonrası); kesikli çizgi başladığı düzey. Satır ekrana gelince indirilir.'],
     smcT: ['Fiyat yapısı', 'Smart money yapısı (yükseliş / düşüş)'],

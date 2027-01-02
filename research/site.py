@@ -117,12 +117,25 @@ def last_split(splits):
 def daily_metrics(bars):
     """Relative volume from the daily bars of smc/<CODE>.json: the last session's volume over the mean of the 20
     sessions before it. Left out when the last bar has no volume (it may still be being written) or one of the 20
-    is missing; never counted as zero. (The bars go back to 1999, so no 52-week figure is taken from them here:
-    `lo52` comes from the same weekly closes as `hi52`.)"""
+    is missing; never counted as zero."""
     c, v = bars.get('c') or [], bars.get('v') or []
     if len(v) < 21 or len(v) != len(c) or not all(isinstance(x, (int, float)) and x > 0 for x in v[-21:]):
         return {}
     return {'rv20': round(v[-1] / (sum(v[-21:-1]) / 20), 3)}
+
+
+def daily_range(bars, sessions, price, brk=None):
+    """(high, low) of the daily closes of the year up to the newest official close, or None: also when the bars do not hold that
+    session, end on another price (a split the bars do not know yet), start later than the year, or the year spans a break.
+    Weekly closes missed the turns inside a week: SEKUR's low 1.45 for 1.32."""
+    if len(sessions or []) != 2 or not bars.get('d') or not isinstance(price, (int, float)) or price <= 0:
+        return None
+    start, end = ((date.fromisoformat(d) - date(1970, 1, 1)).days for d in (sessions[0][0], sessions[1][0]))
+    year = [(d, c) for d, c in zip(bars['d'], bars['c']) if start < d <= end and c]
+    if not year or year[-1][0] != end or abs(year[-1][1] / price - 1) > 0.005 or bars['d'][0] > start + 7 or (brk and start < brk['d']):
+        return None
+    closes = [c for _, c in year] + [price]
+    return max(closes), min(closes)
 
 
 def year_range(series, price, day, split, brk):
@@ -395,7 +408,7 @@ def companies():
         if spl:
             row['spl'] = spl
         if series:
-            span = year_range(series, q.get('price'), market['date'], spl, brk)
+            span = daily_range(bars, market.get('marks'), q.get('price'), brk) or year_range(series, q.get('price'), market['date'], spl, brk)
             if span:
                 row['hi52'], row['lo52'] = span
             if marks:
@@ -744,7 +757,7 @@ def main():
             series = {**series, 'spl': spl}
         (OUT / 'prices' / f'{code}.json').write_text(json.dumps(series, separators=(',', ':')), encoding='utf-8')
     # Daily Smart Money files and the (uncommitted) delayed prices.
-    # data/smc is not committed: when it is absent, publish-site.sh carries the
+    # data/smc is not committed: publish-site.sh first brings the published files in; when it is absent, it carries the
     # files over from the previously published site.
     if (DATA / 'smc').is_dir():
         (OUT / 'smc').mkdir(exist_ok=True)

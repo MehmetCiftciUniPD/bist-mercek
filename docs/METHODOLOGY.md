@@ -259,7 +259,8 @@ shows the later notice's figures, not the first's (CASA, DUNYH, MMCAS, MRSHL, TU
 
 Weekly series start at the last flagged jump that is not bridged (`price_checks.trim`): a week in which only Yahoo's scale was wrong, and
 which was corrected with İş Yatırım's official return, does not cut a share's history; any other flagged move does. Daily series are not
-bridged and start at the last flag. The 52-week high and low are weekly closes of the last 365 days, and are left out across a break.
+bridged and start at the last flag. The 52-week high and low are daily closes up to
+the newest official one (`site.daily_range`, 2027-01-02); weekly closes of the last 365 days where a share has no daily bars of that session. Both are left out across a break.
 
 ## 4. Statistical inference
 
