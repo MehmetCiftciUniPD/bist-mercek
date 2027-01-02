@@ -2123,3 +2123,8 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Done: EV/EBITDA computed from our own statements (scorecard@15; HANDOVER, METHODOLOGY).
 - Next: see Saturday's run confirm the price-history rehearsal; December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.
 - Released 20270101-213024; undo `bash research/rollback.sh 20270101-213024`. Checked by dogrulayici. Open, small: AHGAZ's old table figure (12.9) not explained; CANTE's depreciation fell by a third in nine months.
+
+## Round 2027-01-02 00:21 UTC (scheduled)
+- Health: no failed run in either repository.
+- Done: P/E and P/B checked against our statements; MAVI's January year-end; depreciation limit relative to EBITDA; empty P/B says why (HANDOVER, METHODOLOGY).
+- Next: Saturday's weekly runs (05:07 / 06:41 UTC) against the rehearsal; December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.

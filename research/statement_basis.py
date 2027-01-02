@@ -633,9 +633,10 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
                 mode, cols, power, source = 'unknown', raw, {p: p for p in raw}, {}
         elif record['group'] == 'XI_29':
             lifted = None if code in off else lift_year(raw, notices, cpi)
+            # Asked of every company, not only those flagged for late filings: MAVI's year ends in January and it files in time.
             stated = stated_shifts(notices) if code in off else {}
             months = stated[max(stated, key=key)] if stated else \
-                fiscal_shift(notices, cpi) if code in off and notices.get('2025/12') and notices.get('2024/12') else None
+                fiscal_shift(notices, cpi) if notices.get('2025/12') and notices.get('2024/12') else None
             if months or any(stated.values()):     # its own months from here on, in place of the labels'
                 money = Shifted(cpi, months, stated)
                 if months:
@@ -896,20 +897,23 @@ def profit_turn(record):
     return 'loss' if now < 0 else 'profit'
 
 
-def depreciation_known(record):
-    """False when a report behind the last twelve months shows less than half the depreciation of an earlier report of the same
-    year: a cumulative add-back cannot fall, the line was left out (SAMAT 0.0 after a half year of 8.6, BRKO's year-end 0.0 after
-    nine months of 15.7). Operating profit before depreciation is then not known."""
+DEPRECIATION_GAP = 0.1   # an assumption: a contradiction that can move EBITDA by more than this leaves it unknown
+
+
+def depreciation_known(record, ebitda):
+    """False when the depreciation inside the last twelve months contradicts itself by more than a tenth of `ebitda`.
+
+    The add-back is cumulative within a year, so a report that shows less than an earlier one of the same year left part of it
+    out or moved it (SAMAT 0.0 after a half year of 8.6; CANTE 1,096 after 1,650, half of its EBITDA). Small drops are
+    exchange differences and reclassifications (GRSEL, 2% of EBITDA) and are left alone."""
     values, last = record['values'].get('depreciation'), record['periods'][-1]
-    if not values:
+    if not values or not _num(ebitda):
         return False
     at = {p: v * k for p, v, k in zip(record['periods'], values, record['k']) if v is not None and k}
-    month = lambda p: int(p.split('/')[1])
+    month, gap = lambda p: int(p.split('/')[1]), 0
     for p in {last, year_before(last), f'{int(last[:4]) - 1}/12'} & set(at):
-        before = [v for q, v in at.items() if q[:4] == p[:4] and month(q) < month(p) and v > 0]
-        if before and at[p] < 0.5 * max(before):
-            return False
-    return True
+        gap += max([v - at[p] for q, v in at.items() if q[:4] == p[:4] and month(q) < month(p)] + [0])
+    return gap <= DEPRECIATION_GAP * abs(ebitda)
 
 
 def ev_ebitda(cap, outside, net_debt, ebitda):
@@ -972,11 +976,20 @@ def multiples(record, quote, cap):
     # The source rounds to one decimal: 0.07 and 0.14 both read 0.1, and most of the exchange trades below book value. The
     # exact ratio takes its place where it rounds to the source's.
     exact = owners_equity({f: v[-1] for f, v in record['values'].items() if v})
-    if out['pb'] and cap and _num(exact) and exact > 0:
+    if not out['pb'] and cap and _num(exact):      # nothing in the table: equity below zero, or a ratio it leaves out (ANELE 105)
+        out['pb'] = None
+        if exact > 0:
+            out['pb'], out['pbOwn'] = round(cap / exact, 2 if cap < exact else 1), True
+        else:
+            out['pbWhy'] = 'eksi'
+    elif out['pb'] and cap and _num(exact) and exact > 0:
         if abs(cap / exact - out['pb']) <= 0.0501:
             out['pb'] = round(cap / exact, 2)
         elif lender:      # ALBRK 0.6 against 0.49, ANSGR 0.9 against 1.04: not the last balance sheet's equity
             out['pb'], out['pbOwn'] = round(cap / exact, 2), True
+    # The table keeps the first notice where the company corrected it the same day (ULUSE 6.2 against 6.5): one of 213 companies.
+    if out['pe'] and cap and trailing and trailing > 0 and abs(cap / trailing - out['pe']) > max(0.06, 0.03 * out['pe']):
+        out['pe'] = None
     if not out['pe']:
         out['pe'] = None
         if trailing is not None and trailing <= 0:

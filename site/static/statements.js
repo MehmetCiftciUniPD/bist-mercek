@@ -117,11 +117,15 @@
     const w = row && (row.pe === null || row.pe === undefined) && Object.hasOwn(PE_WHY, row.peWhy || '') ? PE_WHY[row.peWhy] : null;
     return w && { text: w[0], title: w[1] };
   }
+  /** Why a company has no P/B (pbWhy of the row, statement_basis.multiples): { text, title } or null. */
+  function pbWhy(row) {
+    return row && (row.pb === null || row.pb === undefined) && row.pbWhy === 'eksi' ? { text: 'eksi', title: 'Ana ortaklığın özkaynağı eksi; PD/DD hesaplanmaz' } : null;
+  }
   /** Why a company has no EV/EBITDA (val.evWhy of its score card, statement_basis.ev_ebitda): { text, title } or null. */
   const EV_WHY = {
     zarar: ['FAVÖK zararda', 'Son 12 ayın FAVÖK\'ü sıfır ya da eksi; FD/FAVÖK hesaplanmaz'],
     nakit: ['net nakit', 'Şirketin değerinin çoğu net nakit; kalan firma değeri çok küçük olduğu için FD/FAVÖK hesaplanmaz'],
-    eksik: ['veri eksik', 'Piyasa değeri, borç, amortisman ya da son 12 ayın faaliyet kârı eksik; FD/FAVÖK hesaplanmaz'],
+    eksik: ['veri eksik', 'Piyasa değeri, borç, amortisman ya da son 12 ayın faaliyet kârı eksik ya da raporlar arasında çelişkili; FD/FAVÖK hesaplanmaz'],
   };
   function evWhy(val) {
     const w = val && (val.evEbitda === null || val.evEbitda === undefined) && Object.hasOwn(EV_WHY, val.evWhy || '') ? EV_WHY[val.evWhy] : null;
@@ -160,6 +164,6 @@
   }
   /** The small line under a return: whose profit it is. */
   const scoreProfit = sc => (sc.stretched ? `${(COUNT[sc.months] || String(sc.months)).replace(/^./, c => c.toLocaleUpperCase('tr'))} aylık kâr yıllığa çevrildi` : sc.months < 12 ? 'Son 12 ayın kârı' : '');
-  const api = { yearEnds, scoreBasis, scoreProfit, revised, peWhy, evWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, reaches, note };
+  const api = { yearEnds, scoreBasis, scoreProfit, revised, peWhy, pbWhy, evWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, reaches, note };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Statements = api;
 })(typeof window !== 'undefined' ? window : globalThis);

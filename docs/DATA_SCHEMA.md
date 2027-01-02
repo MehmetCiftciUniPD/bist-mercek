@@ -2436,7 +2436,7 @@ Contract: valid · `run-plan@1` · validation `not_validated` · as of 2027-01-0
 
 ## `scorecard.json` (556 KB)
 
-Contract: valid · `scorecard@15` · validation `passed` · as of 2026-12-31
+Contract: valid · `scorecard@16` · validation `passed` · as of 2026-12-31
 
 - `schemaVersion`: number
 - `market`: string

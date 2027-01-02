@@ -62,6 +62,10 @@ signal; nothing is estimated silently; results that use estimates say how many.
   profit of a company that does not restate (THYAO 3.2 instead of 4.0) or where it leaves a small trailing
   profit blank: then market value / trailing profit from the statements here, marked "hesap". For restating
   companies the two agree within 0.5% (179 companies). An empty P/E with a trailing loss says "zarar".
+  The table's P/E also gives way where it differs from ours by more than 3% (ULUSE: it counts the first of two notices of one day). An empty P/B says "eksi" when the
+  parent's equity is below zero, and is computed here when the table leaves it out (ANELE 105).
+- **Year-ends.** `fiscal_shift` is asked of every company that restates, not only of those that file late: MAVI's year ends in January (its own factor 1.3065 is January to
+  January), which the December CPI missed by 0.2–2% a year; its trailing profit was 3.7% too high.
 - **Validation.** `validate-sources.py` compares KAP and İş Yatırım line by line and gives each
   company a data-confidence score of 0–100: completeness 25, freshness 25, agreement between
   sources 30, accounting checks 20. A score is capped at 60 when KAP contradicts the stored figure.
@@ -90,8 +94,9 @@ where more than 10% of the profit goes to outside owners. Enterprise value (Gree
 subsidiaries at book value (`outside_owners`): EBIT, cash flow and debt are the whole group's. EV/EBITDA (industrial template only;
 `statement_basis.ev_ebitda`, scorecard@15, 2027-01-02) is (market value of every class + outside owners at book value + net debt) / EBITDA of the last twelve months, under the same
 `usable_ev` floor. Until then it was İş Yatırım's: the same sum without the outside owners at 292 of 303 companies, wrong at others (0.0 for SAMAT, a multiple for companies
-with a negative EBITDA) and empty above about 40, which pulled the sector medians down. Where a report shows less than half the depreciation of an earlier report of the same
-year (`depreciation_known`; eight companies) EBITDA is unknown and neither ratio is given.
+with a negative EBITDA) and empty above about 40, which pulled the sector medians down. Depreciation is cumulative
+within a year; where a later report shows less than an earlier one and the difference is more than a tenth of EBITDA (`depreciation_known`, the tenth is an assumption; CANTE,
+ODAS, SAMAT, BRKO and others) EBITDA is unknown and neither ratio is given.
 Operating profit in every ratio (EBITDA, ROIC, Altman, Greenblatt, the screens) is gross profit less marketing, administration and R&D
 (`statement_basis.core_operating`) since 2026-12-27; the official line "esas faaliyet kârı" also counts exchange differences and the interest in
 trade credit ("other operating income and expense"). Retailers that pay suppliers late look better on it (EBEBK 3.7 against 1.1 billion). The source's EV/EBITDA rests on the former: median distance 2% against 16%. The statements

@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-02 (round, 00:21 UTC) · Claude Code · P/E, P/B and depreciation checked against the statements
+- The table's P/E was compared with ours at 213 companies: two differed. MAVI was our error (year-end January, `fiscal_shift` was only asked of late filers; asked of all, it adds MAVI alone).
+  ULUSE is the table's (first of two notices of one day): ours is shown where they differ by more than 3%.
+- P/B: no difference above 5%. Empty ones now say "eksi" (equity below zero, `pbWhy`) or are computed (ANELE 105).
+- `depreciation_known(record, ebitda)`: the limit is now a tenth of EBITDA instead of half the line. CANTE, ODAS and EDATA lose FD/FAVÖK and net debt / EBITDA; SAFKR gets them back.
+
 ## 2027-01-02 (round, 21:21 UTC on 1 January) · Claude Code · EV/EBITDA is computed here (scorecard@15)
 - İş Yatırım's EV/EBITDA equals (market value + net debt) / our EBITDA at 292 of 303 companies, so its formula is known: no outside owners. At the others it was wrong: 0.0 for SAMAT, a multiple for
   companies with a negative EBITDA (PRZMA 1.7, PSDTC 4.2), nothing above about 40; and we could not use it for companies without inflation accounting (THYAO, EREGL).

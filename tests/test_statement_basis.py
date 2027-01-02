@@ -125,7 +125,9 @@ def test_empty_pe_has_a_reason(cpi):
     r = sb.build(history, kap, cpi)['AAA']
     trailing = 12 * cpi.factor('2025/12', '2026/9') + 14 - 9 * cpi.factor('2025/9', '2026/9')
     assert sb.trailing_net_income(r) == pytest.approx(trailing, abs=.05)
-    assert sb.multiples(r, {'pe': 7.0, 'pb': 1.0}, 100) == {'pe': 7.0, 'pb': 1.0}
+    assert sb.multiples(r, {'pe': 5.9, 'pb': 1.0}, 100) == {'pe': 5.9, 'pb': 1.0}
+    # The table counts the first of two notices of one day (ULUSE): our own statements decide.
+    assert sb.multiples(r, {'pe': 7.0, 'pb': 1.0}, 100) == {'pe': 5.8, 'pb': 1.0, 'peOwn': True}
     assert sb.multiples(r, {'pe': None, 'pb': 1.0}, 100)['peOwn'] is True
     # The source inflates last year's profit of a company that does not restate: its P/E is not used.
     n = sb.build(*company(cpi, False), cpi)['AAA']
@@ -329,9 +331,9 @@ def test_financial_year_end_is_read_from_the_companys_own_factor():
                                                                   for p, n in notices.items()}}}}
     periods = ['2023/12', '2024/12', '2025/12', '2026/3']
     record = table(periods, **{f: [v] * 4 for f, v in filed.items()})
-    for off, mode in ((True, 'tms29'), (False, None)):
+    for off in (True, False):       # MAVI (year-end January) files in time and is not flagged: its own factors are the proof either way
         r = sb.build({'companies': {'AAA': record}}, kap, cpi, {'companies': {'AAA': {'offCalendar': off}}})['AAA']
-        assert (r.get('fiscalShift') == 5) is off
+        assert r.get('fiscalShift') == 5
     r = sb.build({'companies': {'AAA': record}}, kap, cpi, {'companies': {'AAA': {'offCalendar': True}}})['AAA']
     assert r['mode'] == 'tms29' and r['k'][2] == pytest.approx(club.factor('2025/12', '2026/3'), abs=1e-5) and r['k'][3] == 1.0
 
@@ -570,7 +572,7 @@ def test_a_notice_ahead_of_the_table_is_used_at_once():
     assert b.trailing(r, 'netIncome') == pytest.approx(r['values']['netIncome'][1] * r['k'][1] - 500 - 5 * r['k'][0])
     # The source's ratios rest on the report before: none of them is taken, and negative equity has no P/B.
     m = b.multiples(r, {'pe': 7.0, 'pb': 0.4}, 1700.)
-    assert m == {'pe': None, 'pb': None, 'peWhy': 'zarar'}
+    assert m == {'pe': None, 'pb': None, 'peWhy': 'zarar', 'pbWhy': 'eksi'}
     # A notice that contradicts itself waits for the table: another profit in the balance sheet, or a wrong unit.
     other = {**nine, 'v': [900., -60., 210., -500., -20., *nine['v'][5:]]}
     unit = {**nine, 'v': [None if x is None else x / 1000 for x in nine['v']]}

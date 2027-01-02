@@ -1405,7 +1405,7 @@ function renderSectors() {
     ['Şirket', x => `<td class="num">${x.n}</td>`],
     live && ['Günlük (ortanca)', x => `<td>${pctCell(x.chg)}</td>`],
     ['1 yıl $ (ortanca)', x => `<td>${pctCell(x.usd)}</td>`],
-    ['F/K', x => `<td>${peCell(x)}</td>`], ['PD/DD', x => `<td>${has(x.pb) ? `<span class="num">${pbText(x.pb)}</span>` : DASH}</td>`],
+    ['F/K', x => `<td>${peCell(x)}</td>`], ['PD/DD', x => `<td>${pbCell(x)}</td>`],
     ['Yükseliş yapısı', x => `<td>${has(x.upPct) ? `<span class="num">%${N0.format(x.upPct)}</span>` : DASH}</td>`],
     ['Geri alım', x => `<td class="num">${x.bb || ''}</td>`], ['Patron alımı', x => `<td class="num">${x.ins || ''}</td>`],
     ['Aday', x => `<td class="num">${x.cand || ''}</td>`],
@@ -1496,7 +1496,7 @@ function renderCompare() {
   const v = r => r.sc?.val || {};
   const metrics = [
     ['Fiyat', r => livePrice(r)?.p ?? r.px, x => N2.format(x)], ['Günlük', r => livePrice(r)?.chg, x => pctCell(x)],
-    ['Piyasa değeri', r => r.mc, money], ['F/K', r => r.pe ?? peWhyHtml(r), x => typeof x === 'string' ? x : N1.format(x)], ['PD/DD', r => r.pb, pbText],
+    ['Piyasa değeri', r => r.mc, money], ['F/K', r => r.pe ?? peWhyHtml(r), x => typeof x === 'string' ? x : N1.format(x)], ['PD/DD', r => r.pb ?? pbWhyHtml(r), x => typeof x === 'string' ? x : pbText(x)],
     ['1 yıl getiri (TL)', r => has(r.perf?.tl) ? r.perf.tl * 100 : null, x => pctCell(x)], ['1 yıl getiri ($)', r => has(r.perf?.usd) ? r.perf.usd * 100 : null, x => pctCell(x)],
     ["1 yıl BIST 100'e göre", r => has(r.perf?.rel) ? r.perf.rel * 100 : null, x => pctCell(x)], ['Zirveden', r => drawdown(r), x => pctCell(x)],
     ['Hasılat (son 12 ay)', r => r.d.rev, money], ['Net kâr (son 12 ay)', r => r.d.ni, money],
@@ -2970,6 +2970,8 @@ const isyUp = r => { const x = r.br?.isy; return x?.date && has(x.target) && com
 const x100 = v => has(v) ? v * 100 : null;
 // An empty P/E says why (a loss, or no last twelve months): Statements.peWhy.
 const peWhyHtml = r => { const w = Statements.peWhy(r); return w ? `<span class="dash" title="${w.title}">${w.text}</span>` : null; };
+const pbWhyHtml = r => { const w = Statements.pbWhy(r); return w ? `<span class="dash" title="${w.title}">${w.text}</span>` : null; };
+const pbCell = r => has(r.pb) ? `<span class="num">${pbText(r.pb)}</span>` : pbWhyHtml(r) ?? DASH;
 const peCell = r => has(r.pe) ? ratio(r.pe) : peWhyHtml(r) ?? DASH;
 const numCell = (v, f) => has(v) ? `<span class="num">${f(v)}</span>` : DASH;
 // Yearly growth is over the company's own newest full year (Statements.yearEnds); the cell's title names the years.
@@ -2993,7 +2995,7 @@ const COLDEF = {
   smcB: [r => smcShown(r)?.sort ?? null, r => { const x = smcShown(r); return x ? `<span class="trend ${x.up ? 'up' : 'down'}${x.back ? ' faded' : ''}" title="${esc(x.title)}">${esc(x.text)}</span>${x.age ? `<small class="dash brkage">${esc(x.age)}</small>` : ''}` : DASH; }],
   smcZ: [r => r.smc?.zone || null, r => r.smc?.zone ? ({ premium: 'Pahalı yarı', discount: 'Ucuz yarı', eq: 'Orta' })[r.smc.zone] || DASH : DASH],
   mc: [r => r.mc, r => cell(r.mc)],
-  pe: [r => r.pe, r => peCell(r)], pb: [r => r.pb, r => has(r.pb) ? `<span class="num">${pbText(r.pb)}</span>` : DASH],
+  pe: [r => r.pe, r => peCell(r)], pb: [r => r.pb, r => pbCell(r)],
   roe: [r => Roe.of(r.sc).value, r => { const x = Roe.of(r.sc); return has(x.value) ? `<span class="num" title="${Roe.title(x)}">${x.approx ? '≈ ' : ''}${pct100(x.value)}</span>` : DASH; }],
   roic: [r => r.sc?.roic ?? null, r => numCell(r.sc?.roic, pct100)],
   eqa: [r => r.sc?.equityAssets ?? null, r => numCell(r.sc?.equityAssets, pct100)],
@@ -3308,7 +3310,7 @@ function renderFile(r) {
   const waiting = r.co && !r.full;
   const h = waiting ? null : r.h, m = DATA.meta;
   const lp = livePrice(r);
-  const quote = quoteCell(r, lp) + [['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + '' : peWhyHtml(r)], ['PD/DD', has(r.pb) ? pbText(r.pb) : null], ['52 hafta aralığı (kapanış)', has(r.lo52) && has(r.hi52) ? `${PX.format(r.lo52)} – ${PX.format(r.hi52)}` : has(r.hi52) ? PX.format(r.hi52) : null], [YTD[1], has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
+  const quote = quoteCell(r, lp) + [['Piyasa değeri', has(r.mc) ? money(r.mc) + ' TL' : null], ['F/K', has(r.pe) ? N1.format(r.pe) + '' : peWhyHtml(r)], ['PD/DD', has(r.pb) ? pbText(r.pb) : pbWhyHtml(r)], ['52 hafta aralığı (kapanış)', has(r.lo52) && has(r.hi52) ? `${PX.format(r.lo52)} – ${PX.format(r.hi52)}` : has(r.hi52) ? PX.format(r.hi52) : null], [YTD[1], has(r.ytd) ? `<span class="${r.ytd > 0 ? 'up' : r.ytd < 0 ? 'down' : ''}">${sPct(r.ytd)}</span>` : null]]
     .map(([k, v]) => `<div><span>${k}</span><b>${v ?? '—'}</b></div>`).join('');
   let html = `<div class="file-head"><div><h2 aria-labelledby="fileCode">${starBtn(r.c)}<span id="fileCode">${esc(r.c)}</span></h2><p>${esc(r.n)}</p><p class="note">${esc([r.s, ...(r.seg || []), r.alt ? 'diğer kodlar: ' + r.alt.join(', ') : ''].filter(Boolean).join(' · '))}</p></div><div class="file-act"><button class="iconbtn ws-fbtn" type="button" data-ws="focus" title="Odak: şirketi tüm genişlikte aç" aria-label="Odak: şirketi tüm genişlikte aç"><svg width="16" height="16" aria-hidden="true"><use href="#i-focus"/></svg></button><button class="cmp-add" type="button" data-cmp="${esc(r.c)}" aria-pressed="${CMP.includes(r.c)}">Karşılaştır</button><button class="back" id="back" type="button">← Listeye dön</button></div></div>
     <div class="quote">${quote}</div><p class="note">${lp && !lp.closed ? `Fiyat ${LIVE_PX?.agentAt ? 'TradingView’den' : 'Yahoo Finance’tan'}, gecikmeli; değişim ${PX.format(r.px)} TL kapanışa göre. ` : ''}<span${m.priceFetchedAt ? ` title="Kapanış fiyatları ${esc(new Date(m.priceFetchedAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Istanbul' }))} tarihinde alındı"` : ''}>Çarpanlar ${esc(m.priceDate.split('-').reverse().join('.'))} kapanışıyla</span>${r.peOwn ? '. F/K bu sitede hesaplandı: piyasa değeri ÷ son 12 ayın net kârı' : r.peWhy === 'zarar' ? '. Son 12 ayda zarar olduğu için F/K yok' : ''}${r.kap ? ` · <a href="${esc(r.kap)}" target="_blank" rel="noreferrer">KAP şirket sayfası ↗</a>` : ''}</p>${has(r.pe) && h ? (t => t && `<p class="note">${esc(t)}</p>`)(Statements.profitNote(h, money, periodLabel)) : Statements.peWhy(r)?.text === 'yok' ? `<p class="note">F/K yok: ${esc(Statements.peWhy(r).title)}.</p>` : ''}${statementNote(r)}`;
@@ -4026,7 +4028,7 @@ function valuationTable(sc) {
   let extra = '';
   if (has(v.graham)) extra += `<tr><td>F/K × PD/DD (Graham)</td><td>${show(v.graham, N1.format)}</td><td><span class="num">22,5</span></td><td></td><td class="l">${v.graham <= 22.5 ? pill('good', '✓ eşiğin altında') : pill('mid', '✗ eşiğin üstünde')}</td></tr>`;
   if (has(v.fcfYield)) extra += `<tr><td>Serbest nakit akışı verimi</td><td>${show(v.fcfYield, pct100)}</td><td></td><td></td><td class="l"></td></tr>`;
-  return `<div class="scroll"><table class="ledger"><thead><tr><th>Çarpan</th><th>Şirket</th><th>Sektör medyanı</th><th>Emsal</th><th class="l">Durum</th></tr></thead><tbody>${row('F/K', 'pe')}${row('PD/DD', 'pb')}${sc.t === 'industrial' ? row('FD/FAVÖK', 'evEbitda', (w => w ? `<span class="dash" title="${w.title}">${w.text}</span>` : DASH)(Statements.evWhy(v))) : ''}${extra}</tbody></table></div>`;
+  return `<div class="scroll"><table class="ledger"><thead><tr><th>Çarpan</th><th>Şirket</th><th>Sektör medyanı</th><th>Emsal</th><th class="l">Durum</th></tr></thead><tbody>${row('F/K', 'pe')}${row('PD/DD', 'pb', pbWhyHtml(v) ?? DASH)}${sc.t === 'industrial' ? row('FD/FAVÖK', 'evEbitda', (w => w ? `<span class="dash" title="${w.title}">${w.text}</span>` : DASH)(Statements.evWhy(v))) : ''}${extra}</tbody></table></div>`;
 }
 function dupontBlock(d, sc) {
   if (!d) return '';

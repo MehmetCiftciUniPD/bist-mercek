@@ -122,9 +122,12 @@ def test_depreciation_left_out_of_a_report_is_unknown(research):
     b = research('statement_basis')
     periods = ['2025/9', '2025/12', '2026/6', '2026/9']
     record = lambda *v, k=(1, 1, 1, 1): {'periods': periods, 'values': {'depreciation': list(v)}, 'k': list(k)}
-    assert b.depreciation_known(record(6.0, 8.0, 5.0, 7.5))
-    assert not b.depreciation_known(record(6.0, 8.0, 8.6, 0.0))      # SAMAT: nine months 0.0 after a half year of 8.6
-    assert not b.depreciation_known(record(15.7, 0.0, 15.5, 22.4))   # BRKO: the year-end
-    assert b.depreciation_known(record(0.0, 0.0, 0.0, 0.0))          # CASA: nothing to depreciate
-    assert b.depreciation_known(record(6.0, 8.0, 5.0, 4.6))          # a reclassification, not a missing line
-    assert not b.depreciation_known({'periods': periods, 'values': {}, 'k': [1, 1, 1, 1]})
+    known = lambda ebitda, *v: b.depreciation_known(record(*v), ebitda)
+    assert known(50.0, 6.0, 8.0, 5.0, 7.5)
+    assert not known(9.5, 6.0, 8.0, 8.6, 0.0)      # SAMAT: nine months 0.0 after a half year of 8.6
+    assert not known(60.0, 15.7, 0.0, 15.5, 22.4)   # BRKO: the year-end
+    assert known(-5.6, 0.0, 0.0, 0.0, 0.0)          # CASA: nothing to depreciate
+    assert known(468.0, 38.0, 11.0, 24.0, 37.0)                      # SAFKR: 27 of 468, no matter to the ratio
+    assert not known(1046.0, 1200.0, 1700.0, 1650.0, 1096.0)         # CANTE: half of its EBITDA
+    assert not known(None, 6.0, 8.0, 5.0, 7.5)
+    assert not b.depreciation_known({'periods': periods, 'values': {}, 'k': [1, 1, 1, 1]}, 10.0)
