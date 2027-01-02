@@ -2159,3 +2159,10 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Possible: the attached files of AZİMUT, DENİZ and KATILIM hold figures the page text does not (PDF, not read).
 - Next: December CPI around 4–5 January; first close of 2027 (4 January evening: year-to-date labels); the first 2027 SPK bulletin; the first 2026/12 bank report.
 - Released 20270102-155025; undo `bash research/rollback.sh 20270102-155025`.
+
+## Round 2027-01-02 18:21 UTC (scheduled)
+- Health: no failed run in either repository.
+- Done: withdrawn and refused capital increases are marked and no longer count as decisions (HANDOVER); the rates of capital notices checked against the daily share counts. pytest 711.
+- Possible: P/B after an issue later than the balance sheet (HEKTS, SKBNK, BUCIM; up to about 7%).
+- Next: first close of 2027 (4 January evening: year-to-date labels); December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.
+- Released 20270102-183010; undo `bash research/rollback.sh 20270102-183010`.
