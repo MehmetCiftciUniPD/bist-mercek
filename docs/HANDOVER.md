@@ -2,6 +2,14 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-02 (round, 18:21 UTC) · Claude Code · Capital processes that ended
+- A notice that a bonus issue was withdrawn counted as a bonus decision: RYSAS, DURKN and REEDR stood in "Bedelsiz kararı", and the withdrawal itself appeared among the month's decisions.
+  `market-events.ended` stores `ended` (withdrawn / refused by SPK / struck off) on 17 notices; `Timeline.standing` keeps the notices after the newest end; the calendar, the bonus
+  candidates of `price-history.py` and the Telegram line follow it. A withdrawal is read from the subject line only, because a new decision names the one it replaces (ALKA, YKSLN).
+- Checked and right: the rates of the 34 companies whose share count changed since July equal the change in İş Yatırım's daily capital. MIATK doubled its shares in a merger (13 November)
+  without a capital notice; its 2026/9 equity already holds the merged company, so P/B is right. AYES is not in our universe.
+- Open, small: after a rights issue or private placement later than the balance sheet (HEKTS, SKBNK, BUCIM) P/B sets the new shares against equity without the money raised (up to about 7%).
+
 ## 2027-01-02 (round, 15:21 UTC) · Claude Code · Funds at 3%: every founder's notice is read
 - "Kurumsal fon %3+" stood still since 1 October: the collector knew one template (`Pay Kodu : … Oranı (%) : …`) of the first weeks and passed over all others, the falls below 3% among them.
   `fund_stakes.py` reads the sentences and tables of every founder (229 notices checked against their text), `market-events.py` keeps one record per notice and company, `mark()` gives the

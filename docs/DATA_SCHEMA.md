@@ -1964,7 +1964,7 @@ Contract: not yet (see `research/contract.py`)
     - `monthReturn`: number
     - `ytdReturn`: number
 
-## `market-events.json` (3,726 KB)
+## `market-events.json` (3,727 KB)
 
 Contract: valid · `market-events@3` · validation `passed` · as of 2026-12-31
 

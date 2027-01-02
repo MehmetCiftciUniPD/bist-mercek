@@ -105,7 +105,8 @@ def events(watch, since):
             elif kind == 'capital' and x.get('type'):
                 label = ' + '.join(x.get('parts') or [x['type']])
                 pct = f" %{num(x['bonusPct'])}" if x.get('bonusPct') else ''
-                out.append((f'ev:{idx}:{c}', c, f"🧩 Sermaye: {html.escape(label)}{pct} · {link('KAP', x['url'])}"))
+                end = {'withdrawn': ', başvuru geri çekildi', 'refused': ', SPK onaylamadı', 'struck': ', başvuru işlemden kaldırıldı'}.get(x.get('ended'), '')
+                out.append((f'ev:{idx}:{c}', c, f"🧩 Sermaye: {html.escape(label)}{pct}{end} · {link('KAP', x['url'])}"))
     for a in load('spk-actions.json', {'actions': []})['actions']:
         if a['code'] in watch and (a.get('date') or '') >= since:
             out.append((f"spkb:{a['bulletin']}:{a['code']}:{a['type']}", a['code'],

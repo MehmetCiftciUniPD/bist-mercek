@@ -59,3 +59,15 @@ console.log('timeline tests passed');
   assert.equal(t({ pct: null, above: true, dir: null, base: null }), 'fonlarının payı %3’ün üzerinde');
   assert.equal(t({ pct: null, above: false, dir: -1, base: null }), 'fonlarının payı %3’ün altına indi');
 }
+
+// A capital process that ended: the notice says so, and the older notices of that kind no longer stand.
+{
+  const decided = { type: 'bedelsiz', bonusPct: 300 }, back = { type: 'bedelsiz', bonusPct: 300, ended: 'withdrawn' };
+  assert.equal(T.capital(back, true), 'Bedelsiz %300,00, vazgeçildi');
+  assert.equal(T.capital({ type: 'tahsisli', ended: 'refused' }), 'Tahsisli (belirli alıcıya satış), SPK onaylamadı');
+  assert.equal(T.standing([back, decided], 'bedelsiz').length, 0);
+  assert.equal(T.standing([decided, back, decided], 'bedelsiz').length, 1);      // decided anew
+  assert.equal(T.standing([{ type: 'tahsisli', ended: 'withdrawn' }, decided], 'bedelsiz').length, 1);
+  assert.equal(T.standing([{ type: 'bedelsiz', parts: ['bedelsiz', 'bedelli'] }], 'bedelli').length, 1);
+  assert.equal(T.standing(undefined, 'bedelsiz').length, 0);
+}

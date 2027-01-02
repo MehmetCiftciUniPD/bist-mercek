@@ -96,3 +96,11 @@ def test_the_form_says_what_kind_of_capital_notice_it_is(me):
     both = me.capital(FORM['bedelsiz'] + FORM['bedelli'])
     assert both['type'] == 'bedelsiz' and both['parts'] == ['bedelsiz', 'bedelli'] and (both['bonusPct'], both['rightsPct']) == (150, 50)
     assert me.capital('Şirketimizin tahsisli sermaye artırımı bedelli olarak')['type'] == 'tahsisli'    # no form: the words
+
+
+def test_a_withdrawn_process_has_no_coming_days(ec):
+    planned = {'kind': 'capital', 'codes': ['AAA'], 'type': 'bedelsiz', 'bonusFrom': '2027-01-20', 'bonusRate': 100, 'date': '2026-12-01', 'url': 'o'}
+    gone = {'kind': 'capital', 'codes': ['AAA'], 'type': 'bedelsiz', 'ended': 'withdrawn', 'date': '2026-12-20', 'url': 'n'}
+    assert len(ec.capital([planned], {'AAA'}, '2026-12-30')) == 1
+    assert ec.capital([planned, gone], {'AAA'}, '2026-12-30') == []
+    assert len(ec.capital([planned, {**gone, 'type': 'tahsisli'}], {'AAA'}, '2026-12-30')) == 1      # another process

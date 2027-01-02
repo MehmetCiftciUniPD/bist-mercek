@@ -27,7 +27,7 @@ const HELP = {
   cand: 'Tasfiyedeki fonlarda payı olup henüz alım bildirmeyenler.',
   ins: 'Son 30 günde yönetici ve hakim ortakların net alım yaptığı şirketler.',
   div: 'Nakit kâr payı dağıtım kararı alanlar (kayıtlar Temmuz 2026’dan beri): temettü geliri arayanlar için.',
-  bonus: 'Bedelsiz sermaye artırımı kararı alanlar (kayıtlar Temmuz 2026’dan beri).',
+  bonus: 'Bedelsiz sermaye artırımı kararı alanlar (kayıtlar Temmuz 2026’dan beri; vazgeçenler hariç).',
   ipo: 'Son bir yılda borsaya gelenler.',
   f3: 'Aynı kurucunun fonlarının toplam payı, kurucunun son KAP bildirimine göre %3 ve üzerinde olanlar.',
   tk: 'En son takas raporunda kurumsal girişi olanlar.',

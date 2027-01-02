@@ -45,7 +45,7 @@ OPEN = {'capital', 'dividends', 'ipoResult'}
 FULL = True
 NUM = r'[0-9][0-9.]*(?:,[0-9]+)?'
 DAY = r'\d{2}\.\d{2}\.\d{4}'
-READ = {'capital': 3, 'dividends': 2}   # version of the reader; stored notices read by an older one are read again, AGAIN per run
+READ = {'capital': 4, 'dividends': 2}   # version of the reader; stored notices read by an older one are read again, AGAIN per run
 AGAIN = 40
 ISTANBUL = timezone(timedelta(hours=3))
 
@@ -137,6 +137,23 @@ def capital(text):
         out['bonusRate'] = rate
     out['read'] = READ['capital']
     return out
+
+
+WITHDRAWN = re.compile(r'geri\s+çek|vazgeç|(?:yürürlükten|işlemden)\s+kald', re.I)
+REFUSED = re.compile(r'(?:taleb|talep|başvuru|tarafından)[^.;]{0,90}?olumsuz\s+(?:karşılan|sonuçlan)', re.I)
+STRUCK = re.compile(r'başvuru[^;]{0,160}?işlemden\s+kaldırıldığı[^.;]{0,20}tebliğ', re.I)
+
+
+def ended(summary, text):
+    """'withdrawn', 'refused' (by SPK) or 'struck' (off SPK's list) when the notice ends the capital process it is about; else None.
+
+    A withdrawal is taken from the subject line only: a new decision names the older one it replaces in its text (ALKA, YKSLN),
+    and unsold shares are cancelled after every rights issue (KRTEK)."""
+    if REFUSED.search(text):
+        return 'refused'
+    if STRUCK.search(text):
+        return 'struck'
+    return 'withdrawn' if WITHDRAWN.search(summary or '') else None
 
 
 def form_rate(text, header, columns):
@@ -270,8 +287,11 @@ def main():
         event = events[index]
         for old_field in ('payDate', 'parts', 'bonusPct', 'rightsPct', 'privatePct', 'publicPct'):   # what the older reader took from the words
             event.pop(old_field, None)
+        event.pop('ended', None)
         # payDate: the first date before "tarihinde başlan..." in the text; often an ex-date, or a past one
         event.update(capital(text) if event['kind'] == 'capital' else dividend(text))
+        if event['kind'] == 'capital' and (end := ended(event.get('summary'), text)):
+            event['ended'] = end
         time.sleep(1)
     if stale:
         print(f'eski okuyucuyla kalan {len(stale)} bildirimden {len(stale) - len(opened.failed)} tanesi yeniden okundu', flush=True)
@@ -306,6 +326,8 @@ def main():
                 kind = events[index]['kind']
                 if kind == 'capital':
                     events[index].update(capital(text))
+                    if end := ended(events[index]['summary'], text):
+                        events[index]['ended'] = end
                 elif kind == 'dividends':
                     events[index].update(dividend(text))
                 elif kind == 'ipoResult':

@@ -30,8 +30,17 @@
   const CAPITAL = { bedelsiz: ['Bedelsiz', 'bonusPct'], bedelli: ['Bedelli', 'rightsPct'], tahsisli: ['Tahsisli (belirli alıcıya satış)', 'privatePct'], 'halka arz': ['Halka arz yoluyla artırım', 'publicPct'], 'azaltım': ['Sermaye azaltımı', null] };
   function capital(x, rates = false) {
     const parts = (x.parts?.length ? x.parts : [x.type]).filter(p => CAPITAL[p]);
-    if (!parts.length) return 'Sermaye';
-    return parts.map(p => { const [label, key] = CAPITAL[p]; return label + (rates && key && x[key] != null ? ` %${num(x[key])}` : ''); }).join(' + ');
+    const end = ENDED[x.ended] ? `, ${ENDED[x.ended]}` : '';
+    if (!parts.length) return 'Sermaye' + end;
+    return parts.map(p => { const [label, key] = CAPITAL[p]; return label + (rates && key && x[key] != null ? ` %${num(x[key])}` : ''); }).join(' + ') + end;
+  }
+  // A process that ended without new shares, as its last notice says.
+  const ENDED = { withdrawn: 'vazgeçildi', refused: 'SPK onaylamadı', struck: 'başvuru işlemden kaldırıldı' };
+  // The notices of one kind ('bedelsiz') that still stand: those after the newest one that ended the process. events: newest first.
+  function standing(events, kind) {
+    const own = (events || []).filter(x => x.type === kind || (x.parts || []).includes(kind));
+    const end = own.findIndex(x => x.ended);
+    return end < 0 ? own : own.slice(0, end);
   }
 
   // A fund founder's notice: the stake of its funds together, of the free float or of the capital (the notice says which;
@@ -75,7 +84,7 @@
   // Where a link leads: broker ideas and reports are news pages, not KAP notices.
   const sourceOf = url => { const h = (/^https?:\/\/(?:www\.)?([^/]+)/.exec(url || '') || [])[1] || ''; return /(^|\.)kap\.org\.tr$/.test(h) ? 'KAP' : /(^|\.)spk\.gov\.tr$/.test(h) ? 'SPK' : /foreks/.test(h) ? 'Foreks' : /paratic/.test(h) ? 'Paratic' : 'Kaynak'; };
 
-  const api = { build, chips, capital, fundStake, sourceOf, KINDS, CHIPS, day };
+  const api = { build, chips, capital, standing, fundStake, sourceOf, KINDS, CHIPS, day };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.Timeline = api;
 })(typeof window !== 'undefined' ? window : globalThis);

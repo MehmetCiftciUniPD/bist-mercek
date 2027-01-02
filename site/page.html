@@ -1330,7 +1330,7 @@ function renderFeed() {
       <div class="card"><h4>Yeni finansal raporlar (7 gün)</h4>${codeBtns(rows.filter(r => r.rep?.recent?.some(d => d >= daysAgo(7))).map(r => r.c).slice(0, 30))}</div>
       <div class="card"><h4>En çok devre kesici (30 gün)</h4>${codeBtns(rows.filter(r => r.cb?.n30).sort((a, b) => b.cb.n30 - a.cb.n30).slice(0, 10).map(r => r.c))}</div>
       <div class="card"><h4>SPK yaptırımları (30 gün)</h4>${codeBtns(rows.filter(r => (r.spk || []).some(a => a.date >= daysAgo(30))).map(r => r.c))}</div>
-      <div class="card"><h4>Temettü ve bedelsiz kararları (30 gün)</h4>${codeBtns(rows.filter(r => [...(r.ev_dividends || []).filter(x => x.decision === 'dağıtım'), ...(r.ev_capital || []).filter(x => x.type === 'bedelsiz')].some(x => x.date.slice(0, 10) >= daysAgo(30))).map(r => r.c))}</div>
+      <div class="card"><h4>Temettü ve bedelsiz kararları (30 gün)</h4>${codeBtns(rows.filter(r => [...(r.ev_dividends || []).filter(x => x.decision === 'dağıtım'), ...Timeline.standing(r.ev_capital, 'bedelsiz')].some(x => x.date.slice(0, 10) >= daysAgo(30))).map(r => r.c))}</div>
     </div>`;
   }
   html += '<div id="feedEv"></div>';
@@ -1634,7 +1634,7 @@ function renderWeekly() {
     <div class="card"><h4>Fonların %3'ü aştığı hisseler</h4>${codeBtns(pick(r => (r.ev_funds3 || []).some(x => x.cross && x.date.slice(0, 10) >= from)))}</div>
     <div class="card"><h4>Devre kesici</h4>${codeBtns(pick(r => r.cb?.last >= from))}</div>
     <div class="card"><h4>SPK yaptırımı ve tedbir</h4>${codeBtns(pick(r => (r.spk || []).some(a => (a.date || '') >= from) || (r.ev_spk || []).some(x => x.date.slice(0, 10) >= from)))}</div>
-    <div class="card"><h4>Temettü ve bedelsiz kararları</h4>${codeBtns(pick(r => [...(r.ev_dividends || []).filter(x => x.decision === 'dağıtım'), ...(r.ev_capital || []).filter(x => x.type === 'bedelsiz')].some(x => x.date.slice(0, 10) >= from)))}</div>
+    <div class="card"><h4>Temettü ve bedelsiz kararları</h4>${codeBtns(pick(r => [...(r.ev_dividends || []).filter(x => x.decision === 'dağıtım'), ...Timeline.standing(r.ev_capital, 'bedelsiz')].some(x => x.date.slice(0, 10) >= from)))}</div>
     <div class="card"><h4>Yeni finansal rapor</h4>${codeBtns(pick(r => r.rep?.recent?.some(d => d >= from)).slice(0, 40))}</div>
   </div>`;
   // Brokerage research
@@ -2873,7 +2873,7 @@ const spkRecent = r => (r.spk || []).some(a => ['suç duyurusu', 'işlem yasağ�
 const cbHot = r => (r.cb?.n30 || 0) >= 5;
 const ipoRecent = r => !!r.ipo && r.ipo.date >= daysAgo(365);
 const dividendDecision = r => (r.ev_dividends || []).some(x => x.decision === 'dağıtım' && x.grossPerShare !== 0);
-const bonusDecision = r => (r.ev_capital || []).some(x => x.type === 'bedelsiz');
+const bonusDecision = r => Timeline.standing(r.ev_capital, 'bedelsiz').length > 0;
 const funds3 = r => !!r.f3?.length;
 // Zaman tüneli (timeline.js): one dated list of the notices, insider trades, buybacks, statements and broker views.
 const TL_GROUPS = { kap: ['kap', 'capital', 'div', 'spk', 'funds3', 'rep'], patron: ['bb', 'ins'], kurum: ['ti', 'rp', 'tgt'] };

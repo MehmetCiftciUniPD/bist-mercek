@@ -88,3 +88,29 @@ def test_page_text_keeps_kaps_answer(me, monkeypatch):
     with pytest.raises(HTTPError) as error:
         me.trades.page_text('1')
     assert error.value.code == 429
+
+
+@pytest.mark.parametrize('summary, text, end', [
+    # REEDR 2026-11-27, RYSAS 2026-08-14
+    ('İç kaynaklardan yapılması planlanan sermaye artışı başvurumuzun geri çekilmesi hk.', '', 'withdrawn'),
+    ('Tahsisli sermaye artırımı kararının yürürlükten kaldırılması Hk.', '', 'withdrawn'),
+    # EPLAS, EUHOL, AKSUE: the subject does not say it
+    ('Başvurusunun Sonucu Hakkında', 'satış duyurusunun onaylanması talebinin olumsuz karşılanmasına karar verilmiştir.', 'refused'),
+    ('Tahsisli Sermaye Artırımı Başvurusu Hakkında', 'karara bağlanmış olup,tahsisli sermaye artırımı talebimiz olumsuz karşılanmıştır.', 'refused'),
+    ('SPK Başvuru Sonucu', "söz konusu başvurumuzun 10.12.2026 tarih ve E-298-105.01 ilgili yazıyla işlemden kaldırıldığı tebliğ edilmiştir.", 'struck'),
+    # ALKA, YKSLN: a new decision that replaces an older one; KRTEK: the unsold shares of a finished issue
+    ('Bedelli Sermaye Artırımına İlişkin Yönetim Kurulu Kararı', 'tahsisli sermaye artırımından görülen lüzum üzerine vazgeçilmesine ve kararın iptal edilmesine', None),
+    ('Rüçhan Haklarının Kullanılmasının Sonra Kalan Payların İptali Hk.', 'kalan paylar iptal edilmiştir.', None),
+    ('Bedelsiz Sermaye Artırımına İlişkin SPK Onayı', 'SPK tarafından onaylanmıştır. Fiyat olumsuz etkilenebilir.', None),
+])
+def test_a_notice_that_ends_the_process(me, summary, text, end):
+    assert me.ended(summary, text) == end
+
+
+def test_the_end_is_stored(me, monkeypatch):
+    day = (datetime.now() - timedelta(days=1)).strftime('%d.%m.%Y') + ' 10:00:00'
+    rows = [{'disclosureIndex': 21, 'stockCodes': 'AAA', 'publishDate': day, 'summary': 'Bedelsiz başvurumuzun geri çekilmesi'}]
+    monkeypatch.setattr(me, 'search_all', lambda oid, days: rows if oid == me.SUBJECTS['capital'] else [])
+    monkeypatch.setattr(me, 'body', lambda index: '%300 oranında bedelsiz')
+    me.main()
+    assert stored(me)['21']['ended'] == 'withdrawn' and stored(me)['21']['type'] == 'bedelsiz'

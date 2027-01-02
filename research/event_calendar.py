@@ -38,6 +38,9 @@ def dividends(events, codes, today):
 def capital(events, codes, today):
     out, seen = [], set()
     for code, e in newest_first(events, 'capital', codes):
+        if e.get('ended'):      # withdrawn or refused: the days of the older notices will not come
+            seen |= {(code, k) for part, k in (('bedelsiz', 'bonus'), ('bedelli', 'rights')) if part in (e.get('parts') or [e.get('type')])}
+            continue
         for kind, first, last, pct in (('bonus', 'bonusFrom', 'bonusFrom', 'bonusRate'), ('rights', 'rightsFrom', 'rightsTo', 'rightsRate')):
             if not e.get(first) or (code, kind) in seen:
                 continue

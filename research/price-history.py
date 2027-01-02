@@ -261,7 +261,7 @@ def main():
     events_file = DATA / 'market-events.json'
     if events_file.exists():
         for event in json.loads(events_file.read_text())['events'].values():
-            if event.get('kind') == 'capital' and event.get('type') == 'bedelsiz' and event.get('bonusPct') and 1 <= event['bonusPct'] <= 5000:
+            if event.get('kind') == 'capital' and not event.get('ended') and event.get('type') == 'bedelsiz' and event.get('bonusPct') and 1 <= event['bonusPct'] <= 5000:
                 if 'bedelli' in (event.get('parts') or ()):
                     continue      # with a rights issue on the same day the price falls by another ratio
                 day = int(datetime.fromisoformat(event['date'][:10]).replace(tzinfo=timezone.utc).timestamp() // 86400)
