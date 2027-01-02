@@ -2,6 +2,15 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-02 (round, 09:21 UTC) · Claude Code · Last year's growth on the company's own corrected base
+- Yearly growth was compared with each company's own report (768 figures): 720 within 1%. Most of the rest are companies that changed last year's figure in the newest report (another
+  classification, a merged or sold business): GUBRF's revenue showed -17% for +31%, CLEBI -5% for +44%, KUVVA +279% for -28%. `statement_basis.rebased` stores that figure (`h.b`),
+  `Statements.growth` uses it for the newest pair of years only, and the company file says so. Stored columns stay as filed.
+- Not taken: a comparative left without indexing (SNICA), a notice whose own column is not the stored one (TUKAS, KARSN: corrected later), a finance arm whose line was not read.
+- Twelve-month sums do not mix definitions: the implied last quarter of 2025 is odd only where income is lumpy (REITs, holdings).
+- ABD's Saturday run matched the rehearsal (836 Nasdaq companies, none of the five wrong ones back); 50 companies equal Yahoo in price, returns, range and dividends. BIST's risk
+  measures (volatility, beta, drawdown, traded value) equal a recomputation at 41 of 45; the other four have capital increases Yahoo leaves unadjusted.
+
 ## 2027-01-02 (round, 06:21 UTC) · Claude Code · Daily bars reach the build; 52-week range from daily closes
 - Fault: `data/smc` is not committed, and `publish-site.sh` brought the published files in only after `site.py` had run. Every run without a new Smart Money reading (the night duty, a
   hand release) therefore published one-year returns from the weekly series, a week old (off by 5.4 points on average, more than 5 points at 211 of 567 shares; SAFKR -56% for -48%)

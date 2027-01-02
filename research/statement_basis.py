@@ -277,6 +277,39 @@ def core_operating(values):
     return round(sum(parts), 3) if all(_num(v) for v in parts) else None
 
 
+REBASE_GAP = 0.01
+
+
+def rebased(columns, k, notices, mode):
+    """{field: last year's figure as the newest year-end report gives it, in that year-end's money} where the company
+    changed it after filing (another classification, a merged or sold business), else {}.
+
+    The growth of that year then compares two definitions: GUBRF's revenue fell 17% against what it first filed and grew
+    31% in its own report. The stored columns stay as filed. Not taken: a comparative the filer forgot to index (SNICA),
+    a notice whose own column is not the stored one, a group with a finance arm whose line was not read."""
+    year = max((p for p in columns if p.endswith('/12')), key=key, default=None)
+    before, notice = year and year_before(year), notices.get(year) or {}
+    if not year or before not in columns or not k.get(year) or not k.get(before):
+        return {}
+    arm = any((c.get('financeRevenue') or 0) > 0 for c in columns.values())
+    def line(values, field, period):
+        v = (values or {}).get(field)
+        if field != 'revenue' or not arm:
+            return v
+        finance = (values or {}).get('financeRevenue')
+        if finance is None and columns[period].get('financeRevenue') == 0:
+            finance = 0      # not read from the notice, and the table has none that year (KUVVA)
+        return (v or 0) + max(finance, 0) if _num(finance) else None
+    out = {}
+    for field in ('revenue', 'netIncome'):
+        own, base, stored, filed = line(notice.get('v'), field, year), line(notice.get('c'), field, before), columns[year].get(field), columns[before].get(field)
+        if not all(_num(v) and v for v in (own, base, stored, filed)) or not near(own, stored, 2e-3):
+            continue
+        if abs(base / (filed * k[before] / k[year]) - 1) > REBASE_GAP and not (mode == 'tms29' and near(base, filed, 2e-3)):
+            out[field] = round(base, 3)
+    return out
+
+
 MODE_LINES = ('assets', 'equity', 'currentAssets', 'revenue', 'grossProfit', 'netIncome', 'adminExpense')
 PAIR_LINES = ('assets', 'parentEquity', 'currentAssets', 'currentLiabilities', 'cash', 'receivables', 'inventories')
 
@@ -702,6 +735,8 @@ def build(history, kap, cpi, registry=None, differing=(), summary=None):
                    for p, n in revised.items() if p in cols and p not in own_filing}
         if changed:
             entry['revised'] = changed
+        if record['group'] == 'XI_29' and (base := rebased(cols, dict(zip(periods, k)), notices, mode)):
+            entry['rebased'] = base
         entry.pop('warnings', None)
         if warnings:
             entry['warnings'] = warnings

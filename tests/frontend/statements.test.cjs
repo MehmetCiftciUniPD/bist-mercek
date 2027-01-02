@@ -79,6 +79,16 @@ assert.match(basis({ year: '2026/6', months: 6, stretched: true }, ['2026/6']).f
 assert.deepEqual(S.scoreBasis(null), { from: '', flows: '' });
 assert.equal(S.scoreProfit({ months: 6 }), 'Son 12 ayın kârı'); assert.equal(S.scoreProfit({ months: 12 }), ''); assert.equal(S.scoreProfit({ months: 6, stretched: true }), 'Altı aylık kâr yıllığa çevrildi');
 // An empty P/E has a reason; a P/E or an unknown reason gives none.
+// The company changed last year's figure in its newest report (GUBRF): growth is against that, in the newest year's money.
+{
+  const h = { m: 'tms29', p: ['2023/12', '2024/12', '2025/12', '2026/9'], k: [2, 1.6, 1.25, 1], v: { revenue: [10, 100, 110, 90], netIncome: [1, 5, 6, 4] }, b: { revenue: 80 } };
+  assert.ok(Math.abs(S.growth(h, 'revenue', '2024/12', '2025/12') - 37.5) < 1e-9);
+  assert.ok(Math.abs(S.growth(h, 'netIncome', '2024/12', '2025/12') - (6 * 1.25 / (5 * 1.6) - 1) * 100) < 1e-9);
+  assert.ok(Math.abs(S.growth(h, 'revenue', '2023/12', '2024/12') - 700) < 1e-9);          // another pair: as before
+  assert.equal(S.growth({ ...h, b: { revenue: -3 } }, 'revenue', '2024/12', '2025/12'), null);
+  assert.match(S.rebasedNote(h, String), /^Şirket 2025 raporunda 2024 hasılatını \(yeni rakam 80 TL, 2025 parasıyla\)/); assert.doesNotMatch(S.rebasedNote(h, String), /eksiyse/);
+  assert.match(S.rebasedNote({ ...h, m: 'nominal', b: { netIncome: -3 } }, String), /\(yeni rakam -3 TL\).*Yeni rakam eksiyse yüzde verilmez\.$/); assert.equal(S.rebasedNote({ ...h, b: undefined }, String), '');
+}
 assert.equal(S.peWhy({ pe: null, peWhy: 'zarar' }).text, 'zarar'); assert.equal(S.pbWhy({ pb: null, pbWhy: 'eksi' }).text, 'eksi'); assert.equal(S.pbWhy({ pb: 2, pbWhy: 'eksi' }), null); assert.equal(S.pbWhy({}), null);
 assert.equal(S.evWhy({ evEbitda: null, evWhy: 'nakit' }).text, 'net nakit'); assert.equal(S.evWhy({ evEbitda: 5, evWhy: 'nakit' }), null); assert.equal(S.evWhy({ evWhy: 'toString' }), null); assert.equal(S.evWhy(undefined), null);
 assert.match(S.peWhy({ pe: null, peWhy: 'para' }).title, /parasıyla/); assert.match(S.peWhy({ peWhy: 'donem' }).title, /aynı dönem/);

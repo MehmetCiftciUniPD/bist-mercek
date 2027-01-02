@@ -35,7 +35,7 @@
     z: ["Altman Z''", 'Finans şirketlerinde hesaplanmaz'],
     rev: ['Hasılat 12 ay', 'Son 12 ayın hasılatı, son bilançonun parasıyla, TL'],
     ni: ['Net kâr 12 ay', 'Son 12 ayın net kârı (ana ortaklık), son bilançonun parasıyla, TL; F/K’daki kâr'],
-    revG: ['Hasılat artışı', 'Şirketin son mali yılı, bir önceki yıla göre. Enflasyon muhasebesi uygulayanlarda reel (iki yıl aynı parayla), uygulamayanlarda ve bankalarda nominal; belirlenemeyenlerde boş'],
+    revG: ['Hasılat artışı', 'Şirketin son mali yılı, bir önceki yıla göre. Enflasyon muhasebesi uygulayanlarda reel (iki yıl aynı parayla), uygulamayanlarda ve bankalarda nominal; belirlenemeyenlerde boş. Şirket önceki yılı son raporunda değiştirdiyse yeni rakamına göre'],
     niG: ['Kâr artışı', 'Şirketin son mali yılı, bir önceki yıla göre, iki yıl da kârlıysa. Enflasyon muhasebesi uygulayanlarda reel, ötekilerde nominal'],
     revC: ['Hasılat 5 yıl', 'Son mali yıla kadar beş yılın yıllık bileşik büyümesi, nominal TL'],
     spark: ['Net kâr 6 yıl', 'Son altı mali yılın net kârı'],

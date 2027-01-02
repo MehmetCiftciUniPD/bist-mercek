@@ -16,9 +16,16 @@
     const v = filed(h, field, period), k = v === null ? null : h.k?.[idx(h, period)];
     return fin(k) ? v * k : null;
   }
-  /** Change from period a to b in %, both positive, comparable money only. */
+  /** Last year's figure as the company's newest year-end report gives it, where it changed it after filing
+   *  (h.b, statement_basis.rebased; in the money of year-end b), else null. */
+  function rebase(h, field, a, b) {
+    const ends = yearEnds(h, 2), x = h?.b?.[field];
+    return fin(x) && ends[0] === a && ends[1] === b ? x : null;
+  }
+  /** Change from period a to b in %, both positive, comparable money only; the company's own corrected base where it gives one. */
   function growth(h, field, a, b) {
-    const x = real(h, field, a), y = real(h, field, b);
+    const own = rebase(h, field, a, b);
+    const x = own ?? real(h, field, a), y = own === null ? real(h, field, b) : filed(h, field, b);
     return x !== null && y !== null && x > 0 && y > 0 ? (y / x - 1) * 100 : null;
   }
   /** Can the money switch change anything for this company? */
@@ -131,6 +138,14 @@
     const w = val && (val.evEbitda === null || val.evEbitda === undefined) && Object.hasOwn(EV_WHY, val.evWhy || '') ? EV_WHY[val.evWhy] : null;
     return w && { text: w[0], title: w[1] };
   }
+  /** The sentence for figures the company changed after filing (h.b), '' when there are none. money: formatter. */
+  function rebasedNote(h, money) {
+    const [a, b] = yearEnds(h, 2).map(y => y.slice(0, 4)), names = { revenue: 'hasılatını', netIncome: 'net kârını' };
+    const fields = Object.keys(names).filter(f => fin(h?.b?.[f])), unit = h?.m === 'tms29' ? `, ${b} parasıyla` : '';
+    const parts = fields.map(f => `${names[f]} (yeni rakam ${money(h.b[f])} TL${unit})`);
+    const loss = fields.some(f => h.b[f] <= 0) ? ' Yeni rakam eksiyse yüzde verilmez.' : '';
+    return parts.length ? `Şirket ${b} raporunda ${a} ${parts.join(' ve ')} değiştirdi (yeni sınıflama ya da düzeltme); ${b} artışı bu yeni rakama göredir, sütunlar ilk açıklanan rakamlardır.${loss}` : '';
+  }
   /** h.rv: year-ends not taken from the first notice: [period, notice, day, the standalone report of a company that now files that alone]. */
   function revised(h, label = x => x) {
     const day = d => d.split('-').reverse().join('.');
@@ -164,6 +179,6 @@
   }
   /** The small line under a return: whose profit it is. */
   const scoreProfit = sc => (sc.stretched ? `${(COUNT[sc.months] || String(sc.months)).replace(/^./, c => c.toLocaleUpperCase('tr'))} aylık kâr yıllığa çevrildi` : sc.months < 12 ? 'Son 12 ayın kârı' : '');
-  const api = { yearEnds, scoreBasis, scoreProfit, revised, peWhy, pbWhy, evWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, reaches, note };
+  const api = { yearEnds, rebase, rebasedNote, scoreBasis, scoreProfit, revised, peWhy, pbWhy, evWhy, trailing, profitSource, profitNote, filed, real, growth, switchable, column, periods, reaches, note };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Statements = api;
 })(typeof window !== 'undefined' ? window : globalThis);

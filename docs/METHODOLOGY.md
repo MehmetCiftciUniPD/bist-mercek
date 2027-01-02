@@ -64,6 +64,8 @@ signal; nothing is estimated silently; results that use estimates say how many.
   companies the two agree within 0.5% (179 companies). An empty P/E with a trailing loss says "zarar".
   The table's P/E also gives way where it differs from ours by more than 3% (ULUSE: it counts the first of two notices of one day). An empty P/B says "eksi" when the
   parent's equity is below zero, and is computed here when the table leaves it out (ANELE 105).
+- **Growth of the last financial year.** Where the company's newest year-end report gives last year's revenue or profit more than 1% away from what it first filed (in one
+  purchasing power), growth is against the report's own figure (`statement_basis.rebased`, `h.b`): both years then follow one definition. The columns stay as first filed.
 - **Year-ends.** `fiscal_shift` is asked of every company that restates, not only of those that file late: MAVI's year ends in January (its own factor 1.3065 is January to
   January), which the December CPI missed by 0.2–2% a year; its trailing profit was 3.7% too high.
 - **Validation.** `validate-sources.py` compares KAP and İş Yatırım line by line and gives each

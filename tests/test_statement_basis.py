@@ -604,3 +604,20 @@ def test_the_scope_of_a_company_that_files_alone_survives_its_next_report():
     assert sb.lone_scope('AAA', '2026/12', filings, {}, summary) == want                # the new notice not read yet
     assert sb.lone_scope('AAA', '2026/12', filings, {'2026/12': {'basis': 'Konsolide'}}, summary) == ('konsolide', '2027-03-05')
     assert sb.lone_scope('AAA', '2026/12', {**filings, '2026/12': ['2027-03-05', '4', 2]}, alone, summary) == (None, None)
+
+
+def test_rebased_takes_last_year_from_the_newest_report():
+    k = {'2024/12': 1.6, '2025/12': 1.25}
+    cols = {'2024/12': {'revenue': 100.0, 'netIncome': 5.0}, '2025/12': {'revenue': 110.0, 'netIncome': 6.0}}
+    notice = lambda v, c: {'2025/12': {'v': v, 'c': c}}
+    own = {'revenue': 110.0, 'netIncome': 6.0}
+    assert sb.rebased(cols, k, notice(own, {'revenue': 80.0, 'netIncome': 6.4}), 'tms29') == {'revenue': 80.0}   # the profit moved by the CPI alone
+    assert sb.rebased(cols, k, notice(own, {'revenue': 100.0, 'netIncome': 5.0}), 'tms29') == {}                  # SNICA: left without indexing
+    assert sb.rebased(cols, k, notice({'revenue': 90.0, 'netIncome': 6.0}, {'revenue': 80.0, 'netIncome': 6.4}), 'tms29') == {}   # another notice's column
+    assert sb.rebased(cols, {'2024/12': None, '2025/12': 1.25}, notice(own, {'revenue': 80.0}), 'tms29') == {}
+    arm = {p: {**c, 'financeRevenue': 10.0} for p, c in cols.items()}
+    assert sb.rebased(arm, k, notice(own, {'revenue': 80.0}), 'tms29') == {}                                      # the finance line was not read
+    full = notice({'revenue': 100.0, 'financeRevenue': 10.0}, {'revenue': 70.0, 'financeRevenue': 10.0})
+    assert sb.rebased(arm, k, full, 'tms29') == {'revenue': 80.0}
+    flat = {'2024/12': 1.0, '2025/12': 1.0}
+    assert sb.rebased(cols, flat, notice(own, {'revenue': 66.0, 'netIncome': 5.0}), 'nominal') == {'revenue': 66.0}   # CLEBI

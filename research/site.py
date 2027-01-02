@@ -333,6 +333,8 @@ def companies():
             if h.get('fiscalShift'):
                 full['fm'] = h['fiscalShift']   # months from a period label to the real end of the period
                 full['ci'] = fiscal_inflation(h, load('tr-macro.json').get('cpi'))
+            if h.get('rebased'):
+                full['b'] = h['rebased']        # last year as the newest year-end report gives it, where the company changed it
             if h.get('yearMoved'):
                 full['ym'] = h['yearMoved']     # the year before the company moved its year-end: the next report's comparative
             if h.get('revised'):
@@ -365,6 +367,8 @@ def companies():
                               for f in LIST_FIELDS if f in h['values']}}
             # Revenue and the parent's profit of the last twelve months, as the P/E counts them: one length for every company, whatever its newest report.
             row['y12'] = [round(x, 1) if x is not None else None for x in (statement_basis.trailing(h, f) for f in ('revenue', 'netIncome'))]
+            if h.get('rebased'):
+                row['h']['b'] = h['rebased']
             if h.get('fiscalShift'):
                 row['h']['fm'] = h['fiscalShift']
             if h.get('warnings'):
