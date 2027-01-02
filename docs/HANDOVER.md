@@ -2,6 +2,14 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-02 (round, 15:21 UTC) · Claude Code · Funds at 3%: every founder's notice is read
+- "Kurumsal fon %3+" stood still since 1 October: the collector knew one template (`Pay Kodu : … Oranı (%) : …`) of the first weeks and passed over all others, the falls below 3% among them.
+  `fund_stakes.py` reads the sentences and tables of every founder (229 notices checked against their text), `market-events.py` keeps one record per notice and company, `mark()` gives the
+  present list (`row.f3`): 22 -> 71 companies, 13 of the old ones gone (KATILIM moved its whole list to the capital on 30 November). `READER` in that file re-reads stored notices when raised.
+- Unread is not "no change": a newer notice whose figures are only in an attached file (AZİMUT, DENİZ) ends the founder's older level. Levels under 5% from before 2026-09-11 do not count.
+- The weekly card and the Telegram line name only real crossings of 3% upwards (`cross`), not every notice.
+- Dividend columns said "the last 120 days"; the records run from late July 2026. Amounts of the ~33 payers equal Yahoo's.
+
 ## 2027-01-02 (round, 12:21 UTC) · Claude Code · Buyback share's description, equal Greenblatt places
 - The list's "Geri alım / sermaye" column was described as the last 31 days' purchases; the figure is the share of capital the company holds or has bought in all, from its newest
   notice (GSDHO 15.6%, DAGI 14.7%). Described as that now. 118 companies' stated share was set against the form's own share count: where it is lower (MAGEN, ORGE) the company has sold shares.

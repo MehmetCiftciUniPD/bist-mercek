@@ -2152,3 +2152,10 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Done: the buyback column says what its figure is; equal Greenblatt places (scorecard@18).
 - Next: December CPI around 4–5 January; first close of 2027 (4 January evening: year-to-date labels); the first 2027 SPK bulletin; the first 2026/12 bank report.
 - Released 20270102-122642; undo `bash research/rollback.sh 20270102-122642`.
+
+## Round 2027-01-02 15:21 UTC (scheduled)
+- Health: no failed run.
+- Done: funds at 3% read from every founder's notice (`fund_stakes.py`; HANDOVER, METHODOLOGY); the dividend columns' period. pytest 701.
+- Possible: the attached files of AZİMUT, DENİZ and KATILIM hold figures the page text does not (PDF, not read).
+- Next: December CPI around 4–5 January; first close of 2027 (4 January evening: year-to-date labels); the first 2027 SPK bulletin; the first 2026/12 bank report.
+- Released 20270102-155025; undo `bash research/rollback.sh 20270102-155025`.
