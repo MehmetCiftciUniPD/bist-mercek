@@ -1631,7 +1631,7 @@ function renderWeekly() {
     <div class="card"><h4>Fondan borsa dışı alım</h4>${codeBtns(pick(r => (r.ft || []).some(x => fundBought(x) && x.date.slice(0, 10) >= from)))}</div>
     <div class="card"><h4>Patron net alımı</h4>${codeBtns(rows.filter(r => netWeek(r) > 0).sort((a, b) => netWeek(b) - netWeek(a)).map(r => r.c))}</div>
     <div class="card"><h4>Patron net satışı</h4>${codeBtns(rows.filter(r => netWeek(r) < 0).sort((a, b) => netWeek(a) - netWeek(b)).map(r => r.c))}</div>
-    <div class="card"><h4>Fonların %3'ü aştığı hisseler</h4>${codeBtns(pick(r => (r.ev_funds3 || []).some(x => x.date.slice(0, 10) >= from)))}</div>
+    <div class="card"><h4>Fonların %3'ü aştığı hisseler</h4>${codeBtns(pick(r => (r.ev_funds3 || []).some(x => x.cross && x.date.slice(0, 10) >= from)))}</div>
     <div class="card"><h4>Devre kesici</h4>${codeBtns(pick(r => r.cb?.last >= from))}</div>
     <div class="card"><h4>SPK yaptırımı ve tedbir</h4>${codeBtns(pick(r => (r.spk || []).some(a => (a.date || '') >= from) || (r.ev_spk || []).some(x => x.date.slice(0, 10) >= from)))}</div>
     <div class="card"><h4>Temettü ve bedelsiz kararları</h4>${codeBtns(pick(r => [...(r.ev_dividends || []).filter(x => x.decision === 'dağıtım'), ...(r.ev_capital || []).filter(x => x.type === 'bedelsiz')].some(x => x.date.slice(0, 10) >= from)))}</div>
@@ -2874,7 +2874,7 @@ const cbHot = r => (r.cb?.n30 || 0) >= 5;
 const ipoRecent = r => !!r.ipo && r.ipo.date >= daysAgo(365);
 const dividendDecision = r => (r.ev_dividends || []).some(x => x.decision === 'dağıtım' && x.grossPerShare !== 0);
 const bonusDecision = r => (r.ev_capital || []).some(x => x.type === 'bedelsiz');
-const funds3 = r => !!r.ev_funds3?.length;
+const funds3 = r => !!r.f3?.length;
 // Zaman tüneli (timeline.js): one dated list of the notices, insider trades, buybacks, statements and broker views.
 const TL_GROUPS = { kap: ['kap', 'capital', 'div', 'spk', 'funds3', 'rep'], patron: ['bb', 'ins'], kurum: ['ti', 'rp', 'tgt'] };
 let tlFilter = '';
@@ -2897,9 +2897,9 @@ function eventsHtml(r) {
   for (const x of r.ev_capital || []) parts.push(`<li><b>Sermaye:</b> ${d(x.date)} · ${esc(Timeline.capital(x, true))}${x.summary ? ' · ' + esc(x.summary.slice(0, 90)) : ''} <a href="${esc(x.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a></li>`);
   if (r.ipo) { const now = livePrice(r)?.p ?? r.px;
     parts.push(`<li><b>Halka arz:</b> işlem başlangıcı ${d(r.ipo.date)}${has(r.ipo.firstClose) && has(now) ? ` · ilk gün kapanışı <span class="num">${N2.format(r.ipo.firstClose)} TL</span>, o günden bu yana ${pctCell((now / r.ipo.firstClose - 1) * 100)}` : ''} <a href="${esc(r.ipo.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a></li>`); }
-  for (const x of r.ev_funds3 || []) parts.push(`<li><b>Kurumsal fon:</b> ${d(x.date)} · ${esc(x.holder)} fonları fiili dolaşımdaki payların %${N2.format(x.pct)} düzeyine ulaştı <a href="${esc(x.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a></li>`);
+  for (const x of r.ev_funds3 || []) parts.push(`<li><b>Kurumsal fon:</b> ${d(x.date)} · ${esc(x.holder)} ${esc(Timeline.fundStake(x))} <a href="${esc(x.url)}" target="_blank" rel="noreferrer" aria-label="KAP bildirimi (yeni sekmede)">KAP ↗</a></li>`);
   if (!parts.length) return '';
-  return `<div class="risk soft"><b>Şirket olayları</b><ul>${parts.join('')}</ul><small>Son 4 ayın KAP bildirimleri; tutar ve oranlar bildirim metninden okunur, yoksa yazılmaz.</small></div>`;
+  return `<div class="risk soft"><b>Şirket olayları</b><ul>${parts.join('')}</ul><small>Her türün son KAP bildirimleri; tutar ve oranlar bildirim metninden okunur, yoksa yazılmaz.</small></div>`;
 }
 
 const WATCH = 'YAKIN İZLEME PAZARI';

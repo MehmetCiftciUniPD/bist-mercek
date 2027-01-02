@@ -7,7 +7,7 @@ Per listed code, over the last DAYS days:
 - dividends: dividend decisions (gross TL per share read from the text) with the form's date table (`days`);
 - reports: financial report notices (date and period);
 - ipo: first trading day and offer price, when the issuer listed in the window;
-- funds3: fund managers' notices that their funds crossed 3% of a company.
+- funds3: fund founders' notices of their funds' stake in a company, above or below 3% (fund_stakes.py).
 Text-derived numbers stay null when the notice does not state them.
 """
 import argparse
@@ -20,6 +20,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import contract
+import fund_stakes
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -203,6 +204,36 @@ def dividend(text):
     return out
 
 
+def fund_notices(events, known, opened, days):
+    """The founders' notices about their funds' stakes (fund_stakes.py), one record per company."""
+    read = 0
+    for start, end in ins.windows(days):
+        try:
+            rows = ins.search([ins.INSIDER], start, end)
+        except OSError as error:
+            print(f'::warning::KAP araması yapılamadı (funds3): {error}', flush=True)
+            continue
+        for row in rows:
+            title = str(row.get('kapTitle') or '')
+            index = str(row.get('disclosureIndex') or '')
+            if not re.search(r'PORTFÖY|EMEKLİLİK|HAYAT|SİGORTA|FON', title) or not index.isdigit() or events.get(index, {}).get('read') == fund_stakes.READER:
+                continue
+            text = opened(index)
+            if text is None:
+                continue
+            named = [c.strip() for c in str(row.get('relatedStocks') or '').split(',')]
+            codes = [c for c in named if c in known] or list(dict.fromkeys(c for c in re.findall(r'\(([A-Z0-9]{4,6})\)', text) if c in known))
+            for key in [k for k in events if k.startswith(f'{index}-')]:     # what an older reader took from it
+                del events[key]
+            date = ins.stamp(row.get('publishDate'))
+            for code, found in fund_stakes.read(text, codes).items():
+                events[f'{index}-{code}'] = {'kind': 'funds3', 'codes': [code], 'date': date, 'holder': title, **found, 'url': ins.NOTICE.format(index)}
+            events[index] = {'kind': 'checked', 'codes': [], 'date': date, 'read': fund_stakes.READER}
+            read += 1
+            time.sleep(.5)
+    print(f'funds3: {read} bildirim okundu', flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--days', type=int, default=120)
@@ -226,7 +257,7 @@ def main():
             if event['kind'] in ('capital', 'dividends') and '-' not in index:
                 text = body(index)
                 event.update(capital(text) if event['kind'] == 'capital' else dividend(text))
-        OUT.write_text(json.dumps({**contract.store_envelope('BIST', events.values(), 'date', sources=['KAP bildirim sorgusu'], methodology='market-events@2', limitations=['Son 400 günün olayları; metinden okunan oranlar bildirim metninde yoksa boştur.']), 'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
+        OUT.write_text(json.dumps({**contract.store_envelope('BIST', events.values(), 'date', sources=['KAP bildirim sorgusu'], methodology='market-events@3', limitations=['Son 400 günün olayları; metinden okunan oranlar bildirim metninde yoksa boştur.']), 'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
         return
     # Notices stored before the date tables were read: the newest first, a few per run (their dates may lie ahead).
     stale = [k for k, v in sorted(events.items(), key=lambda x: x[1].get('date') or '', reverse=True)
@@ -282,32 +313,15 @@ def main():
                         events[index]['price'] = ins.number(m.group(1))
                 events[index]['text'] = ins.trustees.prose(text)[:400]
         print(f'{kind}: {len(rows)} bildirim, {len(todo)} açıldı', flush=True)
-    # Funds crossing 3% (fund managers' insider notices).
-    for start, end in ([] if only else ins.windows(args.days)):
-        try:
-            rows = ins.search([ins.INSIDER], start, end)
-        except OSError as error:
-            print(f'::warning::KAP araması yapılamadı (funds3): {error}', flush=True)
-            continue
-        for row in rows:
-            title = str(row.get('kapTitle') or '')
-            index = str(row.get('disclosureIndex') or '')
-            if not re.search(r'PORTFÖY|EMEKLİLİK|HAYAT|SİGORTA|FON', title) or not index.isdigit() or index in events:
-                continue
-            text = opened(index)
-            if text is None:
-                continue
-            for m in re.finditer(rf'Pay Kodu\s*:\s*([A-Z0-9]{{3,6}})[^%]{{0,160}}?Oranı\s*\(%\)\s*:\s*({NUM})', text):
-                if m[1] in known:
-                    events[f'{index}-{m[1]}'] = {'kind': 'funds3', 'codes': [m[1]], 'date': ins.stamp(row.get('publishDate')),
-                                                'holder': title, 'pct': ins.number(m[2]), 'url': ins.NOTICE.format(index)}
-            events.setdefault(index, {'kind': 'checked', 'codes': [], 'date': ins.stamp(row.get('publishDate'))})
+    if not only or 'funds3' in only:
+        fund_notices(events, known, opened, args.days)
     if opened.failed:
         print(f'::warning::KAP {len(opened.failed)} bildirimi vermedi; sonraki çalışmada yeniden okunur.', flush=True)
     cutoff = (datetime.now(ISTANBUL) - timedelta(days=400)).strftime('%Y-%m-%d')
     # IPO records are kept for 400 days; the rest of the file holds 400 days too.
-    events = {k: v for k, v in events.items() if (v.get('date') or '') >= cutoff}
-    OUT.write_text(json.dumps({**contract.store_envelope('BIST', events.values(), 'date', sources=['KAP bildirim sorgusu'], methodology='market-events@2', limitations=['Son 400 günün olayları; metinden okunan oranlar bildirim metninde yoksa boştur.']), 'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
+    # A founder's level holds until its next notice, so those records stay.
+    events = {k: v for k, v in events.items() if (v.get('date') or '') >= cutoff or v.get('kind') == 'funds3'}
+    OUT.write_text(json.dumps({**contract.store_envelope('BIST', events.values(), 'date', sources=['KAP bildirim sorgusu'], methodology='market-events@3', limitations=['Son 400 günün olayları; metinden okunan oranlar bildirim metninde yoksa boştur.']), 'source': ins.SEARCH, 'events': dict(sorted(events.items()))}, ensure_ascii=False, separators=(',', ':')) + '\n')
     counts = {}
     for v in events.values():
         counts[v['kind']] = counts.get(v['kind'], 0) + 1

@@ -33,6 +33,8 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+import fund_stakes
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 STATE = DATA / 'notify-state.json'
@@ -85,8 +87,12 @@ def events(watch, since):
                 out.append((f'ft:{idx}', c, f"🏦 Tasfiyedeki fondan borsa dışı alım{price} · {link('KAP', x['url'])}"))
     labels = {'cb': '⛔ Pay bazında devre kesici', 'spk': '⚠️ SPK tedbir kararı', 'reports': '📄 Yeni finansal rapor',
               'funds3': '📈 Fon %3 eşiğini aştı'}
-    for idx, x in load('market-events.json', {'events': {}})['events'].items():
+    market = load('market-events.json', {'events': {}})['events']
+    fund_stakes.mark(market.values())
+    for idx, x in market.items():
         kind = x.get('kind')
+        if kind == 'funds3' and not x.get('cross'):      # a fall below 3%, or a level already known
+            continue
         for c in ok(x.get('codes', [])):
             if day(x.get('date')) < since:
                 continue

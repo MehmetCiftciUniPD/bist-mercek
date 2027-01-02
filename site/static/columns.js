@@ -56,9 +56,9 @@
     fhc: ['Fon payı', 'Tasfiye fonlarındaki pay, sermayeye oranı (%)'],
     frn: ['Yabancı payı', 'Takasta yabancı oranı'],
     frw: ['Yabancı (hafta)', 'Yabancı payındaki haftalık değişim, puan'],
-    divD: ['Kâr payı bildirimi', 'Son 120 günün KAP bildirimlerinden son nakit kâr payı bildiriminin tarihi; daha eski kararlar burada yok'],
-    divG: ['Pay başı brüt', 'Son 120 günde bildirilen nakit kâr payı, pay başı brüt TL'],
-    divY: ['Son kâr payı / fiyat', 'Son 120 günde bildirilen brüt tutar ÷ bugünkü fiyat; yıllık verim değildir, sonrasında bölünme ya da bedelsiz varsa boş'],
+    divD: ['Kâr payı bildirimi', 'Son nakit kâr payı bildiriminin KAP tarihi; sitenin kayıtları başlamadan önceki kararlar burada yok'],
+    divG: ['Pay başı brüt', 'Son bildirilen nakit kâr payı, pay başı brüt TL; taksitliyse toplamı'],
+    divY: ['Son kâr payı / fiyat', 'Son bildirilen brüt tutar (taksitliyse toplamı) ÷ bugünkü fiyat; yıllık verim değildir, sonrasında bölünme ya da bedelsiz varsa boş'],
   };
   const PRESETS = [
     ['genel', 'Genel bakış', ['c', 's', 'px', 'chg', 'mc', 'bbr', 'fhc', 'dd', 'usd', 'smcT', 'pe', 'pb', 'f', 'rev', 'ni', 'spark', 'last']],

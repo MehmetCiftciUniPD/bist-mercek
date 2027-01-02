@@ -470,3 +470,11 @@ the next close, excess over the mean of all liquid shares, before costs, today's
 
 Every sweep counts, also a later one of the same level, as in the filter. Random share-days: −0.04% and +0.11%. A new break up is therefore not a buying signal by itself, a sweep says nothing about the next weeks, and a turn down (CHoCH) was followed by further
 weakness (−2.29% over 20 sessions since 2025). The panel says so. The order-block, gap and half-of-the-range filters are states, not events, and are not measured.
+
+## Funds at 3% (`fund_stakes.py`, filter "Kurumsal fon %3+")
+
+Since 2026-09-11 (SPK decision 54/1614) a fund founder tells KAP when its funds together reach 3% of a company or fall below it, on the free float for
+funds traded on TEFAS and on the capital for the others. `market-events.py` reads the level, its direction and what it is a share of from each notice;
+every founder words it in its own way. A company is in the filter when the newest notice of at least one founder leaves its funds at 3% or more. A notice without a
+readable level (the figures are in an attached file) ends the founder's older level instead of leaving it to stand. A level under 5% from before 2026-09-11 does
+not count, because a fall was not told then. The share of the capital is never shown as one of the free float; where the notice does not say, the page says only "payı".

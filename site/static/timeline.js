@@ -34,6 +34,15 @@
     return parts.map(p => { const [label, key] = CAPITAL[p]; return label + (rates && key && x[key] != null ? ` %${num(x[key])}` : ''); }).join(' + ');
   }
 
+  // A fund founder's notice: the stake of its funds together, of the free float or of the capital (the notice says which;
+  // null when it does not), and the side of 3% it leaves them on.
+  function fundStake(x) {
+    const of = x.base === 'float' ? 'fiili dolaşımdaki payı' : x.base === 'capital' ? 'sermayedeki payı' : 'payı';
+    if (x.pct == null) return `fonlarının ${of} %3’ün ${x.above ? 'üzerinde' : 'altına indi'}`;
+    const way = x.dir > 0 ? ' düzeyine çıktı' : x.dir < 0 ? ' düzeyine indi' : '';
+    return `fonlarının ${of} %${num(x.pct)}${way}${!x.above ? ' (%3’ün altında)' : ''}`;
+  }
+
   // rows: { d, k, text, url, buy? } sorted newest first. Missing or invalid dates are left out; text is plain.
   function build(r) {
     const out = [];
@@ -41,7 +50,7 @@
     for (const x of r.ev_capital || []) add(x.date, 'capital', `${capital(x)}${x.summary ? ': ' + x.summary : ''}`, x.url);
     for (const x of r.ev_dividends || []) add(x.date, 'div', `${x.decision === 'dağıtım' ? 'Nakit kâr payı' : 'Kâr payı kararı'}${x.grossPerShare > 0 ? `, pay başına brüt ${num(x.grossPerShare)} TL` : ''}`, x.url);
     for (const x of r.ev_spk || []) add(x.date, 'spk', x.summary || 'SPK tedbir kararı', x.url);
-    for (const x of r.ev_funds3 || []) add(x.date, 'funds3', `${x.holder || 'Fon'}: fiili dolaşımdaki pay ${x.pct != null ? `%${num(x.pct)}` : '%3 eşiğini geçti'}`, x.url);
+    for (const x of r.ev_funds3 || []) add(x.date, 'funds3', `${x.holder || 'Fon'}: ${fundStake(x)}`, x.url);
     for (const x of r.spk || []) add(x.date, 'spk', `Bülten ${x.bulletin}: ${x.type || ''}`, x.url);
     for (const d of r.rep?.recent || []) add(d, 'rep', `Mali tablo (${r.rep.year || ''} ${r.rep.rule || ''})`.replace(' )', ')'), d === r.rep.date ? r.rep.url : '');
     for (const x of r.bb || []) add(x.d, 'bb', `${x.s || 'Geri alım'}${x.r != null ? ` (toplam %${num(x.r)})` : ''}`, x.u);
@@ -66,7 +75,7 @@
   // Where a link leads: broker ideas and reports are news pages, not KAP notices.
   const sourceOf = url => { const h = (/^https?:\/\/(?:www\.)?([^/]+)/.exec(url || '') || [])[1] || ''; return /(^|\.)kap\.org\.tr$/.test(h) ? 'KAP' : /(^|\.)spk\.gov\.tr$/.test(h) ? 'SPK' : /foreks/.test(h) ? 'Foreks' : /paratic/.test(h) ? 'Paratic' : 'Kaynak'; };
 
-  const api = { build, chips, capital, sourceOf, KINDS, CHIPS, day };
+  const api = { build, chips, capital, fundStake, sourceOf, KINDS, CHIPS, day };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.Timeline = api;
 })(typeof window !== 'undefined' ? window : globalThis);

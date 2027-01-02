@@ -49,3 +49,13 @@ assert.equal(T.sourceOf('https://www.foreks.com/haber/detay/x/'), 'Foreks');
 assert.equal(T.sourceOf('https://paratic.com/x/'), 'Paratic');
 assert.equal(T.sourceOf('https://kap.org.tr.example.com/'), 'Kaynak');
 console.log('timeline tests passed');
+
+// A founder's stake: the base and the side of 3% come from the notice, never assumed.
+{
+  const t = T.fundStake;
+  assert.equal(t({ pct: 3.19, above: true, dir: 1, base: 'float' }), 'fonlarının fiili dolaşımdaki payı %3,19 düzeyine çıktı');
+  assert.equal(t({ pct: 2.89, above: false, dir: -1, base: 'capital' }), 'fonlarının sermayedeki payı %2,89 düzeyine indi (%3’ün altında)');
+  assert.equal(t({ pct: 5.02, above: true, dir: null, base: null }), 'fonlarının payı %5,02');
+  assert.equal(t({ pct: null, above: true, dir: null, base: null }), 'fonlarının payı %3’ün üzerinde');
+  assert.equal(t({ pct: null, above: false, dir: -1, base: null }), 'fonlarının payı %3’ün altına indi');
+}

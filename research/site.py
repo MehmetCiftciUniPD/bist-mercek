@@ -13,6 +13,7 @@ import buybacks as buyback_notices
 import contract
 import data_checks
 import event_calendar
+import fund_stakes
 import insider_rows
 import trustees
 import point_in_time
@@ -207,8 +208,11 @@ def companies():
     summary = load('daily-summary.json') if (DATA / 'daily-summary.json').exists() else None
     holdings = load('fund-holdings.json') if (DATA / 'fund-holdings.json').exists() else {'companies': {}}
     events = load('market-events.json')['events'] if (DATA / 'market-events.json').exists() else {}
+    fund_state = fund_stakes.mark(events.values())     # the founders whose funds hold 3% or more, by their last notice
     ev_by_code = {}
     for index, item in events.items():
+        if item.get('kind') == 'funds3' and item.get('above') is None:      # no level could be read from it
+            continue
         for code in item.get('codes', []):
             ev_by_code.setdefault(code, []).append(item)
     spk = load('spk-actions.json') if (DATA / 'spk-actions.json').exists() else {'actions': []}
@@ -458,10 +462,13 @@ def companies():
             pick = lambda kind, n, keys: [{k: x.get(k) for k in keys} for x in sorted((x for x in evs if x['kind'] == kind), key=lambda x: x['date'], reverse=True)[:n]]
             for kind, keys in (('capital', ('date', 'type', 'parts', 'bonusPct', 'rightsPct', 'privatePct', 'publicPct', 'summary', 'url')),
                                ('dividends', ('date', 'decision', 'grossPerShare', 'grossPct', 'summary', 'url')),
-                               ('spk', ('date', 'summary', 'url')), ('funds3', ('date', 'holder', 'pct', 'url'))):
+                               ('spk', ('date', 'summary', 'url')), ('funds3', ('date', 'holder', 'pct', 'above', 'dir', 'base', 'cross', 'url'))):
                 got = pick(kind, 5, keys)
                 if got:
                     row['ev_' + kind] = got
+            held3 = [x for c in codes for x in fund_state.get(c, [])]
+            if held3:
+                row['f3'] = held3
             reports = sorted((x for x in evs if x['kind'] == 'reports'), key=lambda x: x['date'], reverse=True)
             if reports:
                 row['rep'] = {'date': reports[0]['date'][:10], 'year': reports[0].get('year'), 'period': reports[0].get('period'),
