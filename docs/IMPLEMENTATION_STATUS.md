@@ -2140,3 +2140,4 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Health: no failed run; the night run is clean. Saturday's duties had not started (GitHub's delay; last week 08:50 UTC).
 - Done: daily bars before the build (one-year return, relative volume), 52-week range from daily closes (HANDOVER).
 - Next: Saturday's weekly runs against the rehearsal; December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.
+- Released 20270102-062534; undo `bash research/rollback.sh 20270102-062534`.
