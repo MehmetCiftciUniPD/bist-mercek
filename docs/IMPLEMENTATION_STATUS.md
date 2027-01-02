@@ -2151,3 +2151,4 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Health: no failed run, 40 of 40 sources healthy. BIST's Saturday run matched the rehearsal (HANDOVER).
 - Done: the buyback column says what its figure is; equal Greenblatt places (scorecard@18).
 - Next: December CPI around 4–5 January; first close of 2027 (4 January evening: year-to-date labels); the first 2027 SPK bulletin; the first 2026/12 bank report.
+- Released 20270102-122642; undo `bash research/rollback.sh 20270102-122642`.
