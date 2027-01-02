@@ -1,0 +1,31 @@
+#viewFlip {min-width:0;max-width:100%;color:var(--ink)}
+#viewFlip .fr-sub,.fr-note,.fr-help p {color:var(--ink2);font:14px/1.55 var(--body);margin:6px 0 14px}
+.fr-controls,.fr-filters {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#viewFlip :is(input,button,select){background:var(--sunk);border:1px solid var(--line);color:var(--ink);font:14px var(--body);padding:8px 11px;min-height:38px;cursor:pointer;border-radius:0}
+#viewFlip input{flex:1;min-width:130px;cursor:text}
+#viewFlip button:hover{border-color:var(--accent)}
+#viewFlip button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#viewFlip b{font:600 13px var(--mono);margin-left:4px}
+.fr-scroll {max-height:60vh;overflow:auto;border:1px solid var(--line)}
+#viewFlip table{border-spacing:0;border-collapse:separate;width:100%;min-width:max-content;font:13px var(--mono);table-layout:auto}
+#viewFlip :is(th,td){text-align:right;white-space:nowrap;padding:8px;border-bottom:1px solid var(--line);color:var(--ink);background:var(--surface);height:38px}
+#viewFlip th {position:sticky;top:0;z-index:2;background:var(--raised);font:600 13px var(--body)}
+#viewFlip :is(th,td):first-child {position:sticky;left:0;text-align:left;z-index:1;border-right:1px solid var(--line)}
+#viewFlip th:first-child{z-index:3}
+#viewFlip :is(th,td):nth-child(n+2):nth-child(-n+6){text-align:center;min-width:46px}
+#viewFlip tr:hover td{background:var(--sunk)}
+#viewFlip :is(a,summary,.fr-active){color:var(--accent);cursor:pointer}
+#viewFlip td:first-child a{font-weight:600}
+#viewFlip small{color:var(--muted)}
+.fr-up,.fr-down{display:inline-block;padding:3px 6px;font:14px var(--mono)}
+.fr-up{color:var(--pos)}.fr-down{color:var(--neg)}
+.fr-fresh.fr-up{background:var(--good-bg);color:var(--good)}
+.fr-fresh.fr-down{background:var(--bad-bg);color:var(--bad)}
+.fr-help{margin-top:14px;font:14px var(--body)}
+#viewFlip td details div{line-height:1.7;text-align:left;white-space:normal;width:230px;margin-left:auto}
+.fr-fresh{box-shadow:inset 0 0 0 1px currentColor}
+#viewFlip :is(.fr-help p,.fr-verdict){max-width:80ch}
+#viewFlip .fr-verdict{margin-top:14px}
+.fr-scroll{scroll-padding:40px 0 0 72px}
+@media(max-width:600px){#viewFlip{padding:10px}#viewFlip :is(th,td){padding:6px 4px}#viewFlip .fr-filters{display:grid;grid-template-columns:1fr 1fr;gap:4px}#viewFlip .fr-filters button{padding:6px 4px;font-size:13px}.fr-controls input{width:100px}}
+.fr-stale{color:var(--muted);cursor:help}
