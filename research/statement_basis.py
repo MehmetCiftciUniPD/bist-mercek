@@ -916,6 +916,19 @@ def depreciation_known(record, ebitda):
     return gap <= DEPRECIATION_GAP * abs(ebitda)
 
 
+def cash_yield(cap, outside, net_debt, free):
+    """{'fcfYield', 'fcfWhy'?}: free cash flow / (market value + outside owners at book value + net debt).
+
+    The notices put interest paid and lease principal under financing (see METHODOLOGY for the
+    sample of 2027-01-02), so operating cash is what lenders and owners share. Until scorecard@17 it was divided
+    by the owners' value alone, which made indebted companies look cheap: TKNSA 186%, KONTR 176%."""
+    owners = cap + outside if _num(cap) and _num(outside) else None
+    if not _num(owners) or not _num(net_debt) or not _num(free):
+        return {'fcfYield': None}
+    ev = usable_ev(owners + net_debt, owners)
+    return {'fcfYield': round(free / ev, 4)} if ev is not None else {'fcfYield': None, 'fcfWhy': 'nakit'}
+
+
 def ev_ebitda(cap, outside, net_debt, ebitda):
     """{'evEbitda', 'evWhy'?}: (market value + outside owners at book value + net debt) / twelve months' EBITDA.
 

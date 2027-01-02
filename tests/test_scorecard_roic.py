@@ -131,3 +131,13 @@ def test_depreciation_left_out_of_a_report_is_unknown(research):
     assert not known(1046.0, 1200.0, 1700.0, 1650.0, 1096.0)         # CANTE: half of its EBITDA
     assert not known(None, 6.0, 8.0, 5.0, 7.5)
     assert not b.depreciation_known({'periods': periods, 'values': {}, 'k': [1, 1, 1, 1]}, 10.0)
+
+
+def test_cash_yield_counts_the_debt(research):
+    b = research('statement_basis')
+    assert b.cash_yield(900.0, 100.0, 1000.0, 200.0) == {'fcfYield': 0.1}      # before interest: lenders share it
+    assert b.cash_yield(900.0, 100.0, -500.0, 50.0) == {'fcfYield': 0.1}       # net cash makes the business cheaper
+    assert b.cash_yield(900.0, 100.0, 1000.0, -200.0) == {'fcfYield': -0.1}
+    assert b.cash_yield(900.0, 100.0, -900.0, 50.0) == {'fcfYield': None, 'fcfWhy': 'nakit'}
+    for missing in ((None, 0, 1.0, 1.0), (1.0, None, 1.0, 1.0), (1.0, 0, None, 1.0), (1.0, 0, 1.0, None)):
+        assert b.cash_yield(*missing) == {'fcfYield': None}

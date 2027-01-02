@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds an entry when it finishes a piece of work.
 
+## 2027-01-02 (round, 03:21 UTC) · Claude Code · Free cash flow yield over firm value (scorecard@17)
+- Operating cash here is before interest and lease principal (26 of 34 notices sampled put interest under financing, 8 print no line), but the yield divided it by the owners' value
+  alone. Net debt is now in the denominator (`statement_basis.cash_yield`): TKNSA 186% to 45%, KONTR 176% to 30%, THYAO 17% to 7%; three companies that are mostly net cash have none (`fcfWhy`).
+- The DCF calculator already took net debt off: unchanged. Negative equity was checked in every ratio of the card (ten companies): none gives a false figure.
+- ABD is not affected: US companies report interest paid inside operating cash.
+
 ## 2027-01-02 (round, 00:21 UTC) · Claude Code · P/E, P/B and depreciation checked against the statements
 - The table's P/E was compared with ours at 213 companies: two differed. MAVI was our error (year-end January, `fiscal_shift` was only asked of late filers; asked of all, it adds MAVI alone).
   ULUSE is the table's (first of two notices of one day): ours is shown where they differ by more than 3%.

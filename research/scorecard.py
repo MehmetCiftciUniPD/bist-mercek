@@ -274,11 +274,6 @@ def main():
                 card['f'] = piotroski(interim, before)
             card['z'] = altman(now)
             card['grossProfitability'] = r(ratio(now.grossProfit, now.assets))
-            # The cash flow is the whole group's: over everyone who owns it, outside owners at book value (AEFES 37% to 14%).
-            if num(now.ocf) and num(now.capex) and now.capex > 0:
-                card['assetSales'] = r(now.capex, 1)   # sold more than it bought: what it bought is unknown, no yield
-            else:
-                value['fcfYield'] = r(ratio(add(now.ocf, now.capex), add(cap, statement_basis.outside_owners(now.values))))
             ebitda = add(now.coreOperating, now.depreciation)
             ebitda = ebitda if statement_basis.depreciation_known(record, ebitda) else None
             cash = statement_basis.liquid(now.values)
@@ -287,6 +282,10 @@ def main():
                            'ratio': r(net_debt / ebitda, 2) if num(net_debt) and num(ebitda) and ebitda > 0 else None}
             if num(now.shortInvestments) and now.shortInvestments > 0:
                 card['lev']['investments'] = r(now.shortInvestments, 1)   # counted with the cash (statement_basis.liquid)
+            if num(now.ocf) and num(now.capex) and now.capex > 0:
+                card['assetSales'] = r(now.capex, 1)   # sold more than it bought: what it bought is unknown, no yield
+            else:
+                value.update(statement_basis.cash_yield(cap, statement_basis.outside_owners(now.values), net_debt, add(now.ocf, now.capex)))
             value.update(statement_basis.ev_ebitda(cap, statement_basis.outside_owners(now.values), net_debt, ebitda))
             # Greenblatt: EBIT / enterprise value and EBIT / (net working capital + net fixed assets).
             cash = statement_basis.liquid(latest.values)
@@ -333,7 +332,7 @@ def main():
                 card['val'][key + 'Median'] = r(median, 2)
                 card['val'][key + 'Peers'] = len(values)
 
-    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@16', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
+    meta = contract.envelope('BIST', as_of=market['date'], sources=['data/kap-statements.json (KAP) ve data/history.json (İş Yatırım), statement_basis.py', 'data/market-latest.json (İş Yatırım)'], coverage={'companies': len(cards)}, validation='passed', methodology='scorecard@17', limitations=['Eksik girdiden skor üretilmez; finans şirketlerinde bazı ölçüler hesaplanmaz.'])
     out = {**meta, 'bases': [list(b) for b in BASES], 'priceDate': market['date'],
            'report': 'reports/Temel analiz skor kartı yöntemleri.md', 'companies': dict(sorted(cards.items()))}
     (DATA / 'scorecard.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

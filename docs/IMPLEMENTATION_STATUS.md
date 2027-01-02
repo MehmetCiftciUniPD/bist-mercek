@@ -2129,3 +2129,8 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Done: P/E and P/B checked against our statements; MAVI's January year-end; depreciation limit relative to EBITDA; empty P/B says why (HANDOVER, METHODOLOGY).
 - Next: Saturday's weekly runs (05:07 / 06:41 UTC) against the rehearsal; December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.
 - Released 20270102-002812; undo `bash research/rollback.sh 20270102-002812`. Checked by dogrulayici.
+
+## Round 2027-01-02 03:21 UTC (scheduled)
+- Health: no failed run in either repository.
+- Done: free cash flow yield over firm value (scorecard@17; HANDOVER, METHODOLOGY).
+- Next: Saturday's weekly runs (05:07 / 06:41 UTC) against the rehearsal; December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.

@@ -110,8 +110,11 @@ the company is mostly net cash and the ratio jumps with every price move. Greenb
 for the score card and the screen since 2026-12-27) needs capital of at least 1% of total assets (an assumption): ESCOM showed 43,499% on
 2.9 of 4,674 million TL and was first of 448.
 Free cash flow is cash from operations plus net capital expenditure (`statement_basis.free_cash`), before lease principal. Until 2026-12-27 the
-source's line 4CB was shown, which adds all investing flows (deposits, funds, shares). The yield divides the last twelve months (year-end + this
-year's interim - last year's, each in today's money) by market value plus the outside owners' book value; without a comparable
+source's line 4CB was shown, which adds all investing flows (deposits, funds, shares). Of 34 nine-month
+notices of 2026 read for it, 26 put interest paid under financing (MGROS a part of it under operations) and 8 print no such line; none has it under operations alone. Lease
+principal is financing too. This cash belongs to lenders and owners together; the yield (`cash_yield`, scorecard@17) divides the last twelve months (year-end + this
+year's interim - last year's, each in today's money) by market value plus the outside owners' book value plus net debt, under the
+`usable_ev` floor. Until 2027-01-02 net debt was left out and indebted companies looked cheap (TKNSA 186%, now 45%). Without a comparable
 interim of last year the newest full year is used, or the interim stretched to a year (`stretched`); the page names the period. Where disposals exceed purchases there is no yield (`assetSales`): only the net is published.
 A KAP notice whose stated currency unit contradicts its figures is corrected against İş Yatırım's total assets (`correct_units`, five notices).
 
