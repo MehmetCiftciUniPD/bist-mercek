@@ -2143,6 +2143,6 @@ Health check of the 16:45 UTC run: 39 of 39 sources, returns for 629 of 629 shar
 - Released 20270102-062534; undo `bash research/rollback.sh 20270102-062534`.
 
 ## Round 2027-01-02 09:21 UTC (scheduled)
-- Health: no failed run. ABD's Saturday run is done and right; BIST's had not been started by GitHub yet.
-- Done: yearly growth on the company's own corrected base (HANDOVER, METHODOLOGY).
+- Health: no failed run. ABD's Saturday run is done and right; BIST's started at 09:22 UTC and was still running when this round ended (not yet compared).
+- Done: yearly growth on the company's own corrected base (HANDOVER, METHODOLOGY); released as `20270102-092935`, checked live.
 - Next: BIST's Saturday run against the rehearsal (605 series; KONTR, KCAER, DMSAS corrected; PKART in); December CPI around 4–5 January; the first 2027 SPK bulletin; the first 2026/12 bank report.
